@@ -1,0 +1,240 @@
+{
+  "schema": "canonical.prefit-protocol.v1",
+  "status": "PREFIT_SCIENTIFIC_RULES_FROZEN",
+  "created_at_utc": "2026-10-16T01:56:03.705793+00:00",
+  "main_levels": [
+    "L0",
+    "L0A",
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+  ],
+  "global_primary_level": null,
+  "main_experiments": 96,
+  "algorithms": [
+    "DummyMean",
+    "Ridge",
+    "ElasticNet",
+    "RandomForest",
+    "ExtraTrees",
+    "HistGradientBoosting",
+    "XGBoost",
+    "CatBoost"
+  ],
+  "targets": [
+    "T-total",
+    "G-perGPU"
+  ],
+  "heldout_is_historically_exposed": true,
+  "dataset_counts": {
+    "full": [
+      565,
+      27
+    ],
+    "development": [
+      449,
+      21
+    ],
+    "confirmatory": [
+      116,
+      6
+    ]
+  },
+  "outer_cv": {
+    "type": "GroupKFold",
+    "n_splits": 5,
+    "group": "diag_model_id",
+    "shuffle": false,
+    "input_order": "run_key lexical",
+    "same_support_same_folds": true
+  },
+  "inner_cv": {
+    "type": "GroupKFold",
+    "n_splits": 3,
+    "independent_algorithm": true,
+    "candidate_budget_nonbaseline": 8,
+    "selection": "pooled row-weighted restored-totalW MAE"
+  },
+  "final_cv": {
+    "n_splits": 3,
+    "group": "diag_model_id",
+    "original_pool_only": true
+  },
+  "selection_tie_order": [
+    "mae_total_w",
+    "rmse_total_w",
+    "mae_model_equal_w",
+    "abs_bias_total_w",
+    "algorithm",
+    "target_strategy"
+  ],
+  "candidate_tie_order": [
+    "mae_total_w",
+    "rmse_total_w",
+    "mae_model_equal_w",
+    "abs_bias_total_w",
+    "candidate_id"
+  ],
+  "controls": {
+    "random_seed": 20261015,
+    "pool_sampling_seed_original": 20261013,
+    "backend_threads": 1,
+    "max_parallel_workers": 3,
+    "numeric_imputation": "training-fold median; keep_empty_features; missing indicators",
+    "numeric_allmissing": "fold-local0 plus missing indicator; canonical unknown never rewritten",
+    "categorical_imputation": "training-fold most-frequent; all-empty retained0 placeholder cast to string only inside preprocessing",
+    "onehot": "dense float64, handle_unknown=ignore, fitted only on training fold",
+    "Ridge": {
+      "solver": "svd"
+    },
+    "ElasticNet": {
+      "max_iter": 200000,
+      "tol": 0.0001,
+      "selection": "cyclic"
+    },
+    "RandomForest": {
+      "criterion": "absolute_error",
+      "n_jobs": 1
+    },
+    "ExtraTrees": {
+      "criterion": "absolute_error",
+      "n_jobs": 1
+    },
+    "HistGradientBoosting": {
+      "loss": "absolute_error",
+      "early_stopping": false
+    },
+    "XGBoost": {
+      "objective": "reg:absoluteerror",
+      "tree_method": "hist",
+      "n_jobs": 1
+    },
+    "CatBoost": {
+      "loss_function": "MAE",
+      "thread_count": 1,
+      "allow_writing_files": false,
+      "verbose": false,
+      "sklearn_adapter": "CatBoostCPU"
+    },
+    "selection_metric": "pooled row-weighted restored-total-W MAE",
+    "candidate_tie_order": [
+      "mae_total_w",
+      "rmse_total_w",
+      "mae_model_equal_w",
+      "abs_bias_total_w",
+      "candidate_id"
+    ],
+    "algorithm_target_tie_order": [
+      "mae_total_w",
+      "rmse_total_w",
+      "mae_model_equal_w",
+      "abs_bias_total_w",
+      "algorithm",
+      "target_strategy"
+    ],
+    "bootstrap": {
+      "replicates": 2000,
+      "seed": 20261015,
+      "cluster": "model_id",
+      "interval": "95pct percentile"
+    }
+  },
+  "transition_comparators": {
+    "count": 5,
+    "selection": "B optimum on D_AB only",
+    "A_B_training_support": "identical D_AB",
+    "A_B_evaluation_support": "identical C_AB",
+    "same_algorithm_target": true,
+    "independent_original_pool_parameters": true
+  },
+  "confirmatory_policy": {
+    "all_locks_then_all_final_fits_then_all_prediction_freeze_then_one_evaluation": true,
+    "feature_or_candidate_adaptation": false,
+    "clip_negative": false
+  },
+  "modeling_package_versions": {
+    "numpy": "2.3.4",
+    "pandas": "3.0.1",
+    "scikit-learn": "1.7.2",
+    "scipy": "1.18.1",
+    "pyarrow": "25.0.1",
+    "joblib": "1.6.0",
+    "threadpoolctl": "3.7.0",
+    "xgboost": "3.0.5",
+    "catboost": "1.2.8"
+  },
+  "code_policy": "scientific components immutable now; Task6 orchestration gets additional immutable stage fingerprint before first real fit; all checkpoint reuse binds both",
+  "immutable_artifacts": {
+    "00_protocol/confirmatory_protocol.md": "ea641970a689a4316f6a87d6a9dda65773d68f2c00aefa5cbe67fa3145399cc7",
+    "00_protocol/estimator_controls.json": "65abb7221f2970751160a9d7b592ca2f8ecc4fb7ffbec0a523e0532823e8daf7",
+    "00_protocol/ex_ante_rules.md": "61d59ce8df001f19fe1178e04b2737a47077c985bb163b052a3227b43ac2db9f",
+    "00_protocol/feature_adjudication_evidence.md": "5dffee4111813149313116aee343298b12fd4b0491e837944fbd5cb34fc4e820",
+    "00_protocol/feature_hierarchy.md": "614ac374b1f4a5142582689b138df9c27e52b7305b529ace0ecff5612af0ae19",
+    "00_protocol/metric_definitions.md": "f08e424170844474950642bfdb000f8b94a4a5f5ce62b6e0c9786aae4875755a",
+    "00_protocol/modeling_protocol.md": "e5192125e71a4fa6cfb70d97bb4678d4a3c691b9113e7f2f0d4c878b84940074",
+    "00_protocol/research_questions.md": "183779ca5785334789b8d0b4c9c9fa178447464dce77055ae15633a3046a3b50",
+    "00_protocol/sampled_hyperparameter_candidates.json": "e39898880aef6f0d836cd8207b8211b3699052363f8d057696fb00e2fdf9f854",
+    "00_protocol/study_boundary.md": "489e4d81600cc84f8def1b5fed412cc845823501ff41a764edf1c6daa097d5b5",
+    "00_protocol/target_definitions.md": "1ca93faf8735f9469c3c0efafec2499a7e1b760803441bd6f3938b9bb98871f6",
+    "01_data/02_master/paper_master_all_features.parquet": "7e2af59d978e97859d8379870f4e21b17628864e2dc774428cc8477a70986d85",
+    "01_data/03_targets/confirmatory/y_pergpu.parquet": "08a0c9992cfd5f2430dbb2e764aa8a1f16fc68adf9f06acdf6e3337c8ea52c42",
+    "01_data/03_targets/confirmatory/y_total.parquet": "6468a887237fbf6a56638acb85d7dc8a2f56ebe283f3f60b36e5c6bdd69283a3",
+    "01_data/03_targets/development/y_pergpu.parquet": "743d5520d4f4c95d8df0024e359bf3365c22aa9919361d9546266209531b382c",
+    "01_data/03_targets/development/y_total.parquet": "6271ad609702a61f3266b8c25c3badfb699ef396954f7963b0fc3ba867aea300",
+    "01_data/04_model_inputs/confirmatory/L0/X_L0.parquet": "42ea9ba2ddf4ba04a27cadebbb22d863af9fc63cb519e0b7db12d40073ff549f",
+    "01_data/04_model_inputs/confirmatory/L0/data_manifest.json": "0e7113b5d67cfe2b53e3e6ce77ea667136f76a80e8d137cd79668f48a0f8698b",
+    "01_data/04_model_inputs/confirmatory/L0A/X_L0A.parquet": "aa2c6df838cf336c371d6b757be887f1cff0d350ec5fe0a0d7b50ed1d596c9b1",
+    "01_data/04_model_inputs/confirmatory/L0A/data_manifest.json": "bf64f5a5f5486b72dd5a9a945acdc46263c9e4a082fe6588a8740021a058dc30",
+    "01_data/04_model_inputs/confirmatory/L1/X_L1.parquet": "2572de03e43434b459c2010efd836acf76dea67c7d29b250b2f4044ab79b99a1",
+    "01_data/04_model_inputs/confirmatory/L1/data_manifest.json": "bc42d442f424dacf3591fa36c8cdd5d6362b7df4bae62f5142279e33e92395b1",
+    "01_data/04_model_inputs/confirmatory/L2/X_L2.parquet": "94ca3f55b84476225c2a0f71f8a3a2a1f43ea8963baaa0da405df58ad36ad8d5",
+    "01_data/04_model_inputs/confirmatory/L2/data_manifest.json": "12c7bb0021fe856ad824d8a83d9b2aff4b4ae550a8e4a10a32af93c6ac8f4a1d",
+    "01_data/04_model_inputs/confirmatory/L3/X_L3.parquet": "6be9bca15464339771e1ac4a8fa457c619d870ad896a3083c8cba400c105453e",
+    "01_data/04_model_inputs/confirmatory/L3/data_manifest.json": "098d43a46ec65ad6c05136340e14c37afe94b75b8722248af2469050f64e6573",
+    "01_data/04_model_inputs/confirmatory/L4/X_L4.parquet": "6f97bb7016ebd3d50d2aa4c67892619b8a793c032df02b8254611fd5d6619c48",
+    "01_data/04_model_inputs/confirmatory/L4/data_manifest.json": "2bdf0ae4dfca044841dee5a14dff22deda6ec5d97e00f88a8700231ddbe1a5e8",
+    "01_data/04_model_inputs/development/L0/X_L0.parquet": "700bfb8153c72fff38bdadd1d5b805ccf2aa345214c263279e888ac34205c376",
+    "01_data/04_model_inputs/development/L0/data_manifest.json": "4dbcab4d8fe71c2c10230cb7d8cfcab8f4c9e8521ba2b45c7707f1ba02b19290",
+    "01_data/04_model_inputs/development/L0A/X_L0A.parquet": "9168f43c95e32b166d6d740da434baf5d7866330b3944aaca616270da2be9579",
+    "01_data/04_model_inputs/development/L0A/data_manifest.json": "b250b4c528dad339100fb8f63fa32f2d86ad06a489d046e6d2f1e90175b5142f",
+    "01_data/04_model_inputs/development/L1/X_L1.parquet": "5767b1c218e84d9bc5ad23576805438f483c369971612db2fcb1923c314af5bd",
+    "01_data/04_model_inputs/development/L1/data_manifest.json": "2ca5c926946af4d03f6ab35e96e8d48d13c50ae8aac8c3ba6c2b504d79947e5f",
+    "01_data/04_model_inputs/development/L2/X_L2.parquet": "e2e0a418de8dd90f927f94e4b744b4d61bbdd0f7bc52e603bddd71d95c6c1cfc",
+    "01_data/04_model_inputs/development/L2/data_manifest.json": "dd7f2e79dab71832bb003fa90f8948b3850b54c93a67e6344fa64bfb84629ce3",
+    "01_data/04_model_inputs/development/L3/X_L3.parquet": "58d3e268939d2d2430b4ce6ece34f1ee84329048341f1d0d3a2beb584b306f8b",
+    "01_data/04_model_inputs/development/L3/data_manifest.json": "a30fb2db6ee5660c6e4ffadd12758271135f97647517502b899a038ba961308e",
+    "01_data/04_model_inputs/development/L4/X_L4.parquet": "6c62b70cfbe125d42af165cee4c13f9a901a7241fb09ced2a6fff97dd8d62f99",
+    "01_data/04_model_inputs/development/L4/data_manifest.json": "bb99eaa71d8477c208829b629cbec71c4d4b29cc4dd21957e35d0f20c672c3f6",
+    "01_data/06_manifests/input_manifest.json": "d2374f0501e5ebac3f7315280f5a7251dcad6b8efac87dfbe9c278538ccd4394",
+    "01_data/06_manifests/method_evidence_manifest.json": "97ef260df190a107bc1e1a41e47e07030c199dc04f06279c7198ae88a5266cb7",
+    "01_data/06_manifests/source_manifest.json": "6b758300b1c4e9353a7c4e1f44783b00522c3e6f4ace147088a7fa91a3e6733c",
+    "02_feature_engineering/feature_contract.csv": "2e7f6ca15b149069a33cf77a7155b57155913f1adba493fe8bd61dd6104ae332",
+    "02_feature_engineering/feature_contract.json": "a8dfe71a3990ff07744f13a43042224ee13b20ff1525a60f34c9ffadc14f6624",
+    "02_feature_engineering/feature_decision_log.csv": "cff111f8c63aa653dc963475ace4b2d0ee5b7a3ff43400b7613d150d5ba9afed",
+    "02_feature_engineering/raw_to_feature_lineage.csv": "d629d2af6f72c2cc71587a70d679f7417dddecf2c7c9115a2ac6e583b74d5207",
+    "03_splits/confirmatory_models.json": "6d2bd3f943980df085e48dcbbabd35b8c53d94393df3647bd7665f1334044bca",
+    "03_splits/development_confirmatory_split.csv": "c6461e46f44a0c4c0ee7ad0b8646eda70304270ec803436c1f8fb7dbe5d1fc16",
+    "03_splits/development_models.json": "472249b59e5ec93783c19e23b60881054c7fc9b22df143a9bd214e3ba8fc5e95",
+    "03_splits/level_support_summary.csv": "25aa5c2823e1e08278a0a89cc651b7cbe3db41faa368092d2f84df03115167cb",
+    "03_splits/split_freeze.json": "1c3327755858af11f80bc780d69f36af0fb2fafcd21ddb88dc872ce814cf185f",
+    "04_algorithms/common/synthetic_backend_smoke.json": "e8fb2eee60fa3fd49dba322e091bbe051290721515b68486cf2c14b9824f984d",
+    "12_reproducibility/modeling_package_versions.json": "563d0a8da2a3dc6a92ec7fc660db4c4245199d0c1e945d22265bf8cf87865b71",
+    "reports/task4_verification.json": "a8df09e5736f79fbc546194477c664b02cfce9f8a0a43d04682b3205786ff9c4"
+  },
+  "scientific_code": {
+    "scripts/context.py": "5224378fe2654a9dac2a3c00cc3001a4e1a5a3d6020e57589b29ee92bd2bfaeb",
+    "scripts/sources.py": "27023948bf3b966e31ecd8ec6377e103ca1fb047d7ac81c6a96e2b9fa43f26a2",
+    "scripts/splits.py": "0b316c90c954da6634e7697649c9460c697baf7ebd46ec35b00d99da0296be7f",
+    "scripts/features.py": "b3d10ac341ddc2502cf3945eba2776ece2b1da25b33a395da0e21a542ed254f6",
+    "scripts/master.py": "a209e1abce7cf0cf1c4c96ba1b636cc9822c0544856f1184b13db23a93823278",
+    "scripts/contract.py": "08b46745b365c4b2504c08e9f2c3e89ce60a84a9e57b5ad90ea533318c91c42c",
+    "scripts/levels.py": "9c430f9ef4d08819aa9b0a1896e8a548ce46bcdec403d5156e677a5aa0081e8a",
+    "scripts/engine.py": "98d2ed6d67b0ca75e4a98b13db11e62e8cfb8084479fa51e798c48b1535777ed",
+    "scripts/metrics.py": "4df2dac0f123b73dbeab0de161d6d6baa704afae36738a82e62d0fc93708cfba",
+    "scripts/prepare_algorithms.py": "415d49da07c2886cca9b475834c9ba309cc73a08625ef53900eff6bd809b73a6",
+    "scripts/protocol.py": "f2ecd8c7178bc2f2e5fda681052d374b54b77e8ff7c25b61867e92a77079569e"
+  },
+  "formal_real_fit_started_at_freeze": false,
+  "content_sha256": "2d9a5041c14cce4c69d2894689a6f208b3879df37254bb144d9c678c9c0d7a76"
+}

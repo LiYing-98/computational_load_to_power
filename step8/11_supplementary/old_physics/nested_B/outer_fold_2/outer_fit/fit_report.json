@@ -1,0 +1,60 @@
+{
+  "algorithm": "XGBoost",
+  "candidate_id": "c00",
+  "hyperparameters": {
+    "subsample": 0.7,
+    "reg_lambda": 1.0,
+    "reg_alpha": 1.0,
+    "n_estimators": 500,
+    "min_child_weight": 3,
+    "max_depth": 2,
+    "learning_rate": 0.05,
+    "colsample_bytree": 0.85
+  },
+  "outer_fold": 2,
+  "inner_fold": null,
+  "train_models": [
+    "Qwen/Qwen3-14B",
+    "Qwen/Qwen3-235B-A22B-Instruct-2507",
+    "Qwen/Qwen3-235B-A22B-Instruct-2507-FP8",
+    "Qwen/Qwen3-235B-A22B-Thinking-2507-FP8",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "Qwen/Qwen3-8B",
+    "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+    "Qwen/Qwen3-Coder-480B-A35B-Instruct",
+    "Qwen/Qwen3-Coder-480B-A35B-Instruct-FP8"
+  ],
+  "validation_models": [
+    "Qwen/Qwen3-30B-A3B-Thinking-2507",
+    "Qwen/Qwen3-32B",
+    "google/gemma-3-12b-it"
+  ],
+  "train_run_keys_sha256": "b74f4c3197427fd4fbedd115f27f160a882f472c4f4e69ed3b6e0ca69a5d6d3a",
+  "validation_run_keys_sha256": "34cf4aea5402b638211ea66fa466fc24349b85f334600268131949c5315b8e47",
+  "n_train_rows": 212,
+  "n_validation_rows": 59,
+  "n_train_models": 9,
+  "n_validation_models": 3,
+  "metrics": {
+    "n_rows": 59,
+    "n_models": 3,
+    "mae_total_w": 73.95305077120022,
+    "rmse_total_w": 93.39387981618863,
+    "r2_total": 0.8322102256418391,
+    "mdape_pct": 9.9766685260525,
+    "smape_pct": 10.852812609348709,
+    "bias_total_w": -4.358998033245549,
+    "calibration_slope": 0.8328330235387807,
+    "calibration_intercept": 123.79815743432755,
+    "mae_model_equal_w": 73.21381240962361,
+    "mae_per_gpu_w": 68.16647125318909,
+    "rmse_per_gpu_w": 90.47553122231473,
+    "bias_per_gpu_w": -8.88087072215258,
+    "mae_per_gpu_model_equal_w": 67.15995649970102,
+    "negative_prediction_count": 0,
+    "undefined_reasons": {}
+  },
+  "preprocessing_fit_sha256": "08c7ddc65cdde1f1af4fc2a2ae485ed8f04c9065447fcae40d73d52831d9e503",
+  "warnings": [],
+  "failure": null
+}

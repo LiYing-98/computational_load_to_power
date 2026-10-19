@@ -1,0 +1,89 @@
+{
+  "split": "confirmatory",
+  "level": "L0",
+  "x_path": "01_data/04_model_inputs/confirmatory/L0/X_L0.parquet",
+  "x_sha256": "42ea9ba2ddf4ba04a27cadebbb22d863af9fc63cb519e0b7db12d40073ff549f",
+  "n_rows": 116,
+  "n_models": 6,
+  "metadata_columns": [
+    "paper_row_id",
+    "run_key",
+    "diag_model_id"
+  ],
+  "predictor_columns": [
+    "x_hardware_gpu_model",
+    "diag_architecture_class",
+    "x_model_benchmark_weight_precision",
+    "x_hardware_num_gpus",
+    "x_model_benchmark_total_params_billions",
+    "x_p5_precision_bits",
+    "x_p5_weight_bytes_total",
+    "x_hardware_rated_power_w",
+    "x_hardware_aggregate_rated_power_w",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_interconnect_bandwidth_gbps"
+  ],
+  "contract_sha256": "7685f0d3d6856978818bd59b9a531bc8de34797a1cbc7725fc9c09ffbe8f54bc",
+  "master_sha256": "7e2af59d978e97859d8379870f4e21b17628864e2dc774428cc8477a70986d85",
+  "row_identity_sha256": "2b9309629e90df68d950e84e20c42f1e855673b0ca94f8ec0d74a7548d701813",
+  "y_total_path": "01_data/03_targets/confirmatory/y_total.parquet",
+  "y_total_sha256": "6468a887237fbf6a56638acb85d7dc8a2f56ebe283f3f60b36e5c6bdd69283a3",
+  "y_pergpu_path": "01_data/03_targets/confirmatory/y_pergpu.parquet",
+  "y_pergpu_sha256": "08a0c9992cfd5f2430dbb2e764aa8a1f16fc68adf9f06acdf6e3337c8ea52c42",
+  "feature_schema": {
+    "x_hardware_gpu_model": {
+      "canonical_unit": "category",
+      "dtype": "string"
+    },
+    "diag_architecture_class": {
+      "canonical_unit": "category",
+      "dtype": "string"
+    },
+    "x_model_benchmark_weight_precision": {
+      "canonical_unit": "category",
+      "dtype": "string"
+    },
+    "x_hardware_num_gpus": {
+      "canonical_unit": "count",
+      "dtype": "float64"
+    },
+    "x_model_benchmark_total_params_billions": {
+      "canonical_unit": "billion parameters",
+      "dtype": "float64"
+    },
+    "x_p5_precision_bits": {
+      "canonical_unit": "bits/parameter",
+      "dtype": "float64"
+    },
+    "x_p5_weight_bytes_total": {
+      "canonical_unit": "bytes",
+      "dtype": "float64"
+    },
+    "x_hardware_rated_power_w": {
+      "canonical_unit": "W/GPU",
+      "dtype": "float64"
+    },
+    "x_hardware_aggregate_rated_power_w": {
+      "canonical_unit": "W",
+      "dtype": "float64"
+    },
+    "x_hardware_hbm_capacity_gb": {
+      "canonical_unit": "decimal GB/GPU",
+      "dtype": "float64"
+    },
+    "x_hardware_hbm_bandwidth_gbps": {
+      "canonical_unit": "decimal GB/s/GPU",
+      "dtype": "float64"
+    },
+    "x_hardware_precision_matched_peak_compute_tflops": {
+      "canonical_unit": "TFLOP/s/GPU",
+      "dtype": "float64"
+    },
+    "x_hardware_interconnect_bandwidth_gbps": {
+      "canonical_unit": "bidirectional decimal GB/s/GPU",
+      "dtype": "float64"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+# Windows venv launcher guard correction (before any real final fit)
+
+At2026-10-18~16:00CST the newly added outer orchestration guard refused its own venv-launcher ancestor. Actual blocked command/stack showed PID36456 running exactly the same `-c` preflight as the actual Python child, not another modeling driver. No final-fit registry, fit attempt, model or Confirmatory prediction existed; the command exited before full-inventory verification/final-fit dispatch. Candidate locks and all frozen numerical/scientific artifacts were untouched.
+
+Root cause: process classification excluded only the current actualPythonPID, not the Windows venv launcher ancestry. Correction excludes the current invocation's OS-reported ancestors, while sibling/orphan writers still block; historical PID identity still requires start time and exact command. Kernel-held stage leases are unchanged. New regression reproduces own launcher plus an unrelated writer and requires only the unrelated writer to remain blocking (RED missing ignored-pids behavior -> GREEN), original orphan/reusedPID regression retained. Fullsuite rerun is required and recorded separately.
+
+Affected chain: preflight operational guard only. No frozen scientific/fit code was edited, no checkpoint resealed, no numerical result invalidated and no training repeated. Resume full128-cell inventory check, then first real final fit after regression passes.

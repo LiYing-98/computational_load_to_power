@@ -1,0 +1,154 @@
+{
+  "core_status": "PASS",
+  "gates": [
+    {
+      "gate": 1,
+      "name": "Source integrity",
+      "status": "PASS",
+      "evidence": {
+        "stage_sha256": "e633ae0a52d9506889f4f9395e74379a019b04f4bccdaf54c89752645f659ede",
+        "source_originals_and_snapshots_and_readonly_baseline": "verified by verify_stage/verify_protocol"
+      }
+    },
+    {
+      "gate": 2,
+      "name": "Data grain",
+      "status": "PASS",
+      "evidence": {
+        "rows": 565,
+        "models": 27,
+        "unique_keys": true
+      }
+    },
+    {
+      "gate": 3,
+      "name": "Prefit contract",
+      "status": "PASS",
+      "evidence": {
+        "contract_sha256": "7685f0d3d6856978818bd59b9a531bc8de34797a1cbc7725fc9c09ffbe8f54bc",
+        "first_formal_fit_at_utc": "2026-10-16T02:33:58.895295+00:00"
+      }
+    },
+    {
+      "gate": 4,
+      "name": "Ex-ante boundary",
+      "status": "PASS",
+      "evidence": {
+        "datasets": 12,
+        "metadata_excluded": true,
+        "task_and_runtime_and_targets_excluded": true
+      }
+    },
+    {
+      "gate": 5,
+      "name": "Split and CV isolation",
+      "status": "PASS",
+      "evidence": {
+        "development_models": 21,
+        "confirmatory_models": 6,
+        "inner_fold_sets": 15
+      }
+    },
+    {
+      "gate": 6,
+      "name": "Fold-local preprocessing",
+      "status": "PASS",
+      "evidence": {
+        "independently_audited_fits": 14320,
+        "fold_local_preprocessing": "all training statistics/keys/categories checked by frozen audit code"
+      }
+    },
+    {
+      "gate": 7,
+      "name": "Development completeness",
+      "status": "PASS",
+      "evidence": {
+        "main": 96,
+        "matched": 32,
+        "all_completion_inventory_hashes_verified": true
+      }
+    },
+    {
+      "gate": 8,
+      "name": "Independent metrics and intervals",
+      "status": "PASS",
+      "evidence": {
+        "oof_experiments": 128,
+        "confirmatory_requests": 16,
+        "all_confidence_draws_and_percentiles_independent": true
+      }
+    },
+    {
+      "gate": 9,
+      "name": "Candidate locks",
+      "status": "PASS",
+      "evidence": {
+        "status": "PASS",
+        "independent_level_choices": 6,
+        "independent_transition_choices": 5,
+        "summary_sha256": "36de51c7760b7194f8023633d02404ab0a779b513152c07451ff8bbf565976f3",
+        "candidate_lock_sha256": "f14ff4ba8acfbb03c28c1150e3861d4da18b8feb74c68248ff1dba8516d7d09d",
+        "method": "independent literal ranking of frozen comparison summary; no selection.select_winner call"
+      }
+    },
+    {
+      "gate": 10,
+      "name": "Confirmatory non-adaptivity",
+      "status": "PASS",
+      "evidence": {
+        "all_predictions": 16,
+        "chronology": "lock <= allfinalfits <= allpredictions <= evaluation",
+        "evaluator_forbidden_calls": []
+      }
+    },
+    {
+      "gate": 11,
+      "name": "Matched-support integrity",
+      "status": "PASS",
+      "evidence": {
+        "development_feature_pairs": 80,
+        "target_pairs": 64,
+        "confirmatory_pairs": 5,
+        "identical_rows_models_folds_algorithms_targets": true
+      }
+    },
+    {
+      "gate": 12,
+      "name": "XLSX consistency and visual QA",
+      "status": "PASS",
+      "evidence": {
+        "input_workbooks": 28,
+        "development_workbooks": 9,
+        "confirmatory_workbooks": 2,
+        "saved_cells": 1528288
+      }
+    },
+    {
+      "gate": 13,
+      "name": "Paper lineage",
+      "status": "PASS",
+      "evidence": {
+        "table_families": 7,
+        "figure_families": 8,
+        "source_rows_and_hashes_verified": true
+      }
+    },
+    {
+      "gate": 14,
+      "name": "Reproducibility and Notebook",
+      "status": "PASS",
+      "evidence": {
+        "notebook_executed": true,
+        "resume_new_fits": 0,
+        "fresh_cli_smoke": "PASS",
+        "actual_forward_execution": "source-to-core initial stage receipts, not a second fresh full retraining claim"
+      }
+    }
+  ],
+  "tests_status": "PASS",
+  "review_status": "PASS",
+  "updated_at_utc": "2026-10-18T14:41:29.944695+00:00",
+  "code_sha256": "a2e32616af72763d553cc1159d9d56e38a3818308f5ac7d350aafd9a763f2ea6",
+  "supplementary_started": false,
+  "historically_exposed_not_new_blind": true
+}

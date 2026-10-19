@@ -1,0 +1,5 @@
+# Notebook viewing-only correction
+
+Actual offline Edge screenshots of first executedHTML confirmed all23cells and8figures present, correctacceptancePENDING, butfullwidth prediction andmatchedtables pushedcriticalnumericcolumns off the1600pxreadingviewport. Originalgenerator/executedNotebook/HTML/receipt retained in.runtime/notebook_before_readability_qa; initialscreenshots document the issue.
+
+Presentation-only correction: predictionpreview focuses onstablepaperID/model/GPUcount/native/restored/measured/residual, withseparatefullrun-keyexamples andcanonicalCSVreference; matched table isshownas separateDevelopment/Confirmatory tables withshortunit-bearingheaders and3decimaldisplayprecision. Completecanonicalrows/columns andnumbers remain inCSV/Parquet/XLSX, not truncated or modified. No model/lock/target/scientificcode/figure/source_data change. Re-execute allNotebookcells, compareallinputhashes andactually re-inspectHTML beforeNotebookvisualPASS. The post-executionIPKernelAppparent-watcherwarning isretained inlogs; successfulcellcompletion andno liveorphankernel mustbe checked, not mislabeled as an executionfailure.

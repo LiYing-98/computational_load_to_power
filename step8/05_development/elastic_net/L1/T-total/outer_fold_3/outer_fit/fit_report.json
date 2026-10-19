@@ -1,0 +1,63 @@
+{
+  "algorithm": "ElasticNet",
+  "candidate_id": "c00",
+  "hyperparameters": {
+    "l1_ratio": 0.2,
+    "alpha": 0.13503140378698722
+  },
+  "outer_fold": 3,
+  "inner_fold": null,
+  "train_models": [
+    "Qwen/Qwen3-14B",
+    "Qwen/Qwen3-235B-A22B-Instruct-2507",
+    "Qwen/Qwen3-235B-A22B-Instruct-2507-FP8",
+    "Qwen/Qwen3-235B-A22B-Thinking-2507-FP8",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "Qwen/Qwen3-30B-A3B-Thinking-2507",
+    "Qwen/Qwen3-32B",
+    "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+    "Qwen/Qwen3-Coder-480B-A35B-Instruct",
+    "google/gemma-3-12b-it",
+    "meta-llama/Llama-3.1-405B-Instruct",
+    "meta-llama/Llama-3.1-405B-Instruct-FP8",
+    "meta-llama/Llama-3.1-70B-Instruct",
+    "meta-llama/Llama-3.1-8B-Instruct",
+    "meta-llama/Llama-3.3-70B-Instruct",
+    "meta-llama/Llama-4-Scout-17B-16E-Instruct",
+    "nvidia/NVIDIA-Nemotron-Nano-12B-v2"
+  ],
+  "validation_models": [
+    "Qwen/Qwen3-8B",
+    "Qwen/Qwen3-Coder-480B-A35B-Instruct-FP8",
+    "deepseek-ai/DeepSeek-V3.1",
+    "openai/gpt-oss-20b"
+  ],
+  "train_run_keys_sha256": "1a91db15ef51735c8e0b463aead836081b7d4b7fb1a069e2f338a1cb0fa1c1ec",
+  "validation_run_keys_sha256": "b91cd7d69219815d0be5369afdaa11dc1bc08396e60683ecd876bc6d2474864d",
+  "n_train_rows": 361,
+  "n_validation_rows": 88,
+  "n_train_models": 17,
+  "n_validation_models": 4,
+  "metrics": {
+    "n_rows": 88,
+    "n_models": 4,
+    "mae_total_w": 562.7923826048301,
+    "rmse_total_w": 995.2103476725821,
+    "r2_total": 0.8541297731609022,
+    "mdape_pct": 17.017967910208153,
+    "smape_pct": 24.265138499209613,
+    "bias_total_w": -157.79417860773148,
+    "calibration_slope": 0.7812602167911835,
+    "calibration_intercept": 382.6962999860366,
+    "mae_model_equal_w": 705.5882864735275,
+    "mae_per_gpu_w": 162.4008067260305,
+    "rmse_per_gpu_w": 212.2706994135661,
+    "bias_per_gpu_w": 43.275032703560946,
+    "mae_per_gpu_model_equal_w": 164.6988820748001,
+    "negative_prediction_count": 0,
+    "undefined_reasons": {}
+  },
+  "preprocessing_fit_sha256": "ae5dbee943747f6019c6266a2c91980769ed53795c40dd0e63a2352096729e52",
+  "warnings": [],
+  "failure": null
+}

@@ -1,0 +1,57 @@
+test_clean_package_contains_actual_prefit_markdown_dependencies (step8.tests.test_review_regressions.FinalReviewRegressions.test_clean_package_contains_actual_prefit_markdown_dependencies) ... FAIL
+test_development_real_state_update_and_baseline_dispatch_precede_matrix (step8.tests.test_review_regressions.FinalReviewRegressions.test_development_real_state_update_and_baseline_dispatch_precede_matrix) ... FAIL
+test_engineering_table_contains_exact_support_metrics_gap_and_adjacent_pair (step8.tests.test_review_regressions.FinalReviewRegressions.test_engineering_table_contains_exact_support_metrics_gap_and_adjacent_pair) ... ERROR
+test_stale_notebook_report_and_reproduction_generators_are_rejected (step8.tests.test_review_regressions.FinalReviewRegressions.test_stale_notebook_report_and_reproduction_generators_are_rejected) ... ERROR
+
+======================================================================
+ERROR: test_engineering_table_contains_exact_support_metrics_gap_and_adjacent_pair (step8.tests.test_review_regressions.FinalReviewRegressions.test_engineering_table_contains_exact_support_metrics_gap_and_adjacent_pair)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Agent\codex\算电协同\computational_load_to_power\step8\tests\test_review_regressions.py", line 97, in test_engineering_table_contains_exact_support_metrics_gap_and_adjacent_pair
+    result=engineering_table(candidates,conf,contract,pair)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: engineering_table() takes 3 positional arguments but 4 were given
+
+======================================================================
+ERROR: test_stale_notebook_report_and_reproduction_generators_are_rejected (step8.tests.test_review_regressions.FinalReviewRegressions.test_stale_notebook_report_and_reproduction_generators_are_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Agent\codex\算电协同\computational_load_to_power\step8\tests\test_review_regressions.py", line 75, in test_stale_notebook_report_and_reproduction_generators_are_rejected
+    validate.require_generator_code(ctx,record,'scripts/'+name)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'step8.scripts.validate' has no attribute 'require_generator_code'
+
+======================================================================
+FAIL: test_clean_package_contains_actual_prefit_markdown_dependencies (step8.tests.test_review_regressions.FinalReviewRegressions.test_clean_package_contains_actual_prefit_markdown_dependencies)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Agent\codex\算电协同\computational_load_to_power\step8\tests\test_review_regressions.py", line 27, in test_clean_package_contains_actual_prefit_markdown_dependencies
+    self.assertTrue(required.issubset(manifest['files']),required-set(manifest['files']))
+AssertionError: False is not true : {'00_protocol/modeling_protocol.md', '00_protocol/feature_adjudication_evidence.md', '00_protocol/target_definitions.md', '00_protocol/metric_definitions.md', '00_protocol/research_questions.md', '00_protocol/ex_ante_rules.md', '00_protocol/confirmatory_protocol.md', '00_protocol/study_boundary.md'}
+
+======================================================================
+FAIL: test_development_real_state_update_and_baseline_dispatch_precede_matrix (step8.tests.test_review_regressions.FinalReviewRegressions.test_development_real_state_update_and_baseline_dispatch_precede_matrix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Agent\codex\算电协同\computational_load_to_power\step8\tests\test_review_regressions.py", line 59, in test_development_real_state_update_and_baseline_dispatch_precede_matrix
+    reproduce.staged(ctx,'development')
+  File "D:\Agent\codex\算电协同\computational_load_to_power\step8\scripts\reproduce.py", line 192, in staged
+    for name in ('main','matched'):run_module(ctx,'run_pipeline','--stage',name,'--resume')
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CPECC\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\unittest\mock.py", line 1139, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CPECC\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\unittest\mock.py", line 1143, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CPECC\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\unittest\mock.py", line 1204, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Agent\codex\算电协同\computational_load_to_power\step8\tests\test_review_regressions.py", line 56, in dispatch
+    self.assertTrue(context.output_path('reports/formal_training_started.json').exists())
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.418s
+
+FAILED (failures=2, errors=2)

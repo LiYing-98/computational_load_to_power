@@ -1,0 +1,63 @@
+{
+  "algorithm": "XGBoost",
+  "candidate_id": "c02",
+  "hyperparameters": {
+    "subsample": 0.85,
+    "reg_lambda": 1.0,
+    "reg_alpha": 0.1,
+    "n_estimators": 1000,
+    "min_child_weight": 10,
+    "max_depth": 6,
+    "learning_rate": 0.1,
+    "colsample_bytree": 0.85
+  },
+  "outer_fold": 0,
+  "inner_fold": null,
+  "train_models": [
+    "Qwen/Qwen3-14B",
+    "Qwen/Qwen3-235B-A22B-Instruct-2507-FP8",
+    "Qwen/Qwen3-235B-A22B-Thinking-2507-FP8",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "Qwen/Qwen3-30B-A3B-Thinking-2507",
+    "Qwen/Qwen3-32B",
+    "Qwen/Qwen3-8B",
+    "Qwen/Qwen3-Coder-480B-A35B-Instruct",
+    "Qwen/Qwen3-Coder-480B-A35B-Instruct-FP8",
+    "deepseek-ai/DeepSeek-V3.1",
+    "nvidia/NVIDIA-Nemotron-Nano-12B-v2",
+    "openai/gpt-oss-20b"
+  ],
+  "validation_models": [
+    "Qwen/Qwen3-235B-A22B-Instruct-2507",
+    "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+    "google/gemma-3-12b-it"
+  ],
+  "train_run_keys_sha256": "3a156e15f9b7cab5402d2d2ab410a2d2242eac42cdfc737659b273b8c307cd92",
+  "validation_run_keys_sha256": "5bb6e0b82603c6c47b9dc91ae3de11e171f0ad8a96b3190790f34c2e29a33e39",
+  "n_train_rows": 273,
+  "n_validation_rows": 68,
+  "n_train_models": 12,
+  "n_validation_models": 3,
+  "metrics": {
+    "n_rows": 68,
+    "n_models": 3,
+    "mae_total_w": 252.3650665092947,
+    "rmse_total_w": 374.97498482225166,
+    "r2_total": 0.945052766160166,
+    "mdape_pct": 12.523289216560723,
+    "smape_pct": 15.954831956446935,
+    "bias_total_w": 84.38902287595083,
+    "calibration_slope": 1.176517379415254,
+    "calibration_intercept": -300.2253079921693,
+    "mae_model_equal_w": 223.3330882514714,
+    "mae_per_gpu_w": 94.96427953859083,
+    "rmse_per_gpu_w": 128.76296341284615,
+    "bias_per_gpu_w": -42.46383423333049,
+    "mae_per_gpu_model_equal_w": 105.36425603205709,
+    "negative_prediction_count": 0,
+    "undefined_reasons": {}
+  },
+  "preprocessing_fit_sha256": "1aec1df1496f6dcde225ef358d2a7692982d9d1ef5703a5020042ac3fa6c5970",
+  "warnings": [],
+  "failure": null
+}

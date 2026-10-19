@@ -1,0 +1,63 @@
+{
+  "algorithm": "XGBoost",
+  "candidate_id": "fixed",
+  "hyperparameters": {
+    "subsample": 0.85,
+    "reg_lambda": 1.0,
+    "reg_alpha": 0.1,
+    "n_estimators": 1000,
+    "min_child_weight": 10,
+    "max_depth": 6,
+    "learning_rate": 0.1,
+    "colsample_bytree": 0.85
+  },
+  "outer_fold": -1,
+  "inner_fold": null,
+  "train_models": [
+    "deepseek-ai/DeepSeek-V3.1",
+    "google/gemma-3-12b-it",
+    "meta-llama/Llama-3.1-405B-Instruct",
+    "meta-llama/Llama-3.1-405B-Instruct-FP8",
+    "meta-llama/Llama-3.1-70B-Instruct",
+    "meta-llama/Llama-3.1-8B-Instruct",
+    "meta-llama/Llama-3.3-70B-Instruct",
+    "meta-llama/Llama-4-Scout-17B-16E-Instruct",
+    "nvidia/NVIDIA-Nemotron-Nano-12B-v2"
+  ],
+  "validation_models": [
+    "Qwen/Qwen3-14B",
+    "Qwen/Qwen3-235B-A22B-Instruct-2507",
+    "Qwen/Qwen3-235B-A22B-Instruct-2507-FP8",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "Qwen/Qwen3-32B",
+    "Qwen/Qwen3-8B"
+  ],
+  "train_run_keys_sha256": "f05c0689a1ac2ac7708d910e13c505072afea266292bd09eccbbc822be95a180",
+  "validation_run_keys_sha256": "ffe4ab419316c597a7927da3920f3a70a7a9bf3980d088f35a7c277727be4b1a",
+  "n_train_rows": 146,
+  "n_validation_rows": 143,
+  "n_train_models": 9,
+  "n_validation_models": 6,
+  "metrics": {
+    "n_rows": 143,
+    "n_models": 6,
+    "mae_total_w": 351.01941989658906,
+    "rmse_total_w": 582.558138375934,
+    "r2_total": 0.8327559057577609,
+    "mdape_pct": 16.771190452221393,
+    "smape_pct": 17.947211058456624,
+    "bias_total_w": 42.51770976227799,
+    "calibration_slope": 1.0920503421632657,
+    "calibration_intercept": -119.29815770310324,
+    "mae_model_equal_w": 312.15724538507516,
+    "mae_per_gpu_w": 110.67808164925049,
+    "rmse_per_gpu_w": 131.02360865972102,
+    "bias_per_gpu_w": -3.1718384164133244,
+    "mae_per_gpu_model_equal_w": 109.34354193230955,
+    "negative_prediction_count": 0,
+    "undefined_reasons": {}
+  },
+  "preprocessing_fit_sha256": "c50a74acdec1d1b5e0c3c2375336b11265761560e7424727117d4feb5e0243d0",
+  "warnings": [],
+  "failure": null
+}

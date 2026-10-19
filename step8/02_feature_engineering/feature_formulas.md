@@ -1,0 +1,67 @@
+# Canonical feature formulas
+
+Complete units/inputs/applicability in feature_contract.csv.
+
+- x_hardware_gpu_model: identity from published pre-run benchmark configuration; unit=category
+- diag_architecture_class: alias for broad public Dense/MoE/Hybrid taxonomy, not HF architecture class or concrete identity; unit=category
+- x_model_benchmark_weight_precision: identity from published pre-run benchmark configuration; unit=category
+- x_hardware_num_gpus: identity from published pre-run benchmark configuration; unit=count
+- x_model_benchmark_total_params_billions: identity from published pre-run benchmark configuration; unit=billion parameters
+- x_p5_precision_bits: bfloat16=16; fp8=8; mxfp4=4; unit=bits/parameter
+- x_p5_weight_bytes_total: params_billions*1e9*bits/8; unit=bytes
+- x_hardware_rated_power_w: frozen reference GPU profile lookup; unit=W/GPU
+- x_hardware_aggregate_rated_power_w: reference per-GPU rated power*N_GPU; unit=W
+- x_hardware_hbm_capacity_gb: frozen reference GPU profile lookup; unit=decimal GB/GPU
+- x_hardware_hbm_bandwidth_gbps: frozen reference GPU profile lookup; unit=decimal GB/s/GPU
+- x_hardware_precision_matched_peak_compute_tflops: reference dense tensor-core peak selected by benchmark weight bits; unsupported combination=NaN; unit=TFLOP/s/GPU
+- x_hardware_interconnect_bandwidth_gbps: frozen reference GPU profile lookup; unit=bidirectional decimal GB/s/GPU
+- x_model_benchmark_activated_params_billions: identity from published pre-run benchmark configuration; unit=billion parameters
+- x_p5_active_param_ratio: activated/total; unit=dimensionless
+- x_p5_active_weight_bytes_total: active_params_billions*1e9*bits/8; unit=bytes
+- x_deployment_max_num_seqs: identity from published pre-run benchmark configuration; unit=count
+- x_deployment_tensor_parallel: identity from published pre-run benchmark configuration; unit=count
+- x_deployment_data_parallel: identity from published pre-run benchmark configuration; unit=count
+- x_deployment_expert_parallel: identity from published pre-run benchmark configuration; unit=count
+- x_p5_model_parallel_gpus_per_replica: N_GPU/DP; positive divisible integers; unit=GPU/replica
+- x_p5_max_num_seqs_per_gpu: max_num_seqs/N_GPU; not per-replica concurrency; unit=sequences/GPU
+- x_p5_weight_bytes_per_model_parallel_gpu: weight_bytes/model_parallel_GPUs; unit=bytes/GPU
+- x_p5_active_weight_bytes_per_model_parallel_gpu: active_weight_bytes/model_parallel_GPUs; unit=bytes/GPU
+- x_p5_weight_hbm_ratio: weight_bytes_per_MP_GPU/(HBM_GB*1e9); unit=dimensionless
+- x_p5_active_weight_hbm_ratio: active_weight_bytes_per_MP_GPU/(HBM_GB*1e9); unit=dimensionless
+- x_model_attention_variant: identity from frozen canonical architecture with raw-field mapping; unit=category
+- x_model_mlp_structure: identity from frozen canonical architecture with raw-field mapping; unit=category
+- x_model_num_layers: identity from frozen canonical architecture with raw-field mapping; unit=layers
+- x_model_hidden_size: identity from frozen canonical architecture with raw-field mapping; unit=count
+- x_model_intermediate_size: identity from frozen canonical architecture with raw-field mapping; unit=count
+- x_model_head_dim: identity from frozen canonical architecture with raw-field mapping; unit=count
+- x_model_context_length: identity from frozen canonical architecture with raw-field mapping; unit=tokens
+- x_model_num_attention_heads: identity from frozen canonical architecture with raw-field mapping; unit=count
+- x_model_num_key_value_heads: identity from frozen canonical architecture with raw-field mapping; unit=count
+- x_model_dense_layer_count: identity from frozen canonical architecture with raw-field mapping; hybrid pure-Transformer composition N/A encoded0 with applicability0; unit=layers
+- x_model_moe_layer_count: identity from frozen canonical architecture with raw-field mapping; hybrid pure-Transformer composition N/A encoded0 with applicability0; unit=layers
+- x_p5_ffn_expansion_ratio: intermediate_size/hidden_size; unit=dimensionless
+- x_p5_gqa_ratio: Q_heads/KV_heads for GQA; structural0 with applicability0 for MLA/hybrid; unknown staysNaN; unit=dimensionless
+- x_p5_gqa_ratio_applicable: GQA=1; MLA/hybrid=0; unknown=NaN; unit=indicator
+- x_p5_transformer_composition_applicable: pure Transformer composition=1; Nemotron explicit hybrid schedule=0; unknown=NaN; unit=indicator
+- x_p5_moe_layer_fraction: moe_layers/all_layers for pure stack; hybrid structural0 with applicability0; unit=dimensionless
+- x_p5_dense_layer_fraction: dense_layers/all_layers for pure stack; hybrid structural0 with applicability0; unit=dimensionless
+- x_p5_params_per_layer: total_params_billions/layers; unit=billion parameters/layer
+- x_p5_active_params_per_layer: activated_params_billions/layers; unit=billion activated parameters/layer
+- x_workload_max_output_tokens: identity; frozen pre-run planned tokenizer statistics; unit=output-token cap/request
+- x_workload_benchmark_input_tokens_mean: identity; frozen pre-run planned tokenizer statistics; unit=tokens/request
+- x_workload_benchmark_input_tokens_p50: identity; frozen pre-run planned tokenizer statistics; unit=tokens/request
+- x_workload_benchmark_input_tokens_p90: identity; frozen pre-run planned tokenizer statistics; unit=tokens/request
+- x_workload_benchmark_input_tokens_p95: identity; frozen pre-run planned tokenizer statistics; unit=tokens/request
+- x_workload_benchmark_input_tokens_min: identity; frozen pre-run planned tokenizer statistics; unit=tokens/request
+- x_workload_benchmark_input_tokens_max: identity; frozen pre-run planned tokenizer statistics; unit=tokens/request
+- x_workload_benchmark_input_tokens_std: identity; frozen pre-run planned tokenizer statistics; unit=tokens/request
+- x_workload_benchmark_input_tokens_second_moment: sum(input_length^2)/request_count from frozen pre-run planned statistics; unit=tokens^2/request^2
+- x_workload_benchmark_input_tokens_rms: sqrt(second_moment); unit=tokens/request
+- x_workload_benchmark_input_tokens_cv: population_std/mean; unit=dimensionless
+- x_p5_prefill_projection_flop_per_request: 2*N*H*D*(2*A+2*K)*mean_length; unit=FLOP/request
+- x_p5_prefill_attention_flop_per_request: 4*N*A*D*E[length^2]; full-square proxy, not exact causal/sliding kernel; unit=FLOP/request
+- x_p5_prefill_mlp_flop_per_request: 2*g*H*(dense_layers*I + moe_layers*I_expert*active_experts)*mean_length; g=3 gated else2; proven routed-only MoE; unit=FLOP/request
+- x_p5_kv_mean_request_bytes: 2*N*K*D*known_KV_bytes*mean_length; unit=bytes/request
+- x_p5_kv_p95_request_bytes: 2*N*K*D*known_KV_bytes*p95_length; unit=bytes/request
+- x_p5_kv_max_request_bytes: 2*N*K*D*known_KV_bytes*max_length; unit=bytes/request
+- x_p5_decode_one_token_flop_mean_context: projection_per_token+MLP_per_token+4*N*A*D*(mean_input_length+1); unit=FLOP/token

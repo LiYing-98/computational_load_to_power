@@ -1,0 +1,63 @@
+{
+  "algorithm": "XGBoost",
+  "candidate_id": "fixed",
+  "hyperparameters": {
+    "subsample": 0.85,
+    "reg_lambda": 1.0,
+    "reg_alpha": 0.1,
+    "n_estimators": 1000,
+    "min_child_weight": 10,
+    "max_depth": 6,
+    "learning_rate": 0.1,
+    "colsample_bytree": 0.85
+  },
+  "outer_fold": -1,
+  "inner_fold": null,
+  "train_models": [
+    "Qwen/Qwen3-14B",
+    "Qwen/Qwen3-235B-A22B-Instruct-2507",
+    "Qwen/Qwen3-235B-A22B-Instruct-2507-FP8",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "Qwen/Qwen3-32B",
+    "Qwen/Qwen3-8B",
+    "google/gemma-3-12b-it",
+    "meta-llama/Llama-3.1-405B-Instruct",
+    "meta-llama/Llama-3.1-405B-Instruct-FP8",
+    "meta-llama/Llama-3.1-70B-Instruct",
+    "meta-llama/Llama-3.1-8B-Instruct",
+    "meta-llama/Llama-3.3-70B-Instruct",
+    "meta-llama/Llama-4-Scout-17B-16E-Instruct",
+    "nvidia/NVIDIA-Nemotron-Nano-12B-v2"
+  ],
+  "validation_models": [
+    "deepseek-ai/DeepSeek-V3.1"
+  ],
+  "train_run_keys_sha256": "e9a65ff48ac8a4371398ee37b4004ce80af22501cc7da2a9bbc5f78f5ae5d9a7",
+  "validation_run_keys_sha256": "e2b51cafa1aafa696bc720f1d094a17aeb436aa86aa51374a85da637039a687a",
+  "n_train_rows": 278,
+  "n_validation_rows": 11,
+  "n_train_models": 14,
+  "n_validation_models": 1,
+  "metrics": {
+    "n_rows": 11,
+    "n_models": 1,
+    "mae_total_w": 461.001323004812,
+    "rmse_total_w": 645.3093453848235,
+    "r2_total": -0.1329289500677473,
+    "mdape_pct": 4.943349088087463,
+    "smape_pct": 9.112998798681339,
+    "bias_total_w": 221.04281594286294,
+    "calibration_slope": 0.0,
+    "calibration_intercept": 5442.0908203125,
+    "mae_model_equal_w": 461.001323004812,
+    "mae_per_gpu_w": 57.6251653756015,
+    "rmse_per_gpu_w": 80.66366817310293,
+    "bias_per_gpu_w": 27.630351992857868,
+    "mae_per_gpu_model_equal_w": 57.6251653756015,
+    "negative_prediction_count": 0,
+    "undefined_reasons": {}
+  },
+  "preprocessing_fit_sha256": "59ab5daccacb5e3b549b8bb1236d4c180f6b7024e8324021c38b2d6485d829a7",
+  "warnings": [],
+  "failure": null
+}

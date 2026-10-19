@@ -1,0 +1,63 @@
+{
+  "algorithm": "XGBoost",
+  "candidate_id": "fixed",
+  "hyperparameters": {
+    "subsample": 0.85,
+    "reg_lambda": 1.0,
+    "reg_alpha": 0.1,
+    "n_estimators": 1000,
+    "min_child_weight": 10,
+    "max_depth": 6,
+    "learning_rate": 0.1,
+    "colsample_bytree": 0.85
+  },
+  "outer_fold": -1,
+  "inner_fold": null,
+  "train_models": [
+    "Qwen/Qwen3-14B",
+    "Qwen/Qwen3-235B-A22B-Instruct-2507",
+    "Qwen/Qwen3-235B-A22B-Instruct-2507-FP8",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "Qwen/Qwen3-32B",
+    "Qwen/Qwen3-8B",
+    "deepseek-ai/DeepSeek-V3.1",
+    "meta-llama/Llama-3.1-405B-Instruct",
+    "meta-llama/Llama-3.1-405B-Instruct-FP8",
+    "meta-llama/Llama-3.1-70B-Instruct",
+    "meta-llama/Llama-3.1-8B-Instruct",
+    "meta-llama/Llama-3.3-70B-Instruct",
+    "meta-llama/Llama-4-Scout-17B-16E-Instruct",
+    "nvidia/NVIDIA-Nemotron-Nano-12B-v2"
+  ],
+  "validation_models": [
+    "google/gemma-3-12b-it"
+  ],
+  "train_run_keys_sha256": "c83efff02a79660ab50f1ae202097350f4a6a9a443713ee9e9fc8cf22280e05f",
+  "validation_run_keys_sha256": "2f6534b7dd67540c102640fd5c2dbf4c2294e224daa3da10a515d34c2cf49b18",
+  "n_train_rows": 276,
+  "n_validation_rows": 13,
+  "n_train_models": 14,
+  "n_validation_models": 1,
+  "metrics": {
+    "n_rows": 13,
+    "n_models": 1,
+    "mae_total_w": 120.73000140879023,
+    "rmse_total_w": 146.3243080708248,
+    "r2_total": 0.20069034351273507,
+    "mdape_pct": 17.890052354342252,
+    "smape_pct": 18.53898149667669,
+    "bias_total_w": 10.461534248381476,
+    "calibration_slope": 0.1120301045935709,
+    "calibration_intercept": 590.7560097868743,
+    "mae_model_equal_w": 120.73000140879023,
+    "mae_per_gpu_w": 120.73000140879023,
+    "rmse_per_gpu_w": 146.3243080708248,
+    "bias_per_gpu_w": 10.461534248381476,
+    "mae_per_gpu_model_equal_w": 120.73000140879023,
+    "negative_prediction_count": 0,
+    "undefined_reasons": {}
+  },
+  "preprocessing_fit_sha256": "74616a4aba4d4214daadace4105195bcbf3ccb597af009113fc62b5cf94b0176",
+  "warnings": [],
+  "failure": null
+}

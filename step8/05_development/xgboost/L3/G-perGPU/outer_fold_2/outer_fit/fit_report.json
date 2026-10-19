@@ -1,0 +1,63 @@
+{
+  "algorithm": "XGBoost",
+  "candidate_id": "c00",
+  "hyperparameters": {
+    "subsample": 0.7,
+    "reg_lambda": 1.0,
+    "reg_alpha": 1.0,
+    "n_estimators": 500,
+    "min_child_weight": 3,
+    "max_depth": 2,
+    "learning_rate": 0.05,
+    "colsample_bytree": 0.85
+  },
+  "outer_fold": 2,
+  "inner_fold": null,
+  "train_models": [
+    "Qwen/Qwen3-14B",
+    "Qwen/Qwen3-235B-A22B-Instruct-2507",
+    "Qwen/Qwen3-235B-A22B-Instruct-2507-FP8",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "Qwen/Qwen3-30B-A3B-Thinking-2507",
+    "Qwen/Qwen3-8B",
+    "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+    "Qwen/Qwen3-Coder-480B-A35B-Instruct",
+    "Qwen/Qwen3-Coder-480B-A35B-Instruct-FP8",
+    "google/gemma-3-12b-it",
+    "nvidia/NVIDIA-Nemotron-Nano-12B-v2",
+    "openai/gpt-oss-20b"
+  ],
+  "validation_models": [
+    "Qwen/Qwen3-235B-A22B-Thinking-2507-FP8",
+    "Qwen/Qwen3-32B",
+    "deepseek-ai/DeepSeek-V3.1"
+  ],
+  "train_run_keys_sha256": "98a90ebbd05168fa6749c8450079923f2f7ba7c8c7a5752738d094a55276968c",
+  "validation_run_keys_sha256": "9581f63719277a5ec302c124cb6d3888a289303cf9b10ffe201a37faeb7b9fe7",
+  "n_train_rows": 271,
+  "n_validation_rows": 70,
+  "n_train_models": 12,
+  "n_validation_models": 3,
+  "metrics": {
+    "n_rows": 70,
+    "n_models": 3,
+    "mae_total_w": 479.17627134673603,
+    "rmse_total_w": 801.7009706582728,
+    "r2_total": 0.8164955969774883,
+    "mdape_pct": 16.301164881424064,
+    "smape_pct": 19.41712000479428,
+    "bias_total_w": -401.378516233292,
+    "calibration_slope": 0.8199148133730618,
+    "calibration_intercept": 67.78328148698802,
+    "mae_model_equal_w": 567.6582281700918,
+    "mae_per_gpu_w": 126.86043325654144,
+    "rmse_per_gpu_w": 165.7939112004925,
+    "bias_per_gpu_w": -114.10980139268621,
+    "mae_per_gpu_model_equal_w": 129.1388017684051,
+    "negative_prediction_count": 0,
+    "undefined_reasons": {}
+  },
+  "preprocessing_fit_sha256": "3495996008a640ad6bdf67388bbb48e527dabe40f78a6e14e1e5e5d65840508f",
+  "warnings": [],
+  "failure": null
+}

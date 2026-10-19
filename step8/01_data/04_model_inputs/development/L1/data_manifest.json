@@ -1,0 +1,154 @@
+{
+  "split": "development",
+  "level": "L1",
+  "x_path": "01_data/04_model_inputs/development/L1/X_L1.parquet",
+  "x_sha256": "5767b1c218e84d9bc5ad23576805438f483c369971612db2fcb1923c314af5bd",
+  "n_rows": 449,
+  "n_models": 21,
+  "metadata_columns": [
+    "paper_row_id",
+    "run_key",
+    "diag_model_id"
+  ],
+  "predictor_columns": [
+    "x_hardware_gpu_model",
+    "diag_architecture_class",
+    "x_model_benchmark_weight_precision",
+    "x_hardware_num_gpus",
+    "x_model_benchmark_total_params_billions",
+    "x_p5_precision_bits",
+    "x_p5_weight_bytes_total",
+    "x_hardware_rated_power_w",
+    "x_hardware_aggregate_rated_power_w",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_model_benchmark_activated_params_billions",
+    "x_p5_active_param_ratio",
+    "x_p5_active_weight_bytes_total",
+    "x_deployment_max_num_seqs",
+    "x_deployment_tensor_parallel",
+    "x_deployment_data_parallel",
+    "x_deployment_expert_parallel",
+    "x_p5_model_parallel_gpus_per_replica",
+    "x_p5_max_num_seqs_per_gpu",
+    "x_p5_weight_bytes_per_model_parallel_gpu",
+    "x_p5_active_weight_bytes_per_model_parallel_gpu",
+    "x_p5_weight_hbm_ratio",
+    "x_p5_active_weight_hbm_ratio"
+  ],
+  "contract_sha256": "7685f0d3d6856978818bd59b9a531bc8de34797a1cbc7725fc9c09ffbe8f54bc",
+  "master_sha256": "7e2af59d978e97859d8379870f4e21b17628864e2dc774428cc8477a70986d85",
+  "row_identity_sha256": "e8e47a4514f6fc3041fb2971f9bd9a7f6e0d16bccf21c421b29425b9c62fdc57",
+  "y_total_path": "01_data/03_targets/development/y_total.parquet",
+  "y_total_sha256": "6271ad609702a61f3266b8c25c3badfb699ef396954f7963b0fc3ba867aea300",
+  "y_pergpu_path": "01_data/03_targets/development/y_pergpu.parquet",
+  "y_pergpu_sha256": "743d5520d4f4c95d8df0024e359bf3365c22aa9919361d9546266209531b382c",
+  "feature_schema": {
+    "x_hardware_gpu_model": {
+      "canonical_unit": "category",
+      "dtype": "string"
+    },
+    "diag_architecture_class": {
+      "canonical_unit": "category",
+      "dtype": "string"
+    },
+    "x_model_benchmark_weight_precision": {
+      "canonical_unit": "category",
+      "dtype": "string"
+    },
+    "x_hardware_num_gpus": {
+      "canonical_unit": "count",
+      "dtype": "float64"
+    },
+    "x_model_benchmark_total_params_billions": {
+      "canonical_unit": "billion parameters",
+      "dtype": "float64"
+    },
+    "x_p5_precision_bits": {
+      "canonical_unit": "bits/parameter",
+      "dtype": "float64"
+    },
+    "x_p5_weight_bytes_total": {
+      "canonical_unit": "bytes",
+      "dtype": "float64"
+    },
+    "x_hardware_rated_power_w": {
+      "canonical_unit": "W/GPU",
+      "dtype": "float64"
+    },
+    "x_hardware_aggregate_rated_power_w": {
+      "canonical_unit": "W",
+      "dtype": "float64"
+    },
+    "x_hardware_hbm_capacity_gb": {
+      "canonical_unit": "decimal GB/GPU",
+      "dtype": "float64"
+    },
+    "x_hardware_hbm_bandwidth_gbps": {
+      "canonical_unit": "decimal GB/s/GPU",
+      "dtype": "float64"
+    },
+    "x_hardware_precision_matched_peak_compute_tflops": {
+      "canonical_unit": "TFLOP/s/GPU",
+      "dtype": "float64"
+    },
+    "x_hardware_interconnect_bandwidth_gbps": {
+      "canonical_unit": "bidirectional decimal GB/s/GPU",
+      "dtype": "float64"
+    },
+    "x_model_benchmark_activated_params_billions": {
+      "canonical_unit": "billion parameters",
+      "dtype": "float64"
+    },
+    "x_p5_active_param_ratio": {
+      "canonical_unit": "dimensionless",
+      "dtype": "float64"
+    },
+    "x_p5_active_weight_bytes_total": {
+      "canonical_unit": "bytes",
+      "dtype": "float64"
+    },
+    "x_deployment_max_num_seqs": {
+      "canonical_unit": "count",
+      "dtype": "float64"
+    },
+    "x_deployment_tensor_parallel": {
+      "canonical_unit": "count",
+      "dtype": "float64"
+    },
+    "x_deployment_data_parallel": {
+      "canonical_unit": "count",
+      "dtype": "float64"
+    },
+    "x_deployment_expert_parallel": {
+      "canonical_unit": "count",
+      "dtype": "float64"
+    },
+    "x_p5_model_parallel_gpus_per_replica": {
+      "canonical_unit": "GPU/replica",
+      "dtype": "float64"
+    },
+    "x_p5_max_num_seqs_per_gpu": {
+      "canonical_unit": "sequences/GPU",
+      "dtype": "float64"
+    },
+    "x_p5_weight_bytes_per_model_parallel_gpu": {
+      "canonical_unit": "bytes/GPU",
+      "dtype": "float64"
+    },
+    "x_p5_active_weight_bytes_per_model_parallel_gpu": {
+      "canonical_unit": "bytes/GPU",
+      "dtype": "float64"
+    },
+    "x_p5_weight_hbm_ratio": {
+      "canonical_unit": "dimensionless",
+      "dtype": "float64"
+    },
+    "x_p5_active_weight_hbm_ratio": {
+      "canonical_unit": "dimensionless",
+      "dtype": "float64"
+    }
+  }
+}

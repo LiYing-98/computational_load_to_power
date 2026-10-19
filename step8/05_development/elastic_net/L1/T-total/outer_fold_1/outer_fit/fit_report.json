@@ -1,0 +1,65 @@
+{
+  "algorithm": "ElasticNet",
+  "candidate_id": "c07",
+  "hyperparameters": {
+    "l1_ratio": 0.95,
+    "alpha": 0.00033245979322709415
+  },
+  "outer_fold": 1,
+  "inner_fold": null,
+  "train_models": [
+    "Qwen/Qwen3-14B",
+    "Qwen/Qwen3-235B-A22B-Thinking-2507-FP8",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "Qwen/Qwen3-30B-A3B-Thinking-2507",
+    "Qwen/Qwen3-32B",
+    "Qwen/Qwen3-8B",
+    "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+    "Qwen/Qwen3-Coder-480B-A35B-Instruct-FP8",
+    "deepseek-ai/DeepSeek-V3.1",
+    "meta-llama/Llama-3.1-405B-Instruct",
+    "meta-llama/Llama-3.1-405B-Instruct-FP8",
+    "meta-llama/Llama-3.1-70B-Instruct",
+    "meta-llama/Llama-3.3-70B-Instruct",
+    "meta-llama/Llama-4-Scout-17B-16E-Instruct",
+    "nvidia/NVIDIA-Nemotron-Nano-12B-v2",
+    "openai/gpt-oss-20b"
+  ],
+  "validation_models": [
+    "Qwen/Qwen3-235B-A22B-Instruct-2507",
+    "Qwen/Qwen3-235B-A22B-Instruct-2507-FP8",
+    "Qwen/Qwen3-Coder-480B-A35B-Instruct",
+    "google/gemma-3-12b-it",
+    "meta-llama/Llama-3.1-8B-Instruct"
+  ],
+  "train_run_keys_sha256": "faf1347549c4219b8fd52d674e6cdf3661727f076c7246a0dfbd8dfb612b4de5",
+  "validation_run_keys_sha256": "a4f43c658c9ba9f3bd72f5dccaebc7ecb37f81dc449950190e852f14a29728a2",
+  "n_train_rows": 352,
+  "n_validation_rows": 97,
+  "n_train_models": 16,
+  "n_validation_models": 5,
+  "metrics": {
+    "n_rows": 97,
+    "n_models": 5,
+    "mae_total_w": 311.33830484941103,
+    "rmse_total_w": 483.3648210033898,
+    "r2_total": 0.935018934037068,
+    "mdape_pct": 9.389323724800539,
+    "smape_pct": 11.880983414800554,
+    "bias_total_w": -217.46372419554172,
+    "calibration_slope": 0.8786375084419626,
+    "calibration_intercept": 117.07648697839568,
+    "mae_model_equal_w": 368.6667213329646,
+    "mae_per_gpu_w": 73.83441267476177,
+    "rmse_per_gpu_w": 96.50186046317353,
+    "bias_per_gpu_w": -47.44739076064839,
+    "mae_per_gpu_model_equal_w": 85.13949145939952,
+    "negative_prediction_count": 0,
+    "undefined_reasons": {}
+  },
+  "preprocessing_fit_sha256": "1cd6f0f18ccceae9de2498259189b0ccd3dcc821878d655c8ee7ea763befd5ca",
+  "warnings": [
+    "ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.643e+06, tolerance: 1.305e+05"
+  ],
+  "failure": null
+}

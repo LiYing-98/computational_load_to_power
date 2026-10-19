@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\Agent\codex\算电协同\computational_load_to_power\step8\scripts\run_pipeline.py", line 185, in <module>
+    main()
+  File "D:\Agent\codex\算电协同\computational_load_to_power\step8\scripts\run_pipeline.py", line 181, in main
+    print(json.dumps(run(Context(root, root / 'step8'), args), indent=2), flush=True)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Agent\codex\算电协同\computational_load_to_power\step8\scripts\run_pipeline.py", line 151, in run
+    _update_state(ctx, args.stage, completed, pending, failures, new_fits)
+  File "D:\Agent\codex\算电协同\computational_load_to_power\step8\scripts\run_pipeline.py", line 82, in _update_state
+    state = json.loads(path.read_text())
+                       ^^^^^^^^^^^^^^^^
+  File "C:\Users\CPECC\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1028, in read_text
+    return f.read()
+           ^^^^^^^^
+UnicodeDecodeError: 'gbk' codec can't decode byte 0xae in position 443: illegal multibyte sequence

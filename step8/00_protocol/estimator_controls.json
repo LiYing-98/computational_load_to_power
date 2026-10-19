@@ -1,0 +1,64 @@
+{
+  "random_seed": 20261015,
+  "pool_sampling_seed_original": 20261013,
+  "backend_threads": 1,
+  "max_parallel_workers": 3,
+  "numeric_imputation": "training-fold median; keep_empty_features; missing indicators",
+  "numeric_allmissing": "fold-local0 plus missing indicator; canonical unknown never rewritten",
+  "categorical_imputation": "training-fold most-frequent; all-empty retained0 placeholder cast to string only inside preprocessing",
+  "onehot": "dense float64, handle_unknown=ignore, fitted only on training fold",
+  "Ridge": {
+    "solver": "svd"
+  },
+  "ElasticNet": {
+    "max_iter": 200000,
+    "tol": 0.0001,
+    "selection": "cyclic"
+  },
+  "RandomForest": {
+    "criterion": "absolute_error",
+    "n_jobs": 1
+  },
+  "ExtraTrees": {
+    "criterion": "absolute_error",
+    "n_jobs": 1
+  },
+  "HistGradientBoosting": {
+    "loss": "absolute_error",
+    "early_stopping": false
+  },
+  "XGBoost": {
+    "objective": "reg:absoluteerror",
+    "tree_method": "hist",
+    "n_jobs": 1
+  },
+  "CatBoost": {
+    "loss_function": "MAE",
+    "thread_count": 1,
+    "allow_writing_files": false,
+    "verbose": false,
+    "sklearn_adapter": "CatBoostCPU"
+  },
+  "selection_metric": "pooled row-weighted restored-total-W MAE",
+  "candidate_tie_order": [
+    "mae_total_w",
+    "rmse_total_w",
+    "mae_model_equal_w",
+    "abs_bias_total_w",
+    "candidate_id"
+  ],
+  "algorithm_target_tie_order": [
+    "mae_total_w",
+    "rmse_total_w",
+    "mae_model_equal_w",
+    "abs_bias_total_w",
+    "algorithm",
+    "target_strategy"
+  ],
+  "bootstrap": {
+    "replicates": 2000,
+    "seed": 20261015,
+    "cluster": "model_id",
+    "interval": "95pct percentile"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "algorithm": "RandomForest",
+  "candidate_id": "c07",
+  "hyperparameters": {
+    "n_estimators": 600,
+    "min_samples_split": 4,
+    "min_samples_leaf": 1,
+    "max_features": 0.6,
+    "max_depth": 16
+  },
+  "outer_fold": -1,
+  "inner_fold": 1,
+  "train_models": [
+    "Qwen/Qwen3-14B",
+    "Qwen/Qwen3-235B-A22B-Instruct-2507",
+    "Qwen/Qwen3-235B-A22B-Instruct-2507-FP8",
+    "Qwen/Qwen3-30B-A3B-Thinking-2507",
+    "Qwen/Qwen3-32B",
+    "Qwen/Qwen3-8B",
+    "Qwen/Qwen3-Coder-480B-A35B-Instruct-FP8",
+    "deepseek-ai/DeepSeek-V3.1",
+    "google/gemma-3-12b-it",
+    "openai/gpt-oss-20b"
+  ],
+  "validation_models": [
+    "Qwen/Qwen3-235B-A22B-Thinking-2507-FP8",
+    "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+    "Qwen/Qwen3-Coder-480B-A35B-Instruct",
+    "nvidia/NVIDIA-Nemotron-Nano-12B-v2"
+  ],
+  "train_run_keys_sha256": "4b586e8febaf38f58f0e8f29d430f338455105c8063e5dfc1bd4332c355466fb",
+  "validation_run_keys_sha256": "6dcf535189c3a46cd1690820e48f87841a0716e334472591c372e406cb62bd13",
+  "n_train_rows": 227,
+  "n_validation_rows": 114,
+  "n_train_models": 10,
+  "n_validation_models": 5,
+  "metrics": {
+    "n_rows": 114,
+    "n_models": 5,
+    "mae_total_w": 197.38122824165274,
+    "rmse_total_w": 318.10387095063953,
+    "r2_total": 0.9655206409688307,
+    "mdape_pct": 10.818124079344022,
+    "smape_pct": 14.616424754357718,
+    "bias_total_w": -17.622503976944504,
+    "calibration_slope": 0.9518550835933975,
+    "calibration_intercept": 61.57941732547397,
+    "mae_model_equal_w": 251.54654771320867,
+    "mae_per_gpu_w": 92.02587387359476,
+    "rmse_per_gpu_w": 123.72685799762121,
+    "bias_per_gpu_w": -13.044242658653793,
+    "mae_per_gpu_model_equal_w": 90.39360398935574,
+    "negative_prediction_count": 0,
+    "undefined_reasons": {}
+  },
+  "preprocessing_fit_sha256": "5ddcaf6817ba92ee823aa846e6d001f07727cac1ab79b3344613e70fe814e6ac",
+  "warnings": [],
+  "failure": null
+}
