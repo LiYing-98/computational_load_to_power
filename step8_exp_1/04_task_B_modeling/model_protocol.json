@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "design_evidence_development": {
+    "n_pairs": 1735,
+    "n_models": 21,
+    "n_curves": 387,
+    "n_flagged_curves": 16,
+    "observed_rho_min": 0.03013453809033496,
+    "observed_rho_max": 1.6583793349018323,
+    "k_min": 0.35007121509208433,
+    "k_max": 1.6632458413299025
+  },
+  "scientific_rationale": "Observed dispersion and possible folds of the mapping motivate one global curve, one contextual regression and one bounded-size tree ensemble. Compare on shared support.",
+  "candidates": {
+    "M0": "k=1",
+    "M1": {
+      "hinge_knots": [
+        0.1,
+        0.25,
+        0.5,
+        0.75,
+        0.9,
+        1.0
+      ],
+      "alpha": 1,
+      "intercept": true
+    },
+    "M2": {
+      "base": "M1 plus context terms and all context x basis interactions",
+      "context": [
+        "log2(C_ref)-7",
+        "log2(GPU count)",
+        "B200"
+      ],
+      "alpha": 1
+    },
+    "M3": {
+      "inputs": "frozen L1 plus rho",
+      "n_estimators": 128,
+      "min_samples_leaf": 6,
+      "max_features": 1.0,
+      "random_state": 20261201,
+      "n_jobs": 1,
+      "preprocessing": "training-fold median+missing indicators, categorical mode + one-hot, ignore unknown"
+    }
+  },
+  "fixed_parameters": true,
+  "parameter_search": null,
+  "model_versions": {
+    "sklearn": "1.7.2"
+  },
+  "support": "all eligible benchmark non-anchor pairs in normalized pair master; retain true ratios above one",
+  "score": "OOF weighted mean |k_pred-k|; ties to 1e-12 favor simpler method M0 -> M3",
+  "evaluation": "same inherited L1 outer folds by model_id; no within-fold tuning. Confirmatory once after selection; only M0, selected g, D1",
+  "weights": "1/(model count * groups per model * refs per group * nonanchors per reference) computed in each subset; mean 1 for fitting",
+  "reference": "Candidate_L1 frozen, Development same-fold OOF, historical Confirmatory frozen predictions",
+  "diagnostics": "D1 uses known target cap, oracle uses true reference P. Report separately.",
+  "support_output": {
+    "config_keys": [
+      "x_hardware_gpu_model",
+      "x_hardware_num_gpus",
+      "x_deployment_max_num_seqs",
+      "x_deployment_tensor_parallel",
+      "x_deployment_data_parallel",
+      "x_deployment_expert_parallel",
+      "x_model_benchmark_weight_precision",
+      "diag_architecture_class"
+    ],
+    "reference_envelope": "all Development L1 numeric min/max; observed categorical and topology key",
+    "rho": "Development same configuration min..max, nearest non-anchor within 0.05",
+    "ambiguity": "any development near-neighbour (within 0.05) on curve with |delta rho|<=.02 and |delta k|>=.05. Diagnostic risk only."
+  },
+  "formal_columns": [
+    "x_hardware_gpu_model",
+    "diag_architecture_class",
+    "x_model_benchmark_weight_precision",
+    "x_hardware_num_gpus",
+    "x_model_benchmark_total_params_billions",
+    "x_p5_precision_bits",
+    "x_p5_weight_bytes_total",
+    "x_hardware_rated_power_w",
+    "x_hardware_aggregate_rated_power_w",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_model_benchmark_activated_params_billions",
+    "x_p5_active_param_ratio",
+    "x_p5_active_weight_bytes_total",
+    "x_deployment_max_num_seqs",
+    "x_deployment_tensor_parallel",
+    "x_deployment_data_parallel",
+    "x_deployment_expert_parallel",
+    "x_p5_model_parallel_gpus_per_replica",
+    "x_p5_max_num_seqs_per_gpu",
+    "x_p5_weight_bytes_per_model_parallel_gpu",
+    "x_p5_active_weight_bytes_per_model_parallel_gpu",
+    "x_p5_weight_hbm_ratio",
+    "x_p5_active_weight_hbm_ratio",
+    "rho_request"
+  ],
+  "source_hashes": {
+    "normalized_pair_master.parquet": "eeb7847512ac420c98e94ca830925e1f7eb68869f4344c0e8848beb991ad2b3e",
+    "stable_run_master.parquet": "3a183c1bdd7fd0115abe2a9602fe3d9cbfb07eea627a8242619c74c12d241615"
+  },
+  "implementation_hashes": {
+    "modeling.py": "864135eef159666da5b66d17ad35e194de3feaf4c6c704e676330fd1633e77d5",
+    "load_model.py": "2c3c48b25b07f97c9e1d1d4dd91ca2f7cf0dc2b8814c75ac4ba83e8463e7eb52",
+    "predict_power.py": "52ce92b0040153ef996b20d1eee8bb0b1599188c2770f16cc0d1e8fe1f1fe8b2"
+  },
+  "frozen_at_utc": "2026-12-01T13:16:15.644426+00:00"
+}
