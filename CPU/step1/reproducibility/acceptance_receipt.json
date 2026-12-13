@@ -1,0 +1,143 @@
+{
+  "status": "completed",
+  "scientific_conclusion": "proxy_evidence_only",
+  "scientific_verdict": {
+    "status": "proxy_evidence_only",
+    "verified_cpu_status": "unresolved",
+    "n_verified": 0,
+    "n_stable_proxy": 274,
+    "n_nonstable_proxy": 99,
+    "n_missing": 321,
+    "support": "ML.ENERGY V3 H100, official stable window, integer indices 0+2",
+    "reference": "M4a",
+    "selection": "frozen development OOF",
+    "hypotheses": {
+      "A": "global constant useful comparator; count-specific level materially better on observed data",
+      "B": "unsupported",
+      "C": "improved vs M0; hinge advantage not replicated on historical holdout",
+      "C-H": "configuration baseline supported as proxy only; no repeatable measured-G increment",
+      "D": "investigate two-GPU errors after measurement validation; need for independent model undecided",
+      "E": "identity unresolved; no new platform, 4-GPU historical holdout missing"
+    },
+    "development_mae_W": 9.479549223823055,
+    "historical_mae_W": 10.015958872679692,
+    "historical_delta_mean": 0.006827187463981572,
+    "historical_delta_p95": 0.023928046748362266,
+    "engineering_approval": false,
+    "verified_mapping_supported": false,
+    "verified_mapping_assessed": false,
+    "next_evidence": [
+      "host-linked powercap identity and coverage",
+      "repeat independent hosts, especially 2 and 4 GPU",
+      "independent synced node power before node attribution"
+    ]
+  },
+  "tasks": {
+    "T0": "completed",
+    "T1": "completed",
+    "T2": "proxy_only",
+    "T3": "proxy_only",
+    "T4": "proxy_only",
+    "T5": "completed",
+    "T6": "completed"
+  },
+  "branches": {
+    "V": {
+      "status": "blocked",
+      "n": 0,
+      "reason": "physical names, topology, full coverage and overlap unresolved"
+    },
+    "P": {
+      "status": "proxy_only",
+      "stable": 274,
+      "nonstable_descriptive": 99,
+      "models": 22,
+      "groups": 36
+    },
+    "B200": {
+      "status": "data_insufficient",
+      "missing_cpu_dram": 321
+    },
+    "holdout_4_gpu": "not_applicable",
+    "historical_confirmatory": "previously inspected; 56 runs, 5 models; no 4 GPU or FIM",
+    "node_and_facility": "not_applicable",
+    "gpu_predictor": "not_used",
+    "engineering_approval": false
+  },
+  "tests": {
+    "status": "completed",
+    "passed": 22,
+    "log": "test_log.txt"
+  },
+  "history": {
+    "matches": {
+      "head": true,
+      "status": true,
+      "tree": true,
+      "sources": true
+    },
+    "head": "fff442288570957431b7394fbb74d5a543d927fd",
+    "snapshots": [
+      "2026-12-13T22:20:50.838986+08:00",
+      "2026-12-13T22:52:34.902285+08:00"
+    ],
+    "historical_files": 180634,
+    "source_fingerprints": 752,
+    "preexisting_status_entries": 106165,
+    "new_stage_only": "CPU_step1/",
+    "exclusions": [
+      ".git",
+      ".venv",
+      "__pycache__",
+      "node_modules"
+    ]
+  },
+  "raw_record_checks": "independent_review.json",
+  "window_checks": 1388,
+  "mapping": {
+    "status": "proxy_only",
+    "model_id_isolation": true,
+    "folds": 5,
+    "candidates": 6,
+    "dev_runs": 218,
+    "holdout_runs": 56,
+    "holdout_labels_in_frozen_prediction": false,
+    "lock_before_scoring": true,
+    "all_predictions_rechecked": 1644,
+    "full_and_strict_error_rows": 72,
+    "threshold_rows": 144
+  },
+  "replay": {
+    "receipt": "replay_receipt.json",
+    "byte_identical": 67,
+    "views_rebuilt": true
+  },
+  "deliverables": {
+    "xlsx": 4,
+    "sheets": 31,
+    "verified_cells": 361999,
+    "png_svg_pairs": {
+      "figures": 35,
+      "figures/development": 3
+    },
+    "notebook_html_pairs": [
+      {
+        "name": "01_measurement_and_contribution",
+        "executed_cells": 9,
+        "embedded_png": 4,
+        "html_bytes": 1281226,
+        "errors": 0
+      },
+      {
+        "name": "02_association_and_mapping",
+        "executed_cells": 12,
+        "embedded_png": 8,
+        "html_bytes": 4133477,
+        "errors": 0
+      }
+    ],
+    "markdown_links": 290
+  },
+  "correction": "reports/correction_notes/supplemental_reason.md",
+  "utc": "2026-12-13T14:57:03.586989+00:00"
+}

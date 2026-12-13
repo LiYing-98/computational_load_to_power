@@ -1,0 +1,38 @@
+{
+  "label_status": "proxy_only",
+  "measurement_domain": "Zeus top-level integer zones 0+2, same official steady window, physical identity unresolved",
+  "target_W": "P_proxy_W",
+  "platform": "ML.ENERGY-V3-H100-recorded-cohort",
+  "G": "P_GPU_W, measured aggregate steady W",
+  "N": "num_gpus",
+  "only_H": "N",
+  "design_inputs": {
+    "M0": [],
+    "M1": [
+      "P_GPU_W"
+    ],
+    "M2": [
+      "P_GPU_W"
+    ],
+    "M3": [
+      "P_GPU_W"
+    ],
+    "M4a": [
+      "num_gpus"
+    ],
+    "M4b": [
+      "num_gpus",
+      "P_GPU_W"
+    ]
+  },
+  "support_checks_only": [
+    "gpu_model",
+    "platform",
+    "steady",
+    "P_GPU_W",
+    "num_gpus"
+  ],
+  "non_features": "All other columns, including identifiers, outcomes and post-run telemetry.",
+  "GPU_predictors": "forbidden",
+  "steady_target": "(E_zone0_J + E_zone2_J) / steady_seconds"
+}

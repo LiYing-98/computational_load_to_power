@@ -1,0 +1,42 @@
+{
+  "label_status": "proxy_only",
+  "measurement_domain": "Zeus top-level integer zones 0+2, same official steady window, physical identity unresolved",
+  "design": "Step 8 full-domain model_id isolation, projected five folds. No inner search or refits on holdout.",
+  "rationale": "Task C shows substantial between-group heterogeneity. Keep only predeclared N as H. Fold 0 has one training model for 2 GPUs, flag this support and avoid separate slopes. The historical holdout has no 4-GPU rows and cannot evaluate that stratum.",
+  "cohort": "all eligible_proxy H100 stable rows; keep every repeated run; no imputation",
+  "training": "equal model weight; formulas and solver in 04_mapping_modeling/candidate_registry.json",
+  "selection": "retain all six fixed contrasts, M0 simplicity reference, lowest model-weighted full OOF MAE at full coverage as empirical comparator (registry order breaks ties); inspect bias, tails, paired intervals, coverage and GPU strata before lock. No acceptance threshold or holdout ranking.",
+  "support": "common H100 cohort, known count, measured G>0, steady. Primary includes flagged within-count G extrapolations. Strict sensitivity restricts to shared training-count G range, inclusive. Unknown settings unsupported, no fallback or clipping. Same fitting cohort for every form.",
+  "metrics": "equal model primary, equal run and equal scan. e=prediction-target. Weighted MAE, RMSE, bias, R2 about weighted mean, MAPE and MdAPE (target>0, flag <1W), P90/P95/max |e|. Quantiles use left inverse weighted empirical CDF. delta=abs(e)/(target+G). Fractions, not percent.",
+  "thresholds": [
+    0.01,
+    0.02,
+    0.03,
+    0.05
+  ],
+  "paired_differences": "candidate minus reference, same-run absolute errors",
+  "bootstrap": {
+    "seed": 20261213,
+    "draws": 2000,
+    "min_models": 8,
+    "unit": "model_id",
+    "interval": "2.5/97.5 percentiles, paired fixed predictions, full cluster retained"
+  },
+  "slices": "C <=16, <=64, <=256, >256; development run quartiles for G, proxy, proxy/G, proxy share. Failure examples per split and candidate: max |e|, max delta, worst |e| above each Q3.",
+  "sha256_relative_to_repo": {
+    "CPU_step1/01_data/paired_run_master.parquet": "83f3407bfa2ac0265aaac639d1fc0d2b9d6fef36da4409427203683bba0fc0b5",
+    "CPU_step1/01_data/measurement_gate.json": "d4ee0f659beb6bbd674fa7b8179aa5617c2e255c2c68730b627a6c43abfd8d8c",
+    "CPU_step1/scripts/mapping.py": "c0be8c0f637e1c614072ba9c4e2637fff3e3b1d870f722bd343f9b37f35041fa",
+    "CPU_step1/04_mapping_modeling/feature_contract.json": "d552ece3a47076fc9310adfab096a9cf3bcbef73e83d0f37f400d975ad782132",
+    "CPU_step1/04_mapping_modeling/candidate_registry.json": "695a3ee3ffd6a518446ee5c502f60f5442286f3db061b70fe97df30ed2225e39",
+    "CPU_step1/04_mapping_modeling/splits/fold_membership.csv": "269466da1628d731e94a27d2eb9a412ecbedfde4c86efaf13549e1ad80aef18d",
+    "CPU_step1/04_mapping_modeling/splits/fold_summary.csv": "1e0ab67f9629ab988facf9c1a89b3a2d46d2ff288eaf39a52db0f725f55bd7f9",
+    "CPU_step1/04_mapping_modeling/splits/model_splits.csv": "feda33fb446827b933484d1c424bcb10c35841cccb1e3c15cf375197d324c202",
+    "CPU_step1/04_mapping_modeling/splits/run_splits.csv": "43a823fabdc94393fae63ad88845e7895f9ff132481ef88a959c51efc2b3098b",
+    "step8/03_splits/development_confirmatory_split.csv": "c6461e46f44a0c4c0ee7ad0b8646eda70304270ec803436c1f8fb7dbe5d1fc16",
+    "step8/03_splits/outer_folds/D_e8e47a4514f6fc30.csv": "b64307f73540647805e5f2e7de70ba6c98cad5a0c9d144726745ba9fbf862066",
+    "step8/03_splits/development_models.json": "472249b59e5ec93783c19e23b60881054c7fc9b22df143a9bd214e3ba8fc5e95",
+    "step8/03_splits/confirmatory_models.json": "6d2bd3f943980df085e48dcbbabd35b8c53d94393df3647bd7665f1334044bca"
+  },
+  "frozen_utc": "2026-12-13T14:31:00.687910+00:00"
+}

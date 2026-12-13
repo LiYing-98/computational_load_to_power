@@ -1,0 +1,33 @@
+﻿label_status,field,unit,definition_zh
+proxy_only,"cohort, split",类别,稳定合规样本为主。all 是汇总，development 与 confirmatory 为互斥子集。非稳定与全程窗口单列。
+proxy_only,label_status,类别,proxy_only 仅指同一窗口顶层 zone 0 与 2 之和，整机和完整 CPU 边界均未确认。
+proxy_only,P_proxy_W,W,(E_zone0+E_zone2)/T。无 zone 1、无单列 DRAM 加和。
+proxy_only,P_GPU_W,W,同次运行同一窗口内所有已配对 GPU 的总能量除以时长。
+proxy_only,per_gpu_W,W,P_GPU_W/num_gpus，归一化聚合量。
+proxy_only,proxy_to_gpu,小数,逐运行代理功率/GPU 总功率，可超过 1。
+proxy_only,proxy_share,小数,逐运行代理功率/(代理功率+GPU 总功率)，不代表整机占比。
+proxy_only,"Q, Q_tok",估计请求/s，输出 token/s,Q=Q_tok/全程实际平均每请求输出长度，不能视作实测外部到达率。
+proxy_only,"max_num_seqs, n_C",条，个,C 为并发上限，n_C 为不同 C 数。
+proxy_only,"n_runs, n_models, n_scan_groups",个,原始运行数、不同具体模型数及扫描组数。
+proxy_only,"n_valid, coverage",个，小数,分布用有限观测数及占比。相关表为参与运算的完整点数及其在输入向量中的占比，between 每组一个点。
+proxy_only,"n_complete_runs, run_coverage",个，小数,关联分析原始有效运行数及占候选运行之比。
+proxy_only,weighting,类别,run_equal 逐运行等权。model_equal 先使模型等权，再在各模型内逐运行等权。
+proxy_only,"mean, sd, cv",同指标，同指标，小数,归一化权重 w 下的均值、样本标准差（方差分母 1−Σw²）及标准差/正均值。
+proxy_only,"min, p10, p25, median, p75, p90, max, iqr",同指标,两端、10/25/50/75/90 分位与四分位距。逐运行线性插值，模型等权取累计质量首次达标的值。
+proxy_only,sparse,布尔,模型少于 8 或运行少于 3 时标注，仅供描述。
+proxy_only,"within_ss, between_ss, total_ss",同指标平方,组内离均差平方和、按组运行数加权的组均值离差平方和及二者之和。
+proxy_only,"mean_abs_deviation, p90_abs_deviation",同指标,相对当前切片逐运行中位数的绝对偏差均值与 P90，仅作描述。
+proxy_only,mean_proxy_sum_error_fraction,小数,|代理功率−本切片中位数|/(代理功率+GPU 实测总功率) 的逐运行均值。
+proxy_only,"*_range_W, *_relative_range",W，小数,跨运行极差及其除以正中位数。*_iqr_W 为四分位距，*_cv 为跨运行变异系数。
+proxy_only,*_endpoint_delta_W,W,最高 C 下中位功率减最低 C 下中位功率。同 C 重复运行均保留。
+proxy_only,direction,类别,按 C 内中位数判别，same 同向，opposite 反向，mixed 有往复或端点不明，near_constant 至少一轴变化小。
+proxy_only,tier,类别,主要组 ≥4 种 C，探索组 3 种 C，且 GPU 跨度不低于 1 W 与中位数 1% 的较大值。其余仅列差值或水平。
+proxy_only,level,类别,global 全部，matched_pooled 主要组原始点，between 主要组均值等权，within 主要组按运行等权减组均值。
+proxy_only,"pearson, spearman",无量纲,线性相关及平均秩相关。组均值若不足 3 个，或跨度不足，给出空值及原因。
+proxy_only,"slope, intercept_W",W/自变量单位，W,描述性最小二乘直线斜率、截距。仅以观察范围为准，不解释待机基载。
+proxy_only,"ols_mae_W, ols_rmse_W",W,上述直线在相同描述样本内的平均绝对残差与均方根残差。
+proxy_only,"origin_slope, origin_mae_W",W/W，W,以未中心化 GPU 功率为输入的过原点最小二乘斜率及样本内平均绝对残差。
+proxy_only,reason,代码,ok 可计算。singleton_sd_na 单观测。insufficient_* 跨度不足。fewer_than_three_complete_points 完整点不足。
+proxy_only,scenario,类别,as_observed 主分析，C_medians 同 C 各功率取中位数，fixed_repeats 组内按重复次数细分，include_exploratory 纳入 3 点组。
+proxy_only,"n_source_runs, n_points, n_units",个,进入相应对照的原始运行数、分析点数及分析单元数。后者可为扫描组与重复策略的组合。
+proxy_only,"p025, p975",同指标,"具体模型整簇配对重抽 2,000 次的描述性 95% 百分位区间。模型少于 8 或有效比例低于 95% 时留空。"

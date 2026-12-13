@@ -1,0 +1,12 @@
+﻿evidence_id,domain,scope,source,lines,version,evidence,decision,limit
+E01,GPU/CPU/DRAM,all,step2/data/official_source/benchmark.py,"820,864–865,910–929,1000–1006",c1d6557fbf7c7c495749b0fcf649f71774eabde9,同一 ZeusMonitor，steady_state 与 entire_benchmark 各自 asdict，绝对时间在 timeline。,verified,仅同一逻辑窗口，sync_execution=False。
+E02,GPU/host,all,step2/data/official_source/benchmark.py,"1176–1190,1234–1260,1273–1287",c1d6557fbf7c7c495749b0fcf649f71774eabde9,按 CUDA_VISIBLE_DEVICES 核对数量、传同一列表启动本机 vLLM，使用回环地址。,verified,按程序和逐行可见设备核对，缺少设备序列号、主机身份与独占证据。
+E03,CPU/GPU indices,all,step2/data/zeus-0.13.1/zeus/monitor/energy.py,"189–219,285–310,367–389,425–430",0.13.1,默认 range(len(...))；读数逐域进行，mJ 除 1000 后求差，Measurement.time 为秒。,verified,权限不足或初始化失败可为空，逐运行实际版本未知。
+E04,zone 0,H100,step2/data/zeus-0.13.1/zeus/device/cpu/rapl.py,"186–189,241–260,353–376",0.13.1,排序顶层路径后建立对象列表；zone 0 对应的测量也有 dram 子区记录。,proxy_only,无该主机顶层 name、目录快照和 socket 对照。
+E05,zone 2,H100,step2/data/zeus-0.13.1/zeus/device/cpu/rapl.py,"186–189,241–260,353–376",0.13.1,索引 2 的顶层读数独立有值，DRAM 同索引可见。程序按子区名 dram 识别。,proxy_only,同索引存在子区无法证明顶层物理覆盖或与 0 非重叠。
+E06,zone 1,H100,step3/reports/rapl_zone_identity_check.md,1–21,Step 3,无直接 RAPL 域名证据。当前逐行复查仍无索引 1 的 DRAM 值。,unresolved,量级异常仅作诊断，不能命名为 psys 或交流输入。
+E07,CPU/DRAM devices,all,step2/analysis/result_metadata_manifest.json,records[*].local_path → JSON line 1,fea6cb99d037d11f86f9c45a6991b9e5764f4529,核实两个 Measurement 的键集、单位来源、数值、文件哈希与设备数；B200 两域为空。,verified,采集日与 GPU 型号混杂，无法确定缺失原因。
+E08,DRAM 0/2,H100,step2/data/zeus-0.13.1/zeus/device/cpu/rapl.py,"241–260,309–329",0.13.1,dram 读取或 zeusd 对应字段，在账本单独保存。,unresolved,物理覆盖与 package 重叠关系未知，不另加。
+E09,energy counters,H100,step2/data/zeus-0.13.1/zeus/device/cpu/rapl.py,"109–126,206–222,310–329",0.13.1,直接路径轮询计数器回绕并补偿，µJ 转 mJ；守护进程路径另取 µJ。,verified,实际后端、漏计与回绕日志不可见。
+E10,P_GPU/Q,all,00_protocol/runs.py.txt,"308–402,458–490,555–560",aaf4d45b8289d96c56c0fb1ebf86dd4d57fac66c,重算 GPU 聚合能量/秒和估计请求速率，按公布稳定资格分组。,verified,Q 的输出长度是全程平均，未测外部到达率。
+E11,host/runtime,all,step2/data/official_source/uv.lock,4082–4083,benchmark lock,锁文件给出 Zeus 0.13.1。原始轻量头无 hostname、拓扑、RAPL name、逐次版本或独立节点功率。,unresolved,需采集时的主机和进程清单。

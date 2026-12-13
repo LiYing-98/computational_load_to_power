@@ -1,0 +1,41 @@
+{
+  "label_status": "proxy_only",
+  "measurement_domain": "Zeus top-level integer zones 0+2, same official steady window, physical identity unresolved",
+  "K": "distinct counts in training only",
+  "loss": "sum(abs(error_i)*w_i)",
+  "weights": "1/(number of training model IDs * runs of this training model)",
+  "solver": "scipy.optimize.linprog(method='highs') with residual epigraph, G scaled to kW internally",
+  "median": "smallest value reaching 50% cumulative weight",
+  "candidates": {
+    "M0": {
+      "formula": "b",
+      "coefficients": "1",
+      "fitting": "weighted lower median"
+    },
+    "M1": {
+      "formula": "a*G, a>=0",
+      "coefficients": "1",
+      "fitting": "L1 LP"
+    },
+    "M2": {
+      "formula": "b+a*G",
+      "coefficients": "2",
+      "fitting": "L1 LP"
+    },
+    "M3": {
+      "formula": "b+a*G+d*max(G-k,0)",
+      "coefficients": "3, plus fold-trained k=weighted lower median(G)",
+      "fitting": "L1 LP"
+    },
+    "M4a": {
+      "formula": "b[N]",
+      "coefficients": "K",
+      "fitting": "weighted lower median within N using original training weights"
+    },
+    "M4b": {
+      "formula": "b[N]+a*G",
+      "coefficients": "K+1",
+      "fitting": "L1 LP with shared slope"
+    }
+  }
+}

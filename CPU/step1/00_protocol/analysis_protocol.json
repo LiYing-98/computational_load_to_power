@@ -1,0 +1,102 @@
+{
+  "protocol": "CPU_step1 B/C v1.0",
+  "stage": "Rules fixed before inspecting paired outcomes. Registration only. Requires the local measurement gate before use.",
+  "claim": "proxy_only, zone 0+2. Cross-run variation of window averages, not instantaneous stability or verified CPU. No whole-node inference.",
+  "inputs": "01_data/paired_run_master.parquet, one unique run_key and run_id per record. No predictor outputs.",
+  "phase": {
+    "development": "Read only split=development and eligible_proxy=true via predicate, fit cutpoints and write separate development/ tables and figure.",
+    "full": "After D candidate lock and historical scoring only. Reuse frozen bins. Separate stable all, development and historical confirmatory. No feedback.",
+    "supplemental": "Separate nonstable supplemental_proxy by source reason, entire-run pairs by stability if measured. No selection."
+  },
+  "metrics": {
+    "P_proxy_W": "(E0+E2)/T",
+    "P_GPU_W": "GPU aggregate E/T",
+    "proxy_to_gpu": "P_proxy_W / P_GPU_W, unbounded above",
+    "proxy_share": "P_proxy_W / (P_proxy_W + P_GPU_W), not node share",
+    "per_gpu_W": "P_GPU_W / num_gpus, not independent devices"
+  },
+  "support": "Reject inconsistent identities, split leakage, nonpositive GPU/num_gpus, negative proxy or invalid ratio. Preserve repeats. Non-finite auxiliary fields use unknown group and are counted as missing for associations.",
+  "grouping": {
+    "categorical": [
+      "num_gpus",
+      "model_id",
+      "task",
+      "architecture",
+      "weight_precision",
+      "max_num_seqs",
+      "tensor_parallel",
+      "data_parallel",
+      "expert_parallel",
+      "parallel_mode",
+      "num_request_repeats",
+      "comparison_quality",
+      "gpu_model"
+    ],
+    "fixed_upper_bounds": {
+      "C_band": [
+        16,
+        64,
+        256
+      ],
+      "total_params_billions": [
+        3,
+        10,
+        30,
+        70,
+        150
+      ],
+      "activated_params_billions": [
+        3,
+        10,
+        30,
+        70,
+        150
+      ]
+    },
+    "development_quantiles": [
+      "P_GPU_W",
+      "P_proxy_W",
+      "proxy_to_gpu",
+      "Q",
+      "Q_tok"
+    ],
+    "cuts": "Finite eligible development rows, linear p25/p50/p75, drop duplicate cutpoints. (a,b] right closed, open tails, retain missing as unknown. Empty bins indicated by cuts and no observed rows. CPU platform unknown unless directly verified."
+  },
+  "distribution": {
+    "weights": "Run equal and within each stratum model equal, w_i=1/(n_models*n_i_in_model) for each valid observation. Normalized weighted sample SD denominator 1-sum(w²). CV=SD/mean for positive mean. Run quantiles linear type 7. Model-equal quantiles use inverse weighted empirical CDF (left-continuous). Ratios at run level only.",
+    "dispersion": "Unweighted within-group range / positive median, sample CV, IQR. Sum of squared deviations about grand mean decomposed by scan group into within and between. Absolute deviations from pooled run median descriptive only, no prediction.",
+    "sparse": "Flag subgroups with <8 models or <3 runs. No unadjusted significance claims."
+  },
+  "group": {
+    "identity": "Unmodified upstream scan_group_id. Include all eligible stable runs, including repeat changes. Preserve diagnostics on incomplete effective settings. Order by C, num_request_repeats, run_id.",
+    "primary_min_C": 4,
+    "exploratory_min_C": 3,
+    "min_span_fraction": 0.01,
+    "min_W": 1,
+    "identification": "GPU span >= max(1 W, 1% abs median) qualifies scan. Pair-specific slope and correlation additionally require >=3 complete points, >=3 distinct C for scan analysis and variation on both axes. Same near-constant rule for W variables and 1% abs median plus epsilon for throughput. Constant values always NA. Centered spans use raw median scale. This is a descriptive stability precaution, not instrument accuracy.",
+    "tier": "primary or exploratory by unique C and GPU span only to avoid response selection. 2 distinct C: report only endpoint median differences and spread. 1: no direction. No per-group correlation/slope for these or insufficient GPU span.",
+    "direction": "Median point per C for direction only. Differences with magnitude below the span threshold are small. If total span is small: near_constant. If both substantial rises and falls: mixed. Otherwise use endpoint sign, mixed if unresolved. Pair class from the two directions. Not a causal response.",
+    "means": "Center each eligible run by arithmetic scan means, even with repeat C. Main comparison: same primary scans including flat proxy, pooled by run, within by run, between by equal scan. Also by num_gpus and task. Group-mean correlation needs >=3 scans. No centered predictor enters D.",
+    "sensitivity": "Repeat after replacing same C by component medians, and after splitting scans by num_request_repeats, reapplying eligibility. Include primary+exploratory pooled sensitivity. Keep counts and group origins. No manufactured runs."
+  },
+  "association": {
+    "predictors": [
+      "P_GPU_W",
+      "per_gpu_W",
+      "Q",
+      "Q_tok"
+    ],
+    "methods": "Pearson, Spearman (average ties), descriptive unweighted OLS affine slope with intercept, in-sample residual MAE/RMSE, plus through-origin fit on positive physical GPU axis only. No causal inference. Distinguish estimates of Q from arrivals. Incomplete auxiliary pair data: use common finite points, expose counts.",
+    "bootstrap": {
+      "min_models": 8,
+      "seed": 20261213,
+      "replicates": 2000,
+      "interval": [
+        0.025,
+        0.975
+      ],
+      "min_valid_fraction": 0.95,
+      "targets": "Run median, mean proxy and contributions, primary pooled/between/within and global GPU-proxy Pearson and slope, paired within-minus-between Pearson by same model draw. Percentiles of finite estimates. Keep complete model_id clusters with all scans and runs, multiplicity retained. Conditional descriptive uncertainty only."
+    }
+  }
+}

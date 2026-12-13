@@ -1,0 +1,31 @@
+{
+  "branch": "proxy_only only if local measurement, same ID, same window and visible device cardinality match",
+  "label": "P_proxy_W = (steady_zone0_J + steady_zone2_J) / steady_duration_s",
+  "gpu": "P_GPU_W = sum(steady_state_measurement.gpu_energy.values()) / steady_state_measurement.time",
+  "coordinate": "P_GPU_W / num_gpus is an aggregate normalization only",
+  "proxy_to_gpu": "P_proxy_W / P_GPU_W",
+  "proxy_share": "P_proxy_W / (P_proxy_W + P_GPU_W)",
+  "independent_windows": [
+    "steady_state_measurement",
+    "entire_benchmark_measurement"
+  ],
+  "units": {
+    "energy": "J",
+    "duration": "s",
+    "power": "W",
+    "ratios": "fraction"
+  },
+  "tolerance_power_W": {
+    "rtol": 1e-08,
+    "atol": 1e-06
+  },
+  "timestamps": "timeline excluded at source. Absolute start/end unobserved; use separate Measurement.time.",
+  "failure_policy": "fail closed on fingerprint/identity drift; keep absent channels null. Nonfinite/negative energy or nonpositive duration invalid. Zero is recorded, zero GPU denominator unsupported.",
+  "verified_criterion": "host-linked topology, domain names, full coverage & no overlap; none in frozen evidence",
+  "restrictions": [
+    "no zone 1 in proxy",
+    "no addition of DRAM",
+    "no host total or idle estimates",
+    "no GPU predictions"
+  ]
+}

@@ -1,0 +1,123 @@
+﻿field,dtype,unit,n_observed,source,definition
+run_id,str,,694,derived / audit.py,SHA-256(run_key) 前16位，已核无碰撞
+paper_row_id,str,,565,step8/03_splits,paper row id
+run_key,str,,694,step8_exp_1/01_data/run_master.parquet,上游十字段组合身份，含请求重复次数
+split,str,,694,step8/03_splits,历史归属，非稳定单列
+scan_group_id,str,,694,step8_exp_1/01_data/run_master.parquet,scan group id
+raw_row_index_0based,int64,,694,derived / audit.py,原始 1138 行表中的零基位置，仅供追溯
+task,str,,694,step1/data/runs/llm.parquet,task
+model_id,str,,694,step1/data/runs/llm.parquet,model id
+gpu_model,str,,694,step1/data/runs/llm.parquet,gpu model
+num_gpus,int64,,694,step1/data/runs/llm.parquet,num gpus
+max_num_seqs,int64,,694,step1/data/runs/llm.parquet,并发上限 C
+tensor_parallel,int64,,694,step1/data/runs/llm.parquet,tensor parallel
+expert_parallel,int64,,694,step1/data/runs/llm.parquet,expert parallel
+data_parallel,int64,,694,step1/data/runs/llm.parquet,data parallel
+seed,int64,,694,step1/data/runs/llm.parquet,seed
+num_request_repeats,int64,,694,step1/data/runs/llm.parquet,基准请求集重复次数
+nickname,str,,694,step1/data/runs/llm.parquet,nickname
+architecture,str,,694,step1/data/runs/llm.parquet,architecture
+weight_precision,str,,694,step1/data/runs/llm.parquet,weight precision
+total_params_billions,float64,,694,step1/data/runs/llm.parquet,total params billions
+activated_params_billions,float64,,694,step1/data/runs/llm.parquet,activated params billions
+is_stable,bool,,694,step1/data/runs/llm.parquet,is stable
+unstable_reason,str,,694,step1/data/runs/llm.parquet,unstable reason
+results_path,str,,694,step1/data/runs/llm.parquet,results path
+diag_model_family,str,,694,derived / audit.py,diag model family
+comparison_quality,str,,694,step8_exp_1/01_data/run_master.parquet,仅已记录字段可比，运行时生效设置不完整
+quality_reason,str,,694,derived / audit.py,quality reason
+same_C_raw_records,int64,,694,derived / audit.py,same C raw records
+same_C_stable_records,int64,,694,derived / audit.py,same C stable records
+within_group_C_order,int64,,694,derived / audit.py,within group C order
+Q,float64,req/s,694,step8_exp_1/01_data/run_master.parquet,稳态输出 token/s 除全程平均输出长度，估计 req/s
+Q_tok,float64,token/s,694,step8_exp_1/01_data/run_master.parquet,稳态输出 token/s
+metadata_path,str,,694,step8_exp_1/01_data/run_master.parquet,metadata path
+metadata_sha256,str,,694,step8_exp_1/01_data/run_master.parquet,metadata sha256
+dataset_revision,str,,694,derived / audit.py,dataset revision
+model_partition,str,,694,step8/03_splits,具体模型历史分区，含非稳定记录
+fold,Int64,,449,step8/03_splits,原全域开发外折投影，其他留空
+date,str,,694,step2/data/result_metadata/<sha>.json → Measurement,运行元数据日期原值，非测量窗口时间戳
+request_rate,str,,694,derived / audit.py,request rate
+num_prompts,int64,,694,step2/data/result_metadata/<sha>.json → Measurement,num prompts
+steady_duration_s,float64,s,694,step2/data/result_metadata/<sha>.json → Measurement,稳态窗口 · duration_s
+steady_start_unix_s,float64,s,0,step2/data/result_metadata/<sha>.json → Measurement,稳态窗口 · start_unix_s 轻量头未保留，缺失
+steady_end_unix_s,float64,s,0,step2/data/result_metadata/<sha>.json → Measurement,稳态窗口 · end_unix_s 轻量头未保留，缺失
+steady_gpu_energy_by_index_J,str,J,694,step2/data/result_metadata/<sha>.json → Measurement,稳态窗口 · gpu_energy_by_index_J
+steady_gpu_J,float64,J,694,step2/data/result_metadata/<sha>.json → Measurement,稳态窗口 · gpu_J
+P_GPU_W,float64,W,694,step2/data/result_metadata/<sha>.json → Measurement,可见 GPU 稳态能量合计除时长
+steady_gpu_valid,bool,,694,step2/data/result_metadata/<sha>.json → Measurement,稳态窗口 · gpu_valid
+steady_cpu_keys,str,,373,step2/data/result_metadata/<sha>.json → Measurement,稳态窗口 · cpu_keys
+steady_dram_keys,str,,373,step2/data/result_metadata/<sha>.json → Measurement,稳态窗口 · dram_keys 仅原域诊断
+steady_paired,bool,,694,step2/data/result_metadata/<sha>.json → Measurement,稳态窗口 · paired
+steady_zero_energy_channels,object,,0,step2/data/result_metadata/<sha>.json → Measurement,稳态窗口 · zero_energy_channels
+steady_zone0_J,float64,J,373,step2/data/result_metadata/<sha>.json → Measurement,稳态窗口 · zone0_J 仅原域诊断
+steady_zone0_W,float64,W,373,step2/data/result_metadata/<sha>.json → Measurement,稳态窗口 · zone0_W 仅原域诊断
+steady_zone1_J,float64,J,373,step2/data/result_metadata/<sha>.json → Measurement,稳态窗口 · zone1_J 仅原域诊断
+steady_zone1_W,float64,W,373,step2/data/result_metadata/<sha>.json → Measurement,稳态窗口 · zone1_W 仅原域诊断
+steady_zone2_J,float64,J,373,step2/data/result_metadata/<sha>.json → Measurement,稳态窗口 · zone2_J 仅原域诊断
+steady_zone2_W,float64,W,373,step2/data/result_metadata/<sha>.json → Measurement,稳态窗口 · zone2_W 仅原域诊断
+steady_dram0_J,float64,J,373,step2/data/result_metadata/<sha>.json → Measurement,稳态窗口 · dram0_J 仅原域诊断
+steady_dram0_W,float64,W,373,step2/data/result_metadata/<sha>.json → Measurement,稳态窗口 · dram0_W 仅原域诊断
+steady_dram2_J,float64,J,373,step2/data/result_metadata/<sha>.json → Measurement,稳态窗口 · dram2_J 仅原域诊断
+steady_dram2_W,float64,W,373,step2/data/result_metadata/<sha>.json → Measurement,稳态窗口 · dram2_W 仅原域诊断
+steady_three_zone_diag_J,float64,J,373,step2/data/result_metadata/<sha>.json → Measurement,稳态窗口 · three_zone_diag_J 仅原域诊断
+steady_three_zone_diag_W,float64,W,373,step2/data/result_metadata/<sha>.json → Measurement,稳态窗口 · three_zone_diag_W 仅原域诊断
+steady_dram_diag_J,float64,J,373,step2/data/result_metadata/<sha>.json → Measurement,稳态窗口 · dram_diag_J 仅原域诊断
+steady_dram_diag_W,float64,W,373,step2/data/result_metadata/<sha>.json → Measurement,稳态窗口 · dram_diag_W 仅原域诊断
+steady_proxy_J,float64,J,373,step2/data/result_metadata/<sha>.json → Measurement,稳态窗口 · proxy_J
+P_proxy_W,float64,W,373,step2/data/result_metadata/<sha>.json → Measurement,同窗顶层区 (0+2) 能量除时长，仅 proxy_only
+entire_duration_s,float64,s,694,step2/data/result_metadata/<sha>.json → Measurement,全程窗口 · duration_s
+entire_start_unix_s,float64,s,0,step2/data/result_metadata/<sha>.json → Measurement,全程窗口 · start_unix_s 轻量头未保留，缺失
+entire_end_unix_s,float64,s,0,step2/data/result_metadata/<sha>.json → Measurement,全程窗口 · end_unix_s 轻量头未保留，缺失
+entire_gpu_energy_by_index_J,str,J,694,step2/data/result_metadata/<sha>.json → Measurement,全程窗口 · gpu_energy_by_index_J
+entire_gpu_J,float64,J,694,step2/data/result_metadata/<sha>.json → Measurement,全程窗口 · gpu_J
+entire_P_GPU_W,float64,W,694,step2/data/result_metadata/<sha>.json → Measurement,全程窗口 · P_GPU_W
+entire_gpu_valid,bool,,694,step2/data/result_metadata/<sha>.json → Measurement,全程窗口 · gpu_valid
+entire_cpu_keys,str,,373,step2/data/result_metadata/<sha>.json → Measurement,全程窗口 · cpu_keys
+entire_dram_keys,str,,373,step2/data/result_metadata/<sha>.json → Measurement,全程窗口 · dram_keys 仅原域诊断
+entire_paired,bool,,694,step2/data/result_metadata/<sha>.json → Measurement,全程窗口 · paired
+entire_zero_energy_channels,object,,0,step2/data/result_metadata/<sha>.json → Measurement,全程窗口 · zero_energy_channels
+entire_zone0_J,float64,J,373,step2/data/result_metadata/<sha>.json → Measurement,全程窗口 · zone0_J 仅原域诊断
+entire_zone0_W,float64,W,373,step2/data/result_metadata/<sha>.json → Measurement,全程窗口 · zone0_W 仅原域诊断
+entire_zone1_J,float64,J,373,step2/data/result_metadata/<sha>.json → Measurement,全程窗口 · zone1_J 仅原域诊断
+entire_zone1_W,float64,W,373,step2/data/result_metadata/<sha>.json → Measurement,全程窗口 · zone1_W 仅原域诊断
+entire_zone2_J,float64,J,373,step2/data/result_metadata/<sha>.json → Measurement,全程窗口 · zone2_J 仅原域诊断
+entire_zone2_W,float64,W,373,step2/data/result_metadata/<sha>.json → Measurement,全程窗口 · zone2_W 仅原域诊断
+entire_dram0_J,float64,J,373,step2/data/result_metadata/<sha>.json → Measurement,全程窗口 · dram0_J 仅原域诊断
+entire_dram0_W,float64,W,373,step2/data/result_metadata/<sha>.json → Measurement,全程窗口 · dram0_W 仅原域诊断
+entire_dram2_J,float64,J,373,step2/data/result_metadata/<sha>.json → Measurement,全程窗口 · dram2_J 仅原域诊断
+entire_dram2_W,float64,W,373,step2/data/result_metadata/<sha>.json → Measurement,全程窗口 · dram2_W 仅原域诊断
+entire_three_zone_diag_J,float64,J,373,step2/data/result_metadata/<sha>.json → Measurement,全程窗口 · three_zone_diag_J 仅原域诊断
+entire_three_zone_diag_W,float64,W,373,step2/data/result_metadata/<sha>.json → Measurement,全程窗口 · three_zone_diag_W 仅原域诊断
+entire_dram_diag_J,float64,J,373,step2/data/result_metadata/<sha>.json → Measurement,全程窗口 · dram_diag_J 仅原域诊断
+entire_dram_diag_W,float64,W,373,step2/data/result_metadata/<sha>.json → Measurement,全程窗口 · dram_diag_W 仅原域诊断
+entire_proxy_J,float64,J,373,step2/data/result_metadata/<sha>.json → Measurement,全程窗口 · proxy_J
+entire_P_proxy_W,float64,W,373,step2/data/result_metadata/<sha>.json → Measurement,全程窗口 · P_proxy_W
+Q_error,float64,,694,derived / audit.py,Q 复算绝对差
+Q_tok_error,float64,,694,derived / audit.py,Q_tok 复算绝对差
+date_day,str,,694,derived / audit.py,date day
+experiment_batch,str,,694,derived / audit.py,experiment batch
+collection_session,str,,694,derived / audit.py,collection session
+frozen_P_step8_W,float64,W,565,derived / audit.py,frozen P step8 W
+frozen_P_exp_W,float64,W,694,derived / audit.py,frozen P exp W
+max_gpu_diff_W,float64,W,694,derived / audit.py,逐运行各 GPU 冻结来源最大绝对差
+gpu_agreement,bool,,694,derived / audit.py,gpu agreement
+P_per_GPU_W,float64,W,694,derived / audit.py,GPU 聚合平均功率/配置卡数
+proxy_to_gpu,float64,fraction,373,derived / audit.py,代理/GPU，可大于 1
+proxy_share,float64,fraction,373,derived / audit.py,代理/(代理+GPU)，无整机分母
+eligible_proxy,bool,,694,derived / audit.py,稳定且区 0+2 同窗合规
+supplemental_proxy,bool,,694,derived / audit.py,仅非稳定补充描述
+eligible_verified,bool,,694,derived / audit.py,完整 CPU package 身份无直接证据
+label_status,str,,694,derived / audit.py,label status
+zone1_status,str,,694,derived / audit.py,zone1 status
+dram_status,str,,694,derived / audit.py,dram status
+exclusion_reason,str,,694,derived / audit.py,exclusion reason
+host_evidence,str,,694,derived / audit.py,host evidence
+timestamp_status,str,,694,derived / audit.py,timestamp status
+host_id,str,,694,derived / audit.py,host id
+cpu_model,str,,694,derived / audit.py,cpu model
+socket_count,str,,694,derived / audit.py,socket count
+numa_topology,str,,694,derived / audit.py,numa topology
+chassis,str,,694,derived / audit.py,chassis
+runtime_zeus_version,str,,694,derived / audit.py,runtime zeus version
+evidence_ids,str,,694,derived / audit.py,evidence ids
