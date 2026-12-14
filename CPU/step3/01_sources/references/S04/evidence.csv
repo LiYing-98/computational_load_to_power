@@ -1,0 +1,9 @@
+source_id,evidence_id,artifact,locator,observation,limit
+S04,S04_bibliography,"program.html + crossref.json","L76,208–210 + message.DOI","HotCarbon 2025; ACM SIGEnergy Energy Informatics Review 5(2) 63–68 10.1145/3757892.3757901","same paper"
+S04,S04_hardware,"paper.pdf","PDF p4 §5 Table 2 (journal p66)","A100 DGX with dual Xeon 8480C, H100 DGX with dual EPYC 7742","possible hardware assignment discrepancy"
+S04,S04_vendor,"dgxa100.html + dgxh100.html","L462 + L396","standard DGX A100 with two 7742, H100 with two 8480C","cannot overwrite experimental platform"
+S04,S04_method,"paper.pdf","pp3–4 §5","Sarathi Llama-2 7/70B and InternLM 20B; Azure chat and code; RAPL CPUs including DRAM, GPU NVML; five-run average","no split CPU power and time"
+S04,S04_input,"process_data.py.txt","L23–45,53,125–126","data0/data.csv columns 6 and 7 divided by 1.92 and 40.3 into fake_data_all.joblib","not proof of released graph label units"
+S04,S04_transform,"process_graph_data_llmco2.py.txt","L106–114,188–201","real_data_all.joblib to train/validation and test labels with scaling factor 150","cannot bridge absent raw files"
+S04,S04_label,"llmco2.py.txt","L50–57,158–168,220–226","prefill and decode label columns summed","no CPU-package label"
+S04,S04_archive,"data.7z","archive.csv","two training variants with identical label payloads; one 1000-row test set","processed numeric shapes only"

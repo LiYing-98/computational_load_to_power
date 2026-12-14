@@ -1,0 +1,24 @@
+﻿source_id,search_time_utc,query,hit_url,title,exclusion_reason
+S01,2026-12-14T11:57:18+00:00,"direct source review, see access_attempts.csv",https://github.com/chenxuniu/TokenPowerBench,TokenPowerBench,两具名域，主机与准确监控窗未绑定
+S02,2026-12-14T11:57:12+00:00,"direct source review, see access_attempts.csv",https://github.com/rocky-lq/agent-energy-blackwell,Blackwell,两颗 package 合计，v2 每条件三窗均值
+S03,2026-12-14T11:58:49+00:00,site:ml.energy H100 B200 hardware ML.ENERGY v3 benchmark dataset CPU hostname RAPL,https://huggingface.co/datasets/ml-energy/benchmark-v3,ML.ENERGY V3,索引 0+2，域名及拓扑缺失
+S04,2026-12-14T11:59:43+00:00,"direct source review, see access_attempts.csv",https://github.com/fuzhenxiao/LLMCO2,LLMCO2,阶段总能耗，映射未独立证实
+S05,2026-12-14T12:10:14+00:00,"direct source review, see access_attempts.csv",https://github.com/maufadel/wattgpuplus,Watt Counts,桌面验证为份额，后续公开表 CPU 全零
+S06,2026-12-14T12:02:07+00:00,"direct source review, see access_attempts.csv",https://huggingface.co/datasets/ejhusom/llm-inference-energy-consumption/tree/eb9597d939e5ed3e4a775a8de104e64e28eef671/data,Price of Prompting,Scaphandre 进程归因
+S07,2026-12-14T11:58:30+00:00,"direct source review, see access_attempts.csv",https://github.com/jaayala/energy_edge_AI_dataset/tree/db3a87c90ac5f9893693f120cf2a36004ed4ca8d,EdgeBOL,视觉任务聚合
+S08,2026-12-14T11:59:50+00:00,"direct source review, see access_attempts.csv",https://github.com/hm-green-it-lab/hotc2026/tree/f3afadc52ab9b79a745bc17034f3f4393cc24176,HotCarbon 2026,非推理计量对照
+S09,2026-12-14T11:57:38+00:00,site:data.nlr.gov 312 LLM Kestrel power CPU rapl topology hardware 9554,https://data.nlr.gov/submissions/312,NLR Kestrel,两个顶层域，逐节点覆盖未明
+S10,2026-12-14T12:04:10+00:00,"direct source review, see access_attempts.csv",https://github.com/topcuburak/carbon-slo-at-geoscale/tree/34428ee4829828ff9c593a7b403f4c337af82a36,Carbon–SLO,文字量级，分母及范围不明
+S10,2026-12-14 11:59:49 UTC,"""LLM inference"" CPU package power RAPL dataset site:zenodo.org",https://zenodo.org/records/19151188,LLM Inference Cost Benchmark,元数据只指向 1.1 GB 合包，缺分项清单。超预算，先索取 schema。
+S10,2026-12-14 11:59:54 UTC,vLLM CPU energy per socket inference RAPL GPU open data hardware benchmark,https://arxiv.org/abs/2608.00008,Local LLM power benchmark,摘要采用 nvidia-smi 观测 GPU，缺 CPU package。
+S10,2026-12-14 11:59:54 UTC,vLLM CPU energy per socket inference RAPL GPU open data hardware benchmark,https://hotcarbon.org/assets/2025/paper-11.pdf,HotCarbon 2025 engine,与 S01 同研究线索，不再计数。
+S10,2026-12-14 11:59:57 UTC,"""GPU"" inference power trace ""CPU"" IPMI LLM site:github.com",https://github.com/rocky-lq/agent-energy-blackwell,Blackwell,同 S02，去重。
+S10,2026-12-14 12:00:00 UTC,host CPU power LLM inference hardware benchmark site:huggingface.co/datasets,https://huggingface.co/datasets/rigbase/rigbase-local-llm-benchmarks,RigBase,数据卡按来源自由填写功率和对象，未见统一的逐颗 package 覆盖及主机证据。
+S10,2026-12-14 12:00:00 UTC,host CPU power LLM inference hardware benchmark site:huggingface.co/datasets,https://huggingface.co/datasets/metrum-ai/llm-perfdata,Metrum,卡片以吞吐与延迟为主，缺完整 CPU 能量和主机映射。
+S10,2026-12-14 12:00:03 UTC,"CPU package energy GPU inference Xeon EPYC ""RAPL"" publicly available LLM benchmark dataset",https://pmc.ncbi.nlm.nih.gov/articles/PMC13090393/,Comparing energy consumption and accuracy in text classification inference,原文说明 RAPL 不可得，以 TDP 估计 CPU，排除循环标签。
+S10,2026-12-14 12:00:07 UTC,"""LLM inference"" ""CPU"" RAPL energy site:figshare.com OR site:datadryad.org",,No matching result returned,仅本次检索未返回结果，不推断平台无数据。
+S10,2026-12-14 12:01:32 UTC,"""CPU power"" ""LLM inference"" inference ""GPU power"" LLM energy ""dataset"" open source per component RAPL -ML.Energy",https://github.com/sohampoddar26/LLM-energy-benchmark,LLM energy benchmark,工具说明提到 RAPL，根目录无已绑定的逐主机 CPU 输出。
+S10,2026-12-14 12:01:37 UTC,"""CPU package"" ""vLLM"" power benchmark CPU package watts GPU source benchmark dataset -TokenPowerBench",https://arxiv.org/abs/2610.14571v1,Carbon–SLO,文字提及 CPU package 约146 W。原仓库明确未发布测量日志，保留线索。
+S10,2026-12-14 12:01:37 UTC,"""CPU package"" ""vLLM"" power benchmark CPU package watts GPU source benchmark dataset -TokenPowerBench",https://github.com/Lautloserspieler/llm-server-benchmark,LLM server benchmark,文档提及 RAPL 限制调节与设备遥测，未见逐主机完整 CPU 样本。
+S10,2026-12-14 12:01:41 UTC,"""LLM inference"" RAPL NVML power consumption dataset github CSV CPU GPU measured hardware benchmark traces text LLM framework energy benchmarking",https://github.com/danielcregg/joulebench,JouleBench,结果说明为 NVML 功率及空闲扣减，未见节点 CPU 分项。
+S10,2026-12-14 12:01:44 UTC,"site:zenodo.org ""CPU"" ""GPU"" inference RAPL dataset LLM power consumption GPU J energy",https://zenodo.org/records/19643021,Social robot benchmark,数据字典的电流依据 CPU 负载线性估算，功率为电压与估算电流之积。

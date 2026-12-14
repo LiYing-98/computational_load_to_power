@@ -1,0 +1,151 @@
+{
+  "source_id": "S01",
+  "research_date": "2026-12-14",
+  "status": "processed_accessible",
+  "scope": "All archived results/*.json, including empty models and every nested batch record. No raw sensors, powercap topology, or run-to-host manifest.",
+  "repository": "https://github.com/chenxuniu/TokenPowerBench",
+  "version": "9a50272213885bd9bba8427e34ebdf345c2204fe",
+  "first_results_version": "f96bd1e7d34b38704ec055822caacad4ef306a36",
+  "first_results_publication": "2025-08-03",
+  "legacy_repository": "https://github.com/chenxuniu/LLM-Inference-Engine-Benchmark",
+  "legacy_version": "5a7c895b0253c61e1a741c6c4433d6b4bffb29d1",
+  "download": "S01 receipts link exact URLs and hashes. GitHub REST timed out or rate limited. Public GitHub HTML results tree matches the fixed codeload ZIP exactly. The first public results ZIP contains the same 182 JSON byte streams. Both snapshots share the same observations.",
+  "license": "No explicit data license in the inspected snapshots. First README lines 531–533 mentions MIT without the referenced LICENSE. Keep archives, upstream code and papers local. Obtain clarification before redistribution.",
+  "counts": {
+    "json_files": 182,
+    "empty_object": 1,
+    "one_row": 177,
+    "two_rows": 4,
+    "n_records": 185,
+    "n_cpu_nonzero": 9,
+    "n_valid_power": 9,
+    "n_cpu_zero": 176,
+    "n_direct_host_link": 0,
+    "n_direct_sku_link": 0,
+    "n_verified_package": 0,
+    "n_independent_hosts": null,
+    "n_independent_sessions": null,
+    "n_distinct_verified_skus": 0,
+    "n_independent_study_clusters": 1
+  },
+  "dates_from_filename_not_sensor_clock": [
+    "2025-04-18",
+    "2025-04-19",
+    "2025-04-21",
+    "2025-05-29",
+    "2025-06-03",
+    "2025-06-05",
+    "2025-06-10"
+  ],
+  "primary_results": [
+    "01_sources/references/S01/tree.csv",
+    "01_sources/references/S01/first_tree.csv",
+    "02_data_audit/tokenpowerbench_file_audit.csv",
+    "02_data_audit/tokenpowerbench_run_audit.csv"
+  ],
+  "sources": [
+    {
+      "id": "S01-HOT",
+      "title": "Energy Efficient or Exhaustive? Benchmarking Power Consumption of LLM Inference Engines",
+      "author": "Chenxu Niu et al.",
+      "url": "https://hotcarbon.org/assets/2025/paper-11.pdf",
+      "doi": "10.1145/3757892.3757900",
+      "version": "HotCarbon 2025, ACM SIGENERGY Energy Informatics Review 5(2), July 2025",
+      "locator": "p.3 §4.1, p.4 §4.4 Fig.1",
+      "sha256": "5cef1fcb66bc047f0f0cddb605e7efe76a482b2e36d65d770809ce3dfe32a3fe",
+      "sku": "Intel Xeon Gold 6426Y",
+      "sockets_reference": 2,
+      "H100_94GB_per_host": 2,
+      "RAM_GB": 503,
+      "hardware_grade_for_results": "platform_reference",
+      "rights": "local scholarly use only"
+    },
+    {
+      "id": "S01-AAAI",
+      "title": "TokenPowerBench: Benchmarking the Power Consumption of LLM Inference",
+      "author": "Chenxu Niu et al.",
+      "url": "https://ojs.aaai.org/index.php/AAAI/article/view/40535",
+      "doi": "10.1609/aaai.v40i38.40535",
+      "version": "AAAI 40(38) 32582–32590, 2026-03-14",
+      "locator": "p.5 §4 Experimental Setup and docs/reproducing.md L205–217",
+      "sha256_pdf": "24fb0f7c6627eec987033d6b467b881fdd154fcee26b94c26a92d8d2d436bc0a",
+      "sku": "Intel Xeon Gold 6426Y",
+      "sockets_reference": 2,
+      "H100_94GB_per_host": 4,
+      "RAM_GB": 512,
+      "hardware_grade_for_results": "platform_reference",
+      "rights": "Copyright 2026 AAAI"
+    },
+    {
+      "id": "S01-ARK",
+      "url": "https://www.intel.com/content/www/us/en/products/sku/232377/intel-xeon-gold-6426y-processor-37-5m-cache-2-50-ghz/specifications.html",
+      "locator": "Intel ARK 232377 Essentials, CPU Specifications, Intel SST-PP, Supplemental Information, Expansion Options",
+      "retrieval": "2026-12-14 web read successful. Direct local TLS validation failed, no original HTML hash.",
+      "sku": "Intel Xeon Gold 6426Y",
+      "launch": "Q1 2023",
+      "generation": "4th Gen Xeon Scalable, Sapphire Rapids",
+      "cores": 16,
+      "threads": 32,
+      "socket_support": "2S",
+      "nominal_TDP_W": 185,
+      "profiles": [
+        {
+          "active_cores": 16,
+          "TDP_W": 185
+        },
+        {
+          "active_cores": 12,
+          "TDP_W": 165
+        },
+        {
+          "active_cores": 4,
+          "TDP_W": 150
+        }
+      ],
+      "configured_profile": null,
+      "verified_installed_count": null
+    },
+    {
+      "id": "S01-HISTORY",
+      "url": "https://github.com/chenxuniu/TokenPowerBench/commits/main/results/",
+      "locator": "commitsRefRoute.commitGroups, Aug 3 2025 and Mar 23 2026. Legacy scripts identical to first results version, later adapter is distinct.",
+      "power_script": "SingleNode/power_monitor.py L128–198, 204–218, 268–305, 337–375, 377–514",
+      "benchmark_script": "SingleNode/llm_benchmark.py L125–183, 212–219",
+      "clock": "time.time duration, no sample timestamps in files",
+      "artifact_registration": "https://chenxuniu.github.io/publications/"
+    },
+    {
+      "id": "S01-1.0",
+      "url": "https://github.com/chenxuniu/TokenPowerBench/tree/9a50272213885bd9bba8427e34ebdf345c2204fe",
+      "locator": "SingleNode/power_monitor.py L26–43, SingleNode/llm_benchmark.py L139–166, docs/measurement.md L53–57, 112–128, docs/reproducing.md L205–224",
+      "use": "Comparison only. Null-aware current implementation cannot retrospectively correct old JSON."
+    }
+  ],
+  "fig1_audit": {
+    "source": "S01-HOT",
+    "resolution_J_per_token": 0.001,
+    "condition": "BS 256, 500 output token setting",
+    "cells": [
+      {
+        "run_id": "S01_001",
+        "row": "8B",
+        "column": "DeepSpeed",
+        "reported_J_per_token": 0.444
+      },
+      {
+        "run_id": "S01_179",
+        "row": "8B",
+        "column": "vLLM",
+        "reported_J_per_token": 0.091
+      },
+      {
+        "run_id": "S01_184",
+        "row": "3B",
+        "column": "vLLM",
+        "reported_J_per_token": 0.062
+      }
+    ],
+    "interpretation": "Only S01_001 rounds to the same figure. No row identity inferred, no independent host from figure."
+  },
+  "contact": "Chenxu Niu, email verified in the HotCarbon paper p.1. Draft only."
+}

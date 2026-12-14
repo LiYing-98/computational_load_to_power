@@ -1,0 +1,36 @@
+{
+  "study_id": "Fadel_WattCounts",
+  "paper": "Watt Counts: Energy-Aware Benchmark for Sustainable LLM Inference on Heterogeneous GPU Architectures",
+  "doi": "10.48550/arXiv.2604.09048",
+  "versions": [
+    "2026-04-10 v1, Appendix B pp12–13 Table 7"
+  ],
+  "primary_url": "https://arxiv.org/abs/2604.09048v1",
+  "repository": "https://github.com/maufadel/wattgpuplus",
+  "commit": "dc97de53fe7fe6c56d24277953b8e227870f4698",
+  "related_repo": "https://github.com/maufadel/wattgpu",
+  "related_commit": "4e010359c167ac8c65b55aabd1aafbf765ae5d91",
+  "license": "v1 paper CC BY-NC-ND 4.0. WattGPU+ author data CC BY 4.0 per README L54–55. Code Apache 2.0. WattGPU README L95–97 Apache 2.0. Screened data derived from WattGPU+ with omitted fields, date truncation, added source/deduplication and status fields.",
+  "retrieved": "processed_accessible",
+  "measurement": "GPU NVML 10 Hz. Separate RAPL CPU/DRAM bare metal validation only, energy share denominator GPU+CPU+DRAM. No absolute CPU label.",
+  "hardware": "Intel Core i9-9900K, 32 GB RAM, one RTX 4090. Consumer platform for validation only. No RTX 4090 in accessed run extracts.",
+  "support": "3 validation shares, repeats unavailable for this subset. WattGPU+ 5578 rows with cpu_energy and dram_energy always 0.0. WattGPU 4798 rows without CPU/DRAM, all overlap. No CPU power labels.",
+  "sku": [
+    {
+      "model": "Intel Core i9-9900K",
+      "ref": "https://www.intel.com/content/www/us/en/products/sku/186605/intel-core-i99900k-processor-16m-cache-up-to-5-00-ghz/specifications.html",
+      "source": "Intel ARK 186605, intel_cn.html L2555/2582/2744/2865/3778",
+      "cores": 8,
+      "threads": 16,
+      "Nominal_TDP_W": 95,
+      "launch": "Q4 2018",
+      "platform": "Coffee Lake, 9th gen, 1S only. Not applied to server extracts."
+    }
+  ],
+  "correspondence": "Mauricio Fadel Argerich, first author, v1 p1 contact",
+  "audit": "reports/S05_audit.md",
+  "data": "shares.csv, screened.csv, screened_counts.csv",
+  "lineage": "WattGPU+ inherits original 50-model benchmark and introduces 10 quantized models. Earlier WattGPU file entirely contained under declared exact key. Distinct from Table 7 validation.",
+  "source_id": "S05",
+  "reviewed": "2026-12-14"
+}

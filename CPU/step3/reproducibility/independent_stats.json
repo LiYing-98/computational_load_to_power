@@ -1,0 +1,117 @@
+{
+  "S02_PDF_rows": 15,
+  "S02_checks": "req/s, GPU, CPU, DRAM, Others, System, TPS, mJ/tok in both the source transcription and literature master",
+  "S02_numeric_cells": 120,
+  "S02_tables": [
+    "v1 p7 Table 2, 5 rows archive only",
+    "v2 p5 Table III, 10 rows one platform"
+  ],
+  "admission": {
+    "eligible_hardware_runs": 0,
+    "formal_LLM_inference_SKUs": 0,
+    "highest_level": "D0",
+    "prediction": null,
+    "scored": 0,
+    "summary_only_SKUs": 1,
+    "trained": 0,
+    "unknown_hardware_reference": "calibration_required",
+    "unsupported_candidates": 7
+  },
+  "basis": "Read S02 p7 Table 2 and p5 Table III again using PDFium. Standard library statistics with inclusive linear quantiles and sample SD. Matched proxies to run IDs and group strata. Direct numerator and denominator checks. Model decision independently derived from eligibility fields.",
+  "checks_numeric": 5539,
+  "code_dependency": "No production code or statistics imported",
+  "impacts": {
+    "condition_endpoints_delta_W": {
+      "Qwen3.8-27B": -6,
+      "gpt-oss-20b": 13
+    },
+    "planning_examples_pct": {
+      "1_GPU_200_W": 28.571428571428573,
+      "1_GPU_20_W": 2.857142857142857,
+      "4_GPU_200_W": 9.090909090909092,
+      "4_GPU_20_W": 0.9090909090909091
+    }
+  },
+  "input_sha256": {
+    "00_protocol/feature_contract.json": "aa8948c0571a84d1dbdbb0d9f6bb118f0c67d2ae94abd615455c94f360f61782",
+    "00_protocol/model_protocol.json": "c72fcec15a7ece35bc339fd1f283eec17b6cb86243f83567a75b64711ed61c49",
+    "01_sources/raw/S02/v1.pdf": "898f5be0cb123e4a181d75b4493331b1470f06cd82ccc0e348adafe0fe553bfc",
+    "01_sources/raw/S02/v2.pdf": "2f4f43708cc0e6f023bf2c44c0abc78601061590401dcc1169382fab16175150",
+    "01_sources/references/S02/serving.csv": "70eb9d4835ed1fd89560cc28fc0cfebe4cfd1234e5659453eb23d46c9cb0233e",
+    "02_data_audit/cohort_manifest.json": "751705419a7622e792485d834cf6b85f7092d946af58c796d34d7eb4c3fdb22d",
+    "02_data_audit/hardware_inventory.csv": "13e35aed27ee1a41e6611291419310581f2830221bd8de99472911ff8f6c35c7",
+    "02_data_audit/literature_summary_master.csv": "369fe9440f1dea67117387f7e9ce0c4e6719782170e123248bfeb428519ae2ae",
+    "02_data_audit/measurement_gate.json": "9f892388b5c358ed2b851e92be25b4bff3da80bed80a1afaa2c4f07115e33a2f",
+    "02_data_audit/run_master.csv": "8080911e8c06853ff1db09ef260ee8a9c5dfb1b7c1e677f94657706c169e8547",
+    "02_data_audit/run_master.parquet": "daeb576e4be6748b0e328b63f27a94513aa56fd8740f738024e8ee0c9558cbce",
+    "03_amplitude_analysis/amplitude_reference.csv": "9dd4de9fbe8c7bcf3e1ee3b539ba0a256bd94e9a25bf3758877dc9eebeb0bb42",
+    "03_amplitude_analysis/channel_statistics.csv": "1913d139f33195bba034ea0d9a1f0f3f2a446360307e70b8cdf8d3a12504857e",
+    "03_amplitude_analysis/conditional_proxy_comparison.csv": "4ffc9a60036e2963bc538ba9a339205b74618a5bb96620deba714c4f2508cc99",
+    "03_amplitude_analysis/confounding_matrix.csv": "505fb192451a560760d280c20317d09871accd74ecc8b9dbc8ab37a08256a27c",
+    "03_amplitude_analysis/error_budget_scenarios.csv": "4dc4e84e51a245a33f83f40d5b8b4fe16260cf05224192855a5eb0c880b53653",
+    "03_amplitude_analysis/host_session_summary.csv": "8ba77720a4f70e43d9d983ef58419380101d3369b2cbdf6275e49a58d66c0932",
+    "03_amplitude_analysis/normalization_summary.csv": "e6bc9bd2fc94e6d626149daf9fa4f17bbd1073994f2602e43a58edfb92e842ad",
+    "03_amplitude_analysis/normalized_power.csv": "d80dd64018efeac6d4fc5e8ebcfd160420570668f2f429d83e3770c0ca5a57fb",
+    "03_amplitude_analysis/normalized_power.parquet": "0cc6418ef0942ecef5db2c1137ef53e6904997ecf76ed5e2ef87f7b2aec266e0",
+    "03_amplitude_analysis/paired_condition_comparisons.csv": "3d62d77210896fcbb9fce57130b4ec978c53647a458779ca95c102b9d5c27bce",
+    "03_amplitude_analysis/platform_summary.csv": "dfdb302a92f3de467acf376d0d2411c2d29a9363cbf1e1d6c4d9d42283793c7f",
+    "03_amplitude_analysis/proxy_budget_sensitivity.csv": "00c781c63bcea43140014b7994c0800ad427e640e2bdb876db09853cc32ce10a",
+    "03_amplitude_analysis/reference_power_registry.csv": "946c2e1a1f4a8757275a37ab87b935d854709168946a0c168caf33d9fa0878cd",
+    "03_amplitude_analysis/state_workload_summary.csv": "28067d7dad69b7badb9a9f4d40c097545d4c5003f51710c27d6fefba7ea045c6",
+    "03_amplitude_analysis/supplement_only.csv": "f3a4eaa8c7a7d842c4ec9bd729585acd6173005685cd4eed8594551147b22b62",
+    "03_amplitude_analysis/weight_sensitivity.csv": "848d0244fc3ec93759074ab9e88214119333ffe099f29a98358afd15785a192c",
+    "04_model_evaluation/candidate_lock.json": "6cd65f0ea045105377cde4d83bb888636f4212eef557dc3302fdbf3e18af167e",
+    "04_model_evaluation/candidate_registry.json": "cc6b60a89c6342fbb2236775805d327a1995e74cdb0fe59d345fa7919a9b66ea",
+    "04_model_evaluation/model_feasibility.json": "5e5238fcf48c3ac3319f156f7fba31612883dda088a3029c6323031ad8bc1c8e",
+    "04_model_evaluation/prediction_receipt.json": "f9d0322ba44a4a71abd0b9a7fa98959389de5ca29d2904cd7e994391f80f7e0e",
+    "04_model_evaluation/split_manifest.csv": "1d0f64735c0ac0bb5e28fe298b1ab7e9eab34345b0693f7a1c0e09ba6d096be0",
+    "04_model_evaluation/support_diagnostics.csv": "318ceb4acc6e7240d9ba8cb59aea20eebbf7f398948c0cfff901b90fddf1de2e",
+    "04_model_evaluation/unsupported_candidates.csv": "dd4ca9d6b927a1d085b17f5d53bf9cb9893a08c8d114faab513995f14d927a54",
+    "05_reference/cpu_amplitude_reference.csv": "9dd4de9fbe8c7bcf3e1ee3b539ba0a256bd94e9a25bf3758877dc9eebeb0bb42",
+    "05_reference/cpu_amplitude_reference.parquet": "21a373c0ac01d8ed3bde8bf56bbf46b609d012fca794c9e3202dbc27a3a41492",
+    "05_reference/reference_scope.json": "2380a3ec22af2d28f0813c6ffff2b24eb7bfeeed1c43621fa9f6b68b2800d40e",
+    "CPU/step2/02_state_power/state_anchor_registry.csv": "c160fa817db33a8e72b1adda4f58819a1d007186dd72f050cbacfd9c6907df42"
+  },
+  "limits": "Refers to published summaries and cached proxy values. No recalibration or access to unpublished sensor data. Confounding table checks support counts, status and absence of matched hardware. Reference scope checked here, callable tested separately.",
+  "normalized_summary": {
+    "Qwen3.8-27B": {
+      "independent_SKUs": 1,
+      "mean_TDP_ratio": 0.5384848484848485,
+      "summary_mean_W": 355.4
+    },
+    "gpt-oss-20b": {
+      "independent_SKUs": 1,
+      "mean_TDP_ratio": 0.4751515151515152,
+      "summary_mean_W": 313.6
+    }
+  },
+  "review": "independent_stats_v1",
+  "source_rows": 8883,
+  "status": "passed",
+  "tables_rows": {
+    "amplitude_reference": 8,
+    "channel_statistics": 12,
+    "conditional_proxy_comparison": 7,
+    "confounding_matrix": 15,
+    "error_budget_scenarios": 144,
+    "host_session_summary": 13,
+    "normalization_summary": 14,
+    "normalized_power": 10,
+    "paired_condition_comparisons": 2,
+    "platform_summary": 9,
+    "proxy_budget_sensitivity": 24,
+    "reference_power_registry": 11,
+    "state_workload_summary": 45,
+    "supplement_only": 1,
+    "weight_sensitivity": 9
+  },
+  "weights_W": {
+    "S01_run": 187.81431990551772,
+    "S02_summary_SKU": 334.5,
+    "S02_summary_study": 334.5,
+    "S03_run": 534.5121085792694,
+    "S09_host_id": 240.99210924834324,
+    "S09_run": 245.19418491126078,
+    "S09_session_id": 240.99210924834324
+  }
+}

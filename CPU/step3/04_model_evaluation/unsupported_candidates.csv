@@ -1,0 +1,8 @@
+﻿candidate,formula,feature_class,trainable_skus,status,reason
+M0,a*N,ex ante hardware,0,not_supported,实际颗数与完整域共同确认的逐运行 SKU 不足
+M1,a*T,ex ante hardware,0,not_supported,标称 TDP 的可比 SKU 少于 3
+M2,"a*N+b*T, D2 and 6 training SKU, >=4 TDP, rank 2, scaled condition <=1e6",ex ante hardware,0,not_supported,未达 D2，每折须有 6 个训练型号、4 档功率且矩阵满秩
+M3,a*K,ex ante hardware,0,not_supported,物理核数与完整标签未绑定
+M4,"vendor, crossed sources >=2 per class, >=3 training SKU/class, unseen unsupported",ex ante hardware,0,not_supported,厂商与来源缺交叉，每类训练不足 3 个型号
+M5a,independent matched system or loaded idle + delta,prior calibration,0,not_supported,没有同机同域独立空闲标定
+M5b,independent matched idle + beta*(stress-idle),prior calibration,0,not_supported,没有同机同域独立空闲与压力双锚点

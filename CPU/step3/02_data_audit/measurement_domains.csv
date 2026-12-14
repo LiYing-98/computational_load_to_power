@@ -1,0 +1,11 @@
+﻿measurement_domain_id,source_id,backend,native_domain,unit_method,clock,coverage,excluded_or_overlap
+TPB,S01,RAPL legacy monitor,package-0; package-1,filtered per-package sample W; means summed,"time.time wall clock, nominal sleep 0.5 s; trimmed; engine s distinct",top-level names only; zero invalid,"package-*-dram,psys,gpuN,total_avg_power not added"
+BW1,S02,paper v1 RAPL,CPU,rounded W; table summary only,unknown averaging duration,"prior protocol, no verified individual run","IPMI CPU rails, system, GPU, DRAM separate"
+BW2,S02,v2 RAPL 10 Hz,both CPU packages,"energy counters to W, integer table",common loop; 3 windows x 300 s,dual package aggregation at paper level only,"IPMI cross-check ~1.5s, DRAM separate, no rail addition"
+ML,S03,Zeus 0.13.1 reference,0+2,steady J / same s,request-progress window,index mapping unknown,"1, DRAM and GPU excluded"
+NLR,S09,WattAMeter installed version unknown,cpu-0 + cpu-1,positive µJ increments / 1e6 over shared valid s,"timestamped intersection, not reading-time",physical coverage unknown,nested core excluded; 4 GPUs NVML separate
+CO2,S04,published graphs,phase totals,combined labels,unknown,not component resolved,do not subtract
+WATT,S05,NVML and validation,GPU and validation subset,see S05,see paper,separate denominator required,exclude CPU fraction alone
+PROC,S06,Scaphandre,process attribution,software estimate,process interval,outside target,not package
+VISION,S07,edge inference,rapl_av,cross-task,vision,outside target,no pooling
+MICRO,S08,microbenchmarks,CPU and other sensors,instrument comparison,non-LLM,outside target,no pooling

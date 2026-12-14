@@ -1,0 +1,349 @@
+{
+  "S01": {
+    "source_id": "S01",
+    "research_date": "2026-12-14",
+    "status": "processed_accessible",
+    "scope": "All archived results/*.json, including empty models and every nested batch record. No raw sensors, powercap topology, or run-to-host manifest.",
+    "repository": "https://github.com/chenxuniu/TokenPowerBench",
+    "version": "9a50272213885bd9bba8427e34ebdf345c2204fe",
+    "first_results_version": "f96bd1e7d34b38704ec055822caacad4ef306a36",
+    "first_results_publication": "2025-08-03",
+    "legacy_repository": "https://github.com/chenxuniu/LLM-Inference-Engine-Benchmark",
+    "legacy_version": "5a7c895b0253c61e1a741c6c4433d6b4bffb29d1",
+    "download": "S01 receipts link exact URLs and hashes. GitHub REST timed out or rate limited. Public GitHub HTML results tree matches the fixed codeload ZIP exactly. The first public results ZIP contains the same 182 JSON byte streams. Both snapshots share the same observations.",
+    "license": "No explicit data license in the inspected snapshots. First README lines 531–533 mentions MIT without the referenced LICENSE. Keep archives, upstream code and papers local. Obtain clarification before redistribution.",
+    "counts": {
+      "json_files": 182,
+      "empty_object": 1,
+      "one_row": 177,
+      "two_rows": 4,
+      "n_records": 185,
+      "n_cpu_nonzero": 9,
+      "n_valid_power": 9,
+      "n_cpu_zero": 176,
+      "n_direct_host_link": 0,
+      "n_direct_sku_link": 0,
+      "n_verified_package": 0,
+      "n_independent_hosts": null,
+      "n_independent_sessions": null,
+      "n_distinct_verified_skus": 0,
+      "n_independent_study_clusters": 1
+    },
+    "dates_from_filename_not_sensor_clock": [
+      "2025-04-18",
+      "2025-04-19",
+      "2025-04-21",
+      "2025-05-29",
+      "2025-06-03",
+      "2025-06-05",
+      "2025-06-10"
+    ],
+    "primary_results": [
+      "01_sources/references/S01/tree.csv",
+      "01_sources/references/S01/first_tree.csv",
+      "02_data_audit/tokenpowerbench_file_audit.csv",
+      "02_data_audit/tokenpowerbench_run_audit.csv"
+    ],
+    "sources": [
+      {
+        "id": "S01-HOT",
+        "title": "Energy Efficient or Exhaustive? Benchmarking Power Consumption of LLM Inference Engines",
+        "author": "Chenxu Niu et al.",
+        "url": "https://hotcarbon.org/assets/2025/paper-11.pdf",
+        "doi": "10.1145/3757892.3757900",
+        "version": "HotCarbon 2025, ACM SIGENERGY Energy Informatics Review 5(2), July 2025",
+        "locator": "p.3 §4.1, p.4 §4.4 Fig.1",
+        "sha256": "5cef1fcb66bc047f0f0cddb605e7efe76a482b2e36d65d770809ce3dfe32a3fe",
+        "sku": "Intel Xeon Gold 6426Y",
+        "sockets_reference": 2,
+        "H100_94GB_per_host": 2,
+        "RAM_GB": 503,
+        "hardware_grade_for_results": "platform_reference",
+        "rights": "local scholarly use only"
+      },
+      {
+        "id": "S01-AAAI",
+        "title": "TokenPowerBench: Benchmarking the Power Consumption of LLM Inference",
+        "author": "Chenxu Niu et al.",
+        "url": "https://ojs.aaai.org/index.php/AAAI/article/view/40535",
+        "doi": "10.1609/aaai.v40i38.40535",
+        "version": "AAAI 40(38) 32582–32590, 2026-03-14",
+        "locator": "p.5 §4 Experimental Setup and docs/reproducing.md L205–217",
+        "sha256_pdf": "24fb0f7c6627eec987033d6b467b881fdd154fcee26b94c26a92d8d2d436bc0a",
+        "sku": "Intel Xeon Gold 6426Y",
+        "sockets_reference": 2,
+        "H100_94GB_per_host": 4,
+        "RAM_GB": 512,
+        "hardware_grade_for_results": "platform_reference",
+        "rights": "Copyright 2026 AAAI"
+      },
+      {
+        "id": "S01-ARK",
+        "url": "https://www.intel.com/content/www/us/en/products/sku/232377/intel-xeon-gold-6426y-processor-37-5m-cache-2-50-ghz/specifications.html",
+        "locator": "Intel ARK 232377 Essentials, CPU Specifications, Intel SST-PP, Supplemental Information, Expansion Options",
+        "retrieval": "2026-12-14 web read successful. Direct local TLS validation failed, no original HTML hash.",
+        "sku": "Intel Xeon Gold 6426Y",
+        "launch": "Q1 2023",
+        "generation": "4th Gen Xeon Scalable, Sapphire Rapids",
+        "cores": 16,
+        "threads": 32,
+        "socket_support": "2S",
+        "nominal_TDP_W": 185,
+        "profiles": [
+          {
+            "active_cores": 16,
+            "TDP_W": 185
+          },
+          {
+            "active_cores": 12,
+            "TDP_W": 165
+          },
+          {
+            "active_cores": 4,
+            "TDP_W": 150
+          }
+        ],
+        "configured_profile": null,
+        "verified_installed_count": null
+      },
+      {
+        "id": "S01-HISTORY",
+        "url": "https://github.com/chenxuniu/TokenPowerBench/commits/main/results/",
+        "locator": "commitsRefRoute.commitGroups, Aug 3 2025 and Mar 23 2026. Legacy scripts identical to first results version, later adapter is distinct.",
+        "power_script": "SingleNode/power_monitor.py L128–198, 204–218, 268–305, 337–375, 377–514",
+        "benchmark_script": "SingleNode/llm_benchmark.py L125–183, 212–219",
+        "clock": "time.time duration, no sample timestamps in files",
+        "artifact_registration": "https://chenxuniu.github.io/publications/"
+      },
+      {
+        "id": "S01-1.0",
+        "url": "https://github.com/chenxuniu/TokenPowerBench/tree/9a50272213885bd9bba8427e34ebdf345c2204fe",
+        "locator": "SingleNode/power_monitor.py L26–43, SingleNode/llm_benchmark.py L139–166, docs/measurement.md L53–57, 112–128, docs/reproducing.md L205–224",
+        "use": "Comparison only. Null-aware current implementation cannot retrospectively correct old JSON."
+      }
+    ],
+    "fig1_audit": {
+      "source": "S01-HOT",
+      "resolution_J_per_token": 0.001,
+      "condition": "BS 256, 500 output token setting",
+      "cells": [
+        {
+          "run_id": "S01_001",
+          "row": "8B",
+          "column": "DeepSpeed",
+          "reported_J_per_token": 0.444
+        },
+        {
+          "run_id": "S01_179",
+          "row": "8B",
+          "column": "vLLM",
+          "reported_J_per_token": 0.091
+        },
+        {
+          "run_id": "S01_184",
+          "row": "3B",
+          "column": "vLLM",
+          "reported_J_per_token": 0.062
+        }
+      ],
+      "interpretation": "Only S01_001 rounds to the same figure. No row identity inferred, no independent host from figure."
+    },
+    "contact": "Chenxu Niu, email verified in the HotCarbon paper p.1. Draft only."
+  },
+  "S02": {
+    "study_id": "Luo_Blackwell",
+    "paper": "Where Does the Energy Go? Profiling LLM Agent Inference on Blackwell GPUs",
+    "doi": "10.48550/arXiv.2609.29707",
+    "versions": [
+      "2026-08-31 v1 p7 Table 2 (archive only)",
+      "2026-12-06 v2 p5 Table III (primary)"
+    ],
+    "primary_url": "https://arxiv.org/abs/2609.29707v2",
+    "repository": "https://github.com/rocky-lq/agent-energy-blackwell",
+    "commit": "efa4663ca5902583b379f887a583685b39c018b6",
+    "license": "arXiv nonexclusive distribution. No repository LICENSE observed. Retain locally; cite only facts.",
+    "retrieved": "summary_only",
+    "measurement": "v2 §II-A and II-D p2; §III-A p3. RAPL CPU package and DRAM at 10 Hz separately, NVML at 10 Hz, IPMI BMC ≈1.5 s. Not a utility meter. CPU difference 0.1–0.3% over evaluated workloads, not Table III row errors.",
+    "hardware": "One dual-socket 8558 server per v2, nominal 2 × 330 W, dual RTX PRO 6000 Blackwell Server Edition 96 GB, model uses two or one GPU. Unproven host continuity between versions.",
+    "support": "v2 10 literature summaries, two models × five rates, each mean across three 300 s windows. No raw repeats or cross-configuration independence. v1 five superseded summaries with unknown durations; never pool.",
+    "background": "v2 p2 §II-D deep CPU idle disabled, p6 §III-E occasional other workloads, no CPU cap reported",
+    "sku": [
+      {
+        "model": "Intel Xeon Platinum 8558",
+        "ref": "https://www.intel.com/content/www/us/en/products/sku/237255/intel-xeon-platinum-8558-processor-260m-cache-2-10-ghz/specifications.html",
+        "source": "Intel ARK product 237255, fields CPU Specifications, Supplemental Information, Expansion Options. Read via public web. Raw HTML unavailable via urllib. Family corroborated by intel_family.html L5161–5189.",
+        "cores": 48,
+        "threads": 96,
+        "Nominal_TDP_W": 330,
+        "launch": "Q4 2023",
+        "platform": "Emerald Rapids 5th gen; 2S; SST-CP/TF/BF supported; runtime unknown"
+      }
+    ],
+    "correspondence": "Yun Chen, v2 p1 corresponding author and contact block",
+    "audit": "reports/S02_audit.md",
+    "data": "serving.csv",
+    "lineage": "Project page, poster, slides and v1 are one earlier version. v2 extends methods and changes benchmark results. Same research family, no net-new host inferred from version count.",
+    "source_id": "S02",
+    "reviewed": "2026-12-14"
+  },
+  "S03": {
+    "version": "fea6cb99d037d11f86f9c45a6991b9e5764f4529",
+    "release": "2026-02-16 metadata; current f4db020a045a92cc212199f889e57d55f9fa6391 2026-10-30",
+    "dataset": "https://huggingface.co/datasets/ml-energy/benchmark-v3",
+    "license": "Hub metadata Apache 2.0; gated, no raw redistribution",
+    "paper": "V3 Hub metadata; benchmark c1d6557fbf7c7c495749b0fcf649f71774eabde9 lines 912-929, Zeus v0.13.1"
+  },
+  "S04": {
+    "study_id": "Fu_LLMCO2",
+    "paper": "LLMCO2: Advancing Accurate Carbon Footprint Prediction for LLM Inferences",
+    "doi": "10.1145/3757892.3757901",
+    "versions": [
+      "HotCarbon 2025 program 2025-07-10 paper 1, PDF p4 §5 Table 2",
+      "ACM SIGEnergy Energy Informatics Review 5(2), 63–68, 2025-07, crossref.json",
+      "Prior version arXiv:2410.02950v1 is not an independent study"
+    ],
+    "primary_url": "https://hotcarbon.org/assets/2025/paper-1.pdf",
+    "repository": "https://github.com/fuzhenxiao/LLMCO2",
+    "commit": "6c9538cc961de0725050c0e22a98731372a6d50c",
+    "license": "No separate license located in paper or root. Retain original and code locally, distribute only source links, digests and audit.",
+    "retrieved": "processed_accessible",
+    "measurement": "p4, Sarathi, NVML and RAPL CPUs including DRAM. 5 executions averaged per inference. No usable split package energy + time.",
+    "hardware": "p4 A100 DGX paired with 2×8480C and H100 DGX with 2×7742. Contradicts NVIDIA standard guides dgxa100.html L462 and dgxh100.html L396. Retain both descriptions without reassignment.",
+    "support": "Shape scan of processed data only. Two representations of 8k + 1k with byte-identical labels, and 1k test labels. Raw run count unknown. No valid CPU W.",
+    "sku": [
+      {
+        "model": "Intel Xeon Platinum 8480C",
+        "ref": "https://www.intel.com/content/www/us/en/products/sku/231730/intel-xeon-platinum-8480c-processor-105m-cache-2-00-ghz/specifications.html",
+        "source": "Intel ARK 231730, intel_cn.html L2515,2542,2698,2813,3087",
+        "cores": 56,
+        "threads": 112,
+        "Nominal_TDP_W": 350,
+        "launch": "Q1 2023",
+        "platform": "Sapphire Rapids, 4th gen; 2S; SST-CP/TF supported, BF not supported; runtime unknown"
+      },
+      {
+        "model": "AMD EPYC 7742",
+        "ref": "https://www.amd.com/en/support/downloads/drivers.html/processors/epyc/epyc-7002-series/amd-epyc-7742.html",
+        "source": "amd.html L6664/6683/6779/6819–6820 and amd_2019.html L32/389",
+        "cores": 64,
+        "threads": 128,
+        "Nominal_TDP_W": 225,
+        "launch": "2019-08-07 (2nd gen launch)",
+        "platform": "EPYC 7002, SP3, 1P/2P, cTDP value not established here"
+      }
+    ],
+    "correspondence": "Zhenxiao Fu, p1 authors contact information",
+    "audit": "reports/S04_audit.md",
+    "data": "archive.csv",
+    "lineage": "Graph representations share the same trailing labels. Paper and repository from one study.",
+    "source_id": "S04",
+    "reviewed": "2026-12-14"
+  },
+  "S05": {
+    "study_id": "Fadel_WattCounts",
+    "paper": "Watt Counts: Energy-Aware Benchmark for Sustainable LLM Inference on Heterogeneous GPU Architectures",
+    "doi": "10.48550/arXiv.2604.09048",
+    "versions": [
+      "2026-04-10 v1, Appendix B pp12–13 Table 7"
+    ],
+    "primary_url": "https://arxiv.org/abs/2604.09048v1",
+    "repository": "https://github.com/maufadel/wattgpuplus",
+    "commit": "dc97de53fe7fe6c56d24277953b8e227870f4698",
+    "related_repo": "https://github.com/maufadel/wattgpu",
+    "related_commit": "4e010359c167ac8c65b55aabd1aafbf765ae5d91",
+    "license": "v1 paper CC BY-NC-ND 4.0. WattGPU+ author data CC BY 4.0 per README L54–55. Code Apache 2.0. WattGPU README L95–97 Apache 2.0. Screened data derived from WattGPU+ with omitted fields, date truncation, added source/deduplication and status fields.",
+    "retrieved": "processed_accessible",
+    "measurement": "GPU NVML 10 Hz. Separate RAPL CPU/DRAM bare metal validation only, energy share denominator GPU+CPU+DRAM. No absolute CPU label.",
+    "hardware": "Intel Core i9-9900K, 32 GB RAM, one RTX 4090. Consumer platform for validation only. No RTX 4090 in accessed run extracts.",
+    "support": "3 validation shares, repeats unavailable for this subset. WattGPU+ 5578 rows with cpu_energy and dram_energy always 0.0. WattGPU 4798 rows without CPU/DRAM, all overlap. No CPU power labels.",
+    "sku": [
+      {
+        "model": "Intel Core i9-9900K",
+        "ref": "https://www.intel.com/content/www/us/en/products/sku/186605/intel-core-i99900k-processor-16m-cache-up-to-5-00-ghz/specifications.html",
+        "source": "Intel ARK 186605, intel_cn.html L2555/2582/2744/2865/3778",
+        "cores": 8,
+        "threads": 16,
+        "Nominal_TDP_W": 95,
+        "launch": "Q4 2018",
+        "platform": "Coffee Lake, 9th gen, 1S only. Not applied to server extracts."
+      }
+    ],
+    "correspondence": "Mauricio Fadel Argerich, first author, v1 p1 contact",
+    "audit": "reports/S05_audit.md",
+    "data": "shares.csv, screened.csv, screened_counts.csv",
+    "lineage": "WattGPU+ inherits original 50-model benchmark and introduces 10 quantized models. Earlier WattGPU file entirely contained under declared exact key. Distinct from Table 7 validation.",
+    "source_id": "S05",
+    "reviewed": "2026-12-14"
+  },
+  "S06": {
+    "source": "The Price of Prompting",
+    "status": "processed_accessible",
+    "branch": "A",
+    "paper": "arXiv:2407.16893v2 (2026-03-03) pp.2–3,5 Tables 4–5",
+    "dataset": "https://huggingface.co/datasets/ejhusom/llm-inference-energy-consumption/tree/eb9597d939e5ed3e4a775a8de104e64e28eef671/data",
+    "version": "eb9597d939e5ed3e4a775a8de104e64e28eef671",
+    "release": "2024-06; revision 2024-08-15; sampled May 2024",
+    "license": "CC-BY-SA-4.0 data only; retain paper and code rights",
+    "scope": "15 CSV paths / 14 distinct objects; 5 prefixes, one complete row each, 4 distinct; server bytes=0-4095, other .prefix bytes=0-8191",
+    "hardware": "EPYC 7643/A5000; W-2223/A2000; i5 11th CPU-only; i7 10th/Quadro RTX 4000. Populated sockets unknown.",
+    "measurement": "MELODI process kWh, GPU total, Ollama durations ns. Installed Scaphandre unknown. No full package.",
+    "melodi": "d55dae917c7fe234b9788bd514f066a4e7efa299",
+    "scaphandre_reference": "04cc6ec9a4926ec73f432b21c8378deee939e824",
+    "contact": "Dataset card L85. No contact made.",
+    "n_verified_package": 0,
+    "observed_date": "2026-12-14"
+  },
+  "S07": {
+    "source": "EdgeBOL",
+    "status": "processed_accessible",
+    "branch": "A",
+    "paper": "CoNEXT 2021 10.1145/3485983.3494849 PDF pp.8–9",
+    "dataset": "https://github.com/jaayala/energy_edge_AI_dataset/tree/db3a87c90ac5f9893693f120cf2a36004ed4ca8d",
+    "version": "db3a87c90ac5f9893693f120cf2a36004ed4ca8d",
+    "license": "MIT 2021 jaayala repository; article rights separate",
+    "hardware": "i7-8700K and RTX 2080 Ti",
+    "scope": "1000 aggregate rows of 150 COCO images per row; date_exp codes 2011161306–2011181823; no per-image file",
+    "measurement": "README L6,41–48; RAPL, NVIDIA driver and external meter, visual recognition",
+    "contact": "Not needed. No LLM workload.",
+    "n_verified_package": 0,
+    "observed_date": "2026-12-14"
+  },
+  "S08": {
+    "source": "Evaluating the Influence of Measurement Frequency on Energy Readings Using Intel RAPL and NVIDIA NVML",
+    "status": "not_relevant",
+    "branch": "A",
+    "paper": "https://hotcarbon.org/assets/2026/paper-46.pdf pp.2–3 Figs.1–2",
+    "dataset": "https://github.com/hm-green-it-lab/hotc2026/tree/f3afadc52ab9b79a745bc17034f3f4393cc24176",
+    "version": "f3afadc52ab9b79a745bc17034f3f4393cc24176",
+    "release": "HotCarbon 2026; capture dates unknown",
+    "license": "No top-level LICENSE observed. Do not redistribute raw files.",
+    "hardware": "dual Xeon Gold 6326 / 2 A100; Ryzen 5950X / 4090; EPYC 9135 / RTX PRO 6000; EPYC 7702 / RTX 5060 Ti",
+    "scope": "588 NPB tests reported. Checked CPU config index with 336 keys, no raw curves.",
+    "measurement": "RAPL/DRAM and GPU NVML with external meter for primary pair; only GPU supplemental tests",
+    "contact": "Not needed. No LLM workload.",
+    "n_verified_package": 0,
+    "observed_date": "2026-12-14"
+  },
+  "S09": {
+    "version": "312 v2",
+    "release": "2026-07-17 catalog update",
+    "dataset": "https://data.nlr.gov/submissions/312",
+    "license": "DOE/NLR/ALLIANCE full notice attached; retained locally",
+    "paper": "DOI 10.7799/3025227; arXiv:2604.07345v1 pp.14–15,34–35"
+  },
+  "S10": {
+    "source": "Dissecting the Carbon–SLO Tension in Geo-Distributed LLM Serving",
+    "status": "summary_only",
+    "branch": "B",
+    "paper": "https://arxiv.org/pdf/2610.14571v1#page=4 §III-B 2026-10-10 pp.1,4",
+    "dataset": "https://github.com/topcuburak/carbon-slo-at-geoscale/tree/34428ee4829828ff9c593a7b403f4c337af82a36",
+    "version": "34428ee4829828ff9c593a7b403f4c337af82a36",
+    "license": "MIT repository; article rights separate",
+    "hardware": "vLLM 0.6.3, A100-40GB; CPU SKU and physical count unknown",
+    "scope": "literature narrative; no known count of runs or machines. Original logs not included (README L152–155).",
+    "measurement": "CPU package approx 146 W under engine load (scope/window/method unresolved). Host 300 W is simulation only.",
+    "contact": "First author and route verified in paper p.1. Draft only.",
+    "n_verified_package": 0,
+    "observed_date": "2026-12-14"
+  }
+}

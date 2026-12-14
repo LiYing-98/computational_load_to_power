@@ -1,0 +1,17 @@
+{
+  "frozen": "T0",
+  "D0": "descriptive",
+  "D1": "3 distinct comparable V-R SKU, isolate dependency clusters, leave whole SKU",
+  "D2": "6+ SKU 2+ studies 4+ training SKU every split",
+  "D3": "3+ studies and adequate remaining support or repeated physical hosts per SKU for distinct held-host evaluation",
+  "M0": "a*N",
+  "M1": "a*T",
+  "M2": "a*N+b*T, D2 and 6 training SKU, >=4 TDP, rank 2, scaled condition <=1e6",
+  "M3": "a*K",
+  "M4": "vendor, crossed sources >=2 per class, >=3 training SKU/class, unseen unsupported",
+  "M5a": "independent matched system or loaded idle + delta",
+  "M5b": "independent matched idle + beta*(stress-idle)",
+  "loss": "nonnegative physical baseline coefficients; node W absolute loss, effective weights w*x in median of y/x for positive x; no post-test changes",
+  "validation": "whole SKU, separate source and known host; no row randomization; test labels hidden until predicted; W-MAE, RMSE, bias, MAPE, MdAPE, tails, paired gains on common support",
+  "fallback": "none"
+}

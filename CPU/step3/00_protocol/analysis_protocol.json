@@ -1,0 +1,77 @@
+{
+  "version": "1.0",
+  "target": "sum of complete, disjoint physical CPU package energy in a common active window / valid seconds",
+  "primary": "V-R online_active conventional GPU text LLM",
+  "secondary": "separate offline_active",
+  "stop": "No promotion of proxies, summary rows, unmatched references or unidentified physical clusters",
+  "branches": [
+    "V-R",
+    "V-S",
+    "P-H",
+    "P-U",
+    "A",
+    "B"
+  ],
+  "atol_W": 0.000001,
+  "rtol": 1e-8,
+  "weights": "within session runs equal; equal sessions within cluster, clusters within SKU, SKU equal; study-equal sensitivity",
+  "quantile": "linear, sample sd ddof=1 only if n>1",
+  "download_MB": 500,
+  "single_MB": 100,
+  "units": [
+    "J",
+    "W",
+    "s",
+    "physical core",
+    "populated package"
+  ],
+  "seed": 20261214,
+  "abs_W": [
+    5,
+    10,
+    20,
+    50,
+    100
+  ],
+  "pct": [
+    2,
+    5,
+    10,
+    20
+  ],
+  "impact_pct": [
+    0.5,
+    1,
+    2,
+    3,
+    5
+  ],
+  "bootstrap": {
+    "min_clusters": 8,
+    "n": 2000
+  },
+  "gpus": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "gpu_W": [
+    300,
+    500,
+    700
+  ],
+  "planning_cpu_W": [
+    200,
+    400
+  ],
+  "bias_W": [
+    5,
+    10,
+    20,
+    50,
+    100,
+    200
+  ],
+  "anchors": "same host, complete scope, configuration, independently observed, positive separated denominator (1e-6 W numerical floor), no clipping"
+}

@@ -1,0 +1,154 @@
+{
+  "S01": {
+    "comparison_HotCarbon_2025_p4_Fig1": [
+      {
+        "fig1_J_per_token": 0.444,
+        "match_three_decimals": true,
+        "raw_J_per_token": 0.44410658557978133,
+        "run_id": "S01_001"
+      },
+      {
+        "fig1_J_per_token": 0.091,
+        "match_three_decimals": false,
+        "raw_J_per_token": 0.0890620808998536,
+        "run_id": "S01_179"
+      },
+      {
+        "fig1_J_per_token": 0.062,
+        "match_three_decimals": false,
+        "raw_J_per_token": 0.058147558753779756,
+        "run_id": "S01_184"
+      }
+    ],
+    "files_by_records": {
+      "0": 1,
+      "1": 177,
+      "2": 4
+    },
+    "max_abs_E_over_T_minus_reported_W": 3.55607827934e-14,
+    "max_abs_package_minus_reported_W": 2e-14,
+    "method": "ZIP bytes across releases, unique keys, strict dict-of-list decoding and decimal arithmetic using flat package fields, no production parser",
+    "n_fallback": 176,
+    "n_json": 182,
+    "n_nested": 185,
+    "n_signatures": 185,
+    "n_zero": 176,
+    "valid": {
+      "deepspeed": {
+        "max_W": 178.82983432674578,
+        "mean_W": 178.7960457012245,
+        "median_W": 178.7960457012245,
+        "min_W": 178.76225707570322,
+        "n": 2,
+        "sample_sd_W": 0.047784332466143054
+      },
+      "vllm": {
+        "max_W": 191.65707558671772,
+        "mean_W": 190.39096967817295,
+        "median_W": 190.7044271735991,
+        "min_W": 189.16519426152794,
+        "n": 7,
+        "sample_sd_W": 1.001242910082971
+      }
+    }
+  },
+  "S03": {
+    "counts": {
+      "missing": 321,
+      "stable": 274,
+      "supplement": 99
+    },
+    "four_gpu_median_W": 515.7546509856273,
+    "four_gpu_n": 43,
+    "method": "frozen zone 0+2 and per-GPU energies divided by the matching steady duration",
+    "models": 22,
+    "pearson_proxy_vs_gpu": -0.6931304758183803,
+    "records": 694,
+    "scan_groups": 36,
+    "stable": {
+      "max_W": 587.2800982527904,
+      "mean_W": 534.5121085792694,
+      "median_W": 535.1184702838389,
+      "min_W": 493.5720964549507,
+      "n": 274,
+      "sample_sd_W": 20.539292985178665
+    }
+  },
+  "S05": {
+    "cpu_zero": 5578,
+    "dram_zero": 5578,
+    "key": [
+      "generation_tokens_total",
+      "gpu_energy",
+      "gpu_type",
+      "lambda_qps",
+      "measurement_duration",
+      "model"
+    ],
+    "matched": 4798,
+    "method": "exact original strings on every shared CSV column, no numeric rounding",
+    "subset": 4798,
+    "union": 5578,
+    "unmatched_subset": 0
+  },
+  "S09": {
+    "known_hosts": 3,
+    "known_sessions": 3,
+    "method": "join by run+window identifiers, top-level channel sum vs CPU/GPU joint valid E/T, no time-series replay",
+    "missing": 2,
+    "primary": 2424,
+    "records": 2426,
+    "stats": {
+      "finite": {
+        "max_W": 249.21628260971832,
+        "mean_W": 244.1299885399311,
+        "median_W": 243.9889913084097,
+        "min_W": 241.34149214255146,
+        "n": 1024,
+        "sample_sd_W": 1.1073938300587172
+      },
+      "offline": {
+        "max_W": 259.14670004425614,
+        "mean_W": 248.59232811898693,
+        "median_W": 248.55600501736862,
+        "min_W": 246.40057536463968,
+        "n": 1200,
+        "sample_sd_W": 0.5837752691892749
+      },
+      "rate": {
+        "max_W": 236.2305888903316,
+        "mean_W": 230.25401108611175,
+        "median_W": 230.26307558427072,
+        "min_W": 225.9076604635302,
+        "n": 200,
+        "sample_sd_W": 2.1180862819335644
+      }
+    }
+  },
+  "independent_of_production_functions": true,
+  "input_sha256": {
+    "01_sources/raw/S01/first_results.zip": "97e3028f0f457ca2120ce65c987b560833ff9aab63c324c65161b7ec6b283077",
+    "01_sources/raw/S01/snapshot.zip": "7fb541dfba0bf8faf002b8be20a26a4c4a9e5b3b4d0ab3bbb60cc4fc6cef3146",
+    "01_sources/raw/S05/watt_counts_subset.csv": "280510e119b2ea75105f5fa46f4813930045cf90d027d3834813c022568740ba",
+    "01_sources/raw/S05/wattcounts_runs.csv": "75bcdda72c2695348e559b1107596f4f94f14ff39a27679f0f9720819aa62db6",
+    "01_sources/references/S05/screened.csv": "196c61a19bf67183db3a4f6e6027dd9fdff8d1fdb323f2cfd5db48c684fa20c9",
+    "01_sources/references/S05/screened_counts.csv": "bb26366ee254599db90e0638263ae59d65e3b91169f5b0250bc527d06fd503fb",
+    "02_data_audit/run_master.csv": "8080911e8c06853ff1db09ef260ee8a9c5dfb1b7c1e677f94657706c169e8547",
+    "02_data_audit/run_master.parquet": "daeb576e4be6748b0e328b63f27a94513aa56fd8740f738024e8ee0c9558cbce",
+    "02_data_audit/tokenpowerbench_file_audit.csv": "b2856022f2c4ff006a859d60cfea2acee6fe540ee5af19e9339027768784df72",
+    "02_data_audit/tokenpowerbench_run_audit.csv": "fde37d5d1442f48149ee2684defae7d7249bd8fe92d966d91b900c58c8c03612",
+    "02_data_audit/tokenpowerbench_run_audit.parquet": "f5c5fe62142c55412a03d3e20b28353b8ef6bcc67fb35a877425f9e9ae5202a3",
+    "CPU/step1/01_data/paired_run_master.parquet": "83f3407bfa2ac0265aaac639d1fc0d2b9d6fef36da4409427203683bba0fc0b5",
+    "CPU/step2/01_data/run_master.parquet": "ada00dca745c1591c73bb6e493c60a2119892b7959fe2d52dcd2b593f758e51b",
+    "CPU/step2/01_data/window_power.parquet": "1b1f169b06ec5131f66c1c70735fbfe4a9c7877e065156816d7447a327e975ae"
+  },
+  "limits": "No device calibration, no independent proof of host identities or physical package completeness. Historical inputs are frozen aggregate tables. Literature-only records are reviewed separately.",
+  "master_branches": {
+    "B": 6077,
+    "P-H": 2433,
+    "P-U": 373
+  },
+  "master_rows": 8883,
+  "review": "independent_raw_v1",
+  "status": "passed"
+}

@@ -1,0 +1,17 @@
+﻿figure_id,title,status,png,svg,data,input,sha256,notes
+A01,来源覆盖,produced,measurement/A01.png,measurement/A01.svg,source/A01.csv,01_sources/coverage_flags.csv,8f0c111fe0ef997f3aa06766b1a1984cc7bf17f3f9f0262855af8b1053acb7d4,S02 为文献汇总，S03、S09 为历史代理。逐次记录的可得性与完整物理封装的可信程度分别判断。
+A02,JSON 文件与观测,produced,measurement/A02.png,measurement/A02.svg,source/A02.csv,02_data_audit/tokenpowerbench_file_audit.csv,6fdfe3f840325d607bb3e7a30a4121529ec35e58d4993a7a3a435d75f6cfa0b8,2025 年。177 份文件各一条、4 份各两条、1 份无记录。零值原因未逐次确证，不能当作待机。
+A03,物理证据准入,produced,measurement/A03.png,measurement/A03.svg,source/A03.csv,02_data_audit/support_summary.csv|02_data_audit/measurement_gate.json,9ef6f91b6063d3e94b5332610eb314ab280ec83e6fca2a7dd2eee15074d31839,保守簇可跨分支重复。已知的 3 台 NLR 主机同属一个平台参考，不能算作 3 个可训练型号。A 类仅在来源筛查层记录。
+B01,分层功率分布,produced,amplitude/B01.png,amplitude/B01.svg,source/B01.csv,02_data_audit/run_master.csv|02_data_audit/literature_summary_master.csv,08fa4d7d3d61d87280fe7590d71ff7c4d89af1533a9eca5b53beb69dc9d28a69,各组的测量域和时间窗不同。S01 为过滤后的基准窗口，NLR 与 ML.ENERGY 复用冻结主窗，Blackwell 仅一套研究平台。
+B02,按已报告的实体 CPU 颗数折算,produced,normalization/B02.png,normalization/B02.svg,source/B02.csv,03_amplitude_analysis/normalized_power.csv|03_amplitude_analysis/conditional_proxy_comparison.csv,58be4860e1ee631c3f42cf8df51255061faa1294b681d47ae181f5358c9bb659,左图为双路合计除以 2。右图另假定两个完整互斥封装均已覆盖，不代表单颗实测；ML.ENERGY 的实际颗数未知。
+B03,同一 TDP 的汇总观测,produced,normalization/B03.png,normalization/B03.svg,source/B03.csv,03_amplitude_analysis/normalized_power.csv,30bf42e52343b409321dfb30400ae8882589bdedd453152de90ec30a46a91f3f,10 个条件的点按原始坐标绘制，重复整数 W 重合。型号、使用的 GPU 数和服务条件应随数值保留。
+B04,功率参考尺度随服务配置变化,produced,normalization/B04.png,normalization/B04.svg,source/B04.csv,03_amplitude_analysis/normalized_power.csv|03_amplitude_analysis/conditional_proxy_comparison.csv,30bf42e52343b409321dfb30400ae8882589bdedd453152de90ec30a46a91f3f,仅有一个可核型号。660 W 为双路标称参考。按核折算含非核心部分，不能解释为单个核心的实测耗电。
+B05,软件与状态边界,produced,amplitude/B05.png,amplitude/B05.svg,source/B05.csv,02_data_audit/tokenpowerbench_run_audit.csv|03_amplitude_analysis/normalized_power.csv,ec7f9bfacab4c0ea73aee43d62074f21748219abb4386bd2ca49ce4b8f7f9dcb,Qwen 与 gpt-oss 使用的 GPU 数不同。S01 的主机、批量、监控窗未能配平，图中不估计引擎效应。
+B06,历史与新增证据,produced,amplitude/B06.png,amplitude/B06.svg,source/B06.csv,03_amplitude_analysis/platform_summary.csv,69ed0a315166769da4c95579dcb6e619b5aaf9d214a56ad748c2c9a6d92c7dcb,旧版与新版不得合并。跨来源的瓦数差同时包含计量、软件和硬件差异，不能据此识别处理器厂商效应。
+C01,混杂证据,produced,amplitude/C01.png,amplitude/C01.svg,source/C01.csv,03_amplitude_analysis/confounding_matrix.csv,fcb1e949cc89ce223949dc7392ed391660f59e9b8c406c2d47edc5eb833cedda,可比 V-R 型号数为 0，文献汇总仅 1 个。没有支持计算 TDP 与物理核心数相关系数的跨型号样本。
+C02,误差影响,produced,amplitude/C02.png,amplitude/C02.svg,source/C02.csv,03_amplitude_analysis/error_budget_scenarios.csv,3258bbde2c3791559bd4ec8d65e40a120560fe3c052ef69d729850dc34248ac1,影响 = CPU 绝对误差 /（CPU 功率 + GPU 合计功率）。仅为两项合计的情景敏感性，不代表整机误差或工程合格率。
+D01,模型支持门,produced,evaluation/D01.png,evaluation/D01.svg,source/D01.csv,04_model_evaluation/support_diagnostics.csv,318ceb4acc6e7240d9ba8cb59aea20eebbf7f398948c0cfff901b90fddf1de2e,数字为实际可用独立单位数 / 最低数量。D3 的来源和主机两种验证分别判断。M0–M5b 无训练、无预测、无误差分数。
+D02,条件评价,not_supported,,,,,,无可训练主集或真实留出预测
+D03,条件评价,not_supported,,,,,,无可训练主集或真实留出预测
+D04,条件评价,not_supported,,,,,,无可训练主集或真实留出预测
+D05,条件评价,not_supported,,,,,,无可训练主集或真实留出预测

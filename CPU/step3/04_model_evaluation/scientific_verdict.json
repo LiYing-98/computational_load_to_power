@@ -1,0 +1,150 @@
+{
+  "verdict": "insufficient_cross_hardware_support",
+  "evidence_level": "D0",
+  "decision": "retain scoped references; prioritize topology metadata and matched calibration, pause cross-hardware fitting",
+  "primary_label_count": 0,
+  "approved_for_production": false,
+  "unknown_server_prediction": "calibration_required",
+  "research_questions": [
+    {
+      "question": "RQ1",
+      "status": "supported_within_scope",
+      "evidence": "来源与原件",
+      "population": "10 组，S01 185 条，S02 新版 10 行",
+      "finding": "新增 9 条非零代理，1 个汇总 SKU，0 个 V-R",
+      "limitation": "原始主机计数器缺失，未覆盖所有潜在非公开资料",
+      "cannot_infer": "从 9 个样本到 9 台主机",
+      "evidence_needed": "运行到主机、域和窗口映射"
+    },
+    {
+      "question": "RQ2",
+      "status": "partially_supported",
+      "evidence": "文献汇总",
+      "population": "1 个型号，1 套双路平台",
+      "finding": "两模型均值 355.4 和 313.6 W，每颗折算 177.7 和 156.8 W",
+      "limitation": "仅按五档请求率平均，逐窗 SD 未知",
+      "cannot_infer": "实测每颗负载相同",
+      "evidence_needed": "公开双路逐窗分项、持续时间和 host"
+    },
+    {
+      "question": "RQ3",
+      "status": "inconclusive",
+      "evidence": "文献汇总与独立条件折算",
+      "population": "V-S 1 SKU，V-R 0",
+      "finding": "660 W 参考下分组均值比 53.85% 和 47.52%",
+      "limitation": "横向无 TDP 或核数变化",
+      "cannot_infer": "存在统一比例",
+      "evidence_needed": "同协议多型号、同机标定"
+    },
+    {
+      "question": "RQ4",
+      "status": "partially_supported",
+      "evidence": "配置关联",
+      "population": "S02 一平台，S09 三机各一模式",
+      "finding": "v2 两套服务组合均值相差 41.8 W",
+      "limitation": "模型和活动 GPU 数共同变化，NLR 模式与主机绑定",
+      "cannot_infer": "差异完全由引擎或 GPU 数引起",
+      "evidence_needed": "同机交错切换单因素并记后台活动"
+    },
+    {
+      "question": "RQ5",
+      "status": "blocked",
+      "evidence": "资格审查",
+      "population": "可训练 SKU 0、来源 0",
+      "finding": "D0，7 个候选均不适用",
+      "limitation": "V-S 单列，未拟合",
+      "cannot_infer": "任何跨机精度",
+      "evidence_needed": "D1 至少 3 个 V-R 型号且依赖簇可隔离"
+    },
+    {
+      "question": "RQ6",
+      "status": "supported_within_scope",
+      "evidence": "规划情景",
+      "population": "144 个算术情景，0 个预测",
+      "finding": "200 W CPU 加 4×500 W 时 20 W 占两项的 0.91%",
+      "limitation": "缺完整同窗整机评价",
+      "cannot_infer": "该比值等于整机模型误差",
+      "evidence_needed": "独立标定和真实同窗同节点分项"
+    },
+    {
+      "question": "H0",
+      "status": "inconclusive",
+      "evidence": "分组折算",
+      "population": "1 个双路汇总型号",
+      "finding": "均值折算差 20.9 W/颗",
+      "limitation": "无单双路控制对",
+      "cannot_infer": "固定单颗功率可迁移",
+      "evidence_needed": "同型号同状态不同安装颗数"
+    },
+    {
+      "question": "H1",
+      "status": "inconclusive",
+      "evidence": "文献汇总",
+      "population": "1 个 TDP 水平",
+      "finding": "295–357 W，44.70%–54.09%",
+      "limitation": "条件差异不等于跨型号斜率",
+      "cannot_infer": "TDP 足够或已被否定",
+      "evidence_needed": "跨型号 TDP 梯度和整型号留出"
+    },
+    {
+      "question": "H2",
+      "status": "blocked",
+      "evidence": "设计支持",
+      "population": "0 个可训练型号",
+      "finding": "双参数矩阵不可估",
+      "limitation": "缺独立截距、斜率支持",
+      "cannot_infer": "存在可发布截距",
+      "evidence_needed": "每折至少 6 型号、4 档 TDP、满秩"
+    },
+    {
+      "question": "H3",
+      "status": "inconclusive",
+      "evidence": "汇总层按核折算",
+      "population": "仅 96 物理核",
+      "finding": "3.70 与 3.27 W/核",
+      "limitation": "包含非核心耗电",
+      "cannot_infer": "核心实际耗电等于该数值",
+      "evidence_needed": "相近 TDP 不同核数的交叉对照"
+    },
+    {
+      "question": "H4",
+      "status": "inconclusive",
+      "evidence": "来源混杂",
+      "population": "可核实厂商仅一个",
+      "finding": "候选 Intel 51.46% 与 NLR 31.98%–34.53% 量纲可算",
+      "limitation": "两个代理均未被提升",
+      "cannot_infer": "厂商固有比例",
+      "evidence_needed": "每类多个型号并有跨来源重叠"
+    },
+    {
+      "question": "H5",
+      "status": "blocked",
+      "evidence": "缺标定",
+      "population": "0 个匹配空闲压力组",
+      "finding": "外部每颗 64.1 W 和 338.6 W",
+      "limitation": "机、域、设置未匹配",
+      "cannot_infer": "已得到服务功率增量",
+      "evidence_needed": "同机独立系统及加载空闲、活动与压力"
+    },
+    {
+      "question": "H6",
+      "status": "inconclusive",
+      "evidence": "无有效外推",
+      "population": "0 折",
+      "finding": "无预测误差",
+      "limitation": "缺少可重复失效证据",
+      "cannot_infer": "需要复杂模型或证明无需复杂模型",
+      "evidence_needed": "先评估简式真实留出与误差价值"
+    },
+    {
+      "question": "H7",
+      "status": "supported_within_scope",
+      "evidence": "多源审计",
+      "population": "0 个 V-R 和 1 个 V-S 型号",
+      "finding": "证据只支持 D0",
+      "limitation": "受限于当前公开覆盖",
+      "cannot_infer": "所有未检索资料都无效",
+      "evidence_needed": "元数据补证或同协议新增实测"
+    }
+  ]
+}

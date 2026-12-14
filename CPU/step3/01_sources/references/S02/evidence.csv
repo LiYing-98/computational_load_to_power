@@ -1,0 +1,11 @@
+source_id,evidence_id,artifact,locator,observation,limit
+S02,S02_hardware,"v2.pdf","p2 §II-D","one dual-socket Intel Xeon Platinum 8558, dual RTX PRO 6000 Blackwell Server Edition, 512 GB DDR5; CPU deep idle disabled","study_linked; server operation with other users possible"
+S02,S02_target,"v2.pdf","p2 §II-A; p3 §III-A","RAPL CPU package + separate DRAM and NVML at 10 Hz; two sockets; IPMI BMC about every 1.5 s","package sum at study level; no per-socket log or independent AC"
+S02,S02_cross-check,"v2.pdf","p2 §II-A/B","reported CPU discrepancy 0.1–0.3%; IPMI 2 s averaging; 3.3 s shift for phases","not a pointwise calibration tolerance"
+S02,S02_conditions,"v2.pdf","pp2–3 §II-D; p5 Table III","Poisson ShareGPT serving 1/2/4/8/16 req/s; Qwen3.8-27B TP2 thinking disabled; gpt-oss-20b single GPU, other idling","10 averages over 3 windows of 300 s; integer watts"
+S02,S02_boundary,"v2.pdf","p3 §III-A; p5 Table II","SWE-bench and Terminal-Bench agentic; AIME and MATH-500 reasoning; pre/post loaded-idle 300 s is platform-level in text","do not import into ordinary service or use as independent package anchors"
+S02,S02_sharing,"v2.pdf","p6 §III-E","one server, other users ran workloads occasionally","no independent hosts or controlled sharing contrast"
+S02,S02_earlier,"v1.pdf","pp3–4 §3; pp6–7 §4.3 Table 2","two 8558, 256 GB, vLLM 0.19.1, IPMI 1Hz, CPU cross-check 0.1–0.6%","P-H summary archived only; duration and repeats unclear"
+S02,S02_repo,"repo.html + static*.html","GitHub embedded tree entries","README + site + six figures, poster and slides, no raw run files in listed tree","project website and paper one lineage"
+S02,S02_availability,"releases.html + issues.html + closed.html","public lists","no releases and no issues found; anonymous REST rate limit","bounded negative evidence only"
+S02,S02_spec,"intel_family.html","L5161,5174,5189 + Intel ARK 237255 CPU Specifications","SKU 8558, 48 cores, 96 threads, TDP 330 W, 2S, Q4 2023","specifications are not runtime power limits"

@@ -1,0 +1,8 @@
+source_id,evidence_id,artifact,locator,observation,limit
+S05,S05_method,"v1.pdf","pp3–5 §3","GPU NVML 10 Hz; vLLM five iterations per config; finite batch or 300 s server, Poisson low 0.017, high 0.3","general protocol not validation sample count"
+S05,S05_validation,"v1.pdf","pp12–13 Appendix B Table 7","RTX 4090, i9-9900K, EnergyMeter RAPL CPU + DRAM and NVML GPU; CPU shares 7.0/7.4/16.6%","no matched energy denominator or absolute CPU W"
+S05,S05_availability,"v1.pdf","p11 §10","GitHub promised upon acceptance; supplementary material mentioned","no specific original validation data link there"
+S05,S05_subset,"wattgpu_README.md + watt_counts_subset.csv","L34,95–97 + header","4798 rows, 49 distinct model strings, no CPU or DRAM columns","subset only"
+S05,S05_expanded,"wattgpuplus_README.md + wattcounts_runs.csv","L28,36–56 + all records","5578 rows across 8 server GPU types, cpu_energy and dram_energy all zero","no valid CPU W, no RTX 4090"
+S05,S05_lineage,"screened.csv","subset_record","4798 exact five-field matches of subset to expanded file","do not add rows across publications"
+S05,S05_spec,"intel_cn.html","L2555,2582,2744,2865,3778","Core i9-9900K 8 cores, 16 threads, 95 W TDP, Q4 2018, 1S support","consumer validation platform only"

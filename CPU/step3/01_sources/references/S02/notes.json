@@ -1,0 +1,36 @@
+{
+  "study_id": "Luo_Blackwell",
+  "paper": "Where Does the Energy Go? Profiling LLM Agent Inference on Blackwell GPUs",
+  "doi": "10.48550/arXiv.2609.29707",
+  "versions": [
+    "2026-08-31 v1 p7 Table 2 (archive only)",
+    "2026-12-06 v2 p5 Table III (primary)"
+  ],
+  "primary_url": "https://arxiv.org/abs/2609.29707v2",
+  "repository": "https://github.com/rocky-lq/agent-energy-blackwell",
+  "commit": "efa4663ca5902583b379f887a583685b39c018b6",
+  "license": "arXiv nonexclusive distribution. No repository LICENSE observed. Retain locally; cite only facts.",
+  "retrieved": "summary_only",
+  "measurement": "v2 §II-A and II-D p2; §III-A p3. RAPL CPU package and DRAM at 10 Hz separately, NVML at 10 Hz, IPMI BMC ≈1.5 s. Not a utility meter. CPU difference 0.1–0.3% over evaluated workloads, not Table III row errors.",
+  "hardware": "One dual-socket 8558 server per v2, nominal 2 × 330 W, dual RTX PRO 6000 Blackwell Server Edition 96 GB, model uses two or one GPU. Unproven host continuity between versions.",
+  "support": "v2 10 literature summaries, two models × five rates, each mean across three 300 s windows. No raw repeats or cross-configuration independence. v1 five superseded summaries with unknown durations; never pool.",
+  "background": "v2 p2 §II-D deep CPU idle disabled, p6 §III-E occasional other workloads, no CPU cap reported",
+  "sku": [
+    {
+      "model": "Intel Xeon Platinum 8558",
+      "ref": "https://www.intel.com/content/www/us/en/products/sku/237255/intel-xeon-platinum-8558-processor-260m-cache-2-10-ghz/specifications.html",
+      "source": "Intel ARK product 237255, fields CPU Specifications, Supplemental Information, Expansion Options. Read via public web. Raw HTML unavailable via urllib. Family corroborated by intel_family.html L5161–5189.",
+      "cores": 48,
+      "threads": 96,
+      "Nominal_TDP_W": 330,
+      "launch": "Q4 2023",
+      "platform": "Emerald Rapids 5th gen; 2S; SST-CP/TF/BF supported; runtime unknown"
+    }
+  ],
+  "correspondence": "Yun Chen, v2 p1 corresponding author and contact block",
+  "audit": "reports/S02_audit.md",
+  "data": "serving.csv",
+  "lineage": "Project page, poster, slides and v1 are one earlier version. v2 extends methods and changes benchmark results. Same research family, no net-new host inferred from version count.",
+  "source_id": "S02",
+  "reviewed": "2026-12-14"
+}

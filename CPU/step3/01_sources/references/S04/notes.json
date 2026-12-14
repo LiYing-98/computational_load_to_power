@@ -1,0 +1,46 @@
+{
+  "study_id": "Fu_LLMCO2",
+  "paper": "LLMCO2: Advancing Accurate Carbon Footprint Prediction for LLM Inferences",
+  "doi": "10.1145/3757892.3757901",
+  "versions": [
+    "HotCarbon 2025 program 2025-07-10 paper 1, PDF p4 §5 Table 2",
+    "ACM SIGEnergy Energy Informatics Review 5(2), 63–68, 2025-07, crossref.json",
+    "Prior version arXiv:2410.02950v1 is not an independent study"
+  ],
+  "primary_url": "https://hotcarbon.org/assets/2025/paper-1.pdf",
+  "repository": "https://github.com/fuzhenxiao/LLMCO2",
+  "commit": "6c9538cc961de0725050c0e22a98731372a6d50c",
+  "license": "No separate license located in paper or root. Retain original and code locally, distribute only source links, digests and audit.",
+  "retrieved": "processed_accessible",
+  "measurement": "p4, Sarathi, NVML and RAPL CPUs including DRAM. 5 executions averaged per inference. No usable split package energy + time.",
+  "hardware": "p4 A100 DGX paired with 2×8480C and H100 DGX with 2×7742. Contradicts NVIDIA standard guides dgxa100.html L462 and dgxh100.html L396. Retain both descriptions without reassignment.",
+  "support": "Shape scan of processed data only. Two representations of 8k + 1k with byte-identical labels, and 1k test labels. Raw run count unknown. No valid CPU W.",
+  "sku": [
+    {
+      "model": "Intel Xeon Platinum 8480C",
+      "ref": "https://www.intel.com/content/www/us/en/products/sku/231730/intel-xeon-platinum-8480c-processor-105m-cache-2-00-ghz/specifications.html",
+      "source": "Intel ARK 231730, intel_cn.html L2515,2542,2698,2813,3087",
+      "cores": 56,
+      "threads": 112,
+      "Nominal_TDP_W": 350,
+      "launch": "Q1 2023",
+      "platform": "Sapphire Rapids, 4th gen; 2S; SST-CP/TF supported, BF not supported; runtime unknown"
+    },
+    {
+      "model": "AMD EPYC 7742",
+      "ref": "https://www.amd.com/en/support/downloads/drivers.html/processors/epyc/epyc-7002-series/amd-epyc-7742.html",
+      "source": "amd.html L6664/6683/6779/6819–6820 and amd_2019.html L32/389",
+      "cores": 64,
+      "threads": 128,
+      "Nominal_TDP_W": 225,
+      "launch": "2019-08-07 (2nd gen launch)",
+      "platform": "EPYC 7002, SP3, 1P/2P, cTDP value not established here"
+    }
+  ],
+  "correspondence": "Zhenxiao Fu, p1 authors contact information",
+  "audit": "reports/S04_audit.md",
+  "data": "archive.csv",
+  "lineage": "Graph representations share the same trailing labels. Paper and repository from one study.",
+  "source_id": "S04",
+  "reviewed": "2026-12-14"
+}
