@@ -1,0 +1,29 @@
+{
+  "stage": "CPU_step2",
+  "version": 1,
+  "seed": 20261214,
+  "support": "All ML text inference NLR member runs in three families. Different jobs and hardware nodes. Descriptive only. Never pool families for inference.",
+  "eligibility": "RAPL top level 0+1 only, no core added. Conditional P if historic name+topology unobserved. Never impute. Primary CPU and CPU/GPU association require observed duration >=95% and same scope. Report 90/95/100. Overlap durations, no cross-gap fill. Intervals with dt > 3 x session median flagged; forward RAPL µJ delta if verified against logger W; retain logged W as sensitivity; exclude negative deltas, resets, impossible values. NVML forward ZOH; linear sensitivity. Flag >800 W per channel only as upstream diagnostic; no backfilling in main analysis.",
+  "windows": {
+    "rate": "steady_candidate=outer start+[60,240]s per reference postprocess, not observed arrival. log-level 320 s entire_observed separately. 80% of inner interval sensitivity. No load-side thresholds.",
+    "finite": "inference_active from saved vLLM date minus duration until date. Timestamp precision 1s; two missing results excluded for main, outer same id kept. Sensitivity +1s both endpoints and interior. No direct request events.",
+    "offline": "inference_active=log.json start to end. 80% sensitivity.",
+    "startup": "online wait-for-server to ready interval at session level once. No idle classification.",
+    "unresolved": "No per-request sent or queue exit timestamps. No supply_active, drain, loaded_idle, system_idle or cpu_stress from power thresholds."
+  },
+  "statuses": "P conditional simultaneous local top level and NVML device sum allowed. Estimate full power only with per-run name/backend/topology proof. No official aggregate used as label.",
+  "scans": {
+    "rate": "job, dataset, default output policy, burstiness, TP and server instance fixed. N=300*rate, pacing and order confounded.",
+    "finite": "job, dataset, output length, seed, burstiness, num prompts; retain repeat; rate variable",
+    "offline": "job, output cap, observed batch, varying random seeds, no external rate",
+    "level": "partially_matched, current host only; metadata without power frozen first"
+  },
+  "mean": {
+    "near_constant": "if range < max(1 W, 1% of median) mark power variation too small for association. Non-power variables need >1 unique. At least four levels for primary groups; three exploratory; two only endpoints.",
+    "response": "use all raw values, repeated-condition medians; adjacent differences and least squares fits; last three or more distinct levels spanning >=2x via all x >= xmax/2 (include nearest x<=xmax/2); relative range over median, 3%,5%,10%. Only empirical flatness.",
+    "weight": "within family primary run-equal; session equal identical with one session; group-equal, level medians, duration sensitivity. Do not treat runs as independent hosts. No session CIs below eight independent sessions (each family has one).",
+    "shape": "See temporal_protocol.json. State statistics use covered-duration weighted observations; inter-run SD sample, within-run SD population.",
+    "paired": "same valid intersections only, CPU interval overlaps GPU ZOH. GPU board power meter envelope includes memory; no node claim."
+  },
+  "non_primary": "Training jobs only for boundary availability check, no pooled inference; if transfer scope lacks same RAPL ledger, no package comparison."
+}

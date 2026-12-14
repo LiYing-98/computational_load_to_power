@@ -1,0 +1,87 @@
+{
+  "stage": "CPU_step2",
+  "task": "D",
+  "interface_decisions": {
+    "time_axis": "Session tracking-start seconds. Window bins anchored to its own left endpoint; upper endpoint excluded. Carry only valid Task A intervals.",
+    "native_sampling": "Native per-stream rows use observed intervals and power. NVML polling may repeat a smoothed response; no paired inference at subsecond cadence. First paired grid is 1 s. Relative sensor timing does not establish direction.",
+    "lag_authorization": "Same-session host clock and valid episode pairing permit exploratory offsets at 1 s and 5 s in the designated evaluation windows, not subsecond lag claims. Use explicit Task A denial if provided.",
+    "included_windows": "Eligible primary windows and independent startup, entire_observed, interior_80pct when present. Exclude secondary clock-shift sensitivity windows from D to avoid duplicate support. S_rate steady_candidate is a protocol-based interval, not an unambiguous arrival episode.",
+    "known_boundaries": "Do not take ramps across nested event times. interior_80pct alone is a sensitivity cut, not a physical transition. Do not stitch per-run records to estimate whole-session or 60-second effects.",
+    "matched_reference": "Target CPU and GPU scales compared to native readings only over the target's actual accepted-time support. Session overviews are real continuous logs for visual orientation, not extra runs.",
+    "windows_with_two_to_four_bins": "Only time-weighted means and endpoint changes, no percentiles, CV, correlation, lag search, or model conclusions."
+  },
+  "registration": "Before viewing measured time series or results; authority for admissible signals and window definitions remains with the Task A measurement gate.",
+  "scope": "NLR only. No inversion of aggregated profiles, no mixed proxy and verified groups. No concatenation across runs, work modes, sessions or event windows. No imputed power. Window types overlap by design and are never added.",
+  "clock": "Use start-relative seconds from actual event times; intersect supported intervals. Carry interval means over their measured support; instantaneous samples use only the gate-authorized interpolation. Do not cross gaps, reset intervals, or classify operating states using power.",
+  "grid": {
+    "scales_s": [
+      1,
+      5,
+      10,
+      30,
+      60
+    ],
+    "anchor": "window start",
+    "native": "actual per-stream support intervals with time weights, clipped to window",
+    "pair_native": "use exact common measured intervals when coincident; otherwise event-anchored common grid no faster than the slower reliable source, only if Task A authorizes this resolution",
+    "coverage": 0.95,
+    "sensitivity": [
+      0.9,
+      0.95,
+      1
+    ],
+    "minimum_bins": 5,
+    "limits": "Only full-width bins count; preserve incomplete tails separately. 1 usable bin: mean only. 2 to 4: mean and exploratory endpoints only. 5 or more: distribution. No aggregation below reliable nominal period.",
+    "energy": "For all observed support including tails, and for accepted support alone, compare the raw integral to sum of valid mean times actual covered duration (rtol 1e-8, atol 1e-6 J). The common CPU/GPU domain uses interval intersections; no extrapolation."
+  },
+  "weights": "Within windows use valid duration, population SD (ddof=0) and left inverse weighted empirical CDF. Summarize per run first. Across runs report equal-run and equal-session with equal run weight within each session. No point-level inference or IID CIs.",
+  "comparison": "All eligible run windows at each scale and a separate native vs target comparison restricted to target's accepted full-width bins. For the latter, project their actual time support onto the native segments, obtaining identical duration and energy. Report support loss for each comparison. No assumptions about the unobserved time.",
+  "ramp": "Only adjacent valid intervals/bins with full coverage in both, contiguous at their shared boundary, and no known internal stage crossing. Report signed and absolute increments in W and per second between actual bin centers. Positive and negative tail magnitudes separately, negative values reported with negative sign.",
+  "constant": "Fit no model. Oracle centers are the time-weighted current-window mean and median on accepted support, separately at each scale. Error normalized by CPU+GPU is restricted to admissible common-time pairs with positive denominator. No facility or node inference.",
+  "sensitivity": {
+    "mae_W": [
+      5,
+      10,
+      20,
+      50
+    ],
+    "relative_mae": [
+      0.01,
+      0.02,
+      0.05,
+      0.1
+    ],
+    "cv": [
+      0.01,
+      0.02,
+      0.05,
+      0.1
+    ],
+    "delta_shape": [
+      0.01,
+      0.02,
+      0.03,
+      0.05
+    ],
+    "decision": "descriptive sensitivity, not engineering specifications"
+  },
+  "association": {
+    "method": "duration-weighted Pearson and linear slope C on G with intercept, Spearman using mid-mass tie ranks. One result per window. Interpret W per 100 and 1000 W and the observed W span.",
+    "min_span_W": 1,
+    "min_span_fraction": 0.01,
+    "guard": "For either channel, full observed range must be at least max(1 W, 1% absolute time-weighted median) and variance must be positive. Otherwise show W spread only. This is a descriptive guard, not a sensor resolution claim."
+  },
+  "lag": {
+    "convention": "corr(C(t),G(t+tau)); positive tau means CPU leads GPU. No realignment based on the peak.",
+    "seconds": 5,
+    "min_pairs": 30,
+    "min_fraction": 0.8,
+    "step": "common time grid period, through 5 s inclusive",
+    "support": "Only explicitly clock-authorized active windows at adequate resolution. Exclude pairs spanning gaps, stage changes or partial coverage. Unknown synchronization, coarse grids, short overlaps or native irregular timestamps give NA. Retain all valid lags and signed maximum r; ties prefer smaller absolute lag, then earlier lag. Exploratory only."
+  },
+  "cases": {
+    "rules": "Use only accepted windows, independent of power values. Prefer supply_active for fixed-rate online and inference_active otherwise; fallback to the explicitly labeled observational window when necessary. Use scan group or, if grouping unresolved, present individually identified examples, no claim of equal conditions. Rank distinct admissible planned rates; for each online rate group select minimum, lower middle and maximum. Rank finite experiments by planned rate or number of prompts, offline by batch size or number of prompts. For each other active family choose the group with most distinct conditions, ties by group ID, then endpoints plus a repeated condition nearest the middle where observed. Preserve special nonnumeric rates separately. Select one representative per recorded idle or stress state. Within a condition order by run ID. Never sort the main panel by CPU power.",
+    "diagnostics": "After computing results, per active family choose highest and lowest native CPU CV, greatest absolute native ramp W/s and greatest native max-minus-min W, ties by run ID. Mark as post hoc extremes even when also selected as main cases.",
+    "zoom": "10 s centered on the event window midpoint, or the full window when shorter. Raw curves without point decimation. Show observed gaps. Stage, domain and support qualifiers follow the measurement gate."
+  }
+}

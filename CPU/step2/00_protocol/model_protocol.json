@@ -1,0 +1,71 @@
+{
+  "stage": "CPU_step2",
+  "task": "E",
+  "registration": "2026-12-14, metadata design only; no NLR response data read in this workstream before registration. The task book and parent design audit provide the known design. Not an independent blind trial.",
+  "scope": "NLR Kestrel only. Per family, hardware evidence, label status and independently defined primary event window. One row per run. No historical ML.ENERGY, facility synthesis, stress, training, diffusion, or unlabelled idle as targets. Single collection session per family expected; no transfer claim.",
+  "gates": {
+    "measurement": "Require frozen measurement_gate.json, cohort_manifest.json and passed CPU window. No unresolved physical labels. Proxy/partial evidence stays proxy/partial. No mixing across states, labels or tasks.",
+    "pair": "GPU input only on eligible common-time pairs. Delta requires delta_allowed and positive sum. When the gate authorizes a proxy pair only, delta is diagnostic. CPU-only windows kept separately if no pair.",
+    "demand": "Only valid finite nonnegative configured rates within an online scan. They denote planned settings; unless the acquisition audit proves an external open-loop arrival process, M2 assesses a configuration response only. Fixed 1000-request tests not pooled with duration-controlled tests. Infinite-rate regimes described independently by C and not passed into any fit.",
+    "states": "Only one independently defined primary protocol window per run, not overlapping auxiliary windows. No M1 unless at least two independently evidenced primary states per hardware and family with distinct training and test support. No high-frequency point is assigned a role independently of its run."
+  },
+  "splits": {
+    "facts": "One recorded session or host per workload family. Independent host/session holdout unavailable. Time, demand and thermal drift may align. No between-session CIs or model selection via holdout.",
+    "condition": "Primary. Sort unique finite planned rates within online family or distinct batch values within offline family. Assign one-based ranks 3,8,13,... to evaluation. Keep all datasets, output caps, seeds and repeats at a given level together. Others are development. No random split. Mark interpolation and extrapolation using the actual folded training range.",
+    "forward": "Diagnostic on condition development only. Sort complete runs by planned event start then run_id. Reserve final ceil(20%) per family. Exclude training windows touching the open test interval. Repeated settings across time are allowed only here and explicitly flagged. No new-session inference.",
+    "scan": "Diagnostic on condition development only. Within family, group scans by dataset and output cap, so all seeds and repeated settings for that group stay together. Leave the chronologically last complete such group out. A new group is unsupported by the group-conditioned fits. Broad hardware baselines remain diagnostic at the family level.",
+    "failsafe": "Any unavailable split is marked with reason. No imputation, random point-level fallbacks, extrapolation as interpolation or fitting a new condition with test labels. Exclude a whole family from fittings if the actual gate lacks comparable event windows."
+  },
+  "candidates": {
+    "M0": "Session-equal lower weighted median within observed hardware, family and sole primary state. Evaluated on paired training support when compared with M3. Retain an auxiliary CPU-only baseline if eligible CPU rows lack paired support.",
+    "M1": "Not applicable to the anticipated single primary state. The names of modes are not surrogate state labels.",
+    "B_group": "Within-scan lower weighted median as a control, using the same rows as each group slope. Not an idle estimate or a transferable hardware parameter.",
+    "M2": "Online only. One unrestricted intercept and one slope on configured lambda per matched scan, with no saturation assumption. Exclude nonfinite settings. Response is window-average conditional on this protocol.",
+    "M3": "Per-family intercept and slope on common-window measured GPU W. Compare with M0 on the same rows.",
+    "M3_group": "Per-scan intercept and slope on measured GPU W. Compare with B_group for within-group gain.",
+    "M3_adjusted": "Online only. Per-scan linear λ and measured GPU W with intercept. Compare with M2 for the incremental W value after conditioning on planned demand. Not a causal interpretation.",
+    "M4": "Out of scope. Use only failure diagnostics to identify potential additional information."
+  },
+  "fitting": {
+    "target": "Authorized CPU W, conditional on valid paired duration where applicable. No GPU model or predicted features.",
+    "weights": "Each session has total weight 1/K and the runs inside a session equal shares, recomputed in each training scope. Weighted median is the left 0.5 empirical quantile. Single-session weights coincide with equal run weights.",
+    "loss": "Minimize training weighted L1 via linear programming (HiGHS). Center and scale by training means and spans only. No clipping, selection among losses, tuning or backfitting.",
+    "minimum": "Constant: at least 1 train run, report sparse scope. One slope: >=4 train rows. Two slopes: >=6. Every continuous coordinate >=3 observed distinct values. For measured GPU and training CPU response of demand fits, require range >= max(1 W, 1% training median). Disallow scaled design condition number >1e6. Guards are descriptive and do not quantify instrument error.",
+    "support": "Retain unobserved and out-of-range flags, nearest training coordinate distance and number of levels. Status of continuous predictors is marginal, not proof of multivariate overlap. Sparse if <2 train sessions or <4 predictor levels. Report full and range-restricted estimates. No fallback for unsupported fits."
+  },
+  "scoring": {
+    "integrity": "Lock roles and candidates from design metadata, hash frozen holdout predictions without target columns, then join score labels. Maintain separate development-only descriptions. Secondary evaluations never train on primary holdout observations.",
+    "metrics": "Error = predicted minus observed W. MAE, RMSE, signed bias, absolute P90, P95, maximum W; weighted left quantiles. Relative errors require CPU >=1 W. Delta = abs(error)/(CPU+GPU) only where both authorized on shared valid support and denominator >0. Not node-level performance.",
+    "sampling": "Aggregate runs first; equal-run and session-equal sensitivity. Primary increments are run-paired differences on the same test sample, same training membership, with common in-range sensitivity. No IID intervals. Report scan-level signs instead of independent uncertainty for the single session.",
+    "time": "For valid paired distribution bins (at least five complete, coverage-authorized bins) assess the training constant against observed bins. Use covered seconds for within-run weighting and aggregate run metrics; do not count bins as independent. Separate from oracle descriptions centered on test truth. Never use the primary test CPU window mean as the predicted level.",
+    "thresholds": {
+      "absolute_W": [
+        5,
+        10,
+        20,
+        50
+      ],
+      "relative": [
+        0.01,
+        0.02,
+        0.05,
+        0.1
+      ],
+      "delta": [
+        0.01,
+        0.02,
+        0.03,
+        0.05
+      ]
+    },
+    "selection": "No operational lock. Start with M0. Examine paired gains vs configuration, absolute W, failures, sensitivity to level and chronology. Require independent replication and declared tolerance before promoting complexity. No threshold constitutes engineering approval."
+  },
+  "normalization": {
+    "TDP": "Full identified package and verified CPU SKU/socket coverage only. Nominal reference differs from measured limits.",
+    "stress": "Independent same-domain stress anchor required; exclude unpaired paper summaries.",
+    "dynamic": "Same hardware and domain, independent idle (system and loaded distinct) and stress. Require stress-idle >max(1 W, 1% stress). No clipping or use of task extremes.",
+    "cross_hardware": "Not identifiable on one platform. No calibration to ML.ENERGY."
+  },
+  "seed": 20261214,
+  "random_operations": "none"
+}

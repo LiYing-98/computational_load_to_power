@@ -1,0 +1,347 @@
+{
+  "utc": "2026-12-14T03:33:43.427828+00:00",
+  "status": "completed_on_proxy_branch",
+  "phases": {
+    "T0": {
+      "status": "completed",
+      "scope": "history, inventory, v2 public archive"
+    },
+    "T1": {
+      "status": "completed",
+      "scope": "P branch, V unresolved"
+    },
+    "T2": {
+      "status": "completed",
+      "scope": "observed events, no idle/stress"
+    },
+    "T3": {
+      "status": "completed",
+      "scope": "22 partially matched groups"
+    },
+    "T4": {
+      "status": "completed",
+      "scope": "native to 60 s support; main 60 s insufficient"
+    },
+    "T5": {
+      "status": "completed",
+      "scope": "conditional evaluation, no physical scaling"
+    },
+    "T6": {
+      "status": "completed",
+      "scope": "internal replication, figures, Excel and notebook review"
+    }
+  },
+  "engineering_approval": false,
+  "download": {
+    "archive_bytes": 1070866623,
+    "known_payload_bytes": 1081713797,
+    "budget_bytes": 1500000000,
+    "note": "Successful local body bytes + public connector source sizes. Headers, redirects, browsing and service transport overhead not measured. No other experimental data obtained."
+  },
+  "branches": {
+    "V": 0,
+    "P": 2424,
+    "B": 2
+  },
+  "sessions": [
+    {
+      "job_id": "12146821",
+      "session_id": "S_rate",
+      "host_id": "Kace364318",
+      "platform_id": "NLR_Kestrel",
+      "family": "rate",
+      "branch": "P",
+      "full_cpu": false,
+      "physical_identity": "platform only",
+      "clock": "same tracking start, same job and host, local clock",
+      "raw_runs": 200,
+      "eligible": 200,
+      "windows": 601
+    },
+    {
+      "job_id": "11763012",
+      "session_id": "S_finite",
+      "host_id": "K5f81b0df8",
+      "platform_id": "NLR_Kestrel",
+      "family": "finite",
+      "branch": "P",
+      "full_cpu": false,
+      "physical_identity": "platform only",
+      "clock": "same tracking start, same job and host, local clock",
+      "raw_runs": 1026,
+      "eligible": 1024,
+      "windows": 4099
+    },
+    {
+      "job_id": "10720618",
+      "session_id": "S_offline",
+      "host_id": "Kb7756c873",
+      "platform_id": "NLR_Kestrel",
+      "family": "offline",
+      "branch": "P",
+      "full_cpu": false,
+      "physical_identity": "platform only",
+      "clock": "same tracking start, same job and host, local clock",
+      "raw_runs": 1200,
+      "eligible": 1200,
+      "windows": 2400
+    }
+  ],
+  "n_windows": 7100,
+  "primary_full_coverage": 1994,
+  "state_evidence": "two startup waits; no paired idle, loaded idle or stress anchor",
+  "state_anchors": "02_state_power/state_anchor_registry.csv",
+  "timescales": {
+    "native": {
+      "primary": [
+        {
+          "family": "finite",
+          "n_runs": 1024,
+          "n_bins": 372455,
+          "cv_p50": 0.006617029206,
+          "std_W_p50": 1.610876394687,
+          "oracle_mean_mae_W_p50": 1.159666115654
+        },
+        {
+          "family": "offline",
+          "n_runs": 1200,
+          "n_bins": 476958,
+          "cv_p50": 0.003558169605,
+          "std_W_p50": 0.885478088896,
+          "oracle_mean_mae_W_p50": 0.439843871042
+        },
+        {
+          "family": "rate",
+          "n_runs": 200,
+          "n_bins": 359711,
+          "cv_p50": 0.005222192408,
+          "std_W_p50": 1.207780086806,
+          "oracle_mean_mae_W_p50": 0.836067603576
+        }
+      ],
+      "status": "partially_supported",
+      "interpretation": "记录细波动与极端，保留原始间隔；不用作跨仪表亚秒推断。"
+    },
+    "1s": {
+      "primary": [
+        {
+          "family": "finite",
+          "n_runs": 1024,
+          "n_bins": 36540,
+          "cv_p50": 0.005572150058,
+          "std_W_p50": 1.362972314003,
+          "oracle_mean_mae_W_p50": 1.005118799886
+        },
+        {
+          "family": "offline",
+          "n_runs": 1200,
+          "n_bins": 46856,
+          "cv_p50": 0.001612534502,
+          "std_W_p50": 0.401040424328,
+          "oracle_mean_mae_W_p50": 0.236261266936
+        },
+        {
+          "family": "rate",
+          "n_runs": 200,
+          "n_bins": 35870,
+          "cv_p50": 0.002902843706,
+          "std_W_p50": 0.671373333206,
+          "oracle_mean_mae_W_p50": 0.442581940999
+        }
+      ],
+      "status": "partially_supported",
+      "interpretation": "常量可近似多数执行窗，保留局部失效与启动状态。"
+    },
+    "5s": {
+      "primary": [
+        {
+          "family": "finite",
+          "n_runs": 754,
+          "n_bins": 5857,
+          "cv_p50": 0.00382754747,
+          "std_W_p50": 0.933499200416,
+          "oracle_mean_mae_W_p50": 0.761643114494
+        },
+        {
+          "family": "offline",
+          "n_runs": 841,
+          "n_bins": 7838,
+          "cv_p50": 0.001256814982,
+          "std_W_p50": 0.312457462959,
+          "oracle_mean_mae_W_p50": 0.228365569064
+        },
+        {
+          "family": "rate",
+          "n_runs": 200,
+          "n_bins": 7200,
+          "cv_p50": 0.001994085178,
+          "std_W_p50": 0.452940020275,
+          "oracle_mean_mae_W_p50": 0.337888635509
+        }
+      ],
+      "status": "partially_supported",
+      "interpretation": "有条件使用，排除短窗。"
+    },
+    "10s": {
+      "primary": [
+        {
+          "family": "finite",
+          "n_runs": 118,
+          "n_bins": 890,
+          "cv_p50": 0.000758328959,
+          "std_W_p50": 0.184701248652,
+          "oracle_mean_mae_W_p50": 0.141785643278
+        },
+        {
+          "family": "offline",
+          "n_runs": 346,
+          "n_bins": 2145,
+          "cv_p50": 0.001134561776,
+          "std_W_p50": 0.281445207832,
+          "oracle_mean_mae_W_p50": 0.231008628375
+        },
+        {
+          "family": "rate",
+          "n_runs": 200,
+          "n_bins": 3600,
+          "cv_p50": 0.001765577898,
+          "std_W_p50": 0.405545966833,
+          "oracle_mean_mae_W_p50": 0.322183543344
+        }
+      ],
+      "status": "partially_supported",
+      "interpretation": "注意仅长窗有支持。"
+    },
+    "30s": {
+      "primary": [
+        {
+          "family": "finite",
+          "n_runs": 0,
+          "n_bins": 0,
+          "cv_p50": null,
+          "std_W_p50": null,
+          "oracle_mean_mae_W_p50": null
+        },
+        {
+          "family": "offline",
+          "n_runs": 0,
+          "n_bins": 0,
+          "cv_p50": null,
+          "std_W_p50": null,
+          "oracle_mean_mae_W_p50": null
+        },
+        {
+          "family": "rate",
+          "n_runs": 200,
+          "n_bins": 1200,
+          "cv_p50": 0.001567541109,
+          "std_W_p50": 0.359487166137,
+          "oracle_mean_mae_W_p50": 0.299576594498
+        }
+      ],
+      "status": "partially_supported",
+      "interpretation": "只限在线定时。"
+    },
+    "60s": {
+      "primary": [
+        {
+          "family": "finite",
+          "n_runs": 0,
+          "n_bins": 0,
+          "cv_p50": null,
+          "std_W_p50": null,
+          "oracle_mean_mae_W_p50": null
+        },
+        {
+          "family": "offline",
+          "n_runs": 0,
+          "n_bins": 0,
+          "cv_p50": null,
+          "std_W_p50": null,
+          "oracle_mean_mae_W_p50": null
+        },
+        {
+          "family": "rate",
+          "n_runs": 0,
+          "n_bins": 0,
+          "cv_p50": null,
+          "std_W_p50": null,
+          "oracle_mean_mae_W_p50": null
+        }
+      ],
+      "status": "inconclusive",
+      "interpretation": "无主窗达到五箱，不能给稳定性结论。"
+    }
+  },
+  "energy_rows": 133672,
+  "maximum_absolute_energy_difference_J": 2.561137080192566e-09,
+  "independent_evaluation": false,
+  "conditional_runs": 495,
+  "tests_passed": 40,
+  "figures": {
+    "pairs": 97,
+    "review": "all hashes, PNG decode, pixel variance, SVG XML, all contact sheets and selected expanded displays including D10, D16, D21 and multiscale comparison"
+  },
+  "workbooks": {
+    "method": "Artifact Tool export, rendered sheet ranges, saved OOXML cell checks against typed CSV and Parquet views, original headers with units, row count, filters, panes, style and formula scans. Static research views.",
+    "n_workbooks": 5,
+    "n_sheets": 68,
+    "checked_values": 729574,
+    "checked_blanks": 55342
+  },
+  "notebooks": {
+    "pairs": 4,
+    "cells": 40,
+    "embedded_png": 19,
+    "tables": 22,
+    "errors": 0,
+    "review": "executed, local HTML checked for offline resources, structure and image bytes. No browser visual run."
+  },
+  "replays": [
+    {
+      "file": "replay_receipt.json",
+      "compared": 31,
+      "identical": 31,
+      "semantic": []
+    },
+    {
+      "file": "replay_ce.json",
+      "compared": 38,
+      "identical": 33,
+      "semantic": [
+        "05_simplification/candidate_lock.json",
+        "05_simplification/candidate_registry.json",
+        "05_simplification/parameters/training_parameters.json",
+        "05_simplification/prediction_receipt.json",
+        "05_simplification/scoring_receipt.json"
+      ]
+    }
+  ],
+  "independent_review": "reproducibility/independent_review.json",
+  "history": {
+    "head": true,
+    "status_without_new_stage": true,
+    "source_sha256": true
+  },
+  "protected_dependencies": 269,
+  "original_status_entries": 107463,
+  "conclusions": {
+    "RQ1": "inconclusive",
+    "RQ2": "partially_supported",
+    "RQ3": "partially_supported",
+    "RQ4": "unsupported",
+    "RQ5": "partially_supported",
+    "RQ6": "partially_supported"
+  },
+  "scientific_verdict": "05_simplification/scientific_verdict.json",
+  "remaining": [
+    "topology, parent/child meter names and version",
+    "idle, loaded idle, stress, drain",
+    "actual external arrival schedule",
+    "same-condition repeated hosts, second SKU",
+    "60 s primary shape",
+    "node meter and application tolerance"
+  ],
+  "next_step": "只补计量身份、独立状态和按主机留出的最小复测。可平行开展 DRAM 边界核验；先有整机同步读数再定义 Residual。暂不启动复杂 CPU 建模。",
+  "local_markdown_references_checked": 442
+}

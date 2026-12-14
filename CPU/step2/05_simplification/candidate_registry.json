@@ -1,0 +1,56 @@
+{
+  "definitions": {
+    "M0": "Session-equal lower weighted median within observed hardware, family and sole primary state. Evaluated on paired training support when compared with M3. Retain an auxiliary CPU-only baseline if eligible CPU rows lack paired support.",
+    "M1": "Not applicable to the anticipated single primary state. The names of modes are not surrogate state labels.",
+    "B_group": "Within-scan lower weighted median as a control, using the same rows as each group slope. Not an idle estimate or a transferable hardware parameter.",
+    "M2": "Online only. One unrestricted intercept and one slope on configured lambda per matched scan, with no saturation assumption. Exclude nonfinite settings. Response is window-average conditional on this protocol.",
+    "M3": "Per-family intercept and slope on common-window measured GPU W. Compare with M0 on the same rows.",
+    "M3_group": "Per-scan intercept and slope on measured GPU W. Compare with B_group for within-group gain.",
+    "M3_adjusted": "Online only. Per-scan linear λ and measured GPU W with intercept. Compare with M2 for the incremental W value after conditioning on planned demand. Not a causal interpretation.",
+    "M4": "Out of scope. Use only failure diagnostics to identify potential additional information."
+  },
+  "planned": {
+    "rate": [
+      "M0",
+      "M3",
+      "B_group",
+      "M3_group",
+      "M2",
+      "M3_adjusted"
+    ],
+    "finite": [
+      "M0",
+      "M3",
+      "B_group",
+      "M3_group",
+      "M2",
+      "M3_adjusted"
+    ],
+    "offline": [
+      "M0",
+      "M3",
+      "B_group",
+      "M3_group"
+    ]
+  },
+  "M0_cpu": "Auxiliary constant on all authorized CPU rows only when pairing reduces coverage.",
+  "M1": "not_applicable: only one primary protocol window per family and no independently paired state anchors.",
+  "M4": "not_applicable: only record minimum information requirements after checking failures.",
+  "primary_windows": {
+    "rate": "steady_candidate",
+    "finite": "inference_active",
+    "offline": "inference_active"
+  },
+  "feature_contract_sha256": "1bdcd5d2788a1948de2f701e79df824a8aec58e491227db87dc49e94e6e55854",
+  "support": "Only recorded conditions within the session; scan-held-out deployment-conditioned fits unsupported.",
+  "contrasts": {
+    "M3": "M0",
+    "B_group": "M0",
+    "M2": "B_group",
+    "M3_group": "B_group",
+    "M3_adjusted": "M2"
+  },
+  "pair_design": "B_group vs M0 estimates the change in scope of calibration. All slope increments have identical training sets to their control.",
+  "policy": "No holdout ranking or engineering approval. No GPU predictor. No alternate post-hoc tuning.",
+  "frozen_utc": "2026-12-14T03:00:31.157057+00:00"
+}

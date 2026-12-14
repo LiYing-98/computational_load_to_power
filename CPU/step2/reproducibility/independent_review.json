@@ -1,0 +1,40 @@
+{
+  "utc": "2026-12-14T03:33:43.425830+00:00",
+  "status": "passed",
+  "independent_inputs": [
+    "independent_abc.json",
+    "independent_de.json"
+  ],
+  "raw_text_intersections": 12,
+  "representative_windows": 25,
+  "verified_fits": 132,
+  "predictions": 5752,
+  "scales": {
+    "prediction_window_scale_rows": 5170,
+    "candidate_bin_observations": 151148,
+    "aggregated_rows": 108,
+    "method": "Join condition holdout predictions to valid D bins, require >=5, duration-weight errors within each window then average over runs."
+  },
+  "verdict_recheck": "Verified RQ counts, state medians, scan fractions, within associations, temporal CV and n, per-session lower median, absolute, squared and relative holdout errors, P95 delta, M3 increment and worst case against source tables.",
+  "acceptance_scope": "internal independent implementation checks on shared data; no external replication or instrument calibration",
+  "replays": [
+    {
+      "file": "replay_receipt.json",
+      "compared": 31,
+      "identical": 31,
+      "semantic": []
+    },
+    {
+      "file": "replay_ce.json",
+      "compared": 38,
+      "identical": 33,
+      "semantic": [
+        "05_simplification/candidate_lock.json",
+        "05_simplification/candidate_registry.json",
+        "05_simplification/parameters/training_parameters.json",
+        "05_simplification/prediction_receipt.json",
+        "05_simplification/scoring_receipt.json"
+      ]
+    }
+  ]
+}

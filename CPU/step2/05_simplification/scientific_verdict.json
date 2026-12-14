@@ -1,0 +1,769 @@
+{
+  "stage": "CPU_step2",
+  "measurement_status": "proxy_only",
+  "verified_full_cpu": false,
+  "verdict": "proxy_evidence_only",
+  "mean_power_structure": "M0 per observed session and mode, training lower median; conditional baseline only",
+  "shape_structure_by_timescale": {
+    "native": {
+      "primary": [
+        {
+          "family": "finite",
+          "n_runs": 1024,
+          "n_bins": 372455,
+          "cv_p50": 0.006617029206,
+          "std_W_p50": 1.610876394687,
+          "oracle_mean_mae_W_p50": 1.159666115654
+        },
+        {
+          "family": "offline",
+          "n_runs": 1200,
+          "n_bins": 476958,
+          "cv_p50": 0.003558169605,
+          "std_W_p50": 0.885478088896,
+          "oracle_mean_mae_W_p50": 0.439843871042
+        },
+        {
+          "family": "rate",
+          "n_runs": 200,
+          "n_bins": 359711,
+          "cv_p50": 0.005222192408,
+          "std_W_p50": 1.207780086806,
+          "oracle_mean_mae_W_p50": 0.836067603576
+        }
+      ],
+      "status": "partially_supported",
+      "interpretation": "记录细波动与极端，保留原始间隔；不用作跨仪表亚秒推断。"
+    },
+    "1s": {
+      "primary": [
+        {
+          "family": "finite",
+          "n_runs": 1024,
+          "n_bins": 36540,
+          "cv_p50": 0.005572150058,
+          "std_W_p50": 1.362972314003,
+          "oracle_mean_mae_W_p50": 1.005118799886
+        },
+        {
+          "family": "offline",
+          "n_runs": 1200,
+          "n_bins": 46856,
+          "cv_p50": 0.001612534502,
+          "std_W_p50": 0.401040424328,
+          "oracle_mean_mae_W_p50": 0.236261266936
+        },
+        {
+          "family": "rate",
+          "n_runs": 200,
+          "n_bins": 35870,
+          "cv_p50": 0.002902843706,
+          "std_W_p50": 0.671373333206,
+          "oracle_mean_mae_W_p50": 0.442581940999
+        }
+      ],
+      "status": "partially_supported",
+      "interpretation": "常量可近似多数执行窗，保留局部失效与启动状态。"
+    },
+    "5s": {
+      "primary": [
+        {
+          "family": "finite",
+          "n_runs": 754,
+          "n_bins": 5857,
+          "cv_p50": 0.00382754747,
+          "std_W_p50": 0.933499200416,
+          "oracle_mean_mae_W_p50": 0.761643114494
+        },
+        {
+          "family": "offline",
+          "n_runs": 841,
+          "n_bins": 7838,
+          "cv_p50": 0.001256814982,
+          "std_W_p50": 0.312457462959,
+          "oracle_mean_mae_W_p50": 0.228365569064
+        },
+        {
+          "family": "rate",
+          "n_runs": 200,
+          "n_bins": 7200,
+          "cv_p50": 0.001994085178,
+          "std_W_p50": 0.452940020275,
+          "oracle_mean_mae_W_p50": 0.337888635509
+        }
+      ],
+      "status": "partially_supported",
+      "interpretation": "有条件使用，排除短窗。"
+    },
+    "10s": {
+      "primary": [
+        {
+          "family": "finite",
+          "n_runs": 118,
+          "n_bins": 890,
+          "cv_p50": 0.000758328959,
+          "std_W_p50": 0.184701248652,
+          "oracle_mean_mae_W_p50": 0.141785643278
+        },
+        {
+          "family": "offline",
+          "n_runs": 346,
+          "n_bins": 2145,
+          "cv_p50": 0.001134561776,
+          "std_W_p50": 0.281445207832,
+          "oracle_mean_mae_W_p50": 0.231008628375
+        },
+        {
+          "family": "rate",
+          "n_runs": 200,
+          "n_bins": 3600,
+          "cv_p50": 0.001765577898,
+          "std_W_p50": 0.405545966833,
+          "oracle_mean_mae_W_p50": 0.322183543344
+        }
+      ],
+      "status": "partially_supported",
+      "interpretation": "注意仅长窗有支持。"
+    },
+    "30s": {
+      "primary": [
+        {
+          "family": "finite",
+          "n_runs": 0,
+          "n_bins": 0,
+          "cv_p50": null,
+          "std_W_p50": null,
+          "oracle_mean_mae_W_p50": null
+        },
+        {
+          "family": "offline",
+          "n_runs": 0,
+          "n_bins": 0,
+          "cv_p50": null,
+          "std_W_p50": null,
+          "oracle_mean_mae_W_p50": null
+        },
+        {
+          "family": "rate",
+          "n_runs": 200,
+          "n_bins": 1200,
+          "cv_p50": 0.001567541109,
+          "std_W_p50": 0.359487166137,
+          "oracle_mean_mae_W_p50": 0.299576594498
+        }
+      ],
+      "status": "partially_supported",
+      "interpretation": "只限在线定时。"
+    },
+    "60s": {
+      "primary": [
+        {
+          "family": "finite",
+          "n_runs": 0,
+          "n_bins": 0,
+          "cv_p50": null,
+          "std_W_p50": null,
+          "oracle_mean_mae_W_p50": null
+        },
+        {
+          "family": "offline",
+          "n_runs": 0,
+          "n_bins": 0,
+          "cv_p50": null,
+          "std_W_p50": null,
+          "oracle_mean_mae_W_p50": null
+        },
+        {
+          "family": "rate",
+          "n_runs": 0,
+          "n_bins": 0,
+          "cv_p50": null,
+          "std_W_p50": null,
+          "oracle_mean_mae_W_p50": null
+        }
+      ],
+      "status": "inconclusive",
+      "interpretation": "无主窗达到五箱，不能给稳定性结论。"
+    }
+  },
+  "demand_response_evidence": {
+    "full": {
+      "n": 22,
+      "under3": 20,
+      "under5": 22,
+      "under10": 22
+    },
+    "high": {
+      "n": 22,
+      "under3": 21,
+      "under5": 22,
+      "under10": 22
+    }
+  },
+  "gpu_mapping_increment": {
+    "rate": -0.1715962873680347,
+    "finite": -0.100884775889981,
+    "offline": 0.0023057742256225
+  },
+  "gpu_increment_unit": "MAE(M3) minus MAE(M0) W; negative favors M3",
+  "hardware_scaling_status": "inconclusive: one platform, actual packages unresolved",
+  "state_anchor_status": "two startup waits; no paired idle, loaded idle or stress anchor",
+  "evaluation_scope": "same-session held-out levels; no new host or SKU, no GPU predictor",
+  "engineering_approval": false,
+  "hypotheses": {
+    "H0": "partially_supported",
+    "H1": "inconclusive",
+    "H2": "partially_supported",
+    "H3": "unsupported",
+    "H4": "inconclusive",
+    "H5": "supported"
+  },
+  "next_stage_recommendation": "只补计量身份、独立状态和按主机留出的最小复测。可平行开展 DRAM 边界核验；先有整机同步读数再定义 Residual。暂不启动复杂 CPU 建模。",
+  "RQ1": {
+    "dataset": "NLR 312 v2, Llama-3.1-70B-Instruct",
+    "definition": "proxy_only; top-level RAPL 0+1, joint intervals with four NVML GPUs for paired metrics. Single-stream CPU for D distribution.",
+    "sessions": 3,
+    "status": "inconclusive",
+    "conclusion": "两个顶层索引可追溯，完整 package、覆盖颗数与 core 包含关系未获逐机证明。",
+    "evidence_grade": "P / conditional observations only",
+    "state_and_scale": "原生通道及全体调用",
+    "n": 2426,
+    "key_numbers": {
+      "V": 0,
+      "P": 2424,
+      "B": 2,
+      "official_max_abs_W": 1.8189894035458565e-12,
+      "reference_sockets": 2
+    },
+    "artifacts": [
+      "01_data/measurement_gate.json",
+      "01_data/domain_evidence_matrix.csv",
+      "01_data/upstream_reproduction.csv",
+      "reports/external_evidence.md"
+    ],
+    "uncertainty": "缺采集版本与原始拓扑。",
+    "alternative_explanation": "core 可能为嵌套的部分核。",
+    "next_trigger": "取得同一作业的 powercap 树、物理插槽映射及采集版本。"
+  },
+  "RQ2": {
+    "dataset": "NLR 312 v2, Llama-3.1-70B-Instruct",
+    "definition": "proxy_only; top-level RAPL 0+1, joint intervals with four NVML GPUs for paired metrics. Single-stream CPU for D distribution.",
+    "sessions": 3,
+    "status": "partially_supported",
+    "conclusion": "主窗均值集中，两次服务启动相对较低。系统与加载后空闲、压力均无同域实测。",
+    "evidence_grade": "P / conditional observations only",
+    "state_and_scale": "运行主窗及两次启动等待",
+    "n": 2424,
+    "key_numbers": {
+      "primary": [
+        {
+          "family": "rate",
+          "host_id": "Kace364318",
+          "session_id": "S_rate",
+          "n": 200,
+          "cpu_median_W": 230.263075584271,
+          "cpu_mean_W": 230.254011086112,
+          "cpu_sd_W": 2.118086281934,
+          "cpu_p10_W": 227.515131132572,
+          "cpu_p90_W": 233.021755707106,
+          "cpu0_mean_W": 116.562041664502,
+          "cpu1_mean_W": 113.691969421609,
+          "median_abs_diff_W": 3.431541235218,
+          "median_cpu0_share": 0.506706627574,
+          "median_gpu_W": 2546.352179066742,
+          "median_cpu_share": 0.083318424971,
+          "median_cpu_gpu_ratio": 0.090891349051,
+          "joint_s": 35986.989493999994,
+          "full": 90,
+          "median_core_increment_W": 0.143098600483,
+          "max_increment_W": 5.316662227468
+        },
+        {
+          "family": "finite",
+          "host_id": "K5f81b0df8",
+          "session_id": "S_finite",
+          "n": 1024,
+          "cpu_median_W": 243.98899130841,
+          "cpu_mean_W": 244.129988539931,
+          "cpu_sd_W": 1.107393830059,
+          "cpu_p10_W": 242.944740316913,
+          "cpu_p90_W": 245.824570933557,
+          "cpu0_mean_W": 120.320883461799,
+          "cpu1_mean_W": 123.809105078132,
+          "median_abs_diff_W": 4.778612457796,
+          "median_cpu0_share": 0.490231987753,
+          "median_gpu_W": 2353.541026556074,
+          "median_cpu_share": 0.094281698311,
+          "median_cpu_gpu_ratio": 0.104096050844,
+          "joint_s": 37181.33798783331,
+          "full": 889,
+          "median_core_increment_W": 0.045171253728,
+          "max_increment_W": 8.143544615231
+        },
+        {
+          "family": "offline",
+          "host_id": "Kb7756c873",
+          "session_id": "S_offline",
+          "n": 1200,
+          "cpu_median_W": 248.556005017369,
+          "cpu_mean_W": 248.592328118987,
+          "cpu_sd_W": 0.583775269189,
+          "cpu_p10_W": 248.004951439975,
+          "cpu_p90_W": 249.220736151132,
+          "cpu0_mean_W": 124.307961979494,
+          "cpu1_mean_W": 124.284366139493,
+          "median_abs_diff_W": 4.89836056982,
+          "median_cpu0_share": 0.493752230958,
+          "median_gpu_W": 2488.546009615394,
+          "median_cpu_share": 0.090836616413,
+          "median_cpu_gpu_ratio": 0.099912312872,
+          "joint_s": 47626.14275499996,
+          "full": 1015,
+          "median_core_increment_W": 0.033257908826,
+          "max_increment_W": 5.814471987113
+        }
+      ],
+      "startup": [
+        {
+          "family": "finite",
+          "contrast": "primary - startup",
+          "n": 1024,
+          "n_sessions": 1,
+          "ci_status": "one session per family; no independent replication",
+          "status": "single session contrast only",
+          "ref_W": 239.016214001763,
+          "active_mean_W": 244.129988539931,
+          "difference_W": 5.113774538168,
+          "relative": 0.02139509472,
+          "spread_p10_W": 3.92852631515,
+          "spread_p90_W": 6.808356931794
+        },
+        {
+          "family": "rate",
+          "contrast": "primary - startup",
+          "n": 200,
+          "n_sessions": 1,
+          "ci_status": "one session per family; no independent replication",
+          "status": "single session contrast only",
+          "ref_W": 211.276540635162,
+          "active_mean_W": 230.254011086112,
+          "difference_W": 18.97747045095,
+          "relative": 0.089822894647,
+          "spread_p10_W": 16.23859049741,
+          "spread_p90_W": 21.745215071945
+        }
+      ]
+    },
+    "artifacts": [
+      "02_state_power/hardware_session_summary.csv",
+      "02_state_power/state_contrasts.csv",
+      "02_state_power/state_anchor_registry.csv"
+    ],
+    "uncertainty": "每模式只有一个会话。",
+    "alternative_explanation": "主机背景负载和服务加载过程也会改变均值。",
+    "next_trigger": "同机交错重复测量空闲、加载、启动、执行及压力。"
+  },
+  "RQ3": {
+    "dataset": "NLR 312 v2, Llama-3.1-70B-Instruct",
+    "definition": "proxy_only; top-level RAPL 0+1, joint intervals with four NVML GPUs for paired metrics. Single-stream CPU for D distribution.",
+    "sessions": 3,
+    "status": "partially_supported",
+    "conclusion": "各组的需求水平中位数变化有限，在线定时仍有可见趋势，未证明严格恒定、饱和或共同平台。",
+    "evidence_grade": "P / conditional observations only",
+    "state_and_scale": "定时 1–100 req/s，有限 10–1000 req/s；离线 batch 25–1000",
+    "n": 2424,
+    "key_numbers": {
+      "full": {
+        "n": 22,
+        "under3": 20,
+        "under5": 22,
+        "under10": 22
+      },
+      "high": {
+        "n": 22,
+        "under3": 21,
+        "under5": 22,
+        "under10": 22
+      }
+    },
+    "artifacts": [
+      "03_mean_power_association/scan_group_manifest.csv",
+      "03_mean_power_association/demand_response_summary.csv",
+      "03_mean_power_association/request_semantics_audit.csv"
+    ],
+    "uncertainty": "只有计划需求，固定时长扫描有顺序混杂。",
+    "alternative_explanation": "主机漂移、总请求数、种子和工作量可能共同变化。",
+    "next_trigger": "同机随机交错真实到达率并记录队列和逐请求事件。"
+  },
+  "RQ4": {
+    "dataset": "NLR 312 v2, Llama-3.1-70B-Instruct",
+    "definition": "proxy_only; top-level RAPL 0+1, joint intervals with four NVML GPUs for paired metrics. Single-stream CPU for D distribution.",
+    "sessions": 3,
+    "status": "unsupported",
+    "conclusion": "不支持跨三模式稳定的 CPU–GPU 映射。有限请求同条件重复的关联趋近零。",
+    "evidence_grade": "P / conditional observations only",
+    "state_and_scale": "主窗均值和同窗 1 s 有效箱",
+    "n": 2424,
+    "key_numbers": [
+      {
+        "family": "rate",
+        "constant_W": 230.31609893402572,
+        "n": 40,
+        "mae_W": 1.695400972730556,
+        "rmse_W": 2.0472253051785825,
+        "mape": 0.0073737807997495,
+        "abs_p95_W": 3.524583076230755,
+        "max_abs_W": 4.155735514396667,
+        "delta_p95": 0.0015168622507608,
+        "within_5W": 40,
+        "within_1pct": 29,
+        "mean_1s_run_mae_W": 1.7953375050820948,
+        "within_r": 0.4079393428426816,
+        "cpu_per_100W": 0.3753693598677038,
+        "r_1s": 0.0979477194757899,
+        "r_1s_n": 162,
+        "M3_minus_M0_W": -0.1715962873680347
+      },
+      {
+        "family": "finite",
+        "constant_W": 243.98937888738487,
+        "n": 215,
+        "mae_W": 0.7631223136711893,
+        "rmse_W": 1.033997900647189,
+        "mape": 0.0031199426256482,
+        "abs_p95_W": 2.0831085123737125,
+        "max_abs_W": 3.6797813540327127,
+        "delta_p95": 0.0008072298267828,
+        "within_5W": 215,
+        "within_1pct": 209,
+        "mean_1s_run_mae_W": 1.3242918965353865,
+        "within_r": 0.4793814265345139,
+        "cpu_per_100W": 0.4983836525382948,
+        "r_1s": 0.2734479268209552,
+        "r_1s_n": 927,
+        "M3_minus_M0_W": -0.100884775889981
+      },
+      {
+        "family": "offline",
+        "constant_W": 248.57673277542764,
+        "n": 240,
+        "mae_W": 0.4494889211377483,
+        "rmse_W": 0.8631645588107156,
+        "mape": 0.0018015140716251,
+        "abs_p95_W": 1.0438501071657242,
+        "max_abs_W": 10.569967268828549,
+        "delta_p95": 0.0003896437477913,
+        "within_5W": 239,
+        "within_1pct": 239,
+        "mean_1s_run_mae_W": 0.5682901393910638,
+        "within_r": 0.0606669038925125,
+        "cpu_per_100W": 0.0186112904504743,
+        "r_1s": -0.03924345556353,
+        "r_1s_n": 597,
+        "M3_minus_M0_W": 0.0023057742256225
+      }
+    ],
+    "artifacts": [
+      "03_mean_power_association/within_between_association.csv",
+      "04_temporal_analysis/association_summary.csv",
+      "05_simplification/paired_contrasts.csv"
+    ],
+    "uncertainty": "短窗、近常量和 NVML 平滑限制相关判断。",
+    "alternative_explanation": "共同需求与阶段变化可形成表观关联。",
+    "next_trigger": "同状态和需求下跨作业复现有实际瓦数价值的配对增益。"
+  },
+  "RQ5": {
+    "dataset": "NLR 312 v2, Llama-3.1-70B-Instruct",
+    "definition": "proxy_only; top-level RAPL 0+1, joint intervals with four NVML GPUs for paired metrics. Single-stream CPU for D distribution.",
+    "sessions": 3,
+    "status": "partially_supported",
+    "conclusion": "多数执行窗秒级波动小，启动与个别执行窗不能用单一常量描述细节；一分钟证据不足。",
+    "evidence_grade": "P / conditional observations only",
+    "state_and_scale": "原生间隔至 60 s；执行与启动分列",
+    "n": 2424,
+    "key_numbers": {
+      "primary": {
+        "native": {
+          "primary": [
+            {
+              "family": "finite",
+              "n_runs": 1024,
+              "n_bins": 372455,
+              "cv_p50": 0.006617029206,
+              "std_W_p50": 1.610876394687,
+              "oracle_mean_mae_W_p50": 1.159666115654
+            },
+            {
+              "family": "offline",
+              "n_runs": 1200,
+              "n_bins": 476958,
+              "cv_p50": 0.003558169605,
+              "std_W_p50": 0.885478088896,
+              "oracle_mean_mae_W_p50": 0.439843871042
+            },
+            {
+              "family": "rate",
+              "n_runs": 200,
+              "n_bins": 359711,
+              "cv_p50": 0.005222192408,
+              "std_W_p50": 1.207780086806,
+              "oracle_mean_mae_W_p50": 0.836067603576
+            }
+          ],
+          "status": "partially_supported",
+          "interpretation": "记录细波动与极端，保留原始间隔；不用作跨仪表亚秒推断。"
+        },
+        "1s": {
+          "primary": [
+            {
+              "family": "finite",
+              "n_runs": 1024,
+              "n_bins": 36540,
+              "cv_p50": 0.005572150058,
+              "std_W_p50": 1.362972314003,
+              "oracle_mean_mae_W_p50": 1.005118799886
+            },
+            {
+              "family": "offline",
+              "n_runs": 1200,
+              "n_bins": 46856,
+              "cv_p50": 0.001612534502,
+              "std_W_p50": 0.401040424328,
+              "oracle_mean_mae_W_p50": 0.236261266936
+            },
+            {
+              "family": "rate",
+              "n_runs": 200,
+              "n_bins": 35870,
+              "cv_p50": 0.002902843706,
+              "std_W_p50": 0.671373333206,
+              "oracle_mean_mae_W_p50": 0.442581940999
+            }
+          ],
+          "status": "partially_supported",
+          "interpretation": "常量可近似多数执行窗，保留局部失效与启动状态。"
+        },
+        "5s": {
+          "primary": [
+            {
+              "family": "finite",
+              "n_runs": 754,
+              "n_bins": 5857,
+              "cv_p50": 0.00382754747,
+              "std_W_p50": 0.933499200416,
+              "oracle_mean_mae_W_p50": 0.761643114494
+            },
+            {
+              "family": "offline",
+              "n_runs": 841,
+              "n_bins": 7838,
+              "cv_p50": 0.001256814982,
+              "std_W_p50": 0.312457462959,
+              "oracle_mean_mae_W_p50": 0.228365569064
+            },
+            {
+              "family": "rate",
+              "n_runs": 200,
+              "n_bins": 7200,
+              "cv_p50": 0.001994085178,
+              "std_W_p50": 0.452940020275,
+              "oracle_mean_mae_W_p50": 0.337888635509
+            }
+          ],
+          "status": "partially_supported",
+          "interpretation": "有条件使用，排除短窗。"
+        },
+        "10s": {
+          "primary": [
+            {
+              "family": "finite",
+              "n_runs": 118,
+              "n_bins": 890,
+              "cv_p50": 0.000758328959,
+              "std_W_p50": 0.184701248652,
+              "oracle_mean_mae_W_p50": 0.141785643278
+            },
+            {
+              "family": "offline",
+              "n_runs": 346,
+              "n_bins": 2145,
+              "cv_p50": 0.001134561776,
+              "std_W_p50": 0.281445207832,
+              "oracle_mean_mae_W_p50": 0.231008628375
+            },
+            {
+              "family": "rate",
+              "n_runs": 200,
+              "n_bins": 3600,
+              "cv_p50": 0.001765577898,
+              "std_W_p50": 0.405545966833,
+              "oracle_mean_mae_W_p50": 0.322183543344
+            }
+          ],
+          "status": "partially_supported",
+          "interpretation": "注意仅长窗有支持。"
+        },
+        "30s": {
+          "primary": [
+            {
+              "family": "finite",
+              "n_runs": 0,
+              "n_bins": 0,
+              "cv_p50": null,
+              "std_W_p50": null,
+              "oracle_mean_mae_W_p50": null
+            },
+            {
+              "family": "offline",
+              "n_runs": 0,
+              "n_bins": 0,
+              "cv_p50": null,
+              "std_W_p50": null,
+              "oracle_mean_mae_W_p50": null
+            },
+            {
+              "family": "rate",
+              "n_runs": 200,
+              "n_bins": 1200,
+              "cv_p50": 0.001567541109,
+              "std_W_p50": 0.359487166137,
+              "oracle_mean_mae_W_p50": 0.299576594498
+            }
+          ],
+          "status": "partially_supported",
+          "interpretation": "只限在线定时。"
+        },
+        "60s": {
+          "primary": [
+            {
+              "family": "finite",
+              "n_runs": 0,
+              "n_bins": 0,
+              "cv_p50": null,
+              "std_W_p50": null,
+              "oracle_mean_mae_W_p50": null
+            },
+            {
+              "family": "offline",
+              "n_runs": 0,
+              "n_bins": 0,
+              "cv_p50": null,
+              "std_W_p50": null,
+              "oracle_mean_mae_W_p50": null
+            },
+            {
+              "family": "rate",
+              "n_runs": 0,
+              "n_bins": 0,
+              "cv_p50": null,
+              "std_W_p50": null,
+              "oracle_mean_mae_W_p50": null
+            }
+          ],
+          "status": "inconclusive",
+          "interpretation": "无主窗达到五箱，不能给稳定性结论。"
+        }
+      },
+      "startup": [
+        {
+          "family": "finite",
+          "cv_p50": 0.096225809463,
+          "oracle_mean_mae_W_p50": 17.767589825555
+        },
+        {
+          "family": "rate",
+          "cv_p50": 0.128515488132,
+          "oracle_mean_mae_W_p50": 23.483188234926
+        }
+      ],
+      "failure": "offline_000076"
+    },
+    "artifacts": [
+      "04_temporal_analysis/scale_summary_all.csv",
+      "04_temporal_analysis/scale_summary_matched.csv",
+      "04_temporal_analysis/energy_consistency.csv",
+      "05_simplification/offline_000076_diagnostic.csv"
+    ],
+    "uncertainty": "粗尺度样本收缩，整机容差未知。",
+    "alternative_explanation": "异常间隔与非任务负载也能影响峰值。",
+    "next_trigger": "需保留峰值或分钟形态时，验证时钟与更长独立窗口。"
+  },
+  "RQ6": {
+    "dataset": "NLR 312 v2, Llama-3.1-70B-Instruct",
+    "definition": "proxy_only; top-level RAPL 0+1, joint intervals with four NVML GPUs for paired metrics. Single-stream CPU for D distribution.",
+    "sessions": 3,
+    "status": "partially_supported",
+    "conclusion": "保留每模式同会话训练中位数 M0 为条件参照；无物理归一化或工程认定。",
+    "evidence_grade": "P / conditional observations only",
+    "state_and_scale": "同会话未见需求水平，整窗为主、秒级另评",
+    "n": 495,
+    "key_numbers": [
+      {
+        "family": "rate",
+        "constant_W": 230.31609893402572,
+        "n": 40,
+        "mae_W": 1.695400972730556,
+        "rmse_W": 2.0472253051785825,
+        "mape": 0.0073737807997495,
+        "abs_p95_W": 3.524583076230755,
+        "max_abs_W": 4.155735514396667,
+        "delta_p95": 0.0015168622507608,
+        "within_5W": 40,
+        "within_1pct": 29,
+        "mean_1s_run_mae_W": 1.7953375050820948,
+        "within_r": 0.4079393428426816,
+        "cpu_per_100W": 0.3753693598677038,
+        "r_1s": 0.0979477194757899,
+        "r_1s_n": 162,
+        "M3_minus_M0_W": -0.1715962873680347
+      },
+      {
+        "family": "finite",
+        "constant_W": 243.98937888738487,
+        "n": 215,
+        "mae_W": 0.7631223136711893,
+        "rmse_W": 1.033997900647189,
+        "mape": 0.0031199426256482,
+        "abs_p95_W": 2.0831085123737125,
+        "max_abs_W": 3.6797813540327127,
+        "delta_p95": 0.0008072298267828,
+        "within_5W": 215,
+        "within_1pct": 209,
+        "mean_1s_run_mae_W": 1.3242918965353865,
+        "within_r": 0.4793814265345139,
+        "cpu_per_100W": 0.4983836525382948,
+        "r_1s": 0.2734479268209552,
+        "r_1s_n": 927,
+        "M3_minus_M0_W": -0.100884775889981
+      },
+      {
+        "family": "offline",
+        "constant_W": 248.57673277542764,
+        "n": 240,
+        "mae_W": 0.4494889211377483,
+        "rmse_W": 0.8631645588107156,
+        "mape": 0.0018015140716251,
+        "abs_p95_W": 1.0438501071657242,
+        "max_abs_W": 10.569967268828549,
+        "delta_p95": 0.0003896437477913,
+        "within_5W": 239,
+        "within_1pct": 239,
+        "mean_1s_run_mae_W": 0.5682901393910638,
+        "within_r": 0.0606669038925125,
+        "cpu_per_100W": 0.0186112904504743,
+        "r_1s": -0.03924345556353,
+        "r_1s_n": 597,
+        "M3_minus_M0_W": 0.0023057742256225
+      }
+    ],
+    "artifacts": [
+      "05_simplification/evaluation_metrics.csv",
+      "05_simplification/support_and_thresholds.csv",
+      "05_simplification/reference_power_registry.csv",
+      "05_simplification/failure_cases.csv"
+    ],
+    "uncertainty": "留出仅为条件内插与局部外推，单平台。",
+    "alternative_explanation": "会话固定偏置可能比独立需求响应更强。",
+    "next_trigger": "补主机和物理验表后外部检验；仅在残差影响目标时增加复杂度。"
+  }
+}

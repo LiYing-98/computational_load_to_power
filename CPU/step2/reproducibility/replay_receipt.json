@@ -1,0 +1,194 @@
+{
+  "start": "2026-12-14T03:09:58.837659+00:00",
+  "end": "2026-12-14T03:12:15.104627+00:00",
+  "scope": "isolated design, raw sensors, windows, gate, B except side studies. Same software and upstream archive. Fixed contracts, archive receipts and candidate lock supplied. No external requests, C/D/E covered separately by independent formula checks, no claim of end-to-end byte equality.",
+  "commands": [
+    {
+      "module": "design",
+      "stdout": "         runs  groups  identified\r\nfamily                           \r\nfinite   1026      18        1024\r\noffline  1200       2        1200\r\nrate      200       2         200\r\ndate+duration beyond invocation 1024\r\n",
+      "exit": 0,
+      "script_sha": "bb3c119018870befd2a3a1ddf6f9e85b87400e25e324bc10c1601eab9dc59e15"
+    },
+    {
+      "module": "sensors",
+      "stdout": "rate cpu 644135 0.10008899999957066 0 226 1\r\nrate gpu 644135 0.10008899999957066 0 0 0\r\nfinite cpu 715989 0.1000949999979639 0 265 1\r\nfinite gpu 715989 0.1000949999979639 0 0 0\r\noffline cpu 504711 0.10009199999876728 11 192 1\r\noffline gpu 504711 0.10009100000024773 6 0 0\r\n",
+      "exit": 0,
+      "script_sha": "acf034ca2e41d12af74f3b302e7ba501f9e40d99d7f9d636a44ffaef235293c9"
+    },
+    {
+      "module": "windows",
+      "stdout": "S_rate 601\r\nS_finite 4700\r\nS_offline 7100\r\n                          size   sum\r\nfamily  window_type                 \r\nfinite  entire_observed   1026  1026\r\n        finite_plus_1s    1024  1024\r\n        inference_active  1024  1024\r\n        interior_80pct    1024  1024\r\n        startup              1     1\r\noffline inference_active  1200  1200\r\n        interior_80pct    1200  1200\r\nrate    entire_observed    200   200\r\n        interior_80pct     200   200\r\n        startup              1     1\r\n        steady_candidate   200   200\r\n",
+      "exit": 0,
+      "script_sha": "0e4477bd58c895892083a8e233dc74747e0ba934e3edcfbb10a658d7cdf945e4"
+    },
+    {
+      "module": "gate",
+      "stdout": "{'status': 'proxy_only', 'V': 0, 'P': 2424, 'B': 2}\r\n",
+      "exit": 0,
+      "script_sha": "dc79ad607abc70f00b8f42f8ad5080b7a2c69e57c461368a2feea56d4a2f6da8"
+    },
+    {
+      "module": "state",
+      "stdout": " family    host_id session_id    n  cpu_median_W  cpu_mean_W  cpu_sd_W  cpu_p10_W  cpu_p90_W  cpu0_mean_W  cpu1_mean_W  median_abs_diff_W  median_cpu0_share  median_gpu_W  median_cpu_share  median_cpu_gpu_ratio    joint_s  full  median_core_increment_W  max_increment_W\r\n finite K5f81b0df8   S_finite 1024      243.9890    244.1300    1.1074   242.9447   245.8246     120.3209     123.8091             4.7786             0.4902     2353.5410            0.0943                0.1041 37181.3380   889                   0.0452           8.1435\r\noffline Kb7756c873  S_offline 1200      248.5560    248.5923    0.5838   248.0050   249.2207     124.3080     124.2844             4.8984             0.4938     2488.5460            0.0908                0.0999 47626.1428  1015                   0.0333           5.8145\r\n   rate Kace364318     S_rate  200      230.2631    230.2540    2.1181   227.5151   233.0218     116.5620     113.6920             3.4315             0.5067     2546.3522            0.0833                0.0909 35986.9895    90                   0.1431           5.3167\r\n",
+      "exit": 0,
+      "script_sha": "4c76c427a59e42671db3cde0867ca2354b652341bb3d8d2320ac744afe04dea3"
+    }
+  ],
+  "checks": {
+    "01_data/alignment_receipt.json": {
+      "rebuilt": "c5f5ad5fd3eebfd8e97b2b153382eff5633906cbb5e9d2a2e665fdb4d5f49c05",
+      "original": "c5f5ad5fd3eebfd8e97b2b153382eff5633906cbb5e9d2a2e665fdb4d5f49c05",
+      "match": "byte"
+    },
+    "01_data/channel_dictionary.csv": {
+      "rebuilt": "e3188fa96340a863d6ecc283ee815a4e75772c103dad0542dbb8656d0508a200",
+      "original": "e3188fa96340a863d6ecc283ee815a4e75772c103dad0542dbb8656d0508a200",
+      "match": "byte"
+    },
+    "01_data/channel_quality.csv": {
+      "rebuilt": "f177a10b8cff419e84a67929883f23db88060ff5c96ed2937099c6686762e563",
+      "original": "f177a10b8cff419e84a67929883f23db88060ff5c96ed2937099c6686762e563",
+      "match": "byte"
+    },
+    "01_data/cohort_manifest.json": {
+      "rebuilt": "28f3e65cfd1e349c79aeaa2e6793d43f39d12f17af6355e5e359e1576c2b5d26",
+      "original": "28f3e65cfd1e349c79aeaa2e6793d43f39d12f17af6355e5e359e1576c2b5d26",
+      "match": "byte"
+    },
+    "01_data/coverage_sensitivity.csv": {
+      "rebuilt": "b977427aa670e098b99e2d849df430053cb756908ac3c56a738170046086825c",
+      "original": "b977427aa670e098b99e2d849df430053cb756908ac3c56a738170046086825c",
+      "match": "byte"
+    },
+    "01_data/design.csv": {
+      "rebuilt": "80f9524c89e888bd5b2583dea5cf3020452b0ed4a44f549507afdaaab7a804de",
+      "original": "80f9524c89e888bd5b2583dea5cf3020452b0ed4a44f549507afdaaab7a804de",
+      "match": "byte"
+    },
+    "01_data/domain_evidence_matrix.csv": {
+      "rebuilt": "421d4cee45f81422a8f595128dc4897d1287ec49848b8a15939ba0e530a3ede6",
+      "original": "421d4cee45f81422a8f595128dc4897d1287ec49848b8a15939ba0e530a3ede6",
+      "match": "byte"
+    },
+    "01_data/exclusions.csv": {
+      "rebuilt": "996f8a2536bdaa5a62aa4a3ba044a0659514491012b53ff69c623e44a162f337",
+      "original": "996f8a2536bdaa5a62aa4a3ba044a0659514491012b53ff69c623e44a162f337",
+      "match": "byte"
+    },
+    "01_data/hardware_field_sources.csv": {
+      "rebuilt": "4368b0ce5f37b60133775473868d119335d33fee4c46cb524f380815a79a6c13",
+      "original": "4368b0ce5f37b60133775473868d119335d33fee4c46cb524f380815a79a6c13",
+      "match": "byte"
+    },
+    "01_data/hardware_inventory.csv": {
+      "rebuilt": "163e22684ab132b4145e392e5257e198e491b2a53d6a1db2d57869ab4e003b9f",
+      "original": "163e22684ab132b4145e392e5257e198e491b2a53d6a1db2d57869ab4e003b9f",
+      "match": "byte"
+    },
+    "01_data/measurement_gate.json": {
+      "rebuilt": "a27e3fe743f18bc6ec2f8f83c0281ef619d2e6a0cc61a3ccf8437daa7134cbc7",
+      "original": "a27e3fe743f18bc6ec2f8f83c0281ef619d2e6a0cc61a3ccf8437daa7134cbc7",
+      "match": "byte"
+    },
+    "01_data/run_master.parquet": {
+      "rebuilt": "ada00dca745c1591c73bb6e493c60a2119892b7959fe2d52dcd2b593f758e51b",
+      "original": "ada00dca745c1591c73bb6e493c60a2119892b7959fe2d52dcd2b593f758e51b",
+      "match": "byte"
+    },
+    "01_data/run_window_manifest.csv": {
+      "rebuilt": "f05c41e8e90722665cf5c6b6df00b0819feb3bd46ff3a64d0ac7292a56958378",
+      "original": "f05c41e8e90722665cf5c6b6df00b0819feb3bd46ff3a64d0ac7292a56958378",
+      "match": "byte"
+    },
+    "01_data/server_log_receipt.json": {
+      "rebuilt": "0a0fe2ea9276658baa7ca7c13fb560456d7f4cc3e9fdf80d42ad8e93ddf8f46d",
+      "original": "0a0fe2ea9276658baa7ca7c13fb560456d7f4cc3e9fdf80d42ad8e93ddf8f46d",
+      "match": "byte"
+    },
+    "01_data/server_observations.parquet": {
+      "rebuilt": "c8f77adacf30495a67084f1bc8c87976c1b8837b17e9b96096ff9dbe9b1f9441",
+      "original": "c8f77adacf30495a67084f1bc8c87976c1b8837b17e9b96096ff9dbe9b1f9441",
+      "match": "byte"
+    },
+    "01_data/timeseries/S_finite_cpu.parquet": {
+      "rebuilt": "76414d6cff84fe03ce9d0c9fbb2194c55000fe8affcd132b0e7ee5edfc209665",
+      "original": "76414d6cff84fe03ce9d0c9fbb2194c55000fe8affcd132b0e7ee5edfc209665",
+      "match": "byte"
+    },
+    "01_data/timeseries/S_finite_gpu.parquet": {
+      "rebuilt": "cffabc1c8002d0fdd18eb9cb113197e416cd53d06139ae2691d5a874f40c1355",
+      "original": "cffabc1c8002d0fdd18eb9cb113197e416cd53d06139ae2691d5a874f40c1355",
+      "match": "byte"
+    },
+    "01_data/timeseries/S_offline_cpu.parquet": {
+      "rebuilt": "dbbbc305760d31212054ea13d7c94c52720fc79bfd161c866928e6e85f7b5796",
+      "original": "dbbbc305760d31212054ea13d7c94c52720fc79bfd161c866928e6e85f7b5796",
+      "match": "byte"
+    },
+    "01_data/timeseries/S_offline_gpu.parquet": {
+      "rebuilt": "913b7dff33fd7f96ac6fb9bddc10c956632b6bd7618ec58213ea359f8fefaa9f",
+      "original": "913b7dff33fd7f96ac6fb9bddc10c956632b6bd7618ec58213ea359f8fefaa9f",
+      "match": "byte"
+    },
+    "01_data/timeseries/S_rate_cpu.parquet": {
+      "rebuilt": "888bc493c99b709fbbf711f8094d972288dcd0fa57e5e892ef6c8e080e1fbe30",
+      "original": "888bc493c99b709fbbf711f8094d972288dcd0fa57e5e892ef6c8e080e1fbe30",
+      "match": "byte"
+    },
+    "01_data/timeseries/S_rate_gpu.parquet": {
+      "rebuilt": "b11950bee0820cb8dc73ae216522808dab7808a416f05c603ba3ef1924b0b97d",
+      "original": "b11950bee0820cb8dc73ae216522808dab7808a416f05c603ba3ef1924b0b97d",
+      "match": "byte"
+    },
+    "01_data/window_power.parquet": {
+      "rebuilt": "1b1f169b06ec5131f66c1c70735fbfe4a9c7877e065156816d7447a327e975ae",
+      "original": "1b1f169b06ec5131f66c1c70735fbfe4a9c7877e065156816d7447a327e975ae",
+      "match": "byte"
+    },
+    "01_data/window_quality.csv": {
+      "rebuilt": "f38fc28c9466b8a99b58307e60552fe0a564cdf924fdfc96df9c518c501727d1",
+      "original": "f38fc28c9466b8a99b58307e60552fe0a564cdf924fdfc96df9c518c501727d1",
+      "match": "byte"
+    },
+    "02_state_power/contribution_summary.csv": {
+      "rebuilt": "e018be3eccfebd072efd85b53a4d5d6bcf3bcf619e6ca404174c83631d8f1182",
+      "original": "e018be3eccfebd072efd85b53a4d5d6bcf3bcf619e6ca404174c83631d8f1182",
+      "match": "byte"
+    },
+    "02_state_power/hardware_session_summary.csv": {
+      "rebuilt": "52c4b696bb3757e5a31d5ec3f3c0b07f0adbc6ef97f157f84ddae9dd76ff6ee3",
+      "original": "52c4b696bb3757e5a31d5ec3f3c0b07f0adbc6ef97f157f84ddae9dd76ff6ee3",
+      "match": "byte"
+    },
+    "02_state_power/historical_comparison.csv": {
+      "rebuilt": "eb9704c24300bcca38fc650a795ec40a57b25b50cfa750f489a01cbc8eb478f3",
+      "original": "eb9704c24300bcca38fc650a795ec40a57b25b50cfa750f489a01cbc8eb478f3",
+      "match": "byte"
+    },
+    "02_state_power/state_anchor_registry.csv": {
+      "rebuilt": "c160fa817db33a8e72b1adda4f58819a1d007186dd72f050cbacfd9c6907df42",
+      "original": "c160fa817db33a8e72b1adda4f58819a1d007186dd72f050cbacfd9c6907df42",
+      "match": "byte"
+    },
+    "02_state_power/state_contrasts.csv": {
+      "rebuilt": "29af3b6bd8013ecf746515590f0afdef71ad562a46c6628802bac1e9a8f08044",
+      "original": "29af3b6bd8013ecf746515590f0afdef71ad562a46c6628802bac1e9a8f08044",
+      "match": "byte"
+    },
+    "02_state_power/state_coverage.csv": {
+      "rebuilt": "c9cebb2a2e1d7812e76e1b5b4095383532dfe25d81c3ad3fce65a4da3321809e",
+      "original": "c9cebb2a2e1d7812e76e1b5b4095383532dfe25d81c3ad3fce65a4da3321809e",
+      "match": "byte"
+    },
+    "02_state_power/window_sensitivity.csv": {
+      "rebuilt": "93e7927db4ed6d3f1d8a6cfb7be338f7b2e4b97fe6dcfcf420c3fc2e3f2f101e",
+      "original": "93e7927db4ed6d3f1d8a6cfb7be338f7b2e4b97fe6dcfcf420c3fc2e3f2f101e",
+      "match": "byte"
+    },
+    "02_state_power/window_statistics.parquet": {
+      "rebuilt": "70f3207ca251565c51e44632af3eb1d267686db1704c7708822c27349424c448",
+      "original": "70f3207ca251565c51e44632af3eb1d267686db1704c7708822c27349424c448",
+      "match": "byte"
+    }
+  }
+}

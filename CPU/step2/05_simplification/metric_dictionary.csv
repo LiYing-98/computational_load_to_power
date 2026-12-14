@@ -1,0 +1,31 @@
+﻿field,units,definition
+"run_id, window_id",key,One recorded run and its single predeclared event window. Auxiliary and nested windows excluded.
+evaluation,code,"condition primary, forward and scan on development only; no independent host test."
+role,code,"development for training, holdout for evaluation, missing_event_window and excluded statuses unused."
+"level, level_rank",req/s or batch,Observed planned finite rate in online protocols or offline batch. Rank is one-based within family.
+"scan_group_id, context_key",key,Within-group comparator or slope stratum. Not evidence of all deployment parameters.
+scan_set,key,"Dataset times maximum output setting, holding out all associated seeds in the scan sensitivity."
+label_status,code,CPU gate scope. proxy_only remains proxy_only after scoring.
+hardware_key,category,"Recorded Kestrel platform, conditioned on a single session per family."
+state,category,"Protocol window, not a power-selected state or a known full demand or idle regime."
+"candidate, fit_id",key,Model class and specific training fit. Join parameters and training_membership by fit_id.
+"n_train, train_runs_sha256","count, SHA256",Number of authorized training runs and hash of sorted IDs separated by LF.
+"intercept_W, slopes","W, W per unit",Intercept and coefficients on unscaled columns. Negative values preserved.
+"nearest_lambda_req_s, nearest_gpu_W","req/s, W",Absolute distance from test coordinate to closest training observation. NA when unused.
+"lambda_status, gpu_status",category,"observed, interpolation, extrapolation or unused. Coordinate-wise only."
+support_status,code,in_range or extrapolation for fitted outputs. unsupported_* rows retain null predictions.
+"cpu_W, gpu_W",W,Valid common-time window means of the authorized proxy and observed GPU device sum.
+"prediction_W, error_W, abs_error_W",W,"Prediction, signed error (prediction minus observation) and magnitude."
+"ape, delta",fraction,Absolute error divided by CPU (at least 1 W) or authorized positive CPU+GPU sum. Missing if invalid.
+"n_eval, n_scored, coverage","counts, fraction","All admitted held-out rows then finite scores within the named scope. Coverage concerns model support, not raw telemetry."
+"mae_W, rmse_W, bias_W",W,"Weighted mean absolute error, square root of mean squared error and mean signed error."
+"abs_p90_W, abs_p95_W, max_abs_W",W,"Absolute errors. Weighted inverse empirical CDF, maximum."
+"mape, mdape, delta_mean, delta_p95",fraction,Mean or weighted left quantile over records with valid denominators.
+"paired_change_W, delta_mae_W",W,Same-run candidate absolute error minus control absolute error. Negative favors the candidate.
+support,code,"full includes range exceptions, in_range excludes them. Paired comparisons require both ranges in common_in_range."
+weighting,category,run equals one vote per run. session gives each session unit mass and divides equally within session.
+"scale, covered_s","name, s",window = window mean. Other scales require at least five eligible paired bins. Duration weights within run.
+"threshold, n_valid, n_pass, run_fraction, session_fraction",W or fraction,"Pass when error <= threshold. At time scales compare duration-weighted run MAE, mean APE and mean delta. No counting bins as separate experiments."
+"mean_run_mae_W, mean_oracle_mae_W",W,Average within-run time-weighted MAE about held-out level or true mean on identical bin support.
+"metric, reference_id, idle_reference_id",category,"alpha_TDP, alpha_stress, beta_system and beta_loaded are separate from error metrics."
+"numerator_W, denominator_W, ratio, reason","W, W, fraction, code","A missing reference or incompatible measurement yields NA, never zero or a fabricated engineering bound."
