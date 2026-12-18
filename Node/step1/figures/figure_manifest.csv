@@ -1,0 +1,9 @@
+﻿figure_id,title,png,vector,inputs,filter_and_ids
+F01,分目标计量资格,F01.png,F01.svg,02_measurement/grade_matrix.csv|02_measurement/source_counts.csv,source_id; evidence tier specified in label
+F02,Blackwell 整机构成与占比,F02.png,F02.svg,analysis_literature.csv,"10 summary_id, ordered by req_s within model"
+F03,八个相邻增量与实际吞吐,F03.png,F03.svg,04_dynamics/matched_changes.csv|analysis_literature.csv,"pair_type=adjacent, from_id and to_id, 4 per model"
+F04,DRAM 分布与同组变幅,F04.png,F04.svg,analysis_dram.csv|03_characteristics/dram_by_scan.csv|03_characteristics/dram_levels.csv,main=True; primary by range_W; case median/max; run_id and ids
+F05,相关、差分不确定性与常量代价,F05.png,F05.svg,analysis_literature.csv|04_dynamics/matched_changes.csv|04_dynamics/uncertainty_checks.csv|03_characteristics/constant_diagnostics.csv,S02 summary_id; adjacent; relative_1pct; deployment
+F06a,MLPerf 真实整机曲线与共同尺度,F06a.png,F06a.svg,analysis_node_1s.csv|04_dynamics/supplement/matched_native_minute.csv|04_dynamics/temporal_metrics.csv,"N02_02, N02_06, N02_07; all complete second bins, matched minutes"
+F06c,Seren 混合负载的系统读数,../04_dynamics/acme/F06_acme.png,../04_dynamics/acme/F06_acme.svg,04_dynamics/acme/node_summary.csv|04_dynamics/acme/day_pool.csv|04_dynamics/acme/cases.csv,"20 device-days; median, maximum SD and PSU disagreement"
+F07,部署情景和信息损失,F07.png,F07.svg,05_reference/aggregation_checks.csv|05_reference/scenarios/changes.csv,"B2, concentrated/spread"

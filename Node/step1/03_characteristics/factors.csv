@@ -1,0 +1,11 @@
+﻿factor,grade,expected,observed,alternative,minimum_test,ex_ante
+deployment,设备说明,切换并行度改变 GPU 和主机开销,双卡 TP 与单卡+空闲,模型和精度同时变化,同模型交错单/双卡,yes
+request rate,同窗观测,负荷升高吞吐趋饱和,Q08 至 Q16 TPS 下降9,请求长度混合,固定提示及输出计划并记录实现吞吐,plan only
+CPU scheduling,同窗观测,调度与主机开销可变,CPU 295–357 W,后台其他用户,记录绑核、负载、独占性,policy only
+DRAM,同窗观测,带宽关联功率,21–22 W，512 GB DDR5,整数舍入,同步带宽与能量、独立域树,capacity only
+fan/temperature,未观测,温度滞后或风扇阶跃,无表III同窗转速进风冷却数据,背景或 PSU,同步 RPM、风扇 W、环境温度与降载,no
+PSU/VRM,条件折算,工作点影响转换损耗,作者约7%仅估算,风扇和其他板载设备,逐路输入输出和效率,curve only
+disk/network,未观测,读写和通信可能带来开销,无同窗字节或网卡功率,软件调度,同步 I/O 计数和独立供电,no
+background,设备说明,基线偏移,作者提到其他用户影响数十 W,温度,独占和交错顺序重复,reservation only
+timing,设备说明,慢表平滑错位,IPMI 与 NVML 刷新不一,真实热滞后,公共脉冲、外表与延迟标定,no
+realized GPU,同窗观测,与差额共同变化,G 在减项中出现,误差共用,独立仪表和分组复测,no

@@ -1,0 +1,20 @@
+﻿source_id,channel_id,channel_ids,device_set,raw_unit,clock,limitation
+S02,S02_N,S02:platform,BMC full system,W,~1.5 s polling / preceding 2 s / arrival +2.3 s,external meter absent; no phase estimates
+S02,S02_G,S02:platform,NVML 0+1 incl idle,J,10 Hz shared loop,per-GPU raw unavailable
+S02,S02_C,S02:platform,RAPL packages x2,J,10 Hz shared loop,"no nested core, IPMI rails not added"
+S02,S02_D,S02:platform,RAPL host DRAM,J,10 Hz shared loop,separate from CPU and GPU VRAM
+S02,S02_O,S02:platform,derived from same platform,W,three 300s means,"not independent of N,G,C,D"
+S03,S03_G,S03:visible,visible GPU set per run,J,steady; start/end UNIX,physical cards installed unknown
+S03,S03_C,S03:visible,index 0+2,J,steady,unknown map; 1 excluded
+S03,S03_D,S03:visible,DRAM 0+2,J,steady,unknown map; entire separate
+S01,S01_N,S01:visible,IPMI DCMI candidate,W,nominal 1s,separate trim and conditional 3SD; 176 fallback
+S01,S01_G,S01:visible,visible NVML indices per record,W,nominal 0.1s,separate trim; installed cards unknown
+S01,S01_C,S01:visible,package0+1,W,nominal 0.5s,"separate trim, conditional 3SD"
+S01,S01_D,S01:visible,package DRAM 0+1,W,nominal 0.5s,"separate filter, no timestamps"
+S09,S09_C,S09:visible,cpu-0 and cpu-1; core excluded,µJ,observed intersections,no physical package proof
+S09,S09_G,S09:visible,4 NVML indices,W,observed intersections,no independent total
+N02,N02_N,N02:meter,WT500 sum = Ch1+2+3,W,PTD 1s meter epoch,three feeds; no independent component telemetry
+S08,S08_N,S08:meter,Shelly,W,local wall seconds,response time unknown
+S08,S08_G,S08:meter,NVML card0,J,epoch ms,clock offset unknown; proxy only
+N01,N01_N,N01:meter,Sys_Total_Power,W,UTC+08 ~300s,PSU_IN_SUM not added; mixed workload
+N01,N01_G,N01:meter,POWER_USAGE anonymous columns,unconfirmed,15s,"device mapping, latency and synchronous averaging unresolved"

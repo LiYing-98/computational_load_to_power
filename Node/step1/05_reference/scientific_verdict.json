@@ -1,0 +1,62 @@
+{
+  "status": "completed_trace",
+  "scope": "N only for ordinary LLM; R_G and R_GC summary/reported only",
+  "formal_model_trained": false,
+  "engineering_approved": false,
+  "cluster_accuracy_validated": false,
+  "next_stage_started": false,
+  "unknown_hardware": "calibration_required",
+  "reviewed_data_is_unseen": false,
+  "observed_no_change": "gpt-oss displayed DRAM 21 W at all five settings",
+  "unresolved": "within-watt differences, dynamic gaps, transfer and independent calibration",
+  "rq": {
+    "RQ1": {
+      "finding": "10 条论文工况能分解，7 段实测仅支持 N",
+      "evidence": "02_measurement/source_counts.csv",
+      "counterexample": "S01 总能量回退",
+      "unresolved": "逐窗同机同步分项缺失",
+      "recommendation": "补全卡和总表同窗",
+      "domain": "7 selected source cohorts"
+    },
+    "RQ2": {
+      "finding": "Qwen 和 gpt-oss 的剩余均值为 248.2 与 236.4 W",
+      "evidence": "03_characteristics/components_by_deployment.csv",
+      "counterexample": "剩余功率最大值与 CPU 最大值不重合",
+      "unresolved": "模型和部署同时改变",
+      "recommendation": "同模型改变并行度",
+      "domain": "S02 reported means"
+    },
+    "RQ3": {
+      "finding": "DRAM 纳入剩余，Blackwell 分组中位近似最多偏 1 W",
+      "evidence": "03_characteristics/dram_by_scan.csv",
+      "counterexample": "ML 同上限跨日差 3.37 W",
+      "unresolved": "索引身份、整数显示和内存负载范围有限",
+      "recommendation": "保留原始能量及带宽",
+      "domain": "S02 summary and S03 proxies"
+    },
+    "RQ4": {
+      "finding": "末档整机变化分别为 −21、+75 W，差额方向不稳健",
+      "evidence": "04_dynamics/matched_changes.csv",
+      "counterexample": "GPU 增 44 W 而整机只增 33 W",
+      "unresolved": "异向 ±1% 假设下不能识别 RGC 方向",
+      "recommendation": "独立校准与交错重复",
+      "domain": "S02 paired summary"
+    },
+    "RQ5": {
+      "finding": "整机支持 1 s 和分钟尺度，两个差额没有实测动态支持",
+      "evidence": "04_dynamics/temporal_metrics.csv",
+      "counterexample": "U03 冲突和偏移；N02_07 边缘影响",
+      "unresolved": "每轨 900 s 箱至多三个，无同步事件",
+      "recommendation": "补标记、延迟与长时观测",
+      "domain": "N02 system; S08/N01 controls"
+    },
+    "RQ6": {
+      "finding": "保留部署分布，优先补测后判非 GPU",
+      "evidence": "05_reference/aggregation_checks.csv",
+      "counterexample": "相同 GPU 合计仍差 300 W 的假设情景",
+      "unresolved": "无独立集群验证，无法整组留出",
+      "recommendation": "先 R_G 后 R_GC，暂缓拟合",
+      "domain": "same deployment scenarios"
+    }
+  }
+}
