@@ -1,0 +1,377 @@
+{
+  "synthetic_only": true,
+  "absolute_tolerance": 1e-06,
+  "defaults": "Unless overridden assume independent compatible observations, same host and complete comparable CPU coverage. Null means unavailable. Expected keys are partial assertions.",
+  "tests": [
+    {
+      "id": "STATE1",
+      "kind": "state",
+      "inputs": {
+        "C0_W": 100,
+        "C1_W": 180,
+        "C2_W": 235
+      },
+      "expected": {
+        "dC01_W": 80,
+        "dC12_W": 55,
+        "dC02_W": 135
+      }
+    },
+    {
+      "id": "STATE2",
+      "kind": "state",
+      "inputs": {
+        "C0_W": 100,
+        "C2_W": 235
+      },
+      "expected": {
+        "dC01_W": null,
+        "dC12_W": null,
+        "dC02_W": 135
+      }
+    },
+    {
+      "id": "STATE3",
+      "kind": "state",
+      "inputs": {
+        "C1_W": 180,
+        "C2_W": 235
+      },
+      "expected": {
+        "dC01_W": null,
+        "dC12_W": 55,
+        "dC02_W": null
+      }
+    },
+    {
+      "id": "STATE4",
+      "kind": "state",
+      "inputs": {
+        "C0_W": 100,
+        "C1_W": 180
+      },
+      "expected": {
+        "dC01_W": 80,
+        "dC12_W": null,
+        "dC02_W": null
+      }
+    },
+    {
+      "id": "HOST",
+      "kind": "controls",
+      "inputs": {
+        "C0_W": 100,
+        "C1_W": 180,
+        "C2_W": 235,
+        "host_by_state": [
+          "h2",
+          "h1",
+          "h1"
+        ]
+      },
+      "expected": {
+        "dC01_W": null,
+        "dC12_W": 55,
+        "dC02_W": null
+      }
+    },
+    {
+      "id": "DEPLOY",
+      "kind": "controls",
+      "inputs": {
+        "C0_W": 100,
+        "C1_W": 180,
+        "C2_W": 235,
+        "deployment_1": "a",
+        "deployment_2": "b"
+      },
+      "expected": {
+        "dC12_W": null,
+        "dC02_W": 135
+      }
+    },
+    {
+      "id": "START",
+      "kind": "controls",
+      "inputs": {
+        "C0_W": 100,
+        "C1_W": 180,
+        "C2_W": 235,
+        "S1_label": "startup"
+      },
+      "expected": {
+        "dC01_W": null,
+        "dC12_W": null,
+        "dC02_W": 135
+      }
+    },
+    {
+      "id": "CHANGE1",
+      "kind": "change",
+      "inputs": {
+        "before_W": 235,
+        "after_W": 225
+      },
+      "expected": {
+        "dC22_W": -10,
+        "cut_W": 10,
+        "dC12_W": null
+      }
+    },
+    {
+      "id": "CHANGE2",
+      "kind": "change",
+      "inputs": {
+        "before_W": 225,
+        "after_W": 225
+      },
+      "expected": {
+        "dC22_W": 0,
+        "cut_W": 0,
+        "dC12_W": null
+      }
+    },
+    {
+      "id": "CHANGE3",
+      "kind": "change",
+      "inputs": {
+        "before_W": 225,
+        "after_W": 235
+      },
+      "expected": {
+        "dC22_W": 10,
+        "cut_W": -10,
+        "dC12_W": null
+      }
+    },
+    {
+      "id": "METER",
+      "kind": "energy",
+      "inputs": {
+        "package_J": [
+          15000,
+          18000
+        ],
+        "core_child_J": 6000,
+        "seconds": 300,
+        "installed": 2
+      },
+      "expected": {
+        "cpu_W": 110
+      }
+    },
+    {
+      "id": "MISSING",
+      "kind": "energy_invalid",
+      "inputs": {
+        "package_J": [
+          15000
+        ],
+        "core_child_J": 6000,
+        "seconds": 300,
+        "installed": 2
+      },
+      "expected": {
+        "cpu_W": null
+      }
+    },
+    {
+      "id": "DUP",
+      "kind": "energy_invalid",
+      "inputs": {
+        "package_J": [
+          15000,
+          18000
+        ],
+        "core_child_J": 6000,
+        "seconds": 300,
+        "installed": 2,
+        "socket_ids": [
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "cpu_W": null
+      }
+    },
+    {
+      "id": "OFFSET",
+      "kind": "energy_invalid",
+      "inputs": {
+        "package_J": [
+          15000,
+          18000
+        ],
+        "core_child_J": 6000,
+        "seconds": 300,
+        "installed": 2,
+        "common_seconds": 0
+      },
+      "expected": {
+        "cpu_W": null
+      }
+    },
+    {
+      "id": "RESET",
+      "kind": "energy_invalid",
+      "inputs": {
+        "package_J": [
+          15000,
+          18000
+        ],
+        "core_child_J": 6000,
+        "seconds": 300,
+        "installed": 2,
+        "unresolved_reset": true
+      },
+      "expected": {
+        "cpu_W": null
+      }
+    },
+    {
+      "id": "ACCOUNT",
+      "kind": "node",
+      "inputs": {
+        "C0_W": 100,
+        "C1_W": 180,
+        "C2_W": 235,
+        "N0_W": 900,
+        "G0_W": 280,
+        "N1_W": 1180,
+        "G1_W": 480,
+        "G2_W": 2000,
+        "dR02_W": 40,
+        "dR12_W": 40
+      },
+      "expected": {
+        "B0_W": 620,
+        "B1_W": 700,
+        "N2_W": 2795,
+        "cut21_W": 55,
+        "cut20_W": 135
+      }
+    },
+    {
+      "id": "GAP",
+      "kind": "node",
+      "inputs": {
+        "C0_W": 100,
+        "C1_W": 180,
+        "C2_W": 235,
+        "N0_W": 900,
+        "G0_W": 280,
+        "N1_W": 1180,
+        "G1_W": 480,
+        "G2_W": 2000
+      },
+      "expected": {
+        "N2_W": null,
+        "dC12_W": 55,
+        "dC02_W": 135
+      }
+    },
+    {
+      "id": "SHARE",
+      "kind": "shared",
+      "inputs": {
+        "tasks": [
+          "a",
+          "b"
+        ],
+        "host_ids": [
+          "h1",
+          "h1"
+        ],
+        "base_by_host_W": {
+          "h1": 100
+        }
+      },
+      "expected": {
+        "base_total_W": 100
+      }
+    },
+    {
+      "id": "FLEET",
+      "kind": "scale",
+      "inputs": {
+        "nodes": 1000,
+        "bias_W": 10,
+        "hours": 8760
+      },
+      "expected": {
+        "bias_kW": 10,
+        "bias_MWh": 87.6
+      }
+    },
+    {
+      "id": "WINDOW_LEAK",
+      "kind": "reject",
+      "inputs": {
+        "train_parent": [
+          "A"
+        ],
+        "test_parent": [
+          "A"
+        ]
+      },
+      "expected": {
+        "accepted": false
+      }
+    },
+    {
+      "id": "DONOR_LEAK",
+      "kind": "reject",
+      "inputs": {
+        "test_host": "B",
+        "donor": "B"
+      },
+      "expected": {
+        "accepted": false
+      }
+    },
+    {
+      "id": "FEATURE_LEAK",
+      "kind": "reject",
+      "inputs": {
+        "mode": "P",
+        "feature": "actual_cpu_idle_W"
+      },
+      "expected": {
+        "accepted": false
+      }
+    },
+    {
+      "id": "NODES",
+      "kind": "reject",
+      "inputs": {
+        "nodes": -1
+      },
+      "expected": {
+        "accepted": false
+      }
+    },
+    {
+      "id": "NUMBER",
+      "kind": "reject",
+      "inputs": {
+        "request_W": 200.0,
+        "record_W": 2000
+      },
+      "expected": {
+        "accepted": false
+      }
+    },
+    {
+      "id": "UNKNOWN",
+      "kind": "reject",
+      "inputs": {
+        "cpu_model": "UNKNOWN_TEST_SKU",
+        "allow_scenario": false
+      },
+      "expected": {
+        "accepted": false
+      }
+    }
+  ]
+}

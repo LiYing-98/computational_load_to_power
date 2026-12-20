@@ -1,0 +1,19 @@
+﻿case_id,question,target,mode,unit,nodes,fleet_nodes,platform,cpu_model,sockets,gpu,gpu_installed,gpu_active,policy,engine,model,deployment,service_instances,task_count,from_state,to_state,rate_before_req_s,rate_after_req_s,batch_size,allow_scenario
+P01,只知八卡 H100，100 台开机能否给 CPU 空闲功率,C0,P,node,100,,,,,H100 SXM,8,,,,,,,,,,,,,false
+P02,只知八卡 B200，缺少哪些主机字段,C0,P,node,1,,,,,B200,8,,,,,,,,,,,,,false
+P03,补齐双路型号后能否给单台 CPU 裸空闲可靠值,C0,P,node,1,,,EPYC 9554,2,H100 SXM,4,,,,,,,,,,,,,false
+P04,显式允许平台条件参考，单列跨节点折算依据,C0,P,node,1,,,EPYC 9554,2,H100 SXM,4,,,,,,,,,,,,,true
+P05,保持同配置，考察就绪无请求时的常驻开销,dC01,P,node,1,,,EPYC 9554,2,H100 SXM,4,4,performance,vLLM,,,1,,S0,S1,,,,false
+P06,普通双路主机数据能否迁移到 GPU 配置,C0,P,node,1,,普通服务器,EPYC 9554,2,,,,,,,,,,,,,,,true
+P07,低卡数 PCIe 推理服务能否分离请求增量,dC12,P,node,1,,,,,L4,1,1,,,,,,,S1,S2,,5,,false
+P08,国产加速平台按实装颗数查询，警惕近似型号,C0,P,node,1,,Atlas 800I A2,Kunpeng 920 5250,,,8,,,,,,,,,,,,,false
+P09,Qwen 两档差值，区分文献对照与未见主机预测,dC22,P,node,1,,,Xeon Platinum 8558,2,RTX PRO 6000 Blackwell Server Edition,2,2,deep_idle_disabled,,Qwen3.8-27B,BF16 TP2,,,S2,S2,4,8,,false
+P10,gpt-oss 两档差值，第二张安装卡仍计入节点,dC22,P,node,1,,,Xeon Platinum 8558,2,RTX PRO 6000 Blackwell Server Edition,2,1,deep_idle_disabled,,gpt-oss-20b,MXFP4 TP1,,,S2,S2,4,8,,false
+P11,停止接单并排空，服务保持就绪的 CPU 可削减量,cut21,P,node,1,,,EPYC 9554,2,H100 SXM,4,,,,,,1,,S2,S1,5,0,,false
+P12,卸载服务，服务器保持开机的 CPU 可削减量,cut20,P,node,1,,,EPYC 9554,2,H100 SXM,4,,,,,,,,S2,S0,5,,,false
+P13,两个任务共享同一物理节点的 CPU 功率,C2,P,node,1,,,EPYC 9554,2,H100 SXM,4,4,,,,,2,2,,,,,,false
+P14,1000 台同型节点中 600 台待机，400 台其余状态另算,C1,P,node,600,1000,,EPYC 9554,2,H100 SXM,4,,,,,,1,,,S1,,,,false
+P15,未知型号应返回缺项，禁用静默类比,C0,P,node,1,,,UNKNOWN_TEST_SKU,2,,,,,,,,,,,,,,,false
+P16,标定模式缺目标机基线及参考窗时应指出缺项,dC12,K,node,1,,,EPYC 9554,2,H100 SXM,4,,,,,,,,S1,S2,,10,,false
+P17,离线批量推理仅查裸空闲到运行总增量,dC02,P,node,1,,,EPYC 9554,2,H100 SXM,4,,,,,offline_batch,,,S0,S2,,,128,false
+P18,千台同一总量，缺少剩余项时仍应给 CPU 可用性,N,P,node,1000,,,EPYC 9554,2,H100 SXM,4,,,,,,,,S0,S2,,,,false
