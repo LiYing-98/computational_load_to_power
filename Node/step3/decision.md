@@ -22,7 +22,7 @@
 
 - **H100** 可按 BNL 的 PDU/DCIM 中位数 1,860 W，或分别按两种 IPMI 配置 1,780、2,170 W 作同配置参考。三者不能合成通用区间。[BNL 表 1](https://arxiv.org/pdf/2412.08602#page=10) · [冷却试验](https://arxiv.org/html/2507.16781v1)
 - **B200** 的 ASRock 八卡整机只知大于 2,900 W。1,000 台同态全开大于 2.9 MW，不能把界当中心。两组裸卡策略也不能代表在线待机。[评测第 5 页](https://www.servethehome.com/asrock-rack-8u8x-gnr2-syn-b200-review-nvidia-hgx-b200-8-gpu-server-intel-xeon/5/)
-- **低卡数 PCIe** 只按实际卡数查对应配置。单 L4 的 110 W 为 iLO 读数。**国产平台** 可先查昇腾工具，例如双路 5250 配 4 张 300I Pro 为 538.04 W，属厂家估算。[配置与工具复核](evidence/cn3/README.md)
+- **低卡数 PCIe** 只按实际卡数查对应配置。单 L4 的 110 W 为 iLO 读数。**国产平台** 可先查昇腾工具，例如双路 5250 配 4 张 300I Pro 为 538.04 W，属厂家估算。Atlas 900 A3 每节点 8 卡，8 节点与 4 节点柜分别约 34.75、18.17 kW。只乘开机柜数。[配置与工具复核](evidence/cn3/README.md)
 
 ## 02  怎样补资料，哪些参数可以冻结
 
@@ -32,7 +32,7 @@
 
 969 个认证机架配置分成 146 组。按平台等权，典型值法 MAE 155.86 W。仅给一项配置的 Ridge 对比中，DIMM 条数为 115.18 W，CPU 颗数为 116.93 W，接近。取得 CPU、内存与盘数后稳健回归为 90.46 W，平均绝对相对误差 36.37%。加入厂商、电源和液冷能力后为 76.27 W、30.94%，留出整个厂商时为 94.10 W、38.14%。
 
-以上是认证主机开发验证。实装机 26 条记录按来源整组留出后，23 个平台均没有满足同测点同统计定义的独立供体。**实装机误差仍不可评价。** [主机模型](reports/host_analysis.md) · [实装逐条留出](validation/installed_predictions.csv)
+[复核](reports/host_revision.md) 发现 22 条 CPU 颗数大于申报插槽。仅评分排疑及连同训练排疑后 MAE 为 69.35、69.69 W，四路仍约 193 W。变化主要来自评分构成。以上是认证主机开发验证。实装机 26 条记录按来源整组留出后，23 个平台均没有满足同测点同统计定义的独立供体。**实装机误差仍不可评价。** [主机模型](reports/host_analysis.md) · [实装逐条留出](validation/installed_predictions.csv)
 
 ### 功率和电量风险
 
@@ -43,7 +43,7 @@
 
 同一套工具的 Atlas 800I A2 在 24 条 64 GB 内存下，普通输入的 0% 档为 1,656.38 W，CPU 深睡空闲字段为 1,431.91 W。混用字段将使千台预算相差 224.47 kW。这是定义敏感性。服务驻留、安装增量、风扇策略与机柜共享负荷仍缺可靠迁移量。[核验记录](evidence/cn3/controls.csv)
 
-### 阶段审查建议
+### 分项冻结建议，待负责人审查
 
 | 项目 | 建议保留 | 暂不能批准的用途 |
 |---|---|---|
@@ -53,4 +53,4 @@
 
 [下一阶段接口](results/step4_interface.csv) 用 reference_id 连接。有数值的 CPU 汇总包括 N01、N02、N03、F03。N01 的 CPU 为 52.30 W，说明性非 GPU 差额 171.30 W，余项 119.00 W 含 DRAM。正式 B、R 保留空值。每行均有测点、覆盖限制、单位、来源与缺证字段。下一阶段尚未启动。
 
-[完整报告](report.md) · [18 项规划问题](results/planning_answers.csv) · [复现与字段说明](results/README.md)
+[专项修订](reports/revision.md) · [完整报告](report.md) · [18 项规划问题](results/planning_answers.csv) · [复现与字段说明](results/README.md)

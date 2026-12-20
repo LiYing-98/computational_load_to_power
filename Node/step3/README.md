@@ -1,5 +1,7 @@
 # Node_step3　服务器整机空闲功率与非 GPU 基础功率
 
+**专项修订审查稿**　请先读[修订与冻结建议](reports/revision.md)、[主机疑点](audit/host_revision_flags.csv)、[分层误差](validation/host_revision_metrics.csv)和[原版与修订版核对](reproducibility/public_changes.csv)。原报空闲、严格裸空闲、说明性差额与同步差额应分别使用。本版供复核，是否冻结由研究负责人决定。
+
 在 60 个冻结方向中，**10 个有整机参考点，4 个只有下界，46 个缺值**。10 项包含 5 个服务器试验方向、2 个集成认证方向、3 个厂商工具估算方向。严格裸空闲及可靠同步差额均为 0/52。整机参考已经含卡，不能再加一次运行 GPU 绝对功率。
 
 [网页版分析导读](GITHUB_REVIEW_GUIDE.md) · [两页决策摘要](decision.md) · [完整研究报告](report.md) · [13 页 PDF](report.pdf) · [独立复核](reproducibility/README.md)

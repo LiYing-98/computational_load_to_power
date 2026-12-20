@@ -1,10 +1,19 @@
 # 供 ChatGPT 网页分析的阅读顺序
 
+**专项修订审查稿**　请先读[修订与冻结建议](reports/revision.md)、[主机疑点](audit/host_revision_flags.csv)、[分层误差](validation/host_revision_metrics.csv)和[原版与修订版核对](reproducibility/public_changes.csv)。原报空闲、严格裸空闲、说明性差额与同步差额应分别使用。本版供复核，是否冻结由研究负责人决定。
+
 本阶段研究规划时已开机设备的基础功率。目标是判断哪些设备可直接查值、哪些只能提供情景、哪些必须补测。任务运行时的 GPU 绝对功率模型保持不变。
+
+## 专项修订复核入口
+
+- 对照[数值与计算柜回归](validation/lookup_revision.csv)、[计算柜示例](results/rack_answers.csv)及[原规划示例比对](validation/planning_revision.csv)。两个柜型是互斥的厂商估算，开机柜数只乘一次。
+- 对照[正式差额回归](validation/b_revision.csv)、[接口一致性测试](validation/revision_pipeline.csv)及[真实覆盖表](parameters/coverage.csv)。310 W 只用于合成测试。区分可靠差额、GPU 模型对接资格和条件假设。
+- 结合[认证主机复核](reports/host_revision.md)、[分层指标](validation/host_revision_metrics.csv)和[逐条预测](validation/host_revision_predictions.csv)，分别评估评分样本变化与重拟合的影响。核对 [N03、N09 原文补录](audit/hardware_revision.csv)对测量资格的影响。
+- 以本目录顶层的参数表和程序为准。[旧版存档](reproducibility/baseline/)仅用于重放，勿重复合并到本轮数据。
 
 ## 可直接交给分析者的问题
 
-> 请先阅读 decision.md 和 report.md，再用 analysis_reference.csv、parameters/coverage.csv、parameters/non_gpu.csv 和 validation/host_metrics.csv 独立核对结论。请区分整机端口、全卡范围、设备状态、统计方法、独立来源族与厂商估算。评估哪些值可以成为规划参数，哪些只能用于敏感性计算。请列出影响结论最大的缺证项及其 reference_id，分别给出 A、B、C 的冻结建议。不要把缺失值当成零，或用认证主机精度代表装卡服务器精度。
+> 请先阅读 reports/revision.md、decision.md 和 report.md，再用 analysis_reference.csv、parameters/coverage.csv、parameters/non_gpu.csv 和 validation/host_metrics.csv 独立核对结论。请区分整机端口、全卡范围、设备状态、统计方法、独立来源族与厂商估算。评估哪些值可以成为规划参数，哪些只能用于敏感性计算。请列出影响结论最大的缺证项及其 reference_id，分别给出 A、B、C 的冻结建议。不要把缺失值当成零，或用认证主机精度代表装卡服务器精度。
 
 ## 一次读少量表
 

@@ -89,6 +89,8 @@ def fixture(test):
                 unit='node', state='S1' if test == 'T02' else 'reported_idle',
                 statistic='mean' if test != 'T07' else 'P85', evidence_type='合成测试',
                 grade='A', value_kind='point', limitations='仅程序测试', estimate=False,
+                G_cards=sum(v is not None for v in sample.get('G_b_W', {}).values()),
+                G_state='S1' if test=='T02' else 'reported_idle',
                 B_method=calculation['B_method'], G_b_W='' if g is None else str(g),
                 B_b_W='' if b is None else str(b), B_summary_W=calculation['arithmetic_difference_W'],
                 can_derive_B=str(b is not None), can_connect_gpu=str(b is not None))

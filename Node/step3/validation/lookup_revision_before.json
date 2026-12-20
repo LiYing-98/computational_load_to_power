@@ -1,0 +1,1161 @@
+{
+  "commit": "3f402d2234c57507cd2950ad13029f95e24f3d85",
+  "lookup_sha256": "a7b09bfe57a5e1d8cd9297918638dbad8fdcdd5faaca7f3df48854742b7b1998",
+  "observations_sha256": "d2e6f152a821b5960262c20aca2d8e96549e31d6db87626afd5357e4fba4fa80",
+  "cases": {
+    "F11_200.0": {
+      "request": {
+        "target": "N_b",
+        "state": "reported_idle",
+        "boundary": "AC_input",
+        "reference_id": "F11",
+        "psu_W": 200.0
+      },
+      "replace_in_memory": {},
+      "expected": "missing",
+      "actual": [
+        {
+          "reference_id": "F11",
+          "value_kind": "point",
+          "mid_W": "440",
+          "grade": "B",
+          "power_unit": "W/node",
+          "unit": "node",
+          "resolved_config": "ASRock Rack 2U4G-ROME/2T / NVIDIA A100 / PCIe 40 GB / 4 / AMD EPYC 7443 / 1 / 256 / 机箱风冷",
+          "count_basis": "",
+          "node_count": "",
+          "npu_per_node": "",
+          "units_on": "",
+          "subtotal_kW": "",
+          "subtotal_type": "单分支假定同配，互斥情景不可相加",
+          "source_id": "STH_ASR4",
+          "evidence_type": "约数",
+          "can_use_N0": false,
+          "can_connect_gpu": false,
+          "missing": ""
+        }
+      ],
+      "pass": false
+    },
+    "F11_2000": {
+      "request": {
+        "target": "N_b",
+        "state": "reported_idle",
+        "boundary": "AC_input",
+        "reference_id": "F11",
+        "psu_W": 2000
+      },
+      "replace_in_memory": {},
+      "expected": "F11",
+      "actual": [
+        {
+          "reference_id": "F11",
+          "value_kind": "point",
+          "mid_W": "440",
+          "grade": "B",
+          "power_unit": "W/node",
+          "unit": "node",
+          "resolved_config": "ASRock Rack 2U4G-ROME/2T / NVIDIA A100 / PCIe 40 GB / 4 / AMD EPYC 7443 / 1 / 256 / 机箱风冷",
+          "count_basis": "",
+          "node_count": "",
+          "npu_per_node": "",
+          "units_on": "",
+          "subtotal_kW": "",
+          "subtotal_type": "单分支假定同配，互斥情景不可相加",
+          "source_id": "STH_ASR4",
+          "evidence_type": "约数",
+          "can_use_N0": false,
+          "can_connect_gpu": false,
+          "missing": ""
+        }
+      ],
+      "pass": true
+    },
+    "F11_2000.0": {
+      "request": {
+        "target": "N_b",
+        "state": "reported_idle",
+        "boundary": "AC_input",
+        "reference_id": "F11",
+        "psu_W": 2000.0
+      },
+      "replace_in_memory": {},
+      "expected": "F11",
+      "actual": [
+        {
+          "reference_id": "F11",
+          "value_kind": "point",
+          "mid_W": "440",
+          "grade": "B",
+          "power_unit": "W/node",
+          "unit": "node",
+          "resolved_config": "ASRock Rack 2U4G-ROME/2T / NVIDIA A100 / PCIe 40 GB / 4 / AMD EPYC 7443 / 1 / 256 / 机箱风冷",
+          "count_basis": "",
+          "node_count": "",
+          "npu_per_node": "",
+          "units_on": "",
+          "subtotal_kW": "",
+          "subtotal_type": "单分支假定同配，互斥情景不可相加",
+          "source_id": "STH_ASR4",
+          "evidence_type": "约数",
+          "can_use_N0": false,
+          "can_connect_gpu": false,
+          "missing": ""
+        }
+      ],
+      "pass": true
+    },
+    "F11_comma": {
+      "request": {
+        "target": "N_b",
+        "state": "reported_idle",
+        "boundary": "AC_input",
+        "reference_id": "F11",
+        "psu_W": "2,000"
+      },
+      "replace_in_memory": {},
+      "expected": "F11",
+      "actual": {
+        "exception": "Invalid",
+        "reason": "missing or nonnumeric value"
+      },
+      "pass": false
+    },
+    "F11_comma_decimal": {
+      "request": {
+        "target": "N_b",
+        "state": "reported_idle",
+        "boundary": "AC_input",
+        "reference_id": "F11",
+        "psu_W": "2,000.0"
+      },
+      "replace_in_memory": {},
+      "expected": "F11",
+      "actual": {
+        "exception": "Invalid",
+        "reason": "missing or nonnumeric value"
+      },
+      "pass": false
+    },
+    "F11_almost": {
+      "request": {
+        "target": "N_b",
+        "state": "reported_idle",
+        "boundary": "AC_input",
+        "reference_id": "F11",
+        "psu_W": "2000.00000000000001"
+      },
+      "replace_in_memory": {},
+      "expected": "missing",
+      "actual": [
+        {
+          "reference_id": "F11",
+          "value_kind": "point",
+          "mid_W": "440",
+          "grade": "B",
+          "power_unit": "W/node",
+          "unit": "node",
+          "resolved_config": "ASRock Rack 2U4G-ROME/2T / NVIDIA A100 / PCIe 40 GB / 4 / AMD EPYC 7443 / 1 / 256 / 机箱风冷",
+          "count_basis": "",
+          "node_count": "",
+          "npu_per_node": "",
+          "units_on": "",
+          "subtotal_kW": "",
+          "subtotal_type": "单分支假定同配，互斥情景不可相加",
+          "source_id": "STH_ASR4",
+          "evidence_type": "约数",
+          "can_use_N0": false,
+          "can_connect_gpu": false,
+          "missing": ""
+        }
+      ],
+      "pass": false
+    },
+    "F11_bad_grouping": {
+      "request": {
+        "target": "N_b",
+        "state": "reported_idle",
+        "boundary": "AC_input",
+        "reference_id": "F11",
+        "psu_W": "2,00.0"
+      },
+      "replace_in_memory": {},
+      "expected": "Invalid",
+      "actual": {
+        "exception": "Invalid",
+        "reason": "missing or nonnumeric value"
+      },
+      "pass": true
+    },
+    "F11_wrong_unit": {
+      "request": {
+        "target": "N_b",
+        "state": "reported_idle",
+        "boundary": "AC_input",
+        "reference_id": "F11",
+        "psu_W": "2000 GB"
+      },
+      "replace_in_memory": {},
+      "expected": "Invalid",
+      "actual": {
+        "exception": "Invalid",
+        "reason": "missing or nonnumeric value"
+      },
+      "pass": true
+    },
+    "F11_wrong_scale": {
+      "request": {
+        "target": "N_b",
+        "state": "reported_idle",
+        "boundary": "AC_input",
+        "reference_id": "F11",
+        "psu_W": "2 kW"
+      },
+      "replace_in_memory": {},
+      "expected": "Invalid",
+      "actual": {
+        "exception": "Invalid",
+        "reason": "missing or nonnumeric value"
+      },
+      "pass": true
+    },
+    "F11_missing_value": {
+      "request": {
+        "target": "N_b",
+        "state": "reported_idle",
+        "boundary": "AC_input",
+        "reference_id": "F11",
+        "psu_W": 2000
+      },
+      "replace_in_memory": {
+        "psu_W": ""
+      },
+      "expected": "missing",
+      "actual": [
+        {
+          "reference_id": "",
+          "value_kind": "missing",
+          "mid_W": "",
+          "grade": "D",
+          "power_unit": "W/node",
+          "unit": "node",
+          "resolved_config": "",
+          "count_basis": "",
+          "node_count": "",
+          "npu_per_node": "",
+          "units_on": "",
+          "subtotal_kW": "",
+          "subtotal_type": "",
+          "source_id": "",
+          "evidence_type": "缺证",
+          "can_use_N0": false,
+          "can_connect_gpu": false,
+          "missing": "无匹配状态、测点和实装证据，禁止异态代用"
+        }
+      ],
+      "pass": true
+    },
+    "F11_unknown_value": {
+      "request": {
+        "target": "N_b",
+        "state": "reported_idle",
+        "boundary": "AC_input",
+        "reference_id": "F11",
+        "psu_W": 2000
+      },
+      "replace_in_memory": {
+        "psu_W": "unknown"
+      },
+      "expected": "missing",
+      "actual": {
+        "exception": "ValueError",
+        "reason": "could not convert string to float: 'unknown'"
+      },
+      "pass": false
+    },
+    "F11_missing_count": {
+      "request": {
+        "target": "N_b",
+        "state": "reported_idle",
+        "boundary": "AC_input",
+        "reference_id": "F11",
+        "ssd": 0
+      },
+      "replace_in_memory": {
+        "ssd": ""
+      },
+      "expected": "missing",
+      "actual": [
+        {
+          "reference_id": "",
+          "value_kind": "missing",
+          "mid_W": "",
+          "grade": "D",
+          "power_unit": "W/node",
+          "unit": "node",
+          "resolved_config": "",
+          "count_basis": "",
+          "node_count": "",
+          "npu_per_node": "",
+          "units_on": "",
+          "subtotal_kW": "",
+          "subtotal_type": "",
+          "source_id": "",
+          "evidence_type": "缺证",
+          "can_use_N0": false,
+          "can_connect_gpu": false,
+          "missing": "无匹配状态、测点和实装证据，禁止异态代用"
+        }
+      ],
+      "pass": true
+    },
+    "F11_known_zero": {
+      "request": {
+        "target": "N_b",
+        "state": "reported_idle",
+        "boundary": "AC_input",
+        "reference_id": "F11",
+        "ssd": 0
+      },
+      "replace_in_memory": {
+        "ssd": 0
+      },
+      "expected": "F11",
+      "actual": [
+        {
+          "reference_id": "F11",
+          "value_kind": "point",
+          "mid_W": "440",
+          "grade": "B",
+          "power_unit": "W/node",
+          "unit": "node",
+          "resolved_config": "ASRock Rack 2U4G-ROME/2T / NVIDIA A100 / PCIe 40 GB / 4 / AMD EPYC 7443 / 1 / 256 / 机箱风冷",
+          "count_basis": "",
+          "node_count": "",
+          "npu_per_node": "",
+          "units_on": "",
+          "subtotal_kW": "",
+          "subtotal_type": "单分支假定同配，互斥情景不可相加",
+          "source_id": "STH_ASR4",
+          "evidence_type": "约数",
+          "can_use_N0": false,
+          "can_connect_gpu": false,
+          "missing": ""
+        }
+      ],
+      "pass": true
+    },
+    "F11_count_equivalent": {
+      "request": {
+        "target": "N_b",
+        "state": "reported_idle",
+        "boundary": "AC_input",
+        "reference_id": "F11",
+        "ssd": 2
+      },
+      "replace_in_memory": {
+        "ssd": "2.00"
+      },
+      "expected": "F11",
+      "actual": [
+        {
+          "reference_id": "",
+          "value_kind": "missing",
+          "mid_W": "",
+          "grade": "D",
+          "power_unit": "W/node",
+          "unit": "node",
+          "resolved_config": "",
+          "count_basis": "",
+          "node_count": "",
+          "npu_per_node": "",
+          "units_on": "",
+          "subtotal_kW": "",
+          "subtotal_type": "",
+          "source_id": "",
+          "evidence_type": "缺证",
+          "can_use_N0": false,
+          "can_connect_gpu": false,
+          "missing": "无匹配状态、测点和实装证据，禁止异态代用"
+        }
+      ],
+      "pass": false
+    },
+    "F11_count_collision": {
+      "request": {
+        "target": "N_b",
+        "state": "reported_idle",
+        "boundary": "AC_input",
+        "reference_id": "F11",
+        "ssd": 20
+      },
+      "replace_in_memory": {
+        "ssd": "2.0"
+      },
+      "expected": "missing",
+      "actual": [
+        {
+          "reference_id": "F11",
+          "value_kind": "point",
+          "mid_W": "440",
+          "grade": "B",
+          "power_unit": "W/node",
+          "unit": "node",
+          "resolved_config": "ASRock Rack 2U4G-ROME/2T / NVIDIA A100 / PCIe 40 GB / 4 / AMD EPYC 7443 / 1 / 256 / 机箱风冷",
+          "count_basis": "",
+          "node_count": "",
+          "npu_per_node": "",
+          "units_on": "",
+          "subtotal_kW": "",
+          "subtotal_type": "单分支假定同配，互斥情景不可相加",
+          "source_id": "STH_ASR4",
+          "evidence_type": "约数",
+          "can_use_N0": false,
+          "can_connect_gpu": false,
+          "missing": ""
+        }
+      ],
+      "pass": false
+    },
+    "F11_subinteger": {
+      "request": {
+        "target": "N_b",
+        "state": "reported_idle",
+        "boundary": "AC_input",
+        "reference_id": "F11",
+        "ssd": "2.00000000000000001"
+      },
+      "replace_in_memory": {},
+      "expected": "Invalid",
+      "actual": [
+        {
+          "reference_id": "F11",
+          "value_kind": "point",
+          "mid_W": "440",
+          "grade": "B",
+          "power_unit": "W/node",
+          "unit": "node",
+          "resolved_config": "ASRock Rack 2U4G-ROME/2T / NVIDIA A100 / PCIe 40 GB / 4 / AMD EPYC 7443 / 1 / 256 / 机箱风冷",
+          "count_basis": "",
+          "node_count": "",
+          "npu_per_node": "",
+          "units_on": "",
+          "subtotal_kW": "",
+          "subtotal_type": "单分支假定同配，互斥情景不可相加",
+          "source_id": "STH_ASR4",
+          "evidence_type": "约数",
+          "can_use_N0": false,
+          "can_connect_gpu": false,
+          "missing": ""
+        }
+      ],
+      "pass": false
+    },
+    "HW06_153.6": {
+      "request": {
+        "target": "N_b",
+        "state": "reported_idle",
+        "boundary": "AC_input",
+        "reference_id": "HW06",
+        "dram_GB": 153.6
+      },
+      "replace_in_memory": {},
+      "expected": "missing",
+      "actual": [
+        {
+          "reference_id": "HW06",
+          "value_kind": "point",
+          "mid_W": "1431.91",
+          "grade": "B",
+          "power_unit": "W/node",
+          "unit": "node",
+          "resolved_config": "Atlas 800I A2 / Ascend 910_4 / NPU选项，封装待核 / 8 / Kunpeng 920 5250 / 4 / 1536 / 风冷",
+          "count_basis": "",
+          "node_count": "",
+          "npu_per_node": "",
+          "units_on": "",
+          "subtotal_kW": "",
+          "subtotal_type": "单分支假定同配，互斥情景不可相加",
+          "source_id": "Huawei_FTPA",
+          "evidence_type": "厂商估算",
+          "can_use_N0": false,
+          "can_connect_gpu": false,
+          "missing": ""
+        }
+      ],
+      "pass": false
+    },
+    "HW06_1536": {
+      "request": {
+        "target": "N_b",
+        "state": "reported_idle",
+        "boundary": "AC_input",
+        "reference_id": "HW06",
+        "dram_GB": 1536
+      },
+      "replace_in_memory": {},
+      "expected": "HW06",
+      "actual": [
+        {
+          "reference_id": "HW06",
+          "value_kind": "point",
+          "mid_W": "1431.91",
+          "grade": "B",
+          "power_unit": "W/node",
+          "unit": "node",
+          "resolved_config": "Atlas 800I A2 / Ascend 910_4 / NPU选项，封装待核 / 8 / Kunpeng 920 5250 / 4 / 1536 / 风冷",
+          "count_basis": "",
+          "node_count": "",
+          "npu_per_node": "",
+          "units_on": "",
+          "subtotal_kW": "",
+          "subtotal_type": "单分支假定同配，互斥情景不可相加",
+          "source_id": "Huawei_FTPA",
+          "evidence_type": "厂商估算",
+          "can_use_N0": false,
+          "can_connect_gpu": false,
+          "missing": ""
+        }
+      ],
+      "pass": true
+    },
+    "HW06_1536.0": {
+      "request": {
+        "target": "N_b",
+        "state": "reported_idle",
+        "boundary": "AC_input",
+        "reference_id": "HW06",
+        "dram_GB": "1,536.0"
+      },
+      "replace_in_memory": {},
+      "expected": "HW06",
+      "actual": {
+        "exception": "Invalid",
+        "reason": "missing or nonnumeric value"
+      },
+      "pass": false
+    },
+    "HW06_DRAM_unit": {
+      "request": {
+        "target": "N_b",
+        "state": "reported_idle",
+        "boundary": "AC_input",
+        "reference_id": "HW06",
+        "dram_GB": "1536 W"
+      },
+      "replace_in_memory": {},
+      "expected": "Invalid",
+      "actual": {
+        "exception": "Invalid",
+        "reason": "missing or nonnumeric value"
+      },
+      "pass": true
+    },
+    "HW06_DRAM_unknown": {
+      "request": {
+        "target": "N_b",
+        "state": "reported_idle",
+        "boundary": "AC_input",
+        "reference_id": "HW06",
+        "dram_GB": 1536
+      },
+      "replace_in_memory": {
+        "dram_GB": "未知"
+      },
+      "expected": "missing",
+      "actual": {
+        "exception": "ValueError",
+        "reason": "could not convert string to float: '未知'"
+      },
+      "pass": false
+    },
+    "HW06_DRAM_blank": {
+      "request": {
+        "target": "N_b",
+        "state": "reported_idle",
+        "boundary": "AC_input",
+        "reference_id": "HW06",
+        "dram_GB": "1,536"
+      },
+      "replace_in_memory": {
+        "dram_GB": ""
+      },
+      "expected": "missing",
+      "actual": {
+        "exception": "Invalid",
+        "reason": "missing or nonnumeric value"
+      },
+      "pass": false
+    },
+    "HW06_other_filter": {
+      "request": {
+        "target": "N_b",
+        "state": "reported_idle",
+        "boundary": "AC_input",
+        "reference_id": "HW06",
+        "dram_GB": "1536.00",
+        "psu_W": 260.0
+      },
+      "replace_in_memory": {},
+      "expected": "missing",
+      "actual": [
+        {
+          "reference_id": "HW06",
+          "value_kind": "point",
+          "mid_W": "1431.91",
+          "grade": "B",
+          "power_unit": "W/node",
+          "unit": "node",
+          "resolved_config": "Atlas 800I A2 / Ascend 910_4 / NPU选项，封装待核 / 8 / Kunpeng 920 5250 / 4 / 1536 / 风冷",
+          "count_basis": "",
+          "node_count": "",
+          "npu_per_node": "",
+          "units_on": "",
+          "subtotal_kW": "",
+          "subtotal_type": "单分支假定同配，互斥情景不可相加",
+          "source_id": "Huawei_FTPA",
+          "evidence_type": "厂商估算",
+          "can_use_N0": false,
+          "can_connect_gpu": false,
+          "missing": ""
+        }
+      ],
+      "pass": false
+    },
+    "rack_all": {
+      "request": {
+        "target": "N_b",
+        "state": "reported_idle",
+        "boundary": "AC_input",
+        "unit": "rack",
+        "model": "Atlas 900 A3 SuperPoD"
+      },
+      "replace_in_memory": {},
+      "expected": "HW15 HW16",
+      "actual": [
+        {
+          "reference_id": "HW15",
+          "value_kind": "point",
+          "mid_W": "34748.27",
+          "grade": "B",
+          "power_unit": "W/rack",
+          "unit": "rack",
+          "resolved_config": "Atlas 900 A3 SuperPoD / Ascend910 9392 / NPU选项，封装待核 /  / Kunpeng 920 5250Y /  /  / 液冷",
+          "count_basis": "计算柜，未包括完整超节点",
+          "node_count": "",
+          "npu_per_node": "",
+          "units_on": "",
+          "subtotal_kW": "",
+          "subtotal_type": "单分支假定同配，互斥情景不可相加",
+          "source_id": "Huawei_FTPA",
+          "evidence_type": "厂商估算",
+          "can_use_N0": false,
+          "can_connect_gpu": false,
+          "missing": ""
+        },
+        {
+          "reference_id": "HW16",
+          "value_kind": "point",
+          "mid_W": "18171.62",
+          "grade": "B",
+          "power_unit": "W/rack",
+          "unit": "rack",
+          "resolved_config": "Atlas 900 A3 SuperPoD / Ascend910 9392 / NPU选项，封装待核 /  / Kunpeng 920 5250Y /  /  / 液冷",
+          "count_basis": "计算柜，未包括完整超节点",
+          "node_count": "",
+          "npu_per_node": "",
+          "units_on": "",
+          "subtotal_kW": "",
+          "subtotal_type": "单分支假定同配，互斥情景不可相加",
+          "source_id": "Huawei_FTPA",
+          "evidence_type": "厂商估算",
+          "can_use_N0": false,
+          "can_connect_gpu": false,
+          "missing": ""
+        }
+      ],
+      "pass": false
+    },
+    "rack_8": {
+      "request": {
+        "target": "N_b",
+        "state": "reported_idle",
+        "boundary": "AC_input",
+        "unit": "rack",
+        "model": "Atlas 900 A3 SuperPoD",
+        "node_count": 8,
+        "npu_per_node": 8
+      },
+      "replace_in_memory": {},
+      "expected": "HW15",
+      "actual": {
+        "exception": "Invalid",
+        "reason": "unsupported or overlapping inputs ['node_count', 'npu_per_node']"
+      },
+      "pass": false
+    },
+    "rack_4": {
+      "request": {
+        "target": "N_b",
+        "state": "reported_idle",
+        "boundary": "AC_input",
+        "unit": "rack",
+        "model": "Atlas 900 A3 SuperPoD",
+        "node_count": 4,
+        "npu_per_node": 8
+      },
+      "replace_in_memory": {},
+      "expected": "HW16",
+      "actual": {
+        "exception": "Invalid",
+        "reason": "unsupported or overlapping inputs ['node_count', 'npu_per_node']"
+      },
+      "pass": false
+    },
+    "rack_4_only": {
+      "request": {
+        "target": "N_b",
+        "state": "reported_idle",
+        "boundary": "AC_input",
+        "unit": "rack",
+        "model": "Atlas 900 A3 SuperPoD",
+        "node_count": 4
+      },
+      "replace_in_memory": {},
+      "expected": "HW16",
+      "actual": {
+        "exception": "Invalid",
+        "reason": "unsupported or overlapping inputs ['node_count']"
+      },
+      "pass": false
+    },
+    "rack_npu_only": {
+      "request": {
+        "target": "N_b",
+        "state": "reported_idle",
+        "boundary": "AC_input",
+        "unit": "rack",
+        "model": "Atlas 900 A3 SuperPoD",
+        "npu_per_node": 8
+      },
+      "replace_in_memory": {},
+      "expected": "HW15 HW16",
+      "actual": {
+        "exception": "Invalid",
+        "reason": "unsupported or overlapping inputs ['npu_per_node']"
+      },
+      "pass": false
+    },
+    "rack_wrong_NPU": {
+      "request": {
+        "target": "N_b",
+        "state": "reported_idle",
+        "boundary": "AC_input",
+        "unit": "rack",
+        "model": "Atlas 900 A3 SuperPoD",
+        "npu_per_node": 4
+      },
+      "replace_in_memory": {},
+      "expected": "missing",
+      "actual": {
+        "exception": "Invalid",
+        "reason": "unsupported or overlapping inputs ['npu_per_node']"
+      },
+      "pass": false
+    },
+    "rack_absent": {
+      "request": {
+        "target": "N_b",
+        "state": "reported_idle",
+        "boundary": "AC_input",
+        "unit": "rack",
+        "model": "Atlas 900 A3 SuperPoD",
+        "node_count": 6
+      },
+      "replace_in_memory": {},
+      "expected": "missing",
+      "actual": {
+        "exception": "Invalid",
+        "reason": "unsupported or overlapping inputs ['node_count']"
+      },
+      "pass": false
+    },
+    "rack_wrong_reference": {
+      "request": {
+        "target": "N_b",
+        "state": "reported_idle",
+        "boundary": "AC_input",
+        "unit": "rack",
+        "model": "Atlas 900 A3 SuperPoD",
+        "reference_id": "HW15",
+        "node_count": 4
+      },
+      "replace_in_memory": {},
+      "expected": "missing",
+      "actual": {
+        "exception": "Invalid",
+        "reason": "unsupported or overlapping inputs ['node_count']"
+      },
+      "pass": false
+    },
+    "rack_wrong_port": {
+      "request": {
+        "target": "N_b",
+        "state": "reported_idle",
+        "boundary": "DC_input",
+        "unit": "rack",
+        "model": "Atlas 900 A3 SuperPoD",
+        "node_count": 4
+      },
+      "replace_in_memory": {},
+      "expected": "missing",
+      "actual": {
+        "exception": "Invalid",
+        "reason": "unsupported or overlapping inputs ['node_count']"
+      },
+      "pass": false
+    },
+    "rack_wrong_state": {
+      "request": {
+        "target": "N_b",
+        "state": "S1",
+        "boundary": "AC_input",
+        "unit": "rack",
+        "model": "Atlas 900 A3 SuperPoD",
+        "node_count": 4
+      },
+      "replace_in_memory": {},
+      "expected": "missing",
+      "actual": {
+        "exception": "Invalid",
+        "reason": "unsupported or overlapping inputs ['node_count']"
+      },
+      "pass": false
+    },
+    "rack_unknown_count": {
+      "request": {
+        "target": "N_b",
+        "state": "reported_idle",
+        "boundary": "AC_input",
+        "unit": "rack",
+        "model": "Atlas 900 A3 SuperPoD",
+        "node_count": 4
+      },
+      "replace_in_memory": {
+        "node_count": ""
+      },
+      "expected": "missing",
+      "actual": {
+        "exception": "Invalid",
+        "reason": "unsupported or overlapping inputs ['node_count']"
+      },
+      "pass": false
+    },
+    "rack_unknown_npu": {
+      "request": {
+        "target": "N_b",
+        "state": "reported_idle",
+        "boundary": "AC_input",
+        "unit": "rack",
+        "model": "Atlas 900 A3 SuperPoD",
+        "npu_per_node": 8
+      },
+      "replace_in_memory": {
+        "npu_per_node": "未知"
+      },
+      "expected": "missing",
+      "actual": {
+        "exception": "Invalid",
+        "reason": "unsupported or overlapping inputs ['npu_per_node']"
+      },
+      "pass": false
+    },
+    "rack_two_branches": {
+      "request": {
+        "target": "N_b",
+        "state": "reported_idle",
+        "boundary": "AC_input",
+        "unit": "rack",
+        "model": "Atlas 900 A3 SuperPoD",
+        "units_on": 2
+      },
+      "replace_in_memory": {},
+      "expected": "HW15 HW16",
+      "actual": [
+        {
+          "reference_id": "HW15",
+          "value_kind": "point",
+          "mid_W": "34748.27",
+          "grade": "B",
+          "power_unit": "W/rack",
+          "unit": "rack",
+          "resolved_config": "Atlas 900 A3 SuperPoD / Ascend910 9392 / NPU选项，封装待核 /  / Kunpeng 920 5250Y /  /  / 液冷",
+          "count_basis": "计算柜，未包括完整超节点",
+          "node_count": "",
+          "npu_per_node": "",
+          "units_on": "2",
+          "subtotal_kW": 69.49654,
+          "subtotal_type": "单分支假定同配，互斥情景不可相加",
+          "source_id": "Huawei_FTPA",
+          "evidence_type": "厂商估算",
+          "can_use_N0": false,
+          "can_connect_gpu": false,
+          "missing": ""
+        },
+        {
+          "reference_id": "HW16",
+          "value_kind": "point",
+          "mid_W": "18171.62",
+          "grade": "B",
+          "power_unit": "W/rack",
+          "unit": "rack",
+          "resolved_config": "Atlas 900 A3 SuperPoD / Ascend910 9392 / NPU选项，封装待核 /  / Kunpeng 920 5250Y /  /  / 液冷",
+          "count_basis": "计算柜，未包括完整超节点",
+          "node_count": "",
+          "npu_per_node": "",
+          "units_on": "2",
+          "subtotal_kW": 36.34324,
+          "subtotal_type": "单分支假定同配，互斥情景不可相加",
+          "source_id": "Huawei_FTPA",
+          "evidence_type": "厂商估算",
+          "can_use_N0": false,
+          "can_connect_gpu": false,
+          "missing": ""
+        }
+      ],
+      "pass": false
+    },
+    "rack_two_HW15": {
+      "request": {
+        "target": "N_b",
+        "state": "reported_idle",
+        "boundary": "AC_input",
+        "unit": "rack",
+        "model": "Atlas 900 A3 SuperPoD",
+        "node_count": 8,
+        "npu_per_node": 8,
+        "units_on": 2
+      },
+      "replace_in_memory": {},
+      "expected": "HW15",
+      "actual": {
+        "exception": "Invalid",
+        "reason": "unsupported or overlapping inputs ['node_count', 'npu_per_node']"
+      },
+      "pass": false
+    },
+    "rack_three_HW16": {
+      "request": {
+        "target": "N_b",
+        "state": "reported_idle",
+        "boundary": "AC_input",
+        "unit": "rack",
+        "model": "Atlas 900 A3 SuperPoD",
+        "node_count": "4.0",
+        "npu_per_node": "8.00",
+        "units_on": 3
+      },
+      "replace_in_memory": {},
+      "expected": "HW16",
+      "actual": {
+        "exception": "Invalid",
+        "reason": "unsupported or overlapping inputs ['node_count', 'npu_per_node']"
+      },
+      "pass": false
+    },
+    "rack_zero_on": {
+      "request": {
+        "target": "N_b",
+        "state": "reported_idle",
+        "boundary": "AC_input",
+        "unit": "rack",
+        "model": "Atlas 900 A3 SuperPoD",
+        "node_count": 4,
+        "npu_per_node": 8,
+        "units_on": 0
+      },
+      "replace_in_memory": {},
+      "expected": "HW16",
+      "actual": {
+        "exception": "Invalid",
+        "reason": "unsupported or overlapping inputs ['node_count', 'npu_per_node']"
+      },
+      "pass": false
+    },
+    "rack_wrong_unit": {
+      "request": {
+        "target": "N_b",
+        "state": "reported_idle",
+        "boundary": "AC_input",
+        "unit": "node",
+        "model": "Atlas 900 A3 SuperPoD",
+        "node_count": 8
+      },
+      "replace_in_memory": {},
+      "expected": "Invalid",
+      "actual": {
+        "exception": "Invalid",
+        "reason": "unsupported or overlapping inputs ['node_count']"
+      },
+      "pass": true
+    },
+    "rack_disallow_zero_node": {
+      "request": {
+        "target": "N_b",
+        "state": "reported_idle",
+        "boundary": "AC_input",
+        "unit": "rack",
+        "model": "Atlas 900 A3 SuperPoD",
+        "node_count": 0
+      },
+      "replace_in_memory": {},
+      "expected": "Invalid",
+      "actual": {
+        "exception": "Invalid",
+        "reason": "unsupported or overlapping inputs ['node_count']"
+      },
+      "pass": true
+    },
+    "rack_disallow_bool": {
+      "request": {
+        "target": "N_b",
+        "state": "reported_idle",
+        "boundary": "AC_input",
+        "unit": "rack",
+        "model": "Atlas 900 A3 SuperPoD",
+        "npu_per_node": true
+      },
+      "replace_in_memory": {},
+      "expected": "Invalid",
+      "actual": {
+        "exception": "Invalid",
+        "reason": "unsupported or overlapping inputs ['npu_per_node']"
+      },
+      "pass": true
+    },
+    "rack_disallow_fraction": {
+      "request": {
+        "target": "N_b",
+        "state": "reported_idle",
+        "boundary": "AC_input",
+        "unit": "rack",
+        "model": "Atlas 900 A3 SuperPoD",
+        "node_count": 4.2
+      },
+      "replace_in_memory": {},
+      "expected": "Invalid",
+      "actual": {
+        "exception": "Invalid",
+        "reason": "unsupported or overlapping inputs ['node_count']"
+      },
+      "pass": true
+    },
+    "rack_disallow_negative": {
+      "request": {
+        "target": "N_b",
+        "state": "reported_idle",
+        "boundary": "AC_input",
+        "unit": "rack",
+        "model": "Atlas 900 A3 SuperPoD",
+        "npu_per_node": -8
+      },
+      "replace_in_memory": {},
+      "expected": "Invalid",
+      "actual": {
+        "exception": "Invalid",
+        "reason": "unsupported or overlapping inputs ['npu_per_node']"
+      },
+      "pass": true
+    },
+    "rack_disallow_cards": {
+      "request": {
+        "target": "N_b",
+        "state": "reported_idle",
+        "boundary": "AC_input",
+        "unit": "rack",
+        "model": "Atlas 900 A3 SuperPoD",
+        "node_count": 4,
+        "cards_per_node": 8
+      },
+      "replace_in_memory": {},
+      "expected": "Invalid",
+      "actual": {
+        "exception": "Invalid",
+        "reason": "unsupported or overlapping inputs ['node_count']"
+      },
+      "pass": true
+    },
+    "rack_disallow_total": {
+      "request": {
+        "target": "N_b",
+        "state": "reported_idle",
+        "boundary": "AC_input",
+        "unit": "rack",
+        "model": "Atlas 900 A3 SuperPoD",
+        "node_count": 4,
+        "total_cards": 32,
+        "units_on": 1
+      },
+      "replace_in_memory": {},
+      "expected": "Invalid",
+      "actual": {
+        "exception": "Invalid",
+        "reason": "unsupported or overlapping inputs ['node_count']"
+      },
+      "pass": true
+    },
+    "rack_disallow_add": {
+      "request": {
+        "target": "N_b",
+        "state": "reported_idle",
+        "boundary": "AC_input",
+        "unit": "rack",
+        "model": "Atlas 900 A3 SuperPoD",
+        "node_count": 4,
+        "nodes_on": 4,
+        "units_on": 1
+      },
+      "replace_in_memory": {},
+      "expected": "Invalid",
+      "actual": {
+        "exception": "Invalid",
+        "reason": "unsupported or overlapping inputs ['node_count', 'nodes_on']"
+      },
+      "pass": true
+    },
+    "rack_no_B": {
+      "request": {
+        "target": "B_b",
+        "state": "reported_idle",
+        "boundary": "AC_input",
+        "unit": "rack",
+        "model": "Atlas 900 A3 SuperPoD",
+        "node_count": 4
+      },
+      "replace_in_memory": {},
+      "expected": "missing",
+      "actual": {
+        "exception": "Invalid",
+        "reason": "unsupported or overlapping inputs ['node_count']"
+      },
+      "pass": false
+    },
+    "rack_no_N0": {
+      "request": {
+        "target": "N0",
+        "state": "S0",
+        "boundary": "AC_input",
+        "unit": "rack",
+        "model": "Atlas 900 A3 SuperPoD",
+        "node_count": 4
+      },
+      "replace_in_memory": {},
+      "expected": "missing",
+      "actual": {
+        "exception": "Invalid",
+        "reason": "unsupported or overlapping inputs ['node_count']"
+      },
+      "pass": false
+    }
+  }
+}

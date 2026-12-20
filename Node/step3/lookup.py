@@ -1,9 +1,11 @@
 """Offline, local, read-only parameter search. Separate channels, no fuzzy cross-state fallback."""
 import argparse
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parent/'src'))
 from common3 import *
+from b_evidence import admission,by_reference
 from accounting import count,number,require,unique_ids,strict,Invalid,STRICT_FACTS
 
 def yes(x):return x is True or str(x).lower() in ("true","yes")
@@ -11,23 +13,52 @@ def yes(x):return x is True or str(x).lower() in ("true","yes")
 def key(x):
  return re.sub('[^a-z0-9一-龥]','',str(x).lower()).replace('nvidia','').replace('amdinstinct','')
 def vals(x):return '' if x is None else str(x).strip()
+
+# Unit-bearing fields have fixed scales. An optional unit must agree exactly.
+CAPACITIES = {'psu_W':'W','dram_GB':'GB'}
+RACK_FIELDS = ('node_count','npu_per_node')
+COUNTS = ('units_on','cards_per_node','total_cards','cpu_count','dimms','ssd','hdd','psu',*RACK_FIELDS)
+DECIMAL = re.compile(r'[+]?(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?')
+
+def quantity(field, value):
+ """Exact filter value. Text matching must never be a fallback for numbers."""
+ text=vals(value)
+ unit=CAPACITIES.get(field)
+ if unit and text.endswith(unit):
+  text=text[:-len(unit)].strip()
+ require(DECIMAL.fullmatch(text) is not None, 'invalid numeric value or unit for '+field)
+ try:
+  n=Decimal(text.replace(',',''))
+ except InvalidOperation as exc:
+  raise Invalid('invalid numeric value for '+field) from exc
+ require(n.is_finite() and (n>0 or (n==0 and field in ('ssd','hdd','units_on'))), 'out of range '+field)
+ if field in COUNTS:
+  require(n<=sys.maxsize and n==n.to_integral_value(), 'integer count required for '+field)
+ return n
 def certified(r):
  return strict({**r,**{f:yes(r.get(f)) for f in STRICT_FACTS}}) and not yes(r.get("estimate"))
 
 def database():
  whole=read('evidence/observations.csv')
  require(all(not yes(x.get('synthetic')) and 'synthetic'not in x['reference_id'].lower()for x in whole),'fixture in production')
- b={x['reference_id']:x for x in read('parameters/non_gpu.csv')}
- return [{**x,**{f:b[x['reference_id']][f]for f in ['B_summary_W','B_b_W','B_gap']}} for x in whole]
+ parts=read('parameters/non_gpu.csv')
+ require(all(not yes(b.get('synthetic')) and 'synthetic' not in b['reference_id'].lower() for b in parts),'fixture in production')
+ return by_reference(whole,parts)
+
 def valid(q):
- fields=set('case_id target unit boundary state level model accelerator board cards_per_node units_on total_cards cpu cpu_count dram_GB cooling seed_id note'.split())|{'reference_id','card_ids','power_unit','dimms','ssd','hdd','psu','psu_W','statistic','physical_config','policy'}
+ fields=set('case_id target unit boundary state level model accelerator board cpu cooling seed_id note'.split())|{'reference_id','card_ids','power_unit','statistic','physical_config','policy',*COUNTS,*CAPACITIES}
  require(not set(q)-fields,'unsupported or overlapping inputs '+str(sorted(set(q)-fields)))
  for f in ("accelerator","board","reference_id","model","seed_id","physical_config"):
   if f in q:require(bool(key(q[f])),"missing device identity")
- for f in ('units_on','cards_per_node','total_cards','cpu_count','dimms','ssd','hdd','psu'):
-  if vals(q.get(f)):q[f]=str(count(q[f],allow_zero=f in ('ssd','hdd','units_on')))
- for f in ('psu_W','dram_GB'):
-  if vals(q.get(f)):require(number(q[f])>0,'invalid capacity')
+ if q.get('unit')=='rack':
+  require(not {'cards_per_node','total_cards','card_ids'}.intersection(q),
+          'rack counts require node_count and npu_per_node, units_on counts racks only')
+ else:
+  require(not set(RACK_FIELDS).intersection(q), 'rack fields require unit=rack')
+ for f in COUNTS:
+  if f in q:q[f]=str(int(quantity(f,q[f])))
+ for f in CAPACITIES:
+  if f in q:quantity(f,q[f])
  if 'card_ids'in q:
   ids=unique_ids(q['card_ids'])
   require(len(ids)==count(q.get('cards_per_node')),'card coverage')
@@ -41,10 +72,15 @@ def matches(q,r,allow=False):
  if q['boundary']not in ('as_reported',r['N_port']):return False
  if q['state']!=r['state']and not(q['state']=='S0'and r.get('confirmed_state')=='S0'):return False
  if q['target']=='N0' and not (q['state']=='S0'and certified(r)):return False
- for f in ['seed_id','reference_id','model','cpu','cpu_count','dram_GB','cooling','cards_per_node','dimms','ssd','hdd','psu','psu_W','statistic','physical_config','policy']:
+ for f in ['seed_id','reference_id','model','cpu','cpu_count','dram_GB','cooling','cards_per_node','dimms','ssd','hdd','psu','psu_W','statistic','physical_config','policy',*RACK_FIELDS]:
   t=q.get(f);v=r.get('cards'if f=='cards_per_node'else f)
-  if not t:continue
-  if f in ('dram_GB','psu_W') and v and float(v)==float(t):continue
+  if not vals(t):continue
+  if f in CAPACITIES or f in COUNTS:
+   try:
+    if quantity(f,v)!=quantity(f,t):return False
+   except Invalid:
+    return False  # unknown or unparseable inventory must not satisfy a filter
+   continue
   if key(t)!=key(v)and not(allow and f in ('model','seed_id')and q.get('accelerator')and q.get('cards_per_node')):return False
  acc=key(q.get('accelerator',''));board=key(q.get('board',''))
  if acc and '子型待核' not in acc:
@@ -57,7 +93,7 @@ def query(q,db=None,analogy=False):
  q={k:v for k,v in q.items()if vals(v)}
  q.setdefault('unit','node');q.setdefault('level','L3'if q.get('model') or q.get('reference_id')else'L2'if q.get('cpu')else'L1')
  valid(q)
- db=database()if db is None else db
+ db=database()if db is None else [dict(r,**admission(r)) for r in db]
  if q['unit']=='layout':
   require('total_cards'in q and not q.get('units_on'),'layout requires total_cards and unspecified count of powered nodes')
   ans=[]
@@ -95,7 +131,14 @@ def query(q,db=None,analogy=False):
   if t=='N0':kind='point';grade='A'
   partial=not q.get('reference_id')and not (q.get('physical_config')and q['boundary']!='as_reported')
   z=dict(base,method='M0 条件分支'if not used else'显式同卡跨机型类比',reference_id=k,source_id=r['source_id'],donor_id=k if used else'',reported_boundary=r['N_port'],resolved_state=r['state'],grade='C' if used or(partial and grade=='A')else grade,value_kind=kind,mid_W=v,planning_W=round(float(v)) if v else '',evidence_type='类比'if used else r['evidence_type'],limits=r['limitations'],url=r['url'],locator=r['locator'],statistic=r['statistic'],resolved_config=' / '.join(str(r.get(f,''))for f in ('model','accelerator','board','cards','cpu','cpu_count','dram_GB','cooling')),can_use_N0=strict_ok and not used,can_connect_gpu=yes(r.get('can_connect_gpu'))and not used,match_status='显式跨型号情景'if used else'仅按已给字段筛选，核实完整配置后使用'if partial else'指定记录',next='核实每台实装、CPU、内存与策略'if partial else'全卡同步功率及CPU域')
-  if r.get('scope')=='shared':z.update(count_basis='计算柜，未包括完整超节点')
+  if r.get('unit')=='rack':
+   nodes=vals(r.get('node_count'));per_node=vals(r.get('npu_per_node'))
+   z.update(node_count=nodes,npu_per_node=per_node,racks_on=q.get('units_on',''),
+            count_basis='计算柜，units_on 为开机柜数，已含柜内所有节点，不含完整超节点',
+            resolved_config=f"{r['model']} / {nodes or '未知'} 个计算节点 / 每节点 {per_node or '未知'} 个加速器 / {r['accelerator']} / {r.get('cooling','')}",
+            next='核对每柜计算节点数、每节点加速器数与互联柜、CDU 计量范围')
+  if t=='B_b':
+   z.update(method='M0 '+r['B_method']+' 同机同步推导',grade='A',evidence_type='同步推导',can_derive_B=True)
   if t=='N_b':
    for f in ['low_W','high_W','lower_exclusive_W','upper_exclusive_W']:z[f]=r.get(f,'')
   if kind!='point':z.update(missing='无中心值',next='原报同状态的定窗整机均值')
@@ -106,10 +149,11 @@ def query(q,db=None,analogy=False):
   ans.append(z)
  if not ans and t=='B_b' and analogy and q['state']=='reported_idle' and q.get('reference_id'):
   for row in read('parameters/estimates.csv'):
+   if row.get('B_method')!='T4' or row.get('unit')!='W/node' or row.get('state')!=q['state']:continue
    if row['target']!='B_b' or row['value_kind'] not in ('point','bound'):continue
    for r in hit:
     if row['reference_id']!=r['reference_id'] or row['boundary']!=r['N_port']:continue
-    z=dict(base,reference_id=r['reference_id'],donor_id=row['parameter_id'],grade=row['grade'],value_kind=row['value_kind'],mid_W=row['mid_W'],lower_exclusive_W=row['lower_exclusive_W'],method='显式 T4 条件差额',source_id=row['source_id'],reported_boundary=row['boundary'],evidence_type=row['evidence_type'],url=r['url'],locator=r['locator'],match_status='仅作条件压力试算',limits=row['condition']+'。假设界不能当作实测约束。',next='同机同态全卡同步计量',resolved_config=r['model']+' / '+r['accelerator']+' × '+r['cards'])
+    z=dict(base,reference_id=r['reference_id'],donor_id=row['parameter_id'],grade='C' if row['value_kind']=='point' else 'D',value_kind=row['value_kind'],mid_W=row['mid_W'],lower_exclusive_W=row['lower_exclusive_W'],method='显式 T4 条件差额',source_id=row['source_id'],reported_boundary=row['boundary'],evidence_type=row['evidence_type'],url=r['url'],locator=r['locator'],match_status='仅作条件压力试算',limits=row['condition']+'。假设界不能当作实测约束。',next='同机同态全卡同步计量',resolved_config=r['model']+' / '+r['accelerator']+' × '+r['cards'])
     if q.get('units_on'):
      for src,dst in [('mid_W','subtotal_kW'),('lower_exclusive_W','lower_exclusive_kW')]:
       if z[src]:z[dst]=round(float(z[src])*int(q['units_on'])/1000,8)
@@ -118,6 +162,9 @@ def query(q,db=None,analogy=False):
   info={'GL10':'只有运行窗','GL11':'只有运行窗','GL06':'缺带交换与供电范围的整柜空闲表','CN21':'缺独立外置机箱输入测量','CN20':'缺实装MTT S4000空闲整机资料','GL12':'未核MI300X整机，不能代用MI300A','GL02':'DGX本机全卡状态和同步AC缺证'}
   nxt='全卡状态、主机空闲和全部供电通道'if t=='N0'else '同窗全卡板级与整机输入'if t=='B_b'else '对应实装机型的同态输入记录'
   ans=fail(info.get(q.get('seed_id'),'无匹配状态、测点和实装证据，禁止异态代用'),nxt)
+  if t=='B_b' and hit and (q.get('reference_id') or any(x.get('B_method') in ('T1','T2') for x in hit)):
+   gaps=sorted(set(r['B_gap'] for r in hit if r.get('B_gap')))
+   if gaps:ans[0].update(missing=' / '.join(gaps),can_derive_B=False)
   if q.get('state')=='S1':ans[0].update(next='就绪且无请求的整机与全部卡同窗记录')
  if key(q.get('accelerator',''))=='b200':
   a=[x for x in read('inputs/node2/analysis_parameters.csv') if x['normalized']=='B200'and x['state']=='S0'and x['mid_W']]
@@ -126,7 +173,7 @@ def query(q,db=None,analogy=False):
 def cli():
  p=argparse.ArgumentParser();g=p.add_mutually_exclusive_group(required=True);g.add_argument('--json');g.add_argument('--input');p.add_argument('--output');p.add_argument('--analogy',action='store_true')
  a=p.parse_args();data=database()
- queries=read(a.input)if a.input else [json.loads(a.json)]
+ queries=read(a.input)if a.input else [json.loads(a.json,parse_float=str)]
  res=[r for q in queries for r in query(q,data,a.analogy)]
  if a.output:
   f=(Path.cwd()/a.output).resolve()

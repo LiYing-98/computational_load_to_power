@@ -29,3 +29,13 @@ python -B -X utf8 lookup.py --json '{"target":"B_b","state":"reported_idle","bou
 | level、input_json、resolved_config、missing、next | 清单层级、原始筛选、命中配置、缺项和建议。masking.csv 为库内遮蔽，不能视为独立预测 |
 | n、weight、error_W、MAE_W、MedAE_W、P90_W、bias_W、MAPE_pct | 分母、权重、估计减实测、绝对误差均值和中位数及 90 分位、有符号均值、平均绝对相对误差百分数。没有独立点时留空 |
 
+
+
+## 专项修订用法
+
+[修订结论与验证范围](../reports/revision.md) · [统一分析表](../analysis_reference.csv) · [认证主机复核](../reports/host_revision.md)
+
+执行 `python -B -X utf8 lookup.py --input examples/rack_cases.csv` 可复查 4 例、5 个分支。指定 unit=rack、target=N_b、state=reported_idle、boundary=AC_input。node_count 是每柜节点数，npu_per_node 是每节点加速器数，units_on 是开机柜数。单柜值已包含柜内节点。信息不足时列互斥分支。数值字段须用约定单位，psu_W 采用 W，dram_GB 采用 GB。接受原单位后缀和规范千位分组。数量需为整数，未知值不满足指定数值。
+
+非 GPU 参数以 reference_id 对照来源。单服务器整机输入和全卡观测应同机、同态、同窗。G_cards 只计核实后的物理卡或模组，G_state 要与整机状态一致。T1 使用 aligned_intervals 和对齐均值或时间加权均值，T2 使用 mean_same_weights 和同权均值、能量除时长或时间加权均值。整机实测和全路供电、全卡测点、统计定义及差额闭合均通过并取得推导资格后，才允许写入 B_b_W。can_connect_gpu 另需同功率域模型对接资格。接口 eligible 跟随 can_connect_gpu，interface_gap 解释不可接入的原因。N0 独立审核。B_summary_W 仅为 T3。T4 需显式启用 --analogy 并指定引用，不能填入正式列。formal_ids 表示可靠差额记录，connectable_ids 是具备对接资格的子集，conditional_ids 仅指向假设表的 parameter_id。
+
