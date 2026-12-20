@@ -1,0 +1,884 @@
+[
+  {
+    "test_id": "T01",
+    "synthetic": true,
+    "effective_inputs": {
+      "scope": "one_server",
+      "N_port": "AC_input_all_feeds",
+      "G_port": "board",
+      "physical_ids": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "N_b_W": 900,
+      "all_S0_evidence": true,
+      "host_idle_confirmed": true,
+      "power_policy_known": true,
+      "complete_feeds": true,
+      "window": "mean_same_weights",
+      "G_b_W": {
+        "a": 70,
+        "b": 70,
+        "c": 70,
+        "d": 70
+      },
+      "G_t_W": {
+        "a": 500,
+        "b": 500,
+        "c": 500,
+        "d": 500
+      },
+      "delta_CPU_W": 60,
+      "delta_R_W": 40
+    },
+    "expected": {
+      "N0_W": 900,
+      "G_b_total_W": 280,
+      "B_b_W": 620,
+      "N_t_W": 2720
+    },
+    "actual": {
+      "N_b_W": 900.0,
+      "N0_W": 900.0,
+      "gaps_N0": [],
+      "G_b_total_W": 280.0,
+      "G_t_total_W": 2000.0,
+      "B_method": "T2",
+      "B_b_W": 620.0,
+      "measured_B_W": 620.0,
+      "arithmetic_difference_W": null,
+      "B_estimate_W": null,
+      "raw_signed_difference_W": 620.0,
+      "B_reason": "同窗均值差，未单独实测非卡部分",
+      "N_t_W": 2720.0,
+      "via_N_W": 2720.0,
+      "via_B_W": 2720.0,
+      "closure_W": 0.0,
+      "missing_changes": [],
+      "delta_non_GPU_W": 100.0
+    },
+    "equalities": {
+      "N0_W": true,
+      "G_b_total_W": true,
+      "B_b_W": true,
+      "N_t_W": true
+    },
+    "prohibited_uses_excluded": {},
+    "tolerance": 1e-06,
+    "passed": true
+  },
+  {
+    "test_id": "T02",
+    "synthetic": true,
+    "effective_inputs": {
+      "scope": "one_server",
+      "N_port": "AC_input_all_feeds",
+      "G_port": "board",
+      "physical_ids": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "N_b_W": 1100,
+      "all_S0_evidence": false,
+      "host_idle_confirmed": true,
+      "power_policy_known": true,
+      "complete_feeds": true,
+      "window": "mean_same_weights",
+      "G_b_W": {
+        "a": 120,
+        "b": 120,
+        "c": 120,
+        "d": 120
+      },
+      "G_t_W": {
+        "a": 500,
+        "b": 500,
+        "c": 500,
+        "d": 500
+      },
+      "delta_CPU_W": 60,
+      "delta_R_W": 40,
+      "confirmed_state": "S1"
+    },
+    "expected": {
+      "N0_W": null,
+      "B_b_W": 620,
+      "N_t_W": 2720
+    },
+    "actual": {
+      "N_b_W": 1100.0,
+      "N0_W": null,
+      "gaps_N0": [
+        "all_S0_evidence",
+        "confirmed_state"
+      ],
+      "G_b_total_W": 480.0,
+      "G_t_total_W": 2000.0,
+      "B_method": "T2",
+      "B_b_W": 620.0,
+      "measured_B_W": 620.0,
+      "arithmetic_difference_W": null,
+      "B_estimate_W": null,
+      "raw_signed_difference_W": 620.0,
+      "B_reason": "同窗均值差，未单独实测非卡部分",
+      "N_t_W": 2720.0,
+      "via_N_W": 2720.0,
+      "via_B_W": 2720.0,
+      "closure_W": 0.0,
+      "missing_changes": [],
+      "delta_non_GPU_W": 100.0
+    },
+    "equalities": {
+      "N0_W": true,
+      "B_b_W": true,
+      "N_t_W": true
+    },
+    "prohibited_uses_excluded": {
+      "use_S0_as_b": true
+    },
+    "tolerance": 1e-06,
+    "passed": true
+  },
+  {
+    "test_id": "T03",
+    "synthetic": true,
+    "effective_inputs": {
+      "scope": "one_server",
+      "N_port": "AC_input_all_feeds",
+      "G_port": "board",
+      "physical_ids": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "N_b_W": 900,
+      "all_S0_evidence": true,
+      "host_idle_confirmed": true,
+      "power_policy_known": true,
+      "complete_feeds": true,
+      "window": "mean_same_weights",
+      "G_b_W": {
+        "a": 70,
+        "b": 70,
+        "c": 70,
+        "d": 70
+      },
+      "G_t_W": {
+        "a": 500,
+        "b": 500,
+        "c": 120,
+        "d": 70
+      },
+      "delta_CPU_W": 0,
+      "delta_R_W": 0
+    },
+    "expected": {
+      "G_t_total_W": 1190,
+      "N_t_W": 1810
+    },
+    "actual": {
+      "N_b_W": 900.0,
+      "N0_W": 900.0,
+      "gaps_N0": [],
+      "G_b_total_W": 280.0,
+      "G_t_total_W": 1190.0,
+      "B_method": "T2",
+      "B_b_W": 620.0,
+      "measured_B_W": 620.0,
+      "arithmetic_difference_W": null,
+      "B_estimate_W": null,
+      "raw_signed_difference_W": 620.0,
+      "B_reason": "同窗均值差，未单独实测非卡部分",
+      "N_t_W": 1810.0,
+      "via_N_W": 1810.0,
+      "via_B_W": 1810.0,
+      "closure_W": 0.0,
+      "missing_changes": [],
+      "delta_non_GPU_W": 0.0
+    },
+    "equalities": {
+      "G_t_total_W": true,
+      "N_t_W": true
+    },
+    "prohibited_uses_excluded": {},
+    "tolerance": 1e-06,
+    "passed": true
+  },
+  {
+    "test_id": "T04",
+    "synthetic": true,
+    "effective_inputs": {
+      "scope": "one_server",
+      "N_port": "AC_input_all_feeds",
+      "G_port": "board",
+      "physical_ids": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "N_b_W": 900,
+      "all_S0_evidence": null,
+      "host_idle_confirmed": true,
+      "power_policy_known": true,
+      "complete_feeds": true,
+      "window": "mean_same_weights",
+      "G_b_W": {
+        "a": 70,
+        "b": 70,
+        "c": 70,
+        "d": 70
+      },
+      "G_t_W": {
+        "a": 500,
+        "b": 500,
+        "c": 500,
+        "d": 500
+      },
+      "delta_CPU_W": 60,
+      "delta_R_W": 40
+    },
+    "expected": {
+      "N0_W": null,
+      "B_b_W": 620,
+      "N_b_W": 900
+    },
+    "actual": {
+      "N_b_W": 900.0,
+      "N0_W": null,
+      "gaps_N0": [
+        "all_S0_evidence",
+        "confirmed_state"
+      ],
+      "G_b_total_W": 280.0,
+      "G_t_total_W": 2000.0,
+      "B_method": "T2",
+      "B_b_W": 620.0,
+      "measured_B_W": 620.0,
+      "arithmetic_difference_W": null,
+      "B_estimate_W": null,
+      "raw_signed_difference_W": 620.0,
+      "B_reason": "同窗均值差，未单独实测非卡部分",
+      "N_t_W": 2720.0,
+      "via_N_W": 2720.0,
+      "via_B_W": 2720.0,
+      "closure_W": 0.0,
+      "missing_changes": [],
+      "delta_non_GPU_W": 100.0
+    },
+    "equalities": {
+      "N0_W": true,
+      "B_b_W": true,
+      "N_b_W": true
+    },
+    "prohibited_uses_excluded": {
+      "strict_N0": true
+    },
+    "tolerance": 1e-06,
+    "passed": true
+  },
+  {
+    "test_id": "T05",
+    "synthetic": true,
+    "effective_inputs": {
+      "scope": "one_server",
+      "N_port": "AC_input_all_feeds",
+      "G_port": "board",
+      "physical_ids": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "N_b_W": 900,
+      "all_S0_evidence": true,
+      "host_idle_confirmed": true,
+      "power_policy_known": true,
+      "complete_feeds": true,
+      "window": "mean_same_weights",
+      "G_b_W": {
+        "a": 70,
+        "b": 70,
+        "c": 70
+      },
+      "G_t_W": {
+        "a": 500,
+        "b": 500,
+        "c": 500,
+        "d": 500
+      },
+      "delta_CPU_W": 60,
+      "delta_R_W": 40
+    },
+    "expected": {
+      "N0_W": 900,
+      "B_b_W": null
+    },
+    "actual": {
+      "N_b_W": 900.0,
+      "N0_W": 900.0,
+      "gaps_N0": [],
+      "G_b_total_W": null,
+      "G_t_total_W": 2000.0,
+      "B_method": "T5",
+      "B_b_W": null,
+      "measured_B_W": null,
+      "arithmetic_difference_W": null,
+      "B_estimate_W": null,
+      "raw_signed_difference_W": null,
+      "B_reason": "部分物理卡或缺卡侧功率",
+      "N_t_W": null,
+      "via_N_W": null,
+      "via_B_W": null,
+      "closure_W": null,
+      "missing_changes": [
+        "B_b_W"
+      ],
+      "delta_non_GPU_W": 100.0
+    },
+    "equalities": {
+      "N0_W": true,
+      "B_b_W": true
+    },
+    "prohibited_uses_excluded": {
+      "measured_B": true,
+      "unmarked_imputation": true
+    },
+    "tolerance": 1e-06,
+    "passed": true
+  },
+  {
+    "test_id": "T06",
+    "synthetic": true,
+    "effective_inputs": {
+      "scope": "one_server",
+      "N_port": "AC_input_all_feeds",
+      "G_port": "board",
+      "physical_ids": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "N_b_W": 900,
+      "all_S0_evidence": true,
+      "host_idle_confirmed": true,
+      "power_policy_known": true,
+      "complete_feeds": true,
+      "window": "nonoverlap",
+      "G_b_W": {
+        "a": 70,
+        "b": 70,
+        "c": 70,
+        "d": 70
+      },
+      "G_t_W": {
+        "a": 500,
+        "b": 500,
+        "c": 500,
+        "d": 500
+      },
+      "delta_CPU_W": 60,
+      "delta_R_W": 40
+    },
+    "expected": {
+      "B_b_W": null
+    },
+    "actual": {
+      "N_b_W": 900.0,
+      "N0_W": null,
+      "gaps_N0": [
+        "window_known"
+      ],
+      "G_b_total_W": 280.0,
+      "G_t_total_W": 2000.0,
+      "B_method": "T5",
+      "B_b_W": null,
+      "measured_B_W": null,
+      "arithmetic_difference_W": null,
+      "B_estimate_W": null,
+      "raw_signed_difference_W": null,
+      "B_reason": "缺少有效共同时间窗",
+      "N_t_W": null,
+      "via_N_W": null,
+      "via_B_W": null,
+      "closure_W": null,
+      "missing_changes": [
+        "B_b_W"
+      ],
+      "delta_non_GPU_W": 100.0
+    },
+    "equalities": {
+      "B_b_W": true
+    },
+    "prohibited_uses_excluded": {
+      "paired_mean": true
+    },
+    "tolerance": 1e-06,
+    "passed": true
+  },
+  {
+    "test_id": "T07",
+    "synthetic": true,
+    "effective_inputs": {
+      "scope": "one_server",
+      "N_port": "AC_input_all_feeds",
+      "G_port": "board",
+      "physical_ids": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "N_b_W": 900,
+      "all_S0_evidence": true,
+      "host_idle_confirmed": true,
+      "power_policy_known": true,
+      "complete_feeds": true,
+      "window": "separate_P85",
+      "G_b_W": {
+        "a": 70,
+        "b": 70,
+        "c": 70,
+        "d": 70
+      },
+      "G_t_W": {
+        "a": 500,
+        "b": 500,
+        "c": 500,
+        "d": 500
+      },
+      "delta_CPU_W": 60,
+      "delta_R_W": 40
+    },
+    "expected": {
+      "arithmetic_difference_W": 620
+    },
+    "actual": {
+      "N_b_W": 900.0,
+      "N0_W": 900.0,
+      "gaps_N0": [],
+      "G_b_total_W": 280.0,
+      "G_t_total_W": 2000.0,
+      "B_method": "T3",
+      "B_b_W": null,
+      "measured_B_W": null,
+      "arithmetic_difference_W": 620.0,
+      "B_estimate_W": null,
+      "raw_signed_difference_W": 620.0,
+      "B_reason": "仅可解释原汇总量之差，不推导差额分布",
+      "N_t_W": null,
+      "via_N_W": null,
+      "via_B_W": null,
+      "closure_W": null,
+      "missing_changes": [
+        "B_b_W"
+      ],
+      "delta_non_GPU_W": 100.0
+    },
+    "equalities": {
+      "arithmetic_difference_W": true
+    },
+    "prohibited_uses_excluded": {
+      "P85_of_difference": true,
+      "T1": true,
+      "T2": true
+    },
+    "tolerance": 1e-06,
+    "passed": true
+  },
+  {
+    "test_id": "T08",
+    "synthetic": true,
+    "effective_inputs": {
+      "scope": "one_server",
+      "N_port": "AC_input_all_feeds",
+      "G_port": "board",
+      "physical_ids": [
+        "a",
+        "b",
+        "c",
+        "c"
+      ],
+      "N_b_W": 900,
+      "all_S0_evidence": true,
+      "host_idle_confirmed": true,
+      "power_policy_known": true,
+      "complete_feeds": true,
+      "window": "mean_same_weights",
+      "G_b_W": {
+        "a": 70,
+        "b": 70,
+        "c": 70,
+        "d": 70
+      },
+      "G_t_W": {
+        "a": 500,
+        "b": 500,
+        "c": 500,
+        "d": 500
+      },
+      "delta_CPU_W": 60,
+      "delta_R_W": 40
+    },
+    "expected": {
+      "invalid_input": true
+    },
+    "actual": {
+      "invalid_input": true,
+      "message": "duplicate physical ID"
+    },
+    "equalities": {
+      "invalid_input": true
+    },
+    "prohibited_uses_excluded": {
+      "double_count": true
+    },
+    "tolerance": 1e-06,
+    "passed": true
+  },
+  {
+    "test_id": "T09",
+    "synthetic": true,
+    "effective_inputs": {
+      "scope": "one_server",
+      "N_port": "AC_input_all_feeds",
+      "G_port": "board",
+      "physical_ids": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "N_b_W": 900,
+      "all_S0_evidence": true,
+      "host_idle_confirmed": true,
+      "power_policy_known": true,
+      "complete_feeds": true,
+      "window": "mean_same_weights",
+      "G_b_W": {
+        "a": 70,
+        "b": 70,
+        "c": 70,
+        "d": 70
+      },
+      "G_t_W": {
+        "a": 500,
+        "b": 500,
+        "c": 500,
+        "d": 500
+      },
+      "delta_CPU_W": 60,
+      "delta_R_W": 40,
+      "G_t_group_total_W": 2000
+    },
+    "expected": {
+      "allowed_total_if_deduplicated_W": 2000
+    },
+    "actual": {
+      "invalid_input": true,
+      "message": "group and individuals cannot be added together",
+      "allowed_total_if_deduplicated_W": 2000.0
+    },
+    "equalities": {
+      "allowed_total_if_deduplicated_W": true
+    },
+    "prohibited_uses_excluded": {
+      "sum_group_plus_individuals": true
+    },
+    "tolerance": 1e-06,
+    "passed": true
+  },
+  {
+    "test_id": "T10",
+    "synthetic": true,
+    "effective_inputs": {
+      "qualifier": ">",
+      "value": 2.9,
+      "unit": "kW"
+    },
+    "expected": {
+      "lower_exclusive_W": 2900,
+      "mid_W": null
+    },
+    "actual": {
+      "mid_W": null,
+      "lower_exclusive_W": 2900.0,
+      "upper_exclusive_W": null,
+      "lower_inclusive_W": null,
+      "upper_inclusive_W": null
+    },
+    "equalities": {
+      "lower_exclusive_W": true,
+      "mid_W": true
+    },
+    "prohibited_uses_excluded": {
+      "point": true
+    },
+    "tolerance": 1e-06,
+    "passed": true
+  },
+  {
+    "test_id": "T11",
+    "synthetic": true,
+    "effective_inputs": {
+      "host_W": 116.6,
+      "mutually_exclusive_options_W": [
+        63,
+        24.5
+      ],
+      "installed_count": null,
+      "base_match": "assumed"
+    },
+    "expected": {
+      "conditional_alternatives_W": [
+        179.6,
+        141.1
+      ]
+    },
+    "actual": {
+      "conditional_alternatives_W": [
+        179.6,
+        141.1
+      ],
+      "evidence": "assumed"
+    },
+    "equalities": {
+      "conditional_alternatives_W": true
+    },
+    "prohibited_uses_excluded": {
+      "sum_options": true,
+      "multiply_by_count": true,
+      "strict_N0": true,
+      "measured_Nb": true
+    },
+    "tolerance": 1e-06,
+    "passed": true
+  },
+  {
+    "test_id": "T12",
+    "synthetic": true,
+    "effective_inputs": {
+      "processor": "AMD Instinct MI300A Accelerator"
+    },
+    "expected": {
+      "domain": "integrated"
+    },
+    "actual": {
+      "domain": "integrated"
+    },
+    "equalities": {
+      "domain": true
+    },
+    "prohibited_uses_excluded": {
+      "host_only_plus_GPU": true
+    },
+    "tolerance": 1e-06,
+    "passed": true
+  },
+  {
+    "test_id": "T13",
+    "synthetic": true,
+    "effective_inputs": {
+      "N_Wh": 2.5,
+      "G_all_J": 2800,
+      "seconds": 10,
+      "aligned": true
+    },
+    "expected": {
+      "N_W": 900,
+      "G_W": 280,
+      "B_W": 620
+    },
+    "actual": {
+      "N_W": 900.0,
+      "G_W": 280.0,
+      "B_W": 620.0
+    },
+    "equalities": {
+      "N_W": true,
+      "G_W": true,
+      "B_W": true
+    },
+    "prohibited_uses_excluded": {},
+    "tolerance": 1e-06,
+    "passed": true
+  },
+  {
+    "test_id": "T14",
+    "synthetic": true,
+    "effective_inputs": {
+      "rack_input_W": 17000,
+      "already_includes_nodes": true,
+      "node_W": [
+        8000,
+        8000
+      ]
+    },
+    "expected": {
+      "aggregate_W": 17000
+    },
+    "actual": {
+      "aggregate_W": 17000.0
+    },
+    "equalities": {
+      "aggregate_W": true
+    },
+    "prohibited_uses_excluded": {
+      "add_nodes_again": true
+    },
+    "tolerance": 1e-06,
+    "passed": true
+  },
+  {
+    "test_id": "T15",
+    "synthetic": true,
+    "effective_inputs": {
+      "train_alias": "DELL R7725",
+      "test_alias": "DELL EMC R7725",
+      "same_platform": true
+    },
+    "expected": {
+      "valid_split": false
+    },
+    "actual": {
+      "valid_split": false,
+      "reason": "platform leakage"
+    },
+    "equalities": {
+      "valid_split": true
+    },
+    "prohibited_uses_excluded": {
+      "leakage": true
+    },
+    "tolerance": 1e-06,
+    "passed": true
+  },
+  {
+    "test_id": "T16",
+    "synthetic": true,
+    "effective_inputs": {
+      "comparable": true,
+      "grade": "C",
+      "source": "analog"
+    },
+    "expected": {
+      "direct_observed_pair": false
+    },
+    "actual": {
+      "direct_observed_pair": false
+    },
+    "equalities": {
+      "direct_observed_pair": true
+    },
+    "prohibited_uses_excluded": {
+      "measured_pair": true
+    },
+    "tolerance": 1e-06,
+    "passed": true
+  },
+  {
+    "test_id": "T17",
+    "synthetic": true,
+    "effective_inputs": {
+      "scope": "one_server",
+      "N_port": "AC_input_all_feeds",
+      "G_port": "board",
+      "physical_ids": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "N_b_W": 900,
+      "all_S0_evidence": true,
+      "host_idle_confirmed": true,
+      "power_policy_known": true,
+      "complete_feeds": true,
+      "window": "mean_same_weights",
+      "G_b_W": {
+        "a": 70,
+        "b": 70,
+        "c": 70,
+        "d": 70
+      },
+      "G_t_W": {
+        "a": 500,
+        "b": 500,
+        "c": 500,
+        "d": 500
+      },
+      "delta_CPU_W": 60,
+      "delta_R_W": 40,
+      "G_b_source": "unrelated_equipment"
+    },
+    "expected": {
+      "measured_B_W": null
+    },
+    "actual": {
+      "N_b_W": 900.0,
+      "N0_W": 900.0,
+      "gaps_N0": [],
+      "G_b_total_W": 280.0,
+      "G_t_total_W": 2000.0,
+      "B_method": "T5",
+      "B_b_W": null,
+      "measured_B_W": null,
+      "arithmetic_difference_W": null,
+      "B_estimate_W": null,
+      "raw_signed_difference_W": null,
+      "B_reason": "同机未确认，异源数字只可做显式估算",
+      "N_t_W": null,
+      "via_N_W": null,
+      "via_B_W": null,
+      "closure_W": null,
+      "missing_changes": [
+        "B_b_W"
+      ],
+      "delta_non_GPU_W": 100.0
+    },
+    "equalities": {
+      "measured_B_W": true
+    },
+    "prohibited_uses_excluded": {
+      "T1": true,
+      "T2": true
+    },
+    "tolerance": 1e-06,
+    "passed": true
+  },
+  {
+    "test_id": "T18",
+    "synthetic": true,
+    "effective_inputs": {
+      "units_on": 1000,
+      "common_error_W": 100,
+      "hours": 8760
+    },
+    "expected": {
+      "error_kW": 100,
+      "error_MWh": 876
+    },
+    "actual": {
+      "units_on": 1000,
+      "hours": 8760.0,
+      "unit_hours": 8760000.0,
+      "power_kW": null,
+      "energy_MWh": null,
+      "error_kW": 100.0,
+      "error_MWh": 876.0
+    },
+    "equalities": {
+      "error_kW": true,
+      "error_MWh": true
+    },
+    "prohibited_uses_excluded": {},
+    "tolerance": 1e-06,
+    "passed": true
+  }
+]

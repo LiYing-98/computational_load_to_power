@@ -1,0 +1,332 @@
+{
+  "dataset": "synthetic_only",
+  "unit": "W",
+  "tolerance_W": 1e-06,
+  "common": {
+    "scope": "one_server",
+    "N_port": "AC_input_all_feeds",
+    "G_port": "board",
+    "physical_ids": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "N_b_W": 900,
+    "all_S0_evidence": true,
+    "host_idle_confirmed": true,
+    "power_policy_known": true,
+    "complete_feeds": true,
+    "window": "mean_same_weights",
+    "G_b_W": {
+      "a": 70,
+      "b": 70,
+      "c": 70,
+      "d": 70
+    },
+    "G_t_W": {
+      "a": 500,
+      "b": 500,
+      "c": 500,
+      "d": 500
+    },
+    "delta_CPU_W": 60,
+    "delta_R_W": 40
+  },
+  "instruction": "仅用于临时测试数据库。每例从 common 复制，按顶层字段替换。相同键的字典整体替换。standalone 不继承。null 表示未得到该值。Deny 条目指禁止的用途。",
+  "tests": [
+    {
+      "id": "T01",
+      "standalone": false,
+      "inputs": {},
+      "expect": {
+        "N0_W": 900,
+        "G_b_total_W": 280,
+        "B_b_W": 620,
+        "N_t_W": 2720
+      },
+      "deny": []
+    },
+    {
+      "id": "T02",
+      "standalone": false,
+      "inputs": {
+        "N_b_W": 1100,
+        "G_b_W": {
+          "a": 120,
+          "b": 120,
+          "c": 120,
+          "d": 120
+        },
+        "all_S0_evidence": false,
+        "confirmed_state": "S1"
+      },
+      "expect": {
+        "N0_W": null,
+        "B_b_W": 620,
+        "N_t_W": 2720
+      },
+      "deny": [
+        "use_S0_as_b"
+      ]
+    },
+    {
+      "id": "T03",
+      "standalone": false,
+      "inputs": {
+        "G_t_W": {
+          "a": 500,
+          "b": 500,
+          "c": 120,
+          "d": 70
+        },
+        "delta_CPU_W": 0,
+        "delta_R_W": 0
+      },
+      "expect": {
+        "G_t_total_W": 1190,
+        "N_t_W": 1810
+      },
+      "deny": []
+    },
+    {
+      "id": "T04",
+      "standalone": false,
+      "inputs": {
+        "all_S0_evidence": null
+      },
+      "expect": {
+        "N0_W": null,
+        "B_b_W": 620,
+        "N_b_W": 900
+      },
+      "deny": [
+        "strict_N0"
+      ]
+    },
+    {
+      "id": "T05",
+      "standalone": false,
+      "inputs": {
+        "G_b_W": {
+          "a": 70,
+          "b": 70,
+          "c": 70
+        }
+      },
+      "expect": {
+        "N0_W": 900,
+        "B_b_W": null
+      },
+      "deny": [
+        "measured_B",
+        "unmarked_imputation"
+      ]
+    },
+    {
+      "id": "T06",
+      "standalone": false,
+      "inputs": {
+        "window": "nonoverlap"
+      },
+      "expect": {
+        "B_b_W": null
+      },
+      "deny": [
+        "paired_mean"
+      ]
+    },
+    {
+      "id": "T07",
+      "standalone": false,
+      "inputs": {
+        "window": "separate_P85"
+      },
+      "expect": {
+        "arithmetic_difference_W": 620
+      },
+      "deny": [
+        "P85_of_difference",
+        "T1",
+        "T2"
+      ]
+    },
+    {
+      "id": "T08",
+      "standalone": false,
+      "inputs": {
+        "physical_ids": [
+          "a",
+          "b",
+          "c",
+          "c"
+        ]
+      },
+      "expect": {
+        "invalid_input": true
+      },
+      "deny": [
+        "double_count"
+      ]
+    },
+    {
+      "id": "T09",
+      "standalone": false,
+      "inputs": {
+        "G_t_group_total_W": 2000
+      },
+      "expect": {
+        "allowed_total_if_deduplicated_W": 2000
+      },
+      "deny": [
+        "sum_group_plus_individuals"
+      ]
+    },
+    {
+      "id": "T10",
+      "standalone": true,
+      "inputs": {
+        "qualifier": ">",
+        "value": 2.9,
+        "unit": "kW"
+      },
+      "expect": {
+        "lower_exclusive_W": 2900,
+        "mid_W": null
+      },
+      "deny": [
+        "point"
+      ]
+    },
+    {
+      "id": "T11",
+      "standalone": true,
+      "inputs": {
+        "host_W": 116.6,
+        "mutually_exclusive_options_W": [
+          63,
+          24.5
+        ],
+        "installed_count": null,
+        "base_match": "assumed"
+      },
+      "expect": {
+        "conditional_alternatives_W": [
+          179.6,
+          141.1
+        ]
+      },
+      "deny": [
+        "sum_options",
+        "multiply_by_count",
+        "strict_N0",
+        "measured_Nb"
+      ]
+    },
+    {
+      "id": "T12",
+      "standalone": true,
+      "inputs": {
+        "processor": "AMD Instinct MI300A Accelerator"
+      },
+      "expect": {
+        "domain": "integrated"
+      },
+      "deny": [
+        "host_only_plus_GPU"
+      ]
+    },
+    {
+      "id": "T13",
+      "standalone": true,
+      "inputs": {
+        "N_Wh": 2.5,
+        "G_all_J": 2800,
+        "seconds": 10,
+        "aligned": true
+      },
+      "expect": {
+        "N_W": 900,
+        "G_W": 280,
+        "B_W": 620
+      },
+      "deny": []
+    },
+    {
+      "id": "T14",
+      "standalone": true,
+      "inputs": {
+        "rack_input_W": 17000,
+        "already_includes_nodes": true,
+        "node_W": [
+          8000,
+          8000
+        ]
+      },
+      "expect": {
+        "aggregate_W": 17000
+      },
+      "deny": [
+        "add_nodes_again"
+      ]
+    },
+    {
+      "id": "T15",
+      "standalone": true,
+      "inputs": {
+        "train_alias": "DELL R7725",
+        "test_alias": "DELL EMC R7725",
+        "same_platform": true
+      },
+      "expect": {
+        "valid_split": false
+      },
+      "deny": [
+        "leakage"
+      ]
+    },
+    {
+      "id": "T16",
+      "standalone": true,
+      "inputs": {
+        "comparable": true,
+        "grade": "C",
+        "source": "analog"
+      },
+      "expect": {
+        "direct_observed_pair": false
+      },
+      "deny": [
+        "measured_pair"
+      ]
+    },
+    {
+      "id": "T17",
+      "standalone": false,
+      "inputs": {
+        "G_b_source": "unrelated_equipment"
+      },
+      "expect": {
+        "measured_B_W": null
+      },
+      "deny": [
+        "T1",
+        "T2"
+      ]
+    },
+    {
+      "id": "T18",
+      "standalone": true,
+      "inputs": {
+        "units_on": 1000,
+        "common_error_W": 100,
+        "hours": 8760
+      },
+      "expect": {
+        "error_kW": 100,
+        "error_MWh": 876
+      },
+      "deny": []
+    }
+  ]
+}

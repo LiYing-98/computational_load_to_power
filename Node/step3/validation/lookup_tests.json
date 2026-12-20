@@ -1,0 +1,1169 @@
+{
+  "status": "PASS",
+  "tests": 100,
+  "passed": 100,
+  "failed": 0,
+  "tolerance_abs_numeric": 1e-06,
+  "exact_non_numeric": true,
+  "planning_cases": 18,
+  "details": [
+    {
+      "test_id": "S01",
+      "check": "空库不产生严格值",
+      "actual": true,
+      "expected": true,
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "S02",
+      "check": "合成四卡完整证据新增后可查严格基准与百台小计",
+      "actual": [
+        900.0,
+        90.0,
+        true,
+        true
+      ],
+      "expected": [
+        900,
+        90,
+        true,
+        true
+      ],
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "S03",
+      "check": "合成同窗四卡扣除后可查差额",
+      "actual": [
+        620.0,
+        62.0,
+        true,
+        true
+      ],
+      "expected": [
+        620,
+        62,
+        true,
+        true
+      ],
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "S04",
+      "check": "撤销全卡状态证据且保留旧缓存时取消严格命中",
+      "actual": null,
+      "expected": null,
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "S05",
+      "check": "撤销全卡状态证据不撤销原报整机",
+      "actual": [
+        900.0,
+        90.0,
+        false,
+        true
+      ],
+      "expected": [
+        900,
+        90,
+        false,
+        true
+      ],
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "S06",
+      "check": "撤销全卡状态证据不撤销同窗差额",
+      "actual": [
+        620.0,
+        62.0,
+        false,
+        true
+      ],
+      "expected": [
+        620,
+        62,
+        false,
+        true
+      ],
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "S07",
+      "check": "实装四卡仅三卡有瓦数仍可查严格基准，不能直连运行卡",
+      "actual": [
+        900.0,
+        90.0,
+        true,
+        false
+      ],
+      "expected": [
+        900,
+        90,
+        true,
+        false
+      ],
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "S08",
+      "check": "三卡读数不得冒充四卡同窗差额",
+      "actual": null,
+      "expected": null,
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "S09",
+      "check": "非重叠窗口不得返回差额",
+      "actual": null,
+      "expected": null,
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "S10",
+      "check": "独立 P85 仅作说明，不进入功率与小计",
+      "actual": null,
+      "expected": null,
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "S11",
+      "check": "已就绪无请求的基准独立于裸空闲",
+      "actual": [
+        1100.0,
+        110.0,
+        false,
+        true
+      ],
+      "expected": [
+        1100,
+        110,
+        false,
+        true
+      ],
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "S12",
+      "check": "已就绪同窗扣卡",
+      "actual": [
+        620.0,
+        62.0,
+        false,
+        true
+      ],
+      "expected": [
+        620,
+        62,
+        false,
+        true
+      ],
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "S13",
+      "check": "禁止以待机作为裸空闲",
+      "actual": null,
+      "expected": null,
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "S14",
+      "check": "严格测试样本不能跨测点返回",
+      "actual": null,
+      "expected": null,
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "S15",
+      "check": "独立撤销 powered_on",
+      "actual": null,
+      "expected": null,
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "S16",
+      "check": "独立撤销 host_idle_confirmed",
+      "actual": null,
+      "expected": null,
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "S17",
+      "check": "独立撤销 installed_confirmed",
+      "actual": null,
+      "expected": null,
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "S18",
+      "check": "独立撤销 background_known",
+      "actual": null,
+      "expected": null,
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "S19",
+      "check": "独立撤销 power_policy_known",
+      "actual": null,
+      "expected": null,
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "S20",
+      "check": "独立撤销 window_known",
+      "actual": null,
+      "expected": null,
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "S21",
+      "check": "独立撤销 complete_feeds",
+      "actual": null,
+      "expected": null,
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "S22",
+      "check": "独立撤销 direct_measured",
+      "actual": null,
+      "expected": null,
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "S23",
+      "check": "独立撤销 confirmed_state",
+      "actual": null,
+      "expected": null,
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "S24",
+      "check": "独立撤销 scope",
+      "actual": null,
+      "expected": null,
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "I01",
+      "check": "生产查询不能命中合成记录",
+      "actual": true,
+      "expected": true,
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "I02",
+      "check": "生产数据集中无合成 ID 或其来源",
+      "actual": true,
+      "expected": true,
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "I03",
+      "check": "生产入口拒绝内存模拟混入的测试标记 'SYNTHETIC_LOOKUP_MOCK_4'",
+      "actual": "Invalid",
+      "expected": "Invalid",
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "I04",
+      "check": "生产入口拒绝内存模拟混入的测试标记 True",
+      "actual": "Invalid",
+      "expected": "Invalid",
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "I05",
+      "check": "生产入口拒绝内存模拟混入的测试标记 'yes'",
+      "actual": "Invalid",
+      "expected": "Invalid",
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "I06",
+      "check": "生产入口拒绝内存模拟混入的测试标记 'True'",
+      "actual": "Invalid",
+      "expected": "Invalid",
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "I07",
+      "check": "混入模拟结束后生产入口仍不含测试记录",
+      "actual": true,
+      "expected": true,
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "V01",
+      "check": "负开机台数",
+      "actual": "Invalid",
+      "expected": "Invalid",
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "V02",
+      "check": "负卡数",
+      "actual": "Invalid",
+      "expected": "Invalid",
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "V03",
+      "check": "负内存容量",
+      "actual": "Invalid",
+      "expected": "Invalid",
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "V04",
+      "check": "小数台数",
+      "actual": "Invalid",
+      "expected": "Invalid",
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "V05",
+      "check": "非整数装卡",
+      "actual": "Invalid",
+      "expected": "Invalid",
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "V06",
+      "check": "布尔冒充台数",
+      "actual": "Invalid",
+      "expected": "Invalid",
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "V07",
+      "check": "非有限数",
+      "actual": "Invalid",
+      "expected": "Invalid",
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "V08",
+      "check": "非法设备计数单位",
+      "actual": "Invalid",
+      "expected": "Invalid",
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "V09",
+      "check": "非法功率单位",
+      "actual": "Invalid",
+      "expected": "Invalid",
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "V10",
+      "check": "同卡重复",
+      "actual": "Invalid",
+      "expected": "Invalid",
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "V11",
+      "check": "同卡大小写",
+      "actual": "Invalid",
+      "expected": "Invalid",
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "V12",
+      "check": "同卡首尾空格",
+      "actual": "Invalid",
+      "expected": "Invalid",
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "V13",
+      "check": "非文本卡标识",
+      "actual": "Invalid",
+      "expected": "Invalid",
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "V14",
+      "check": "空卡标识",
+      "actual": "Invalid",
+      "expected": "Invalid",
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "V15",
+      "check": "卡清单不全",
+      "actual": "Invalid",
+      "expected": "Invalid",
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "V16",
+      "check": "不允许查询中手工复加板卡组与单卡",
+      "actual": "Invalid",
+      "expected": "Invalid",
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "V17",
+      "check": "不允许同时复加非卡与CPU增量",
+      "actual": "Invalid",
+      "expected": "Invalid",
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "V18",
+      "check": "否决矛盾开机布置",
+      "actual": "Invalid",
+      "expected": "Invalid",
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "V19",
+      "check": "不可整除的布局",
+      "actual": "Invalid",
+      "expected": "Invalid",
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "V20",
+      "check": "未知估量",
+      "actual": "Invalid",
+      "expected": "Invalid",
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "V21",
+      "check": "非法信息等级",
+      "actual": "Invalid",
+      "expected": "Invalid",
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "V22",
+      "check": "仅有品牌不得匹配所有加速器",
+      "actual": "Invalid",
+      "expected": "Invalid",
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "V23",
+      "check": "无有效加速器标识不得匹配所有设备",
+      "actual": "Invalid",
+      "expected": "Invalid",
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "V24",
+      "check": "无有效板型标识不得跳过板型过滤",
+      "actual": "Invalid",
+      "expected": "Invalid",
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "Q01",
+      "check": "缺参或条件不符不静默放宽 {\"state\":\"\"}",
+      "actual": true,
+      "expected": true,
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "Q02",
+      "check": "缺参或条件不符不静默放宽 {\"boundary\":\"\"}",
+      "actual": true,
+      "expected": true,
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "Q03",
+      "check": "缺参或条件不符不静默放宽 {\"model\":\"未见机型\"}",
+      "actual": true,
+      "expected": true,
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "Q04",
+      "check": "缺参或条件不符不静默放宽 {\"state\":\"S1\"}",
+      "actual": true,
+      "expected": true,
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "Q05",
+      "check": "缺参或条件不符不静默放宽 {\"board\":\"p\"}",
+      "actual": true,
+      "expected": true,
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "Q06",
+      "check": "缺参或条件不符不静默放宽 {\"boundary\":\"BMC\"}",
+      "actual": true,
+      "expected": true,
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "Q07",
+      "check": "缺参或条件不符不静默放宽 {\"cpu\":\"未见处理器\"}",
+      "actual": true,
+      "expected": true,
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "Q08",
+      "check": "缺参或条件不符不静默放宽 {\"total_cards\":800}",
+      "actual": true,
+      "expected": true,
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "Q09",
+      "check": "无配置时不返回总体均值",
+      "actual": true,
+      "expected": true,
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "Q10",
+      "check": "显式同卡类比显示供体及降级",
+      "actual": [
+        "C",
+        "F11",
+        440.0,
+        false,
+        false,
+        true
+      ],
+      "expected": [
+        "C",
+        "F11",
+        440,
+        false,
+        false,
+        true
+      ],
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "Q11",
+      "check": "显式类比仍禁止跨测点",
+      "actual": true,
+      "expected": true,
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "Q12",
+      "check": "显式类比仍禁止跨状态",
+      "actual": true,
+      "expected": true,
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "Q13",
+      "check": "禁止把声明为估算的厂商参数当实测类比供体",
+      "actual": true,
+      "expected": true,
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "Q14",
+      "check": "允许零台开机，已知参数小计为零",
+      "actual": 0.0,
+      "expected": 0,
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "Q15",
+      "check": "具名引用查询返回原有精度和原测点",
+      "actual": [
+        314.693,
+        "AC_input",
+        "KosDOI.pdf"
+      ],
+      "expected": [
+        314.693,
+        "AC_input",
+        "KosDOI.pdf"
+      ],
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "CLI01",
+      "check": "批量18例均能回连",
+      "actual": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P11",
+        "P12",
+        "P13",
+        "P14",
+        "P15",
+        "P16",
+        "P17",
+        "P18"
+      ],
+      "expected": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P11",
+        "P12",
+        "P13",
+        "P14",
+        "P15",
+        "P16",
+        "P17",
+        "P18"
+      ],
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "CLI02",
+      "check": "单条 JSON 与批量下界相同",
+      "actual": [
+        2900.0
+      ],
+      "expected": [
+        2900
+      ],
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "CLI03",
+      "check": "批量结构不缺必要字段",
+      "actual": [],
+      "expected": [],
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "CLI04",
+      "check": "批量结果无合成记录和默认类比",
+      "actual": true,
+      "expected": true,
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "P01",
+      "check": "H100 缺严格证据",
+      "actual": true,
+      "expected": true,
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "P02",
+      "check": "H100 缺同窗全卡",
+      "actual": true,
+      "expected": true,
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "P03",
+      "check": "假想 CPU 配置与 PDU 不能当原机 AC",
+      "actual": true,
+      "expected": true,
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "P04",
+      "check": "DGX 不借异厂牌",
+      "actual": true,
+      "expected": true,
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "P06",
+      "check": "B200 裸空闲无整机",
+      "actual": true,
+      "expected": true,
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "P07",
+      "check": "B200 待机不借持模",
+      "actual": true,
+      "expected": true,
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "P08",
+      "check": "单 L4 不用 iLO 冒充严格 AC",
+      "actual": true,
+      "expected": true,
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "P09",
+      "check": "双 L40S 不放大选件",
+      "actual": true,
+      "expected": true,
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "P12",
+      "check": "国产实装不足不跨架构",
+      "actual": true,
+      "expected": true,
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "P14",
+      "check": "整柜不按卡分摊",
+      "actual": true,
+      "expected": true,
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "P16",
+      "check": "运行不代空闲",
+      "actual": true,
+      "expected": true,
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "P17",
+      "check": "MI300X 不借 MI300A",
+      "actual": true,
+      "expected": true,
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "P18",
+      "check": "外置机箱不借主机",
+      "actual": true,
+      "expected": true,
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "P05",
+      "check": "N06 严格下界与千台小计，无中心",
+      "actual": [
+        [
+          "N06",
+          2900.0,
+          2900.0,
+          null,
+          null,
+          false
+        ]
+      ],
+      "expected": [
+        [
+          "N06",
+          2900,
+          2900,
+          null,
+          null,
+          false
+        ]
+      ],
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "P06b",
+      "check": "B200 裸空闲三条参数 ID 分列且不当 S1 整机",
+      "actual": true,
+      "expected": true,
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "P10",
+      "check": "Perlmutter 两台分列，T3 仅说明差额，无可靠 B",
+      "actual": {
+        "N01": [
+          "Cray_PM",
+          171.3,
+          null,
+          false
+        ],
+        "N02": [
+          "Cray_PM",
+          139.73,
+          null,
+          false
+        ]
+      },
+      "expected": {
+        "N01": [
+          "Cray_PM",
+          171.3,
+          null,
+          false
+        ],
+        "N02": [
+          "Cray_PM",
+          139.73,
+          null,
+          false
+        ]
+      },
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "P11",
+      "check": "五档厂商估算互斥，不能当作严格值或直接接模型",
+      "actual": true,
+      "expected": true,
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "P11_HW06",
+      "check": "Atlas 800I A2 单台估计 W、百台 kW 及配置",
+      "actual": [
+        [
+          1431.91,
+          143.191,
+          "Ascend 910_4",
+          "8",
+          "Kunpeng 920 5250",
+          "4",
+          "1536"
+        ]
+      ],
+      "expected": [
+        [
+          1431.91,
+          143.191,
+          "Ascend 910_4",
+          "8",
+          "Kunpeng 920 5250",
+          "4",
+          "1536"
+        ]
+      ],
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "P11_HW07",
+      "check": "Atlas 800I A2 单台估计 W、百台 kW 及配置",
+      "actual": [
+        [
+          1463.83,
+          146.383,
+          "Ascend 910_4",
+          "8",
+          "Kunpeng 920 5250",
+          "4",
+          "2048"
+        ]
+      ],
+      "expected": [
+        [
+          1463.83,
+          146.383,
+          "Ascend 910_4",
+          "8",
+          "Kunpeng 920 5250",
+          "4",
+          "2048"
+        ]
+      ],
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "P11_HW08",
+      "check": "Atlas 800I A2 单台估计 W、百台 kW 及配置",
+      "actual": [
+        [
+          1431.91,
+          143.191,
+          "Ascend 910_4",
+          "8",
+          "Kunpeng 920 7265",
+          "4",
+          "1536"
+        ]
+      ],
+      "expected": [
+        [
+          1431.91,
+          143.191,
+          "Ascend 910_4",
+          "8",
+          "Kunpeng 920 7265",
+          "4",
+          "1536"
+        ]
+      ],
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "P11_HW09",
+      "check": "Atlas 800I A2 单台估计 W、百台 kW 及配置",
+      "actual": [
+        [
+          1431.91,
+          143.191,
+          "Ascend 910_4_1",
+          "8",
+          "Kunpeng 920 5250",
+          "4",
+          "1536"
+        ]
+      ],
+      "expected": [
+        [
+          1431.91,
+          143.191,
+          "Ascend 910_4_1",
+          "8",
+          "Kunpeng 920 5250",
+          "4",
+          "1536"
+        ]
+      ],
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "P11_HW10",
+      "check": "Atlas 800I A2 单台估计 W、百台 kW 及配置",
+      "actual": [
+        [
+          1400.0,
+          140.0,
+          "Ascend 910_4",
+          "8",
+          "Kunpeng 920 5250",
+          "4",
+          "1024"
+        ]
+      ],
+      "expected": [
+        [
+          1400.0,
+          140.0,
+          "Ascend 910_4",
+          "8",
+          "Kunpeng 920 5250",
+          "4",
+          "1024"
+        ]
+      ],
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "P11_no_transfer",
+      "check": "五档工具估算均不能返回严格基准或非卡差额",
+      "actual": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "expected": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "P13",
+      "check": "MI300A 仅整机试验档位，不扣板卡",
+      "actual": [
+        [
+          985.5,
+          false
+        ],
+        [
+          1039.5,
+          false
+        ],
+        [
+          1149.8,
+          false
+        ]
+      ],
+      "expected": [
+        [
+          985.5,
+          false
+        ],
+        [
+          1039.5,
+          false
+        ],
+        [
+          1149.8,
+          false
+        ]
+      ],
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "P15",
+      "check": "800 卡按 4 与 8 卡分配，保留不匹配分支",
+      "actual": [
+        [
+          4,
+          200,
+          440.0,
+          88.0
+        ],
+        [
+          8,
+          100,
+          null,
+          null
+        ]
+      ],
+      "expected": [
+        [
+          4,
+          200,
+          440,
+          88
+        ],
+        [
+          8,
+          100,
+          null,
+          null
+        ]
+      ],
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "test_id": "P18b",
+      "check": "整柜与外置机箱单位保持独立",
+      "actual": [
+        "W/rack",
+        "W/enclosure"
+      ],
+      "expected": [
+        "W/rack",
+        "W/enclosure"
+      ],
+      "tolerance_abs_numeric": 1e-06,
+      "status": "PASS"
+    }
+  ]
+}

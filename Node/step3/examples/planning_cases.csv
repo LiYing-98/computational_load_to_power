@@ -1,0 +1,19 @@
+﻿case_id,target,unit,boundary,state,level,model,accelerator,board,cards_per_node,units_on,total_cards,cpu,cpu_count,dram_GB,cooling,seed_id,note
+P01,N0,node,AC_input,S0,L1,,H100 80GB,SXM5,8,100,,,,,,,仅给卡型与装卡数。未指定型号，区分直接查表和条件估算。
+P02,B_b,node,AC_input,reported_idle,L1,,H100 80GB,SXM5,8,100,,,,,,,列出不同 b 的分支。要求整机 AC 输入减全卡板级读数。
+P03,N_b,node,AC_input,reported_idle,L2,,H100 80GB,SXM5,8,100,,EPYC 9354,2,1536,,,假想清单。不得自动认定与 N05 同配置同端口。
+P04,N0,node,AC_input,S0,L3,NVIDIA DGX H100,H100 80GB,SXM5,8,100,,,,,,GL02,按给定机型查询，不能借用异厂商实测作为该机型直接值。
+P05,N_b,node,as_reported,reported_idle,L3,ASRock Rack 8U8X-GNR2 SYN B200,B200,HGX,8,1000,,,,,,GL26,对现有 N06 仅返回下界，新证据独立展示，禁止把 2900 当中心。
+P06,N0,node,AC_input,S0,L1,,B200,HGX,8,1000,,,,,,,分开处理不同裸空闲来源。披露是否有匹配的整机和全卡证据。
+P07,B_b,node,AC_input,S1,L1,,B200,HGX,8,100,,,,,,,所有服务已就绪、无请求。禁止自动使用任务后持模。
+P08,N0,node,AC_input,S0,L1,,L4,PCIe,1,100,,,,,,,单卡，机型未定。
+P09,N0,node,AC_input,S0,L1,,L40S,PCIe,2,100,,,,,,,两卡，禁止将单项 APA 增量乘以 2。
+P10,B_b,node,as_reported,reported_idle,L3,Perlmutter,A100 40GB,,4,1,,EPYC 7763,,256,,,按原参考态分别列出两台，检验来源分组，禁止隐式转为 AC。
+P11,N_b,node,AC_input,reported_idle,L3,Atlas 800I A2,昇腾，子型待核,,,100,,,,,,CN02,实装数未知，应说明最少补充字段。
+P12,N_b,node,AC_input,reported_idle,L3,MCCX D800 X1,MTT S4000,,8,100,,,,,,CN20,国产卡方案，不能默认借用其他芯片架构实测。
+P13,N_b,node,AC_input,reported_idle,L3,AS-2145GH-TNMR-LCC,MI300A,APU,,1,,,,,,GL27,CPU/GPU 集成，查询整体功率域。
+P14,N_b,rack,AC_input,reported_idle,L3,DGX GB200 NVL72,GB200,,,1,,,,,,GL06,整柜一个计量对象。严禁采用设计容量除以 72。
+P15,N_b,layout,AC_input,reported_idle,L1,,A100 40GB,PCIe,,,800,,,,,,只有总卡数。比较每台 4 卡与 8 卡两种假设，先判断可行性，再按全开机计算。
+P16,N_b,node,AC_input,reported_idle,L3,ThinkSystem SR780a V3,B200,HGX,8,100,,,,,液冷,GL11,运行功率不可替代开机空闲。
+P17,N_b,node,AC_input,reported_idle,L3,ThinkSystem SR685a V3,MI300X,OAM,8,100,,,,,,GL12,与集成 MI300A 分开。
+P18,N_b,enclosure,AC_input,reported_idle,L3,玄思 1000,,,,1,,,,,,CN21,独立外置机箱，确认整机边界。

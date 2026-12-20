@@ -1,0 +1,101 @@
+﻿test_id,check,actual,expected,tolerance_abs_numeric,status
+S01,空库不产生严格值,true,true,1e-06,PASS
+S02,合成四卡完整证据新增后可查严格基准与百台小计,"[900.0,90.0,true,true]","[900,90,true,true]",1e-06,PASS
+S03,合成同窗四卡扣除后可查差额,"[620.0,62.0,true,true]","[620,62,true,true]",1e-06,PASS
+S04,撤销全卡状态证据且保留旧缓存时取消严格命中,null,null,1e-06,PASS
+S05,撤销全卡状态证据不撤销原报整机,"[900.0,90.0,false,true]","[900,90,false,true]",1e-06,PASS
+S06,撤销全卡状态证据不撤销同窗差额,"[620.0,62.0,false,true]","[620,62,false,true]",1e-06,PASS
+S07,实装四卡仅三卡有瓦数仍可查严格基准，不能直连运行卡,"[900.0,90.0,true,false]","[900,90,true,false]",1e-06,PASS
+S08,三卡读数不得冒充四卡同窗差额,null,null,1e-06,PASS
+S09,非重叠窗口不得返回差额,null,null,1e-06,PASS
+S10,独立 P85 仅作说明，不进入功率与小计,null,null,1e-06,PASS
+S11,已就绪无请求的基准独立于裸空闲,"[1100.0,110.0,false,true]","[1100,110,false,true]",1e-06,PASS
+S12,已就绪同窗扣卡,"[620.0,62.0,false,true]","[620,62,false,true]",1e-06,PASS
+S13,禁止以待机作为裸空闲,null,null,1e-06,PASS
+S14,严格测试样本不能跨测点返回,null,null,1e-06,PASS
+S15,独立撤销 powered_on,null,null,1e-06,PASS
+S16,独立撤销 host_idle_confirmed,null,null,1e-06,PASS
+S17,独立撤销 installed_confirmed,null,null,1e-06,PASS
+S18,独立撤销 background_known,null,null,1e-06,PASS
+S19,独立撤销 power_policy_known,null,null,1e-06,PASS
+S20,独立撤销 window_known,null,null,1e-06,PASS
+S21,独立撤销 complete_feeds,null,null,1e-06,PASS
+S22,独立撤销 direct_measured,null,null,1e-06,PASS
+S23,独立撤销 confirmed_state,null,null,1e-06,PASS
+S24,独立撤销 scope,null,null,1e-06,PASS
+I01,生产查询不能命中合成记录,true,true,1e-06,PASS
+I02,生产数据集中无合成 ID 或其来源,true,true,1e-06,PASS
+I03,生产入口拒绝内存模拟混入的测试标记 'SYNTHETIC_LOOKUP_MOCK_4',"""Invalid""","""Invalid""",1e-06,PASS
+I04,生产入口拒绝内存模拟混入的测试标记 True,"""Invalid""","""Invalid""",1e-06,PASS
+I05,生产入口拒绝内存模拟混入的测试标记 'yes',"""Invalid""","""Invalid""",1e-06,PASS
+I06,生产入口拒绝内存模拟混入的测试标记 'True',"""Invalid""","""Invalid""",1e-06,PASS
+I07,混入模拟结束后生产入口仍不含测试记录,true,true,1e-06,PASS
+V01,负开机台数,"""Invalid""","""Invalid""",1e-06,PASS
+V02,负卡数,"""Invalid""","""Invalid""",1e-06,PASS
+V03,负内存容量,"""Invalid""","""Invalid""",1e-06,PASS
+V04,小数台数,"""Invalid""","""Invalid""",1e-06,PASS
+V05,非整数装卡,"""Invalid""","""Invalid""",1e-06,PASS
+V06,布尔冒充台数,"""Invalid""","""Invalid""",1e-06,PASS
+V07,非有限数,"""Invalid""","""Invalid""",1e-06,PASS
+V08,非法设备计数单位,"""Invalid""","""Invalid""",1e-06,PASS
+V09,非法功率单位,"""Invalid""","""Invalid""",1e-06,PASS
+V10,同卡重复,"""Invalid""","""Invalid""",1e-06,PASS
+V11,同卡大小写,"""Invalid""","""Invalid""",1e-06,PASS
+V12,同卡首尾空格,"""Invalid""","""Invalid""",1e-06,PASS
+V13,非文本卡标识,"""Invalid""","""Invalid""",1e-06,PASS
+V14,空卡标识,"""Invalid""","""Invalid""",1e-06,PASS
+V15,卡清单不全,"""Invalid""","""Invalid""",1e-06,PASS
+V16,不允许查询中手工复加板卡组与单卡,"""Invalid""","""Invalid""",1e-06,PASS
+V17,不允许同时复加非卡与CPU增量,"""Invalid""","""Invalid""",1e-06,PASS
+V18,否决矛盾开机布置,"""Invalid""","""Invalid""",1e-06,PASS
+V19,不可整除的布局,"""Invalid""","""Invalid""",1e-06,PASS
+V20,未知估量,"""Invalid""","""Invalid""",1e-06,PASS
+V21,非法信息等级,"""Invalid""","""Invalid""",1e-06,PASS
+V22,仅有品牌不得匹配所有加速器,"""Invalid""","""Invalid""",1e-06,PASS
+V23,无有效加速器标识不得匹配所有设备,"""Invalid""","""Invalid""",1e-06,PASS
+V24,无有效板型标识不得跳过板型过滤,"""Invalid""","""Invalid""",1e-06,PASS
+Q01,"缺参或条件不符不静默放宽 {""state"":""""}",true,true,1e-06,PASS
+Q02,"缺参或条件不符不静默放宽 {""boundary"":""""}",true,true,1e-06,PASS
+Q03,"缺参或条件不符不静默放宽 {""model"":""未见机型""}",true,true,1e-06,PASS
+Q04,"缺参或条件不符不静默放宽 {""state"":""S1""}",true,true,1e-06,PASS
+Q05,"缺参或条件不符不静默放宽 {""board"":""p""}",true,true,1e-06,PASS
+Q06,"缺参或条件不符不静默放宽 {""boundary"":""BMC""}",true,true,1e-06,PASS
+Q07,"缺参或条件不符不静默放宽 {""cpu"":""未见处理器""}",true,true,1e-06,PASS
+Q08,"缺参或条件不符不静默放宽 {""total_cards"":800}",true,true,1e-06,PASS
+Q09,无配置时不返回总体均值,true,true,1e-06,PASS
+Q10,显式同卡类比显示供体及降级,"[""C"",""F11"",440.0,false,false,true]","[""C"",""F11"",440,false,false,true]",1e-06,PASS
+Q11,显式类比仍禁止跨测点,true,true,1e-06,PASS
+Q12,显式类比仍禁止跨状态,true,true,1e-06,PASS
+Q13,禁止把声明为估算的厂商参数当实测类比供体,true,true,1e-06,PASS
+Q14,允许零台开机，已知参数小计为零,0.0,0,1e-06,PASS
+Q15,具名引用查询返回原有精度和原测点,"[314.693,""AC_input"",""KosDOI.pdf""]","[314.693,""AC_input"",""KosDOI.pdf""]",1e-06,PASS
+CLI01,批量18例均能回连,"[""P01"",""P02"",""P03"",""P04"",""P05"",""P06"",""P07"",""P08"",""P09"",""P10"",""P11"",""P12"",""P13"",""P14"",""P15"",""P16"",""P17"",""P18""]","[""P01"",""P02"",""P03"",""P04"",""P05"",""P06"",""P07"",""P08"",""P09"",""P10"",""P11"",""P12"",""P13"",""P14"",""P15"",""P16"",""P17"",""P18""]",1e-06,PASS
+CLI02,单条 JSON 与批量下界相同,[2900.0],[2900],1e-06,PASS
+CLI03,批量结构不缺必要字段,[],[],1e-06,PASS
+CLI04,批量结果无合成记录和默认类比,true,true,1e-06,PASS
+P01,H100 缺严格证据,true,true,1e-06,PASS
+P02,H100 缺同窗全卡,true,true,1e-06,PASS
+P03,假想 CPU 配置与 PDU 不能当原机 AC,true,true,1e-06,PASS
+P04,DGX 不借异厂牌,true,true,1e-06,PASS
+P06,B200 裸空闲无整机,true,true,1e-06,PASS
+P07,B200 待机不借持模,true,true,1e-06,PASS
+P08,单 L4 不用 iLO 冒充严格 AC,true,true,1e-06,PASS
+P09,双 L40S 不放大选件,true,true,1e-06,PASS
+P12,国产实装不足不跨架构,true,true,1e-06,PASS
+P14,整柜不按卡分摊,true,true,1e-06,PASS
+P16,运行不代空闲,true,true,1e-06,PASS
+P17,MI300X 不借 MI300A,true,true,1e-06,PASS
+P18,外置机箱不借主机,true,true,1e-06,PASS
+P05,N06 严格下界与千台小计，无中心,"[[""N06"",2900.0,2900.0,null,null,false]]","[[""N06"",2900,2900,null,null,false]]",1e-06,PASS
+P06b,B200 裸空闲三条参数 ID 分列且不当 S1 整机,true,true,1e-06,PASS
+P10,Perlmutter 两台分列，T3 仅说明差额，无可靠 B,"{""N01"":[""Cray_PM"",171.3,null,false],""N02"":[""Cray_PM"",139.73,null,false]}","{""N01"":[""Cray_PM"",171.3,null,false],""N02"":[""Cray_PM"",139.73,null,false]}",1e-06,PASS
+P11,五档厂商估算互斥，不能当作严格值或直接接模型,true,true,1e-06,PASS
+P11_HW06,Atlas 800I A2 单台估计 W、百台 kW 及配置,"[[1431.91,143.191,""Ascend 910_4"",""8"",""Kunpeng 920 5250"",""4"",""1536""]]","[[1431.91,143.191,""Ascend 910_4"",""8"",""Kunpeng 920 5250"",""4"",""1536""]]",1e-06,PASS
+P11_HW07,Atlas 800I A2 单台估计 W、百台 kW 及配置,"[[1463.83,146.383,""Ascend 910_4"",""8"",""Kunpeng 920 5250"",""4"",""2048""]]","[[1463.83,146.383,""Ascend 910_4"",""8"",""Kunpeng 920 5250"",""4"",""2048""]]",1e-06,PASS
+P11_HW08,Atlas 800I A2 单台估计 W、百台 kW 及配置,"[[1431.91,143.191,""Ascend 910_4"",""8"",""Kunpeng 920 7265"",""4"",""1536""]]","[[1431.91,143.191,""Ascend 910_4"",""8"",""Kunpeng 920 7265"",""4"",""1536""]]",1e-06,PASS
+P11_HW09,Atlas 800I A2 单台估计 W、百台 kW 及配置,"[[1431.91,143.191,""Ascend 910_4_1"",""8"",""Kunpeng 920 5250"",""4"",""1536""]]","[[1431.91,143.191,""Ascend 910_4_1"",""8"",""Kunpeng 920 5250"",""4"",""1536""]]",1e-06,PASS
+P11_HW10,Atlas 800I A2 单台估计 W、百台 kW 及配置,"[[1400.0,140.0,""Ascend 910_4"",""8"",""Kunpeng 920 5250"",""4"",""1024""]]","[[1400.0,140.0,""Ascend 910_4"",""8"",""Kunpeng 920 5250"",""4"",""1024""]]",1e-06,PASS
+P11_no_transfer,五档工具估算均不能返回严格基准或非卡差额,"[true,true,true,true,true,true,true,true,true,true]","[true,true,true,true,true,true,true,true,true,true]",1e-06,PASS
+P13,MI300A 仅整机试验档位，不扣板卡,"[[985.5,false],[1039.5,false],[1149.8,false]]","[[985.5,false],[1039.5,false],[1149.8,false]]",1e-06,PASS
+P15,800 卡按 4 与 8 卡分配，保留不匹配分支,"[[4,200,440.0,88.0],[8,100,null,null]]","[[4,200,440,88],[8,100,null,null]]",1e-06,PASS
+P18b,整柜与外置机箱单位保持独立,"[""W/rack"",""W/enclosure""]","[""W/rack"",""W/enclosure""]",1e-06,PASS

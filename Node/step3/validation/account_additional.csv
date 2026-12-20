@@ -1,0 +1,79 @@
+﻿test_id,suite,topic,expected,actual,tolerance,passed,reason
+A001,extra_synthetic,临时库有条件严格记录,"[""DEMO-ONLY""]","[""DEMO-ONLY""]",1e-06,True,
+A002,extra_synthetic,默认排除合成记录,[],[],1e-06,True,
+A003,extra_synthetic,撤销严格证据 powered_on,[],[],1e-06,True,
+A004,extra_synthetic,撤销严格证据 host_idle_confirmed,[],[],1e-06,True,
+A005,extra_synthetic,撤销严格证据 installed_confirmed,[],[],1e-06,True,
+A006,extra_synthetic,撤销严格证据 all_S0_evidence,[],[],1e-06,True,
+A007,extra_synthetic,撤销严格证据 background_known,[],[],1e-06,True,
+A008,extra_synthetic,撤销严格证据 power_policy_known,[],[],1e-06,True,
+A009,extra_synthetic,撤销严格证据 window_known,[],[],1e-06,True,
+A010,extra_synthetic,撤销严格证据 complete_feeds,[],[],1e-06,True,
+A011,extra_synthetic,撤销严格证据 direct_measured,[],[],1e-06,True,
+A012,extra_synthetic,未明测点不可作严格基准,null,null,1e-06,True,
+A013,extra_synthetic,声明待机优先于冲突裸空闲,null,null,1e-06,True,
+A014,extra_synthetic,无卡侧数据仍可严格判定,900,900.0,1e-06,True,
+A015,extra_synthetic,三卡不外推第四卡,null,null,1e-06,True,
+A016,extra_synthetic,缺证据但仍计同窗差额,620,620.0,1e-06,True,
+A017,extra_synthetic,无完整电源输入不出差额,null,null,1e-06,True,
+A018,extra_synthetic,异源拒绝作为同机,null,null,1e-06,True,
+A019,extra_synthetic,异源显式启用只可 T4,"""T4""","""T4""",1e-06,True,
+A020,extra_synthetic,部分通道长期为零不作完整差额,null,null,1e-06,True,
+A021,extra_synthetic,负差额保留原值,-180,-180.0,1e-06,True,
+A022,extra_synthetic,负差额不得回代,null,null,1e-06,True,
+A023,extra_synthetic,单个组总只加一次,2720,2720.0,1e-06,True,
+A024,extra_synthetic,组总与单卡重复项,"""invalid""","""invalid""",1e-06,True,group and individuals cannot be added together
+A025,extra_synthetic,同卡跨组分摊,"""invalid""","""invalid""",1e-06,True,overlap or cross-node group
+A026,extra_synthetic,跨节点串卡,"""invalid""","""invalid""",1e-06,True,overlap or cross-node group
+A027,extra_synthetic,重复物理设备,"""invalid""","""invalid""",1e-06,True,duplicate physical ID
+A028,extra_synthetic,参与组缺一张卡,"""invalid""","""invalid""",1e-06,True,partial inventory
+A029,extra_synthetic,整机重复动态量,"""invalid""","""invalid""",1e-06,True,duplicate non-GPU components
+A030,extra_synthetic,统一非卡动态量,2720,2720.0,1e-06,True,
+A031,extra_synthetic,CPU 未知保留空白,null,null,1e-06,True,
+A032,extra_synthetic,两动态项缺失,"[""delta_CPU_W"",""delta_R_W""]","[""delta_CPU_W"",""delta_R_W""]",1e-06,True,
+A033,extra_synthetic,CPU 与 DRAM 另扣分层,"{""R_W"":119,""R_ex_DRAM_W"":44.6}","{""R_W"":119.00000000000001,""R_ex_DRAM_W"":44.60000000000001}",1e-06,True,
+A034,extra_synthetic,DRAM 计量域未核实,"""invalid""","""invalid""",1e-06,True,unresolved DRAM domain
+A035,extra_synthetic,整柜边界不明,"""invalid""","""invalid""",1e-06,True,rack boundary unknown
+A036,extra_synthetic,APA 差额与板卡重复,"""invalid""","""invalid""",1e-06,True,APA already includes system installation difference
+A037,extra_synthetic,主机与实装未知迁移,"""invalid""","""invalid""",1e-06,True,host and installed domains not comparable
+A038,extra_synthetic,缺 U 无默认零,null,null,1e-06,True,
+A039,extra_synthetic,仅单列 U 为零压力情景,260,260.0,1e-06,True,
+A040,extra_synthetic,一体域不可作为空底座,"""invalid""","""invalid""",1e-06,True,inseparable CPU/GPU/HBM system
+A041,extra_synthetic,异名同型,"""invalid""","""invalid""",1e-06,True,platform leakage
+A042,extra_synthetic,同源跨折,"""invalid""","""invalid""",1e-06,True,experiment-family leakage
+A043,extra_synthetic,上游使用测试标签,"""invalid""","""invalid""",1e-06,True,target or derived-label leakage
+A044,extra_synthetic,测试组自身作供体,"""invalid""","""invalid""",1e-06,True,platform leakage
+A045,extra_synthetic,分折互斥正例,true,true,1e-06,True,
+A046,extra_synthetic,旧类比不可作为实测配对,false,false,1e-06,True,
+A047,extra_synthetic,实测配对正例,true,true,1e-06,True,
+A048,extra_synthetic,负台数,"""invalid""","""invalid""",1e-06,True,out of range or negative value
+A049,extra_synthetic,非整数台数,"""invalid""","""invalid""",1e-06,True,count must be an integer in range
+A050,extra_synthetic,无单位功率,"""invalid""","""invalid""",1e-06,True,power unit required
+A051,extra_synthetic,非法功率单位,"""invalid""","""invalid""",1e-06,True,power unit required
+A052,extra_synthetic,非法能量单位,"""invalid""","""invalid""",1e-06,True,invalid energy unit or duration
+A053,extra_synthetic,非有限读数,"""invalid""","""invalid""",1e-06,True,out of range or negative value
+A054,extra_synthetic,电量时间不重叠,"""invalid""","""invalid""",1e-06,True,time or physical coverage mismatch
+A055,extra_synthetic,无台时不推电量,null,null,1e-06,True,
+A056,extra_synthetic,时长变化与符号,-50,-50.0,1e-06,True,
+A057,extra_synthetic,点值和严格下界分开,null,null,1e-06,True,
+A058,extra_synthetic,待机状态切换的绝对量,1100,1100.0,1e-06,True,
+A059,extra_synthetic,不同周期按粗窗聚合,6,6.0,1e-06,True,
+A060,extra_synthetic,最长断点,2,2.0,1e-06,True,
+A061,extra_synthetic,全段共同有效比例,0.75,0.75,1e-06,True,
+A062,extra_synthetic,时长加权原始共同段,783.3333333333334,783.3333333333334,1e-06,True,
+A063,extra_synthetic,剔除首个粗窗,760,760.0,1e-06,True,
+A064,extra_synthetic,同步能量法,760.0,760.0,1e-06,True,
+A065,extra_synthetic,跨时区 ISO 对齐,0,0.0,1e-06,True,
+A066,extra_synthetic,无时区时间戳,"""invalid""","""invalid""",1e-06,True,timezone missing
+A067,extra_synthetic,未核实时间同步,"""invalid""","""invalid""",1e-06,True,no independent clock synchronization
+A068,extra_synthetic,无重叠,"""invalid""","""invalid""",1e-06,True,no overlapping window
+A069,extra_synthetic,半格错位不能切分区间均值,"""invalid""","""invalid""",1e-06,True,no common complete interval boundaries
+A070,extra_synthetic,重复时间戳,"""invalid""","""invalid""",1e-06,True,"duplicate, reversed or overlapping intervals"
+A071,extra_synthetic,遗漏电源通道,"""invalid""","""invalid""",1e-06,True,missing or extra channels
+A072,extra_synthetic,计数器回退或回绕,"""invalid""","""invalid""",1e-06,True,counter rollover or reset
+A073,extra_synthetic,时间倒序,"""invalid""","""invalid""",1e-06,True,repeated or reversed counter timestamp
+A074,extra_synthetic,毫焦耳重建,"[[0,2,80]]","[[0.0,2.0,80.0]]",1e-06,True,
+A075,extra_synthetic,长缺口拒绝平摊,null,null,1e-06,True,
+A076,extra_synthetic,时序负差额留痕,-995,-995.0,1e-06,True,
+A077,extra_synthetic,停报零值隔离,null,null,1e-06,True,
+A078,extra_synthetic,非均匀时长加权,750,750.0,1e-06,True,
