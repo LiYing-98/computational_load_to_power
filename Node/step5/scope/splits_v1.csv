@@ -1,0 +1,10 @@
+﻿split_id,experiment_id,use_mode,regime,source_family,host_id,session_id,deployment_id,parent_block_id,parent_ids,baseline_id,sample_id,role,weight,reference_available_at,calibration_cost_s,exclusion,rule
+S00,level,K,level,,,,,,,,,rule,各主机等权；另报按窗和可核时长,,,同父窗、共基准和重叠任务不得跨折；未见组不得硬填,同部署留整档，其余档训练
+S01,adjacent,K,adjacent,,,,,,,,,rule,各主机等权；另报按窗和可核时长,,,同父窗、共基准和重叠任务不得跨折；未见组不得硬填,相邻两档同时留出，差按配对只算一次
+S02,low,K,low,,,,,,,,,rule,各主机等权；另报按窗和可核时长,,,同父窗、共基准和重叠任务不得跨折；未见组不得硬填,最低计划正负荷档标定，其他档测试
+S03,chronological,K,chronological,,,,,,,,,rule,各主机等权；另报按窗和可核时长,,,同父窗、共基准和重叠任务不得跨折；未见组不得硬填,按时间前段开发，至少五窗后留出，1、3、5 窗同时比较，回顾另列
+S04,cross_session,K,cross_session,,,,,,,,,rule,各主机等权；另报按窗和可核时长,,,同父窗、共基准和重叠任务不得跨折；未见组不得硬填,完整会话隔离，先标定后测试
+S05,cross_deployment,K,cross_deployment,,,,,,,,,rule,各主机等权；另报按窗和可核时长,,,同父窗、共基准和重叠任务不得跨折；未见组不得硬填,整部署隔离，分部署常量无供体拒绝
+S06,host,P,host,,,,,,,,,rule,各主机等权；另报按窗和可核时长,,,同父窗、共基准和重叠任务不得跨折；未见组不得硬填,整机留出并排除来源重复
+S07,family,P,family,,,,,,,,,rule,各主机等权；另报按窗和可核时长,,,同父窗、共基准和重叠任务不得跨折；未见组不得硬填,整实验来源族留出
+S08,mechanism,X,mechanism,,,,,,,,,rule,各主机等权；另报按窗和可核时长,,,同父窗、共基准和重叠任务不得跨折；未见组不得硬填,同窗诊断和历史端点，不进入事前评价

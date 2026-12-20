@@ -1,0 +1,747 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>推理服务器的非 GPU 功率与剩余项</title>
+<style>
+*{box-sizing:border-box}body{background:#ebf1f4;margin:0;font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:#19344c;overflow-wrap:anywhere}article{margin:22px auto;background:white;max-width:935px;padding:3.8%;line-height:1.8;border-top:4px solid #117a76}h1,h2,h3{line-height:1.36;letter-spacing:.01em}h1,h2{color:#103854}h3,strong{color:#116968}h3{font-size:1.14em}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:90%;line-height:1.46}td,th{border-bottom:1px solid #dce5e8;text-align:left;padding:.49em}th{background:#153b55;color:#fff;font-weight:600}tbody tr:nth-of-type(even){background:#eff6f6}a{color:#086564;text-decoration:underline;text-underline-offset:3px}img{width:100%;height:auto;display:block}article a:hover{color:#b54f28}ul{padding-left:1.3em}li{margin:.5em 0}
+@media print{body{background:white}article{break-after:page;border:0;margin:0;padding:0}article:last-child{break-after:auto}}
+</style><body><article><h1>推理服务器的非 GPU 功率与剩余项</h1>
+<p><strong>研究结论　优先建立目标机非 GPU 合计的实测基线，按部署分别验证。</strong> 直接预测 B 只需整机与全部实装 GPU 两类计量，具备额外 CPU 数据时可以检查变化构成。当前既不能按配置清单给未建成服务器分配通用瓦数，也不能用一个固定比例把 GPU 预测扩展到整机。</p>
+<h2>研究对象和可交付范围</h2>
+<table>
+<thead>
+<tr>
+  <th>问题</th>
+  <th>本轮可回答的范围</th>
+  <th>决策边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>A　基础值</td>
+  <td>67 个参考，8 条历史算术差逐一回查</td>
+  <td>合格 B₀、R₀、B₁、R₁ 均为 0 台</td>
+</tr>
+<tr>
+  <td>B　负荷变化</td>
+  <td>1 台双卡服务器，10 档均值，8 个相邻差</td>
+  <td>平均绝对 ΔB 15.25 W，平均绝对 ΔR 10.625 W</td>
+</tr>
+<tr>
+  <td>C　变化原因</td>
+  <td>分解 CPU、DRAM，检查转速、温度和计量扰动</td>
+  <td>不能分配独立风扇、网络、存储或电源损耗瓦数</td>
+</tr>
+<tr>
+  <td>D　简化模型</td>
+  <td>同部署留档、借部署、低档标定、同日跨时段</td>
+  <td>同机常量先验算误差，不能承诺换机精度</td>
+</tr>
+<tr>
+  <td>E　路线选择</td>
+  <td>同支持、各路全部可用训练、全目标分母分别比较</td>
+  <td>优先采 N、G，解释机制另采 C，调节单独验证</td>
+</tr>
+</tbody>
+</table>
+<p>合格运行 B₂、R₂ 同样为 <strong>0 台</strong>。可按原报读数复算运行差额的核心材料是 Blackwell 一台服务器。另有 ORFEO 一台八卡推理服务器的能耗表，可按相同词元分母反折。后者与原始遥测中出现的相同主机名不重复计数。以下结果区分事前规划 P、目标机已有历史标定 K 和事后诊断 X。所有已见文献的留出结果和状态不明的跨时段模型均属 X。</p>
+<h3>两项决定</h3>
+<p><strong>运行估算</strong>　同一批 416 个后半日分钟窗中，直接和分项均值的主机等权 MAE 都为 15.61 W。直接法扩充无 CPU 记录的开发窗后为 14.26 W。减少测点可以增加可用历史，尚未证明多拟合一个分项能稳定降低误差。</p>
+<p><strong>调节估算</strong>　常量会把变化预测成零。gpt-oss 两次相邻升档分别漏掉 31、32 W 的非 GPU 增量，相当于相应整机差的 40.8%、42.7%。调档、停发后排空和卸载必须用各自事件检验。</p>
+<p><a href="decision.md">决策摘要</a>　·　<a href="scope/protocol.md">预登记</a>　·　<a href="README.md">数据入口</a>　·　<a href="reproducibility/review.py">独立复算程序</a></p>
+</article>
+<article><h2>1　问题、分母与证据门</h2>
+<p>N 取开机物理服务器输入，优先全路 AC。G 为实装板卡总功率，含已分配但未参与和空闲卡，物理卡、分区和汇总口不能重复计。C 只取所有实装处理器的封装域，不加核心子域。<strong>B=N−G，R=N−G−C</strong>。独立 DRAM 留在 R 内，除非明确做拆分诊断。供电转换损耗可能已包含在 R，不再除以一次效率。外部网络、独立存储、UPS 及机房制冷另计。</p>
+<p><img src="figures/01_coverage.png" alt="预登记覆盖与缺口" /></p>
+<p>冻结前已知的 Blackwell 验算目标、上游审计发现不作新盲测。将 Step3 的 67 条参考按键回连至 Step4 的 8,197 行，不重复追加。104 个需求组按硬件拆并，再与 20 个查询条件去重，形成 131 组。每组交叉三种信息模式、两个量、七种状态或动作，合计 5,502 个问题。单模式 1,834 项，剔除柜级、无卡、共域、非法配置及不适用离线待机等 186 项，保留 1,648 项。重复使用同一来源的目标只代表需求数。</p>
+<p>“线索”指原参考存在相关端点、指定同类重点机型有整机记录或已定位部分通道。变化题只需一端有线索即可计入。每个量的 824 项中，按 <a href="validation/all_targets.csv">逐项登记</a> 共 195 项有此类线索。X 的 B、R 各 6 项可作指定原报查值，分别是三个请求的末档和双端差，实际仅用到一台机器的五个不同档均值，未形成六次试验。P、K 的正式可答数均为零。X 的正式可答数也为零。</p>
+<p><a href="scope/mapping.csv">分母映射</a>　·　<a href="scope/splits_v1.csv">划分规则</a>　·　<a href="parameters/coverage.csv">覆盖统计</a>　·　<a href="validation/route_coverage.csv">全目标路线对照</a></p>
+</article>
+<article><h2>2　来源检索与上游复核</h2>
+<p>执行包 19 项通过。基线 b4a9213 的 33 个上游对象中，26 项一致。Step3 混部说明差在复现命令和本地链接。Step4 的 6 项变化与专项修订及留存的 7a64c16 回读内容吻合，本轮没有查询或写入远端分支。</p>
+<ul>
+<li>J4 由原始累计量重算 10 窗及 5 差，保留 W/通道。Kestrel 调档按 247 个唯一配对重新计算 15 组 P90。准入更新 62 项、别名等 102 项隔离复跑通过。IJAVA_0 的 20.85 W 仅为原机十分钟 CPU 记录。</li>
+<li>从 Node1、Node2、CPU3 和 Node4 分别索引 13、374、10、45 条入口。版本、论文、数据与复刻仓库合并到原实验族。共 98 条检索和追踪记录，不把搜索命中量当作新增设备量。</li>
+</ul>
+<table>
+<thead>
+<tr>
+  <th>轮次</th>
+  <th style="text-align:right">记录</th>
+  <th>实际回查内容</th>
+  <th style="text-align:right">新增合格主机 / 对照</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>整机与全卡</td>
+  <td style="text-align:right">39</td>
+  <td>双卡实验台、三路 PDU、MLPerf、ORFEO 七个主机名</td>
+  <td style="text-align:right">0 / 0</td>
+</tr>
+<tr>
+  <td>部件与配置</td>
+  <td style="text-align:right">37</td>
+  <td>双封装、供电口、温度和转速、液冷风冷训练对照、国产服务器</td>
+  <td style="text-align:right">0 / 0</td>
+</tr>
+<tr>
+  <td>同机及重复</td>
+  <td style="text-align:right">22</td>
+  <td>压缩推理十次归档、公开图示、异日、同配置与实际退出事件</td>
+  <td style="text-align:right">0 / 0</td>
+</tr>
+</tbody>
+</table>
+<h3>为什么有些数据不能用</h3>
+<p><a href="history/report.md">Kestrel 与历史日志</a> 的 1,213 个后置短窗全部和外层调用范围重叠，无法证明就绪、排空。ML.ENERGY 三类文本 694 条仅能查聚合及部分硬件代理，缺独立 N。TPB 的 185 条中，176 条总能量回退到分项相加。另 9 条与 IPMI 读数相容，减两张可见卡为 462.56–589.92 W，中位 516.46 W。多版本实装描述冲突，按通道各自截尾，不能作 B 标签。<a href="history/tpb_conditional_X.csv">逐条算式</a></p>
+<p><a href="https://github.com/mlcommons/inference_results_v6.1/blob/main/summary.csv">MLPerf v6.1 汇总</a> 492 行均未标 has_power。较早的同名索引路径未取到，另由 Lenovo 8 份 WT500 原件确认 7 个不同 AC 窗，缺全卡。ACME 两机未证校时。Utilidata 四组八卡 B200 的 171,150 行是三路 PDU，300/600/900 W 为策略值，不可当作逐卡实测。</p>
+<p><a href="evidence/search.csv">检索台账</a>　·　<a href="audit/field_readback.csv">原始字段检查</a>　·　<a href="evidence/sources.csv">来源与许可</a>　·　<a href="history/versions.csv">旧版差异</a></p>
+</article>
+<article><h2>3　基础功率如何估算</h2>
+<p><a href="parameters/base.csv">S0 裸空闲</a> 要求无常驻模型及业务，S1 待机需要预热就绪、无到达、无排队、无在途及其他业务。文献仅称 idle 时保留原称。以下为原表算术，单位 W。空白表示缺少独立封装列。只有最后一列解释的用途成立。</p>
+<table>
+<thead>
+<tr>
+  <th>参考</th>
+  <th style="text-align:right">N</th>
+  <th style="text-align:right">G 列</th>
+  <th style="text-align:right">差额</th>
+  <th style="text-align:right">再减 CPU</th>
+  <th>用途限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>N01</td>
+  <td style="text-align:right">385.60</td>
+  <td style="text-align:right">214.30</td>
+  <td style="text-align:right">171.30</td>
+  <td style="text-align:right">119.00</td>
+  <td>Perlmutter 节点 1，节点侧</td>
+</tr>
+<tr>
+  <td>N02</td>
+  <td style="text-align:right">359.73</td>
+  <td style="text-align:right">220.00</td>
+  <td style="text-align:right">139.73</td>
+  <td style="text-align:right">86.93</td>
+  <td>同研究节点 2，无联合时长</td>
+</tr>
+<tr>
+  <td>N03</td>
+  <td style="text-align:right">314.693</td>
+  <td style="text-align:right">50.255</td>
+  <td style="text-align:right">264.438</td>
+  <td style="text-align:right">217.471</td>
+  <td>vinnana 墙表与原报分项</td>
+</tr>
+<tr>
+  <td>N04</td>
+  <td style="text-align:right">648</td>
+  <td style="text-align:right">287</td>
+  <td style="text-align:right">361</td>
+  <td style="text-align:right"></td>
+  <td>跨运行分位统计，拒作差值分位</td>
+</tr>
+<tr>
+  <td>Z05</td>
+  <td style="text-align:right">2,340</td>
+  <td style="text-align:right">768</td>
+  <td style="text-align:right">1,572</td>
+  <td style="text-align:right"></td>
+  <td>DGX-2 原文单次快照</td>
+</tr>
+<tr>
+  <td>F03</td>
+  <td style="text-align:right">620</td>
+  <td style="text-align:right">约 360</td>
+  <td style="text-align:right">约 260</td>
+  <td style="text-align:right">约 225</td>
+  <td>四物理模块，非八份功率</td>
+</tr>
+<tr>
+  <td>F04</td>
+  <td style="text-align:right">250</td>
+  <td style="text-align:right">30.72</td>
+  <td style="text-align:right">219.28</td>
+  <td style="text-align:right"></td>
+  <td>仅辅助口，未覆盖整卡</td>
+</tr>
+<tr>
+  <td>F14</td>
+  <td style="text-align:right">500</td>
+  <td style="text-align:right">162</td>
+  <td style="text-align:right">338</td>
+  <td style="text-align:right"></td>
+  <td>区域分摊等效台</td>
+</tr>
+</tbody>
+</table>
+<p>N01 与 N02 在同一研究内互借，B 和 R 的绝对差分别为 31.57、32.07 W。两方向只是同一个对照。扣除独立 DRAM 后余量分别为 44.60、11.87 W。即使机型一致，也缺少精度和独立迁移依据。</p>
+<h3>增加清单字段的代价</h3>
+<p>对 67 条入口做跨来源族匹配。L1 要求卡型、可辨板型与数量，35 条字段齐备，7 条存在外族同状态同边界候选，均无合格标签。L2 再核 CPU、路数、DIMM、容量、盘和网卡，剩 6 条，均属工具。L3 再核机型、机箱、供电、冷却及策略，剩 0 条。每级可算的迁移误差均缺失，精度增益不可估。字段填报不证明实装。</p>
+<p>八卡 H100 的 N05、F01、F02 原报整机分别为 1,860、1,780、2,170 W，不能直接当作 B 或相互作同机对照。八卡 B200 的 N06 只有整机大于 2,900 W，在没有同口径 G 上界时不能推出 B 的正下界。单 L4 的 Z03 只有 iLO 口径整机 110 W，不能借作运行 B。</p>
+<p><a href="audit/idle_recheck.csv">逐页证据</a>　·　<a href="validation/inventory.csv">清单匹配</a>　·　<a href="https://journals.sagepub.com/doi/pdf/10.3233/APC200091#page=9">DGX-2 原文 §3.4</a></p>
+</article>
+<article><h2>4　配置因素与国内设备的适用边界</h2>
+<h3>主机配置可提供哪些线索</h3>
+<p>从历史 ENERGY STAR 机架主机表取 969 条 SERT 配置、341 个登记产品。按选件声明分两层，留出整个品牌，同时移除相同系列或产品号。每个产品训练权重之和为一。中位数参考按产品先聚合，其他模型为带截距最小二乘，CPU 只用路数及核心数字段。下表为先按产品再平均的 MAE，单位 W，目标是认证整机空闲输入。</p>
+<table>
+<thead>
+<tr>
+  <th>已知字段</th>
+  <th style="text-align:right">未列选件明细，240 产品</th>
+  <th style="text-align:right">按规则移除选件，101 产品</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>训练产品中位数</td>
+  <td style="text-align:right">147.2</td>
+  <td style="text-align:right">90.6</td>
+</tr>
+<tr>
+  <td>CPU</td>
+  <td style="text-align:right">108.7</td>
+  <td style="text-align:right">75.1</td>
+</tr>
+<tr>
+  <td>CPU 和内存容量</td>
+  <td style="text-align:right">100.4</td>
+  <td style="text-align:right">68.4</td>
+</tr>
+<tr>
+  <td>CPU 和 DIMM 条数</td>
+  <td style="text-align:right">101.4</td>
+  <td style="text-align:right">76.8</td>
+</tr>
+<tr>
+  <td>CPU、容量和条数</td>
+  <td style="text-align:right">99.1</td>
+  <td style="text-align:right">70.9</td>
+</tr>
+<tr>
+  <td>再加盘数、电源数和额定功率</td>
+  <td style="text-align:right">87.9</td>
+  <td style="text-align:right">74.0</td>
+</tr>
+</tbody>
+</table>
+<p>增加字段的收益随组别变化，不能稳定排序。相同登记产品、CPU 型号及其他已列计数字段下，只有 3 对容量变化，整机差为 +8.1、+29.6、+18.3 W。一对总容量相同、条数由 12 到 24，差为 0 W。条型、未列选件和策略仍可能不同。没有足够证据估计单位内存功率、同机休眠效应或装卡后的 B₀。此对照不进推理主机分母。</p>
+<h3>工具方案只能按条件列示</h3>
+<p><a href="https://info.support.huawei.com/computing/tools/ftpa/enterprise/ascend-computing">华为功耗计算工具</a> 的 19 个历史选项单列。HW01–04 的整机空闲输入随 Atlas 300I Pro 数量 1、2、4、6 变化为 310.67、386.46、538.04、689.62 W。工具差分约 75.79 W/新增卡，不能从该工具增量推出板卡实测，也不能用它扣算真实节点 B。HW06–14 未确证等同所问 910B 子型。</p>
+<p><a href="https://e.huawei.com/cn/products/computing/ascend/atlas-800i-a2">Atlas 800I A2 厂商说明</a>可核平台规格，页面未提供可回连 N、G、C 的日志。另一篇昇腾文章只读到静态页面框架。Atlas 900 A3 的 8 和 4 个计算节点方案按整柜保留，详见规模算例。共域 APU、柜级及无装卡证据的主机均不补齐分项。</p>
+<p><a href="validation/control_predictions.csv">逐产品留出</a>　·　<a href="validation/host_pairs.csv">同产品控制对照</a>　·　<a href="parameters/base_tool.csv">工具输入</a></p>
+</article>
+<article><h2>5　同一服务器的部署与调档</h2>
+<p><a href="https://arxiv.org/pdf/2609.29707v2#page=5">Blackwell 原文 v2 表 III</a> 采用双路 Xeon Platinum 8558、两张 RTX PRO 6000 Blackwell Server Edition，单卡限 600 W。Qwen3.8-27B 为 BF16、TP2，gpt-oss-20b 为 MXFP4、单卡运行，另一卡计入 G。vLLM 在线连续批处理，横轴为计划到达率。</p>
+<p><img src="figures/03_levels.png" alt="两部署的功率与余项变化" /></p>
+<table>
+<thead>
+<tr>
+  <th>部署</th>
+  <th>1、2、4、8、16 请求/秒的 B</th>
+  <th>相同档的 R</th>
+  <th style="text-align:right">B / R 极差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Qwen</td>
+  <td>590，602，606，619，601</td>
+  <td>234，245，249，262，251</td>
+  <td style="text-align:right">29 / 28 W</td>
+</tr>
+<tr>
+  <td>gpt-oss</td>
+  <td>537，538，527，558，590</td>
+  <td>226，223，232，235，266</td>
+  <td style="text-align:right">63 / 43 W</td>
+</tr>
+</tbody>
+</table>
+<p>两部署 B 的五档等权均值为 603.6、550.0 W，差 53.6 W。CPU 差 41.8 W，R 差 11.8 W。模型、精度、并行和参与卡数同时改变，无法独立归因。Qwen 的完成速率在最高两档从 1,506 降至 1,497 token/s，gpt-oss 从 1,658 增至 3,344 token/s。只有前者呈平台迹象。缺逐次积压和接纳序列，不把完成吞吐当外部到达。</p>
+<p>每档为三次各 300 秒的原报均值，十点无法虚拆成三十个独立窗口。BMC/IPMI 约 1.5 秒采样，含约 2 秒平滑和 2.3 秒时延。论文分相使用 3.3 秒校正。独立全路交流、逐次误差与其他用户影响未披露。持模参考 N09 与此同源，不能用 759.45 W 的比例估值拼接三态。</p>
+<p><a href="audit/bw_pdf_fields.csv">原表逐列核验</a>　·　<a href="reports/blackwell.md">完整专题</a>　·　<a href="parameters/bw_nonadjacent.csv">非相邻档</a></p>
+</article>
+<article><h2>6　调档的变化量与来源</h2>
+<p>所有差额按后态减前态，单位 W。若讨论从高请求档回到低请求档，削减量为调前减调后，可以把下表正向差作为端点对照。未观察实际回调过程，不知道是否存在迟滞、恢复损失或响应时限。</p>
+<table>
+<thead>
+<tr>
+  <th>部署</th>
+  <th>请求/秒</th>
+  <th style="text-align:right">ΔN</th>
+  <th style="text-align:right">ΔG</th>
+  <th style="text-align:right">ΔB</th>
+  <th style="text-align:right">ΔC</th>
+  <th style="text-align:right">ΔR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Qwen</td>
+  <td>1 → 2</td>
+  <td style="text-align:right">41</td>
+  <td style="text-align:right">29</td>
+  <td style="text-align:right">12</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">11</td>
+</tr>
+<tr>
+  <td>Qwen</td>
+  <td>2 → 4</td>
+  <td style="text-align:right">9</td>
+  <td style="text-align:right">5</td>
+  <td style="text-align:right">4</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">4</td>
+</tr>
+<tr>
+  <td>Qwen</td>
+  <td>4 → 8</td>
+  <td style="text-align:right">47</td>
+  <td style="text-align:right">34</td>
+  <td style="text-align:right">13</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">13</td>
+</tr>
+<tr>
+  <td>Qwen</td>
+  <td>8 → 16</td>
+  <td style="text-align:right">−21</td>
+  <td style="text-align:right">−3</td>
+  <td style="text-align:right">−18</td>
+  <td style="text-align:right">−7</td>
+  <td style="text-align:right">−11</td>
+</tr>
+<tr>
+  <td>gpt-oss</td>
+  <td>1 → 2</td>
+  <td style="text-align:right">65</td>
+  <td style="text-align:right">64</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">4</td>
+  <td style="text-align:right">−3</td>
+</tr>
+<tr>
+  <td>gpt-oss</td>
+  <td>2 → 4</td>
+  <td style="text-align:right">33</td>
+  <td style="text-align:right">44</td>
+  <td style="text-align:right">−11</td>
+  <td style="text-align:right">−20</td>
+  <td style="text-align:right">9</td>
+</tr>
+<tr>
+  <td>gpt-oss</td>
+  <td>4 → 8</td>
+  <td style="text-align:right">76</td>
+  <td style="text-align:right">45</td>
+  <td style="text-align:right">31</td>
+  <td style="text-align:right">28</td>
+  <td style="text-align:right">3</td>
+</tr>
+<tr>
+  <td>gpt-oss</td>
+  <td>8 → 16</td>
+  <td style="text-align:right">75</td>
+  <td style="text-align:right">43</td>
+  <td style="text-align:right">32</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">31</td>
+</tr>
+</tbody>
+</table>
+<p>B 和 R 各有 6 个正差、2 个负差。相邻差共用内部端点，不可当作独立重复。最低对最高档，Qwen 的 ΔB、ΔR 为 +11、+17 W，gpt-oss 为 +53、+40 W。Qwen 的最后一档回落，强行单调会损失方向信息。按整数四舍五入，每个 B 保守 ±1 W、R ±1.5 W，双端差分别 ±2、±3 W。gpt-oss 首档 ΔB 和两处绝对值 3 W 的 ΔR 在仅考虑舍入时已触及或跨过零。其他档未验证真实噪声界。</p>
+<h3>相同的合计变化，内部来源可以不同</h3>
+<p>gpt-oss 的最后两次调档，ΔB 只相差 1 W。第一次 28 W 来自 CPU 封装，第二次只增加 1 W。剩下的 3、31 W 可能同时受内存、I/O、散热、转换损失、后台负载或时标影响。没有独立分表就不能指定原因。相邻差相对实际 ΔN 的比例在最后两次约为 40.8% 与 42.7%，即使相对节点总功率看似不大，也足以影响调节估计。接近零的变化只报告瓦数。</p>
+<p>原文 Others 由整机扣除 GPU、CPU 与独立 DRAM 得到。重新计算 R 与 DRAM 加 Others 的差落在舍入容许范围内。Qwen 与 gpt-oss 的 R 均值为 248.2、236.4 W，减 DRAM 后为 226.6、215.4 W。R 留档均值法 MAE 为 8.70、14.80 W，扣除 DRAM 后为 8.10、14.80 W。只有这两组部署，不能据此判断内存普遍无影响。</p>
+<p><a href="evidence/bw_pairs.csv">完整配对</a>　·　<a href="validation/bw_component_metrics.csv">分项模型</a>　·　<a href="validation/bw_coupling.csv">测量耦合</a></p>
+</article>
+<article><h2>7　离线推理、前后基线与重复</h2>
+<p><a href="https://github.com/Team37-OptimusPrime/energy-partitioning-paper/tree/2e3913b7253f18a374dbe006eeaf0ff10bf96dc8">Team37 固定提交</a> 的双 Titan V 试验台包括静置、单独运行和混部。7 次记录各保留前、中、后三段。墙表来自另一客户端，公开表已最近邻合并，缺独立时钟。复算只表示合并表中的 X 代理。题录 DOI 核验异常，不据此背书。</p>
+<p><img src="figures/02_states.png" alt="双卡试验台的同次前中后基准" /></p>
+<p>在 OPT-1.3B 单跑候选段，N、G、C 为 183.00、91.27、25.38 W，B、R 为 91.73、66.35 W。未参与卡仍耗 26.08 W，漏扣将等额高估 B。按 65–140 秒分析，排除原始区间内的加载影响。分别减前段、后段、按时间插值的基线，ΔB 为 10.58、10.47、10.52 W，ΔR 为 0.98、0.59、0.75 W。R 的基线漂移约 0.39 W，不能确认不足 1 W 的变化超过仪表误差。没有可信 S0、S1，因而不标 Δ12 或 Δ02。</p>
+<p><a href="https://zenodo.org/records/21476858">压缩推理公开归档</a> 中的 200 个条件各 10 次。核目录后按字典序取首组 BoolQ 10 次原件，复核能量与时长；另取早期仓库 160 对。机架 PDU 减 GPU 0 的首组标准差 0.63 W、极差 1.92 W。两张实装卡只见一张，14B 部署版本冲突，不能把它当成 B 的重复误差。两库与归档按一族计。</p>
+<p><a href="trace/baseline.csv">同次静置对照</a>　·　<a href="trace/report.md">离线专题</a>　·　<a href="compressed/report.md">归档复核</a></p>
+</article>
+<article><h2>8　从八卡能耗表到整机平均功率</h2>
+<p><a href="https://arxiv.org/pdf/2611.22160#page=9">ORFEO 论文第 8–9 页</a> 将服务器能量取自 IPMI，GPU 来自 NVML，CPU 来自 RAPL。系统总量来自单独传感器，Other 为差额，机房列另乘 PUE，未用于本研究。20 个并发用户、每配置 15 分钟。不能把并发用户数换成每秒请求数。</p>
+<p>同一输出分母下，若 E 的单位为 Wh/千生成词元、T 为同窗生成词元/秒，则平均 W 为 3.6×E×T。先合并参与及未参与 GPU 两个组总量，不再乘卡数。缺原始起止对应，故均按条件估算。下表用未舍入中间值计算，展示到整数 W。</p>
+<table>
+<thead>
+<tr>
+  <th>模型</th>
+  <th style="text-align:right">参与 / 实装</th>
+  <th style="text-align:right">生成词元/秒</th>
+  <th style="text-align:right">B</th>
+  <th style="text-align:right">R</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>GPT-OSS-120B</td>
+  <td style="text-align:right">2 / 8</td>
+  <td style="text-align:right">1,478.31</td>
+  <td style="text-align:right">1,703</td>
+  <td style="text-align:right">1,224</td>
+</tr>
+<tr>
+  <td>同上</td>
+  <td style="text-align:right">4 / 8</td>
+  <td style="text-align:right">1,501.70</td>
+  <td style="text-align:right">1,730</td>
+  <td style="text-align:right">1,243</td>
+</tr>
+<tr>
+  <td>同上</td>
+  <td style="text-align:right">8 / 8</td>
+  <td style="text-align:right">1,491.43</td>
+  <td style="text-align:right">1,879</td>
+  <td style="text-align:right">1,396</td>
+</tr>
+<tr>
+  <td>Llama-4-Scout-17B</td>
+  <td style="text-align:right">2 / 8</td>
+  <td style="text-align:right">928.01</td>
+  <td style="text-align:right">1,637</td>
+  <td style="text-align:right">1,169</td>
+</tr>
+<tr>
+  <td>同上</td>
+  <td style="text-align:right">4 / 8</td>
+  <td style="text-align:right">1,048.44</td>
+  <td style="text-align:right">1,698</td>
+  <td style="text-align:right">1,208</td>
+</tr>
+<tr>
+  <td>同上</td>
+  <td style="text-align:right">8 / 8</td>
+  <td style="text-align:right">973.74</td>
+  <td style="text-align:right">1,893</td>
+  <td style="text-align:right">1,402</td>
+</tr>
+<tr>
+  <td>Qwen3-VL-235B-Thinking</td>
+  <td style="text-align:right">4 / 8</td>
+  <td style="text-align:right">799.73</td>
+  <td style="text-align:right">1,756</td>
+  <td style="text-align:right">1,296</td>
+</tr>
+<tr>
+  <td>同上</td>
+  <td style="text-align:right">8 / 8</td>
+  <td style="text-align:right">964.87</td>
+  <td style="text-align:right">1,876</td>
+  <td style="text-align:right">1,389</td>
+</tr>
+</tbody>
+</table>
+<h3>末位舍入能改变方向判断</h3>
+<p>按两位小数分别传播 ±0.005。对同一点共用 T，先对相减的能量列构造最坏界。没有闲卡时闲卡项为结构零。对两点变化取后态下界减前态上界，反向得上界。8 点 R 均与 Other 反折区间相交。五个相邻用卡数对照中，3 个 ΔB、1 个 ΔR 的区间严格为正。GPT-OSS 的 4→8 卡 ΔB 为 149 W，约 14–284 W，ΔR 为 153 W，约 −36 至 341 W。Llama 的 4→8 卡 ΔR 为 194 W，约 66–322 W。</p>
+<p>这些范围只反映报表精度。改变参与数也改变并行、吞吐及资源调度。不能由五对估每增加一张卡的固定影响，更不能把它们列为同部署调档。原文主机 dgx005 与下页遥测同名，论文试验时段没有逐条回连。</p>
+<p><a href="orfeo/windows.csv">逐列折算与界限</a>　·　<a href="orfeo/pairs.csv">五对变化</a></p>
+</article>
+<article><h2>9　同一主机按时间重建 N、G 与 C</h2>
+<p>按 <a href="https://zenodo.org/records/19468082">公开数据索引</a> 抽取 2026 年 3 月 2 日 UTC。读完当日 <a href="https://zenodo.org/records/19454147">IPMI 传感器</a>、<a href="https://zenodo.org/records/19453924">独立电源表</a> 与 <a href="https://zenodo.org/records/19455902">逐卡记录</a>，<a href="https://zenodo.org/records/19458325">封装功率</a> 取每三小时首 15 分钟的相交列块。三台 H100 各见 8 个索引，四台 V100 各见 2 个索引。后者比论文附录的三台多一个，保留主机名，不强配机箱。API 表缺机器连接键，不能给这一日打推理或待机标签。</p>
+<h3>对齐与覆盖</h3>
+<p>按完整域名和时间排序，逐帧核实唯一卡号及读数数量。主分析 N 取 System_Board_Pwr_Consumption。C 取封装 0 与 1，汇总行仅验算。将每路相邻有效读数间隔不超过 2 秒的区间求交，在联合折点分段线性积分，除有效秒数。无括号支撑部分剔除；功率列按采样时刻解释是分析假设。原时间戳保留 UTC，不假设采集延迟已知。</p>
+<table>
+<thead>
+<tr>
+  <th>单日网格</th>
+  <th style="text-align:right">适用格</th>
+  <th style="text-align:right">达 95%</th>
+  <th style="text-align:right">连续 100%</th>
+  <th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>N∩G，60 s</td>
+  <td style="text-align:right">10,080</td>
+  <td style="text-align:right">9,858</td>
+  <td style="text-align:right">9,780</td>
+  <td>全天 B</td>
+</tr>
+<tr>
+  <td>N∩G∩C，60 s</td>
+  <td style="text-align:right">840</td>
+  <td style="text-align:right">822</td>
+  <td style="text-align:right">815</td>
+  <td>同窗 B 与 R</td>
+</tr>
+<tr>
+  <td>N∩G，900 s</td>
+  <td style="text-align:right">672</td>
+  <td style="text-align:right">658</td>
+  <td style="text-align:right">617</td>
+  <td>15 分钟时间尺度</td>
+</tr>
+<tr>
+  <td>N∩G∩C，900 s</td>
+  <td style="text-align:right">56</td>
+  <td style="text-align:right">55</td>
+  <td style="text-align:right">48</td>
+  <td>三路 15 分钟</td>
+</tr>
+</tbody>
+</table>
+<p>分钟 90%、99% 门下分别保留 NG 10,030、9,786 窗，NGC 838、820 窗。三路计划内 97.86% 过门，占全天分钟格 8.15%。不同尺度共享记录，不能相加。先按 N∩G∩C 重算 B，未把更长区间均值与短窗 CPU 相减。</p>
+<p>dgx005 首 900 秒三路有效 899.78 秒，N、G、C 分别 2,450.22、951.19、456.35 W，B、R 分别 1,499.03、1,042.69 W。GPU 最大利用率为零仍缺少服务就绪、队列、在途和背景证据。dgx003 同时段只有 812.09 秒有效，不进 95% 主表。每秒原始差保留 152 个负 B 和 1 个负 R，达门分钟未见负值。</p>
+<p><a href="orfeo/intervals.csv">共同区间</a>　·　<a href="orfeo/channels.csv">原始列与周期</a>　·　<a href="orfeo/negatives.csv">负差</a>　·　<a href="orfeo/summary.csv">逐机结果</a></p>
+</article>
+<article><h2>10　波动、仪表误差及热滞后</h2>
+<p><img src="figures/04_variation.png" alt="时间聚合与档间变化分列" /></p>
+<h3>读数误差和不同计量口</h3>
+<p>原始主板表的典型采样间隔约 1 秒，GPU 为 1 或 2 秒。内部实际刷新和时间偏移未披露。用正负一个观测周期移位，95% 共同分钟的最大 B、R 改变量分别达 153.40、29.60 W；两端各去 5 秒后最大改变 131.81、70.62 W。极值对过渡片段敏感，不把它们当成设备准确度或其他平台的噪声。</p>
+<p>Zenodo 明确 psu_id=0 是整机汇总，因此不与分路 1、2 相加。H100 三台缺这张表的同名记录。对四组 V100 分别以此替换主板列，在相同有效时间上 B 平均上移 12.93、15.09、3.77、17.56 W。测点选择足以改变小差判断。未核实为外部全路 AC。</p>
+<p>R 与 G、C 共用减项。若误差向量协方差阵为 Σ，R 的误差方差由向量 (1,−1,−1) 左右乘 Σ 得到。缺标定协方差时不假定独立。按观测最小显示间隔构造方向相反的半步长扰动。dgx005 的 R 与 G 分钟相关从 −0.757 可变为 +0.635，R 与 C 从 −0.931 可变为 +0.693。98 W 是该机观察到的主板跳步，不能据此声称仪表精度为 ±49 W。</p>
+<h3>散热解释的限制</h3>
+<p>对一分钟一阶差分在前半日按绝对相关选 0–10 分钟滞后，再在后半日验证。三台 H100 上，G 领先风扇均速的选择为 0、0、4 分钟，留出相关仅 0.052、0.016、−0.007。没有稳定的滞后换算关系。RPM 没有折成瓦。</p>
+<p><a href="orfeo/substitute.csv">计量替换</a>　·　<a href="orfeo/sensitivity.csv">移位与截尾</a>　·　<a href="orfeo/perturb.csv">扰动</a>　·　<a href="orfeo/lag.csv">滞后筛选</a></p>
+</article>
+<article><h2>11　重复能否分辨实际变化</h2>
+<p><img src="figures/07_repeats.png" alt="同档重复及时间误差门" /></p>
+<p>J3 桌面实测重新积分墙表 OCR、GPU 与软件封装代理。以预热后静置作局部对照，分别对 180 个短任务和 6 个共用基线审核，95% 门下保留 154 个任务、5 个基线及 132 对。两端同过 90%、99% 的分别为 138、90 对。再要求距基线不超过 300 秒时，三档门为 52、50、33 对。95% 的 132 对中位 ΔB 为 16.25 W，ΔR 代理为 8.88 W。不能等同服务器 S1→S2。</p>
+<p>同提示、模型和延时共同支持的 75 对共用 4 个基线，25 对的 |ΔB| 和 36 对的 |ΔR 代理| 无法越过重复极差与时间扰动跨度中的较大者。另有 93 对在 ±1 秒都满足 95%，其中 2 对 B 和 8 对 R 代理的方向不稳。越过经验波动也未证明仪表误差已排除。</p>
+<p>S08 的 1,702 秒里有 1,699 秒可用，15 秒负差。KIT 原文 13 幅图中 11 幅可从矢量线复算，分别求两列 85% 分位再相减，比直接求差的 85% 分位低 4.46–244.22 W。该图形对照说明统计量不可交换，不能还原原始实测曲线或给 N04 校准。</p>
+<p><a href="cooling/report.md">Cooling Matters</a> 同任务两台训练服务器 8 对，风冷减液冷的平均 ΔN 980.375 W，ΔG 148.375 W，ΔB 832 W。其中一项 ΔB 为 −30 W。处理器与散热同时改变，没有封装分表，不作风扇或液冷节能系数。存储、网卡、主机互连和 PSU 转换损失均未取得独立同窗功率。</p>
+<p><a href="extra/report.md">桌面与 HPC 复核</a>　·　<a href="trace/kit_vectors.csv">分位反例</a>　·　<a href="https://arxiv.org/abs/2507.16781">训练数据原文</a></p>
+</article>
+<article><h2>12　同一批样本上怎样比较两条路线</h2>
+<p>每部署每次留一整档，其余四档训练。调档时同时留相邻两端，训练仅三档，再分别预测后作差。边缘外推和档间内插逐条标记。模型只用部署与计划到达率。CPU 不使用实测或预测 GPU，吞吐和同窗温度仅用于诊断。十个原报均值跨折复用，主试验只有一台主机。108 条核心预测来自六种方法和 18 个留出任务。</p>
+<p><img src="figures/05_routes.png" alt="两路留档及留相邻端点误差" /></p>
+<table>
+<thead>
+<tr>
+  <th>预测方法</th>
+  <th style="text-align:right">运行 Qwen</th>
+  <th style="text-align:right">运行 gpt-oss</th>
+  <th style="text-align:right">调档 Qwen</th>
+  <th style="text-align:right">调档 gpt-oss</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>直接均值 / 两项均值</td>
+  <td style="text-align:right">8.90</td>
+  <td style="text-align:right">24.00</td>
+  <td style="text-align:right">11.75</td>
+  <td style="text-align:right">18.75</td>
+</tr>
+<tr>
+  <td>直接对数 / 两项对数</td>
+  <td style="text-align:right">12.64</td>
+  <td style="text-align:right">20.74</td>
+  <td style="text-align:right">12.95</td>
+  <td style="text-align:right">26.78</td>
+</tr>
+<tr>
+  <td>CPU 对数，R 均值</td>
+  <td style="text-align:right">10.79</td>
+  <td style="text-align:right">18.79</td>
+  <td style="text-align:right">13.44</td>
+  <td style="text-align:right">23.93</td>
+</tr>
+<tr>
+  <td>CPU 均值，R 对数</td>
+  <td style="text-align:right">11.33</td>
+  <td style="text-align:right">18.83</td>
+  <td style="text-align:right">11.80</td>
+  <td style="text-align:right">21.10</td>
+</tr>
+<tr>
+  <td>直接原尺度线性</td>
+  <td style="text-align:right">18.05</td>
+  <td style="text-align:right">10.34</td>
+  <td style="text-align:right">20.92</td>
+  <td style="text-align:right">24.96</td>
+</tr>
+</tbody>
+</table>
+<p>表为 MAE，单位 W。均值、同设计、同权重的线性估计对 C+R 可加，恒等只检验程序。中位数无此性质，直接与拆分运行 MAE 为 15.50、15.60 W。均值法的 10 档 MSE 为 91.9375+249.375+118.5625=459.875 W²，末项为两倍平均误差乘积，5 档异号仍不能抵消整体正交叉项。</p>
+<p>直接线性在 gpt-oss 上改善运行估计，却在 Qwen 及调档上变差。两种混合结构合计运行 MAE 14.79、15.08 W，调档 18.69、16.45 W。只有五档，不能再选择平台断点后声称独立增益。没有同机正式 S0、S1 基准，基准加增量仅作核算测试。</p>
+<p><a href="validation/bw_splits.csv">训练和测试键</a>　·　<a href="validation/bw_common_errors.csv">逐条绝差</a>　·　<a href="validation/bw_cancellation.csv">抵消项</a></p>
+</article>
+<article><h2>13　标定成本和全部可用数据</h2>
+<h3>先辨别部署，再判断要采多久</h3>
+<p>双卡两部署各用独立的 1 请求/秒均值标定，预测各自其余四档，MAE 为 17.00、21.25 W，合计 19.125 W、最大 53 W。保持两条低档均值的总预算，改用单个主机常量，合计 MAE 为 33.50 W、最大 55.5 W。借另一部署全档均值的 MAE 为 53.60 W。原表没有会话时间顺序，不能代表冷启动、重启后或异日可达精度。</p>
+<p>ORFEO 按 UTC 正午切分。对每台机器取最早 1、3、5 个达门开发窗及全部早窗，固定同一批后半日记录。主指标先在每机算 MAE 再等权平均。下表均为中位数路线，单位 W。</p>
+<table>
+<thead>
+<tr>
+  <th>掩码与窗口</th>
+  <th style="text-align:right">测试数</th>
+  <th style="text-align:right">首窗</th>
+  <th style="text-align:right">前三窗</th>
+  <th style="text-align:right">前五窗</th>
+  <th style="text-align:right">全部早窗</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>NG 分钟，直接</td>
+  <td style="text-align:right">4,976</td>
+  <td style="text-align:right">46.71</td>
+  <td style="text-align:right">62.16</td>
+  <td style="text-align:right">61.18</td>
+  <td style="text-align:right">19.50</td>
+</tr>
+<tr>
+  <td>NG 15 分钟，直接</td>
+  <td style="text-align:right">333</td>
+  <td style="text-align:right">18.75</td>
+  <td style="text-align:right">19.15</td>
+  <td style="text-align:right">18.66</td>
+  <td style="text-align:right">16.63</td>
+</tr>
+<tr>
+  <td>NGC 分钟，直接</td>
+  <td style="text-align:right">416</td>
+  <td style="text-align:right">38.87</td>
+  <td style="text-align:right">17.19</td>
+  <td style="text-align:right">16.52</td>
+  <td style="text-align:right">17.20</td>
+</tr>
+<tr>
+  <td>NGC 分钟，分项</td>
+  <td style="text-align:right">416</td>
+  <td style="text-align:right">38.87</td>
+  <td style="text-align:right">17.02</td>
+  <td style="text-align:right">16.53</td>
+  <td style="text-align:right">16.29</td>
+</tr>
+<tr>
+  <td>NGC 15 分钟，直接</td>
+  <td style="text-align:right">28</td>
+  <td style="text-align:right">13.81</td>
+  <td style="text-align:right">14.48</td>
+  <td style="text-align:right">缺窗</td>
+  <td style="text-align:right">13.83</td>
+</tr>
+<tr>
+  <td>NGC 15 分钟，分项</td>
+  <td style="text-align:right">28</td>
+  <td style="text-align:right">13.81</td>
+  <td style="text-align:right">13.83</td>
+  <td style="text-align:right">缺窗</td>
+  <td style="text-align:right">13.01</td>
+</tr>
+</tbody>
+</table>
+<p>NG 分钟前三个预算七台累计有效约 416、1,250、2,084 秒，NGC 为 415、1,255、2,095 秒。凑齐五个合格分钟可跨 300–10,200 秒。三路 15 分钟每机开发最多四窗，五窗不估。去除和最早五窗共用 15 分钟父段后另测 9,759 个 NG 分钟，前三种预算 MAE 为 44.01、59.47、58.62 W，样本数量增加没有保证改善。</p>
+<h3>直接法可多用哪些数据</h3>
+<p>以同 416 个三路分钟为目标，406 个三路早窗的两种均值法均为 15.61 W。直接法用全部 4,882 个两路早窗后为 14.26 W，中位数为 15.82 W。增加的是历史观测。分项中位数同支持改善 0.91 W，但只在 173 个窗更优，优势集中于 dgx003。未见足够独立组，不作显著性推断。留出同卡型另一主机的 NG 中位数为 23.73 W，仍混合任务和策略。</p>
+<p><a href="orfeo/drift.md">跨时段分析</a>　·　<a href="orfeo/drift_predictions.csv">折与预算</a>　·　<a href="orfeo/drift_support_effect.csv">训练覆盖的作用</a></p>
+</article>
+<article><h2>14　如何判断误差可否接受</h2>
+<h3>运行、调档和事件分别决策</h3>
+<table>
+<thead>
+<tr>
+  <th>均值法</th>
+  <th style="text-align:right">偏差 W</th>
+  <th style="text-align:right">MAE W</th>
+  <th style="text-align:right">P90 W</th>
+  <th style="text-align:right">最大 W</th>
+  <th>超过 5 / 10 / 20 / 50 W</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>双卡留一档</td>
+  <td style="text-align:right">0.00</td>
+  <td style="text-align:right">16.45</td>
+  <td style="text-align:right">30.88</td>
+  <td style="text-align:right">50</td>
+  <td>70% / 60% / 20% / 0%</td>
+</tr>
+<tr>
+  <td>双卡留相邻两档</td>
+  <td style="text-align:right">−8.00</td>
+  <td style="text-align:right">15.25</td>
+  <td style="text-align:right">31.30</td>
+  <td style="text-align:right">32</td>
+  <td>75% / 75% / 25% / 0%</td>
+</tr>
+</tbody>
+</table>
+<p>偏差为预测减观测。按唯一配对统计，P90 用排序位置 0.9×(n−1) 线性插值。阈值仅作工程示例。一次留出 1、2 或其他端点时，整机条件误差按同一端点实测 G 加回，与 B 误差完全相同。全套训练和测试仅限该受控比较，旧的公开结果已见。</p>
+<p>ORFEO 的 4,976 窗直接中位数，按窗 MAE 19.18 W、有效时间加权 19.14 W、主机等权 19.50 W，按窗偏差 −9.40 W，P90 为 50.44 W。超过示例四档阈值的分别有 2,785、2,406、1,430、506 窗。最大误差 1,296.79 W 出现在 dgx004 当日 21:45 UTC。该分钟 B 为 2,795.24 W，同起点 15 分钟为 1,751.18 W。保留异常，无法判定真实事件或时钟差的贡献。原始 GPU 读数全零利用率子集的 B 极差仍可达 223.13 W。</p>
+<h3>评估缺口</h3>
+<ul>
+<li><strong>P</strong>　两路各 824 项 B 均无正式命中。未知项目需取得相同边界、不同物理机和独立来源验证后再选参数。不能按同卡名回退。</li>
+<li><strong>K</strong>　两路各 824 项 B 同样未通过。优先同机同部署实测 B，标定后按时间、重启、日期和机器保留测试。只有 N、G 时先支持直接路线，增加 C 用于解释变化及确需跨状态分解的情形。</li>
+<li><strong>X</strong>　每路可回查 6 项原报 B，余 818 项没有精确命中。训练对照、未知负荷、桌面、机架和不全卡记录单列，不能扩充分母或合并宣称提升。</li>
+<li><strong>排空与卸载</strong>　没有合格实际动作，平均误差、P90、耗时及过渡电量留空。零到达不代表排空，排空后保持就绪也不等于卸载。没有服务质量实测，不承诺削减。</li>
+</ul>
+<p><a href="validation/bw_metrics.csv">阈值与尾部</a>　·　<a href="orfeo/drift_metrics.csv">跨时段指标</a>　·　<a href="validation/bw_refusals.csv">拒用清单</a></p>
+</article>
+<article><h2>14.1　高档外推的风险</h2>
+<p><img src="figures/08_scatter.png" alt="原报差额和留档预测散点" /></p>
+<p>直接线性法在表列三种直接法中，十条留出记录的平均绝对误差最低，但不能据此统一选线性。Qwen 的 16 请求/秒档位留出时，模型只能见到前四档。线性外推得到 649.52 W，原报为 601 W，高估 48.52 W。同一部署的 8 请求/秒档位为 619 W，最高请求档的非 GPU 功率已回落。若给所有节点都套用同一条上升直线，单一端点可能主导同向偏差。</p>
+<table>
+<thead>
+<tr>
+  <th>方法</th>
+  <th style="text-align:right">运行 MAE</th>
+  <th style="text-align:right">运行 P90</th>
+  <th style="text-align:right">运行最大</th>
+  <th style="text-align:right">调档 MAE</th>
+  <th style="text-align:right">调档 P90</th>
+  <th style="text-align:right">调档最大</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>均值</td>
+  <td style="text-align:right">16.45</td>
+  <td style="text-align:right">30.88</td>
+  <td style="text-align:right">50.00</td>
+  <td style="text-align:right">15.25</td>
+  <td style="text-align:right">31.30</td>
+  <td style="text-align:right">32.00</td>
+</tr>
+<tr>
+  <td>对数</td>
+  <td style="text-align:right">16.69</td>
+  <td style="text-align:right">31.15</td>
+  <td style="text-align:right">37.00</td>
+  <td style="text-align:right">19.87</td>
+  <td style="text-align:right">32.45</td>
+  <td style="text-align:right">37.00</td>
+</tr>
+<tr>
+  <td>原尺度线性</td>
+  <td style="text-align:right">14.19</td>
+  <td style="text-align:right">21.85</td>
+  <td style="text-align:right">48.52</td>
+  <td style="text-align:right">22.94</td>
+  <td style="text-align:right">58.14</td>
+  <td style="text-align:right">61.14</td>
+</tr>
+</tbody>
+</table>
+<p>运行模型按折内档位拟合并只对未见档评分。图左有 40 个折内点，因为每档在其余四折里反复参与拟合。图右每档只出现一次。没有将两者混合计分。单位均为 W/台，点的颜色区分部署。</p>
+<p>若应用更关注调档大误差，应先采集吞吐平台前后的往返响应，在独立测试里按指定瓦数容差复核。当前只可比较原报端点，不能按样本内最优误差签发调节能力。</p>
+<p><a href="validation/bw_development.csv">折内原值</a>　·　<a href="validation/bw_predictions.csv">留出预测</a>　·　<a href="figures/08_scatter.csv">散点底表</a></p>
+</article>
+<article><h2>15　从任务功率换算到整机和集群</h2>
+<p>已知目标态时只走 <strong>Gₜ+Bₜ</strong> 或 <strong>Gₜ+Cₜ+Rₜ</strong>。若同基准 b 有独立数据，可走 <strong>Nᵦ+(Gₜ−Gᵦ)+ΔB</strong> 或 <strong>Bᵦ+Gₜ+ΔC+ΔR</strong>。ΔB 与 ΔC+ΔR 互斥。整机基准已含基准态 CPU 和全部 GPU。预测只有 k 时必须提供同定义、同边界的绝对参考功率；参与组功率还需补同态未参与卡。</p>
+<p><img src="figures/06_scale.png" alt="集群偏差和端点情景" /></p>
+<p>假设同向偏 10 W，100 台为 1 kW、8.76 MWh/年，1,000 台为 10 kW、87.6 MWh/年。调节前后偏差相同则削减误差为零；若前 +10、后 −10 W，千台偏 20 kW。共享误差不按台数平方根缩小。将 31 W 的端点差按 100、1,000 台放大为 3.1、31 kW，假定持续 15 分钟对应 0.775、7.75 kWh，不含过渡过程。</p>
+<p>示意 1,000 台中两组额定数量 600 和 400 台，各开 450 和 200 台，分别取单机 gpt-oss 和 Qwen 的 8 请求/秒原报。开机部分 N、G、B 为 712.50、337.60、374.90 kW，持续 8 小时对应 5.70、2.7008、2.9992 MWh。关机部分另计。若 100 个节点每台共享基载设为 500 W，即便每台部署四个实例，基载仍是 50 kW，并跑动态量未知。</p>
+<p>两柜 A3 的整柜工具值只能二选一。每柜 8 节点口径为 34,748.27 W，每柜 4 节点口径为 18,171.62 W。两柜总计分别为 69.50、36.34 kW。未知机柜构成不取平均。</p>
+<p><a href="results/scale.csv">集群算例</a>　·　<a href="results/mixed.csv">部分开机</a>　·　<a href="results/field_dictionary.csv">接口字典</a></p>
+</article>
+<article><h2>16　交接、补测与验收意见</h2>
+<h3>本轮建议</h3>
+<p>建议保留测量定义、预登记、逐源版本、共同时间积分、唯一配对误差和准入程序。Blackwell 只作原报档位诊断，ORFEO 分为论文条件反折和另一时段的原始遥测，机柜及规模只作明确情景。暂缓冻结通用 B、R 常量、跨机回归系数和调节时限。是否冻结由研究负责人决定。</p>
+<p><a href="results/step6_interface.csv">交接表</a> 含 18,329 行，分别记录参考、条件窗、端点、缺证、代理和需求。字段字典说明 67 列。以原始键和依赖回连，互斥组不得求和。所有正式可接入与独立整机验证资格均关闭。已复查 GPU 稳态绝对 W 与相对 k 的冻结契约。未同时取得未重叠事前输入、同窗实装全卡和独立整机观测，不运行端到端试验。若使用预测 G 倒算 R 将引入 −eG；整机直接合成时 eN=eG+eB，分项法 eB=eC+eR。只在<a href="validation/gpu_error.csv">误差传播表</a>列假设偏差。</p>
+<h3>如果只能补一次</h3>
+<p>优先同一台双路 EPYC 9554、四卡 H100，校时前后保留时钟差。先做预试定低中高档，按三轮平衡顺序重复。每块测 E0 裸空闲、E1 预热待机、E2–E4 中指定运行档、E5 停发排空后待机、E6 卸载恢复。45×300 秒稳定段共 3 小时 45 分钟。另计预热、冷却、排空、异常重试和连续低中高中低、逆序往返。保留发送、接纳、完成、失败、队列、在途、延迟和恢复时间。</p>
+<p>最低测点为全路 AC 与全部实装 GPU。补两路封装才能检验 R。独立 DRAM、进风温度、转速及功率、PSU 分路、网卡和存储能帮助解释差额。E7 改参与卡数时追踪 TP、线程和 NUMA。E8 单独测并跑。随后需同机异日和第二台同型机独立留出。一台的结果只能减少本机不确定性。</p>
+<h3>验收</h3>
+<p>20 个需求案例返回 21 条记录，包含 3 个原报端点、1 个双方案柜级查询、14 个缺证、1 个不适用和 1 个非法输入。42 项指定合成测试和 110 项核算扩展、32 项查询边界检查及附加独立测试通过。缓存重放两次，258 份确定性输出一致。独立程序重新计算 180 条主要及补充留出预测和 10,752 个遥测时间格。未重训 GPU，未启动硬件、推送或进入下一阶段。</p>
+<p><a href="measurement_plan/README.md">补测手册</a>　·　<a href="results/planning_answers.csv">规划答复</a>　·　<a href="reproducibility/determinism.json">重放回执</a>　·　<a href="README.md">验收入口</a></p>
+</article></body></html>

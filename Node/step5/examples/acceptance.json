@@ -1,0 +1,801 @@
+{
+  "scope": "全部为合成场景。除用例另有说明，核算所需身份、计量范围、时间与状态均已核实。未列出的输出不作断言。null 表示无合格数值。",
+  "cases": [
+    {
+      "case_id": "T01",
+      "test": "核对全卡与CPU",
+      "inputs": {
+        "N_W": 1600,
+        "gpu_W": [
+          250,
+          250,
+          50,
+          50
+        ],
+        "gpu_installed": 4,
+        "gpu_active": 2,
+        "cpu_W": [
+          110,
+          90
+        ],
+        "sockets": 2,
+        "DRAM_separate_W": 80
+      },
+      "expected": {
+        "G_W": 600,
+        "C_W": 200,
+        "B_W": 1000,
+        "R_W": 800,
+        "R_without_DRAM_W": 720
+      }
+    },
+    {
+      "case_id": "T02",
+      "test": "CPU 缺测仍可计算 B",
+      "inputs": {
+        "N_W": 1600,
+        "gpu_W": [
+          250,
+          250,
+          50,
+          50
+        ],
+        "gpu_installed": 4,
+        "gpu_active": 2,
+        "cpu_W": null,
+        "sockets": 2,
+        "DRAM_separate_W": 80
+      },
+      "expected": {
+        "B_W": 1000,
+        "R_W": null
+      }
+    },
+    {
+      "case_id": "T03",
+      "test": "漏掉未参与卡",
+      "inputs": {
+        "N_W": 1600,
+        "gpu_W": [
+          250,
+          250
+        ],
+        "gpu_installed": 4,
+        "gpu_active": 2,
+        "cpu_W": [
+          110,
+          90
+        ],
+        "sockets": 2,
+        "DRAM_separate_W": 80
+      },
+      "expected": {
+        "B_W": null,
+        "R_W": null,
+        "reason": "全卡覆盖不足"
+      }
+    },
+    {
+      "case_id": "T04",
+      "test": "重复物理 GPU",
+      "inputs": {
+        "N_W": 1600,
+        "gpu_W": [
+          250,
+          250,
+          50,
+          50
+        ],
+        "gpu_installed": 4,
+        "gpu_active": 2,
+        "cpu_W": [
+          110,
+          90
+        ],
+        "sockets": 2,
+        "DRAM_separate_W": 80,
+        "physical_gpu_ids": [
+          "a",
+          "b",
+          "c",
+          "c"
+        ]
+      },
+      "expected": {
+        "B_W": null,
+        "R_W": null
+      }
+    },
+    {
+      "case_id": "T05",
+      "test": "CPU 名称不同但拓扑指向同一路",
+      "inputs": {
+        "N_W": 1600,
+        "gpu_W": [
+          250,
+          250,
+          50,
+          50
+        ],
+        "gpu_installed": 4,
+        "gpu_active": 2,
+        "cpu_W": [
+          110,
+          90
+        ],
+        "sockets": 2,
+        "DRAM_separate_W": 80,
+        "physical_cpu_ids": [
+          1,
+          1
+        ],
+        "names": [
+          "socket1",
+          "socket-1"
+        ]
+      },
+      "expected": {
+        "B_W": 1000,
+        "R_W": null
+      }
+    },
+    {
+      "case_id": "T06",
+      "test": "J4 单通道不得升级",
+      "inputs": {
+        "N_W": 1600,
+        "gpu_W": [
+          250,
+          250,
+          50,
+          50
+        ],
+        "gpu_installed": 4,
+        "gpu_active": 2,
+        "cpu_W": [
+          50
+        ],
+        "sockets": null,
+        "DRAM_separate_W": 80,
+        "scope": "one_channel"
+      },
+      "expected": {
+        "B_W": 1000,
+        "R_W": null
+      }
+    },
+    {
+      "case_id": "T07",
+      "test": "DRAM 读数与CPU包域重叠",
+      "inputs": {
+        "N_W": 1600,
+        "gpu_W": [
+          250,
+          250,
+          50,
+          50
+        ],
+        "gpu_installed": 4,
+        "gpu_active": 2,
+        "cpu_W": [
+          110,
+          90
+        ],
+        "sockets": 2,
+        "DRAM_separate_W": null,
+        "DRAM_in_CPU_W": 80
+      },
+      "expected": {
+        "R_W": 800,
+        "subtract_DRAM_again": false
+      }
+    },
+    {
+      "case_id": "T08",
+      "test": "仅 DC 不能授权 AC",
+      "inputs": {
+        "N_W": 1600,
+        "gpu_W": [
+          250,
+          250,
+          50,
+          50
+        ],
+        "gpu_installed": 4,
+        "gpu_active": 2,
+        "cpu_W": [
+          110,
+          90
+        ],
+        "sockets": 2,
+        "DRAM_separate_W": 80,
+        "measured": "DC",
+        "requested": "AC"
+      },
+      "expected": {
+        "qualified_for_AC": false
+      }
+    },
+    {
+      "case_id": "T09",
+      "test": "供电路缺失",
+      "inputs": {
+        "N_W": 1600,
+        "gpu_W": [
+          250,
+          250,
+          50,
+          50
+        ],
+        "gpu_installed": 4,
+        "gpu_active": 2,
+        "cpu_W": [
+          110,
+          90
+        ],
+        "sockets": 2,
+        "DRAM_separate_W": 80,
+        "feeds_installed": 2,
+        "feeds_measured": 1,
+        "other_feed_live": true
+      },
+      "expected": {
+        "B_W": null,
+        "R_W": null
+      }
+    },
+    {
+      "case_id": "T10",
+      "test": "不同主机的 B 与 C 禁止拼接",
+      "inputs": {
+        "N_W": 1600,
+        "gpu_W": [
+          250,
+          250,
+          50,
+          50
+        ],
+        "gpu_installed": 4,
+        "gpu_active": 2,
+        "cpu_W": [
+          110,
+          90
+        ],
+        "sockets": 2,
+        "DRAM_separate_W": 80,
+        "N_host": 1,
+        "G_host": 1,
+        "C_host": 2
+      },
+      "expected": {
+        "B_W": 1000,
+        "R_W": null
+      }
+    },
+    {
+      "case_id": "T11",
+      "test": "负差留档",
+      "inputs": {
+        "N_W": 590,
+        "G_W": 600
+      },
+      "expected": {
+        "B_raw_W": -10,
+        "flag_negative": true,
+        "approved": false
+      }
+    },
+    {
+      "case_id": "T12",
+      "test": "分位数不可直接作差",
+      "inputs": {
+        "N_W": [
+          300,
+          400,
+          500
+        ],
+        "G_W": [
+          50,
+          300,
+          200
+        ],
+        "q": 0.9,
+        "method": "linear"
+      },
+      "expected": {
+        "B_W": [
+          250,
+          100,
+          300
+        ],
+        "B_p90_W": 290
+      }
+    },
+    {
+      "case_id": "T13",
+      "test": "共同时间掩码",
+      "inputs": {
+        "seconds": [
+          10,
+          20,
+          30
+        ],
+        "N_W": [
+          100,
+          200,
+          300
+        ],
+        "G_W": [
+          50,
+          90,
+          130
+        ],
+        "C_W": [
+          20,
+          null,
+          40
+        ],
+        "scope": "核算演示，未设覆盖阈值"
+      },
+      "expected": {
+        "valid_NG_s": 60,
+        "valid_NGC_s": 40,
+        "B_NG_W": 130,
+        "B_NGC_W": 140,
+        "R_NGC_W": 105
+      }
+    },
+    {
+      "case_id": "T14",
+      "test": "对齐覆盖不足",
+      "inputs": {
+        "window_s": 100,
+        "valid_NGC_s": 94,
+        "min_coverage": 0.95
+      },
+      "expected": {
+        "pass_NGC": false
+      }
+    },
+    {
+      "case_id": "T15",
+      "test": "累计能量回退且无法恢复",
+      "inputs": {
+        "counter_J": [
+          100,
+          180,
+          5
+        ],
+        "status": "reset_unknown"
+      },
+      "expected": {
+        "integrate_across_reset": false
+      }
+    },
+    {
+      "case_id": "T16",
+      "test": "基准路径一致",
+      "inputs": {
+        "Nb": 900,
+        "Gb": 200,
+        "Cb": 180,
+        "Gt": 800,
+        "dC": 30,
+        "dR": 20
+      },
+      "expected": {
+        "Bb": 700,
+        "Rb": 520,
+        "Ct": 210,
+        "Rt": 540,
+        "Bt": 750,
+        "Nt": 1550
+      }
+    },
+    {
+      "case_id": "T17",
+      "test": "整机基准缺卡基准",
+      "inputs": {
+        "Nb": 900,
+        "Gb": null,
+        "Gt": 800,
+        "dB": 50
+      },
+      "expected": {
+        "Nt": null
+      }
+    },
+    {
+      "case_id": "T18",
+      "test": "GPU 只有相对值",
+      "inputs": {
+        "ratio": 0.8,
+        "reference_W": null,
+        "Bt": 750
+      },
+      "expected": {
+        "Gt": null,
+        "Nt": null
+      }
+    },
+    {
+      "case_id": "T19",
+      "test": "GPU 绝对值覆盖全组",
+      "inputs": {
+        "G_all_W": 800,
+        "installed": 4,
+        "Bt": 750
+      },
+      "expected": {
+        "Nt": 1550
+      }
+    },
+    {
+      "case_id": "T20",
+      "test": "只预测参与卡组",
+      "inputs": {
+        "G_active_group_W": 500,
+        "inactive_W": [
+          50,
+          50
+        ],
+        "Bt": 1000
+      },
+      "expected": {
+        "Gt": 600,
+        "Nt": 1600
+      }
+    },
+    {
+      "case_id": "T21",
+      "test": "削减与有符号变化",
+      "inputs": {
+        "before": 610,
+        "after": 570
+      },
+      "expected": {
+        "delta": -40,
+        "cut": 40
+      }
+    },
+    {
+      "case_id": "T22",
+      "test": "短窗不等于就绪",
+      "inputs": {
+        "arrivals": 0,
+        "waiting": 0,
+        "inflight": null,
+        "ready": null,
+        "overlaps_call": true
+      },
+      "expected": {
+        "S1_confirmed": false
+      }
+    },
+    {
+      "case_id": "T23",
+      "test": "端点差不证明响应时限",
+      "inputs": {
+        "start_mean": 900,
+        "end_mean": 810,
+        "event_log": false
+      },
+      "expected": {
+        "endpoint_cut_W": 90,
+        "guaranteed_cut_W": null
+      }
+    },
+    {
+      "case_id": "T24",
+      "test": "调档误差按配对分位数",
+      "inputs": {
+        "pair_id": [
+          "a",
+          "a",
+          "b",
+          "b",
+          "c",
+          "c"
+        ],
+        "abs_error_W": [
+          0,
+          0,
+          10,
+          10,
+          20,
+          20
+        ],
+        "percentile": 90
+      },
+      "expected": {
+        "pairs": 3,
+        "P90_W": 18
+      }
+    },
+    {
+      "case_id": "T25",
+      "test": "两对误差相同仍计两对",
+      "inputs": {
+        "pair_id": [
+          "a",
+          "a",
+          "b",
+          "b"
+        ],
+        "abs_error_W": [
+          7,
+          7,
+          7,
+          7
+        ]
+      },
+      "expected": {
+        "pairs": 2,
+        "MAE_W": 7
+      }
+    },
+    {
+      "case_id": "T26",
+      "test": "共同基线跨折泄漏",
+      "inputs": {
+        "train_parent": [
+          "u1",
+          "u2"
+        ],
+        "test_parent": [
+          "u2",
+          "u3"
+        ],
+        "regime": "P"
+      },
+      "expected": {
+        "valid_split": false
+      }
+    },
+    {
+      "case_id": "T27",
+      "test": "未来标定",
+      "inputs": {
+        "regime": "K",
+        "calibration_end": 100,
+        "test_start": 50
+      },
+      "expected": {
+        "valid_split": false
+      }
+    },
+    {
+      "case_id": "T28",
+      "test": "事前泄漏",
+      "inputs": {
+        "regime": "P",
+        "feature": "completed_tok_s_measured"
+      },
+      "expected": {
+        "accepted": false
+      }
+    },
+    {
+      "case_id": "T29",
+      "test": "实测 GPU 条件误差",
+      "inputs": {
+        "N": 1200,
+        "G_observed": 700,
+        "Bhat": 530
+      },
+      "expected": {
+        "conditional_node_error_W": 30,
+        "end_to_end": false
+      }
+    },
+    {
+      "case_id": "T30",
+      "test": "均值恒等",
+      "inputs": {
+        "C": [
+          10,
+          100,
+          100
+        ],
+        "R": [
+          100,
+          10,
+          100
+        ]
+      },
+      "expected": {
+        "B_mean": 140,
+        "CR_mean": 140,
+        "median_B": 110,
+        "median_C_plus_median_R": 200
+      }
+    },
+    {
+      "case_id": "T31",
+      "test": "线性预测恒等",
+      "inputs": {
+        "x": [
+          0,
+          1,
+          2
+        ],
+        "C": [
+          100,
+          110,
+          115
+        ],
+        "R": [
+          70,
+          80,
+          100
+        ],
+        "test_x": 3,
+        "fit": "OLS_with_intercept"
+      },
+      "expected": {
+        "equal_predictions": true,
+        "atol": 1e-09
+      }
+    },
+    {
+      "case_id": "T32",
+      "test": "分项误差抵消",
+      "inputs": {
+        "eC_W": [
+          10,
+          -10
+        ],
+        "eR_W": [
+          -10,
+          10
+        ]
+      },
+      "expected": {
+        "B_MSE": 0,
+        "twice_mean_product": -200
+      }
+    },
+    {
+      "case_id": "T33",
+      "test": "只按开机物理节点计基载",
+      "inputs": {
+        "fleet": 100,
+        "active_nodes": 40,
+        "services_each": 2,
+        "shared_B_W": 500
+      },
+      "expected": {
+        "subtotal_kW": 20
+      }
+    },
+    {
+      "case_id": "T34",
+      "test": "机柜只乘柜数",
+      "inputs": {
+        "power_W_per_rack": 30000,
+        "racks": 2,
+        "nodes_per_rack": 8
+      },
+      "expected": {
+        "subtotal_kW": 60
+      }
+    },
+    {
+      "case_id": "T35",
+      "test": "年电量敏感性",
+      "inputs": {
+        "bias_W": 10,
+        "nodes": 1000,
+        "hours": 8760
+      },
+      "expected": {
+        "power_kW": 10,
+        "energy_MWh": 87.6
+      }
+    },
+    {
+      "case_id": "T36",
+      "test": "调节前后反向偏差",
+      "inputs": {
+        "before_bias_W": 10,
+        "after_bias_W": -10,
+        "nodes": 1000
+      },
+      "expected": {
+        "cut_bias_kW": 20
+      }
+    },
+    {
+      "case_id": "T37",
+      "test": "非法配置",
+      "inputs": {
+        "installed": 4,
+        "active": 5,
+        "nodes": 1
+      },
+      "expected": {
+        "accepted": false
+      }
+    },
+    {
+      "case_id": "T38",
+      "test": "非整数台数",
+      "inputs": {
+        "nodes": 1.5
+      },
+      "expected": {
+        "accepted": false
+      }
+    },
+    {
+      "case_id": "T39",
+      "test": "零开机与未知单机功率分离",
+      "inputs": {
+        "nodes": 0,
+        "power_each": null
+      },
+      "expected": {
+        "subtotal_kW": 0,
+        "single_W": null
+      }
+    },
+    {
+      "case_id": "T40",
+      "test": "覆盖按唯一需求统计",
+      "inputs": {
+        "demand_ids": [
+          "a",
+          "b",
+          "c"
+        ],
+        "eligible_source_targets": [
+          "a",
+          "a",
+          "b"
+        ],
+        "revoked_target": "b"
+      },
+      "expected": {
+        "before_covered": 2,
+        "after_covered": 1,
+        "denominator": 3
+      }
+    },
+    {
+      "case_id": "T41",
+      "test": "新增合格记录与撤销",
+      "inputs": {
+        "record": "SYNTHETIC_X",
+        "stages": [
+          "unverified",
+          "approved_local",
+          "revoked"
+        ]
+      },
+      "expected": {
+        "local_available": [
+          false,
+          true,
+          false
+        ],
+        "transferred_available": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "case_id": "T42",
+      "test": "已批准情景仍非实测",
+      "inputs": {
+        "provenance": "vendor_estimate",
+        "allow_scenario": true
+      },
+      "expected": {
+        "scenario_allowed": true,
+        "measured": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+﻿channel_id,host_id,source_id,physical_device_id,parent_domain,quantity,meter_kind,meter_boundary,native_unit,supports_all_devices,sample_ms,refresh_ms,response_ms,resolution,uncertainty,clock_source,offset_ms,derived_from,lineage,verified,gap
+BW_N,BW,S02,,system,N,IPMI/BMC,整机传感器，非已核全路 AC,W,unknown,1500,,2000,表 III 显示 1 W，设备分辨率未披露,,§II 共同采集循环，时间戳和实际刷新率未公开,,,S02 v2 §II-A/B，表 III，原报功率 W,False,无外置电表，IPMI 响应时延约 2.3 s，无逐点记录
+BW_G,BW,S02,,board,G,NVML,两张实装卡，含未参与卡,J,author_reported,100,,,表 III 显示 1 W，设备分辨率未披露,,§II 共同采集循环，时间戳和实际刷新率未公开,,,S02 v2 §II-A/B，表 III，原报功率 W,False,未披露逐卡 ID 与单窗增量
+BW_C,BW,S02,,package,C,RAPL,双路 CPU package,J,author_reported,100,,,表 III 显示 1 W，设备分辨率未披露,,§II 共同采集循环，时间戳和实际刷新率未公开,,,S02 v2 §II-A/B，表 III，原报功率 W,False,无物理插槽编号与独立明细
+BW_D,BW,S02,,DRAM,D,RAPL,独立 DRAM，归入 R,J,unknown,100,,,表 III 显示 1 W，设备分辨率未披露,,§II 共同采集循环，时间戳和实际刷新率未公开,,,S02 v2 §II-A/B，表 III，原报功率 W,False,作者分域，未取得原始域映射
+BW_Other,BW,S02,,arithmetic,Other,difference,N−G−C−D,W,unknown,,,,表 III 显示 1 W，设备分辨率未披露,,§II 共同采集循环，时间戳和实际刷新率未公开,,BW_N BW_G BW_C BW_D,S02 v2 §II-A/B，表 III，原报功率 W,False,倒算分项，非独立实测

@@ -1,0 +1,9 @@
+﻿channel_id,host_id,source_id,physical_device_id,parent_domain,quantity,meter_kind,meter_boundary,native_unit,supports_all_devices,sample_ms,refresh_ms,response_ms,resolution,uncertainty,clock_source,offset_ms,derived_from,lineage,verified,gap,schedule
+T5_N,T5TV,T5KIM,serial meter,,N?,USB meter,wall,W,,1000,,,,,Raspberry Pi,,wall_W,measurement/*.py -> analysis/merge_data.py -> data/*.csv,False,合并表无墙表原时戳，供电路未核全,标称轮询周期，合并后实际间隔见 quality.csv
+T5_G0,T5TV,T5KIM,logical GPU 0,,G0,nvidia-smi,board?,W,,1000,,,,,server,,gpu0_W,measurement/*.py -> analysis/merge_data.py -> data/*.csv,False,缺 UUID 和卡号映射,标称轮询周期，合并后实际间隔见 quality.csv
+T5_G1,T5TV,T5KIM,logical GPU 1,,G1,nvidia-smi,board?,W,,1000,,,,,server,,gpu1_W,measurement/*.py -> analysis/merge_data.py -> data/*.csv,False,缺 UUID 和卡号映射,标称轮询周期，合并后实际间隔见 quality.csv
+T5_C,T5TV,T5KIM,package-0,,C?,RAPL,package-0,W,,1000,,,,,server,,rapl_package-0_W,measurement/*.py -> analysis/merge_data.py -> data/*.csv,False,区间末记，energy_uj 未发布，无法复核回绕,标称轮询周期，合并后实际间隔见 quality.csv
+T5_D,T5TV,T5KIM,dram,,D?,RAPL,dram,W,,1000,,,,,server,,rapl_dram_W,measurement/*.py -> analysis/merge_data.py -> data/*.csv,False,无独立校验，保留在 R,标称轮询周期，合并后实际间隔见 quality.csv
+T5_K1,T5HGX,T5UTIL,karman1,,real_power,Karman,PDU inlet,W,,16.666666666666668,,,,,CSV epoch ms,,phase_a only,"three-phase single-cycle, 32 kS/s waveform",False,三路可加，单机归属未证,
+T5_K2,T5HGX,T5UTIL,karman2,,real_power,Karman,PDU inlet,W,,16.666666666666668,,,,,CSV epoch ms,,phase_a only,"three-phase single-cycle, 32 kS/s waveform",False,三路可加，单机归属未证,
+T5_K3,T5HGX,T5UTIL,karman3,,real_power,Karman,PDU inlet,W,,16.666666666666668,,,,,CSV epoch ms,,phase_a only,"three-phase single-cycle, 32 kS/s waveform",False,三路可加，单机归属未证,

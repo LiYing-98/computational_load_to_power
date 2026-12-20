@@ -1,0 +1,9 @@
+﻿channel_id,host_id,source_id,physical_device_id,parent_domain,quantity,meter_kind,meter_boundary,native_unit,supports_all_devices,sample_ms,refresh_ms,response_ms,resolution,uncertainty,clock_source,offset_ms,derived_from,lineage,verified,gap
+L5-N01M,L5H-N01,L5-N01,,,published columns,Cray_PM / LDMS GPU / Cray节点CPU汇总,one_server,W,,,,,,,,,,,False,Cray 节点侧，四卡分别求和，未披露有效时长。四卡与整机表II同列空闲，未给有效时间权重。含 NIC 的节点侧遥测，非墙端。分卡可辨，进程、交换机和交流转换未对齐。
+L5-N02M,L5H-N02,L5-N02,,,published columns,Cray_PM / LDMS GPU / Cray节点CPU汇总,one_server,W,,,,,,,,,,,False,同研究第二节点，具名参考，非独立来源。四卡与整机表II同列空闲，未给有效时间权重。含 NIC 的节点侧遥测，非墙端。分卡可辨，进程、交换机和交流转换未对齐。
+L5-N03M,L5H-N03,L5-N03,,,published columns,AC_input / NVML / perf RAPL,one_server,W,,,,,,,,,,,False,墙端与四卡及原报 CPU，无联合掩码。WT310E 整机与 NVML/RAPL，名义采样不足以证明空闲同权。测试空闲基线可用。未证明每卡 S0。CPU 保留原报 RAPL，未另扣内存。
+L5-N04M,L5H-N04,L5-N04,,,published columns,IPMI / DCGM/SMI并列 / ,one_server,W,,,,,,,,,,,False,85%分位后跨运行，另一个 SMI 口径 279 W 也不得再扣。跨运行分位量相减，非差值分位。后台就绪保留，IPMI 大约分钟级更新，原报 ±20 W 不作上下界。替代 GPU 计量不能再加。
+L5-Z05M,L5H-Z05,L5-Z05,,,published columns,IPMI / 汇总板卡 / ,one_server,W,,,,,,,,,,,False,IPMI 单快照，总卡只扣一次。未证卡总与整机时间同步
+L5-F03M,L5H-F03,L5-F03,,,published columns,Cray_PM / Cray 分项 / Cray节点CPU汇总,one_server,W,,,,,,,,,,,False,四个物理模块各约90 W，8 GCD不得重复。各分项为近似值，共表无同窗保证。模块计数4而非8。电源和机柜外设施不在节点边界
+L5-F04M,L5H-F04,L5-F04,,,published columns,IPMI / 12V_GPU0 / ,one_server,W,,,,,,,,,,,False,30.72 W 只量 A100 辅助电源，缺插槽，250 W 见 p38。SYS_POWER粒度25 W，IPMI同时列出无同窗均值证明。未证AC侧。BlueField-2及后转接板共享支路留在差额中
+L5-F14M,L5H-F14,L5-F14,,,published columns,shared_node_equivalent / CSM 等效 / ,shared_node_equivalent,W,,,,,,,,,,,False,区域与分配口径，同表等效台。360节点电力分配区与IBM CSM读数对照，表中空闲行校正细节待核。仅作等效节点，不作为独立服务器AC值

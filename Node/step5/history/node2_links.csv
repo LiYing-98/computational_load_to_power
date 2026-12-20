@@ -1,0 +1,12 @@
+﻿step2_case,source,deployment,scope,port,eligible_confirmed_S0,ambiguity,limit
+N01,Perlmutter.pdf,Perlmutter 节点1，EPYC 7763，256GB，4×A100 40GB，4×Cassini,一台整机,Cray PM 节点总量，经 LDMS 1s,False,含 NIC 的节点侧遥测，非墙端。分卡可辨，进程、交换机和交流转换未对齐。,未核定同态全卡S0和同一输入端口，不能自动记为严格N0。禁止将N−G−CPU解释为单一设备。
+N02,Perlmutter.pdf,Perlmutter 节点2，EPYC 7763，256GB，4×A100 40GB，4×Cassini,一台整机,Cray PM 节点总量，经 LDMS 1s,False,含 NIC 的节点侧遥测，非墙端。分卡可辨，进程、交换机和交流转换未对齐。,未核定同态全卡S0和同一输入端口，不能自动记为严格N0。禁止将N−G−CPU解释为单一设备。
+N03,KosDOI.pdf,vinnana，双 Xeon，4×Quadro RTX 5000,一台整机,Yokogawa 整机输入,False,测试空闲基线可用。未证明每卡 S0。CPU 保留原报 RAPL，未另扣内存。,未核定同态全卡S0和同一输入端口，不能自动记为严格N0。禁止将N−G−CPU解释为单一设备。
+N04,KIT.pdf,KIT TOpAS，双 EPYC 7662，8×A100 PCIe 40GB,一台整机,IPMI 系统总功率,False,后台就绪保留，IPMI 大约分钟级更新，原报 ±20 W 不作上下界。替代 GPU 计量不能再加。,未核定同态全卡S0和同一输入端口，不能自动记为严格N0。禁止将N−G−CPU解释为单一设备。
+N05,BNL.pdf,Brookhaven，EPYC 9354，1.5TB，8×H100 80GB,一台整机,PDU/DCIM 报告为节点,False,制冷后门另路，未复核出口逐路合表和无上下文。不可平分为GPU。,未核定同态全卡S0和同一输入端口，不能自动记为严格N0。禁止将N−G−CPU解释为单一设备。
+N06,ASRock.html,ASRock Rack 8U8X-GNR2 SYN，8×B200，10×ConnectX-7,一台整机,评测整机，端口未详,False,略高于2.9 kW，仅保留下界。未说明零请求和计量时窗。,未核定同态全卡S0和同一输入端口，不能自动记为严格N0。禁止将N−G−CPU解释为单一设备。
+N07,Node1,SR680a V3 / 2×Xeon 8568Y+ / 8×B200,一台整机,AC WT500 三通道,False,有3个运行汇总，缺装卡空闲事件，不能用最小点替代。,未核定同态全卡S0和同一输入端口，不能自动记为严格N0。禁止将N−G−CPU解释为单一设备。
+N08,Node1,SR780a V3 / 2×Xeon 8568Y+ / 8×B200,一台整机,AC WT500 三通道,False,有4个运行汇总，缺装卡空闲事件，不能用最小点替代。,未核定同态全卡S0和同一输入端口，不能自动记为严格N0。禁止将N−G−CPU解释为单一设备。
+N09,AgentPower.pdf,2×Xeon 8558，2×RTX PRO 6000 Blackwell Server，Qwen3.8-27B TP2,一台整机,BMC/IPMI 含两卡,False,模型持有且不处理请求，CPU深睡禁用。由取整占比推算，非原报绝对值。不得给单卡或改作裸基准。,未核定同态全卡S0和同一输入端口，不能自动记为严格N0。禁止将N−G−CPU解释为单一设备。
+N10,ESTexample.json,ESC4000A-E12 典型配置加报表 H100 选项,一台整机,SERT 主机与选件差额,False,典型配置116.6 W，装卡数与同基准未证，单选件假设179.6 W不计实测或N0。,未核定同态全卡S0和同一输入端口，不能自动记为严格N0。禁止将N−G−CPU解释为单一设备。
+X10,Charg.html,Charg 8×A100 SXM4 40GB,一台整机,BMC 节点,False,无 GPU 任务，未证是否留有模型与前端，BMC 未核交流端口。,未核定同态全卡S0和同一输入端口，不能自动记为严格N0。禁止将N−G−CPU解释为单一设备。

@@ -1,0 +1,21 @@
+﻿case_id,use_mode,target,gpu_or_platform,installed_gpus,active_gpus,cpu_sku,sockets,from_state,to_state,from_req_s,to_req_s,count,count_unit,allow_scenario,service_mode,source_id,model,instances,boundary,review_note
+P01,P,B0,H100 SXM,4,,EPYC 9554,2,,S0,,,100,node,False,,,,,AC_input,已知CPU和GPU，策略及基准卡功率未知，列出所缺信息
+P02,P,R0,H100 SXM,8,,,,,S0,,,1000,node,False,,,,,AC_input,仅配卡清单，禁止把八卡通用机型当成同一台实测机
+P03,P,B0,B200,8,,,,,S0,,,1000,node,False,,,,,AC_input,若只有整机输入下界，检验是否确能推出非GPU下界
+P04,P,B2,L4,1,1,,,,S2,,4,100,node,False,online,,,,AC_input,未给部署，查是否仅能返回同型平台线索
+P05,P,R1,H100 SXM,4,4,EPYC 9554,2,,S1,,,1,node,False,online,,,,AC_input,审查零到达是否满足就绪且已排空
+P06,P,B0,Ascend 910B,8,,,,,S0,,,100,node,True,,,,,AC_input,国产平台配置待核，工具估算只可给条件情景
+P07,P,N,Atlas 900 A3,,,,,,reported_idle,,,2,rack,True,,,,,AC_input,只知两柜且柜内节点数未知，互斥方案分列，柜数只乘一次
+P08,P,B2,H100 SXM,4,2,,,,S2,,8,100,node,False,online,,,,AC_input,只给参与卡功率，未参与卡状态及功率未知
+P09,P,dB22,RTX PRO 6000 Blackwell,2,1,Xeon Platinum 8558,2,S2,S2,4,8,1,node,False,online,,,,AC_input,即便与文献机型相符，也要区分事前预测和历史原报差
+P10,P,cut12,H100 SXM,4,4,EPYC 9554,2,S2,S1,8,0,1000,node,False,online,,,,AC_input,停发并排空后保持在线，未知持续时间不承诺限时能力
+P11,P,cut02,H100 SXM,4,4,EPYC 9554,2,S2,S0,8,0,1000,node,False,,,,,AC_input,停机指卸载服务，服务器仍然开机
+P12,P,N,H100 SXM,4,4,,,,S2,,5,100,node,False,online,,,2,AC_input,每机两个实例共享CPU，缺并跑证据，不能叠加两个基载
+P13,P,N,A100 PCIe,4,4,,,,S2,,10,100,node,False,online,,,,AC_input,仅有GPU相对功率，无参考点瓦数
+P14,P,B1,H100 SXM,4,4,,,,S1,,,1,node,False,offline_batch,,,,AC_input,离线批量没有在线待机定义时，标记不适用
+K01,K,B2,H100 SXM,4,4,EPYC 9554,2,,S2,,8,1,node,False,online,,,,AC_input,未提供可定位主机与标定窗，返回缺项
+K02,K,dR22,H100 SXM,4,4,EPYC 9554,2,S2,S2,4,8,1,node,False,online,,,,AC_input,目标机只有历史N和G，无完整C，不批准R
+X01,X,dB22,RTX PRO 6000 Blackwell,2,1,Xeon Platinum 8558,2,S2,S2,4,8,1,node,False,online,S02,gpt-oss-20b,,BMC_IPMI,S02 v2 gpt-oss-20b 原报均值诊断，ΔB=31 W
+X02,X,dR22,RTX PRO 6000 Blackwell,2,1,Xeon Platinum 8558,2,S2,S2,8,16,1,node,False,online,S02,gpt-oss-20b,,BMC_IPMI,S02 v2 gpt-oss-20b 原报均值诊断，ΔR=31 W
+X03,X,dB22,RTX PRO 6000 Blackwell,2,2,Xeon Platinum 8558,2,S2,S2,4,8,1,node,False,online,S02,Qwen3.8-27B,,BMC_IPMI,S02 v2 Qwen3.8-27B 原报均值诊断，ΔB=13 W
+Z01,P,N,H100 SXM,4,5,,,,S2,,8,10,node,False,online,,,,AC_input,参与数大于实装数，输入非法
