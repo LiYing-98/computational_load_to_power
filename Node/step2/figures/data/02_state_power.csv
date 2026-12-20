@@ -1,0 +1,16 @@
+﻿panel,label,pair_id,device_id,source_id,s0_id,s1_id,cards,devices,policy,S0_W,S1_W,delta_W,delta_per_card_W,method,comparable,grade,parameter_id,low_W,mid_W,high_W
+pair,H100  TP1,A1_perf_boost_h100_sxm_vllm_baseline,P01,A1_perf_boost_h100_sxm.jsonl,A1_perf_boost_h100_sxm_bare,A1_perf_boost_h100_sxm_vllm_baseline,1,g07,默认/未置禁用标志,73.2935,128.58075,55.28725,55.28725,同文件同物理卡逐卡均值配对，S0 仅取参与子集,True,A,,,,
+pair,H100  TP2,A1_multi_gpu_tp2_baseline,P01,A1_multi_gpu.jsonl,A1_multi_gpu_bare_idle,A1_multi_gpu_tp2_baseline,2,"g09,g10",默认/未置禁用标志,143.03674999999998,249.8395,106.80275,53.401375,同文件同物理卡逐卡均值配对，S0 仅取参与子集,True,A,,,,
+pair,H100  TP4,A1_multi_gpu_tp4_baseline,P01,A1_multi_gpu.jsonl,A1_multi_gpu_bare_idle,A1_multi_gpu_tp4_baseline,4,"g09,g10,g11,g12",默认/未置禁用标志,286.8265,502.34024999999997,215.51374999999996,53.87843749999999,同文件同物理卡逐卡均值配对，S0 仅取参与子集,True,A,,,,
+pair,H100  DP2,A1_multi_gpu_dp2_baseline,P01,A1_multi_gpu.jsonl,A1_multi_gpu_bare_idle,A1_multi_gpu_dp2_baseline,2,"g09,g10",默认/未置禁用标志,143.03674999999998,246.02100000000002,102.98425000000003,51.492125000000016,同文件同物理卡逐卡均值配对，S0 仅取参与子集,True,A,,,,
+pair,H100  TP2 × DP2,A1_multi_gpu_tpdp_baseline,P01,A1_multi_gpu.jsonl,A1_multi_gpu_bare_idle,A1_multi_gpu_tpdp_baseline,4,"g09,g10,g11,g12",默认/未置禁用标志,286.8265,503.31675,216.49025,54.1225625,同文件同物理卡逐卡均值配对，S0 仅取参与子集,True,A,,,,
+pair,A100 80G  TP1,A1_perf_boost_a100_sxm4_vllm_baseline,P08,A1_perf_boost_a100_sxm4.jsonl,A1_perf_boost_a100_sxm4_bare,A1_perf_boost_a100_sxm4_vllm_baseline,1,g08,默认/未置禁用标志,64.04275,73.896,9.853250000000003,9.853250000000003,同文件同物理卡逐卡均值配对，S0 仅取参与子集,True,A,,,,
+pair,A10  单卡,A10-stop,P18,A10Q.md,E08,E09,1,同一会话 A10,服务停止与驻留,15,56,41,41.0,同卡报告近似,True,B,,,,
+pair,V100  双卡,V100-warm,P23,V100ai.md,E14,E15,2,同机两张 V100,冷暖配置,49,73,24,12.0,同卡报告近似，P100 另计,True,B,,,,
+post,B200,,P06,,,,,,,,,,,,,,A4post_P06,245.4541809471891,245.746219119551,245.9647006707746
+post,H200 SXM,,P04,,,,,,,,,,,,,,A4post_P04,124.25691248467382,126.66967187824947,129.39348989220272
+post,H100 SXM,,P01,,,,,,,,,,,,,,A4post_P01,122.74213239886645,122.83632378440655,122.98044095003621
+post,A10,,P18,,,,,,,,,,,,,,A4post_P18,60.17161389381367,60.194149038436755,60.23387957436378
+post,A100 40G,,P09,,,,,,,,,,,,,,A4post_P09,56.190013356723775,56.55615510992725,57.025039261482824
+post,L4,,P17,,,,,,,,,,,,,,A4post_P17,33.26573887383532,34.07040125576602,34.72487330927867
+post,T4,,P22,,,,,,,,,,,,,,A4post_P22,25.280078478516607,25.285917333203713,25.293629766826875

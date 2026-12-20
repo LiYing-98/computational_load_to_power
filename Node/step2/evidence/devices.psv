@@ -1,0 +1,46 @@
+id|normalized|board|link|identity|disposition
+P01|H100 SXM 80GB|SXM5 80GB HBM3|ID01:0|厂商|保留，700W 平台单列，勿与 PCIe 混合
+P02|H100 PCIe 80GB|PCIe 80GB|H07:0|厂商|保留，单板按 350W 型号核型
+P03|H100 NVL 94GB|PCIe 94GB/板|ID01:0|厂商|保留，区分单板与双卡 NVLink 套件
+P04|H200 SXM|SXM 141GB|ID02:0|厂商|保留，H200 无后缀时另核额定限额与系统
+P05|H200 NVL|PCIe 141GB|ID02:0|厂商|保留，不能仅按容量认作 SXM
+P06|B200|HGX SXM|ID03:0|厂商|保留，区分 GB200 超级芯片
+P07|B300|HGX SXM Blackwell Ultra|ID03:0|厂商|保留，整柜 GB300 单列
+P08|A100 SXM4 80GB|SXM4 80GB|ID04:0|厂商|保留，区分标准与特配限额
+P09|A100 SXM4 40GB|SXM4 40GB|ID24:0|厂商|保留，A100 泛称不可自动落入此项
+P10|A100 PCIe 80GB|PCIe 80GB|ID04:0|厂商|保留，300W 型
+P11|A100 PCIe 40GB|PCIe 40GB|G26:0|厂商|保留，250W 型
+P12|A800 系列|80GB PCIe、SXM 与 40GB Active 分开|ID22:1|厂商及遥测|保留，按具体子型使用，80GB PCIe 见 A800log
+P13|H800 系列|PCIe 或 SXM|K21:0|厂商|保留，700W 样例不可套给 PCIe
+P14|H20 系列|HGX H20 96GB 等|ID24:0|厂商|保留，不跨 H20-3e
+P15|L40S|PCIe 48GB|ID06:0|厂商|保留，L40 不等同 L40S
+P16|L40|PCIe 48GB|H08:0|厂商|保留，按板型用
+P17|L4|PCIe 24GB|ID06:14|厂商|保留，不借用 L20
+P18|A10|PCIe 24GB|ID07:16|厂商|保留，不合并 A10G 与 vGPU
+P19|A30|PCIe 24GB HBM2|ID07:2|厂商|保留
+P20|A40|PCIe 48GB|ID07:0|厂商|保留
+P21|A2|PCIe 16GB|ID07:1|厂商|保留，限额可变
+P22|Tesla T4|PCIe 16GB|ID08:0|厂商|保留，区分 T4 与 T4g
+P23|Tesla V100|PCIe 与 SXM2 分开|ID08:3|厂商|保留，仅按实测板型给值
+P24|RTX PRO 6000 Blackwell Server Edition|服务器 PCIe 96GB|ID09:1|厂商|保留，排除工作站、Max-Q、Ada 与 6000D
+P25|Instinct MI210|PCIe 64GB|ID10:0|厂商|保留，区分 MI100
+P26|Instinct MI250X|OAM 双 GCD 合板|ID10:3|厂商|保留，整模块只计一次，禁止按逻辑设备重复
+P27|Instinct MI300X|OAM 192GB|ID11:1|厂商|保留，排除 MI300A
+P28|Instinct MI325X|OAM 256GB|ID11:0|厂商|保留
+P29|Instinct MI350X|OAM CDNA4|ID12:1|厂商|保留，独立于 MI355X
+P30|Instinct MI355X|OAM CDNA4|ID12:1|厂商|保留，MI355 简称需核后缀
+P31|Data Center GPU Max 1100|PCIe|K13:0|厂商|保留，Ponte Vecchio 泛称不落 SKU
+P32|Data Center GPU Max 1550|OAM|ID13:1|厂商|保留，不跨 Max 1350
+P33|昇腾 910B 系列|Atlas A2 为设备平台，B1/B2/B3 分列|ID14:1|平台官网与开发资料|保留，平台不是单板，区分芯片和整卡
+P34|昇腾 910C 系列|Atlas A3 为平台，整模块多逻辑单元待核|ID14:0|平台官网与开发资料|保留，禁止按逻辑 NPU 数直接乘
+P35|昇腾 310P 系列|推理卡，Atlas 300I Pro 等需核芯片数|ID15:0|平台官网|保留，具体版本需板卡清单
+P36|思元 MLU370|S4、S8、X4 等|ID16:0|厂商|保留，单芯片与多芯片分列
+P37|思元 MLU590|芯片系列，具体板未锁|ID16:17|产品报道|保留，代号不代表板级计量
+P38|海光 DCU Z100|Z100，未合并 Z100L|ID17:0|软件支持表与实测|保留，按 hy-smi 设备计
+P39|海光 DCU K100|K100_AI/K100AI 为可核子型|ID17:0|软件支持表|保留，不把 K100 泛称或 Z200 当 K100AI
+P40|天数智芯 天垓 BI-V100|训练加速卡|H09:1|厂商及登记|保留，不等于 NVIDIA V100
+P41|天数智芯 智铠 MR-V100|推理加速卡|ID18:0|厂商|保留，不与天垓合并
+P42|摩尔线程 MTT S4000|PCIe 加速卡|ID19:1|厂商|保留，排除 S80、S3000
+P43|壁仞 BR100|OAM 模组|ID20:2|发布及二手规格|保留，区分 BR104，量产板版本未核
+P44|GB200 NVL72|液冷整柜|ID21:1|厂商|按整柜输入，不按单卡
+P45|GB300 NVL72|液冷整柜|ID21:4|厂商|按整柜输入，不按单卡

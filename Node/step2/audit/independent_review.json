@@ -1,0 +1,185 @@
+{
+  "controlled": {
+    "pairs": {
+      "A1_multi_gpu_tp2_baseline": {
+        "cards": 2,
+        "from_W": 143.03675,
+        "to_W": 249.8395,
+        "change_W": 106.80275
+      },
+      "A1_multi_gpu_tp2_flag_on": {
+        "cards": 2,
+        "from_W": 143.03675,
+        "to_W": 143.50125,
+        "change_W": 0.4645
+      },
+      "A1_multi_gpu_tp4_baseline": {
+        "cards": 4,
+        "from_W": 286.8265,
+        "to_W": 502.34025,
+        "change_W": 215.51375
+      },
+      "A1_multi_gpu_tp4_flag_on": {
+        "cards": 4,
+        "from_W": 286.8265,
+        "to_W": 287.2285,
+        "change_W": 0.402
+      },
+      "A1_multi_gpu_dp2_baseline": {
+        "cards": 2,
+        "from_W": 143.03675,
+        "to_W": 246.021,
+        "change_W": 102.98425
+      },
+      "A1_multi_gpu_dp2_flag_on": {
+        "cards": 2,
+        "from_W": 143.03675,
+        "to_W": 142.971,
+        "change_W": -0.06575
+      },
+      "A1_multi_gpu_tpdp_baseline": {
+        "cards": 4,
+        "from_W": 286.8265,
+        "to_W": 503.31675,
+        "change_W": 216.49025
+      },
+      "A1_multi_gpu_tpdp_flag_on": {
+        "cards": 4,
+        "from_W": 286.8265,
+        "to_W": 289.3175,
+        "change_W": 2.491
+      },
+      "A1_perf_boost_h100_sxm_vllm_baseline": {
+        "cards": 1,
+        "from_W": 73.2935,
+        "to_W": 128.58075,
+        "change_W": 55.28725
+      },
+      "A1_perf_boost_h100_sxm_vllm_flag_on": {
+        "cards": 1,
+        "from_W": 73.2935,
+        "to_W": 73.05875,
+        "change_W": -0.23475
+      },
+      "A1_perf_boost_a100_sxm4_vllm_baseline": {
+        "cards": 1,
+        "from_W": 64.04275,
+        "to_W": 73.896,
+        "change_W": 9.85325
+      },
+      "A1_perf_boost_a100_sxm4_vllm_flag_on": {
+        "cards": 1,
+        "from_W": 64.04275,
+        "to_W": 64.32725,
+        "change_W": 0.2845
+      }
+    },
+    "first_request_difference_ms": {
+      "h100_sxm": 137.34722137451172,
+      "a100_sxm4": 209.89751815795898
+    },
+    "B200_bare_median_W": 181.705,
+    "B200_bare_mean_W": 184.86777777777777
+  },
+  "loaded": {
+    "devices": 7,
+    "windows": 21,
+    "post_W": {
+      "P09": 56.55615510992725,
+      "P18": 60.194149038436755,
+      "P06": 245.746219119551,
+      "P01": 122.83632378440655,
+      "P04": 126.66967187824947,
+      "P17": 34.07040125576602,
+      "P22": 25.28591733320371
+    },
+    "offline_distinct": 36,
+    "separate_from_post": true,
+    "offline_trials": 2160
+  },
+  "other_devices": {
+    "MI300X_GPUs": 8,
+    "MI300X_aggregate_W": 998.0,
+    "MI250X_W_per_module": 90,
+    "Intel_max1100_vendor_W": 50,
+    "geometry_W": [
+      138.00631704553584,
+      218.75868493639925,
+      69.44976527232484,
+      119.88239152506677,
+      34.941812012712205,
+      119.85328651032395,
+      58.313914984919414,
+      119.1012129293696,
+      33.95926552168108,
+      159.43416622623664,
+      27.091917889770635,
+      109.3230145630007
+    ],
+    "RTX_PRO_server_vLLM": 16
+  },
+  "rejects": {
+    "Qwen_idle_line": 377,
+    "server_start_line": 378,
+    "rows": 471,
+    "values": 11,
+    "median_W": 113.15117527627872,
+    "eligible": false,
+    "A3_frequencies": [
+      139,
+      24,
+      11,
+      6
+    ],
+    "ascend_board_label": false,
+    "B200_S1_supplied": false
+  },
+  "machines": {
+    "APA_verified": 248,
+    "N10_counterfactual_W": [
+      179.6,
+      141.1
+    ],
+    "strict_N0": 0,
+    "source_idle_cases": 6,
+    "KIT_residuals_W": [
+      361,
+      369
+    ],
+    "agent_loaded_W": 759.4499999999999
+  },
+  "estimates": {
+    "median": 72.60886921482273,
+    "cap_ratio": 46.11596517872282,
+    "pair_slope": 41.80278439847676
+  },
+  "accounting": {
+    "mixed_kW": 349.8,
+    "system_biases_kW": [
+      -14.0,
+      4.0,
+      -10.0,
+      -18.0,
+      2.0,
+      4.0,
+      6.0,
+      -2.0
+    ],
+    "annual_MWh": 350.4
+  },
+  "coverage": {
+    "prior": 45,
+    "targets": 172,
+    "available_devices": 23,
+    "grades": {
+      "A": 15,
+      "B": 22,
+      "D": 125,
+      "C": 10
+    },
+    "both": 8,
+    "links": 374
+  },
+  "result": "PASS",
+  "boundary": "同一执行者以单独程序复算，未导入生产计算模块。独立于主程序的计算路径，不代表第三方评审或额外硬件实测。"
+}

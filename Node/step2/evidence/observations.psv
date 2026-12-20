@@ -1,0 +1,29 @@
+ref|id|state|grade|value|family|source|loc|deployment|method|condition|n|kind|cards|model|software|port|policy|round
+E01|P01|S0|B|72.5|NLR|NLR.pdf|PDF p15 §3.1 及 p35 图A.18|Kestrel 4卡节点|论文空闲均值，标准差0.1 W|作业外设备空闲，软件上下文和后台待核。每颗 CPU 同期64.1 W 不构成独立整机表|1|论文|4|无业务|Kestrel|GPU 遥测|平台原策略|1
+E02|P01|S1|B|126.3|PowerTrace|LLM.pdf|PDF p21 式23后，p20 表9|首请求前，常规 H100|作者从服务就绪到首请求的功率中位数|短前窗与稳态等候不同，SXM 按表4对应，分组卡数和时长未逐一复核|1|论文||按文中混合部署|vLLM|卡侧 DCGM|常规主机|1
+E03|P01|S1|B|77.8|PowerTrace|LLM.pdf|PDF p21 式23后|首请求前，锁频主机|作者给出的中位数|锁频与主机变化混杂，不能当禁用提升策略实测|1|论文||按文中混合部署|vLLM|卡侧 DCGM|锁频|1
+E04|P08|S1|B|72.9|PowerTrace|LLM.pdf|PDF p14 表4、p20–21|A100 服务就绪至首请求|作者给出的中位数|按表4 SXM 80GB 近似，推理子集未逐机核对|1|论文||按文中混合部署|vLLM|卡侧 DCGM|常规主机|1
+E05|P04|S1|B|120.9|PowerTrace|LLM.pdf|PDF p14 表4、p20–21|H200 服务就绪至首请求|作者给出的中位数|按表4 SXM 141GB 近似，推理子集未逐机核对。缺同卡 S0|1|论文||按文中混合部署|vLLM|卡侧 DCGM|常规主机|1
+E06|P04|S0|B|75.63|OpenFrontier|mdpi.html|§4.6 及复测对比|独占 H200 首台 pod|能耗扣减使用的裸基线|仅明确 H200，假设对应目标板型，未排除 NVL，不能跨宿主标定|1|论文|1|未加载|NVML|卡侧能量计|首次|1
+E07|P04|S0|B|77.38|OpenFrontier|mdpi.html|并发测试表注|独占 H200 七周后另一个 pod|作者给出的裸基线|同文异机，假设 SXM，板型未最终核准，与首台不配对|1|论文|1|未加载|NVML|卡侧能量计|复测|1
+E08|P18|S0|B|15|A10Q|A10Q.md|Measured A10 this session，idle-stop|A10 24GB 服务停止15分钟策略|同一会话报告点值|无进程模型，0 MiB，P8，31°C。该单卡环境未公开完整时间序列|1|运维实测|1|卸载|vLLM|GPU 监控|自动停止|1
+E09|P18|S1|B|56|A10Q|A10Q.md|Measured A10 this session，loaded-idle|A10 24GB 容器运行且0请求|同一会话报告点值|22 GiB，P0。两种模型具体读数归属和时长未分离|1|运维实测|1|Qwen3.6 dense / MoE|vLLM|GPU 监控|自动停止前|1
+E10|P20|S0|B|30|A40issue|A40issue.html|NVIDIA open-gpu-kernel-modules #874 描述|A40 无进程|报告近似值|用户报告，原始长窗和电源策略不全|1|运维实测|1|无进程|NVIDIA 驱动|卡侧|未披露|1
+E11|P20|C-ctx|B|110|A40issue|A40issue.html|同上，数据入显存后|A40 进程驻留不计算|报告近似值|P0 数据保留，不认定真实模型、在线无请求|1|运维实测|1|数据分配|NVIDIA 驱动|卡侧|P0|1
+E12|P22|S0|B|10|GPU-NEST|T4nest.pdf|p2 Observation 1|Tesla T4 inactive|论文近似值|作者明确区分加载前后，视觉任务平台，非在线 LLM|1|论文|1|未加载|视觉推理|板卡|inactive|1
+E13|P22|M-load|B|28|GPU-NEST|T4nest.pdf|p2 Observation 1|T4 视觉模型加载|10 + 约18 W|加载推理模型导致额外约18W，非 LLM 服务，也未确认任务后容器|1|论文推算|1|视觉模型|视觉推理|板卡|active idle|1
+E14|P23|S0|B|24,25|V100server|V100ai.md|Idle nothing loaded|两张 PCIe 32GB V100，另有 P100 排除|同机两卡近似值均值|卸载所有模型并停 ComfyUI，功率上限按该平台，原始窗未知|2|运维实测|2|卸载|llama.cpp|nvidia-smi dmon|冷空闲|1
+E15|P23|S1|B|36,37|V100server|V100ai.md|Idle daily models loaded|相同两张 V100，服务驻留无推理|同机两卡近似值均值|coding 与 chat 保留。两卡负载分工、窗口和其他后台不完全可辨|2|运维实测|2|coding + chat|llama.cpp + llama-swap|nvidia-smi dmon|暖待机|1
+E16|P28|S0|B|120|VultrAMD|vultrM.html|Power summary，idle GPUs 4–7|MI325X 八卡中四张未分配，另四卡 TP4|厂商实测近似基线|混部热效应可能偏高。原文750 W 与 AMD 1000 W 最大TBP不一致，受测限额不明，保留其报告型号。未核上下文，禁止按额定比迁移|1|运维实测|4|未分配|ROCm|rocm-smi 整模块|同机混部|1
+E17|P38|S0|B|24|Z100micro|z100.html|测试环境、main 的 idle_seconds 和功耗分析|海光 Z100 16GB 四卡，DTK26.04|实测约值，另报峰值26W|采样线程在测试前等待，默认8s。无其他进程与计量校准未证，限该环境|1|开发者试验|4|未进入测试|hy-smi|DCU 设备遥测|初始空载|1
+E18|P06|S0|B|138|Execution|Execution.pdf|PDF p5 图4、p3、p15|学术集群 B200，无驻留程序|柱高近似，按 0–250 W 线性读图|原文 deep idle，非空载厂家保证，与 A1 差异需测定。约1–2W 读图分辨率不含工况差|1|论文图读||无程序|NVML|板卡|集群原策略|1
+E19|P06|GAP|B|219|Execution|Execution.pdf|PDF p5 图4|B200 执行中空洞|柱高近似|有在途程序，非请求清空或模型保留|1|论文图读||程序驻留|NVML|板卡|集群原策略|1
+E20|P01|S0|B|69|Execution|Execution.pdf|PDF p5 图4|H100 deep idle|柱高近似|无程序，板级约值，频率政策未匹配|1|论文图读||无程序|NVML|板卡|集群原策略|1
+E21|P01|GAP|B|120|Execution|Execution.pdf|PDF p5 图4|H100 执行空洞|柱高近似|存在在途作业|1|论文图读||程序驻留|NVML|板卡|集群原策略|1
+E22|P15|S0|B|35|Execution|Execution.pdf|PDF p5 图4|L40S deep idle|柱高近似|无程序，板级约值|1|论文图读||无程序|NVML|板卡|集群原策略|1
+E23|P15|GAP|B|120|Execution|Execution.pdf|PDF p5 图4|L40S 执行空洞|柱高近似|有在途作业|1|论文图读||程序驻留|NVML|板卡|集群原策略|1
+X01|X01|S1|B|76|AIK8s|Deploy.html|MTP 测试段 vLLM Ready|NVIDIA L20 48GB 单卡|作者近似采样|MTP 关闭，短待机。不可把下一段 SGLang 的吞吐当作功率|1|开发者试验|1|Qwen3.8-27B|vLLM|GPU 监控|MTP Off|1
+X02|X01|S1|B|78|AIK8s|Deploy.html|MTP 测试段 vLLM Ready|NVIDIA L20 48GB 单卡|作者近似采样|MTP 1/2/3 的概述，非三次独立记录|1|开发者试验|1|Qwen3.8-27B|vLLM|GPU 监控|MTP 开|1
+X03|X02|S0|B|43.1|ArcB65|B65.md|Phase 0 Power|Intel Arc Pro B65|开头30秒无模型|设备固定，配置和驱动依来源，不转 Max 1100/1550|1|开发者试验|1|未加载|原部署|GPU board|原策略|1
+X04|X03|S0|B|24|V100server|V100ai.md|Idle nothing loaded|Tesla P100 PCIe 16GB|单卡近似|与 V100 同机，禁作独立主机|1|运维实测|1|卸载|llama.cpp|nvidia-smi dmon|冷空闲|1
+X05|X03|S1|B|30|V100server|V100ai.md|Idle daily models loaded|Tesla P100 PCIe 16GB|单卡近似|small 保留，无推理，其他卡有驻留服务|1|运维实测|1|small|llama.cpp|nvidia-smi dmon|暖待机|1

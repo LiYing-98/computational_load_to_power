@@ -1,0 +1,24 @@
+device_id|source_id|locator|observed_W|unit|meaning|reason
+P02|field.html|Idle power draw vs H100s|50|W/卡|H100 PCIe 80GB 350W 例|未给进程和模型标记
+P03|CERN.pdf|PDF p18 左上截图|64|W/板|H100 NVL 400 W，1 MiB，无可见进程|容器可见性和时序未明，仅截图
+P03|Watt.pdf|PDF p6、8 图5附近|59|W/板|H100 NVL 94GB|测前模型状态与上下文未明
+P05|H200lab.md|8192 GEMM 说明|121|W/卡|H200 NVL GEMM 对照|上下文与任务顺序不明
+P06|PowerWeave.pdf|PDF p9|140|W/卡|DCGM 约值|作者报告 idle，未提供同协议 S0 门
+P06|ASRock.html|电源段|140|W/卡|单卡常见值|非同步整机分项
+P06|vultrB.html|Hardware Overview|140|W/卡|HGX B200|未证与其他140 W描述相互独立
+P07|field.html|Summary|130|W/卡|B300 SXM 约17°C|未确认后台与上下文
+P12|A800log.html|Issue 1903，第一次板卡列表|46,47,46,47,47,47|W/卡|A800 PCIe 80GB，空显存的6卡|同机另有进程，截图没有空闲事件
+P13|H800log.pdf|PDF p6 图|71,72,73,73,73,72,74,72|W/卡|H800 700 W，0 MiB，持久化开|进程区截断，命令展示用途
+P14|H20log.html|Issue 221，nvidia-smi|73,74,71,72,71,74,71,77|W/卡|H20 500 W 八卡，0 MiB|无运行进程提示，但没有事件或持续时间
+P17|Watt.pdf|PDF p8|17|W/卡|L4|原始 idle 未判别未加载与驻留
+P19|Watt.pdf|PDF p8|27|W/卡|A30|同上
+P20|A40proj.html|Consumption|14|W/卡|A40|与无进程约30 W冲突，状态未细分
+P22|Watt.pdf|PDF p8|12|W/卡|T4|测量前后与模型常驻未明
+P23|V100sxm.html|150 W cap|458|W/8卡|V100 SXM2 8卡|配置驻留未明
+P24|RTX4.md|Hardware、power|7–19|W/卡|RTX PRO 6000 Max-Q Workstation 未装模型|明确异板型，移出目标
+P25|MI210.html|MI100 and MI210|50|W/设备|约50 W，显存高频|两板共述，实际仪表和型号分配未证
+P30|MI355log.html|ROCm issue 5219|238|W/设备|MI355 简称|无后缀与可靠状态标签
+P33|Ascend.html|910B1 npu-smi 表首两行|88.4,92.1|W/NPU|910B1 有 HBM 占用|无事件，不知进程与测量域
+P33|AscendGuide.md|910B3 示例与 Power 释义|92.9|W/NPU|910B3 单次，文字约93 W|仅样例，完整板级域未证
+P39|K100log.html|hy-smi 说明|20|W/设备|实际为 Z200SM 示例|非 K100，拒绝迁移
+X04|Execution.pdf|PDF p5 图4|58|W/卡|A100 家族 deep idle 柱高|集群同时有 PCIe 80GB 和 SXM 40GB，不能落板型

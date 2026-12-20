@@ -1,0 +1,26 @@
+ref|id|state|grade|value|family|source|loc|deployment|method|condition|n|kind|cards|model|software|port|policy|round
+F01|P25|S0|B|36|MI210ROC|MI210rocm.html|ROCm/TheRock 9242，测试前列|MI210 64GB PCIe 单卡，300W 上限|测试前明确 idle 的监测值|空显存与利用率均为0，Perf high，加载后吞吐异常。高频可能偏高，故障环境也可能偏低，需异机复测|1|开发者测试|1|测试前|ROCm|rocm-smi Power|high|2
+F02|P26|S0|B|90|Frontier|OLCF.pdf|p9 accel[0-3]_power，p11 图，p28 双 GCD|Frontier 四块 MI250X|实验室报告每块约值|原系统空闲阶段，未明确所有上下文，按4块完整模组，每块两 GCD。遥测与实际供电有偏差，不能乘8|1|实验室遥测约值|4|无作业时|Cray PM|accel[i] 整模块|原平台|2
+F03|P31|S0|B|50|Intel|Max1100.pdf|Rev 1.0 PDF p22 §5.1 表5-1|Max 1100 PCIe 300 W|厂家给定约值|表列 Idle Power，假设未启动计算上下文，驱动、温度、时长未披露。驻留或锁频时有低估风险|1|厂家规格近似|1|未加载假定|未说明|AIC 板级功率要求|规格默认|2
+F04|P09|S1|B|72|SLO|SLO.pdf|p4 idle state 与400W，p6–7 评估配置|A100 每卡，按文中40GB、400W SXM 方案估|作者给出约数|明确引擎无在途请求。测量与模拟配置的板型同一性未证，取40GB SXM4 为条件，容量、锁频不符则停用，不借模拟主机300W|1|论文近似||FP16，模型组合见文中|vLLM 0.6.3|每 GPU|无在途请求|2
+X06|X05|S1|B|62,67|MaxQsg|RTXsg.md|single GPU results，Idle power|RTX PRO 6000 Blackwell Max-Q 300 W，单卡|原报区间的中点|服务器预热后驻留，原文范围未按模型分离。偏差方向未知，不能给 Server Edition|1|报告区间|1|混合模型|SGLang 8fdaa8787b|GPU 板卡|原部署|2
+X07|X05|S1|B|59,62.5|MaxQsg|RTXsg.md|two GPUs，Idle with a model loaded|RTX PRO 6000 Blackwell Max-Q 300 W，双卡|原始组118至125W，按2折算后取中点|仅作整对分摊，不代表单卡读数上限。板间不对称，单卡分布另报59至67 W|1|报告区间|2|混合模型|SGLang 8fdaa8787b|双卡 GPU 合计|双卡部署|2
+X08|X05|S0|B|7,19|MaxQfour|RTX4.md|Power and noise，Idle no model loaded|RTX PRO 6000 Blackwell Max-Q，4卡|未加载报告范围的中点|仅该工作站测试，无软件进程清单。另一平台的服务不能直接作差|1|报告区间|4|未加载|原装平台|卡侧|4卡|2
+X09|X06|S1|B|12|LeanR|leanR.html|R9700 段 Idle power with the model loaded|AMD Radeon AI PRO R9700 32GB 单卡|Ollama 持模空闲报告|Q4_K_M 和 MTP 打开，推理宿主，时长未披露。低时钟，部署改变可能上升，不套 Instinct|1|运维实测|1|Qwen3.8 27B|Ollama Vulkan|hwmon power1_average|Ollama 持模|2
+X11|X08|C-ctx|B|50|V100S|V100S.html|NVIDIA/cuda-samples #74，Finished|Tesla V100S，GEMM 完成释放显存后|报告约数|进程仍未退出，保留上下文假设。不同驱动释放行为可能降低，不视为无模型基准|1|开发者测试|1|GEMM 后|CUDA|GPU 卡侧|原进程|2
+F05|P09|S0|B|55.8,53.3,52.2,53.0|Perlmutter|Perlmutter.pdf|p2 硬件及p9 表II Node 1|Perlmutter 节点1，四张 A100 40GB 400W|四卡逐卡等权|论文基准行，结合 NERSC 页面按40GB SXM4，不能外推80GB节点。未证零上下文，机器背景和互联可能抬高|4|论文分卡|4|微基准外|Cray PM|节点 PM 分卡，1s|原节点|2
+F06|P09|S0|B|55,55,57,53|Perlmutter|Perlmutter.pdf|p2 硬件及p9 表II Node 2|Perlmutter 节点2，四张 A100 40GB 400W|四卡逐卡等权|微基准外空闲行，板型由平台文档交叉支持，未证零上下文，背景待核，节点与第一台分开|4|论文分卡|4|微基准外|Cray PM|节点 PM 分卡，1s|原节点|2
+F07|P11|S0|B|35.875|KIT|KIT.pdf|p82、p85–86 §4.5 表4.1|TOpAS 八卡 A100 PCIe 40GB 250 W|DCGM 组总287W 除8|无工作负载、后台就绪。测前4分钟，85%分位汇总可能偏高，单板分配未知。不得与SMI相加|1|整组折算|8|测试前|DCGM|GPU整组|原节点|2
+F08|P11|S0|B|34.875|KIT|KIT.pdf|p82、p86 表4.1|TOpAS 同组八卡 A100 PCIe 40GB|SMI 组总279W 除8|同一批并行计量，仅作方法对照。作者提到高查询率可提高读数。不得与DCGM相加|1|整组折算|8|测试前|SMI|GPU整组|原节点|2
+F09|P01|S0|B|68.75|DynamoLLM|Dynamo.pdf|HPCA p2、5 §C Fig3 文字|DGX H100 八张 SXM，TP8试验加载前|原报550W组总除8|作者明确区分加载前后，未披露逐卡与精确静置时长。试验标明2GHz，不保证裸空闲也保持锁频|1|整组折算|8|加载前|vLLM 平台|GPU整组|2 GHz 试验|2
+F10|P01|M-load|B|110|DynamoLLM|Dynamo.pdf|HPCA p2、5 §C Fig3 文字|DGX H100 八卡 TP8 加载后|原报880W组总除8|与550W的差为330W/组。只确认加载后，未核在线就绪与在途请求。禁用作S1|1|整组折算|8|Llama2-70B|vLLM|GPU整组|2 GHz 试验|2
+F11|P24|GAP|B|102|Blackwell|AgentPower.pdf|v2 p2–3 §III-B|双 RTX PRO 6000 Server，SWE-bench 工具执行|双卡平均合计204W除2|服务仍驻留，工具执行期的GPU非模型调用段。利用率接近零，切换可能抬高，非无任务待机|1|整组折算|2|Qwen3.8-27B BF16|vLLM 0.30.0|NVML GPU整组|TP2，各600W|2
+F12|P27|S0|B|128,128,126,123,122,122,124,125|ROCm_case|MI300monitor.html|PyTorch #138532 作者说明复现脚本启动前的八卡表|八卡 MI300X，NPS1 SPX，0x74a1，功率上限750 W|卡侧 Socket 读数等权，8张合计998 W|原作者核实启动前显存占比0%，GPU占比0%，132/900 MHz。无独立稳态窗，SPX 每个 socket 只对应一张完整物理 GPU。电路板辅助耗电未核定，若另有附属负载可能低估。|8|运行前遥测|8|未加载|ROCm SMI|Power(Socket) 原生物理GPU遥测，非UBB|auto，750W|2
+X12|X11|S0|B|19,21|Z200_note|Z200sm.html|§2.3 实测平台硬件配置|海光 ZIFANG Z200SM_71，Hygon 7185 四卡风冷|用作者报告区间的中点|硬件探测表，空闲温度48–49°C，未见时长和进程。仅按该标识、450W限额做条件测算。无法确认与其他海光型号同一性。|1|报告区间|4|未披露|hy-smi，DTK 22.10.1|DCU 单卡报告|风冷，450W|2
+X13|X12|S1|B|15|Fonte|5060.html|首个驻留表，第一行|RTX 5060 Ti 16GB，单卡一槽，131072上下文|作者60秒卡侧功率报告|加载后无在途请求，KV q4_0，MTP开，整机是另行建模，未给底层点。不可外推服务器卡。|1|运维实测|1|Qwen3.8-27B GSQ-RCO|llama.cpp 391fac1|NVIDIA 驱动能量计|MTP开|2
+X14|X12|S1|B|16|Fonte|5060.html|首个驻留表，第二行|RTX 5060 Ti 16GB，单卡一槽，131072上下文|作者60秒卡侧功率报告|与开启MTP为同机不同配置，未给底层时序，不定性归因。|1|运维实测|1|Qwen3.8-27B GSQ-RCO|llama.cpp 391fac1|NVIDIA 驱动能量计|MTP关|2
+X15|X12|S1|B|16|Fonte|5060.html|首个驻留表，第三行|RTX 5060 Ti 16GB，单卡一槽，131072上下文|作者60秒卡侧功率报告|加载后无在途请求，与27B同机，非独立节点。|1|运维实测|1|Ornith-1.5-35B-A3B IQ3_XXS|llama.cpp 391fac1|NVIDIA 驱动能量计|MTP未披露|2
+X16|X14|S0|B|34|Execution|Execution.pdf|PDF p5 图4、p3 表1、p15|RTX A6000，学术集群无驻留程序|同图矢量柱高近似，按0–250 W线性读图|板级功率，静态表列300 W，样本组的底层点数未披露，不向 RTX PRO 6000 服务器版外推。仅该状态。|1|论文图读||无驻留程序|NVML|板卡|集群原策略|2
+X17|X14|GAP|B|159|Execution|Execution.pdf|PDF p5 图4、p3 表1、p15|RTX A6000，学术集群执行空洞|同图矢量柱高近似，按0–250 W线性读图|板级功率，静态表列300 W，样本组的底层点数未披露，不向 RTX PRO 6000 服务器版外推。仅该状态。|1|论文图读||执行空洞|NVML|板卡|集群原策略|2
+X18|X15|S0|B|27|Execution|Execution.pdf|PDF p5 图4、p3 表1、p15|RTX 6000 Ada，学术集群无驻留程序|同图矢量柱高近似，按0–250 W线性读图|板级功率，静态表列300 W，样本组的底层点数未披露，不向 RTX PRO 6000 服务器版外推。仅该状态。|1|论文图读||无驻留程序|NVML|板卡|集群原策略|2
+X19|X15|GAP|B|109|Execution|Execution.pdf|PDF p5 图4、p3 表1、p15|RTX 6000 Ada，学术集群执行空洞|同图矢量柱高近似，按0–250 W线性读图|板级功率，静态表列300 W，样本组的底层点数未披露，不向 RTX PRO 6000 服务器版外推。仅该状态。|1|论文图读||执行空洞|NVML|板卡|集群原策略|2

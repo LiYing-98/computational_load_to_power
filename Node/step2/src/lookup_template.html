@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>空闲功率查询 · Node_step2</title>
+<style>
+:root{color-scheme:light;--ink:#12334b;--soft:#527084;--g:#00776b;--line:#d9e4ea;--air:#f0f5f7;--blue:#275a8b}
+*{box-sizing:border-box}body{font:15px/1.65 'Microsoft YaHei','Noto Sans CJK SC',system-ui,sans-serif;color:var(--ink);background:#f2f6f7;margin:0}
+main,header>div{width:min(1200px,94vw);margin:auto}header{background:#102f45;color:white;padding:30px 0}
+h1,h2,p{margin:0 0 9px}h1{font-size:31px;line-height:1.35}h2{font-size:21px}header p{color:#d5e5eb}small,.small{color:var(--soft);font-size:13px}
+.tag{color:#7de1cc;letter-spacing:2px;font-size:12px;font-weight:bold;margin-bottom:8px}
+#summary{display:flex;gap:16px 34px;flex-wrap:wrap;margin-top:14px;color:#d5e5eb}
+#summary b{color:white;font-size:21px;display:inline-block;margin-right:8px}
+.panel{background:white;margin-top:18px;border:1px solid var(--line);border-radius:9px;padding:21px}
+.filters{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:end}.filters>label{display:flex;flex-direction:column;font-size:13px;gap:5px;font-weight:bold}
+input,select,button{font:inherit;color:inherit;border:1px solid #aec4d0;background:white;border-radius:5px;padding:8px 12px;min-height:40px}
+input:focus-visible,button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #dc9622;outline-offset:2px}
+#search{width:235px}button{cursor:pointer;font-size:14px}button:hover{background:var(--air)}
+#reset{background:#eaf4f4;border-color:#c4dedc;color:#065f5b;font-weight:bold}
+.note{margin:12px 0 0;color:var(--soft);font-size:13px}
+.layout{display:grid;grid-template-columns:minmax(360px,41%) 1fr;gap:18px}
+.layout>.panel{min-width:0}.list{overflow:auto;max-height:605px;margin:10px -10px 0;padding:4px 10px}
+#items button{border:0;display:grid;grid-template-columns:43px auto minmax(104px,auto);gap:9px;align-items:center;width:100%;text-align:left;border-bottom:1px solid var(--line);padding:13px 5px;border-radius:0}
+#items .current{background:#e5f4f0;box-shadow:inset 3px 0 var(--g)}
+#items .value{text-align:right;font-weight:bold;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;padding:1px 7px;line-height:1.75;border-radius:4px;background:var(--air);font-weight:bold;font-size:13px;color:#587184}
+.A{background:#d9f3e8;color:#006253}.B{background:#dcECfc;color:#245a88}.C{background:#fff0ce;color:#94510a}
+.warn{padding:12px 14px;color:#704310;background:#fff7e6;border-left:3px solid #d49022;margin:12px 0}
+.keynumber{color:var(--g);font-size:28px;font-weight:700;letter-spacing:-.4px}.unit{color:var(--soft);font-size:13px;font-weight:400}
+dl{margin:10px 0;display:grid;grid-template-columns:100px minmax(0,1fr);font-size:14px}
+dt,dd{margin:0;padding:7px 0;border-bottom:1px solid #e7edf0;overflow-wrap:anywhere}
+dt{color:var(--soft)}
+#variant{width:100%;max-width:100%;font-size:14px;margin:6px 0 10px}
+a{color:#005f89;text-underline-offset:3px}
+#calculator .filters input{width:137px}
+#result{font-size:17px;font-weight:bold;color:var(--g);margin:13px 0 0}
+footer{padding:22px 0 34px;text-align:center;font-size:13px;color:var(--soft)}
+@media(max-width:810px){.layout{display:block}.list{max-height:310px}h1{font-size:25px}.panel{padding:16px}#items button{font-size:13px;grid-template-columns:37px auto 92px;gap:5px}dl{grid-template-columns:83px minmax(0,1fr)}}
+@media print{body{background:white}#controls,#directory,#calculator,footer{display:none}.layout{display:block}header{color:var(--ink);background:white}header p,#summary,#summary b{color:var(--ink)}}
+</style></head><body>
+<header><div><div class="tag">算电协同　 /　 NODE 02　 /　 V1.1</div>
+<h1>空闲与待机功率查询</h1><p>按设备、状态和部署选择功率。单卡、同组总量与整机输入分开显示。</p>
+<div id="summary"><span><b>47 / 172</b>含类比可估</span><span><b>37 / 172</b>限 A 与 B</span><span><b>4 / 43</b>可观测同组差</span><span><b>0 / 10</b>严格整机 N0</span></div></div></header>
+<main>
+<section class="panel" id="controls">
+<div class="filters"><label>设备或编号<input type="search" id="search" placeholder="如 H100、海光、P06"></label>
+<label>研究范围<select id="scope"><option value="core">43 个板卡方向</option><option value="pair">S1−S0 同组差</option><option value="diagnostic">板卡诊断状态</option><option value="server">10 个整机案例</option><option value="rack">2 个整柜方向</option><option value="extra">15 个扩展方向</option></select></label>
+<label>选择状态<select id="state"></select></label>
+<label>显示档位<select id="grade"><option value="all">全部档位与缺口</option><option value="AB">仅 A 或 B</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+<button id="reset">重置查询</button></div>
+<p class="note">A 同条件实测　 B 有条件的近似参考　 C 未验证类比，仅比较方案　 D 无可用值。列表按最佳档位筛选，展开后可切换配置。主表等权比例只代表本次清单。</p>
+</section>
+<div class="layout"><section class="panel" id="directory"><h2>匹配设备　<span class="small" id="count"></span></h2><div class="list" id="items"></div></section>
+<section class="panel" id="info" aria-live="polite"></section></div>
+<section class="panel" id="calculator"><h2>单项偏差能改变多少功率</h2><p class="small">手动假设，仅计算敏感性。正值为估计偏高。基准扣除取负的净卡数，若 S0 已参与推算 N0，请先合并同一项。</p>
+<div class="filters"><label>净卡数（可为负）<input id="cards" type="number" value="2000" step="1"></label><label>估计偏差（W/卡）<input id="bias" type="number" value="20" step="any"></label><label>持续小时<input id="hours" type="number" min="0" value="8760" step="any"></label><label>方案优势（kW）<input id="margin" type="number" min="0" value="10" step="any"></label></div><p id="result" role="status"></p>
+</section>
+<footer>本地离线查询　·　数据核验于 2026-12-20（北京时间）　·　只有主动打开原文链接时需要联网</footer>
+</main>
+<script type="application/json" id="evidence">__JSON__</script>
+
+<script>
+'use strict'
+const $=n=>document.getElementById(n), doc=JSON.parse($('evidence').textContent), fmt=v=>Number(v).toFixed(3).replace(/\.?0+$/,'')
+function el(tag,text,klass=''){let x=document.createElement(tag);x.className=klass;x.textContent=text??'';return x}
+function option(parent,key,text){let o=el('option',text);o.value=key;parent.append(o)}
+const primary=['S0','S1','M-post','M-engine'],aux=['C-ctx','M-load','GAP','Sleep'], labels=doc.labels
+const states={core:primary,pair:['pair'],diagnostic:aux,server:['Nb','N0'],rack:['N0'],extra:['any',...primary,...aux,'Nb']}
+function initState(){
+ let box=$('state');box.replaceChildren()
+ for(let state of states[$('scope').value])option(box,state,labels[state])
+}
+function show(record){
+ let box=$('info');box.replaceChildren()
+ if(!record){box.append(el('p','没有匹配记录。可清除关键词或切换范围。'));return}
+ let key=record.key
+ box.append(el('div',key+'　'+labels[record.state],'small'),el('h2',record.name))
+ if(!record.entries.length){
+  box.append(el('p','本项未给出可用数值','warn'),el('p',record.reason))
+  if(record.lower)box.append(el('p','仅见原测量状态下的下界描述，大于 '+record.lower+' W。未作为中心值。'))
+  if(record.observations.length){box.append(el('p','可继续核实的线索（不参与估值）','small'))
+   for(let ob of record.observations)box.append(el('p',ob.source_id+' · '+ob.reason,'small'))}
+  return
+ }
+ let choose=el('select');choose.id='variant';choose.setAttribute('aria-label','切换配置')
+ record.entries.forEach((r,i)=>option(choose,i,r.grade+'　'+r.state+'　'+r.short+'　'+r.name))
+ let full=el('div')
+ box.append(el('div','具体配置　·　'+record.entries.length+' 项','small'),choose,full)
+ function draw(){
+  let t=record.entries[Number(choose.value)]
+  full.replaceChildren()
+  let pill=el('span',t.grade+'　'+({A:'同条件实测',B:'近似参考',C:'未验证类比'})[t.grade],'pill '+t.grade)
+  let big=el('div',t.number+' ','keynumber');big.append(el('span',t.unit,'unit'));full.append(pill,big)
+  if(t.grade==='C')full.append(el('p','目标无直接实测。范围只描述供体或备选换算，未含跨硬件迁移误差。','warn'))
+  if(record.state==='pair')full.append(el('p',t.grade==='C'?'供体的同策略假设差，不计入实测配对。':'按原始未取整数计算，差值为同一组 S1 减 S0。','small'))
+  let pair=el('dl')
+  for(let [k,v] of t.fields)if(v!==''&&v!=null){pair.append(el('dt',k),el('dd',v))}
+  full.append(pair)
+  if(t.url?.startsWith('https://')){
+   const link=el('a',t.grade==='C'?'查看供体原始资料 ↗':'查看公开原始资料 ↗')
+   link.href=t.url;link.target='_blank';link.rel='noopener noreferrer';full.append(link)
+  }
+ }
+ choose.addEventListener('change',draw);draw()
+}
+function render(){
+ let st=$('state').value,gr=$('grade').value,kw=$('search').value.toLowerCase().trim()
+ let arr=doc.records.filter(x=>x.scope===$('scope').value&&(st===x.state||st==='any')&&(gr==='all'||gr.includes(x.grade))&&[x.key,x.name,x.raw,x.vendor].join(' ').toLowerCase().includes(kw))
+ if(st==='any')arr=arr.filter(x=>x.state==='any')
+ $('count').textContent=arr.length+' 项'
+ let list=$('items');list.replaceChildren()
+ for(let t of arr){
+  let btn=el('button');btn.append(el('span',t.key,'small'),el('span',t.name))
+  let right=el('span',t.entries.length?t.entries[0].short+'　':'缺值　','value')
+  right.append(el('span',t.grade,'pill '+t.grade));btn.append(right)
+  btn.addEventListener('click',()=>{
+   list.querySelectorAll('.current').forEach(n=>{n.classList.remove('current');n.removeAttribute('aria-current')})
+   btn.classList.add('current');btn.setAttribute('aria-current','true');show(t)
+  });list.append(btn)
+ }
+ if(list.firstChild)list.firstChild.click();else show(null)
+ list.scrollTop=0
+}
+function calculate(){
+ let [n,w,h,m]=['cards','bias','hours','margin'].map(x=>$(x).valueAsNumber)
+ $('result').textContent=(!Number.isInteger(n)||![n,w,h,m,n*w*h,m*1000].every(Number.isFinite)||h<0||m<0)?'请输入有效数字，卡数为整数，时长与优势非负。':
+ '功率偏差 '+fmt(n*w/1000)+' kW　·　电量偏差 '+fmt(n*w*h/1000)+' kWh　·　'+(n?'优势消失所需的不利偏差 '+fmt(m*1000/Math.abs(n))+' W/卡':'此项误差抵消')
+}
+$('scope').onchange=()=>{initState();render()}
+$('state').onchange=$('grade').onchange=$('search').oninput=render
+$('reset').onclick=()=>{$('scope').value='core';$('search').value='';$('grade').value='all';initState();render()}
+$('calculator').oninput=calculate
+initState();render();calculate()
+</script>
+</body></html>

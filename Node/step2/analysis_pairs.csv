@@ -1,0 +1,17 @@
+﻿pair_id,device_id,source_id,s0_id,s1_id,cards,devices,policy,S0_W,S1_W,delta_W,delta_per_card_W,method,comparable,grade
+A1_perf_boost_h100_sxm_vllm_baseline,P01,A1_perf_boost_h100_sxm.jsonl,A1_perf_boost_h100_sxm_bare,A1_perf_boost_h100_sxm_vllm_baseline,1,g07,默认/未置禁用标志,73.2935,128.58075,55.28725,55.28725,同文件同物理卡逐卡均值配对，S0 仅取参与子集,True,A
+A1_perf_boost_h100_sxm_vllm_flag_on,P01,A1_perf_boost_h100_sxm.jsonl,A1_perf_boost_h100_sxm_bare,A1_perf_boost_h100_sxm_vllm_flag_on,1,g07,禁用提升 CUDA_DISABLE_PERF_BOOST=1,73.2935,73.05875,-0.23474999999999113,-0.23474999999999113,同文件同物理卡逐卡均值配对，S0 仅取参与子集,True,A
+A1_perf_boost_a100_sxm4_vllm_baseline,P08,A1_perf_boost_a100_sxm4.jsonl,A1_perf_boost_a100_sxm4_bare,A1_perf_boost_a100_sxm4_vllm_baseline,1,g08,默认/未置禁用标志,64.04275,73.896,9.853250000000003,9.853250000000003,同文件同物理卡逐卡均值配对，S0 仅取参与子集,True,A
+A1_perf_boost_a100_sxm4_vllm_flag_on,P08,A1_perf_boost_a100_sxm4.jsonl,A1_perf_boost_a100_sxm4_bare,A1_perf_boost_a100_sxm4_vllm_flag_on,1,g08,禁用提升 CUDA_DISABLE_PERF_BOOST=1,64.04275,64.32725,0.2845000000000084,0.2845000000000084,同文件同物理卡逐卡均值配对，S0 仅取参与子集,True,A
+A1_multi_gpu_tp2_baseline,P01,A1_multi_gpu.jsonl,A1_multi_gpu_bare_idle,A1_multi_gpu_tp2_baseline,2,"g09,g10",默认/未置禁用标志,143.03674999999998,249.8395,106.80275,53.401375,同文件同物理卡逐卡均值配对，S0 仅取参与子集,True,A
+A1_multi_gpu_tp2_flag_on,P01,A1_multi_gpu.jsonl,A1_multi_gpu_bare_idle,A1_multi_gpu_tp2_flag_on,2,"g09,g10",禁用提升 CUDA_DISABLE_PERF_BOOST=1,143.03674999999998,143.50125,0.46450000000001523,0.23225000000000762,同文件同物理卡逐卡均值配对，S0 仅取参与子集,True,A
+A1_multi_gpu_tp4_baseline,P01,A1_multi_gpu.jsonl,A1_multi_gpu_bare_idle,A1_multi_gpu_tp4_baseline,4,"g09,g10,g11,g12",默认/未置禁用标志,286.8265,502.34024999999997,215.51374999999996,53.87843749999999,同文件同物理卡逐卡均值配对，S0 仅取参与子集,True,A
+A1_multi_gpu_tp4_flag_on,P01,A1_multi_gpu.jsonl,A1_multi_gpu_bare_idle,A1_multi_gpu_tp4_flag_on,4,"g09,g10,g11,g12",禁用提升 CUDA_DISABLE_PERF_BOOST=1,286.8265,287.2285,0.4019999999999868,0.1004999999999967,同文件同物理卡逐卡均值配对，S0 仅取参与子集,True,A
+A1_multi_gpu_dp2_baseline,P01,A1_multi_gpu.jsonl,A1_multi_gpu_bare_idle,A1_multi_gpu_dp2_baseline,2,"g09,g10",默认/未置禁用标志,143.03674999999998,246.02100000000002,102.98425000000003,51.492125000000016,同文件同物理卡逐卡均值配对，S0 仅取参与子集,True,A
+A1_multi_gpu_dp2_flag_on,P01,A1_multi_gpu.jsonl,A1_multi_gpu_bare_idle,A1_multi_gpu_dp2_flag_on,2,"g09,g10",禁用提升 CUDA_DISABLE_PERF_BOOST=1,143.03674999999998,142.971,-0.06574999999997999,-0.032874999999989996,同文件同物理卡逐卡均值配对，S0 仅取参与子集,True,A
+A1_multi_gpu_tpdp_baseline,P01,A1_multi_gpu.jsonl,A1_multi_gpu_bare_idle,A1_multi_gpu_tpdp_baseline,4,"g09,g10,g11,g12",默认/未置禁用标志,286.8265,503.31675,216.49025,54.1225625,同文件同物理卡逐卡均值配对，S0 仅取参与子集,True,A
+A1_multi_gpu_tpdp_flag_on,P01,A1_multi_gpu.jsonl,A1_multi_gpu_bare_idle,A1_multi_gpu_tpdp_flag_on,4,"g09,g10,g11,g12",禁用提升 CUDA_DISABLE_PERF_BOOST=1,286.8265,289.3175,2.4909999999999854,0.6227499999999964,同文件同物理卡逐卡均值配对，S0 仅取参与子集,True,A
+A10-stop,P18,A10Q.md,E08,E09,1,同一会话 A10,服务停止与驻留,15,56,41,41.0,同卡报告近似,True,B
+V100-warm,P23,V100ai.md,E14,E15,2,同机两张 V100,冷暖配置,49,73,24,12.0,同卡报告近似，P100 另计,True,B
+estimated_P12,P12,analog,C_P12_S0,C_P12_S1,1,同一供体单卡，目标假定同组,默认 TP1,64.04275,73.896,9.853250000000003,9.853250000000003,同源反事实，仅比较假设情景，非实测配对,True,C
+estimated_P13,P13,analog,C_P13_S0,C_P13_S1,1,同一供体单卡，目标假定同组,默认 TP1,73.2935,128.58075,55.28725,55.28725,同源反事实，仅比较假设情景，非实测配对,True,C

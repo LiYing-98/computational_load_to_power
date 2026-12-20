@@ -1,0 +1,16 @@
+﻿device_id,state,parameter_id,grade,mid_W,source_id,deployment,measurement,applicability
+P06,S0,E18,B,138.0,Execution.pdf,学术集群 B200，无驻留程序,板卡,原文 deep idle，非空载厂家保证，与 A1 差异需测定。约1–2W 读图分辨率不含工况差
+P01,S0,E20,B,69.0,Execution.pdf,H100 deep idle,板卡,无程序，板级约值，频率政策未匹配
+P15,S0,E22,B,35.0,Execution.pdf,L40S deep idle,板卡,无程序，板级约值
+P04,S0,E06,B,75.63,mdpi.html,独占 H200 首台 pod,卡侧能量计,仅明确 H200，假设对应目标板型，未排除 NVL，不能跨宿主标定
+P11,S0,F07,B,35.875,KIT.pdf,TOpAS 八卡 A100 PCIe 40GB 250 W,GPU整组,无工作负载、后台就绪。测前4分钟，85%分位汇总可能偏高，单板分配未知。不得与SMI相加
+P11,S0,F08,B,34.875,KIT.pdf,TOpAS 同组八卡 A100 PCIe 40GB,GPU整组,同一批并行计量，仅作方法对照。作者提到高查询率可提高读数。不得与DCGM相加
+P01,S1,E02,B,126.3,LLM.pdf,首请求前，常规 H100,卡侧 DCGM,短前窗与稳态等候不同，SXM 按表4对应，分组卡数和时长未逐一复核
+P01,S1,E03,B,77.8,LLM.pdf,首请求前，锁频主机,卡侧 DCGM,锁频与主机变化混杂，不能当禁用提升策略实测
+P08,S1,E04,B,72.9,LLM.pdf,A100 服务就绪至首请求,卡侧 DCGM,按表4 SXM 80GB 近似，推理子集未逐机核对
+P04,S1,E05,B,120.9,LLM.pdf,H200 服务就绪至首请求,卡侧 DCGM,按表4 SXM 141GB 近似，推理子集未逐机核对。缺同卡 S0
+P01,S1,A2_1,B,124.16563333372275,A2_gpu_tp2_20261031_1940.jsonl.meta.json,TP2 / pod1 / 常规 KV 口径，见源文件,NVML 板卡,就绪且预热后无请求。短窗、不同宿主或 KV 设置，实际能量端点未留。不可借 A1 计算实测差。
+P01,S1,A2_2,B,120.3347956361807,A2_share_kvfp8_tp2_20261108_1831.jsonl.meta.json,TP2 / pod2 / KV FP8,NVML 板卡,就绪且预热后无请求。短窗、不同宿主或 KV 设置，实际能量端点未留。不可借 A1 计算实测差。
+P01,S1,A2_3,B,120.81804111885235,A2_gpu_tp2_20261108_1944.jsonl.meta.json,TP2 / pod2 / 常规 KV 口径，见源文件,NVML 板卡,就绪且预热后无请求。短窗、不同宿主或 KV 设置，实际能量端点未留。不可借 A1 计算实测差。
+P01,S0,F09,B,68.75,Dynamo.pdf,DGX H100 八张 SXM，TP8试验加载前,GPU整组,作者明确区分加载前后，未披露逐卡与精确静置时长。试验标明2GHz，不保证裸空闲也保持锁频
+P01,M-load,F10,B,110.0,Dynamo.pdf,DGX H100 八卡 TP8 加载后,GPU整组,与550W的差为330W/组。只确认加载后，未核在线就绪与在途请求。禁用作S1
