@@ -112,7 +112,11 @@ def build():
   if not a:continue
   h.update(cpu_model_raw=h.get('cpu_model_raw')or c,cpu_model=a['name'],spec_url=a['url'],physical_cores_per_socket=a['cores'],tdp_per_socket_W=a['TDP_W'],processor_base_power_W=a['base_power_W'],base_GHz_per_socket=a['GHz'],base_GHz_node=a['GHz'],base_GHz_node_note='频率不按路数相加，异构大小核不合并')
   if n:h.update(physical_cores_total=int(n)*a['cores'],tdp_total_W=int(n)*a['TDP_W'])
+ from meter4 import annotate,normalize_pair
+ hh={x['host_id']:x for x in H}
+ ww={x['window_id']:annotate(x,hh.get(x.get('host_id'),{}))for x in W}
  for p in P:
+  normalize_pair(p,ww[p['from_window_id']],ww[p['to_window_id']])
   if p.get('other_delta_W','')!='':p['estimated_delta_W' if p['source_id']=='IPOLICY' else 'reported_delta_W']=p['other_delta_W']
  for x in S:
   if not x.get('license'):x['license']='未核，未纳入数据，仅保留公开定位'

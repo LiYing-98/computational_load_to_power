@@ -1,0 +1,389 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Node_step4 专项复算｜本机标定、跨机借值与调档核账</title><style>body{margin:auto;max-width:1030px;font:16px/1.8 'Microsoft YaHei',sans-serif;color:#153349;background:#fff;padding:28px 5vw 80px}h1{font-size:32px;line-height:1.36}h2{font-size:23px;margin-top:1.8em;border-top:2px solid #168980;padding-top:.65em}h3{margin-top:1.6em}a{color:#1463aa;text-decoration:none}strong{color:#006b65}table{width:100%;font-size:.9em;border-collapse:collapse;line-height:1.6}td,th{padding:.54em;border-bottom:1px solid #d2e2e9}th{background:#e5eff6}th:first-child,td:first-child{text-align:left}tr:nth-child(even){background:#f6f9fa}img{display:block;width:100%;max-height:90vh;object-fit:contain;margin:auto}header{color:#08786e;border-bottom:1px solid #bfd2dc;font-size:14px;letter-spacing:.04em;padding-bottom:14px}pre{white-space:pre-wrap;background:#f1f6fa;padding:14px}code{font-size:.88em}p,td{overflow-wrap:anywhere}@page{size:A4;margin:16mm 16mm} @media print{header{display:none}body{padding:0;font-size:10pt;line-height:1.54}h1{font-size:19pt}h2{font-size:14pt;margin-top:1em}h3{font-size:12pt}a{color:#15475f}h1,h2,h3{break-after:avoid}tr,img{break-inside:avoid}hr{break-after:page;border:0}}</style><header>NODE 04　 /　CPU 封装功率　　 <a href="../decision.html">决策摘要</a>　　 <a href="../report.html">完整报告</a>　　 <a href="../results/step5_interface.csv">数据接口</a></header><h1>Node_step4 专项复算｜本机标定、跨机借值与调档核账</h1>
+<p>三次既有会话中，用最早五个开发窗估算后续运行功率，CPU 代理量 MAE 为 0.505～2.054 W。另在全部留出窗上比较本机和跨机标定，借用其他主机常量时，绝对误差超过 10 W 的窗口从本机标定的 1 个增至 277 个。Blackwell 的两个部署即使在同一硬件平台上，CPU 五档平均值也相差 41.8 W。规划时应按主机、部署与状态标注参数，优先安排本地标定。</p>
+<p>以下误差为估算减观测，MAE 为逐窗或逐档绝对误差的算术平均。功率单位为 W。NLR 采用两个 RAPL 顶层通道 cpu-0 与 cpu-1 的和，未另加子域，逐机拓扑和计量边界仍待核实。所有 NLR 误差只衡量这一代理量。CPU 标定不使用 GPU 功率，实测 GPU 仅用于 C3 事后核账。</p>
+<h2>C1　何时可以结束早期标定</h2>
+<p>在 <a href="https://data.nlr.gov/submissions/312">NLR 312</a> 的<a href="../kestrel/windows.csv">窗口表</a>内按主机、会话和工况分组，按开始时间递增取前五个开发窗，以这五个功率值的中位数为早期常量。只在开始时间不早于第五窗结束的原留出窗上评分。全开发集对照采用下中位数，三组均包含首次评分之后才结束的开发窗，只作回顾对照。</p>
+<table>
+<thead>
+<tr>
+  <th>工况</th>
+  <th style="text-align:right">后续窗</th>
+  <th style="text-align:right">早期常量</th>
+  <th style="text-align:right">全开发集常量</th>
+  <th style="text-align:right">早期 MAE</th>
+  <th style="text-align:right">全开发集 MAE</th>
+  <th style="text-align:right">早期最大绝对误差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>在线定时</td>
+  <td style="text-align:right">39</td>
+  <td style="text-align:right">228.880</td>
+  <td style="text-align:right">230.316</td>
+  <td style="text-align:right">2.054</td>
+  <td style="text-align:right">1.704</td>
+  <td style="text-align:right">4.96</td>
+</tr>
+<tr>
+  <td>在线有限请求</td>
+  <td style="text-align:right">214</td>
+  <td style="text-align:right">243.350</td>
+  <td style="text-align:right">243.989</td>
+  <td style="text-align:right">0.953</td>
+  <td style="text-align:right">0.760</td>
+  <td style="text-align:right">4.32</td>
+</tr>
+<tr>
+  <td>离线批量</td>
+  <td style="text-align:right">240</td>
+  <td style="text-align:right">248.754</td>
+  <td style="text-align:right">248.577</td>
+  <td style="text-align:right">0.505</td>
+  <td style="text-align:right">0.449</td>
+  <td style="text-align:right">10.39</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+  <th>工况</th>
+  <th style="text-align:right">五窗有效观测 s</th>
+  <th style="text-align:right">首窗开始至末窗结束 s</th>
+  <th>按时间的档位</th>
+  <th>五个窗口 ID（与档位同序）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>在线定时</td>
+  <td style="text-align:right">899.700</td>
+  <td style="text-align:right">1780.239</td>
+  <td>1 2 4 5 6 计划请求/秒</td>
+  <td>K_rate_000001、K_rate_000002、K_rate_000004、K_rate_000005、K_rate_000006</td>
+</tr>
+<tr>
+  <td>在线有限请求</td>
+  <td style="text-align:right">237.599</td>
+  <td style="text-align:right">447.123</td>
+  <td>10 20 40 50 60 计划请求/秒</td>
+  <td>K_finite_000001、K_finite_000002、K_finite_000004、K_finite_000005、K_finite_000006</td>
+</tr>
+<tr>
+  <td>离线批量</td>
+  <td style="text-align:right">208.372</td>
+  <td style="text-align:right">216.474</td>
+  <td>550 550 550 275 275 条/批</td>
+  <td>K_offline_000000、K_offline_000001、K_offline_000002、K_offline_000003、K_offline_000004</td>
+</tr>
+</tbody>
+</table>
+<p>有效观测时长合计各窗实际覆盖秒数，跨时含间隔。五窗方案的 MAE 比全开发集高 0.055～0.350 W，能够提前出值。离线批量仍有单窗误差超过 10 W。三个会话的时长、负荷顺序和重复档位各异，无法推出通用最低窗数或跨日稳定性。</p>
+<p><a href="c1_scope.csv">筛选分母</a> · <a href="c1_anchors.csv">五窗观测</a> · <a href="c1_cases.csv">逐窗结果与排除原因</a> · <a href="c1_summary.csv">同窗比较</a></p>
+<h2>C2　借用其他主机常量的风险有多大</h2>
+<p>本机取当前会话开发窗功率升序后零基位置 (n−1)//2 的值。借用方案先分别求另两台主机各自的开发集下中位数，再各按一半权重平均。遮蔽全部留出功率后重算，早期、本机和供体标定值均保持不变。</p>
+<p>下表各格均按本机 / 借用排列，阈值列统计绝对误差严格超过指定值的窗数。10 W 为示例容差，5 W 与 15 W 显示结论对容差的敏感性。</p>
+<table>
+<thead>
+<tr>
+  <th>目标工况</th>
+  <th style="text-align:right">窗数</th>
+  <th style="text-align:right">常量 W</th>
+  <th style="text-align:right">MAE W</th>
+  <th style="text-align:right">&gt;5 W</th>
+  <th style="text-align:right">&gt;10 W</th>
+  <th style="text-align:right">&gt;15 W</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>在线定时</td>
+  <td style="text-align:right">40</td>
+  <td style="text-align:right">230.316 / 246.283</td>
+  <td style="text-align:right">1.695 / 16.110</td>
+  <td style="text-align:right">0 / 40</td>
+  <td style="text-align:right">0 / 40</td>
+  <td style="text-align:right">0 / 27</td>
+</tr>
+<tr>
+  <td>在线有限请求</td>
+  <td style="text-align:right">215</td>
+  <td style="text-align:right">243.989 / 239.446</td>
+  <td style="text-align:right">0.763 / 4.681</td>
+  <td style="text-align:right">0 / 62</td>
+  <td style="text-align:right">0 / 0</td>
+  <td style="text-align:right">0 / 0</td>
+</tr>
+<tr>
+  <td>离线批量</td>
+  <td style="text-align:right">240</td>
+  <td style="text-align:right">248.577 / 237.153</td>
+  <td style="text-align:right">0.449 / 11.406</td>
+  <td style="text-align:right">1 / 240</td>
+  <td style="text-align:right">1 / 237</td>
+  <td style="text-align:right">0 / 1</td>
+</tr>
+<tr>
+  <td>按窗汇总</td>
+  <td style="text-align:right">495</td>
+  <td style="text-align:right">各组分别标定</td>
+  <td style="text-align:right">0.686 / 8.865</td>
+  <td style="text-align:right">1 / 342</td>
+  <td style="text-align:right">1 / 277</td>
+  <td style="text-align:right">0 / 28</td>
+</tr>
+</tbody>
+</table>
+<p>C2 使用全部 495 个留出窗。A2 要求同扫描完整配对，K_finite_000692 无配对，故为 494 窗、247 对。C1 只排除标定结束前已开始的 K_rate_000003、K_finite_000003，保留 493 窗。三者的筛选规则相互独立。</p>
+<p>另按原留一主机方法，用其他两机全部运行窗各自的下中位数等权平均，预测目标机所有运行窗。逐一核对原预测键与功率。三组 MAE 依上表顺序为 16.018、4.727、11.473 W，主机等权为 10.739 W，2,424 窗等权为 8.998 W。该历史复核的供体范围更宽，其常量不参与上述留出对照。</p>
+<p>借值在在线定时明显偏高，在离线批量明显偏低。即便在线有限请求没有超过 10 W 的记录，按 5 W 检查也有 62 窗超限。主机、工况和采集日期混杂，无法据此分离纯硬件效应。异机借值只宜做有来源和误差说明的情景试算。</p>
+<p><a href="c2_membership.csv">全窗归属与历史误差</a> · <a href="c2_donors.csv">供体及权重</a> · <a href="c2_cases.csv">相同留出逐窗比较</a> · <a href="c2_summary.csv">阈值汇总</a> · <a href="c2_historical.csv">历史留一主机复核</a></p>
+<h2>C3　部署变化与调档漏算</h2>
+<p><a href="https://arxiv.org/pdf/2609.29707v2#page=5">Blackwell v2 表 III</a> 的<a href="../audit/blackwell.csv">两部署五档原报均值</a>中，Qwen3.8-27B（BF16 TP2）与 gpt-oss-20b（MXFP4 TP1 + idle）的 CPU 五档等权均值分别为 355.4 与 313.6 W，相差 41.8 W。每轮只读该标定档两部署各一个 CPU 值，分别拿两者平均值和各自读数预测其余八个均值。</p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:right">标定请求/秒</th>
+  <th style="text-align:right">留出均值数</th>
+  <th style="text-align:right">共用常量 MAE</th>
+  <th style="text-align:right">分部署 MAE</th>
+  <th style="text-align:right">MAE 降幅 W</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">8</td>
+  <td style="text-align:right">20.500</td>
+  <td style="text-align:right">6.750</td>
+  <td style="text-align:right">13.750</td>
+</tr>
+<tr>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">8</td>
+  <td style="text-align:right">20.875</td>
+  <td style="text-align:right">6.125</td>
+  <td style="text-align:right">14.750</td>
+</tr>
+<tr>
+  <td style="text-align:right">4</td>
+  <td style="text-align:right">8</td>
+  <td style="text-align:right">18.375</td>
+  <td style="text-align:right">12.625</td>
+  <td style="text-align:right">5.750</td>
+</tr>
+<tr>
+  <td style="text-align:right">8</td>
+  <td style="text-align:right">8</td>
+  <td style="text-align:right">21.875</td>
+  <td style="text-align:right">7.125</td>
+  <td style="text-align:right">14.750</td>
+</tr>
+<tr>
+  <td style="text-align:right">16</td>
+  <td style="text-align:right">8</td>
+  <td style="text-align:right">22.875</td>
+  <td style="text-align:right">9.875</td>
+  <td style="text-align:right">13.000</td>
+</tr>
+</tbody>
+</table>
+<p>分部署标定各轮均降低 MAE，降幅为 5.750～14.750 W。共重复使用 10 个原报均值，不能当作 40 个独立试验。模型、精度、用卡、并行和后台因素无法单独识别。</p>
+<p>同部署内按后档减前档。N 为整机，G 为 GPU 合计，C 为 CPU，余项 ΔR＝ΔN−ΔG−ΔC，以下各差值单位均为 W。</p>
+<table>
+<thead>
+<tr>
+  <th>部署</th>
+  <th>请求/秒</th>
+  <th style="text-align:right">ΔN</th>
+  <th style="text-align:right">ΔG</th>
+  <th style="text-align:right">ΔC</th>
+  <th style="text-align:right">ΔN−ΔG</th>
+  <th style="text-align:right">ΔR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Qwen3.8-27B</td>
+  <td>1→2</td>
+  <td style="text-align:right">41</td>
+  <td style="text-align:right">29</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">12</td>
+  <td style="text-align:right">11</td>
+</tr>
+<tr>
+  <td>Qwen3.8-27B</td>
+  <td>2→4</td>
+  <td style="text-align:right">9</td>
+  <td style="text-align:right">5</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">4</td>
+  <td style="text-align:right">4</td>
+</tr>
+<tr>
+  <td>Qwen3.8-27B</td>
+  <td>4→8</td>
+  <td style="text-align:right">47</td>
+  <td style="text-align:right">34</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">13</td>
+  <td style="text-align:right">13</td>
+</tr>
+<tr>
+  <td>Qwen3.8-27B</td>
+  <td>8→16</td>
+  <td style="text-align:right">-21</td>
+  <td style="text-align:right">-3</td>
+  <td style="text-align:right">-7</td>
+  <td style="text-align:right">-18</td>
+  <td style="text-align:right">-11</td>
+</tr>
+<tr>
+  <td>gpt-oss-20b</td>
+  <td>1→2</td>
+  <td style="text-align:right">65</td>
+  <td style="text-align:right">64</td>
+  <td style="text-align:right">4</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">-3</td>
+</tr>
+<tr>
+  <td>gpt-oss-20b</td>
+  <td>2→4</td>
+  <td style="text-align:right">33</td>
+  <td style="text-align:right">44</td>
+  <td style="text-align:right">-20</td>
+  <td style="text-align:right">-11</td>
+  <td style="text-align:right">9</td>
+</tr>
+<tr>
+  <td>gpt-oss-20b</td>
+  <td>4→8</td>
+  <td style="text-align:right">76</td>
+  <td style="text-align:right">45</td>
+  <td style="text-align:right">28</td>
+  <td style="text-align:right">31</td>
+  <td style="text-align:right">3</td>
+</tr>
+<tr>
+  <td>gpt-oss-20b</td>
+  <td>8→16</td>
+  <td style="text-align:right">75</td>
+  <td style="text-align:right">43</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">32</td>
+  <td style="text-align:right">31</td>
+</tr>
+</tbody>
+</table>
+<p>八个相邻档的平均绝对差 |ΔN−ΔG| 为 15.25 W，扣除 CPU 后的平均 |ΔR| 为 10.625 W。差值可相互抵消，两项均值之差不能代表平均 |ΔC|（7.625 W）。以 gpt-oss-20b 为例，4→8 档若忽略 CPU，会把 28 W 错计入余项，使其由 3 W 变成 31 W。8→16 档 CPU 只增加 1 W，仍剩 31 W。倒算余项包含其他组件、计量边界与舍入影响，无法单独识别部件功率，也无法用作独立真值。端点比较没有响应时序，不能证明限时调节能力。</p>
+<p><a href="c3_cases.csv">标定与留出键</a> · <a href="c3_calibrations.csv">逐档标定</a> · <a href="c3_changes.csv">调档明细</a> · <a href="c3_summary.csv">部署汇总</a></p>
+<h2>C4　原表精度能否识别 ORFEO 差异</h2>
+<p>取 <a href="https://arxiv.org/pdf/2611.22160v1#page=9">ORFEO 表 VI</a> 的<a href="../parameters/orfeo_serving.csv">八行转录</a>。假设每千输出词元 CPU 能耗 E（Wh）与输出速率 T（词元/秒）计量口径一致，则平均功率为 3.6 × E × T。两列各允许末位半单位 0.005 的舍入，因均为正，分别将两者同时减去、加上半单位求上下界。末列固定示例 474 W，按原报 T 反求 474 / (3.6 × T)，四舍五入至两位小数。</p>
+<table>
+<thead>
+<tr>
+  <th>键</th>
+  <th>模型</th>
+  <th style="text-align:right">活动卡</th>
+  <th style="text-align:right">E</th>
+  <th style="text-align:right">T</th>
+  <th style="text-align:right">反算 W</th>
+  <th style="text-align:right">舍入范围 W</th>
+  <th style="text-align:right">示例还原 E</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>OR01</td>
+  <td>GPT-OSS-120B</td>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">0.09</td>
+  <td style="text-align:right">1478.31</td>
+  <td style="text-align:right">478.972</td>
+  <td style="text-align:right">452.36133～505.58373</td>
+  <td style="text-align:right">0.09</td>
+</tr>
+<tr>
+  <td>OR02</td>
+  <td>GPT-OSS-120B</td>
+  <td style="text-align:right">4</td>
+  <td style="text-align:right">0.09</td>
+  <td style="text-align:right">1501.70</td>
+  <td style="text-align:right">486.551</td>
+  <td style="text-align:right">459.51867～513.58311</td>
+  <td style="text-align:right">0.09</td>
+</tr>
+<tr>
+  <td>OR03</td>
+  <td>GPT-OSS-120B</td>
+  <td style="text-align:right">8</td>
+  <td style="text-align:right">0.09</td>
+  <td style="text-align:right">1491.43</td>
+  <td style="text-align:right">483.223</td>
+  <td style="text-align:right">456.37605～510.07077</td>
+  <td style="text-align:right">0.09</td>
+</tr>
+<tr>
+  <td>OR04</td>
+  <td>Llama-4-Scout-17B</td>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">0.14</td>
+  <td style="text-align:right">928.01</td>
+  <td style="text-align:right">467.717</td>
+  <td style="text-align:right">451.01043～484.42383</td>
+  <td style="text-align:right">0.14</td>
+</tr>
+<tr>
+  <td>OR05</td>
+  <td>Llama-4-Scout-17B</td>
+  <td style="text-align:right">4</td>
+  <td style="text-align:right">0.13</td>
+  <td style="text-align:right">1048.44</td>
+  <td style="text-align:right">490.670</td>
+  <td style="text-align:right">471.79575～509.54427</td>
+  <td style="text-align:right">0.13</td>
+</tr>
+<tr>
+  <td>OR06</td>
+  <td>Llama-4-Scout-17B</td>
+  <td style="text-align:right">8</td>
+  <td style="text-align:right">0.14</td>
+  <td style="text-align:right">973.74</td>
+  <td style="text-align:right">490.765</td>
+  <td style="text-align:right">473.23521～508.29489</td>
+  <td style="text-align:right">0.14</td>
+</tr>
+<tr>
+  <td>OR07</td>
+  <td>Qwen3-VL-235B-Thinking</td>
+  <td style="text-align:right">4</td>
+  <td style="text-align:right">0.16</td>
+  <td style="text-align:right">799.73</td>
+  <td style="text-align:right">460.644</td>
+  <td style="text-align:right">446.24655～475.04259</td>
+  <td style="text-align:right">0.16</td>
+</tr>
+<tr>
+  <td>OR08</td>
+  <td>Qwen3-VL-235B-Thinking</td>
+  <td style="text-align:right">8</td>
+  <td style="text-align:right">0.14</td>
+  <td style="text-align:right">964.87</td>
+  <td style="text-align:right">486.294</td>
+  <td style="text-align:right">468.92439～503.66475</td>
+  <td style="text-align:right">0.14</td>
+</tr>
+</tbody>
+</table>
+<p>八个区间的交集为 <strong>473.23521～475.04259 W</strong>，下界来自 OR06，上界来自 OR07。示例值还原 8/8 行。原表精度容许共同功率，也容许各行真实值不同，无法据此辨明组间差异。舍入范围只反映显示精度，不具置信水平。474 W 不予参数准入，另时段约 456.35 W 不能作为本次待机基线相减。</p>
+<p><a href="c4_intervals.csv">逐行换算</a> · <a href="c4_summary.csv">交集及示例还原</a></p>
+<h2>使用边界与复现</h2>
+<p>上述常量限于 S2 推理运行。S0 裸空闲到 S1 服务就绪、S1 到 S2、S0 到 S2 仍缺同机同口径完整证据，不能用跨机值、间隙或另时段值填补。S2 到 S2 仅支持给定部署下的档间比较。后续核算如缺同步 CPU 变化量，应把 ΔN−ΔG 明确标为含 CPU 的未拆分差额，保留未知项，避免将 CPU 变化全归给其他部件。</p>
+<p>在 Node/step4 目录执行以下命令，直接从公开 CSV 生成明细、汇总和本报告。</p>
+<pre><code class="language-text">python -B -X utf8 src/supplement4.py
+</code></pre>
+<p><a href="../src/supplement4.py">生成程序</a> 以十进制 38 位有效数字运算，CSV 保留计算精度，<a href="supplement.json">机器可读汇总</a> 使用 JSON 数值。表内展示舍入不回流计算。除三份来源表外，<a href="../kestrel/joint_errors.csv">配对键</a>、<a href="../kestrel/predictions.csv">历史预测</a> 和<a href="../kestrel/metrics.csv">历史指标</a> 仅用于对照。外部核验脚本及其输出不参与标定、筛选或求值。</p>
+</html>

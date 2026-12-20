@@ -1,10 +1,10 @@
 """Offline CPU query. Original conditions, scenarios and approved parameters use separate fields."""
 from pathlib import Path
 import sys,csv,json,argparse
-from functools import lru_cache
 ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT/'src'))
-from ledger4 import count,number,value,identity,devices
+from ledger4 import count,number,value,identity
+from approval4 import load_register
 def read(path):
     with (ROOT/path).open(encoding='utf-8-sig',newline='')as f:return list(csv.DictReader(f))
 def write(path,rows):
@@ -16,7 +16,7 @@ def write(path,rows):
         w.writeheader();w.writerows(rows)
 COUNTS={'sockets','gpu_installed','gpu_active','nodes','fleet_nodes','batch_size','service_instances','task_count'}
 NUM=COUNTS|{'rate_before_req_s','rate_after_req_s','tdp_per_socket_W'}
-CONFIG=set('platform cpu_model sockets gpu gpu_installed gpu_active policy engine model deployment service_instances task_count rate_before_req_s rate_after_req_s batch_size host_id record_id tdp_per_socket_W reference_window'.split())
+CONFIG=set('platform cpu_model sockets gpu gpu_installed gpu_active policy engine model deployment service_instances task_count rate_before_req_s rate_after_req_s batch_size host_id record_id target_id tdp_per_socket_W reference_window'.split())
 META=set('question case_id target mode unit nodes fleet_nodes from_state to_state allow_scenario'.split())
 STATES={'C0':('','S0'),'C1':('','S1'),'C2':('','S2'),'dC01':('S0','S1'),'dC12':('S1','S2'),'dC02':('S0','S2'),'dC22':('S2','S2'),'cut22':('S2','S2'),'cut21':('S2','S1'),'cut20':('S2','S0'),'N':('','')}
 def key(s):return ' '.join(str(s).split()).casefold()
@@ -50,23 +50,10 @@ def normalize(q):
     q['allow_scenario']=key(q.get('allow_scenario',False))=='true'
     if q['mode']=='P' and q.get('reference_window'):raise ValueError('事前模式禁止使用目标机实测标定窗')
     return q
-@lru_cache(maxsize=1)
-def database():
-    hosts={r['host_id']:r for r in read('idle/hosts.csv')}
-    windows={r['window_id']:r for r in read('idle/windows.csv')}
-    readings=read('idle/socket_readings.csv')
-    records=[]
-    for z in read('idle/anchors.csv'):
-        if z['strict']!='True'or z['state']!='S0':continue
-        w=windows[z['case_id']];h=hosts[z['host_id']]
-        p=[s for s in readings if s['window_id']==z['case_id']and s['domain']=='package'and s['unit']=='W']
-        if not (w['host_id']==h['host_id']and z['cpu_model']==h['cpu_model']and w['status']=='formal_summary'and w['state']=='S0'and w['state_quality']=='已确认'and w['meter_class']=='已核实全机封装'):continue
-        if not len(p)==count(z['n'])==len(devices([s['socket_id']for s in p])or ())==count(h['sockets_installed']):continue
-        if not all(value(s['value'])for s in p)or number(z['TDP_W'])!=number(h['tdp_per_socket_W']):continue
-        if not number(w['CPU_mean_W'])==number(z['total_W'])==sum(number(s['value'])for s in p):continue
-        if z['case_id']!='IJAVA_0':continue
-        records.append(dict(target='C0',record_id=z['case_id'],host_id=h['host_id'],cpu_model=h['cpu_model'],platform=h['platform'],tdp_per_socket_W=z['TDP_W'],sockets=z['n'],policy=h['bios_policy'],power_W=z['total_W'],proof=z['proof'],source_id=z['source'],state_ok=True,meter_ok=True,scope_ok=True))
-    return tuple(records)
+def database(root=None):
+    register=load_register(ROOT if root is None else root)
+    return tuple(dict(row) for role in ('original','planning','delta','node')
+                 for row in register.grants[role].values())
 def query(data,db=None):
     try:
         request=json.dumps(data,ensure_ascii=False,sort_keys=True,allow_nan=False)
@@ -86,27 +73,40 @@ def query(data,db=None):
     if q['mode']=='K'and (not known(q.get('reference_window'))or not known(q.get('host_id'))):
         return reject('缺指定主机与已批准的独立标定窗','host_id、reference_window、独立时长及状态日志')
     if n==0:return [dict(out,status='本组未开机',subtotal_kW=0,limits='仅本组开机台数为零，单机功率未知，关机待机另计')]
-    if t=='N':
-        return reject('缺同机状态锚点、全卡功率及余项变化，CPU 单项也未获该机批准','同机 C0/C2、N0、G0、G2、ΔR02 与同窗覆盖','分项缺证','可核对 CPU 型号和实装颗数，不能把绝对 CPU 功率加入已有整机基载')
     if q.get('task_count',1)>1 or q.get('service_instances',1)>1:
         return reject('同机共享的部署及交互作用未核实','同机单跑和并跑、实例数、资源划分及共同基线',info='按物理节点只计一份基载')
-    if not known(q.get('cpu_model'))and not (q.get('host_id')or q.get('record_id')):
+    if t!='N'and not known(q.get('cpu_model'))and not (q.get('host_id')or q.get('record_id')):
         return reject('GPU 机型或数量无法确定 CPU 功率','实装 CPU 精确 SKU、颗数、功耗策略及目标状态')
     approved=database() if db is None else db
     candidates=[]
     for r in approved:
         if r.get('target')!=t or not matches(q,r):continue
+        if q['mode']!='P':continue
+        if any(q.get(k) and q[k]!=r.get(k) for k in ('host_id','record_id','target_id')):continue
+        if t=='N'and q.get('to_state')!=r.get('to_state'):continue
         if not all(r.get(x)is True for x in ('state_ok','meter_ok','scope_ok')):continue
         if not all(known(r.get(k))for k in ('host_id','record_id','cpu_model','sockets','source_id')):continue
-        if not (q.get('record_id')or q.get('host_id')):continue
+        planning=r.get('scope')=='planning'
+        if planning:
+            if not {'target_id','cpu_model','sockets','platform','policy','deployment'}<=q.keys():continue
+            if q.get('record_id')or q.get('host_id'):continue
+        elif not (q.get('record_id')or q.get('host_id')):continue
         if r.get('power_W') in ('',None):continue
         if t in ('C0','C1','C2')and number(r['power_W'])<=0:continue
+        if planning:
+            watts=float(number(r['power_W']))
+            candidates.append(dict(out,accepted=True,status='指定规划目标获准',value_W=watts,subtotal_kW=watts*n/1000,
+                record_id=r['record_id'],source_id=r['source_id'],policy=r['policy'],available=r['proof'],
+                next_field='更改目标或条件须独立审核',limits='仅限获批配置与状态，记录号为支持证据'))
+            continue
         if n!=1:return reject('该物理机实测不能直接复制到多台','每台主机实装、策略与独立验证')
         watts=float(number(r['power_W']))
         candidates.append(dict(out,accepted=True,status='原机原态查值',value_W=watts,subtotal_kW=watts/1000,
             record_id=r['record_id'],host_id=r['host_id'],source_id=r['source_id'],policy=r.get('policy',''),
             available=r.get('proof',''),next_field='异机使用须另核策略、实装与测量',limits='原机查询，无未知机预测精度。策略空白仅表示未披露，不可与指定策略匹配'))
     if candidates:return candidates
+    if t=='N':
+        return reject('缺同机状态锚点、全卡功率及余项变化，CPU 单项也未获该机批准','同机 C0/C2、N0、G0、G2、ΔR02 与同窗覆盖','分项缺证','可核对 CPU 型号和实装颗数，不能把绝对 CPU 功率加入已有整机基载')
     if q['mode']=='K':return reject('当前未登记兼容的标定组合','核准参考窗、目标主机和部署关联')
     if t in ('dC22','cut22','C2')and q.get('model'):
         v=[r for r in read('audit/blackwell.csv')if r['version']=='v2']

@@ -1,0 +1,63 @@
+﻿test,check,expected,actual,passed
+B1_01,真实审核五项权限，依次为原机、事前、增量、整机、余项,"[1, 0, 0, 0, 0]","[1, 0, 0, 0, 0]",True
+B1_02,真实快照仅原机 IJAVA,"[""IJAVA_0""]","[""IJAVA_0""]",True
+B1_03,真实原机单项 W/台,20.85,20.85,True
+B1_04,真实策略未披露,"["""", """"]","["""", """"]",True
+B1_05,真实证据非空正式功率键,"[""IJAVA_0""]","[""IJAVA_0""]",True
+B1_06,真实候选无正式增量,0,0,True
+B1_07,真实目标组、项、适用项、命中项,"[104, 728, 659, 0]","[104, 728, 659, 0]",True
+B1_08,真实覆盖重算与已发布 parameters/coverage.csv 一致,true,true,True
+B1_09,真实覆盖重算与已发布 parameters/coverage_counts.csv 一致,true,true,True
+B1_10,复制并改名，沿用原摘要不获准,false,false,True
+B1_11,完整证据未批准,"[false, false, false]","[false, false, false]",True
+B1_12,原机未批准拒查,false,false,True
+B1_13,未授权全部保留缺口,"[0, 0, 0]","[0, 0, 0]",True
+B1_14,仅原机授权，值为 W/台,110,110.0,True
+B1_15,原机不自动授权整机或余项,"[true, false, false]","[true, false, false]",True
+B1_16,同型异机不得查原机,false,false,True
+B1_17,无目标许可不迁移,false,false,True
+B1_18,仅原机时真实覆盖函数,"[0, 0, 1]","[0, 0, 1]",True
+B1_19,迁移缺独立依据,"[0, false]","[0, false]",True
+B1_20,指定目标获准命中一项,"[1, 1, 1]","[1, 1, 1]",True
+B1_21,同一目标可查指定值,"[true, 110]","[true, 110.0]",True
+B1_22,事前许可限定目标 ID,false,false,True
+B1_23,事前缺 platform,false,false,True
+B1_24,事前缺 deployment,false,false,True
+B1_25,事前缺 policy,false,false,True
+B1_26,事前缺 cpu_model,false,false,True
+B1_27,事前缺 sockets,false,false,True
+B1_28,事前缺 target_id,false,false,True
+B1_29,事前策略冲突,false,false,True
+B1_30,事前不授权具名其他主机,false,false,True
+B1_31,重复证据和同一审核事件均不重复计数,"[1, 1, 1]","[1, 1, 1]",True
+B1_32,相同证据重复导入只返回一条,1,1,True
+B1_33,同进程追加撤销后恢复初始事前覆盖,"[0, 0, 1]","[0, 0, 1]",True
+B1_34,撤销只影响指定权限,"[false, true]","[false, true]",True
+B1_35,相同版本冲突保留缺口,"[false, 0]","[false, 0]",True
+B1_36,首次读取后保持原值,110,110.0,True
+B1_37,等长读数改变令缓存与原审核失效,"[false, false, 0]","[false, false, 0]",True
+B1_38,恢复摘要绑定的原证据,"[true, 1]","[true, 1]",True
+B1_39,来源版本变更,"[false, 0]","[false, 0]",True
+B1_40,重新绑定仍须通过证据检查 缺一路,"[false, false, 0]","[false, false, 0]",True
+B1_41,重新绑定仍须通过证据检查 第二个别名实为同一插槽,"[false, false, 0]","[false, false, 0]",True
+B1_42,重新绑定仍须通过证据检查 状态错误,"[false, false, 0]","[false, false, 0]",True
+B1_43,重新绑定仍须通过证据检查 策略冲突,"[false, false, 0]","[false, false, 0]",True
+B1_44,重新绑定仍须通过证据检查 通道边界,"[false, false, 0]","[false, false, 0]",True
+B1_45,重新绑定仍须通过证据检查 代理量混入,"[false, false, 0]","[false, false, 0]",True
+B1_46,重新绑定仍须通过证据检查 读数与合计不符,"[false, false, 0]","[false, false, 0]",True
+B1_47,只改授权不补计量证明,"[false, false, false]","[false, false, false]",True
+B1_48,余项独立授权,"[false, false, true]","[false, false, true]",True
+B1_49,节点独立授权,"[false, true, false]","[false, true, false]",True
+B1_50,已核节点仅限指定状态,600,600.0,True
+B1_51,不能用整机授权查单项,false,false,True
+B1_52,仅有节点授权时目标覆盖不变,0,0,True
+B1_53,全卡不完整两项均拒用,"[false, false, false]","[false, false, false]",True
+B1_54,原有标志不能旁路正式增量审核,"[false, """"]","[false, """"]",True
+B1_55,正式差值重算，保留三类缺口,"["""", """", ""10"", """"]","["""", """", ""10"", """"]",True
+B1_56,增量单独批准不传播至原机与规划,"[0, 0, 0]","[0, 0, 0]",True
+B1_57,增量同步写入摘要及各轮计数,"[1, 1, 1]","[1, 1, 1]",True
+B1_58,控制条件未通过时清空差值,"[false, """"]","[false, """"]",True
+B1_59,同进程撤销原机,false,false,True
+B1_60,相同 ID 却替换接口主机时不得放行,"[false, false, false]","[false, false, false]",True
+B1_61,相同 ID 却替换接口功率时不得放行,"[false, false, false]","[false, false, false]",True
+B1_62,退出隔离目录后仅保留真实审核,"[""IJAVA_0""]","[""IJAVA_0""]",True

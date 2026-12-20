@@ -8,8 +8,8 @@ def pipeline(fast=False,tests=False):
  if not tests:
   steps+=['src/history4.py','src/comparison4.py']
   if not fast:steps+=['src/idle4_extract.py']
-  steps+=['src/idle4.py','src/kestrel4.py'+(' --tables'if fast else''),'src/newpairs4.py','src/orfeo4.py','src/evidence4.py','src/interface4.py','src/scenarios4.py','measurement_plan/design.py','src/fig4a.py','src/fig4b.py','lookup.py --input examples/planning_cases.csv --output results/planning_answers.csv']
- steps+=['tests/test_ledger.py','tests/test_lookup.py','kestrel/check.py --sources --receipt','tests/independent.py','tests/accept.py']
+  steps+=['src/idle4.py','src/kestrel4.py'+(' --tables'if fast else''),'src/newpairs4.py','src/orfeo4.py','src/evidence4.py','src/interface4.py','src/analysis4.py','src/supplement4.py','src/scenarios4.py','measurement_plan/design.py','src/fig4a.py','src/fig4b.py','src/fig4r.py','lookup.py --input examples/planning_cases.csv --output results/planning_answers.csv']
+ steps+=['tests/test_ledger.py','tests/test_lookup.py','kestrel/check.py --sources --receipt','tests/independent.py','tests/test_a_revision.py','tests/test_b1.py','tests/test_b2.py','src/revision4.py','tests/accept.py']
  env=dict(os.environ,PYTHONUTF8='1',PYTHONDONTWRITEBYTECODE='1',PYTHONHASHSEED='0',PYTHONIOENCODING='utf-8',OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',MKL_NUM_THREADS='1')
  records=[]
  for s in steps:
@@ -23,9 +23,12 @@ def pipeline(fast=False,tests=False):
  out('reproducibility/'+('tests'if tests else'fast'if fast else'full')+'_run.csv',records)
 def sigs():
  files=[]
- for d in ('kestrel','newpairs','idle','orfeo','figures','evidence','parameters','validation','measurement_plan','audit','results','tests','scope'):
+ for d in ('kestrel','newpairs','idle','orfeo','figures','evidence','parameters','validation','measurement_plan','audit','results','tests','scope','revision','approval'):
   for f in sorted((R/d).glob('*')):
+   # External kit, worktree and standalone receipts have a separate lifecycle.
+   if d=='revision' and not (f.name.startswith(('c1_','c2_','c3_','c4_','09_','10_')) or f.name in {'changes.csv','a_regression.csv','b1_regression.csv','b1_outcomes.csv','b2_results.csv','acceptance.json','supplement.json'}):continue
    if f.suffix in {'.csv','.svg','.png','.json'}and f.name not in ('lock.json','check_inputs.json','history.json','kit.json','evidence.json'):files.append(f)
+ files.extend(R/f for f in ('analysis_pairs.csv','analysis_models.csv','revision/supplement.md','reproducibility/acceptance.json'))
  return {f.relative_to(R).as_posix():sha(f)for f in files}
 if __name__=='__main__':
  if not __debug__:raise RuntimeError('Do not disable assertions')

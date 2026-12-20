@@ -1,5 +1,7 @@
 # 复现条件、取证来源和验收边界
 
+[专项步骤与公开复核](../revision/README.md) · [原版重放记录](../revision/baseline/replay.json) · [本轮重放记录](replay.json) · [公开清单](public_manifest.csv) · [独立复算](public_check.json)。新增两张根目录汇总可单独用 `python -B -X utf8 src/analysis4.py` 重建。
+
 [环境](environment.json)记录本机 Python 和库版本。输入包使用原始 Git 对象校验。报告比较依赖本机历史与公开对照物，**只克隆远程仓库不能保证从原始数据完整重建**。当前阶段目录的父目录依次为 Node 和研究仓库根目录，common4.py 还兼容仓库同级 .deps 依赖目录。主流程从本地路径离线工作，写入仅在 Node/step4。完整和派生模式实跑命令及耗时分别见 [full_run](full_run.csv) 与 [fast_run](fast_run.csv)。研究用 Python 版本为 3.12，输入包的最低要求仅针对自带检查器。
 
 ## 输入恢复

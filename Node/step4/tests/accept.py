@@ -40,6 +40,8 @@ def verify():
  u=read('results/scenarios_scale.csv')
  assert any(float(x['nodes'])==1000 and float(x['error_per_node_W'])==10 and abs(float(x['MWh'])-87.6)<1e-8 for x in u)
  data=dict(status='PASS',scope='计算、分层、接口和程序；未授予跨机预测或调节能力',tests=trials,including_kit=25,planning=len(q),targets=len(t),search_entries=len(s),evidence=v['integrity'],predictions=len(preds),scored=sum(yes(x['available'])for x in preds),interface=v['interface'],figures=len(figs),frozen_comparison='audit/history.json',independent='tests/independent.json')
+ rev=json.loads((R/'revision/acceptance.json').read_bytes());assert rev['status']=='PASS' and rev['passed']=={'A':86,'B1':62,'B2':102}
+ data['revision']=dict(passed=rev['passed'],extra_figures=rev['added_figures'],overview='revision/acceptance.json',calibration_holdouts=493,paired_holdouts=494,all_holdouts=495)
  save('reproducibility/acceptance.json',data);print(data)
  req={k:md.version(k)for k in ('numpy','pandas','pyarrow','pymupdf','matplotlib','mistune')}
  save('reproducibility/environment.json',dict(python=platform.python_version(),OS=platform.system(),libraries=req,rng='无抽样、无调参，按原始分组与预定规则划分，PYTHONHASHSEED=0，单线程BLAS',fonts='Microsoft YaHei'))

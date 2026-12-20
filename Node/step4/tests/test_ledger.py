@@ -58,13 +58,17 @@ def main():
     add('no_hours',dict(nodes=100,bias_W=-10),dict(bias_kW=-1,bias_MWh=None),L.scale)
     for k,q,w in [('complete',dict(per_card={'0':100,'1':50}),150),('missing',dict(per_card={'0':100}),None),('both',dict(per_card={'0':100,'1':50},total=150),'ValueError'),('whole',dict(total=150),150)]:
         add('gpu_'+k,dict(installed=['0','1'],**q),w,lambda x:L.gpu_total(**x))
+    # The five original synthetic timing fixtures explicitly use independent
+    # channels. No implicit mapping of a/b is available in the production API.
+    trace_context=dict(host_id='fixture',domain='package',topology=dict(
+        verified=True,host_id='fixture',domain='package',installed_ids=[0,1],aliases={'a':0,'b':1}))
     for key,a,b,want in [
         ('common',[(0,0,None),(100,5000,'valid')],[(1,0,None),(101,6000,'valid')],dict(cpu_W=110,seconds=99)),
         ('reset',[(0,80,None),(1,20,'bad')],[(0,0,None),(1,60,'valid')],dict(cpu_W=None,seconds=0)),
         ('wrap',[(0,80,None),(1,20,'wrap_once')],[(0,0,None),(1,70,'valid')],dict(cpu_W=110)),
         ('disjoint',[(0,0,None),(1,20,'valid')],[(2,0,None),(3,70,'valid')],dict(cpu_W=None)),
         ('clock',[(0,0,None),(0,10,'valid')],[(0,0,None),(1,70,'valid')],None)]:
-        add(key,dict(series={'a':a,'b':b},installed=2,max_gap=120,wrap={'a':100}),want,lambda d:L.common_energy(**d))
+        add(key,dict(series={'a':a,'b':b},installed=2,max_gap=120,wrap={'a':100}),want,lambda d:L.common_energy(**d,**trace_context))
     node('negative_R0',dict(N0_W=300,N1_W=None),dict(B0_W=None,via_N0_W=None,N2_W=None,dC02_W=135))
     node('negative_R0_cross',dict(N0_W=300),dict(via_N0_W=None,via_N1_W=2795,N2_W=None))
     node('negative_R2',dict(dR02_W=-521,N1_W=None),dict(via_N0_W=None,N2_W=None,dC02_W=135))

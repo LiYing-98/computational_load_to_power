@@ -25,13 +25,23 @@ def win(s,block,dep,code,state,reason,lo,hi,power,kind,meter,stat,private_time=F
  h=H[-1];assert h['source_id']==s and hi>lo and power>0
  z=dict(window_id=code,source_id=s,host_id=h['host_id'],session_id=block,run_id=code,block_id=block,deployment_id=dep,
         state=state,state_quality='原报有限',state_proof=kind,from_ts=''if private_time else round(lo,6),to_ts=''if private_time else round(hi,6),duration_s=round(hi-lo,6),covered_s=round(hi-lo,6),stat=stat,meter_class=meter,CPU_port=h['CPU_port'],CPU_scope='双封装'if s=='J1'else '顶层0+1'if s=='J2'else '单一package通道',DRAM_scope='不另加，独立域待核',cpu_raw_value=round(power,9),raw_unit='W',CPU_mean_W='',cpu_proxy_W=round(power,9),status='exploratory',reason=reason,**kw)
+ from meter4 import annotate
+ annotate(z,h)
  W.append(z);return z
 def pair(src,a,b,grade,kind,diff,reason,gap,valid=True,**kw):
  assert a['source_id']==b['source_id']==src
  p=dict(pair_id=src+'P%04d'%(len(P)+1),source_id=src,host_id=a['host_id'],run_block_id=a['block_id'],baseline_id=a['window_id'],from_window_id=a['window_id'],to_window_id=b['window_id'],pair_grade=grade,pair_kind=kind,meter_class=a['meter_class'],state_quality='原报有限',valid_controls=valid,can_dC01=False,can_dC12=False,can_dC02=False,can_dC22=False,proxy_delta_W=round(diff,8),time_gap_s=round(gap,6) if gap is not None else '',reason=reason,dependency_group=a['block_id'],**kw)
+ from meter4 import normalize_pair
+ normalize_pair(p,a,b)
  P.append(p);return p
-def compare(s,cond,ref,run,dt0,dt1,n,kind,why,**kw):
- C.append(dict(source_id=s,condition=cond,baseline_W=round(ref,7),active_W=round(run,7),change_W=round(run-ref,7),baseline_s=round(dt0,5),active_s=round(dt1,5),n=n,unit='W/台'if s in ('J1','J2','J3','J9')else 'W/通道',kind=kind,reason=why,**kw))
+def compare(s,cond,ref,run,dt0,dt1,n,kind,why,*,anchor,**kw):
+ from meter4 import pair_boundary
+ related=[w for w in W if w['source_id']==s and w['block_id']==anchor['block_id'] and w['window_id']!=anchor['window_id']]
+ assert related and anchor['source_id']==s
+ units={pair_boundary(anchor,w) for w in related}
+ unit,gap=next(iter(units)) if len(units)==1 else ('','同一组的计量范围不一致')
+ if gap:why+='；'+gap
+ C.append(dict(source_id=s,condition=cond,baseline_W=round(ref,7),active_W=round(run,7),change_W=round(run-ref,7) if unit else '',baseline_s=round(dt0,5),active_s=round(dt1,5),n=n,unit=unit,kind=kind,reason=why,**kw))
 def socket(w,j,port,power,notes,energy=None):
  D.append(dict(row_id=w['window_id']+'S'+str(j),window_id=w['window_id'],time_s=w['duration_s'],counter_name=port,socket_id=j,domain='package'if w['source_id']!='J2'else '顶层候选',meter_port=w['CPU_port'],unit='W',value=round(power,9),read_status='时窗汇总',clock='source epoch',notes=notes,delta_J=''if energy is None else round(energy,9)))
 def epoch(iso):
@@ -89,7 +99,7 @@ def research1():
   x=make('R','S2',t0+20,t0+175); y=make('T','post_drain_candidate',done+1,done+8)
   gap=y['from_ts']-x['to_ts']
   pair(s,y,x,'B','B12_candidate',x['cpu_proxy_W']-y['cpu_proxy_W'],why,gap,not tag.startswith('r10'),chronology='S2先于尾窗，数值方向运行减尾窗')
-  compare(s,tag,y['cpu_proxy_W'],x['cpu_proxy_W'],y['duration_s'],x['duration_s'],1,'排空后短尾→运行代理',why,drain_s=round(done-t0-180,5),completion_check_s=round(done-t0-latest,6),gpu_util_tail_max=y['gpu_util_max'],gpu_util_run_mean=x['gpu_util_mean'])
+  compare(s,tag,y['cpu_proxy_W'],x['cpu_proxy_W'],y['duration_s'],x['duration_s'],1,'排空后短尾→运行代理',why,anchor=y,drain_s=round(done-t0-180,5),completion_check_s=round(done-t0-latest,6),gpu_util_tail_max=y['gpu_util_max'],gpu_util_run_mean=x['gpu_util_mean'])
   for name,lo,hi in [('early',done+.5,done+4.5),('late',done+5,done+9.5),('chosen',done+1,done+8),('run',t0+20,t0+175)]:
    begin,end,w,n=get(lo,hi)
    V.append(dict(block=b,range=name,seconds=end-begin,mean_W=sum(w),if_nominal_dt_W=st.mean(sum(vals[j][i]for j in (0,1))for i,u in enumerate(t)if begin<u<=end)*.5*n/(end-begin),run_minus_selected_W=x['cpu_proxy_W']-sum(w),discarded_boundary_s=hi-lo-end+begin))
@@ -126,7 +136,7 @@ def research2():
  for trial in ('trial1','trial2','trial3'):
   x,y=seen['c6off',trial],seen['c6on',trial]
   pair(s,x,y,'E','policy_only',y['cpu_proxy_W']-x['cpu_proxy_W'],reason,y['from_ts']-x['to_ts'],False)
-  compare(s,trial,x['cpu_proxy_W'],y['cpu_proxy_W'],x['duration_s'],y['duration_s'],1,'运行态 C3+C6 禁用→启用',reason)
+  compare(s,trial,x['cpu_proxy_W'],y['cpu_proxy_W'],x['duration_s'],y['duration_s'],1,'运行态 C3+C6 禁用→启用',reason,anchor=x)
  write('policy_trials',temp);write('server_counter_deltas',points)
 
 def research3():
@@ -196,7 +206,7 @@ def research3():
    if not use:continue
    sel=[r for r in samples if r['within300']];n=len(sel)
    avg=st.mean(r['cpu_W']for r in sel)
-   compare(s,model,bw,avg,bt-float(records[0]['t_start']),st.mean(r['duration_s']for r in sel),n,'持模静置→有限请求代理',reason,full30_change_W=st.mean(r['cpu_change_W']for r in samples),spread_prompt_W=max(r['cpu_W']for r in sel)-min(r['cpu_W']for r in sel),active_avg_full30_W=st.mean(r['cpu_W']for r in samples))
+   compare(s,model,bw,avg,bt-float(records[0]['t_start']),st.mean(r['duration_s']for r in sel),n,'持模静置→有限请求代理',reason,anchor=y,full30_change_W=st.mean(r['cpu_change_W']for r in samples),spread_prompt_W=max(r['cpu_W']for r in sel)-min(r['cpu_W']for r in sel),active_avg_full30_W=st.mean(r['cpu_W']for r in samples))
    # Test repeat blocks 1,2 after calibration using only rep0. The idle record is not used as an input.
    for x in [r for r in samples if int(r['rep'])>0]:
     for method in ('constant','prompt'):
@@ -252,20 +262,22 @@ def research4():
    dt=ep[-1]-ep[1];power=(c[-1]-c[1])/dt
    row=win(s,k,k+'dep'if j else '',k+str(j),'pilot_mixed'if j else 'reported_idle',reason,ep[1],ep[-1],power,'预试十题'if j else '独立idle_baseline阶段，无试题','单列封装累计量，实装范围未知','同步去首个重时戳后差分',mode='finite_pilot'if j else 'no_questions',model=m['model']if j else '',engine='Ollama',precision='Q4_K_M' if j else '',counter_J=c[-1]-c[1])
    socket(row,'','PACKAGE_ENERGY (J)',power,'未证逐路，不推定插槽号',c[-1]-c[1])
-   ab.append(dict(window_id=row['window_id'],retained_s=dt,readings=len(a),duplicate_ts=1,dropped_J=c[1]-c[0],power_W=power,including_duplicate_W=(c[-1]-c[0])/dt,program_s=m['run_time_s']if j else 120))
+   ab.append(dict(window_id=row['window_id'],unit=row['display_unit'],retained_s=dt,readings=len(a),duplicate_ts=1,dropped_J=c[1]-c[0],power_W=power,including_duplicate_W=(c[-1]-c[0])/dt,program_s=m['run_time_s']if j else 120))
    return row
   y=extract(idle,0);x=extract(pilot,1);gap=x['from_ts']-y['to_ts']
   assert 0<gap<1 and abs(datetime.datetime.fromisoformat(r['idle_started_at']).timestamp()-y['from_ts'])<1
   pair(s,y,x,'E','idle_to_pilot',x['cpu_proxy_W']-y['cpu_proxy_W'],reason,gap,False)
-  compare(s,k,y['cpu_proxy_W'],x['cpu_proxy_W'],y['duration_s'],x['duration_s'],1,'原报空闲→预试全过程',reason)
+  compare(s,k,y['cpu_proxy_W'],x['cpu_proxy_W'],y['duration_s'],x['duration_s'],1,'原报空闲→预试全过程',reason,anchor=y)
  write('counter_sensitivity',ab)
+ basis,={x['unit'] for x in ab}
+ assert basis=='W/通道'
  formal=read(z/'run_table.csv')
  assert len(formal)==len({r['__run_id']for r in formal})==360
  table=[]
  for (model,task),items in groups(formal,'model','benchmark').items():
   assert len(items)==20 and all(x['__done']=='DONE'for x in items)
   power=[float(x['cpu_energy_j'])/float(x['run_time_s'])for x in items]
-  table.append(dict(model=model,task=task,n=len(items),mean_W=st.mean(power),median_W=st.median(power),std_W=st.stdev(power),min_W=min(power),max_W=max(power),source_id=s,note='原报正能量差之和/程序时长，非同窗核验，不与预试基线配对'))
+  table.append(dict(model=model,task=task,n=len(items),mean_W=st.mean(power),median_W=st.median(power),std_W=st.stdev(power),min_W=min(power),max_W=max(power),source_id=s,unit=basis,note='原报正能量差之和/程序时长，非同窗核验，不与预试基线配对'))
  write('greenlab_descriptive',table)
 
 
@@ -304,7 +316,7 @@ def research9():
     D[-1].update(clock='缺绝对时间',read_status='重建值'if j else '报告值')
     if not j:y=key
    pair(s,y,key,'E','reported_idle_to_generation',net,why,None,False)
-   compare(s,model,ref,ref+net,60,dur,len(block),'原报静置→生成片段合并',why,attempt_equal_change_W=simple,problem_equal_change_W=equal,change_if_idle_high20=net-.2*ref,change_if_idle_low20=net+.2*ref)
+   compare(s,model,ref,ref+net,60,dur,len(block),'原报静置→生成片段合并',why,anchor=y,attempt_equal_change_W=simple,problem_equal_change_W=equal,change_if_idle_high20=net-.2*ref,change_if_idle_low20=net+.2*ref)
  assert len(rows)==530
  write('repairtax_generation',rows)
 

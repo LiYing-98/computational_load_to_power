@@ -1,5 +1,7 @@
 # Node_step4 网页分析导读
 
+**专项修订**　[变更与结论](revision/report.md) · [C1–C4 逐项复算](revision/supplement.md) · [变更逐行表](revision/changes.csv) · [验收范围](revision/README.md)。J4 功率与变化均为 W/通道。按时间筛选的五窗标定使用 493 窗，共同调档使用 494 窗，借值对照使用 495 窗。有限请求 107 对的 M0、M3 调档 P90 差为 0.058216 W。
+
 建议先读[决策摘要](decision.md)、[研究报告](report.md)、[独立审查](tests/independent.md)，再使用以下几个表。GitHub 如不预览大表，可打开文件的 Raw 链接读取 UTF-8 CSV。小表与完整表取自同一次研究，不能合并增加样本量。
 
 |资料|各行表示什么|可核实的问题|
@@ -20,4 +22,4 @@
 4. 比较方法时先固定 evaluation_id、target 和测试窗口。P 表示事前规划、K 表示同机标定、X 为后验诊断。原历史全部留出 495 窗，有限模式有 1 窗未进入两两不重叠的共同对照。
 5. 接口中 67 个历史参考已有 4 条链接到状态窗，另有 4,375 条观测及 3,755 条对照。只按 row_type 和对应资格取数。唯一合格 CPU 原机记录为 IJAVA_0，节点和余项正式准入均为 0。不能重复计入 CPU 基载或将 DRAM 加两次。
 
-[八组图表](figures/) · [程序与表格导读](README_研究成果.md) · [公开版检查脚本](reproducibility/review.py) · [文献定位及许可](evidence/sources.csv)
+[八组主图](figures/) · [标定图](revision/09_calibration.png) · [部署与精度](revision/10_precision.png) · [程序与表格导读](README_研究成果.md) · [公开版检查脚本](reproducibility/review.py) · [文献定位及许可](evidence/sources.csv)

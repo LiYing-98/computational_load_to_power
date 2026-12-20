@@ -11,7 +11,45 @@ def identity(x):
  s=normalize('NFKC',str(x)).strip()
  if s.casefold()in _MISSING or not s.isprintable():return None
  return s
-def devices(ids):
+def _channel_key(raw):
+ """Normalize unsigned indices only. Named channels require an explicit crosswalk."""
+ s=identity(raw)
+ if s is None:return None
+ if re.fullmatch(r'[0-9]+',s):return s.lstrip('0') or '0'
+ if re.fullmatch(r'[+-]?(?:[0-9]+\.?[0-9]*|\.[0-9]+)(?:[eE][+-]?[0-9]+)?',s):return None
+ return s
+def devices(ids,*,host_id=None,domain=None,topology=None):
+ """Full CPU package coverage under a reviewed, host-specific alias map or None.
+
+ The caller supplies the trusted inventory separately from channel measurements.
+ Physical indices are unsigned integers. No inference from the spelling of a
+ sensor name, or from how many channels were reported, is allowed.
+ """
+ if not isinstance(topology,dict) or topology.get('verified') is not True:return None
+ host=identity(host_id)
+ if not host or host!=identity(topology.get('host_id')):return None
+ if domain!='package' or topology.get('domain')!=domain:return None
+ inventory=topology.get('installed_ids');aliases=topology.get('aliases')
+ if not isinstance(inventory,(list,tuple,range)) or not isinstance(aliases,dict):return None
+ if not isinstance(ids,(list,tuple,range)) or not ids or len(ids)!=len(inventory):return None
+ physical=set()
+ for raw in inventory:
+  slot=_channel_key(raw)
+  if slot is None or not re.fullmatch(r'[0-9]+',slot) or slot in physical:return None
+  physical.add(slot)
+ mapping={}
+ for alias,target in aliases.items():
+  key=_channel_key(alias);slot=_channel_key(target)
+  if key is None or slot not in physical or (key in mapping and mapping[key]!=slot):return None
+  mapping[key]=slot
+ found=set()
+ for raw in ids:
+  slot=mapping.get(_channel_key(raw))
+  if slot is None or slot in found:return None
+  found.add(slot)
+ return found if found==physical else None
+package_devices=devices
+def _gpu_devices(ids):
  """Canonicalise physical indices before checking size or uniqueness."""
  if not isinstance(ids,(list,tuple,range)):return None
  names=set()
@@ -70,16 +108,19 @@ def change(d):
 def energy(d):
  n=count(d['installed']);ids=d.get('socket_ids',[]);vals=d.get('package_J',[])
  t=value(d.get('seconds'));common=value(d.get('common_seconds'))
- ok=t and common and math_close(t,common)and isinstance(vals,(list,tuple))and len(vals)==n==len(devices(ids)or ())
+ slots=package_devices(ids,host_id=d.get('host_id'),domain=d.get('domain'),topology=d.get('topology'))
+ ok=t and common and math_close(t,common)and isinstance(vals,(list,tuple))and len(vals)==n==len(slots or ())
  ok=ok and d.get('verified_package')is True and d.get('unresolved_reset')is False and all(value(x)for x in vals)
  w=fsum(value(x)for x in vals)/common if ok else None
  return dict(cpu_W=w if w and isfinite(w)else None)
 def math_close(a,b):return isclose(a,b,abs_tol=1e-6,rel_tol=1e-10)
-def common_energy(series,installed,max_gap,wrap=None):
- """series keyed by physical package, containing (s,cumulative J,flag of interval ending here).
+def common_energy(series,installed,max_gap,wrap=None,*,host_id=None,domain=None,topology=None):
+ """series keyed by channel, containing (s,cumulative J,flag of interval ending here).
  Intersect contiguous supported segments before prorating endpoints; never repair unmarked resets."""
  installed=count(installed)
- if not isinstance(series,dict)or len(devices(list(series))or ())!=installed:return None
+ if not isinstance(series,dict):return None
+ slots=package_devices(list(series),host_id=host_id,domain=domain,topology=topology)
+ if not slots or len(slots)!=installed:return None
  max_gap=value(max_gap)
  if not max_gap:return None
  bounds=set();tracks=[]
@@ -108,10 +149,10 @@ def common_energy(series,installed,max_gap,wrap=None):
  span=grid[-1]-grid[0]
  return dict(seconds=duration,dropped_s=span-duration,coverage=duration/span,cpu_W=joules/duration if duration and duration/span>=.95 and isfinite(joules/duration)else None)
 def gpu_total(installed,per_card=None,total=None):
- ids=devices(installed)
+ ids=_gpu_devices(installed)
  if not ids or (per_card is not None and total is not None):raise ValueError('GPU覆盖重复或不明')
  if total is not None:return value(total)
- if not isinstance(per_card,dict)or ids!=devices(list(per_card)):return None
+ if not isinstance(per_card,dict)or ids!=_gpu_devices(list(per_card)):return None
  if any(value(t)is None for t in per_card.values()):return None
  return fsum(value(t)for t in per_card.values())
 def account(d):
@@ -195,7 +236,14 @@ def fixture(kind,inputs):
   for k in ('same_host','same_deployment','valid_controls','complete'):d.setdefault(k,True)
   return change(d)
  if kind.startswith('energy'):
-  d.setdefault('socket_ids',list(range(len(d['package_J']))));d.setdefault('common_seconds',d.get('seconds'))
+  # Only positional, unnamed synthetic kit channels have a fixture inventory.
+  # Never infer a crosswalk for explicitly supplied channel labels.
+  if 'socket_ids' not in d and 'topology' not in d:
+   ids=list(range(len(d['package_J'])))
+   d['socket_ids']=ids
+   d.setdefault('host_id','fixture');d.setdefault('domain','package')
+   d['topology']=dict(verified=True,host_id='fixture',domain='package',installed_ids=ids,aliases={i:i for i in ids})
+  d.setdefault('common_seconds',d.get('seconds'))
   d.setdefault('unresolved_reset',False);d.setdefault('verified_package',True)
   return energy(d)
  if kind=='reject':

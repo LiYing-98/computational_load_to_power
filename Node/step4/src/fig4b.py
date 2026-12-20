@@ -24,7 +24,7 @@ def model():
   a.set(xlim=(0,2.25),xticks=[0,.5,1,1.5,2],yticks=range(3),yticklabels=['在线定时','有限请求','离线批量']);a.invert_yaxis()
   if i==0:a.legend(['常量 M0','计划负荷 M3'],frameon=False,ncol=2,loc='lower right',bbox_to_anchor=(1.05,-.23))
   else:a.text(.98,-.184,'每种模式依次有 20、107、120 对',ha='right',transform=a.transAxes,color=muted)
- note(f,'M0 预测调档变化为零。加入计划负荷后，定时、有限、离线的调档 MAE 分别减少 0.008、减少 0.044、增加 0.019 W。','来源   NLR 312 双顶层 RAPL 代理。K 标定窗与留出窗隔离，同一对两端不复用。未确认为全封装测量，不能解释停接或卸载。')
+ note(f,'M0 预测调档变化为零。加入计划负荷后，定时、有限、离线的调档 MAE 分别减少 0.008、减少 0.044、增加 0.019 W。','来源   NLR 312 双顶层代理。有限请求按 107 对复算调档 P90，M0 为 1.707 W，M3 为 1.649 W。端点差不能解释停接或卸载。')
  export(f,'05_models',rows)
 def scale():
  r=read('results/scenarios_scale.csv')

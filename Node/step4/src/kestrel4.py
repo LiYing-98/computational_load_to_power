@@ -30,7 +30,7 @@ def out(name,rows):
         w=csv.DictWriter(h,fieldnames=cols,lineterminator='\n');w.writeheader()
         for x in rows:
             row={k:(round(float(v),9) if math.isfinite(v) else '') if isinstance(v,(float,np.floating)) else v for k,v in x.items()}
-            w.writerow(row)
+            w.writerow(x if name=="joint_metrics.csv" else row)
 def group(rows,*fields):
     g=defaultdict(list)
     for r in rows:g[tuple(r[k]for k in fields)].append(r)
@@ -512,9 +512,9 @@ def metrics(T):
             b={r['case_id']:r['error_W']for r in z[bl,] if r['available']}
             shared=sorted(set(a)&set(b))
             T['paired_models'].append(dict(evaluation=ev,mode=f,target=t,first=al,second=bl,first_n=len(a),second_n=len(b),common=len(shared),coverage_n_delta=len(b)-len(a),delta_MAE_W=st.mean(abs(b[k])-abs(a[k]) for k in shared)if shared else None))
+    from paired4 import joint_summary
     for (mode,method),rows in group(T['joint_errors'],'mode','model_id').items():
-        assert len({r['window_id'] for r in rows})==len(rows)
-        T['joint_metrics'].append(dict(mode=mode,method=method,windows=len(rows),pairs=len(rows)//2,hosts=1,C2_MAE_W=st.mean(x['C2_abs_err_W'] for x in rows),dC22_MAE_W=st.mean(x['dC22_abs_err_W']for x in rows),dC22_P90_W=pctl(x['dC22_abs_err_W']for x in rows)))
+        T['joint_metrics'].append(joint_summary(rows))
 
 def auxiliary(vals,T):
     for (f,),rows in group(vals,'mode').items():

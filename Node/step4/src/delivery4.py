@@ -22,7 +22,11 @@ statistic 观测窗或后窗统计口径
 pair_grade 结构等级，B含两阶段候选，C为同部署调档，E为缺证或复合对照
 state_quality 状态证据独立评级
 value_type 原报、代理、估算、无效或候选对照，见分列
-unit 本行数值单位，W/颗不可当整机值
+unit 展示单位取自计量范围。W/通道和W/颗不得直接作全机值，W/台仍须区分代理与获准值
+meter_scope_key 单通道one_channel、每颗per_chip、全包all_packages、来源级估算node_proxy或原报node_report，未知范围不填展示单位
+from_unit 配对前窗换算后的功率单位，须与后窗兼容
+to_unit 当前或配对后窗换算后的功率单位
+boundary_gap 配对缺主机、范围、测点或换算依据时记录拒用原因，差值留空
 reported_W 原报或原表推得的功率，成对时为原报均值之差
 proxy_W 探索性功率，成对时为代理之差
 scenario_W 仅条件试算，不得写回实测列
@@ -91,10 +95,12 @@ def upstream():
 def docs():
  md=mistune.create_markdown(plugins=['table'])
  css="""body{margin:auto;max-width:1030px;font:16px/1.8 'Microsoft YaHei',sans-serif;color:#153349;background:#fff;padding:28px 5vw 80px}h1{font-size:32px;line-height:1.36}h2{font-size:23px;margin-top:1.8em;border-top:2px solid #168980;padding-top:.65em}h3{margin-top:1.6em}a{color:#1463aa;text-decoration:none}strong{color:#006b65}table{width:100%;font-size:.9em;border-collapse:collapse;line-height:1.6}td,th{padding:.54em;border-bottom:1px solid #d2e2e9}th{background:#e5eff6}th:first-child,td:first-child{text-align:left}tr:nth-child(even){background:#f6f9fa}img{display:block;width:100%;max-height:90vh;object-fit:contain;margin:auto}header{color:#08786e;border-bottom:1px solid #bfd2dc;font-size:14px;letter-spacing:.04em;padding-bottom:14px}pre{white-space:pre-wrap;background:#f1f6fa;padding:14px}code{font-size:.88em}p,td{overflow-wrap:anywhere}@page{size:A4;margin:16mm 16mm} @media print{header{display:none}body{padding:0;font-size:10pt;line-height:1.54}h1{font-size:19pt}h2{font-size:14pt;margin-top:1em}h3{font-size:12pt}a{color:#15475f}h1,h2,h3{break-after:avoid}tr,img{break-inside:avoid}hr{break-after:page;border:0}}"""
- for name in ['report','decision']:
+ for name in ['report','decision','revision/report','revision/supplement']:
   text=(R/(name+'.md')).read_text(encoding='utf8')
   body=md(text).replace('href="decision.md"','href="decision.html"').replace('href="report.md"','href="report.html"')
-  save(name+'.html','<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+text.splitlines()[0].strip('# ')+'</title><style>'+css+'</style><header>NODE 04　 /　CPU 封装功率　　 <a href="decision.html">决策摘要</a>　　 <a href="report.html">完整报告</a>　　 <a href="results/step5_interface.csv">数据接口</a></header>'+body+'</html>')
+  body=body.replace('href="revision/report.md"','href="revision/report.html"').replace('href="supplement.md"','href="supplement.html"')
+  prefix="../" if "/" in name else ""
+  save(name+'.html','<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+text.splitlines()[0].strip('# ')+'</title><style>'+css+'</style><header>NODE 04　 /　CPU 封装功率　　 <a href="'+prefix+'decision.html">决策摘要</a>　　 <a href="'+prefix+'report.html">完整报告</a>　　 <a href="'+prefix+'results/step5_interface.csv">数据接口</a></header>'+body+'</html>')
 def manifest():
  paths=[]
  for a,dirs,files in os.walk(R):

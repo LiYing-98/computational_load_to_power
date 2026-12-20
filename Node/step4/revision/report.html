@@ -1,0 +1,158 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Node_step4 专项审查｜CPU 常量能用在哪里</title><style>body{margin:auto;max-width:1030px;font:16px/1.8 'Microsoft YaHei',sans-serif;color:#153349;background:#fff;padding:28px 5vw 80px}h1{font-size:32px;line-height:1.36}h2{font-size:23px;margin-top:1.8em;border-top:2px solid #168980;padding-top:.65em}h3{margin-top:1.6em}a{color:#1463aa;text-decoration:none}strong{color:#006b65}table{width:100%;font-size:.9em;border-collapse:collapse;line-height:1.6}td,th{padding:.54em;border-bottom:1px solid #d2e2e9}th{background:#e5eff6}th:first-child,td:first-child{text-align:left}tr:nth-child(even){background:#f6f9fa}img{display:block;width:100%;max-height:90vh;object-fit:contain;margin:auto}header{color:#08786e;border-bottom:1px solid #bfd2dc;font-size:14px;letter-spacing:.04em;padding-bottom:14px}pre{white-space:pre-wrap;background:#f1f6fa;padding:14px}code{font-size:.88em}p,td{overflow-wrap:anywhere}@page{size:A4;margin:16mm 16mm} @media print{header{display:none}body{padding:0;font-size:10pt;line-height:1.54}h1{font-size:19pt}h2{font-size:14pt;margin-top:1em}h3{font-size:12pt}a{color:#15475f}h1,h2,h3{break-after:avoid}tr,img{break-inside:avoid}hr{break-after:page;border:0}}</style><header>NODE 04　 /　CPU 封装功率　　 <a href="../decision.html">决策摘要</a>　　 <a href="../report.html">完整报告</a>　　 <a href="../results/step5_interface.csv">数据接口</a></header><h1>Node_step4 专项审查｜CPU 常量能用在哪里</h1>
+<p><strong>本机连续运行可先做短标定。未知服务器不能直接借用其他主机的常量。调档核账要把 CPU 变化单列。</strong> 在 NLR 三次会话的全部 495 个留出运行窗上，使用本机开发集常量的 MAE 为 0.686 W，借用另外两机的常量后增至 8.865 W。绝对误差超过 10 W 的窗口从 1 个增至 277 个。两个方案使用同一批测试窗，比较的是双顶层功率代理。</p>
+<p><a href="supplement.html">逐窗及逐档复算</a> · <a href="changes.csv">逐项变更</a> · <a href="README.md">验收与复现</a> · <a href="../report.md">阶段报告</a> · <a href="../decision.md">决策摘要</a></p>
+<h2>一　这轮修订改变了什么</h2>
+<p>本轮以 <a href="https://github.com/LiYing-98/computational_load_to_power/tree/b4a92133c923e6175c4615d887c54ae51cfe487b/Node/step4">b4a9213</a> 为审查基线。实际工作区 HEAD 为 fff4422，采用独立副本对照发布对象与本机成果。250 份文件相同，两个 README 有版本差异，公开版独有 9 项，本地独有 7 项。按<a href="baseline/files.csv">对象指纹</a>区分版本，保留原件。原版公开复核通过；专项脚本另发现单位及配对分位数差异。<a href="baseline/test_run.json">修订前运行</a>与<a href="baseline/kit_check.json">专项诊断</a>分开记录。</p>
+<h3>A1　J4 的 15 个接口单位修正</h3>
+<p>GreenLab 的 PACKAGE_ENERGY 只有一个通道，累计焦耳差除以共同有效秒数得到 W。没有证据表明它覆盖全部实装插槽。五个实验块各有一个参考窗和一个短预试窗，变化量为后减前，范围 <strong>+15.62339728 至 +16.66591377 W/通道</strong>。不按插槽数量放大，不当作整机 CPU 标签。预试含启动，也未证实三态边界。</p>
+<p><a href="baseline/j4.csv">原行</a>按键贯通 <a href="../newpairs/contrasts.csv">5 条源对照</a>、10 个状态、5 个配对、两表各一个汇总组，以及<a href="../results/step5_interface.csv">接口</a>的 15 条记录。接口共 8,197 行。把这 15 个单位还原后，对全部旧列按行排序计算的指纹与原版相同。原始单位 W、数值、资格和四类正式空值不变。新增范围与前后窗单位、拒用原因。未知范围留空，分母或测点不兼容时不出差值。IJAVA 双路仍为 20.85 W/台，Kestrel 文献参考保留 W/颗。</p>
+<h3>A2　有限请求调档的 P90 差变小</h3>
+<p>调档真值和预测值在两个端点行中重复。两个绝对功率误差都须保留，调档绝差则按工况、模型及配对键取一次。逐对检查两个不同窗口、相同扫描、真值、预测和绝差。按数值去重会误删误差相同的不同配对。排序后用 0.9 × (n−1) 位置线性插值。重复端点行会改变插值位置，即使 MAE 不变，分位数仍可能改变。</p>
+<table>
+<thead>
+<tr>
+  <th>有限请求，107 对</th>
+  <th style="text-align:right">旧 P90（W）</th>
+  <th style="text-align:right">修订 P90（W）</th>
+  <th style="text-align:right">调档 MAE（W）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>M0、M1、M2、M2+ 各自</td>
+  <td style="text-align:right">1.729879387</td>
+  <td style="text-align:right">1.707282959</td>
+  <td style="text-align:right">0.736941824</td>
+</tr>
+<tr>
+  <td>M3</td>
+  <td style="text-align:right">1.650102549</td>
+  <td style="text-align:right">1.649066620</td>
+  <td style="text-align:right">0.692596095</td>
+</tr>
+<tr>
+  <td>M0 减 M3</td>
+  <td style="text-align:right">0.079776838</td>
+  <td style="text-align:right">0.058216340</td>
+  <td style="text-align:right">0.044345729</td>
+</tr>
+</tbody>
+</table>
+<p>先用未舍入结果作差，再独立保留九位。在线定时 40 窗 / 20 对、有限请求 214 窗 / 107 对、离线批量 240 窗 / 120 对。<a href="../kestrel/joint_metrics.csv">15 组联合评价</a>已与 K_held_disjoint 的 dC22_proxy <a href="../kestrel/metrics.csv">独立指标</a>逐组核对。定时和离线 P90 在容差内不变。原始窗口、预测、联合误差明细均未变更。图 05 纵轴仍为 MAE，脚注和<a href="../figures/05_models.csv">底表</a>同步更新。有限请求采用计划负荷的优势小于旧分位数所示，不能据此承诺调节精度。</p>
+<h3>B1　批准和撤销只影响指定权限</h3>
+<p><a href="../approval/README.md">审核清单</a>把记录键、来源版本、证据指纹、审核范围、目标和有效状态分开。查询和覆盖共用审核结果。原机、事前、正式增量、节点、余项各自审核。仅改名、缺一路、策略冲突、状态不符及证据更改均须重新核验。在<a href="b1_regression.csv">隔离测试</a>中，原机获批只开放原机；有迁移依据的指定目标获批后命中由 0 增至 1，重复导入仍为 1，撤销后恢复 0。同进程重新读取能识别撤销。</p>
+<p><a href="b1_outcomes.csv">真实清单</a>仅保留 IJAVA_0 原机 S0。104 组、728 项中适用 659 项，事前命中 0。4,379 个证据窗与 3,755 个候选对照保留，67 条上游参考可回连，已有 4 条直接关联到证据窗。节点与余项资格均为 0。没有把合成样本加入研究表。</p>
+<h3>B2　两路名称不等于两个插槽</h3>
+<p>在同一主机的封装域内，只有经核实的拓扑才能证明全部实装插槽都被覆盖。合成算例为 300 秒内 15,000 J 与 18,000 J。映射为不同插槽时为 110 W。socket1 与 socket-1 映射为同一插槽时，旧版也返回 110 W，修订后拒绝全机合计。两者名称相似但被明确证明独立时仍为 110 W。<a href="b2_results.csv">102 个案例</a>覆盖能量与时序两条路径，含编号、前导零、别名及未知映射。此项预防软件重复计量，未发现可据此判定现有实验重复计量的证据。</p>
+<h3>回归和版本核对</h3>
+<table>
+<thead>
+<tr>
+  <th>检查</th>
+  <th>原版诊断</th>
+  <th>修订结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>A1、A2</td>
+  <td><a href="baseline/ab_regression.csv">58 个检查中的 10 项差异</a>，包括五张表和五个有限请求模型</td>
+  <td><a href="a_regression.csv">86 项通过</a>，含缺端、重复、冲突和等误差不同配对</td>
+</tr>
+<tr>
+  <td>B1</td>
+  <td><a href="b1_before.csv">5 项中 4 项与要求不符</a>，涉及固定名单、缓存与快照</td>
+  <td>62 项通过，含原机与指定目标的批准、撤销、重复和缺证</td>
+</tr>
+<tr>
+  <td>B2</td>
+  <td><a href="b2_baseline.csv">102 个合成样例</a>中 66 个不符合新门槛</td>
+  <td>102 项通过，保留明确独立设备的正确合计</td>
+</tr>
+<tr>
+  <td>原研究</td>
+  <td>98 项核算、85 项查询及 18 个规划示例</td>
+  <td>原回执与规划结果逐字节相同</td>
+</tr>
+</tbody>
+</table>
+<p>清单中的<a href="changes.csv">172 行</a>含未变化的对照与测试场景，不能解释为新增实测或错误行数。外部脚本对同一个分位数在不同表中的出现位置逐项报差，本地测试按模型计数。原研究 25 个包内用例已计入原回归。<a href="baseline/aux_precheck.csv">定稿前加测</a>另发现仅凭端口误判范围的风险和两张辅助表缺单位，已修正。</p>
+<h2>二　少量标定与跨机借值</h2>
+<p><img src="09_calibration.png" alt="五窗标定及跨机借值的误差比较" /></p>
+<p><strong>C1 可以提前给出本次会话的估计。</strong> 取各会话最早五个开发窗的中位数，实际跨时约 29.67、7.45、3.61 分钟。三个工况分别在 39、214、240 个随后开始的留出窗上得到 MAE 2.054、0.953、0.505 W。相同测试窗的全开发集对照为 1.704、0.760、0.449 W，含较晚观测。离线五窗方案最大绝差仍有 10.39 W。五窗不作为通用下限。<a href="c1_summary.csv">观测时长、档位和 ID</a></p>
+<p><strong>C2 不能凭三台机器给出可迁移常量。</strong> 在 495 个原留出窗上，本机与借值的绝差超 5 / 10 / 15 W 分别为 1 / 1 / 0 窗与 342 / 277 / 28 窗。供体仅用开发集。历史留一主机另覆盖全部 2,424 个运行窗，主机等权 MAE 10.739 W，窗等权 8.998 W。主机、日期、模式混杂。A2 去掉一个无配对有限请求窗，C1 独立去掉两个早于标定截止的窗口，故三组分母分别为 495、494、493。<a href="c2_cases.csv">逐窗对照</a></p>
+<table>
+<thead>
+<tr>
+  <th>工况</th>
+  <th style="text-align:right">有效观测 / 实际跨时（秒）</th>
+  <th style="text-align:right">五窗最大绝差（W）</th>
+  <th style="text-align:right">本机 / 借用 MAE（W）</th>
+  <th style="text-align:right">超 10 W 窗数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>在线定时</td>
+  <td style="text-align:right">899.700 / 1780.239</td>
+  <td style="text-align:right">4.96</td>
+  <td style="text-align:right">1.695 / 16.110</td>
+  <td style="text-align:right">0 / 40</td>
+</tr>
+<tr>
+  <td>在线有限请求</td>
+  <td style="text-align:right">237.599 / 447.123</td>
+  <td style="text-align:right">4.32</td>
+  <td style="text-align:right">0.763 / 4.681</td>
+  <td style="text-align:right">0 / 0</td>
+</tr>
+<tr>
+  <td>离线批量</td>
+  <td style="text-align:right">208.372 / 216.474</td>
+  <td style="text-align:right">10.39</td>
+  <td style="text-align:right">0.449 / 11.406</td>
+  <td style="text-align:right">1 / 237</td>
+</tr>
+</tbody>
+</table>
+<h2>三　部署差、调档差及文献精度</h2>
+<p><img src="10_precision.png" alt="分部署标定与舍入误差" /></p>
+<p><strong>C3 分部署标定在五轮中都降低误差。</strong> Blackwell 两部署的五档等权 CPU 均值为 355.4 和 313.6 W，差 41.8 W。每轮选同一档标定，评价其余 8 个均值。共用常量 MAE 为 18.375–22.875 W，分部署为 6.125–12.625 W。五轮共用十个原报均值，无法单独识别模型、精度、卡数、并行和后台效应。<a href="c3_calibrations.csv">五档结果</a></p>
+<p>以 gpt-oss-20b 为例，4→8 请求/秒，整机增加 76 W，全卡增加 45 W，CPU 增加 28 W，余项仅增 3 W。若直接把 31 W 的非卡差额归入余项，就会错记 28 W。8→16 请求/秒相应为 75、43、1、31 W。八个相邻档的平均 |ΔN−ΔG| 为 15.25 W，平均 |ΔR| 为 10.625 W；两者之差受正负抵消影响，不能代表平均 |ΔC|。<a href="c3_changes.csv">八个调档</a>只说明端点核账，倒算余项不能当作独立实测或限时调节能力。</p>
+<p><strong>C4 原表无法辨明组间功率差。</strong> 对 ORFEO 表 VI 按同一统计口径计算 3.6 × E × T，两列分别放宽 0.005。八行舍入范围的交集为 <strong>473.23521–475.04259 W</strong>，474 W 可还原全部八行所示的 E。它只用于检查显示精度，不能批准为参数。区间没有统计置信水平。另时段约 456.35 W 不可充当本次待机值。<a href="c4_intervals.csv">逐行核算</a></p>
+<h2>四　建议保留的成果与仍待测量的量</h2>
+<table>
+<thead>
+<tr>
+  <th>用途</th>
+  <th>建议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>可提交负责人审定</td>
+  <td>保留按范围传递单位、按对评分、原始窗口与划分、审核和拓扑检查，以及各自测量边界下的复算结果。IJAVA_0 限原机原状态。</td>
+</tr>
+<tr>
+  <td>本机运行估算</td>
+  <td>同一主机、会话、部署和相似需求可试用开发窗常量。短标定应随运行继续检查漂移。</td>
+</tr>
+<tr>
+  <td>规划情景</td>
+  <td>异机借值和 2 × 64.1 = 128.2 W 均须明示来源和假设。禁止与运行中位数拼成可靠常驻开销。</td>
+</tr>
+<tr>
+  <td>负荷调节</td>
+  <td>1,213 个后置短窗均与客户端调用交叠。4.60 和 4.37 W 是运行减短窗的中位数，不能解释为停接卸载收益。需同机交错实测 S0、S1、S2 与同部署不同档，记录队列、排空、就绪和响应时间。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>对 Node_step5 的影响</strong>　整机基准已含 CPU。只有整机、全部 GPU 和完整 CPU 同窗且口径相容时，才可将 ΔN−ΔG−ΔC 用于余项核账。缺 ΔC 时只报告含 CPU 的非卡差额 ΔN−ΔG，不能填入正式余项，不能再叠加 CPU。DRAM 只计一次。四类正式增量继续留空。此次未引入新实验、未启动下一阶段，冻结由研究负责人决定。</p>
+<h3>复算覆盖和剩余验证</h3>
+<ul>
+<li><a href="../reproducibility/replay.json">两次重放</a>以本机原件重建及派生输入重放为两轮。校验 200 个文件，差异为 0。PDF、计时记录和独立外部核验另查。上游 94,380 个常规文件指纹无变化。</li>
+<li><a href="kit_strict.json">外部严格核验</a>确认 J4 与配对分位数。<a href="crosscheck.csv">逐项对照</a>覆盖 C1 至 C4 共 221 项，数值最大绝对差 10⁻¹³ W。计数、样本键、档位和布尔条件精确匹配。审核与拓扑单独测试。</li>
+<li>复算沿用三会话、十个原报部署均值与八行能量折算。原始传感器真实覆盖、服务进程就绪及后台负荷未获得新证据。需要独立同型主机验证可迁移性，时序调节还需实测过渡过程、响应期限、持续时长和恢复。</li>
+<li><a href="README.md">复现指引</a>列出完整路径、依赖与可独立运行的公开子集。外部执行包只作交叉核验，不参与本轮训练、输入筛选或参数求值。</li>
+</ul>
+</html>

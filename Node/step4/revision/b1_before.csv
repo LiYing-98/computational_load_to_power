@@ -1,0 +1,6 @@
+﻿test,baseline,change,expected,actual,problem
+B1a,b4a9213,仅在内存复制并改名，新增原机批准清单但旧接口仍硬编码唯一 ID,True,False,True
+B1b,b4a9213,清单未授权旧 ID，旧查询仍将其读作原机批准,False,True,True
+B1c,b4a9213,撤下旧锚点后不重启同一 Python 进程，缓存仍返回旧值,False,True,True
+B1d,b4a9213,清除缓存后重查撤下的锚点,False,False,False
+B1e,b4a9213,仅在内存插入第二条带有 CPU_mean_W 的证据窗，原覆盖流程因快照断言停止,ok,AssertionError,True
