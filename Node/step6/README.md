@@ -1,5 +1,12 @@
 # Node_step6　规划阶段推理服务器平均功率与调节端点
 
+**当前使用 v6.1。** 请先读[专项修订报告](revision_6_1/report.md)、[原版勘误](revision_6_1/errata.md)和[本次 17 项验收](revision_6_1/acceptance.csv)。原报告、原决策和 20 项验收按发布时状态保留。新版收紧物理约束并拆分三种复核路径。仅有本目录时运行下列公开回放，不能提交新输入。无绝对权重但有核验后的上游特征、预测和 B3 时可用 [frozen 示例](revision_6_1/frozen_P0010.json)。原 profile 示例需要绝对权重。
+
+```text
+python -I -B -S -X utf8 Node/step6/revision_6_1/replay61.py
+python -B -X utf8 Node/step6/run.py single --input Node/step6/revision_6_1/frozen_P0010.json
+```
+
 **无现场功率标定也可开始。** 需要给定模型与任务、精度、卡型和实装映射、并行与参考并发上限、相对需求 ρ。可先得到支持内的 GPU 组功率。整机还需要未参与卡的运行态依据，以及同一输入边界的 B 或 C 与 R。缺项时工具保留已知量和原因。**整机预测精度尚未独立验证。**
 
 [决策摘要](decision.md) · [完整研究报告](report.md) · [接口与边界](audit/engine.md) · [逐项验收](audit/acceptance.csv) · [复现与核验](reproducibility/README.md)

@@ -14,6 +14,7 @@ def require(v,msg):
     if not v:raise ValueError(msg)
 def verified(p,h=None,usage='冻结模型的输入与版本',predict=True):
     key=rel(p);want=h or PINS.get(key)
+    if not p.is_file():raise FileNotFoundError('缺冻结文件 '+key)
     if not want or digest(p)!=want:raise ValueError('冻结摘要不符 '+key)
     inputs[key]=source(p,'文件摘要或模型键',usage,predict)
     return p
@@ -40,6 +41,7 @@ def design(level):
     require(ck['prediction_sha256']==a['prediction_sha256'] and not ck['actual_y_read'],'历史确认标签')
     ff=readjs(S/'07_final_fit/all_final_fits_receipt.json',rec['all_final_fits_receipt_sha256'])
     registry=S/'07_final_fit/final_fit_registry.json'
+    if not registry.is_file():raise FileNotFoundError('缺冻结文件 '+rel(registry))
     fits=js(registry)
     h=fits.pop('content_sha256')
     canon=hashlib.sha256(json.dumps(fits,ensure_ascii=False,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
@@ -51,17 +53,22 @@ def design(level):
     entry=readjs(home/'completion_receipt.json',stamp['completion_sha256'])
     mh=entry['files']['full_fit/model_pipeline.joblib']
     d=S/'01_data/04_model_inputs/confirmatory'/level
-    mf=d/'data_manifest.json';m=js(mf)
+    mf=d/'data_manifest.json'
+    if not mf.is_file():raise FileNotFoundError('缺冻结文件 '+rel(mf))
+    m=js(mf)
     inputs[rel(mf)]=source(mf,level,'特征文件摘要经冻结确认指纹复核',True)
     req={k:v for k,v in a.items()if k not in ('prediction_sha256','checkpoint_sha256','n_rows','n_models')}
     token=dict(authority=rec['confirmatory_stage_sha256'],request=req,x_sha256=m['x_sha256'],model_sha256=mh)
     sign=hashlib.sha256(json.dumps(token,ensure_ascii=False,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
     require(sign==ck['fingerprint'],'工件与输入未匹配历史检查点')
-    fp=verified(home/'full_fit/model_pipeline.joblib',mh,'锁定的已拟合预处理及回归器')
+    # The checkpoint binds the expected model digest, not a requirement to have the binary for E2.
+    fp=home/'full_fit/model_pipeline.joblib'
+    inputs.setdefault(rel(fp),source(fp,'fit_id','仅登记期望工件，尚未调用',False))
     xp=verified(d/('X_'+level+'.parquet'),m['x_sha256'],'历史事前特征，无标签')
     data=pd.read_parquet(xp)
     cols=readjs(S/'02_feature_engineering/feature_contract.json')['levels'][level]['columns']
     require(list(data.columns)==IDS+cols and data.paper_row_id.is_unique,'特征契约')
+    require(len(data)==a['n_rows'],'特征数量不符')
     return data.set_index('paper_row_id',drop=False),cols,fp,mh
 @lru_cache(None)
 def pipeline(level):
@@ -164,11 +171,16 @@ def predict(q):
         if method=='replay':
             require(row.num_gpus==hit.gpu_count and row.diag_model_id==hit.model_id,'冻结部署不一致')
             base={'x_hardware_num_gpus':int(hit.gpu_count),'x_hardware_gpu_model':hit.gpu_model}
-        else:base=design('L1')[0].loc[ref]
+        else:
+            base=design('L1')[0].loc[ref]
+            require(base.run_key==row.run_key and base.diag_model_id==row.diag_model_id,'特征与冻结记录身份不符')
         w=None
         if ref in frozen(level).index:
+            chosen=frozen(level).loc[ref]
+            require(chosen.run_key==row.run_key and chosen.diag_model_id==model,'冻结层间身份冲突')
             if method=='artifact':
                 data,cols,_,_=design(level)
+                require(data.loc[ref].run_key==chosen.run_key and data.loc[ref].diag_model_id==model,'工件与部署键冲突')
                 w=float(infer(level,data.loc[[ref],cols])[0])
             else:w=float(frozen(level).loc[ref,'y_pred_total'])
     regime='backlogged_reference' if rho==1 else 'variable_load'

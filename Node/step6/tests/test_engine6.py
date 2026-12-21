@@ -238,7 +238,17 @@ class Engine(unittest.TestCase):
         self.evaluate(dict(q,calibration=dict(valid,C_W=200,R_W=250,mask_C='t1',valid_NGC_s=0)),'rejected')
 
     def test_anchor(self):
+        import anchor6
+        path=anchor6.design('L1')[2]
+        if not path.is_file():self.skipTest('缺实际 L1 工件 '+anchor6.rel(path))
+        self.anchor_assertions(planned())
+
+    def test_anchor_frozen_only(self):
         q=planned()
+        q['anchor']['method']='frozen'
+        self.anchor_assertions(q)
+
+    def anchor_assertions(self,q):
         z=self.evaluate(q,'scenario')
         self.assertEqual(z['info_mode'],'P')
         self.assertAlmostEqual(z['G_W'],3054.9275573548844,places=5)
@@ -258,7 +268,7 @@ class Engine(unittest.TestCase):
         for k in ('measured_reference_power_W','P_ref_total_W','P_point_total_W'):
             self.evaluate(dict(q,anchor=dict(q['anchor'],**{k:9999})),'rejected')
             self.evaluate(dict(q,**{k:9999}),'rejected')
-        for a in [dict(ref_id='P0010',plan_req_s=8),dict(q['anchor'],rho=.9),dict(q['anchor'],rho=1.1),
+        for a in [dict(ref_id='P0010',plan_req_s=8,method=q['anchor']['method']),dict(q['anchor'],rho=.9),dict(q['anchor'],rho=1.1),
                   dict(q['anchor'],rho=0)]:
             partial=self.evaluate(dict(q,anchor=a),'partial')
             self.assertIsNone(partial['G_W'])

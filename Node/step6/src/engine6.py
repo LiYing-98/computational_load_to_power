@@ -63,6 +63,15 @@ def cards(v,k):
     return set(v)
 
 
+def active_only_model(*parts):
+    restricted=False
+    for part in parts:
+        require(part.get('model_scope','all') in ('active','all')
+                and type(part.get('active_only',False)) is bool,'模型作用域声明无效')
+        restricted |= part.get('model_scope')=='active' or part.get('active_only') is True
+    return restricted
+
+
 def equal(d,key,value):
     if d.get(key) is not None:
         require(value is not None and abs(get(d,key,signed=True)-value)<=EPS, f'{key} 与同口径重算值不符')
@@ -88,6 +97,8 @@ def watts(d):
         if k.endswith('_kW') or k=='kW':
             dest=k[:-2]+'W'
             if v is None:
+                del q[k]
+                q.setdefault(dest,None)
                 continue
             require(dest not in d, '不得为同一字段重复声明功率单位 '+k)
             if k in ('idle_kW','idle_ref_kW'):
@@ -108,15 +119,23 @@ def same_scope(*parts):
             else:
                 require(known(v), f'{k} 身份或范围未知')
             require(v==values[0],f'{k} 声明跨主机、部署、窗口或来源')
+    installed=None
     for k in ('installed_ids','active_gpu_ids','gpu_ids'):
         values=[cards(d[k],k) for d in parts if k in d]
         require(all(v==values[0] for v in values),f'{k} 与其他声明冲突')
+        if values and k=='installed_ids':
+            installed=values[0]
+        elif installed is not None and values:
+            require(values[0]<=installed,k+' 不在已声明的实装集合内')
+
+
+SELF_GRANTS=('request_formal','formal','approved','can_plan','can_use_calibration',
+             'can_validate_node','observed_event','independently_validated','can_compute_B',
+             'can_compute_R','can_delta_B','can_delta_R','can_connect_gpu','authorized')
 
 
 def permissions(d):
-    for k in ('request_formal','formal','approved','can_plan','can_use_calibration',
-              'can_validate_node','observed_event','independently_validated','can_compute_B',
-              'can_compute_R','can_delta_B','can_delta_R','can_connect_gpu','authorized'):
+    for k in SELF_GRANTS:
         if k in d:
             require(d[k] is False,k+' 不能由调用者授予，当前无正式整机登记或动作')
     for k in ('approval','authorization'):
@@ -185,14 +204,18 @@ def service(d):
     return x
 
 
+MEASURE_KEYS={'ready','stable','resident','warm','engine_loaded','events_complete',
+              'background_clean','eligible','eligible_B','eligible_R','overload','all_feeds',
+              'verified_NG','verified_C','queued','queue_empty','passed95'}
+
+
 def measurement_claims(*parts):
     merged={}
     for item in parts:
         for k,v in item.items():
-            if (k in ('ready','stable','resident','warm','engine_loaded','events_complete',
-                      'background_clean','eligible','eligible_B','eligible_R','overload','all_feeds',
-                      'verified_NG','verified_C','queued','queue_empty','passed95') or
-                    k.startswith(('mask_','valid_','coverage_','negative_','pass_','pass95_'))):
+            if k in MEASURE_KEYS or k.startswith(('mask_','valid_','coverage_','negative_','pass_','pass95_')):
+                if k.startswith(('valid_','coverage_','negative_s_')) and v is not None:
+                    v=number(v,k)
                 require(k not in merged or (merged[k]==v and type(v) is type(merged[k])),k+' 冗余声明冲突')
                 merged[k]=v
         merged.update({k:item[k] for k in ('start_s','end_s','duration_s') if k in item})
@@ -220,6 +243,16 @@ def support(d, require_c=True):
     masks=['NG']
     if require_c or d.get('eligible_R') is True:
         masks.append('NGC')
+        require(d.get('verified_C',True) is True,'C 未通过核验，不能声明分项合格')
+    else:
+        # Direct B does not need CPU coverage. A reported optional statistic
+        # must still respect the physical range, including zero for absent C.
+        valid=get(d,'valid_NGC_s')
+        rate=get(d,'coverage_NGC')
+        require(valid is None or duration is None or valid<=duration,'NGC 有效秒超过窗口')
+        require(rate is None or rate<=1,'NGC 覆盖率越界')
+        if None not in (valid,rate,duration):
+            require(abs(rate-valid/duration)<=F(1,10**9),'NGC 覆盖率和有效秒不符')
     for mask in masks:
         for k in ('pass_'+mask,'pass95_'+mask):
             if k in d:
@@ -236,7 +269,7 @@ def support(d, require_c=True):
                 require(abs(rate-valid/duration)<=F(1,10**9),mask+' 覆盖率和有效秒不符')
         if rate is not None:
             require(PERCENT95<=rate<=1,mask+' 覆盖率不达95%或越界')
-    fields=['mask_N','mask_G','mask_NG']+(['mask_C','mask_NGC'] if 'NGC' in masks else [])
+    fields=['mask_id','mask_N','mask_G','mask_NG']+(['mask_C','mask_NGC'] if 'NGC' in masks else [])
     keys=[d[k]for k in fields if k in d]
     require(all(known(k) and k==keys[0] for k in keys),'同一算式混用不同计量交集')
     if 'NGC' not in masks:
@@ -245,6 +278,10 @@ def support(d, require_c=True):
         require(d['valid_NG_s']==d['valid_NGC_s'],'唯一一组 N/G 不能跨不同有效时长')
     if d.get('coverage_NG') is not None and d.get('coverage_NGC') is not None:
         require(d['coverage_NG']==d['coverage_NGC'],'唯一一组 N/G 不能跨不同支撑')
+    for seconds,coverage in (('valid_NG_s','coverage_NGC'),('valid_NGC_s','coverage_NG')):
+        if d.get(seconds) is not None and d.get(coverage) is not None:
+            require(abs(get(d,seconds)/duration-get(d,coverage))<=F(1,10**9),
+                    '同一计量交集的 NG、NGC 有效秒与覆盖率不符')
 
 
 def non_gpu(q):
@@ -286,6 +323,9 @@ def check_powers(d,n,g,b,c,r):
             vals['B']=rem
     for k in 'CR':
         require(vals['B'] is None or vals[k] is None or vals[k]<=vals['B']+EPS,k+' 不得超过 B')
+    if vals['N'] is not None:
+        lower_b=max(vals[k] or 0 for k in 'BCR')
+        require((vals['G'] or 0)+lower_b<=vals['N']+EPS,'已知分项超过整机功率')
     for mask in ('NG','NGC'):
         for k,v in vals.items():
             if mask=='NG' and k in 'CR':
@@ -364,7 +404,57 @@ def supplement(q,gpu):
         p['gpu_ids']=ids
     return p
 
+def node_bounds(parts,checked,g_floor=0):
+    """Intersect same-window accounting constraints without promoting a summary.
+
+    Test existence separately from the requested sensitivity ranges. A known G
+    in its declared range fixes G for this check, not for the rectangular sweep.
+    """
+    q=parts[0]
+    bounds={}
+    for name in ('B','G'):
+        keys=(name+'_lo_W',name+'_hi_W')
+        primary=[get(q,k) for k in keys]
+        require((primary[0] is None)==(primary[1] is None),name+' 区间缺端点或反序')
+        intervals={}
+        for part in parts:
+            for k in keys:
+                val=get(part,k)
+                if val is not None:
+                    require(intervals.setdefault(k,val)==val,k+' 同窗声明冲突')
+        lo,hi=[intervals.get(k) for k in keys]
+        if intervals:
+            require(lo is not None and hi is not None and lo<=hi,name+' 区间缺端点或反序')
+        bounds[name]=lo,hi
+    (blo,bhi),(glo,ghi)=bounds['B'],bounds['G']
+    minimum=max(checked['C'] or 0,checked['R'] or 0,blo or 0)
+    require(bhi is None or minimum<=bhi,'同窗分项超过 B 区间上界')
+    b,g,n=checked['B'],checked['G'],checked['N']
+    # Missing idle cards cannot reduce a mapped group's already known draw.
+    require((g is None or g+EPS>=g_floor) and (ghi is None or ghi+EPS>=g_floor),
+            '整机 G 不能低于已知卡组功率合计')
+    for name,v in (('B',b),('G',g)):
+        lo,hi=bounds[name]
+        require(v is None or lo is None or lo<=v<=hi,name+' 声明值超出区间')
+    if n is not None:
+        low_b=b if b is not None else minimum
+        low_g=g if g is not None else max(glo or 0,g_floor)
+        high_b=b if b is not None else bhi
+        high_g=g if g is not None else ghi
+        require(low_b+low_g<=n+EPS and
+                (high_b is None or high_g is None or n<=high_b+high_g+EPS),
+                '声明 N 与同窗 G、B 和非负分项无可行交集')
+    return tuple(get(q,k) for k in ('B_lo_W','B_hi_W','G_lo_W','G_hi_W'))
+
+
 def node(q):
+    # Only declarations on the primary object can supply the requested route.
+    # Preserve their explicit aliases for the subsequent cross-object check.
+    for name in 'NGBCR':
+        for mask in ('NG','NGC'):
+            alias=name+'_'+mask+'_W'
+            if q.get(name+'_W') is None and q.get(alias) is not None:
+                q[name+'_W']=get(q,alias)
     require(q.get('state') in ('S0','S1','S2',None),'状态未知')
     require(q.get('info_mode')!='K','K 只保留同机标定区间对照')
     standby=q.get('state') in ('S0','S1')
@@ -372,6 +462,8 @@ def node(q):
         require(not ('anchor' in q or 'gpu' in q),'S0/S1 不得使用运行态负荷模型')
     if 'gpu' in q:
         require(isinstance(q['gpu'],dict),'gpu 需要对象')
+        require(not {'summary','service','groups','gpu','anchor','calibration'}.intersection(q['gpu']),
+                'gpu 不支持嵌套预测、标定、汇总或业务对象，请在主对象声明')
     direct=not ('gpu' in q or 'anchor' in q)
     gpu=supplement(q,watts(q.get('gpu',{})))
     summary=watts(q.get('summary',{}))
@@ -408,10 +500,11 @@ def node(q):
                 'measured_reference_power_W','P_ref_total_W','P_point_total_W','measured_target_power_W'
             }:
                 raise ValueError('不支持的同窗功率字段 '+k)
-        if item is not q:
-            for k in ('idle_W','B_lo_W','B_hi_W','G_lo_W','G_hi_W'):
-                if k in item:
-                    require(k in q and q[k]==item[k],k+' 应在外层明确且与内层一致')
+        if item is not q and 'idle_W' in item:
+            require('idle_W' in q and q['idle_W']==item['idle_W'],'idle_W 应在外层明确且与内层一致')
+        if item is summary or item is svc:
+            require(not any(isinstance(v,dict) and k!='idle_W' for k,v in item.items()),
+                    '不支持在单窗汇总或业务记录内继续嵌套声明')
         for k in ('measured_reference_power_W','P_ref_total_W','P_point_total_W','k_power','measured_target_power_W'):
             require(k not in item,'禁止额外实测标签 '+k)
         for k in ('reference_W','G_group_W','G_active_W','G_idle_W'):
@@ -423,18 +516,23 @@ def node(q):
     records=evidence(*inputs)
     identity={k:v for item in inputs+records for k,v in item.items() if k in IDENTITY}
     merged=measurement_claims(*inputs)
-    support(merged,any(item.get(k) is not None for item in inputs for k in ('C_W','R_W','C_NGC_W','R_NGC_W')))
+    support(merged,any(v is not None and (k in ('C_W','R_W') or k.endswith('_NGC_W'))
+                       for item in inputs for k,v in item.items()))
     if 'boundary' in identity:
         require(identity['boundary'] in NODE_BOUNDARIES,
                 '整机边界不明或非单台输入')
     if standby:
-        joint_powers(inputs,None,None,None)
+        node_bounds(inputs,joint_powers(inputs,None,None,None))
         return answer('partial','standby','N=G_idle+B_idle','待机需另有同状态整机或全卡依据，不能填零',G_W=None)
     installed=cards(q.get('installed_ids'),'installed_ids') if q.get('installed_ids') is not None else set()
     active=cards(q.get('active_gpu_ids'),'active_gpu_ids') if q.get('active_gpu_ids') is not None else set()
     require(not installed or active<=installed,'参与卡不在实装集合')
     scope='all' if direct else gpu.get('scope')
     require(scope in ('active','all',None),'scope 必须为 active 或 all')
+    if active_only_model(*inputs) and scope=='all':
+        covered=next((set(t['installed_ids']) for t in inputs if 'installed_ids' in t),None)
+        actors=next((set(t['active_gpu_ids']) for t in inputs if 'active_gpu_ids' in t),None)
+        require(actors is None or covered is None or actors==covered,'仅参与卡模型不能覆盖其余闲卡')
     if 'scope' in q:
         require(q['scope']==scope,'内外层作用域冲突')
     ids=cards(gpu['gpu_ids'],'gpu_ids') if gpu.get('gpu_ids') is not None else set()
@@ -561,7 +659,9 @@ def node(q):
                      transfer_status='not_yet_validated',uses_measured_reference=source=='measured')
     g=group_w+inactive if aligned and group_w is not None and not idle_missing else None
     n=g+b if g is not None and b is not None else None
-    joint_powers(inputs,n,g,b,c,r)
+    checked=joint_powers(inputs,n,g,b,c,r)
+    known_group=(group_w or 0)+inactive if aligned and scope=='active' and idle_missing else 0
+    blo,bhi,glo,ghi=node_bounds(inputs,checked,known_group)
     for item in inputs:
         equal(item,'G_group_W',group_w)
         if 'G_active_W' in item:
@@ -570,15 +670,7 @@ def node(q):
         if item.get('G_idle_W') is not None:
             require(scope=='active' and not idle_missing,'闲卡明细缺失或重复声明')
             equal(item,'G_idle_W',inactive)
-    if summary.get('N_W') is not None or summary.get('G_W') is not None:
-        require(g is not None and (summary.get('N_W') is None or n is not None),
-                'summary 总量缺少支撑，不能反推缺失分项')
-    blo,bhi=get(q,'B_lo_W'),get(q,'B_hi_W')
-    glo,ghi=get(q,'G_lo_W'),get(q,'G_hi_W')
-    for lo,hi,v,name in [(blo,bhi,b,'B'),(glo,ghi,g,'G')]:
-        if lo is not None or hi is not None:
-            require(lo is not None and hi is not None and lo<=hi,name+' 区间缺端点或反序')
-            require(v is None or lo<=v<=hi,name+' 声明值超出区间')
+    # Only the primary request supplies a new prediction or sensitivity sweep.
     if blo is not None:
         if c is not None and r is not None:
             require(blo<=c+r<=bhi,'固定 C+R 与给定 B 区间无交集')
@@ -612,20 +704,43 @@ def node(q):
                   host_id=q.get('host_id'),deployment_id=q.get('deployment_id'),**extra)
 
 def decompose(q):
-    b0,c0,r0=[get(q,k+'0_W') for k in 'BCR']
+    n0,g0,b0,c0,r0=[get(q,k+'0_W') for k in 'NGBCR']
     dc,dr=[number(q.get(k),k,signed=True) for k in ('dC_W','dR_W')]
     g=get(q,'G_W')
-    if q.get('N0_W') is not None and q.get('G0_W') is not None:
-        calc=get(q,'N0_W')-get(q,'G0_W')
+    if n0 is not None and g0 is not None:
+        calc=n0-g0
         require(calc>=0 and b0 in (None,calc),'基准 N0−G0 与 B0 矛盾')
         b0=calc
     if c0 is not None and r0 is not None:
         require(b0 in (None,c0+r0),'基准分项不闭合')
         b0=c0+r0
     formula='B=B0+ΔC+ΔR; N=G+B'
-    if b0 is None:
-        return answer('partial','assumption',formula,'缺 B0 或可还原的基准分项',G_W=g)
+    # Even without G0, N0 caps any feasible B0. Check partial declarations
+    # before returning, but never treat a lower bound as an observed split.
     lower=max(0,-dc)+max(0,-dr)
+    if b0 is None:
+        # Endpoint declarations constrain feasibility even if the initial total
+        # cannot be supplied. Do not promote them to a new baseline or forecast.
+        c=None if c0 is None else c0+dc
+        r=None if r0 is None else r0+dr
+        declared=joint_powers([q],None,g,None,c,r)
+        required=F(0)
+        for end,delta in ((declared['C'],dc),(declared['R'],dr)):
+            if end is None:
+                required+=max(0,-delta)
+            else:
+                require(end>=0 and end>=delta,'实际分解产生负初值或负终值')
+                required+=end-delta
+        if declared['B'] is not None:
+            implied=declared['B']-dc-dr
+            require(implied>=required,'声明的终点 B 无法容纳初值与分项变化')
+            required=implied
+        if declared['N'] is not None:
+            require(required+dc+dr+(declared['G'] or 0)<=declared['N']+EPS,
+                    '终点整机功率不足以容纳分项')
+        require(n0 is None or required<=n0,'基准 N0 无法容纳分项非负初值与下降量')
+        return answer('partial','assumption',formula,'缺 B0 或可还原的基准分项',G_W=g)
+    require(n0 is None or b0<=n0,'基准 B0 超过 N0，隐含 G0 为负')
     require(lower<=b0,'基准不能容纳两分项各自下降量')
     c=r=None
     if c0 is not None or r0 is not None:
@@ -644,41 +759,92 @@ def decompose(q):
                   N_W=n,G_W=g,B_W=b,C_W=c,R_W=r,min_B0_W=lower,known_split=c is not None)
 
 
+# Calibration metadata is a closed interface. Only evidence has a record
+# schema below summary/service. Do not silently flatten a third window.
+WINDOW_KEYS=(set(IDENTITY)|set(SELF_GRANTS)|SERVICE_KEYS|MEASURE_KEYS|
+             {'approval','authorization','real_approvals','evidence','revoked','installed_ids',
+              'active_gpu_ids','gpu_ids','mask_N','mask_G','mask_C','mask_NG','mask_NGC'}|
+             {p.format(m) for m in ('NG','NGC') for p in
+              ('valid_{}_s','coverage_{}','negative_{}','negative_s_{}','pass_{}','pass95_{}')})
+CAL_KEYS=(WINDOW_KEYS|{'parent_ids','reading_ids','closure_W'}|
+          {k+tail+'_W' for k in 'NGBCR' for tail in ('','_ref','_NGC')}|
+          {k+'_NG_W' for k in 'NGB'})
+TARGET_KEYS=(WINDOW_KEYS|{'target_start_s','target_end_s'}|
+             {'target_'+k+tail for k in ('parent','reading') for tail in ('','_ids')})
+
+
+def window_fields(part,allowed,label):
+    permissions(part)
+    for key in part:
+        require(key in allowed,label+' 不支持字段或嵌套声明 '+key)
+
+
 def calibration(q):
     c=watts(q['calibration'])
     svc=watts(c.get('service',{}))
-    permissions(c)
-    permissions(svc)
-    evidence(c,svc)
-    evidence(q,q.get('service',{}),c,svc,shared=False)
-    counters(c,svc,required='service' in c)
+    summary=watts(c.get('summary',{}))
+    target_svc=watts(q.get('service',{}))
+    window=(c,svc,summary)
+    goal=(q,target_svc)
+    window_fields(c,CAL_KEYS|{'service','summary'},'calibration')
+    window_fields(svc,CAL_KEYS,'calibration.service')
+    window_fields(summary,CAL_KEYS,'calibration.summary')
+    window_fields(target_svc,TARGET_KEYS,'service')
+    records=evidence(*window)
+    target_records=evidence(*goal)
+    evidence(*goal,*window,shared=False)
+    counters(*window,required='service' in c)
     require(c.get('boundary') in NODE_BOUNDARIES,'标定需已知单机输入边界')
     for k in ('host_id','deployment_id','policy','boundary','version','time_scale_s'):
         require(k in q and k in c,'标定缺 '+k)
     deployment=('host_id','deployment_id','policy','boundary','version','time_scale_s','model_id',
                 'gpu_model','precision','TP','instances','engine_version','installed_ids','active_gpu_ids')
-    same_scope({k:q[k] for k in deployment if k in q},c)
+    deployment+=('model','engine','precision_id','policy_id','strategy','gpu_ids','source_version')
+    # Compare deployment fields across windows, never masks, rates or clocks.
+    same_scope(*[{k:p[k] for k in deployment if k in p}
+                 for p in (*window,*goal,*records,*target_records)])
     t0=number(c.get('start_s'),'calibration.start_s',signed=True)
     t1=number(c.get('end_s'),'calibration.end_s',signed=True)
     ts=number(q.get('target_start_s'),'target_start_s',signed=True)
     require(t0<t1<=ts,'标定须严格在目标前完成')
-    if 'start_s' in q:
-        require(get(q,'start_s',signed=True)==ts,'目标开始时刻冲突')
-    if 'window_id' in c:
-        require(c['window_id']!=q.get('target_window_id',q.get('window_id')),'标定不可与目标同窗')
+    for p in (*goal,*target_records):
+        for key in ('target_start_s','start_s'):
+            if key in p:
+                require(get(p,key,signed=True)==ts,'目标开始时刻冲突')
+    ends=[get(p,key,signed=True) for p in (*goal,*target_records)
+          for key in ('target_end_s','end_s') if key in p]
+    goal_claims=measurement_claims(*goal,*target_records)
+    if ends:
+        require(all(e is not None and e==ends[0] and e>ts for e in ends),'目标结束时刻冲突')
+        goal_claims.update(start_s=ts,end_s=ends[0])
+    support(goal_claims,require_c=False)
+    cal_ids={p[k] for p in (*window,*records) for k in ('window_id','reference_window_id') if k in p}
+    goal_ids={p[k] for p in (*goal,*target_records) for k in ('window_id','target_window_id') if k in p}
+    cal_ids.update(p['reference_window_id'] for p in (*goal,*target_records) if 'reference_window_id' in p)
+    goal_ids.update(p['target_window_id'] for p in (*window,*records) if 'target_window_id' in p)
+    require(len(cal_ids)<=1 and len(goal_ids)<=1 and cal_ids.isdisjoint(goal_ids),
+            '标定与目标同窗或窗口编号矛盾')
     for k in ('parent','reading'):
         target=q.get('target_'+k)
         targets=cards(q.get('target_'+k+'_ids',[target]),'target_'+k+'_ids')
-        require(known(target) and target in targets and targets.isdisjoint(cards(c.get(k+'_ids'),k+'_ids')),
+        ref_ids=cards(c.get(k+'_ids'),k+'_ids')
+        require(known(target) and target in targets and targets.isdisjoint(ref_ids),
                 '标定共享 '+k+' 或身份不全')
+        for part in (svc,summary):
+            if k+'_ids' in part:
+                require(cards(part[k+'_ids'],k+'_ids')==ref_ids,'标定窗 '+k+' 来源声明冲突')
+        if 'target_'+k+'_ids' in target_svc:
+            require(cards(target_svc['target_'+k+'_ids'],k)==targets,'目标窗 '+k+' 来源声明冲突')
+        require(target_svc.get('target_'+k,target)==target,'目标窗 '+k+' 来源冲突')
     for k in ('N_ref_W','G_ref_W'):
         require(k in c and q.get(k) is not None,'标定缺少可追溯实测 '+k)
         equal(c,k,get(q,k))
         require(c[k] is not None,'标定缺值 '+k)
-    bounds=[{k+'_W':item[k+'_ref_W'] for k in 'NGBCR' if k+'_ref_W' in item} for item in (q,c,svc)]
-    checked=joint_powers([c,svc]+bounds,get(q,'N_ref_W'),get(q,'G_ref_W'),None)
-    uses_C=checked['C'] is not None or checked['R'] is not None
-    claims=measurement_claims(c,svc)
+    bounds=[{k+'_W':item[k+'_ref_W'] for k in 'NGBCR' if k+'_ref_W' in item} for item in (q,*window)]
+    checked=joint_powers([*window,*bounds],get(q,'N_ref_W'),get(q,'G_ref_W'),None)
+    uses_C=(checked['C'] is not None or checked['R'] is not None or
+            any(k.endswith('_NGC_W') and v is not None for p in window for k,v in p.items()))
+    claims=measurement_claims(*window,*records)
     support(claims,uses_C)
     if any(k.startswith('mask_') for k in claims):
         require('mask_NG' in claims or 'mask_NGC' in claims or {'mask_N','mask_G'}<=set(claims),
@@ -692,14 +858,22 @@ def interval(q):
     mode=calibration(q) if 'calibration' in q else 'X'
     require(q.get('info_mode',mode)==mode,'无独立标定不得声明 K，实测参考不得声明 P')
     ref=get(q,'N_ref_W')
-    g=get(q,'G_ref_W',positive=True)
     k=get(q,'k_all',positive=True)
+    g=get(q,'G_ref_W',positive=k is not None)
     dg=get(q,'dG_W',signed=True)
     lo=number(q.get('dB_lo_W'),'dB_lo_W',signed=True)
     hi=number(q.get('dB_hi_W'),'dB_hi_W',signed=True)
     require(lo<=hi,'ΔB 区间反序')
     if ref is not None and g is not None:
         require(ref>=g and ref-g+lo>=0,'参考或目标 B 为负')
+    # One reference split must support both endpoints. An auxiliary B_ref
+    # constrains that split but cannot supply a missing G_ref for a ratio.
+    refs={key+'_W':q.get(key+'_ref_W') for key in 'NGBCR'}
+    values=check_powers(refs,ref,g,None,None,None)
+    bmin=max(0,-lo,values['C'] or 0,values['R'] or 0)
+    if values['B'] is not None:
+        require(values['B']>=bmin,'参考或目标 B 为负或与分项不符')
+        bmin=values['B']
     if k is not None:
         require(dg is None,'不可重复指定 k_all 与 ΔG')
         if g is not None:
@@ -707,6 +881,10 @@ def interval(q):
     else:
         require(dg is None or known(q.get('dG_source')),'ΔG 缺来源')
     rule='ΔN=ΔG+[ΔB_lo,ΔB_hi]; cut=-ΔN; N=Nref+ΔN'
+    if ref is not None and g is None:
+        require(max(0,-dg if dg is not None else 0)<=ref-bmin,
+                'ΔG 与完整 ΔB 区间缺少共同的非负参考分配')
+        require(k is None or ref>bmin,'给定功率比要求参考 G 可以严格为正')
     if dg is None:
         return answer('partial','conditional_range',rule,'缺 G_ref 与 k_all 组合或可追溯 ΔG',mode,
                       N_lo_W=None,N_hi_W=None,cut_lo_W=None,cut_hi_W=None,direction=None)
@@ -773,24 +951,53 @@ def scale(q):
     support(measurement_claims(*context),q.get('C_W') is not None or q.get('R_W') is not None)
     if 'gpu_ids' in q:
         require(cards(q['gpu_ids'],'gpu_ids')==ids,'合计卡组不是实装集合')
-    if 'active_gpu_ids' in q:
-        require(cards(q['active_gpu_ids'],'active_gpu_ids')<=ids,'参与卡越界')
+    outer_active=None
+    for part in (q,q.get('service',{})):
+        if 'active_gpu_ids' in part:
+            outer_active=cards(part['active_gpu_ids'],'active_gpu_ids')
+            require(outer_active<=ids,'参与卡越界')
+    active_union=set()
+    active_known=True
+    restrict_all=active_only_model(q,q.get('service',{}))
     for tag in ('gpu_count','installed_gpus'):
         if tag in q:
             require(count(q,tag)==len(ids),tag+' 与实装不符')
     for item in groups:
         part=watts(item)
         counters(part)
-        require(not any(k in part for k in ('B_W','C_W','R_W','N_W','idle_W')), '卡组不得分摊或重复加入其他功率')
+        require(not any(k.endswith('_W') and k not in ('G_W','G_group_W') for k in part),
+                '卡组不得分摊或重复加入其他功率')
+        require(not {'anchor','gpu','groups','summary','service'}.intersection(part),
+                '卡组仅支持已明确范围的组功率，不支持嵌套预测或汇总')
         subset=cards(part.get('ids'),'groups.ids')
         require(part.get('scope','active') in ('active','all'),'分组作用域未知')
+        restrict_group=active_only_model(part)
         if 'installed_ids' in part:
             require(cards(part['installed_ids'],'installed_ids')==ids,'卡组实装集合与整机不符')
+        if 'installed_gpus' in part:
+            require(count(part,'installed_gpus')==len(ids),'分组实装卡数与整机不符')
+        declared=cards(part['active_gpu_ids'],'active_gpu_ids') if 'active_gpu_ids' in part else None
         if part.get('scope')=='all':
             require(subset==ids,'全卡声明没有覆盖整机实装集合')
-        if 'active_gpu_ids' in part:
-            active=cards(part['active_gpu_ids'],'active_gpu_ids')
-            require(active==subset if part.get('scope')!='all' else active<=subset,'参与卡与分组不符')
+            require(declared is None or outer_active is None or declared==outer_active,
+                    '全组参与卡与外层不符')
+            active=declared if declared is not None else outer_active
+            require(active is None or active<=ids,'参与卡与分组不符')
+            if restrict_group or restrict_all:
+                require(active==ids,'仅参与卡模型不能覆盖其余闲卡')
+        else:
+            # ids themselves are a claim of participation for an active group.
+            active=subset
+            require(declared is None or declared==active,'参与卡与分组不符')
+            require(outer_active is None or active<=outer_active,'分组使用了外层未参与的卡')
+        if active is None:
+            active_known=False
+        else:
+            active_union.update(active)
+        if 'active_gpus' in part:
+            nactive=count(part,'active_gpus')
+            require(nactive<=len(subset) and (active is None or nactive==len(active)),
+                    '分组参与卡数与物理集合不符')
         if 'gpu_ids' in part:
             require(cards(part['gpu_ids'],'gpu_ids')==subset,'groups.ids 与 gpu_ids 不符')
         if 'gpu_count' in part:
@@ -802,6 +1009,12 @@ def scale(q):
             equal(part,k,w)
         g+=w
     require(used==ids,'实装卡组并集不完整')
+    require(outer_active is None or active_union==outer_active,'分组参与卡并集与外层不符')
+    if 'active_gpus' in q:
+        nactive=count(q,'active_gpus')
+        require(nactive<=len(ids) and (not active_known or nactive==len(active_union))
+                and all(p.get('active_gpus',nactive)==nactive for p in groups if p.get('scope')=='all'),
+                '参与卡数与分组不符')
     b,c,r,route=non_gpu(q)
     on,total=count(q,'n_on'),count(q,'n_all')
     require(on<=total,'n_on 大于 n_all')
@@ -809,6 +1022,7 @@ def scale(q):
     hours=get(q,'hours')
     formula='N=sum(G_groups)+B; kW=(N×n_on+other×(n_all−n_on))/1000'
     if b is None:
+        joint_powers([q],None,g,None,c,r)
         return answer('partial','assumption',formula,'缺机级 B 或 C+R',G_W=g)
     n=g+b
     check_powers(q,n,g,b,c,r)
@@ -873,7 +1087,8 @@ def solve(request):
             counters(q,svc,required='service' in q)
             require(not any(k.endswith(('_W','_Wh','_MWh')) for k in svc),
                     '非 node 操作的 service 仅接受业务记录，功率须在主对象声明')
-            support(measurement_claims(q,svc),op!='scale' or q.get('C_W') is not None or q.get('R_W') is not None)
+            if 'calibration' not in q:
+                support(measurement_claims(q,svc),op!='scale' or q.get('C_W') is not None or q.get('R_W') is not None)
             if 'summary' in q:
                 raise ValueError('summary 只用于 node 单窗核对')
         z=FUNCTIONS[op](q)
@@ -885,7 +1100,15 @@ def solve(request):
         result.update(op=op,synthetic=q.get('synthetic',False))
         return dto(result)
     except (FileNotFoundError,ImportError) as e:
-        return {**envelope(case),**answer('partial','unavailable','',f'缺少工件、历史来源或依赖 {type(e).__name__}',None)}
+        detail=type(e).__name__
+        if isinstance(e,FileNotFoundError):
+            if e.filename and Path(e.filename).resolve().is_relative_to(HERE.parents[1]):
+                detail+=' '+Path(e.filename).resolve().relative_to(HERE.parents[1]).as_posix()
+            elif str(e).startswith('缺冻结文件 '):
+                detail+=' '+str(e)
+        elif e.name:
+            detail+=' '+e.name
+        return {**envelope(case),**answer('partial','unavailable','',f'缺少工件、历史来源或依赖 {detail}',None)}
     except (ValueError,TypeError,KeyError,ArithmeticError,AttributeError,RecursionError) as e:
         return rejected(str(e),case)
 

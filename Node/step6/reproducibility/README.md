@@ -1,5 +1,19 @@
 # 只读复核与重建
 
+## v6.1 复现入口
+
+[复算和环境说明](../revision_6_1/report.md)区分标准库回放、部分工件推理、完整工件和遥测重建。[逐项可用性](../revision_6_1/availability.csv)按本地和公开两列登记。公开表 N02 可按键核对七个 AC 均值，未获得缺失的追踪及对时证据。rebuild.py 会先列缺件并返回 2。--skip-raw 只省掉原始遥测，不能替代权重及其他版本匹配。
+
+```text
+python -I -B -S -X utf8 Node/step6/revision_6_1/replay61.py
+python -B -X utf8 -m unittest discover -s Node/step6/tests -v
+python -B -X utf8 -m unittest discover -s Node/step6/revision_6_1 -v
+python -B -X utf8 Node/step6/revision_6_1/compute61.py --out Node/step6/.runtime/recompute61
+python -I -B -S -X utf8 Node/step6/revision_6_1/compare61.py Node/step6/revision_6_1 Node/step6/.runtime/recompute61
+```
+
+原 139 条清单逐字节保存在 [manifest60.csv](../revision_6_1/manifest60.csv)。新版沿用 review.inventory()。seal61.py 只供维护者在核对预期旧摘要、改动及证据后生成新清单，复核时无需运行。以下内容保留上版的执行环境说明，历史命令中的输出目录需使用新的独立路径。
+
 本交付分四种检查。先查文件完整性与计算，再查数据来源和环境，最后单独判断研究结论。[验收矩阵](../audit/acceptance.csv)保留 20 个原编号及原期望。程序通过不直接赋予科学许可。
 
 ## 一条离线命令

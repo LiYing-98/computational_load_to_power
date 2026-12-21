@@ -1,0 +1,345 @@
+﻿table,field,unit,definition,null_rule
+direction,truth,类别,rise 为实测目标高于参考，no_rise 为其余,本表键内必填
+direction,all,对,415 对中该实测类别的配对数量,本表键内必填
+direction,supported,对,实测类别在 L1 获得支持的对数,必填
+direction,pred_rise_on_support,对,该实测类别有支持且 A2 报回升的配对数量,本表键内必填
+direction,supported_share,比例,同一实测类别内 L1 支持数量除以全部数量,本表键内必填
+direction,info_mode,类别,X 为历史扫描与诊断,本表键内必填
+direction,formal,布尔,正式授权，历史记录始终为 False,本表键内必填
+direction,observed_event,布尔,仅有端点，无实测调节动作,本表键内必填
+direction,independently_validated,布尔,没有独立整机验证,本表键内必填
+direction_detail,pair_id,键,同扫描组的参考与目标运行 ID 用下划线拼接,本表键内必填
+direction_detail,point_paper_row_id,键,目标运行 ID,本表键内必填
+direction_detail,model_id,键,原始具体模型名称和版本,本表键内必填
+direction_detail,api_support_status,类别,原 B3 相对功率接口邻域状态，缺支持时解释不返回原因,本表键内必填
+direction_detail,actual_rise,布尔,实测目标 GPU 组功率高于参考,本表键内必填
+direction_detail,supported,布尔,双端可连且处于 B3 邻域,必填
+direction_detail,predicted_rise,布尔,A2 的 B3 比值严格超过 1,不支持
+direction_detail,b1_rise,布尔,同一支持内 Ridge 比值严格超过 1,不支持
+direction_detail,cut_actual_W,W/组,参考实测减目标实测，负值表示功率回升,本表键内必填
+direction_detail,cut_A2_W,W/组,A2 自身参考减目标，A3 用实测参考，其余用预测参考,超出 B3 可返回域，不参与评分
+direction_detail,ref_paper_row_id,键,参考运行 ID,本表键内必填
+direction_detail,scan_group_id,键,原扫描组键,本表键内必填
+direction_detail,repeat_changed,布尔,参考与目标的请求清单重复次数不同,本表键内必填
+direction_detail,gpu_model,键,原运行申报的 GPU 型号,本表键内必填
+direction_detail,gpu_count,张,运行 GPU 组声明卡数,本表键内必填
+direction_detail,C_ref,个,原运行、参考或目标的并发上限，区别于 CPU 功率 C,本表键内必填
+direction_detail,C_point,个,原运行、参考或目标的并发上限，区别于 CPU 功率 C,本表键内必填
+direction_detail,ref_repeats,次,请求列表的重复次数,本表键内必填
+direction_detail,point_repeats,次,请求列表的重复次数,本表键内必填
+direction_detail,rho,比例,目标估计请求吞吐量与参考之比,本表键内必填
+direction_detail,actual_k,倍,目标与参考实测功率比,本表键内必填
+direction_detail,actual_ref_W,W/组,实测参考组平均功率,本表键内必填
+direction_detail,actual_W,W/组,目标或单运行组总功率，稳态能量除以稳态时长,本表键内必填
+direction_detail,pred_ref_W,W/组,冻结绝对模型对参考组的预测,本表键内必填
+direction_detail,B3_k,倍,ExtraTrees 历史预测功率比,超出 B3 可返回域，不参与评分
+direction_detail,B1_k,倍,仅 ρ 的 Ridge 历史功率比,超出 B3 可返回域，不参与评分
+direction_detail,A2_W,W/组,预测参考乘 B3得到的目标功率,超出 B3 可返回域，不参与评分
+direction_detail,A3_W,W/组,实测参考乘 B3得到的目标功率,超出 B3 可返回域，不参与评分
+direction_detail,cut_B1_W,W/组,B1 自身参考减目标，A3 用实测参考，其余用预测参考,超出 B3 可返回域，不参与评分
+direction_detail,anchor_error_W,W/组,起点自身的预测误差，未乘 k,本表键内必填
+direction_detail,e_ref_W,W/组,B3 比值乘参考预测误差,超出 B3 可返回域，不参与评分
+direction_detail,e_ratio_W,W/组,实测参考功率乘 B3 比值误差,超出 B3 可返回域，不参与评分
+direction_detail,e_comb_W,W/组,A2 目标预测减目标实测，两传播项之和,超出 B3 可返回域，不参与评分
+direction_detail,cut_error_A2_W,W/组,A2 的削减量预测减实测端点差,超出 B3 可返回域，不参与评分
+direction_detail,info_mode,类别,X 为历史扫描与诊断,本表键内必填
+direction_detail,formal,布尔,正式授权，历史记录始终为 False,本表键内必填
+direction_detail,observed_event,布尔,仅有端点，无实测调节动作,本表键内必填
+direction_detail,independently_validated,布尔,没有独立整机验证,本表键内必填
+gpu_directions,slice,类别,L1 支持、L1/L3 交集、Maverick、六层交集与重复分组，见 gpu_notes.md,本表键内必填
+gpu_directions,route,类别,A0 固定，A1 吞吐比例，A2 B3 主组合，A3 实测参考，A4 直估，B1 仅 ρ 的 Ridge,本表键内必填
+gpu_directions,pairs,对,当前支持切片内唯一配对数,本表键内必填
+gpu_directions,models,个,当前支持切片内去重具体模型数,本表键内必填
+gpu_directions,groups,个,当前支持切片内去重扫描组数,本表键内必填
+gpu_directions,references,个,当前支持切片内去重参考运行数,本表键内必填
+gpu_directions,targets,个,当前支持切片内去重目标运行数,本表键内必填
+gpu_directions,actual_positive,对,实测回升的原始对数，召回率分母,本表键内必填
+gpu_directions,reported_positive,对,预测回升的原始对数，精确率分母,本表键内必填
+gpu_directions,TP,对,实际回升且预测回升的原始对数,本表键内必填
+gpu_directions,FN,对,实际回升但预测未回升的原始对数,本表键内必填
+gpu_directions,FP,对,实际未回升但预测回升的原始对数,本表键内必填
+gpu_directions,TN,对,实际未回升且预测未回升的原始对数,本表键内必填
+gpu_directions,binary_accuracy,比例,实际与预测是否严格回升相同的权重和，分母为当前支持切片，每对等权,本表键内必填
+gpu_directions,rise_precision,比例,真正例权重除以报回升权重，每对等权,无报回升
+gpu_directions,rise_recall,比例,真正例权重除以实测回升权重，每对等权,无实测回升
+gpu_directions,strict_direction,比例,两端变化严格同号的权重和，分母含触零者，每对等权,本表键内必填
+gpu_directions,uncertain_n,对,预测削减等于零，严格方向不确定的配对数,本表键内必填
+gpu_directions,rise_as_rise,对,实测功率上升且预测上升，每个配对计一次,本表键内必填
+gpu_directions,rise_as_drop,对,实测功率上升且预测下降，每个配对计一次,本表键内必填
+gpu_directions,rise_as_zero,对,实测功率上升且预测持平，每个配对计一次,本表键内必填
+gpu_directions,drop_as_rise,对,实测功率下降且预测上升，每个配对计一次,本表键内必填
+gpu_directions,drop_as_drop,对,实测功率下降且预测下降，每个配对计一次,本表键内必填
+gpu_directions,drop_as_zero,对,实测功率下降且预测持平，每个配对计一次,本表键内必填
+gpu_directions,zero_as_rise,对,实测功率持平且预测上升，每个配对计一次,本表键内必填
+gpu_directions,zero_as_drop,对,实测功率持平且预测下降，每个配对计一次,本表键内必填
+gpu_directions,zero_as_zero,对,实测功率持平且预测持平，每个配对计一次,本表键内必填
+gpu_directions,info_mode,类别,X 为历史扫描与诊断,本表键内必填
+gpu_directions,formal,布尔,正式授权，历史记录始终为 False,本表键内必填
+gpu_directions,observed_event,布尔,仅有端点，无实测调节动作,本表键内必填
+gpu_directions,independently_validated,布尔,没有独立整机验证,本表键内必填
+gpu_error_detail,level,层级,对应的冻结绝对功率信息层,本表键内必填
+gpu_error_detail,pair_id,键,同扫描组的参考与目标运行 ID 用下划线拼接,本表键内必填
+gpu_error_detail,ref_paper_row_id,键,参考运行 ID,本表键内必填
+gpu_error_detail,point_paper_row_id,键,目标运行 ID,本表键内必填
+gpu_error_detail,model_id,键,原始具体模型名称和版本,本表键内必填
+gpu_error_detail,scan_group_id,键,原扫描组键,本表键内必填
+gpu_error_detail,repeat_changed,布尔,参考与目标的请求清单重复次数不同,本表键内必填
+gpu_error_detail,rho,比例,目标估计请求吞吐量与参考之比,本表键内必填
+gpu_error_detail,actual_k,倍,目标与参考实测功率比,本表键内必填
+gpu_error_detail,B3_k,倍,ExtraTrees 历史预测功率比,本表键内必填
+gpu_error_detail,B1_k,倍,仅 ρ 的 Ridge 历史功率比,本表键内必填
+gpu_error_detail,actual_ref_W,W/组,实测参考组平均功率,本表键内必填
+gpu_error_detail,pred_ref_W,W/组,冻结绝对模型对参考组的预测,本表键内必填
+gpu_error_detail,actual_W,W/组,目标或单运行组总功率，稳态能量除以稳态时长,本表键内必填
+gpu_error_detail,cut_actual_W,W/组,参考实测减目标实测，负值表示功率回升,本表键内必填
+gpu_error_detail,anchor_error_W,W/组,起点自身的预测误差，未乘 k,本表键内必填
+gpu_error_detail,e_ref_W,W/组,B3 比值乘参考预测误差,本表键内必填
+gpu_error_detail,e_ratio_W,W/组,实测参考功率乘 B3 比值误差,本表键内必填
+gpu_error_detail,e_comb_W,W/组,A2 目标预测减目标实测，两传播项之和,本表键内必填
+gpu_error_detail,sq_ref_W2,W²/组²,e_ref_W 的平方,本表键内必填
+gpu_error_detail,sq_ratio_W2,W²/组²,e_ratio_W 的平方,本表键内必填
+gpu_error_detail,cross_W2,W²/组²,2×e_ref_W×e_ratio_W，负值表示两项抵消,本表键内必填
+gpu_error_detail,comb_sq_W2,W²/组²,e_comb_W 的平方，含交叉项,本表键内必填
+gpu_error_detail,interaction,类别,reinforce 同号，cancel 异号，zero 任一项为零,本表键内必填
+gpu_error_detail,A0_W,W/组,固定预测参考得到的目标功率,本表键内必填
+gpu_error_detail,err_A0_W,W/组,A0 的目标预测减实测,本表键内必填
+gpu_error_detail,cut_A0_W,W/组,A0 自身参考减目标，A3 用实测参考，其余用预测参考,本表键内必填
+gpu_error_detail,cut_error_A0_W,W/组,A0 的削减量预测减实测端点差,本表键内必填
+gpu_error_detail,A1_W,W/组,ρ 线性缩放预测参考得到的目标功率,本表键内必填
+gpu_error_detail,err_A1_W,W/组,A1 的目标预测减实测,本表键内必填
+gpu_error_detail,cut_A1_W,W/组,A1 自身参考减目标，A3 用实测参考，其余用预测参考,本表键内必填
+gpu_error_detail,cut_error_A1_W,W/组,A1 的削减量预测减实测端点差,本表键内必填
+gpu_error_detail,A2_W,W/组,预测参考乘 B3得到的目标功率,本表键内必填
+gpu_error_detail,err_A2_W,W/组,A2 的目标预测减实测,本表键内必填
+gpu_error_detail,cut_A2_W,W/组,A2 自身参考减目标，A3 用实测参考，其余用预测参考,本表键内必填
+gpu_error_detail,cut_error_A2_W,W/组,A2 的削减量预测减实测端点差,本表键内必填
+gpu_error_detail,A3_W,W/组,实测参考乘 B3得到的目标功率,本表键内必填
+gpu_error_detail,err_A3_W,W/组,A3 的目标预测减实测,本表键内必填
+gpu_error_detail,cut_A3_W,W/组,A3 自身参考减目标，A3 用实测参考，其余用预测参考,本表键内必填
+gpu_error_detail,cut_error_A3_W,W/组,A3 的削减量预测减实测端点差,本表键内必填
+gpu_error_detail,A4_W,W/组,已知目标配置直预测得到的目标功率,本表键内必填
+gpu_error_detail,err_A4_W,W/组,A4 的目标预测减实测,本表键内必填
+gpu_error_detail,cut_A4_W,W/组,A4 自身参考减目标，A3 用实测参考，其余用预测参考,本表键内必填
+gpu_error_detail,cut_error_A4_W,W/组,A4 的削减量预测减实测端点差,本表键内必填
+gpu_error_detail,B1_W,W/组,预测参考乘 Ridge得到的目标功率,本表键内必填
+gpu_error_detail,err_B1_W,W/组,B1 的目标预测减实测,本表键内必填
+gpu_error_detail,cut_B1_W,W/组,B1 自身参考减目标，A3 用实测参考，其余用预测参考,本表键内必填
+gpu_error_detail,cut_error_B1_W,W/组,B1 的削减量预测减实测端点差,本表键内必填
+gpu_error_detail,info_mode,类别,X 为历史扫描与诊断,本表键内必填
+gpu_error_detail,formal,布尔,正式授权，历史记录始终为 False,本表键内必填
+gpu_error_detail,observed_event,布尔,仅有端点，无实测调节动作,本表键内必填
+gpu_error_detail,independently_validated,布尔,没有独立整机验证,本表键内必填
+gpu_input_lengths,paper_row_id,键,原运行 ID,本表键内必填
+gpu_input_lengths,diag_result_total_input_tokens,词元,上游运行后报告的输入词元总量,运行后未记录
+gpu_input_lengths,x_workload_benchmark_input_tokens_mean,词元/请求,上游事前基准或有效输入长度均值,事前分词或有效输入不可复原，不以事后值填充
+gpu_input_lengths,x_workload_effective_input_tokens_mean,词元/请求,上游事前基准或有效输入长度均值,事前分词或有效输入不可复原，不以事后值填充
+gpu_input_lengths,prov_tokenization_status,类别,上游配置、分词或有效输入的可核状态,本表键内必填
+gpu_input_lengths,diag_quality_input_reconciliation_status,类别,上游事前输入与运行后报告能否比较,本表键内必填
+gpu_input_lengths,total_output_tokens,词元,全程输出总量,本表键内必填
+gpu_input_lengths,avg_output_len,词元/请求,全程总输出词元除以完成请求量,本表键内必填
+gpu_input_lengths,completed_requests,条,全程已完成请求量,本表键内必填
+gpu_input_lengths,reported_input_per_completion,词元/请求,运行后报告输入总量除以已完成请求数，仅作诊断,无运行后输入总量
+gpu_input_lengths,enters_prediction,布尔,运行后观测字段不进入预测,本表键内必填
+gpu_input_lengths,info_mode,类别,X 为历史扫描与诊断,本表键内必填
+gpu_input_lengths,formal,布尔,正式授权，历史记录始终为 False,本表键内必填
+gpu_input_lengths,observed_event,布尔,仅有端点，无实测调节动作,本表键内必填
+gpu_input_lengths,independently_validated,布尔,没有独立整机验证,本表键内必填
+gpu_maverick_runs,paper_row_id,键,原运行 ID,本表键内必填
+gpu_maverick_runs,as_ref,对,支持配对中该运行作为参考或目标的使用次数,本表键内必填
+gpu_maverick_runs,as_target,对,支持配对中该运行作为参考或目标的使用次数,本表键内必填
+gpu_maverick_runs,model_id,键,原始具体模型名称和版本,本表键内必填
+gpu_maverick_runs,scan_group_id,键,原扫描组键,本表键内必填
+gpu_maverick_runs,gpu_model,键,原运行申报的 GPU 型号,本表键内必填
+gpu_maverick_runs,num_gpus,张,运行 GPU 组声明卡数,本表键内必填
+gpu_maverick_runs,weight_precision,类别,记录的模型权重精度,本表键内必填
+gpu_maverick_runs,task,类别,原任务,本表键内必填
+gpu_maverick_runs,tensor_parallel,度,张量、数据或专家并行配置值,本表键内必填
+gpu_maverick_runs,data_parallel,度,张量、数据或专家并行配置值,本表键内必填
+gpu_maverick_runs,expert_parallel,度,张量、数据或专家并行配置值,本表键内必填
+gpu_maverick_runs,seed,整数,请求生成配置种子,本表键内必填
+gpu_maverick_runs,C,个,原运行、参考或目标的并发上限，区别于 CPU 功率 C,本表键内必填
+gpu_maverick_runs,num_request_repeats,次,请求列表的重复次数,本表键内必填
+gpu_maverick_runs,meta_num_prompts,条,原运行请求数配置,本表键内必填
+gpu_maverick_runs,completed_requests,条,全程已完成请求量,本表键内必填
+gpu_maverick_runs,meta_max_output_tokens,词元/请求,请求输出上限,本表键内必填
+gpu_maverick_runs,avg_batch_size,条,记录的平均批量,本表键内必填
+gpu_maverick_runs,fill_ratio,比例,平均批量除以并发上限，不推断 GPU 硬件饱和,本表键内必填
+gpu_maverick_runs,total_output_tokens,词元,全程输出总量,本表键内必填
+gpu_maverick_runs,avg_output_len,词元/请求,全程总输出词元除以完成请求量,本表键内必填
+gpu_maverick_runs,steady_state_duration_seconds,s,稳态窗口时长,本表键内必填
+gpu_maverick_runs,steady_state_energy_joules,J/组,稳态窗口组总能量,本表键内必填
+gpu_maverick_runs,Q_tok_s,词元/s,稳态能量除以每词元能量及稳态时长,本表键内必填
+gpu_maverick_runs,Q_est_req_s,请求/s,Q_tok_s 除以全程平均实际输出长度，非外部到达率,本表键内必填
+gpu_maverick_runs,prov_config_status,类别,上游配置、分词或有效输入的可核状态,本表键内必填
+gpu_maverick_runs,prov_tokenization_status,类别,上游配置、分词或有效输入的可核状态,本表键内必填
+gpu_maverick_runs,prov_effective_status,类别,上游配置、分词或有效输入的可核状态,本表键内必填
+gpu_maverick_runs,prov_planned_request_list_sha256,摘要,对应原请求清单或部署配方的 SHA-256,本表键内必填
+gpu_maverick_runs,deployment_recipe_sha256,摘要,对应原请求清单或部署配方的 SHA-256,本表键内必填
+gpu_maverick_runs,actual_W,W/组,目标或单运行组总功率，稳态能量除以稳态时长,本表键内必填
+gpu_maverick_runs,L1_direct_W,W/组,给定该并发配置的 L1 绝对预测,本表键内必填
+gpu_maverick_runs,actual_W_per_gpu,W/卡,实测或 L1 直接预测的组平均 W 除以卡数，无逐卡信号,本表键内必填
+gpu_maverick_runs,L1_direct_W_per_gpu,W/卡,实测或 L1 直接预测的组平均 W 除以卡数，无逐卡信号,本表键内必填
+gpu_maverick_runs,eligible_levels,类别,冻结绝对模型可返回的层级列表,本表键内必填
+gpu_maverick_runs,L0_empty_columns,列,L0 未通过或缺失的契约字段数，以 gpu_parents 为准,本表键内必填
+gpu_maverick_runs,L0A_empty_columns,列,L0A 未通过或缺失的契约字段数，以 gpu_parents 为准,本表键内必填
+gpu_maverick_runs,L1_empty_columns,列,L1 未通过或缺失的契约字段数，以 gpu_parents 为准,本表键内必填
+gpu_maverick_runs,L2_empty_columns,列,L2 未通过或缺失的契约字段数，以 gpu_parents 为准,本表键内必填
+gpu_maverick_runs,L3_empty_columns,列,L3 未通过或缺失的契约字段数，以 gpu_parents 为准,本表键内必填
+gpu_maverick_runs,L4_empty_columns,列,L4 未通过或缺失的契约字段数，以 gpu_parents 为准,本表键内必填
+gpu_maverick_runs,info_mode,类别,X 为历史扫描与诊断,本表键内必填
+gpu_maverick_runs,formal,布尔,正式授权，历史记录始终为 False,本表键内必填
+gpu_maverick_runs,observed_event,布尔,仅有端点，无实测调节动作,本表键内必填
+gpu_maverick_runs,independently_validated,布尔,没有独立整机验证,本表键内必填
+gpu_models,model_id,键,原始具体模型名称和版本,本表键内必填
+gpu_models,pairs,对,当前支持切片内唯一配对数,本表键内必填
+gpu_models,models,个,当前支持切片内去重具体模型数,本表键内必填
+gpu_models,groups,个,当前支持切片内去重扫描组数,本表键内必填
+gpu_models,references,个,当前支持切片内去重参考运行数,本表键内必填
+gpu_models,targets,个,当前支持切片内去重目标运行数,本表键内必填
+gpu_models,all_pairs,对,该具体模型全部历史配对，含支持外,本表键内必填
+gpu_models,all_rises,对,该具体模型全部配对中目标高于参考,本表键内必填
+gpu_models,unsupported_rises,对,该模型回升对中未进入 L1 邻域者，未计作阴性,本表键内必填
+gpu_models,supported_rises,对,该模型回升对中进入 L1 邻域者,本表键内必填
+gpu_models,ref_term_bias_W,W/组,参考传播项 e_r 的加权均值,本表键内必填
+gpu_models,ratio_term_bias_W,W/组,比值传播项 e_k 的加权均值,本表键内必填
+gpu_models,comb_bias_W,W/组,组合误差 e 的加权均值,本表键内必填
+gpu_models,ref_term_MAE_W,W/组,参考传播项 e_r 的绝对值加权均值,本表键内必填
+gpu_models,ratio_term_MAE_W,W/组,比值传播项 e_k 的绝对值加权均值,本表键内必填
+gpu_models,comb_MAE_W,W/组,组合误差 e 的绝对值加权均值,本表键内必填
+gpu_models,ref_term_MSE_W2,W²/组²,参考传播项 e_r 的平方加权均值,本表键内必填
+gpu_models,ratio_term_MSE_W2,W²/组²,比值传播项 e_k 的平方加权均值,本表键内必填
+gpu_models,mean_cross_W2,W²/组²,两倍 e_r 与 e_k 乘积的加权均值，保留符号,本表键内必填
+gpu_models,comb_MSE_W2,W²/组²,组合误差 e 的平方加权均值,本表键内必填
+gpu_models,cancel_pairs,对,A2 锚点项与比值项异号的原始数量,本表键内必填
+gpu_models,positive_error_pairs,对,A2 预测目标功率严格大于实测目标的原始数量,本表键内必填
+gpu_models,MAPE_pct,%,100×目标绝差除以实测值后的加权平均，模型内逐级等权,本表键内必填
+gpu_models,contribution_W,W/组,具体模型 A2 的逐级等权绝差均值除以模型总数 6,本表键内必填
+gpu_models,contribution_pct,%,100×该模型贡献 W 除以 L1 总体逐级等权绝差均值,本表键内必填
+gpu_models,leave_model_out_MAE_W,W/组,除去本模型，其他模型重新逐级等权，限敏感性分析,本表键内必填
+gpu_models,info_mode,类别,X 为历史扫描与诊断,本表键内必填
+gpu_models,formal,布尔,正式授权，历史记录始终为 False,本表键内必填
+gpu_models,observed_event,布尔,仅有端点，无实测调节动作,本表键内必填
+gpu_models,independently_validated,布尔,没有独立整机验证,本表键内必填
+gpu_same_metrics,slice,类别,L1 支持、L1/L3 交集、Maverick、六层交集与重复分组，见 gpu_notes.md,本表键内必填
+gpu_same_metrics,level,层级,对应的冻结绝对功率信息层,本表键内必填
+gpu_same_metrics,weighting,类别,hierarchy 逐级等权，pair 逐对等权，target 目标内先平均再等目标,本表键内必填
+gpu_same_metrics,pairs,对,当前支持切片内唯一配对数,本表键内必填
+gpu_same_metrics,models,个,当前支持切片内去重具体模型数,本表键内必填
+gpu_same_metrics,groups,个,当前支持切片内去重扫描组数,本表键内必填
+gpu_same_metrics,references,个,当前支持切片内去重参考运行数,本表键内必填
+gpu_same_metrics,targets,个,当前支持切片内去重目标运行数,本表键内必填
+gpu_same_metrics,route,类别,A0 固定，A1 吞吐比例，A2 B3 主组合，A3 实测参考，A4 直估，B1 仅 ρ 的 Ridge,本表键内必填
+gpu_same_metrics,MAE_W,W/组,目标预测误差绝对值的加权平均，权重由 weighting 指定,本表键内必填
+gpu_same_metrics,MAPE_pct,%,100×目标绝差除以实测值后的加权平均，权重由 weighting 指定,本表键内必填
+gpu_same_metrics,bias_W,W/组,目标预测减实测的加权平均，权重由 weighting 指定,本表键内必填
+gpu_same_metrics,RMSE_W,W/组,目标误差先平方再取加权均值，最后开方，权重由 weighting 指定,本表键内必填
+gpu_same_metrics,P90_abs_W,W/组,加权累计质量首次达到 90% 的绝差，权重由 weighting 指定,本表键内必填
+gpu_same_metrics,cut_MAE_W,W/组,对各对的削减量误差取绝差后加权平均，权重由 weighting 指定,本表键内必填
+gpu_same_metrics,cut_bias_W,W/组,对各对的削减量预测减实测端点差后加权平均，权重由 weighting 指定,本表键内必填
+gpu_same_metrics,binary_accuracy,比例,实际与预测是否严格回升相同的权重和，分母为当前支持切片，权重由 weighting 指定,本表键内必填
+gpu_same_metrics,rise_precision,比例,真正例权重除以报回升权重，权重由 weighting 指定,无报回升
+gpu_same_metrics,rise_recall,比例,真正例权重除以实测回升权重，权重由 weighting 指定,无实测回升
+gpu_same_metrics,strict_direction,比例,两端变化严格同号的权重和，分母含触零者，权重由 weighting 指定,本表键内必填
+gpu_same_metrics,uncertain_share,比例,预测削减等于零的权重占比，权重由 weighting 指定,本表键内必填
+gpu_same_metrics,info_mode,类别,X 为历史扫描与诊断,本表键内必填
+gpu_same_metrics,formal,布尔,正式授权，历史记录始终为 False,本表键内必填
+gpu_same_metrics,observed_event,布尔,仅有端点，无实测调节动作,本表键内必填
+gpu_same_metrics,independently_validated,布尔,没有独立整机验证,本表键内必填
+gpu_target,point_paper_row_id,键,目标运行 ID,本表键内必填
+gpu_target,model_id,键,原始具体模型名称和版本,本表键内必填
+gpu_target,pairs,对,当前支持切片内唯一配对数,本表键内必填
+gpu_target,actual_W,W/组,目标或单运行组总功率，稳态能量除以稳态时长,本表键内必填
+gpu_target,avg_A2_W,W/组,同目标各参考产生的 A2 预测均值、最小或最大值，按列名区分,本表键内必填
+gpu_target,min_A2_W,W/组,同目标各参考产生的 A2 预测均值、最小或最大值，按列名区分,本表键内必填
+gpu_target,max_A2_W,W/组,同目标各参考产生的 A2 预测均值、最小或最大值，按列名区分,本表键内必填
+gpu_target,MAE_W,W/组,目标预测误差绝对值的加权平均，同一目标的各参考等权,本表键内必填
+gpu_target,MAPE_pct,%,100×目标绝差除以实测值后的加权平均，同一目标的各参考等权,本表键内必填
+gpu_target,bias_W,W/组,目标预测减实测的加权平均，同一目标的各参考等权,本表键内必填
+gpu_target,RMSE_W,W/组,目标误差先平方再取加权均值，最后开方，同一目标的各参考等权,本表键内必填
+gpu_target,P90_abs_W,W/组,加权累计质量首次达到 90% 的绝差，同一目标的各参考等权,本表键内必填
+gpu_target,cut_MAE_W,W/组,对各对的削减量误差取绝差后加权平均，同一目标的各参考等权,本表键内必填
+gpu_target,cut_bias_W,W/组,对各对的削减量预测减实测端点差后加权平均，同一目标的各参考等权,本表键内必填
+gpu_target,binary_accuracy,比例,实际与预测是否严格回升相同的权重和，分母为当前支持切片，同一目标的各参考等权,本表键内必填
+gpu_target,rise_precision,比例,真正例权重除以报回升权重，同一目标的各参考等权,无报回升
+gpu_target,rise_recall,比例,真正例权重除以实测回升权重，同一目标的各参考等权,无实测回升
+gpu_target,strict_direction,比例,两端变化严格同号的权重和，分母含触零者，同一目标的各参考等权,本表键内必填
+gpu_target,uncertain_share,比例,预测削减等于零的权重占比，同一目标的各参考等权,本表键内必填
+gpu_target,info_mode,类别,X 为历史扫描与诊断,本表键内必填
+gpu_target,formal,布尔,正式授权，历史记录始终为 False,本表键内必填
+gpu_target,observed_event,布尔,仅有端点，无实测调节动作,本表键内必填
+gpu_target,independently_validated,布尔,没有独立整机验证,本表键内必填
+gpu_terms,slice,类别,L1 支持、L1/L3 交集、Maverick、六层交集与重复分组，见 gpu_notes.md,本表键内必填
+gpu_terms,level,层级,对应的冻结绝对功率信息层,本表键内必填
+gpu_terms,weighting,类别,hierarchy 逐级等权，pair 逐对等权，target 目标内先平均再等目标,本表键内必填
+gpu_terms,pairs,对,当前支持切片内唯一配对数,本表键内必填
+gpu_terms,models,个,当前支持切片内去重具体模型数,本表键内必填
+gpu_terms,groups,个,当前支持切片内去重扫描组数,本表键内必填
+gpu_terms,references,个,当前支持切片内去重参考运行数,本表键内必填
+gpu_terms,targets,个,当前支持切片内去重目标运行数,本表键内必填
+gpu_terms,ref_term_bias_W,W/组,参考传播项 e_r 的加权均值,本表键内必填
+gpu_terms,ratio_term_bias_W,W/组,比值传播项 e_k 的加权均值,本表键内必填
+gpu_terms,comb_bias_W,W/组,组合误差 e 的加权均值,本表键内必填
+gpu_terms,ref_term_MAE_W,W/组,参考传播项 e_r 的绝对值加权均值,本表键内必填
+gpu_terms,ratio_term_MAE_W,W/组,比值传播项 e_k 的绝对值加权均值,本表键内必填
+gpu_terms,comb_MAE_W,W/组,组合误差 e 的绝对值加权均值,本表键内必填
+gpu_terms,ref_term_MSE_W2,W²/组²,参考传播项 e_r 的平方加权均值,本表键内必填
+gpu_terms,ratio_term_MSE_W2,W²/组²,比值传播项 e_k 的平方加权均值,本表键内必填
+gpu_terms,mean_cross_W2,W²/组²,两倍 e_r 与 e_k 乘积的加权均值，保留符号,本表键内必填
+gpu_terms,comb_MSE_W2,W²/组²,组合误差 e 的平方加权均值,本表键内必填
+gpu_terms,cancel_pairs,对,A2 锚点项与比值项异号的原始数量,本表键内必填
+gpu_terms,positive_error_pairs,对,A2 预测目标功率严格大于实测目标的原始数量,本表键内必填
+gpu_terms,info_mode,类别,X 为历史扫描与诊断,本表键内必填
+gpu_terms,formal,布尔,正式授权，历史记录始终为 False,本表键内必填
+gpu_terms,observed_event,布尔,仅有端点，无实测调节动作,本表键内必填
+gpu_terms,independently_validated,布尔,没有独立整机验证,本表键内必填
+gpu_thresholds,route,类别,A0 固定，A1 吞吐比例，A2 B3 主组合，A3 实测参考，A4 直估，B1 仅 ρ 的 Ridge,本表键内必填
+gpu_thresholds,limit_pct,%,相对实测组功率设定的绝差阈值，取 3、5 或 10,本表键内必填
+gpu_thresholds,pairs,对,当前支持切片内唯一配对数,本表键内必填
+gpu_thresholds,pass_pairs,对,绝对相对误差不超过计算阈值的历史配对数,本表键内必填
+gpu_thresholds,pair_share,比例,逐对等权的阈值通过率,本表键内必填
+gpu_thresholds,target_share,比例,先按目标内逐对平均，再按目标等权平均的阈值通过率,本表键内必填
+gpu_thresholds,hier_share,比例,逐参考、扫描组、模型等权的阈值通过率,本表键内必填
+gpu_thresholds,info_mode,类别,X 为历史扫描与诊断,本表键内必填
+gpu_thresholds,formal,布尔,正式授权，历史记录始终为 False,本表键内必填
+gpu_thresholds,observed_event,布尔,仅有端点，无实测调节动作,本表键内必填
+gpu_thresholds,independently_validated,布尔,没有独立整机验证,本表键内必填
+maverick,pair_id,键,同扫描组的参考与目标运行 ID 用下划线拼接,本表键内必填
+maverick,ref_paper_row_id,键,参考运行 ID,本表键内必填
+maverick,point_paper_row_id,键,目标运行 ID,本表键内必填
+maverick,e_ref_W,W/组,B3 比值乘参考预测误差,本表键内必填
+maverick,e_ratio_W,W/组,实测参考功率乘 B3 比值误差,本表键内必填
+maverick,e_comb_W,W/组,A2 目标预测减目标实测，两传播项之和,本表键内必填
+maverick,actual_ref_W,W/组,实测参考组平均功率,本表键内必填
+maverick,pred_ref_W,W/组,冻结绝对模型对参考组的预测,本表键内必填
+maverick,actual_W,W/组,目标或单运行组总功率，稳态能量除以稳态时长,本表键内必填
+maverick,A2_W,W/组,预测参考乘 B3得到的目标功率,本表键内必填
+maverick,A3_W,W/组,实测参考乘 B3得到的目标功率,本表键内必填
+maverick,sq_ref_W2,W²/组²,e_ref_W 的平方,本表键内必填
+maverick,sq_ratio_W2,W²/组²,e_ratio_W 的平方,本表键内必填
+maverick,cross_W2,W²/组²,2×e_ref_W×e_ratio_W，负值表示两项抵消,本表键内必填
+maverick,comb_sq_W2,W²/组²,e_comb_W 的平方，含交叉项,本表键内必填
+maverick,anchor_error_W,W/组,起点自身的预测误差，未乘 k,本表键内必填
+maverick,cut_actual_W,W/组,参考实测减目标实测，负值表示功率回升,本表键内必填
+maverick,cut_A2_W,W/组,A2 自身参考减目标，A3 用实测参考，其余用预测参考,本表键内必填
+maverick,cut_error_A2_W,W/组,A2 的削减量预测减实测端点差,本表键内必填
+maverick,rho,比例,目标估计请求吞吐量与参考之比,本表键内必填
+maverick,actual_k,倍,目标与参考实测功率比,本表键内必填
+maverick,B3_k,倍,ExtraTrees 历史预测功率比,本表键内必填
+maverick,info_mode,类别,X 为历史扫描与诊断,本表键内必填
+maverick,formal,布尔,正式授权，历史记录始终为 False,本表键内必填
+maverick,observed_event,布尔,仅有端点，无实测调节动作,本表键内必填
+maverick,independently_validated,布尔,没有独立整机验证,本表键内必填
+same_set,slice,类别,L1 支持、L1/L3 交集、Maverick、六层交集与重复分组，见 gpu_notes.md,本表键内必填
+same_set,pairs,对,当前支持切片内唯一配对数,本表键内必填
+same_set,models,个,当前支持切片内去重具体模型数,本表键内必填
+same_set,groups,个,当前支持切片内去重扫描组数,本表键内必填
+same_set,references,个,当前支持切片内去重参考运行数,本表键内必填
+same_set,targets,个,当前支持切片内去重目标运行数,本表键内必填
+same_set,hier_MAE_W,W/组,A2 逐参考、扫描组、具体模型等权绝差均值,本表键内必填
+same_set,hier_MAPE_pct,%,A2 逐级等权，100×绝差与各自实测目标功率比值均值,本表键内必填
+same_set,pair_MAE_W,W/组,A2 逐对等权绝差均值,本表键内必填
+same_set,positive_error_pairs,对,A2 预测目标功率严格大于实测目标的原始数量,本表键内必填
+same_set,info_mode,类别,X 为历史扫描与诊断,本表键内必填
+same_set,formal,布尔,正式授权，历史记录始终为 False,本表键内必填
+same_set,observed_event,布尔,仅有端点，无实测调节动作,本表键内必填
+same_set,independently_validated,布尔,没有独立整机验证,本表键内必填

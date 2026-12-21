@@ -1,0 +1,124 @@
+﻿table,field,unit,definition,null_rule
+b_budget,model,方法键,十种固定的直接或 C+R 留出方法，名称沿用原 folds,必填
+b_budget,group,类别,BWQ 或 BWG，pooled 仅汇合两部署已有的留出预测,必填
+b_budget,n_level,个,各组运行档或相邻对数量。每部署 5 和 4，合计 10 和 8,必填
+b_budget,n_adj,个,各组运行档或相邻对数量。每部署 5 和 4，合计 10 和 8,必填
+b_budget,run_cap,比例,整机各档容限为 5%，运行 α 可取等号。按 (0.05N−|eB|)/G 计算，保留负值。组内取所有适用留出的最紧界，失配优先,不适用、G=0 且无约束，或 G=0 仍无法合格，见状态
+b_budget,free_sup,比例,两端 GPU 误差符号任意，α 必须严格低于 |center|/(Ga+Gb)。组内取所有适用留出的最紧界，失配优先,不适用、零扰动失配或无约束，见状态
+b_budget,common_sup,比例,两端同一相对偏差，α 必须严格低于 |center|/|Gb−Ga|，不裁掉超过 1 的数值。组内取所有适用留出的最紧界，失配优先,不适用、零扰动失配或无约束，见状态
+b_budget,run_pass_03,档,α=3% 时最坏绝差≤0.05N 的运行档数，分母 n_level,必填
+b_budget,free_pass_03,对,α=3% 时两端任意符号或共同相对偏差的严格同向数，分母 n_adj,必填
+b_budget,common_pass_03,对,α=3% 时两端任意符号或共同相对偏差的严格同向数，分母 n_adj,必填
+b_budget,run_status,类别,finite 有限，unbounded 无约束，zero_G_infeasible 表示零 G 下即使误差零也不合格,变化留出不适用
+b_budget,free_status,类别,两端符号任意或共同相对偏差的方向状态。finite 有限，unbounded 无约束，mismatch_at_zero 零扰动时已不严格同向,单档运行不适用
+b_budget,common_status,类别,两端符号任意或共同相对偏差的方向状态。finite 有限，unbounded 无约束，mismatch_at_zero 零扰动时已不严格同向,单档运行不适用
+b_budget,mismatch_tests,原键,α=0 已不同向，或真实值、中心为零的相邻 test，空格分隔,无失配
+b_budget,run_tests,原键,组内运行上限最紧的 test，所有并列键以空格分隔,整组无有限约束
+b_budget,free_tests,原键,对应方向阈值最紧或零扰动即失配的 test，所有并列键以空格分隔,整组无有限约束
+b_budget,common_tests,原键,对应方向阈值最紧或零扰动即失配的 test，所有并列键以空格分隔,整组无有限约束
+b_budget,run_mae_W,W/台,给定原报 G，分别以 n_level 个运行档、n_adj 个相邻对等权计算绝差均值,必填
+b_budget,change_mae_W,W/台,给定原报 G，分别以 n_level 个运行档、n_adj 个相邻对等权计算绝差均值,必填
+b_budget,run_fail_zero_tests,原键,GPU 误差为零仍超过 5% 运行容限的 test，空格分隔,无失配
+b_budget,info_mode,代码,仅 X，S02 v2 原报均值条件诊断,必填
+b_budget,formal,布尔,是否可作正式结果，恒为 False,必填
+b_budget,observed_event,布尔,是否观测真实动作，恒为 False,必填
+b_budget,independently_validated,布尔,是否获独立整机验证，恒为 False,必填
+b_detail,model,方法键,十种固定的直接或 C+R 留出方法，名称沿用原 folds,必填
+b_detail,test,原键,运行用 window_id，变化用低档__高档 pair_id,必填
+b_detail,deployment,部署键,BWQ 指 Qwen 双卡，BWG 指 gpt-oss 单卡参与。G 均按实装双卡,必填
+b_detail,holdout,类型,level 留一个档，adjacent 留出相邻两个档位，方向为高需求减低需求,必填
+b_detail,train,原键,同一部署中参与计算的其余原报均值档位，按请求率升序空格分隔,必填
+b_detail,eB_W,W/台,给定原报全卡 G，预测 B 或 ΔB 减原报 B 或 ΔB，也等于整机中心误差,必填
+b_detail,center_W,W/台,运行取原报 G 加预测 B，变化取原报 ΔG 加预测 ΔB,必填
+b_detail,run_cap,比例,整机各档容限为 5%，运行 α 可取等号。按 (0.05N−|eB|)/G 计算，保留负值,不适用、G=0 且无约束，或 G=0 仍无法合格，见状态
+b_detail,free_sup,比例,两端 GPU 误差符号任意，α 必须严格低于 |center|/(Ga+Gb),不适用、零扰动失配或无约束，见状态
+b_detail,common_sup,比例,两端同一相对偏差，α 必须严格低于 |center|/|Gb−Ga|，不裁掉超过 1 的数值,不适用、零扰动失配或无约束，见状态
+b_detail,run_status,类别,finite 有限，unbounded 无约束，zero_G_infeasible 表示零 G 下即使误差零也不合格,变化留出不适用
+b_detail,free_status,类别,两端符号任意或共同相对偏差的方向状态。finite 有限，unbounded 无约束，mismatch_at_zero 零扰动时已不严格同向,单档运行不适用
+b_detail,common_status,类别,两端符号任意或共同相对偏差的方向状态。finite 有限，unbounded 无约束，mismatch_at_zero 零扰动时已不严格同向,单档运行不适用
+b_detail,zero_diagnosis,类别,α=0 时运行是否在 5% 内，变化指出同号、反号、中心零、真实零或无扰动,必填
+b_detail,region,类别,对本次留出训练请求率范围，测试端点均在内部记 interpolate，否则 extrapolate,必填
+b_detail,route,类别,direct 直接估 B，split 分别估 C 和 R 再相加,必填
+b_detail,nominal_s,秒,参与留出估计的训练档数乘每档标称 900 秒。无有效时长证据,必填
+b_detail,from_window,原键,相邻对低档,单档不适用
+b_detail,to_window,原键,测试档或相邻对的高档,必填
+b_detail,G_from_W,W/台,低档实装全卡原报 G,单档不适用
+b_detail,G_to_W,W/台,单档或高档实装全卡原报 G,必填
+b_detail,observed_N_W,W/台,BMC/IPMI 原报 N 或高减低的 ΔN,必填
+b_detail,observed_B_W,W/台,原报 N−G 或相邻档差 ΔB,必填
+b_detail,predicted_B_W,W/台,同部署余档单独留出重算的 B 或 ΔB,必填
+b_detail,g_given_W,W/台,原报实装全卡 G 或高减低的 ΔG,必填
+b_detail,pred_C_W,W/台,分项留出预测的双封装 C、残差 R 或其相邻档差,直接法无需分项
+b_detail,pred_R_W,W/台,分项留出预测的双封装 C、残差 R 或其相邻档差,直接法无需分项
+b_detail,eC_W,W/台,分项 C、R 预测减原报或对应增量的预测减原报,直接法无需分项
+b_detail,eR_W,W/台,分项 C、R 预测减原报或对应增量的预测减原报,直接法无需分项
+b_detail,cross_W2,W²/台²,2eC×eR，正号放大、负号抵消,直接法无需分项
+b_detail,info_mode,代码,仅 X，S02 v2 原报均值条件诊断,必填
+b_detail,formal,布尔,是否可作正式结果，恒为 False,必填
+b_detail,observed_event,布尔,是否观测真实动作，恒为 False,必填
+b_detail,independently_validated,布尔,是否获独立整机验证，恒为 False,必填
+b_fixed,group,类别,BWQ、BWG 各 5 档，pooled 表示两部署 10 个档位共用单个常量,必填
+b_fixed,alpha,比例,相对原报全卡 G 的 GPU 误差绝对上界假设,必填
+b_fixed,tau,比例,相对原报 N 的整机允许误差上界,必填
+b_fixed,n_points,档,固定 B 共用范围内的原报档数,必填
+b_fixed,L_W,W/台,固定 B 约束最紧下界 L 与上界 U，即使交集空也保留原值,必填
+b_fixed,U_W,W/台,固定 B 约束最紧下界 L 与上界 U，即使交集空也保留原值,必填
+b_fixed,feasible,布尔,是否有非负常量 B 能通过全部档位与允许误差，即 L≤U,必填
+b_fixed,gap_W,W/台,"不相交间距 max(0,L−U)",必填
+b_fixed,L_keys,原键,约束最紧下界、上界的原报档位，竖线分隔,下界仅由非负条件决定时可空
+b_fixed,U_keys,原键,约束最紧下界、上界的原报档位，竖线分隔,下界仅由非负条件决定时可空
+b_fixed,negative_budget_keys,原键,τN−αG<0 的原报档，竖线分隔,没有负预算档
+b_fixed,min_tau,比例,给定 α 时允许任意 GPU 误差所需的最小整机容差,必填
+b_fixed,minimax_B_W,W/台,在最小整机容差下相交于一点时的固定 B,必填
+b_fixed,min_tau_L_keys,原键,达到最小整机容差时约束下界或上界的原报档，竖线分隔,必填
+b_fixed,min_tau_U_keys,原键,达到最小整机容差时约束下界或上界的原报档，竖线分隔,必填
+b_fixed,alpha_cap,比例,给定 τ 时存在一个共用常量的最大 GPU 误差界,α=0 时即不可行
+b_fixed,feasible_at_alpha_zero,布尔,假定 G 完全无误差时是否存在共用常量,必填
+b_fixed,robust_L_W,W/台,N、G 各 ±0.5 W 的联合最坏取整条件下，固定 B 约束最紧下界 L 与上界 U，即使交集空也保留原值,必填
+b_fixed,robust_U_W,W/台,N、G 各 ±0.5 W 的联合最坏取整条件下，固定 B 约束最紧下界 L 与上界 U，即使交集空也保留原值,必填
+b_fixed,robust_feasible,布尔,N、G 各 ±0.5 W 的联合最坏取整条件下，是否有非负常量 B 能通过全部档位与允许误差，即 L≤U,必填
+b_fixed,robust_gap_W,W/台,"N、G 各 ±0.5 W 的联合最坏取整条件下，不相交间距 max(0,L−U)",必填
+b_fixed,robust_L_keys,原键,N、G 各 ±0.5 W 的联合最坏取整条件下，约束最紧下界、上界的原报档位，竖线分隔,下界仅由非负条件决定时可空
+b_fixed,robust_U_keys,原键,N、G 各 ±0.5 W 的联合最坏取整条件下，约束最紧下界、上界的原报档位，竖线分隔,下界仅由非负条件决定时可空
+b_fixed,robust_negative_budget_keys,原键,N、G 各 ±0.5 W 的联合最坏取整条件下，τN−αG<0 的原报档，竖线分隔,没有负预算档
+b_fixed,robust_min_tau,比例,N、G 各 ±0.5 W 的联合最坏取整条件下，给定 α 时允许任意 GPU 误差所需的最小整机容差,必填
+b_fixed,robust_minimax_B_W,W/台,N、G 各 ±0.5 W 的联合最坏取整条件下，在最小整机容差下相交于一点时的固定 B,必填
+b_fixed,robust_min_tau_L_keys,原键,N、G 各 ±0.5 W 的联合最坏取整条件下，达到最小整机容差时约束下界或上界的原报档，竖线分隔,必填
+b_fixed,robust_min_tau_U_keys,原键,N、G 各 ±0.5 W 的联合最坏取整条件下，达到最小整机容差时约束下界或上界的原报档，竖线分隔,必填
+b_fixed,robust_alpha_cap,比例,N、G 各 ±0.5 W 的联合最坏取整条件下，给定 τ 时存在一个共用常量的最大 GPU 误差界,α=0 时即不可行
+b_fixed,robust_feasible_at_alpha_zero,布尔,N、G 各 ±0.5 W 的联合最坏取整条件下，假定 G 完全无误差时是否存在共用常量,必填
+b_fixed,info_mode,代码,仅 X，S02 v2 原报均值条件诊断,必填
+b_fixed,formal,布尔,是否可作正式结果，恒为 False,必填
+b_fixed,observed_event,布尔,是否观测真实动作，恒为 False,必填
+b_fixed,independently_validated,布尔,是否获独立整机验证，恒为 False,必填
+b_pressure,model,方法键,十种固定的直接或 C+R 留出方法，名称沿用原 folds,必填
+b_pressure,test,原键,运行用 window_id，变化用低档__高档 pair_id,必填
+b_pressure,deployment,部署键,BWQ 指 Qwen 双卡，BWG 指 gpt-oss 单卡参与。G 均按实装双卡,必填
+b_pressure,holdout,类型,level 留一个档，adjacent 留出相邻两个档位，方向为高需求减低需求,必填
+b_pressure,region,类别,对本次留出训练请求率范围，测试端点均在内部记 interpolate，否则 extrapolate,必填
+b_pressure,nominal_s,秒,参与留出估计的训练档数乘每档标称 900 秒。无有效时长证据,必填
+b_pressure,g_given_W,W/台,原报实装全卡 G 或高减低的 ΔG,必填
+b_pressure,observed_N_W,W/台,BMC/IPMI 原报 N 或高减低的 ΔN,必填
+b_pressure,center_W,W/台,运行取原报 G 加预测 B，变化取原报 ΔG 加预测 ΔB,必填
+b_pressure,eB_W,W/台,给定原报全卡 G，预测 B 或 ΔB 减原报 B 或 ΔB，也等于整机中心误差,必填
+b_pressure,info_mode,代码,仅 X，S02 v2 原报均值条件诊断,必填
+b_pressure,formal,布尔,是否可作正式结果，恒为 False,必填
+b_pressure,alpha,比例,相对原报全卡 G 的 GPU 误差绝对上界假设,必填
+b_pressure,tau,比例,相对原报 N 的整机允许误差上界,必填
+b_pressure,channels,计量通道,训练所需 N 与实装全卡 G，分项法再增加全部 CPU 封装 C,必填
+b_pressure,n_train_means,档,留出估计使用的原报档均值数，不按原始段数扩样,必填
+b_pressure,worst_abs_W,W/台,最坏运行绝差 |eB|+αG,变化留出不适用
+b_pressure,worst_share,比例,最坏运行绝差除以该档 N,变化留出不适用
+b_pressure,within_5pct,布尔,最坏运行绝差是否≤5%N,变化留出不适用
+b_pressure,free_lo_W,W/台,两端任意符号下变化区间的下界和上界,运行留出不适用
+b_pressure,free_hi_W,W/台,两端任意符号下变化区间的下界和上界,运行留出不适用
+b_pressure,free_sign_ok,布尔,两端任意符号下是否严格同向,运行留出不适用
+b_pressure,free_class,类别,两端任意符号下方向判定，hit 严格同向，opposite 反向，uncertain 含零，zero_truth 原报差为零,运行留出不适用
+b_pressure,free_worst_abs_W,W/台,两端任意符号下变化区间两端离原报 ΔN 的最大绝差,运行留出不适用
+b_pressure,common_lo_W,W/台,共同相对偏差下变化区间的下界和上界,运行留出不适用
+b_pressure,common_hi_W,W/台,共同相对偏差下变化区间的下界和上界,运行留出不适用
+b_pressure,common_sign_ok,布尔,共同相对偏差下是否严格同向,运行留出不适用
+b_pressure,common_class,类别,共同相对偏差下方向判定，hit 严格同向，opposite 反向，uncertain 含零，zero_truth 原报差为零,运行留出不适用
+b_pressure,common_worst_abs_W,W/台,共同相对偏差下变化区间两端离原报 ΔN 的最大绝差,运行留出不适用
+b_pressure,observed_event,布尔,是否观测真实动作，恒为 False,必填
+b_pressure,independently_validated,布尔,是否获独立整机验证，恒为 False,必填

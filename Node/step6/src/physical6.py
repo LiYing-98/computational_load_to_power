@@ -161,6 +161,10 @@ def prior_nodes(a):
             r["raw"],joined(x["limitation"] for x in d),"分项结构和同源去重",r["reason"])
     p = n1+"analysis_windows.csv"
     ac = [r for r in a.get(p,"source_id+run_id","MLPerf 三路交流独立整机锚点") if r["source_id"]=="N02"]
+    fields=set('run_id N_W trace_sha256 host_id platform cpu_sku state model clock duration_s port source_locator alignment_method'.split())
+    missing=fields-set.intersection(*(set(r) for r in ac)) if ac else fields
+    if missing:
+        raise ValueError('N02 缺少完整重建列 '+', '.join(sorted(missing))+'。仅核对公开 N_W 请运行 revision_6_1/n02.py')
     verify(len(ac)==len(index(ac,"trace_sha256"))==7, p)
     for r in ac:
         bid = "N1."+r["run_id"]
