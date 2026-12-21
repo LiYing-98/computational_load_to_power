@@ -96,8 +96,8 @@ class Approval(unittest.TestCase):
   check('离线批量',q,fixture(q),37,True,True)
   check('离线批量错',dict(q,batch=4),fixture(q))
   self.assertEqual(sha('parameters/registry.json'),before)
-  save('revision/tests/approval_inputs.json',cases)
-  out('revision/tests/approval.csv',rows)
+  save('.runtime/tests52/approval_inputs.json',cases)
+  out('.runtime/tests52/approval.csv',rows)
  def test_bidirectional(self):
   v=read('evidence/bw_windows.csv');cases=read('examples/planning_cases.csv');rows=[]
   def verify(q,z):

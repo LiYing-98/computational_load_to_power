@@ -1,8 +1,12 @@
-# Node_step5　非 GPU 功率与剩余项　·　5.1 专项修订
+# Node_step5　非 GPU 功率与剩余项　·　5.2 程序修正
 
-[两页决策摘要 PDF](decision.pdf)　·　[20 页研究报告 PDF](report.pdf)　·　[报告网页版](report.html)　·　[Markdown 正文](report.md)　·　[最终验收](reproducibility/acceptance.json)
+**5.2 审查入口**　[修订报告](revision/patch52/report.md)　·　[26 项验收](revision/patch52/acceptance_52.csv)　·　[机器回执](revision/patch52/acceptance.json)　·　[复现命令](revision/patch52/commands.md)　·　[冻结文件](revision/patch52/frozen_diff.csv)　·　[变更清单](revision/patch52/changes.csv)
 
-**本轮入口**　[专项报告 PDF](revision/report.pdf)　·　[专项报告及底表](revision/report.md)　·　[30 组验收](revision/acceptance_matrix.csv)　·　[机器回执](revision/acceptance.json)　·　[差异与复算](revision/changes.csv)　·　[网页导读](GITHUB_REVIEW_GUIDE.md)
+本轮修正审批、撤销交接、整机情景核算、动作判据和 Sum 核验。程序版本为 5.2，科研底表和交接列结构沿用 5.1。37 W 等合成数只用于测试。P 和 K 各自的 B、R 正式覆盖仍均为 0/824。X 各 6/824 仅供回查。建议在隔离副本执行复核，保留本地真实登记。
+
+[两页决策摘要 PDF](decision.pdf)　·　[20 页研究报告 PDF](report.pdf)　·　[报告网页版](report.html)　·　[Markdown 正文](report.md)　·　[5.1 历史验收](reproducibility/acceptance.json)
+
+**5.1 历史入口**　[专项报告 PDF](revision/report.pdf)　·　[专项报告及底表](revision/report.md)　·　[30 组验收](revision/acceptance_matrix.csv)　·　[机器回执](revision/acceptance.json)　·　[差异与复算](revision/changes.csv)　·　[网页导读](GITHUB_REVIEW_GUIDE.md)
 
 **建议先测整机输入 N 和全部实装卡 G，直接标定 B=N−G。** 若要解释变化来源，另采全部 CPU 封装 C 并计算 R=B−C。两种方法当前在事前 P 及独立标定 K 各自的正式覆盖均为 0/824 个 B 问题。没有跨机通用瓦数，也没有合格排空、卸载、重启及实际调档的限时收益。
 
@@ -48,11 +52,13 @@ python -B -X utf8 -m unittest discover -s tests
 python -B -X utf8 reproducibility/review.py
 ```
 
-[重放步骤](reproducibility/commands.csv) 含 24 项调用。重放会重写本阶段生成表和图，保留预登记、原件、冻结上游和手写报告。使用本地缓存的 Step3、Step4 等原始文件及历史发布回读件，缺这些资料时请使用标准库核查。无需 Git 写入。首次登记与最终冻结对比不在重放链里，避免把新的现场变成历史起点。不要以重跑 scope5.py 或 frozen5.py --start 覆盖初始记录。两次全流程输出摘要见 [determinism.json](reproducibility/determinism.json)。早期 255 项与最终新增的散点 3 件分开留档。
+[5.1 重放步骤](reproducibility/commands.csv) 含 24 项调用。5.2 仍用原命令，新增重放日志保存在 .runtime/replay52，历史回执保留原样。本轮实际执行的范围见[命令记录](revision/patch52/commands.md)。重放会重写本阶段生成表和图，保留预登记、原件、冻结上游和手写报告。使用本地缓存的 Step3、Step4 等原始文件及历史发布回读件，缺这些资料时请使用标准库核查。无需 Git 写入。首次登记与最终冻结对比不在重放链里，避免把新的现场变成历史起点。不要以重跑 scope5.py 或 frozen5.py --start 覆盖初始记录。两次全流程输出摘要见 [determinism.json](reproducibility/determinism.json)。早期 255 项与最终新增的散点 3 件分开留档。
 
 HTML 和 PDF 为另行排版成果。已运行 Python 版 Mistune 3.3.4 的 src/html5.py，再以 Node.js 24.16 的 src/print5.cjs 调用 Playwright 和无头 Edge 离线打印。见 [排版回执](reproducibility/render.json)。打印文件会含生成元数据，PDF 不属确定性重算表。网页保留本地链接，PDF 采用固定分页，外部网址仍指向原文。
 
 ## 查询和准入
+
+5.2 的签批端点需附上带来源定位的状态、有效秒、掩码、覆盖率和资格。补录及准入细节见[报告](revision/patch52/report.md)。导出会按当前登记和补录重新评分，成功前旧表失效。对照候选列与选中值禁止相加。
 
 - P 只接受设备、策略、目标状态及计划负荷。K 另需 host_id、calibration_ref、独立且更早的同机证据。X 支持指定 S02 v2 部署的 B2、R2、dB22、dR22、cutB22、cutR22 端点。双卡原报只能按相同口径读取。改变 TP、精度或电源上限可能改变功率，拒绝不匹配的记录。其他 X 记录按原始键在专题表查看。
 - count 是开机物理数量，另给 active_nodes 时按开机子集；count_unit 为 node 或 rack，hours 为小时，instances 为同机实例数。未明示允许情景时，原报值不做多台或时长外推。柜级需明确 allow_scenario，未知构成返回互斥候选，不挑选默认。P 模式 N 可在显式情景的 components 传入同边界核算项，详见 [核算代码](src/account5r.py) 和 [输入测试](tests/query_results.csv)。

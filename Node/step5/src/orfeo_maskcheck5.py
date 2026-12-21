@@ -7,9 +7,13 @@ def valid_ranges(tracks, cpu, split):
     if cpu:
         blocked.extend((t+900,t+10800) for t in range(0,86400,10800))
     for times, values in tracks.values():
-        assert np.isfinite(values).all()
+        if len(times)<2:
+            return []
         blocked.extend([(0,times[0]),(times[-1],86400)])
         bad = np.diff(times)>2.+1e-8
+        # Either non-finite endpoint invalidates the full adjacent interval.
+        valid = np.isfinite(values)
+        bad |= ~(valid[:-1] & valid[1:])
         if split:
             bad |= (times[:-1]<43200) & (times[1:]>=43200)
         blocked.extend(zip(times[:-1][bad],times[1:][bad]))
@@ -25,7 +29,12 @@ def valid_ranges(tracks, cpu, split):
 def verify(host,tracks,mask,branch,tables,receipt):
     cpu = mask.startswith('NGC')
     fields = ['N','G']+(['C0','C1'] if cpu else [])+(['Sum'] if mask=='NGCcheck' else [])
-    src = {k:tracks[k] for k in fields}
+    src = {}
+    for k in fields:
+        t,x = map(np.asarray,tracks[k])
+        # Match the UTC acquisition day, independently of the main grid.
+        day = (t>=0) & (t<86400)
+        src[k] = t[day],x[day]
     ranges = valid_ranges(src,cpu,branch=='split_raw')
     ends = np.asarray(ranges).reshape(-1)
     for w in (60,900):
@@ -42,9 +51,13 @@ def verify(host,tracks,mask,branch,tables,receipt):
         use = sec>0
         expected = {}
         for name,(times,values) in src.items():
+            if not use.any():
+                expected[name] = np.empty(0)
+                continue
             knots = np.union1d(boundaries,times)
             keep,idt,dt = fragments(knots)
             readings = np.interp(knots,times,values)
+            assert np.isfinite(readings[1:][keep]).all() and np.isfinite(readings[:-1][keep]).all()
             energy = (readings[1:][keep]+readings[:-1][keep])*.5*dt
             expected[name] = np.bincount(idt,weights=energy,minlength=count)[use]/sec[use]
         expected['B'] = expected['N']-expected['G']

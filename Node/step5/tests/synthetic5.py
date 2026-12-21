@@ -50,7 +50,18 @@ def fixture(q,rows=None):
             obs[end]=dict(state=r[end+'_state'],host_id=r['host_id'],reading_id='ab'[i],parent_id='early',start=3*i,end=3*i+2,
                           deployment_id=r.get('deployment_id') if r[end+'_state']!='S0' else None,level=r.get(end+'_req_s',r.get(end+'_batch',r.get('batch'))),
                           mask_N='m',mask_G='m',N_W=b+50,G_W=50,installed_measured=r['installed_gpus'],all_feeds=True)
-            if r['verified_C']:obs[end].update(mask_C='m',C_W=20,packages=r['sockets'],R_W=b-20)
+            # Signed endpoint summaries for a two-second synthetic interval.
+            w=obs[end];state=w['state']
+            live=state!='S0';active=state=='S2'
+            w.update(raw_locator='archive #1/'+r['evidence_id']+'/'+w['reading_id'],
+                     use_mode=q['use_mode'],duration_s=2,mask_NG='m',valid_NG_s=2,coverage_NG=1,
+                     eligible_B=True,B_W=b,engine_loaded=live,resident=live,warmed=live,
+                     ready=live,queue_empty=True,in_flight=0,waiting=0,decoding=0,
+                     arrivals=int(active),completed=int(active),background_clean=True,
+                     stable=True,events_complete=True,overlaps_call=active)
+            if r['verified_C']:
+                w.update(mask_C='m',C_W=20,packages=r['sockets'],R_W=b-20,mask_NGC='m',
+                         valid_NGC_s=2,coverage_NGC=1,eligible_R=True)
         reg['evidence'].append(obs);reg['checks'].append(proof)
         reg['events'].append(sign(reg,r,scope))
     return reg

@@ -1,4 +1,5 @@
 from common5 import *
+sys.path.insert(0,str(R))
 from ledger5 import scale,account
 def scales():
  a=[];b=[];cases=[]
@@ -46,7 +47,11 @@ def demand_fields(r,t,wins):
  result=dict(target_id=i,source_id=r['source_id'],use_mode=r['mode'],upstream_refs=t['step3_refs'],count_unit=t['unit'],unit='W/柜'if t['unit']=='rack'else'W/等效台'if t['unit']=='node_equivalent'else'W/台',record_keys=r['keys'],state=t['to_state'],predicted_W=r['predicted_W'],reason=r['reason'],dependencies='validation/all_targets.csv#'+i,alternative_group=t['group_id']+'_'+r['mode']+'_'+q[1:],can_plan=yes(r['transfer']),can_use_calibration=ok and r['mode']=='K',plan_req_s=t['planned_level'],decision_status=r['status'],formal_direct=ok and yes(r['direct']),formal_split=ok and yes(r['split']),formal_residual=ok and yes(r['residual']),diagnostic_W=r['diagnostic_W'],conditional_W=r['conditional_W'],**{k:r.get(k) for k in 'route direct_W split_W residual_W direct_key split_key residual_key direct_evidence split_evidence residual_evidence'.split()})
  if r['keys']:
   result.update({k:r.get(k) for k in ('family_id','host_id','deployment_id','model','version','calibration_ref','record_id')})
+  if ok:
+   result.update({k:r[k] for k in ('active_gpus','from_rate','to_rate','plan_req_s')})
   if x:
+   versions=[z['version'] for z in read('evidence/sources.csv') if z['source_id']==r['source_id'] and z['family_id']==r['family_id']]
+   if versions!=[r.get('version')] or not versions[0]:raise ValueError('端点来源版本不符')
    points=[wins[k] for k in r['keys'].split('|')]
    if len(points)!=len(q)-1 or any(z['source_id']!=r['source_id'] or any(z[k]!=r[k] for k in ('family_id','host_id','deployment_id','model')) for z in points):raise ValueError('端点来源、物理主机或部署不符')
    rates=t['planned_level'].split('→')[-len(points):]
@@ -57,6 +62,15 @@ def demand_fields(r,t,wins):
  return result
 
 def interface():
+ # Invalidate a stale handoff even if the current database or mapping is corrupt.
+ from lookup import db,fixed
+ db.cache_clear();fixed.cache_clear()
+ target=R/'results/step6_interface.csv'
+ target.unlink(missing_ok=True)
+ _export()
+
+def _export():
+ from combine5 import score
  data=[];wins={r['window_id']:r for r in read('evidence/windows.csv')};pairs={r['pair_id']:r for r in read('evidence/pairs.csv')};reqs={r['target_id']:r for r in read('scope/targets_v1.csv')}
  flags='can_compute_B can_compute_R can_delta_B can_delta_R can_plan can_use_calibration can_connect_gpu can_validate_node'.split()
  def add(i,typ,v,kind,comp,**opts):
@@ -94,17 +108,21 @@ def interface():
  for r in read('history/tpb_conditional_X.csv'):
   for k in 'BR':
    i=r['run_id'];add('tp_'+i+k,'proxy',r,'proxy',k,source_id='S01',family_id='TokenPowerBench',record_keys=i,dependencies='history/tpb_conditional_X.csv',derived_W=r['signed_X_W'if k=='B'else 'X_minus_package_proxy_W'],boundary='IPMI candidate',state='offline',formula='candidate IPMI − visible GPU'+(' − package proxy'if k=='R'else''),alternative_group=i,reason=r['measurement'])
+ score({'windows':wins})
  for r in read('validation/all_targets.csv'):
   i=r['target_id'];v=reqs[i];ok=yes(r['formal'])
   add('req_'+i,'demand',v,'approved'if ok else'scenario'if r['conditional_W'] else'reference_link'if r['keys']else'missing'if yes(r['applicable'])else'not_applicable',r['quantity'],**demand_fields(r,v,wins))
  assert len(set(r['row_id']for r in data))==len(data)
- out('results/step6_interface.csv',data,header('step6_interface'))
+ pending=R/'results/.step6_interface.pending'
+ out(pending,data,header('step6_interface'))
+ pending.replace(R/'results/step6_interface.csv')
  names='行键 行类别 预登记需求键 来源键 来源族 历史键 原窗或配对键 主机键 部署键 状态 起态 末态 共用基准 时间掩码 计量边界 计数单位 实装卡数 参与卡数 封装范围 内存归属 统计量 算法或口径 信息模式 证据类别 分项 单位 独立原报W 推导或代理W 预测W 情景W 下界W 上界W 基准W 有符号变化W 反向削减对照W 公式 依赖 互斥组 卡域 冻结GPU版本 标定键 正式可算B 正式可算R 正式差B 正式差R 可规划 可标定 可接GPU 可验独立节点 限制 补测顺序'.split()
  assert len(names)==len(header('step6_interface'))
  title=dict(zip(header('step6_interface'),names));title.update(start_utc='UTC起点',end_utc='UTC右开端',duration_s='名义时长或原报总秒',session_id='会话',run_id='运行',block_id='同父块',plan_req_s='计划率或起末档',model='模型',from_rate='起始率',to_rate='终点率',from_window='起点窗',to_window='终点窗',lower_exclusive_W='严格大于原报下界',valid_s='交集有效秒',B_on_NGC_W='三路重算B',eligible_X_95='95%时长筛选，仅X')
  title.update(cut_W='仅 S02 对照兼容别名，5.0 误存 −D，5.1 存反向削减 D',forward_cut_W='原向削减 a→b = −D',reverse_delta_W='反向变化 b→a = −D',reverse_cut_W='反向削减 b→a = D',signed_delta_W='原向变化 D = X(b)−X(a)',interface_version='接口版本',observed_event='存在实测动作链',intensity_ref='表 VI 显示强度原行键',intensity_unit='能耗强度单位',T_tok_s='公共生成速率 token/s',inactive_gpus='未参与物理卡数',intensity_formula='强度到瓦，仅一次',denominator_assumption='分母条件',version='来源版本',decision_status='统一查询状态',formal_direct='正式直接 B',formal_split='正式分项 C+R',formal_residual='正式 R',diagnostic_W='端点回查值，仅 X，勿与源行相加',conditional_W='仅比例情景',record_id='签批记录键',route='选用路线')
+ title.update(predicted_W='选中路线的唯一正式预测，禁止与 direct_W、split_W、residual_W 相加',route='唯一选中路线，其他候选只供核对',plan_req_s='在线计划请求率 req/s 或起→末计划档，按补录后请求回连',active_gpus='实际参与卡数，需求按补录后请求回连')
  for k,v in zip(('direct','split','residual'),('直接 B','分项 C+R','剩余项 R')):
-  title.update({k+'_key':v+'批准键',k+'_evidence':v+'证据键',k+'_W':v+'值，与预测列互斥'})
+  title.update({k+'_key':v+'批准键',k+'_evidence':v+'证据键',k+'_W':v+'候选明细，禁止与预测列或其他路线相加'})
  keys=list(read('results/step6_interface.csv')[0])
  out('results/field_dictionary.csv',[dict(field=k,definition=title[k],type='bool'if k.startswith(('can_','eligible_','formal_'))or k=='observed_event'else'numeric'if k.endswith(('_W','_s'))and k!='plan_req_s'else'text',blank='未知、不适用或无授权；不得补零',rule='正式资格，缺一拒用'if k in flags else'与相同record_keys和dependencies回连，互斥行不可累加')for k in keys])
  print('interface',len(data),len(keys))

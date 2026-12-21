@@ -4,6 +4,7 @@ See revision/tests/account/README.md for the relative-power evidence fields.
 In particular, a power ratio k may exceed 1. The independent load variable rho
 in the frozen variable-load GPU API is constrained to (0,1).
 """
+from fractions import Fraction
 from math import fsum, isclose, isfinite
 
 
@@ -121,6 +122,17 @@ def scale(d):
     return dict(accepted=False, subtotal_kW=None, single_W=None, energy_MWh=None, reason='规模乘积越界')
 
 
+def _watts(value):
+    # Preserve decimal input equality at the feasibility boundary, including
+    # e.g. 0.3 - 0.1 - 0.2. No epsilon is added to the available budget.
+    return value if type(value) is int else Fraction(str(value))
+
+
+def _reported_watts(value):
+    # Preserve the public int/float representation of the original arithmetic.
+    return value if type(value) is int else float(value)
+
+
 def _node(d, request):
     """Select exactly one route. Gt/G_all_W denotes all installed physical cards."""
     z = dict(accepted=False, reason='缺少完整路径', Gt=None, Bt=None, Ct=None, Rt=None, Nt=None, Bb=None, Rb=None)
@@ -149,35 +161,40 @@ def _node(d, request):
         if present('Nb', 'Gb') and present('Bb'):
             return dict(z, reason='整机与非卡基准重复')
         if present('Bb'):
-            bb = d['Bb']
+            bb = _watts(d['Bb'])
             route = 'Bb+Gt'
         elif all(nonneg(d.get(k)) for k in ('Nb', 'Gb')):
-            bb = d['Nb']-d['Gb']
+            bb = _watts(d['Nb']) - _watts(d['Gb'])
             route = 'Nb+(Gt-Gb)'
         else:
             return dict(z, reason='缺少已核实的基准或基准全卡')
-        if not nonneg(bb):
+        if bb < 0:
             return dict(z, reason='基准为负，留待诊断')
-        z['Bb'] = bb
+        z['Bb'] = _reported_watts(bb)
         if number(d.get('dB')):
-            delta = d['dB']
+            delta = _watts(d['dB'])
             route += '+dB'
         elif all(number(d.get(k)) for k in ('dC', 'dR')):
-            delta = d['dC']+d['dR']
+            dc, dr = _watts(d['dC']), _watts(d['dR'])
+            # Each baseline component must fund its own decrease. A rise in
+            # the other component cannot offset an impossible starting split.
+            if max(0, -dc) + max(0, -dr) > bb:
+                return dict(z, reason='基准 B 不足以覆盖各分项下降量，无非负分解')
+            delta = dc + dr
             route += '+dC+dR'
         else:
             return dict(z, reason='没有完整增量')
         if present('Cb', 'Rb'):
-            cb = d.get('Cb') if present('Cb') else bb-d['Rb']
-            rb = bb-cb
-            if not nonneg(rb) or not nonneg(cb) or (present('Rb') and not isclose(d['Rb'], rb, rel_tol=0, abs_tol=1e-9)):
+            cb = _watts(d['Cb']) if present('Cb') else bb - _watts(d['Rb'])
+            rb = _watts(d['Rb']) if present('Rb') else bb - cb
+            if not (0 <= cb <= bb and 0 <= rb <= bb) or abs(cb + rb - bb) > Fraction(1, 10**9):
                 return dict(z, reason='基准不闭合')
-            z.update(Rb=rb)
+            z.update(Rb=_reported_watts(rb))
             if present('dC'):
-                z.update(Ct=cb+d['dC'], Rt=rb+d['dR'])
-                if min(z['Ct'], z['Rt']) < 0:
+                if cb + dc < 0 or rb + dr < 0:
                     return dict(z, reason='目标态分项为负')
-        z.update(Bt=bb+delta, path=route)
+                z.update(Ct=_reported_watts(cb + dc), Rt=_reported_watts(rb + dr))
+        z.update(Bt=_reported_watts(bb + delta), path=route)
     if not nonneg(z['Bt']):
         return dict(z, reason='目标态非卡为负')
     if not number(gt+z['Bt']):
@@ -187,7 +204,7 @@ def _node(d, request):
 
 
 _ABSOLUTE = {'Gt', 'G_all_W', 'G_active_group_W'}
-_RATIO = {'ratio', 'reference_W', 'ratio_scope', 'ratio_contract', 'ratio_definition',
+_RATIO = {'ratio', 'reference_W', 'ratio_scope', 'ratio_contract', 'ratio_definition', 'prediction_key',
           'ratio_matched', 'numerator', 'denominator', 'api', 'reference_window_id', 'reference_reading_key'}
 _POWER = {'Nb','Gb','Cb','Bb','Rb','Bt','Ct','Rt','dB','dC','dR'}
 _SPARE = {'inactive_W','inactive_gpu_ids','inactive_host_id','inactive_window_id'}
@@ -273,22 +290,46 @@ def _combine(d, live, sets):
     return live+fsum(extra)
 
 
-def _valid_gpu_output(d, count):
+def _valid_gpu_output(d, group):
     # This validates the contract of an externally supplied result only.
     # No upstream model is imported, trusted for eligibility, fitted, or run here.
     api=d.get('api')
     if not isinstance(api,dict) or not known(api.get('prediction_key')):
         raise ValueError('缺 GPU 输出回查键')
+    # The frozen predictor returns the candidate, k, optional watts, support,
+    # warnings and transfer status. The caller binds this result to a trace,
+    # input regime and physical group. Never infer the physical IDs by count.
+    count = len(group)
+    if 'prediction_key' in d and d['prediction_key'] != api['prediction_key']:
+        raise ValueError('GPU 输出 prediction_key 与回查键不符')
+    if 'gpu_ids' in api and _ids(api['gpu_ids'], count) != group:
+        raise ValueError('GPU 输出 gpu_ids 与实际卡组不符')
+    expected = {k: d[k] for k in ('host_id','deployment_id','ratio_contract','ratio_scope',
+                                  'ratio_definition','window_id','reference_window_id',
+                                  'reference_reading_key','reference_W')}
+    expected.update(target_window_id=d['window_id'], measured_reference_power_W=d['reference_W'],
+                    duration_s=d['numerator']['duration_s'], reference_duration_s=d['denominator']['duration_s'],
+                    unit='W', statistic='steady_mean', transfer_validation_status='not_yet_validated')
+    for key, value in expected.items():
+        if key in api and (api[key] != value or (number(value) and not number(api[key]))):
+            raise ValueError(f'GPU 输出 {key} 与分子、分母或冻结契约不符')
+    other = set(api) - expected.keys() - {
+        'prediction_key','gpu_ids','gpu_count','regime','relative_request_load','candidate_id',
+        'predicted_power_ratio','predicted_power_W','support_status','warnings'}
+    if other:
+        raise ValueError('GPU 输出存在未约定的映射字段')
     if api.get('candidate_id')!='B3_extra_trees' or not integer(api.get('gpu_count'),1) or api['gpu_count']!=count:
         raise ValueError('GPU 候选或卡数与声明不一致')
     if not number(api.get('predicted_power_ratio')) or api['predicted_power_ratio']!=d['ratio']:
         raise ValueError('GPU 输出与比值不一致')
     if api.get('predicted_power_W') is not None and (
-            not number(api['predicted_power_W']) or not isclose(api['predicted_power_W'],
+            not number(api['predicted_power_W']) or api['predicted_power_W'] <= 0 or not isclose(api['predicted_power_W'],
             d['reference_W']*d['ratio'],rel_tol=0,abs_tol=1e-6)):
         raise ValueError('GPU 输出的功率与同一参考不一致')
     rho=api.get('relative_request_load')
     if api.get('regime')=='variable_load':
+        if d['window_id'] == d['reference_window_id']:
+            raise ValueError('同一时段不能声明不同请求负荷')
         if not number(rho) or not 0<rho<1 or api.get('support_status')!='observed_neighbourhood':
             raise ValueError('GPU 变负荷请求超出契约或训练支持')
     elif api.get('regime')=='backlogged_reference':
@@ -342,8 +383,8 @@ def _relative(d):
             d['ratio']!=1 or d['numerator']['duration_s']!=d['denominator']['duration_s']):
         raise ValueError('同一时段不能有矛盾比值或有效时长')
     if contract=='step8_exp_1_2':
-        _valid_gpu_output(d,len(group))
-    elif 'api' in d:
+        _valid_gpu_output(d,group)
+    elif 'api' in d or 'prediction_key' in d:
         raise ValueError('算术试算不能同时声明预测契约')
     live=d['ratio']*d['reference_W']
     if scope=='active':

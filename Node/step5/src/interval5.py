@@ -66,7 +66,19 @@ def segments(readings, kind, max_gap_s, offset_s=0., modulus=None, max_W=None):
     return result
 
 
-def summarize(parts,duration,threshold=.95):
+def _negative_span(seconds, left, right):
+    """Measure the open set where the linear residual is strictly below zero."""
+    low,high=sorted((left,right))
+    if low>=0:
+        return 0.
+    if high<=0:
+        return seconds
+    # A zero crossing divides the length in proportion to endpoint magnitudes.
+    # Use local durations, avoiding rounding a new knot on an epoch clock.
+    return seconds*(-low/(high-low))
+
+
+def summarize(parts,duration,threshold=.95,*,ends=None):
     """Parts = (start,stop,N,G,C). The same partition can yield two different sets of weights."""
     out={}
     masks={}
@@ -89,7 +101,15 @@ def summarize(parts,duration,threshold=.95):
         out.update({k+'_'+keys+'_W':v for k,v in avg.items()})
         out.update({k+'_'+keys+'_Wh':v*seconds/3600 if seconds else None for k,v in avg.items()})
         out['negative_'+keys]=any(x is not None and x<0 for x in avg.values())
-        out['negative_s_'+keys]=fsum(b-a for a,b,n,g,c in valid if n-g-(c if keys=='NGC' else 0)<0)
+        if ends is None:  # Input consists solely of interval means.
+            out['negative_s_'+keys]=fsum(b-a for a,b,n,g,c in valid if n-g-(c if keys=='NGC' else 0)<0)
+        else:
+            spans=[]
+            for a,b,*_ in valid:
+                n,g,c=ends[a,b]
+                left,right=(n[i]-g[i]-(c[i] if keys=='NGC' else 0) for i in (0,1))
+                spans.append(_negative_span(b-a,left,right))
+            out['negative_s_'+keys]=fsum(spans)
         masks[keys]=[(p[0],p[1]) for p in valid]
     return out,masks
 
@@ -121,7 +141,7 @@ def align(channels,start,end,threshold=.95):
         items=index[name]
         if not items:
             return None
-        row=[]
+        left,right=[],[]
         for starts,intervals in items:
             i=bisect_right(starts,u)-1
             if i<0:
@@ -129,12 +149,15 @@ def align(channels,start,end,threshold=.95):
             a,b,p,q=intervals[i]
             if v>b:
                 return None
-            # Integral of an affine function divided by length equals its midpoint value.
-            row.append(p+(q-p)*((u-a)+(v-a))/(2*(b-a)))
-        return fsum(row)
+            # Both ends must come from this segment, even at a jump to a new mean.
+            left.append(p if u==a else p+(q-p)*((u-a)/(b-a)))
+            right.append(q if v==b else p+(q-p)*((v-a)/(b-a)))
+        return fsum(left),fsum(right)
     ticks=sorted(knots)
-    parts=[(u,v,*(total(k,u,v) for k in 'NGC')) for u,v in zip(ticks,ticks[1:])]
-    return (*summarize(parts,end-start,threshold), parts)
+    ends={(u,v):tuple(total(k,u,v) for k in 'NGC') for u,v in zip(ticks,ticks[1:])}
+    parts=[(u,v,*(None if z is None else (z[0]+z[1])/2 for z in values))
+           for (u,v),values in ends.items()]
+    return (*summarize(parts,end-start,threshold,ends=ends), parts)
 
 
 def interval_means(d):

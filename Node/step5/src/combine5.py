@@ -1,6 +1,6 @@
 from common5 import *
 sys.path.insert(0,str(R))
-from lookup import ask,job_for
+from lookup import ask,job_for,normalize
 from ledger5 import grants,scale
 def merge():
  dat={};core=set(header('windows'))
@@ -40,7 +40,13 @@ def project(t,job,reg,links=()):
  diag=mode=='X' and a.get('status','').startswith('原报')
  calc=formal or diag
  linked=calc or a.get('status')=='条件情景'
- return dict(target_id=t['target_id'],group_id=t['group_id'],mode=mode,quantity=quant,applicable=valid,clue=bool(links),links=' '.join(sorted(set(links))),calculable=calc,formal=formal,transfer=bool(formal and a['can_plan']),refused=valid and not calc,source_id=a.get('source','') if linked else '',keys=a.get('keys','') if linked else '',diagnostic_W=a['value_W'] if diag else None,predicted_W=a['value_W'] if formal else None,reason=a.get('reason',t['exclusion']),direct=a.get('direct',False) if quant.startswith('B') else None,split=a.get('split',False) if quant.startswith('B') else None,status=a.get('status','不适用'),conditional_W=a.get('value_W') if a.get('status')=='条件情景' else None,**{k:a.get(k) for k in 'residual family_id host_id deployment_id version model calibration_ref record_id route direct_key split_key residual_key direct_W split_W residual_W direct_evidence split_evidence residual_evidence total_kW energy_MWh'.split()})
+ info={}
+ if formal:
+  bound=normalize(job)
+  rates={k:format(bound[k+'_req_s'],'.15g') if k+'_req_s' in bound else '' for k in ('from','to')}
+  info=dict(active_gpus=bound.get('active_gpus',''),from_rate=rates['from'],to_rate=rates['to'],
+            plan_req_s='→'.join(s for s in rates.values() if s) or t['planned_level'])
+ return dict(**info,target_id=t['target_id'],group_id=t['group_id'],mode=mode,quantity=quant,applicable=valid,clue=bool(links),links=' '.join(sorted(set(links))),calculable=calc,formal=formal,transfer=bool(formal and a['can_plan']),refused=valid and not calc,source_id=a.get('source','') if linked else '',keys=a.get('keys','') if linked else '',diagnostic_W=a['value_W'] if diag else None,predicted_W=a['value_W'] if formal else None,reason=a.get('reason',t['exclusion']),direct=a.get('direct',False) if quant.startswith('B') else None,split=a.get('split',False) if quant.startswith('B') else None,status=a.get('status','不适用'),conditional_W=a.get('value_W') if a.get('status')=='条件情景' else None,**{k:a.get(k) for k in 'residual family_id host_id deployment_id version model calibration_ref record_id route direct_key split_key residual_key direct_W split_W residual_W direct_evidence split_evidence residual_evidence total_kW energy_MWh'.split()})
 def request_for(t,cases,extra):
  if t['usage_mode']=='X' and t['case_ids'] and t['quantity'][1:] in ('2','22'):
   j,=t['case_ids'].split();q=dict(cases[j],target_id=t['target_id'],use_mode='X',target=('d' if len(t['quantity'])==3 else '')+t['quantity'])
@@ -73,7 +79,14 @@ def score(d):
   maps.append(dict(target_id=t['target_id'],status=row['status'],request_json=json.dumps({k:v for k,v in job.items() if v!='' and k not in ('case_id','review_note')},ensure_ascii=False,sort_keys=True),**{k:row.get(k) or job.get(k,'') for k in 'host_id version family_id source_id keys model deployment_id calibration_ref target_start target_parent target_reading time_scale_s from_state to_state from_req_s to_req_s route direct split'.split()}))
  out('validation/target_map.csv',maps)
  for key,v in groups(rows,'mode','quantity').items():
-  keys={k for r in v for k in r['keys'].split('|')if k};meas=[d['windows'][k]for k in keys if k in d['windows']]+[x for x in reg.get('evidence',[]) if x['evidence_id'] in keys]
+  # Count distinct measured evidence keys across the eligible routes. A pair can
+  # reuse its endpoints. X windows and signed P/K evidence have separate namespaces.
+  if key[0]=='X':
+   keys={k for r in v for k in r['keys'].split('|') if k}
+   meas=[d['windows'][k] for k in keys if k in d['windows']]
+  else:
+   keys={r[a+'_evidence'] for r in v if r['formal'] for a in ('direct','split','residual') if r[a]}
+   meas=list({x['evidence_id']:x for x in reg.get('evidence',[]) if x['evidence_id'] in keys}.values())
   summary.append(dict(mode=key[0],quantity=key[1],total=len(v),**{k:sum(bool(x[k])for x in v)for k in ['applicable','clue','calculable','formal','transfer','refused']},direct=sum(bool(x['direct'])for x in v)if key[1][0]=='B'else None,split=sum(bool(x['split'])for x in v)if key[1][0]=='B'else None,families=len(set(x['family_id']for x in meas)),hosts=len(set(x['host_id']for x in meas)),known_sessions=len(set(x['session_id']for x in meas if x.get('session_id'))),source_means=len(meas)))
  out('validation/all_targets.csv',rows);out('parameters/coverage.csv',summary)
  overall=[]
@@ -81,7 +94,7 @@ def score(d):
   bq=[r for r in v if r['quantity'].startswith('B')and r['applicable']]
   for route in ['direct','split']:
    m=[r for r in bq if r[route]]
-   overall.append(dict(mode=mode,route=route,total_B=len(bq),n=len(m),refused=len(bq)-len(m),refusal_rate=1-len(m)/len(bq),unique_keys=len(set(r['keys']for r in m)),official=sum(r['formal']for r in m),note='X按终点及双端原报算术，非预测；P K 须准入'))
+   overall.append(dict(mode=mode,route=route,total_B=len(bq),n=len(m),refused=len(bq)-len(m),refusal_rate=1-len(m)/len(bq),unique_keys=len({r.get(route+'_evidence') or r['keys'] for r in m}),official=sum(r['formal']for r in m),note='X按终点及双端原报算术，非预测；P K 须准入'))
  out('validation/route_coverage.csv',overall)
  print('cover',[(r['mode'],r['n'])for r in overall])
  return rows

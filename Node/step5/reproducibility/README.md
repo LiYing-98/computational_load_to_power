@@ -1,5 +1,9 @@
 # 复现与审查说明
 
+## 5.2 程序复核
+
+先读[本轮命令与依赖](../revision/patch52/commands.md)。默认 review.py 会对照 5.1 的 public_check.json 核验科研结果，再检查 5.2 的原始回执、审批和交接、补丁矩阵、真实缓存复算、38 个方法与现行摘要。--tables 仅执行表与程序证据检查，不依赖本轮封存后的自身回执。完整候选应在隔离副本执行。seal.py 按原规则生成 files.csv 和 public_manifest.csv，保留历史 5.1 验收与 30 组记录。run.py --replay 在具备原有全部缓存时使用，5.2 的程序日志归入 .runtime/replay52，旧的两套 309 项摘要和历史日志不被覆盖。309 项中仅 results/field_dictionary.csv 使用本次摘要，其他 308 项仍与原版比对。
+
 ## 5.1 专项修订
 
 [版本、指纹、重放和隔离审查说明](../revision/README.md)适用于本次增量。下列初版记录仍用于查找原输入，初版摘要见[归档](../revision/tests/original/acceptance.json)。本轮冻结范围见[复查](../revision/tests/final_history.json)。

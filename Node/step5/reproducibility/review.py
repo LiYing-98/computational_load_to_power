@@ -161,6 +161,76 @@ def links():
   v=float(r['single_W'])*int(r['nodes']or r['racks']or r['active_nodes'])/1000
   eq(r['power_kW'],v);eq(v*float(r['hours'])/1000,r['energy_MWh'])
  return dict(windows=len(w),pairs=len(pairs),targets=len(targets),interface=len(table),query_outputs=len(ans),kit_and_extension=len(rd('tests/ledger_results')),additional_queries=len(rd('tests/query_results')))
+def patch52(sealed):
+ import ast
+ root='revision/patch52/'
+ before,after=[doc(root+k+'_52.json') for k in ('before','after')]
+ failures={'F%02d'%n for n in range(1,10)}
+ controls={'P%02d'%n for n in range(1,11)}
+ assert before['exit_code']==1 and set(before['failed'])==failures and len(before['failed'])==9
+ assert after['exit_code']==0 and after['failed']==[]
+ for a in (before,after):
+  assert a['frozen_diff_before']==a['frozen_diff_after']==[]
+  assert set(a['checks'])==failures|controls
+  assert all(v['ok']==(k not in a['failed']) for k,v in a['checks'].items())
+ assert all(before['checks'][k]==after['checks'][k] for k in controls)
+ frozen=unique(root+'frozen_diff','path')
+ assert len(frozen)==24
+ for k,a in frozen.items():assert a['expected']==a['before']==a['after']==sig(k) and a['changed']=='False' and a['passed']=='True',k
+ db=doc('parameters/registry.json')
+ assert not db['records'] and not db['events'] and not rd('parameters/target_bindings')
+ assert len(rd('revision/acceptance_matrix'))==30 and doc('revision/acceptance.json')['version']=='5.1'
+ tally=rd('parameters/coverage')
+ assert sum(int(t['applicable']) for t in tally)==4944
+ levels={}
+ for mode,comp in itertools.product('PKX','BR'):
+  v=[t for t in tally if t['mode']==mode and t['quantity'][0]==comp]
+  n,calc,formal=[sum(int(t[j])for t in v) for j in ('applicable','calculable','formal')]
+  assert (n,calc,formal)==(824,6 if mode=='X' else 0,0)
+  levels[mode+comp]=dict(applicable=n,calculable=calc,formal=formal)
+ table=rd('results/step6_interface')
+ flags={k for k in table[0] if k.startswith('can_')}
+ assert len(flags)==8 and len(table)==18329 and sum(r['row_type']=='demand' for r in table)==5502
+ assert all(all(r[k]=='False' for k in flags) and r['observed_event']=='False' and not r['predicted_W'] for r in table)
+ fields=unique('results/field_dictionary','field')
+ assert all('禁止' in fields[k]['definition'] for k in ('predicted_W','direct_W','split_W','residual_W'))
+ old=doc('reproducibility/replay_current.json')
+ assert old==doc('reproducibility/replay_previous.json')==doc('revision/tests/first_fingerprints.json')
+ changed=sorted(k for k,h in old.items() if sig(k)!=h)
+ assert len(old)==309 and changed==['results/field_dictionary.csv']
+ a=doc(root+'approval.json')
+ assert a['synthetic'] and a['count']==len(a['each'])==346 and a['after_return']==a['after_failed']==0
+ assert all(x['after']['passed'] for x in a['each'])
+ assert doc(root+'arithmetic/after.json')['passed']==84 and doc(root+'events/after.json')['failed']==0
+ assert doc(root+'mask/after.json')['exit_code']==0
+ replay=doc(root+'mask/replay.json')
+ assert replay['exit_code']==0 and replay['changed']==[] and len(replay['sha256'])==24
+ assert all(sig(k)==h['reference']==h['replay'] for k,h in replay['sha256'].items())
+ assert replay['audit']['legacy_replay_n']==replay['audit']['new_n']==10752
+ methods={(p.stem,cl.name,m.name) for p in (P/'tests').glob('test*.py') for cl in ast.parse(p.read_text('utf-8-sig')).body
+          if isinstance(cl,ast.ClassDef) for m in cl.body if isinstance(m,ast.FunctionDef) and m.name.startswith('test_')}
+ old_n=sum(not mod.endswith('52') for mod,_,_ in methods)
+ assert old_n==24 and len(methods)==38
+ assert len(rd('tests/query_results'))==32 and all(v['passed']=='True' for v in rd('tests/query_results'))
+ assert Counter(r['origin']for r in rd('tests/ledger_results'))=={'kit':42,'extension':110}
+ assert all(r['passed']=='True'for r in rd('tests/ledger_results'))
+ if sealed:
+  result=doc(root+'acceptance.json')
+  assert result['status']=='PASS' and result['version']=='5.2' and result['methods']==len(methods)
+  assert doc(root+'review51_after.json')['exit_code']==0
+  assert doc(root+'history_after.json')['changed']==doc(root+'history_before.json')['changed']==[]
+  matrix=unique(root+'acceptance_52','编号')
+  assert set(matrix)==failures|controls|{'S01','S02','S03','S04','D01','D02','D03'}
+  for r in matrix.values():
+   assert r['状态']=='通过' and all(r.values())
+   for f in r['证据路径'].split('|'):assert (P/root/f).is_file(),f
+  run=doc(root+'regression.json')
+  assert len(run)==5 and all(t['exit_code']==0 for t in run)
+  ran=set(re.findall(r'\((test_\w+)\.(\w+)\.(test_\w+)\) \.\.\. ok',run[0]['stderr']))
+  assert ran==methods and ('Ran %d tests'%len(methods)) in run[0]['stderr']
+ return dict(program='5.2',table_schema='5.1',methods=len(methods),original=old_n,frozen=len(frozen),
+             repro_fixed=9,positive=10,changed_derived=changed,coverage=levels,enabled_permissions=0)
+
 if __name__=='__main__':
  if not __debug__:raise RuntimeError('enable assertions')
  sys.path.insert(0,str(P/'reproducibility'))
@@ -172,4 +242,6 @@ if __name__=='__main__':
   for name in ('files','public_manifest'):
    for a in rd('reproducibility/'+name):
     assert sig(a['path'])==a['sha256'] and (P/a['path']).stat().st_size==int(a['bytes']),a['path']
+ r['program_patch']=patch52(not sys.argv[1:])
+ r['version']='5.2'
  print(json.dumps(r,ensure_ascii=False))

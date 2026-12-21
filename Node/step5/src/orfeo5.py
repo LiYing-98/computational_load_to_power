@@ -1,13 +1,17 @@
 """X only. Common support from original sensor timestamps, separately by target."""
-from meters5 import *
-from extend5 import cpu,ref,span
+import json
+import numpy as np
+import pandas as pd
+from common5 import R,groups,header,out,read,sha
 from orfeo_mask5 import align,roll,gate,periods,intervals
-from orfeo_maskaudit5 import Audit
-import fitz,itertools
+from orfeo_maskaudit5 import Audit,START
+ref=pd.Timestamp(START)
 def fmt(k):return (ref+pd.Timedelta(seconds=k)).isoformat()
 def output(name,v):out('orfeo/'+name+'.csv',v,header(name)if(R/'templates'/(name+'.csv')).exists()else ())
 W=[];A=[];SS=[];CC=[];HH=[];DD=[];masks=[];diag=[];agg=[];cross=[];rr=[];neg=[];pert=[];substitute=[]
 def paper():
+ import fitz
+ from meters5 import H
  p=fitz.open(H/'infra.pdf');s=' '.join(p[7].get_text().split());assert all(x in s for x in ['whole-node energy from IPMI','dgx005','RAPL','15 minutes','20 concurrent users'])
  assert 'XE9680'in p[10].get_text()
  a=p[8].get_text().split('System\n',1)[1].splitlines()
@@ -32,9 +36,9 @@ def paper():
    A.append(dict(pair_id=a['window_id']+'-'+b['window_id'],contrast='card_deployment',host_id='dgx005',deployment_id=a['deployment_id']+'|'+b['deployment_id'],from_window=a['window_id'],to_window=b['window_id'],from_state=a['state'],to_state=b['state'],observed_event=False,model=model,from_cards=a['active_gpus'],to_cards=b['active_gpus'],eligibility='X',reason='变卡数、部署和吞吐，非同部署调档',**d))
  CC.append(dict(channel_id='dgx005-P',host_id='dgx005',source_id='O5P',quantity='N/G/C',meter_kind='IPMI/NVML/RAPL',native_unit='Wh/1k',gap='timestamp and topology',verified=False))
  SS.append(dict(source_id='O5P',study_id='ORFEO',family_id='ORFEO',title='ORFEO inference',version='v1',url='https://arxiv.org/pdf/2611.22160#page=9',locator='pp8,9,11',accessed='2026-12-20',license='paper; numbers only',original_unit='Wh/1000',data_level='published',input_sha256=sha(H/'infra.pdf')))
-def series(v,col):
+def series(v,col,allow_missing=False):
  z=v.sort_values('timestamp');t=(z.timestamp-ref).dt.total_seconds().to_numpy();x=z[col].to_numpy(dtype=float)
- assert np.all(np.diff(t)>0)and np.isfinite(x).all()
+ assert np.all(np.diff(t)>0)and (allow_missing or np.isfinite(x).all())
  return t,x
 def slots(h,t,name,w):
  grid,mid,dt,ok,_=t
@@ -45,6 +49,11 @@ def corr(x,y):
  s=pd.concat([x,y],axis=1).dropna()
  return round(float(s.iloc[:,0].corr(s.iloc[:,1])),6)if len(s)>3 and min(s.std())>1e-8 else None
 def block(h,c,n,z,ip,audit):
+ # Keep the acquisition date before grouping or indexing the GPU frame array.
+ def today(frame):
+  if frame.empty:return frame
+  return frame[(frame.timestamp>=ref)&(frame.timestamp<ref+pd.Timedelta(days=1))]
+ c,n,z,ip=map(today,(c,n,z,ip))
  isdg=h.startswith('dgx');nh=8 if isdg else 2;de=h+'-unk'
  HH.append(dict(host_id=h,host_proof='ORFEO FQDN + model; inventory match' if isdg else 'FQDN; four names vs three in appendix',family_id='ORFEO',site='AREA',platform='Dell XE9680'if isdg else 'V100 host SKU unresolved',count_unit='node',gpu_sku=z.name.iloc[0],installed_gpus=nh,physical_gpu_ids='index only 0..'+str(nh-1),cpu_sku='8480+'if isdg else '',installed_sockets=2,physical_socket_ids='0|1 (package)',memory_GB=1024 if isdg else '',dimm_count=16 if isdg else '',topology_source='p11 class + telemetry'))
  DD.append(dict(deployment_id=de,host_id=h,service_mode='unresolved',evidence='no request join'))
@@ -59,14 +68,17 @@ def block(h,c,n,z,ip,audit):
  ct={}
  for i,rows in c.groupby('package'):
   if i not in ('0','1','-'):raise ValueError('Unexpected CPU domain '+str(i))
-  if i=='-' and (rows.timestamp.duplicated().any() or not np.isfinite(rows.package_power_watt).all()):
+  if i=='-' and rows.timestamp.duplicated().any():
    continue  # diagnostic rejected, raw unchanged
-  ct['C'+i if i!='-'else 'Sum']=series(rows,'package_power_watt')
- assert {'C0','C1'}<=set(ct)
+  ct['C'+i if i!='-'else 'Sum']=series(rows,'package_power_watt',allow_missing=True)
+ for k in ('C0','C1'):
+  ct.setdefault(k,(np.array([]),np.array([])))
  tr={**ng,**ct};ex={'RPM':series(fn,'val'),'inlet':take('Inlet_Temp'),'outlet':take('Exhaust_Temp'),'gpuC':series(zz,'temp')}
+ ticks=periods({**tr,**ex})
  for k,(t,x)in {**tr,**ex}.items():
-  change=t[1:][np.diff(x)!=0];gap=np.diff(t);interval=np.median(gap[gap<5])
-  CC.append(dict(channel_id=h+'-'+k,source_id={'G':'O5G','gpuC':'O5G','C0':'O5C','C1':'O5C','Sum':'O5C'}.get(k,'O5N'),host_id=h,physical_device_id=k,quantity=k,meter_kind='NVML' if k in ['G','gpuC']else 'turbostat'if k in ct else 'IPMI sensor',native_unit='RPM'if k=='RPM'else'C'if k in ex else 'W',clock_source='UTC',sample_ms=round(interval*1000,2),n=len(x),min=float(min(x)),max=float(max(x)),median_change_s=round(np.median(np.diff(change)),5)if len(change)>1 else '',max_gap_s=round(max(gap),5),verified=False,gap='内部实际刷新、校时及误差精度未给出；改变间隔非刷新率'))
+  valid=np.isfinite(x);values=x[valid]
+  change=t[1:][(x[1:]!=x[:-1])&valid[1:]&valid[:-1]];gap=np.diff(t)
+  CC.append(dict(channel_id=h+'-'+k,source_id={'G':'O5G','gpuC':'O5G','C0':'O5C','C1':'O5C','Sum':'O5C'}.get(k,'O5N'),host_id=h,physical_device_id=k,quantity=k,meter_kind='NVML' if k in ['G','gpuC']else 'turbostat'if k in ct else 'IPMI sensor',native_unit='RPM'if k=='RPM'else'C'if k in ex else 'W',clock_source='UTC',sample_ms=round(ticks[k]*1000,2) if k in ticks else '',n=len(x),min=float(min(values)) if len(values) else '',max=float(max(values)) if len(values) else '',median_change_s=round(np.median(np.diff(change)),5)if len(change)>1 else '',max_gap_s=round(max(gap),5) if len(gap) else '',verified=False,gap='内部实际刷新、校时及误差精度未给出；改变间隔非刷新率'))
  a=align(ng);b=align(tr,scheduled=True);slots(h,a,'NG',60);slots(h,b,'NGC',60)
  if b.check is not None:slots(h,b.check,'NGCcheck',60)
  gu=np.zeros(86400);gu[:]=np.nan;gu[ng['G'][0].astype(int)]=zz.util
@@ -82,6 +94,7 @@ def block(h,c,n,z,ip,audit):
    best=max(values,key=lambda v:abs(v[1])if v[1]!=None else -1)
    for lag,d,e in values:cross.append(dict(host=h,x=k,y=key,lag_min=lag,train=d,holdout=e,chosen=lag==best[0] and best[1]!=None))
  if len(ip):
+  from meters5 import D
   ip=ip.pivot(index='timestamp',columns='psu_id',values='value')
   assert 'contributions of all the PSUs' in json.loads((D/'ipmi').read_bytes())['metadata']['description']
   zero=ip['0'].dropna().sort_index();tz=(zero.index-ref).total_seconds().to_numpy()
@@ -98,25 +111,34 @@ def block(h,c,n,z,ip,audit):
  audit.measure(h,ng,tr,a,b,diag)
  for w in [60,900]:
   q,y=(pa,pb)if w==60 else (roll(a,w),roll(b,w))
-  for i,(v,x)in enumerate(zip(q.itertuples(),y.itertuples())):
+  for i,(v,x)in enumerate(zip(q.itertuples(),y.itertuples(),strict=True)):
    start=i*w;ob=x.sec>0;key=h+'_'+str(w)+'_'+str(start);mv=gu[start:start+w];status='unknown'
    ext=dict(RPM=environmental.RPM[i],inlet_C=environmental.inlet[i],exhaust_C=environmental.outlet[i],thermal_support_s=environmental.sec[i])if w==60 else {}
    W.append(dict(window_id=key,source_id='O5N',family_id='ORFEO',host_id=h,deployment_id=de,session_id='UTC0302',run_id=h+'-day',block_id=h+'_'+str(start//900),state=status,start_utc=fmt(start),end_utc=fmt(start+w),duration_s=w,valid_NG_s=v.sec,valid_NGC_s=x.sec,coverage_NG=v.sec/w,coverage_NGC=x.sec/w,mask_NG=h+'NG',mask_NGC=h+'NGC'if ob else'',N_NG_W=v.N,G_NG_W=v.G,B_NG_W=v.B,N_NGC_W=x.N if ob else '',G_NGC_W=x.G if ob else'',B_NGC_W=x.B if ob else'',C_NGC_W=x.C if ob else'',R_NGC_W=x.R if ob else'',closure_W=x.closure_W if x.check_sum_s else'',check_sum_s=x.check_sum_s,mask_sum=h+'NGCcheck' if x.check_sum_s else '',C_check_W=x.C_check_W if x.check_sum_s else '',Sum_check_W=x.Sum_check_W if x.check_sum_s else '',check_status='overlap' if x.check_sum_s else 'missing' if start%10800<900 else 'unscheduled',sum_channel_id=h+'-Sum' if x.check_sum_s else '',pass95_NG=gate(v.sec,w),pass95_NGC=gate(x.sec,w),channel_ids='|'.join(h+'-'+k for k in (tr if ob else ng) if k!='Sum'),evidence_grade='X_raw_integral',eligible_B=False,eligible_R=False,exclusion='IPMI全路、物理ID、时钟及事件待核',raw_locator=h+'@'+str(start),installed_gpus=nh,statistic='intersection trapezoid',boundary='System_Board_Pwr_Consumption',max_util_pct=np.nanmax(mv),gpu_frames=int(np.isfinite(mv).sum()),B_Wh=v.B*v.sec/3600,R_Wh=x.R*x.sec/3600 if ob else'',**ext))
  for w in [1,60,900]:
   for label,t in [('NG',a),('NGC',b)]:
    df=roll(t,w);df=df[gate(df.sec,w)];key='B'if label=='NG'else'R'
+   if df.empty:
+    agg.append(dict(host=h,mask=label,width=w,n=0,valid_s=0,check_sum_s=0 if key=='R' else ''))
+    continue
    if w==1:
     for idx,row in df[df[key]<0].iterrows():
      neg.append(dict(host=h,mask=label,utc=fmt(int(idx)),valid_s=row.sec,**{q+'_W':row[q]for q in 'NGCBR'if q in row}))
    if w==60 and key=='R':
-    res=[min(np.diff(np.unique(np.round(t[1],4)))) for t in (ng['N'],ng['G'],ct['C0'],ct['C1'])]
-    for sign in [-1,0,1]:
+    res=[min(np.diff(np.unique(np.round(x[np.isfinite(x)],4))),default=None)
+         for _,x in (ng['N'],ng['G'],ct['C0'],ct['C1'])]
+    # A constant track supplies no observed display step for the perturbation.
+    if None in res:
+     pert.append(dict(host=h,note='无可辨显示步长，未验证半刻度扰动'))
+    for sign in ([-1,0,1] if None not in res else []):
      xx=np.where(df.G>=df.G.median(),sign,-sign)
      zz=np.where(df.C>=df.C.median(),sign,-sign)
      gn=df.G+xx*max(.01*nh,res[1])/2;cn=df.C+zz*sum(res[2:])/2;nn=df.N-xx*res[0]/2;rn=nn-gn-cn
      pert.append(dict(host=h,sign=sign,assume_N_W=res[0],assume_G_W=max(.01*nh,res[1]),assume_C_W=sum(res[2:]),r_RG=corr(rn,gn),r_RC=corr(rn,cn),max_change_W=(rn-df.R).abs().max(),note='按显示步长假设半刻度，放大共享扣项耦合，非仪表误差界'))
    agg.append(dict(host=h,mask=label,width=w,n=len(df),valid_s=df.sec.sum(),N=np.average(df.N,weights=df.sec),G=np.average(df.G,weights=df.sec),B=np.average(df.B,weights=df.sec),C=np.average(df.C,weights=df.sec)if key=='R'else'',R=np.average(df.R,weights=df.sec)if key=='R'else'',negative=int((df[key]<0).sum()),minimum=df[key].min(),median=df[key].median(),maximum=df[key].max(),sd=df[key].std(),B_common_gap_max=(df.B-pa.B.loc[df.index]).abs().max()if w==60 and key=='R'else'',cpu_check_max=df.closure_W.abs().max()if key=='R' and df.check_sum_s.sum() else'',check_sum_s=df.check_sum_s.sum()if key=='R'else''))
 def main():
+ from meters5 import D,H,generate,hosts,fq
+ from extend5 import cpu,span
  generate();paper()
  for k,f,i in [('N','sensor','19454147'),('G','nv','19455902'),('C','turbo','19458325'),('I','ipmi','19453924')]:
   p=D/'ipmi'if k=='I'else H/(f+'.json');j=json.loads(p.read_bytes())

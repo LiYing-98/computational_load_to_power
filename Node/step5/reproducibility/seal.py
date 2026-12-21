@@ -101,4 +101,13 @@ def main():
    dest=temp/k;dest.parent.mkdir(exist_ok=True,parents=True);shutil.copyfile(f,dest)
   assert not (temp/'.runtime').exists()and invoke(temp)==rev
  print('PASS',len(allfiles),links,papers)
-if __name__=='__main__':main()
+def seal52():
+ # Historical receipts are immutable. Build just the current content manifests.
+ if not __debug__:raise RuntimeError('enable assertions')
+ check=invoke(R,True)
+ assert check['version']=='5.2' and check['program_patch']['methods']==38
+ assert doc('revision/patch52/acceptance.json')['version']=='5.2'
+ manifests()
+ assert invoke(R)==check
+ print('5.2 PASS',len(read('reproducibility/public_manifest.csv')))
+if __name__=='__main__':seal52()

@@ -36,11 +36,21 @@ python -B -X utf8 measurement_plan/analyze.py --input measurement_plan/session_i
 2. [测点](channels.csv)每路交流输入、每张板卡、每个封装分别一行。quantity 填 N、G 或 C，meter_boundary 依次为 AC_input、board、package。physical_device_id 填核实的物理标识，保留 mapping_proof 与 source_id。此版本只自动导入上述三个独立顶层域。parent_domain、derived_from 均应留空；明确来源和测量边界后 verified 才可为真。禁止组功率与单卡重复输入。meter_kind 可为瞬时 instant_W、右时戳对应前一区间平均 mean_end_W 或累计 counter_J，native_unit 分别为 W、W、J。记录 sample_ms、实际 refresh_ms、响应时间、分辨率、误差、clock_source 和 offset_ms，校正后时刻为原时刻加 offset_ms。每路 max_gap_s 按采集协议设定；计数器声明 modulus_J 时须给出可证的 max_W。
 3. [读数](readings.csv)逐路逐次填写，raw_locator 指向原件。quality_flag 正常填 ok，已证实单次回绕的结束读数填 single_wrap。跨复位、存疑多次回绕、无效值、超过允许间隔的段均剔除，瞬时读数仅在两端有效的区间内线性积分。计数差和区间均值剪裁时假设该区间功率恒定。保留原始计时与仪表精度，不能依靠加密插值人为改善响应。
 4. [窗口](windows.csv)每个稳定段或过渡段一行。填写 window_id、run_id、block_id、部署、policy、topology_id、service_mode、计划请求率 plan_req_s 或离线 batch、start_utc 和 end_utc。同一会话不重叠。kind 填 stable 时另填 expected_state 为 S0、S1 或 S2。kind 填 transition 时 expected_state 同填 transition，另填 phase 和 action_id。过渡阶段独立登记，不混入稳定窗服务日志。过渡能量独立核算。不要预填推导值或使用资格。
-5. [服务事件](measurement_log.csv)按稳定窗划分首尾相接的短区间。utc_time 与 end_utc 表示区间，键须与窗口一致，event_source 可查，quality_flag 为 ok。request_count、new_accepts、completion_count、rejection_count、failed 为区间累计整数，queued、in_flight、decoding 为区间最大数量。另记录发送、接纳、完成、失败、等待、时延及服务器状态。engine_loaded、resident、warm、ready、stable、background_clean 应在所认证时段内持续成立或持续不成立，overlaps_call 为区间内是否出现调用。S0 要求无引擎及驻留，S1 要求在线、已预热并就绪，两种状态都须确认无新请求、积压、在途、解码和客户端交叠。S2 需有实际接纳、完成和明确计划。检查迟到、积压趋势及服务质量后才可另行批准。
+5. [服务事件](measurement_log.csv)按稳定窗划分首尾相接的短区间。utc_time 与 end_utc 表示区间，键须与窗口一致，event_source 可查，quality_flag 为 ok。request_count、new_accepts、completion_count、rejection_count、failed 默认填写区间增量，queued、in_flight、decoding 填写区间峰值。计数均为非负整数。另记录发送、接纳、完成、失败、等待、时延及服务器状态。engine_loaded、resident、warm、ready、stable、background_clean 应在所认证时段内持续成立或持续不成立，overlaps_call 为区间内是否出现调用。S0 要求无引擎及驻留，S1 要求在线、已预热并就绪，两种状态都须确认无新请求、积压、在途、解码和客户端交叠。S2 需有实际接纳、完成和明确计划。检查迟到、积压趋势及服务质量后才可另行批准。
 6. [对照](pairs.csv)指定 pair_id、from_window、to_window、shared_baseline_id。contrast 可为 load、request、total、shift、stop、unload、close，依次表示 01、12、02、22、21、20、10。实测时间顺序保留，正削减为前值减后值。模板内 reverse_cutB_W 和 reverse_cutR_W 仅预留，未进行独立反向动作时不得填为实测返程削减。跨重启的档位另作独立运行记录，禁止拼接成连续调档。连续调档必须同部署、不同计划档，配对填 from_rate 和 to_rate。动作按 host_id、session_id、block_id、run_id、deployment_id 绑定两端。event_source 与主机动作来源一致，event_block 为本次导入内唯一动作键，transition_ids 按时序列出动作起止之间的各窗，以空格分隔。包含中间 S1 时需一并列入。所报动作 Wh 覆盖指定期间，包括其中真实待机的能量，可按 phase 回查。
 7. [动作里程碑](milestones.csv)按主机、会话、实验块、运行、原部署、event_block 和 milestone 填写 utc_time、event_source 及 quality_flag。from_window、to_window 必须回连本动作两端。同一动作不能混用来源，quality_flag 要求 ok。停发需 stop_send、last_completion、empty_ready。卸载需 begin_unload、engine_unloaded、background_restored。运行至卸载要有上述六项。测不全时仅保留可核的端点差，完整记录才给出实际用时和能量。没有时限承诺。
 
 另附[分项与环境记录](environment.csv)。DRAM、进风温度、风扇转速和功耗、PSU、网络及存储分别填设备、量纲、仪表时钟和响应时间。独立 DRAM 可从同窗 R 单独拆出，包内部分不能再次扣除。仅有转速或流量不折算功率。热惯性分析先在第一轮选择滞后，再用其他轮的升降载和同档回程验证，避免在留出上重选。该附表不进入自动 N、G、C 求和。
+
+## 服务计数与结转
+
+沿用原模板时，每行对应一个短区间。按请求作出接纳或拒绝决定的时刻计入该段，共用同一请求集合。接纳与拒绝互斥，二者之和必须等于请求数。接纳后的成功完成与失败互斥。拒绝不能再次记入 failed。若客户端发送和服务端决策分属不同区间，须先依请求标识对齐，不能把未决发送直接当作同段决策量。
+
+五个事件计数按段加总，排队、执行中、解码三个峰值各自取全窗最大值。源日志给出累计表读数时，可在输入副本加列 `count_mode`，同窗每行填 `cumulative`，五项事件数填该段末读数。该窗首段另填 `request_count_start`、`new_accepts_start`、`completion_count_start`、`rejection_count_start`、`failed_start`。后段接前段末值，显式起值须相符。程序先逐段求差，再做平衡检查。起值缺失、读数回退或窗内口径混用均拒绝。默认 `interval` 行不填这些起值。
+
+在途结转包含已接纳尚未结束的排队和执行请求。期末结转等于期初在途加本段接纳，减本段成功完成和失败。期初和期末均非负，且不能超过排队与执行峰值之和。解码属于执行过程，不再累加。可在服务日志副本增加 `in_flight_start`、`in_flight_end` 两列。相邻短段直接结转。同主机会话、实验块、运行、部署、模式下首尾相接的有效稳定窗也直接结转，显式填值须与推算一致。存在过渡、断档或切换运行时不自动衔接。没有可用前段时，沿用原模板相当于声明期初无积压，有在途须据实填期初值，未知时应补证后再导入。峰值不能替代期初存量。
+
+例如前窗接纳两项、完成一项、结转一项，后窗新增接纳两项并完成三项，期末归零。两个窗口均可满足平衡。跨段完成合法，单个无新接纳的短段可消耗前段结转。独立稳定窗仍须符合原 S2 活动证据。检验不通过时窗口标为 unconfirmed，原因见 exclusion，相关配对不产生动作。
 
 ## 动作识别修订
 
@@ -54,6 +64,8 @@ python -B -X utf8 measurement_plan/analyze.py --input measurement_plan/session_i
 |连续调档 shift|change_level → level_stable|shift，不能用同档重复或重新加载代替|
 
 首标记对齐起点窗结束，末标记对齐终点窗开始。各段按时间顺序首尾相接，关键阶段时长为正，所需测点全程有效。单个稳态窗达 95% 门仍不足以确认过渡段完整。endpoint_comparable 表示端点可比，observed_event 表示该分量具备完整动作证据。动作有缺口时只保留可比的端点差，delay_s、last_completion_s、recovery_s、transition_Wh 等留空并写入 reason。存在实测动作时，delay_s 为首末标记间隔，recovery_s 为引擎卸载至后台恢复的时长，transition_Wh 为动作期间整机电量，B_transition_Wh、R_transition_Wh 分项另列。R 相关量限有完整封装覆盖的 R 行。approved 始终为假，guaranteed_cut_W 始终留空。明细见[修订合成回归](../revision/tests/account/actions.csv)。
+
+在各通道校时后的共同有效段内，瞬时功率按两端线性插值，区间均值和能量差换算的功率保持分段常数。整段平均值用于功率与电量积分。判定负差时，分别计算 B、R 的左右端点。两端非负时负时长为零，两端非正且至少一端严格为负时计入整段。异号时，按负端绝对值占两端绝对值之和的比例计入段长。缺测不补零。累计结果见 `negative_s_NG` 与 `negative_s_NGC`。仅 R 出现负差或缺封装数据时，B 仍可独立认定。详见[5.2 合成验证](../revision/patch52/events/README.md)。
 
 ## 导出与保护
 

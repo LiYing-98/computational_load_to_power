@@ -34,7 +34,7 @@ def _integrate(tr, stop, shift, gap, split, scheduled):
     for k, (t, x) in signals.items():
         if len(t) < 2:
             ok[:] = False
-            cols[k] = np.zeros(len(ok))
+            cols[k] = np.full(len(ok), np.nan)
             continue
         cap = gap.get(k, 2.) if isinstance(gap, dict) else gap
         if not np.isfinite(cap) or cap <= 0:
@@ -79,7 +79,10 @@ def align(tr, stop=86400, shift=None, gap=2, split=None, scheduled=False, check=
     main = _integrate(primary, *args)
     if check and 'C0' in primary and 'Sum' in tr:
         try:
-            main.check = _integrate({**primary, 'Sum':tr['Sum']}, *args)
+            candidate = _integrate({**primary, 'Sum':tr['Sum']}, *args)
+            # Empty support cannot replay the historical five-way intersection.
+            if candidate[3].any():
+                main.check = candidate
         except (ValueError, TypeError):
             # An unusable diagnostic cannot invalidate a well-formed NGC integral.
             main.check = None
@@ -132,11 +135,13 @@ def intervals(t):
 
 
 def periods(tr):
-    # A complete track can span multiple CPU blocks. Exclude gaps >= 5 s.
+    # Observed cadence is distinct from the 2 s interpolation cap. No imputation.
     p = {}
     for key, (times, values) in tr.items():
-        d = np.diff(times)
-        short = d[(d > 0) & (d < 5)]
+        t, x = np.asarray(times), np.asarray(values)
+        d = np.diff(t)
+        good = (t >= 0) & (t < 86400) & np.isfinite(x)
+        short = d[(d > 0) & (d < 5) & good[1:] & good[:-1]]
         if len(short):
             p[key] = float(np.median(short))
     return p

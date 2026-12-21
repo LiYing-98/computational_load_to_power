@@ -113,7 +113,68 @@ def channels_for(host, definitions, readings):
     return meters,issues
 
 
-def classify(w,logs):
+FLOWS=('request_count','new_accepts','rejection_count','completion_count','failed')
+PEAKS=('in_flight','decoding','queued')
+
+
+def count(row,key):
+    value=row.get(key)
+    if type(value) is int and value>=0:
+        return value
+    if isinstance(value,str) and value.strip().isascii() and value.strip().isdecimal():
+        return int(value)
+    raise ValueError(key+' 必须是非负整数')
+
+
+def service_totals(lines,prior_end=None):
+    """Check flows per span. Peaks are not additive or observations of opening stock."""
+    modes={'interval' if r.get('count_mode') in ('',None) else r['count_mode'] for r in lines}
+    if len(modes)!=1 or not modes <= {'interval','cumulative'}:
+        raise ValueError('服务计数口径未知或混用')
+    cumulative='cumulative' in modes
+    totals=dict.fromkeys((*FLOWS,*PEAKS),0)
+    counters={}
+    carry=prior_end
+    for i,r in enumerate(lines):
+        counts={key:count(r,key) for key in (*FLOWS,*PEAKS)}
+        for key in FLOWS:
+            origin=key+'_start'
+            explicit=r.get(origin) not in ('',None)
+            if cumulative:
+                if not i and not explicit:
+                    raise ValueError(key+' 累计计数缺少起值')
+                start=count(r,origin) if explicit else counters[key]
+                if i and start!=counters[key]:
+                    raise ValueError(key+' 累计起值与上段末值冲突')
+                counters[key]=counts[key]
+                counts[key]-=start
+                if counts[key]<0:
+                    raise ValueError(key+' 累计计数回退')
+            elif explicit:
+                raise ValueError('区间计数口径不应混入累计起值 '+key)
+            totals[key]+=counts[key]
+        if counts['new_accepts']+counts['rejection_count']!=counts['request_count']:
+            raise ValueError('区间接纳与拒绝之和不等于请求数')
+        if r.get('in_flight_start') not in ('',None):
+            opening=count(r,'in_flight_start')
+            if carry is not None and opening!=carry:
+                raise ValueError('期初在途与前段结转冲突')
+        else:
+            opening=carry if carry is not None else 0
+        if not i:
+            totals['in_flight_start']=opening
+        carry=opening+counts['new_accepts']-counts['completion_count']-counts['failed']
+        if carry<0 or (r.get('in_flight_end') not in ('',None) and count(r,'in_flight_end')!=carry):
+            raise ValueError('完成、失败与接纳及在途结转不平衡')
+        if max(opening,carry)>counts['in_flight']+counts['queued']:
+            raise ValueError('在途结转超过执行和排队峰值之和')
+        for key in PEAKS:
+            totals[key]=max(totals[key],counts[key])
+    totals['in_flight_end']=carry
+    return totals
+
+
+def classify(w,logs,prior_end=None):
     if w['kind']=='transition':
         if logs or w.get('state') not in ('',None,'transition'):
             raise ValueError('过渡段混入稳态记录或状态冲突')
@@ -126,7 +187,6 @@ def classify(w,logs):
     if not lines or not L.known(w.get('service_source')):
         raise ValueError('无连续服务事件')
     previous=w['start_s']
-    quantities=['request_count','completion_count','new_accepts','rejection_count','failed','in_flight','decoding','queued']
     flags=['engine_loaded','resident','warm','ready','overlaps_call','stable','background_clean']
     for log in lines:
         if (utc(log['utc_time'])!=previous or utc(log['end_utc'])<=previous
@@ -135,11 +195,8 @@ def classify(w,logs):
             or log.get('state') and log['state']!=w.get('expected_state')):
             raise ValueError('服务时段不连续或主机、部署、证据冲突')
         previous=utc(log['end_utc'])
-        if any(int(log[k])<0 for k in quantities):
-            raise ValueError('负计数')
     if previous!=w['end_s']:
         raise ValueError('服务日志未覆盖全窗')
-    # Every span reports extrema for queue and in-flight, totals for sent/completed.
     env={}
     for k in flags:
         values={truth(r[k]) for r in lines}
@@ -149,7 +206,7 @@ def classify(w,logs):
             env[k]=values.pop()
         else:
             raise ValueError('服务状态在窗内改变')
-    counts={k:sum(int(r[k]) for r in lines) for k in quantities}
+    counts=service_totals(lines,prior_end)
     if not counts['request_count'] and any(counts[k] for k in ('completion_count','new_accepts','rejection_count','failed')):
         raise ValueError('无发送窗出现请求事件')
     state=L.state(dict(env,events_complete=True,arrivals=counts['request_count'],completed=counts['completion_count'],
@@ -168,10 +225,11 @@ def classify(w,logs):
         if (w['service_mode'] not in (*ONLINE,'offline_batch') or number(w[field])<=0 or
             (field=='batch' and not number(w[field]).is_integer()) or not counts['new_accepts']):
             raise ValueError('运行方式、计划负荷或接纳不足')
+    w.update(counts)
     return state
 
 
-def analyze_window(w,host,channels,issues,logs):
+def analyze_window(w,host,channels,issues,logs,prior_end=None):
     start,end=utc(w['start_utc']),utc(w['end_utc'])
     row=dict(w,start_s=start,end_s=end,duration_s=end-start,boundary='AC_input')
     row.update(service_source=host.get('service_source'),action_source=host.get('action_source'))
@@ -183,7 +241,7 @@ def analyze_window(w,host,channels,issues,logs):
             raise ValueError('缺少真实运行或实验块')
         if w.get('boundary','AC_input')!='AC_input':
             raise ValueError('整机测量边界不符')
-        row['state']=classify(row,logs)
+        row['state']=classify(row,logs,prior_end)
     except (KeyError,ValueError,TypeError) as exc:
         row['state']='unconfirmed'
         reasons.append(str(exc))
@@ -387,7 +445,8 @@ def evaluate(tables):
     sensitivity=[]
     masks=[]
     mounted={h:channels_for(x,channels.values(),raw) for h,x in hosts.items()}
-    for k,w in declared.items():
+    previous={}
+    for k,w in sorted(declared.items(),key=lambda item:utc(item[1]['start_utc'])):
         if ids(w) not in mounted:
             # Declared but unmatched windows are kept as explicit rejections.
             windows[k]=dict(w,state='unconfirmed',eligible_B=False,eligible_R=False,
@@ -395,7 +454,14 @@ def evaluate(tables):
                             start_s=utc(w['start_utc']),end_s=utc(w['end_utc']),
                             exclusion='缺匹配的主机及会话')
             continue
-        out,tests,intervals=analyze_window(w,hosts[ids(w)],*mounted[ids(w)],logs[k])
+        # Carry only between consecutive stable windows of the same service run.
+        prior=previous.get(ids(w))
+        carry=None
+        if (prior and prior['state'] in ('S0','S1','S2') and prior['end_s']==utc(w['start_utc'])
+                and all(prior.get(f)==w.get(f) for f in ('block_id','run_id','deployment_id','service_mode'))):
+            carry=prior['in_flight_end']
+        out,tests,intervals=analyze_window(w,hosts[ids(w)],*mounted[ids(w)],logs[k],carry)
+        previous[ids(w)]=out
         windows[k]=out
         sensitivity.extend(tests)
         masks.extend(intervals)

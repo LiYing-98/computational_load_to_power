@@ -4,7 +4,7 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent/'src'))
 from common5 import *
 from ledger5 import scale,valid_config,account,grants,number
-from admission5 import BASE,DEP,LINK,OPT,TIME,LOAD,META,known
+from admission5 import route_choices,BASE,DEP,LINK,OPT,TIME,LOAD,META,known
 from functools import lru_cache
 @lru_cache(None)
 def db(name):return read(name)
@@ -134,12 +134,8 @@ def ask(req,registry=None):
   job=dict(q,component=comp,gpu_sku=gpu,unit='W/台',target_id=a('target_id',t))
   notes=[];selected=a('route')
   hits=grants(reg['records'],reg['events'],job,'local' if mode=='K'else 'planning',reg,notes)
-  choices={}
-  for route in ('direct','split','residual'):
-   sub=[r for r in hits if r['route']==route]
-   if len(sub)==1:choices[route]=sub[0]
-   if len(sub)>1:notes.append('多个有效候选 '+route)
-  if selected and selected not in choices:return no('指定路线未获准')
+  choices=route_choices(hits,notes)
+  if selected and selected not in choices:return no('指定路线未获准' + ('；'+'；'.join(dict.fromkeys(notes)) if notes else ''))
   if choices:
    route=selected or ('direct' if 'direct' in choices else next(iter(choices)))
    r=choices[route];w=r['value_W']

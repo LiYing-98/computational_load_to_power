@@ -107,24 +107,27 @@ def perturbations(data, base, m, tick):
     yield 'main',base,0
     yield 'trim5s',base,5
     yield 'tight',calc(gap=1.5),0
-    yield 'typical_cap',calc(gap=tick),0
+    if all(k in tick for k in data if k != 'Sum'):
+        yield 'typical_cap',calc(gap=tick),0
     channels = [('N',),('G',)]
     if m == 'NGC':
         channels += [('C0',),('C1',),('C0','C1')]
     for keys in channels:
+        if any(k not in tick for k in keys):
+            continue
         for sign in (-1,1):
             shift = {k:tick[k]*sign for k in keys}
             label = {'N':'n','G':'g','C0':'c0','C1':'c1','C0C1':'c01'}[''.join(keys)]
             suffix = 'tick' if label!='n' else ''  # N has an observed 1 s median
             yield f'{label}{sign:+d}{suffix}',calc(shift=shift),0
-    if m=='NGC':
+    if m=='NGC' and {'C0','C1'}<=tick.keys():
         # Same absolute shift applied to both packages; no change of their relative phase.
         joint_tick = .5*(tick['C0']+tick['C1'])
         for sign in (-1,1):
             yield f'joint{sign:+d}tick',calc(shift=dict(C0=sign*joint_tick,C1=sign*joint_tick)),0
     # Single-channel caps, holding all remaining limits at 2 s.
     for k in data:
-        if k != 'Sum':
+        if k != 'Sum' and k in tick:
             yield 'cap_'+k,calc(gap={k:tick[k]}),0
 
 
@@ -210,12 +213,27 @@ def wide_comparison(old,new,split):
     return r
 
 
+def index_windows(rows):
+    index = {}
+    for r in rows:
+        k = r['window_id']
+        if not k or k in index:
+            raise ValueError('missing or duplicate window_id: '+str(k))
+        index[k] = r
+    return index
+
+
 class Audit:
     def __init__(self):
         assert __debug__
-        assert sha(ORIGINAL)=='2e0a17e7bed198c0e5b4d20d99bf290e5723a36908db81ba6977a142aee4df46'
-        self.reference = {r['window_id']:r for r in read(ORIGINAL)
-                          if r['source_id']=='O5N' and r['session_id']=='UTC0302'}
+        self.archive_sha = ''
+        self.reference = {}
+        if ORIGINAL.exists():
+            self.archive_sha = sha(ORIGINAL)
+            assert self.archive_sha=='2e0a17e7bed198c0e5b4d20d99bf290e5723a36908db81ba6977a142aee4df46'
+            self.reference = index_windows(r for r in read(ORIGINAL)
+                                           if r['source_id']=='O5N' and r['session_id']=='UTC0302')
+        self.no_replay = {}
         self.legacy,self.isolated,self.raw,self.support,self.aggregation = [],[],[],[],[]
         self.spans = []
         self.raw_checks = []
@@ -227,17 +245,25 @@ class Audit:
                             'pass95','N_W','G_W','C_W','B_W','R_W'))
 
     def measure(self,h,ng,tr,a,b,diag):
+        tr = {k:(np.asarray(t,dtype=float),np.asarray(x,dtype=float)) for k,(t,x) in tr.items()}
+        for k in ('C0','C1'):
+            tr.setdefault(k,(np.array([]),np.array([])))
         tick = periods(tr)
         for k,(t,x) in tr.items():
-            self.raw.append(dict(host_id=h,channel=k,samples=len(t),first_utc=utc(t[0]),
-                       last_utc=utc(t[-1]),time_ns_sha256=fingerprints(t),
-                       positive_gaps_under_5s=int((np.diff(t)<5).sum()),period_s=tick[k],
-                       max_gap_s=max(np.diff(t)),refresh_s='unknown',clock_error_s='unknown'))
+            t = t[(t>=0)&(t<86400)]
+            gaps = np.diff(t)
+            self.raw.append(dict(host_id=h,channel=k,samples=len(t),first_utc=utc(t[0]) if len(t) else '',
+                       last_utc=utc(t[-1]) if len(t) else '',time_ns_sha256=fingerprints(t),
+                       positive_gaps_under_5s=int(((gaps>0)&(gaps<5)).sum()),period_s=tick.get(k,''),
+                       max_gap_s=max(gaps,default=''),refresh_s='unknown',clock_error_s='unknown'))
         # Keep the archived gate in a separate path: N ∩ G ∩ C0 ∩ C1 ∩ Sum.
         source = {'NG':ng,'NGC':tr}
         tables = lambda t:{w:roll(t,w) for w in WIDTHS}
         full = {'NG':(a,tables(a)),'NGC':(b,tables(b))}
         legacy = {'NG':full['NG'][1], 'NGC':tables(b.check) if b.check is not None else None}
+        if legacy['NGC'] is None:
+            self.no_replay[h] = ('Sum missing' if 'Sum' not in tr else
+                                 'no valid N/G/C0/C1/Sum overlap')
         split = {}
         for m in MASKS:
             alt = align(source[m],split=43200,scheduled=m=='NGC',check=False)
@@ -260,13 +286,19 @@ class Audit:
             for dest,tab in [(self.isolated,{m:split[m][1] for m in MASKS}),(self.legacy,legacy)]:
                 if tab['NGC'] is None:
                     continue
-                for i,(x,y) in enumerate(zip(tab['NG'][w].itertuples(),tab['NGC'][w].itertuples())):
+                assert len(tab['NG'][w])==len(tab['NGC'][w])==86400//w
+                for i,(x,y) in enumerate(zip(tab['NG'][w].itertuples(),tab['NGC'][w].itertuples(),strict=True)):
                     dest.append(record(h,w,i,x,y))
 
     def finish(self,windows,spans):
         self.txt.close()
-        idx = {r['window_id']:r for r in windows if r['source_id']=='O5N'}
-        assert idx.keys()==self.reference.keys()=={r['window_id'] for r in self.isolated}
+        idx = index_windows(r for r in windows if r['source_id']=='O5N')
+        split = index_windows(self.isolated)
+        replay = index_windows(self.legacy)
+        assert idx.keys()==split.keys()
+        # A known missing diagnostic suppresses only that host's replay. Any
+        # other dropped or extra window on the computed paths is a hard error.
+        assert replay.keys()=={k for k,r in idx.items() if r['host_id'] not in self.no_replay}
         out(DEST/'noon_split.csv',self.isolated)
         out(DEST/'noon_support.csv',self.support)
         out(DEST/'sampling.csv',self.raw)
@@ -274,13 +306,25 @@ class Audit:
         out(DEST/'aggregation.csv',self.aggregation)
         out(DEST/'intervals.csv',self.spans+[
             dict(mask_id=r['mask_id'],start_s=r['start_s'],end_s=r['end_s'],duration_s=r['duration_s'])
-            for r in spans if r['mask_id'].endswith(('NG','NGC','NGCcheck'))])
+            for r in spans if r['mask_id'].endswith(('NG','NGC','NGCcheck'))],
+            ('mask_id','start_s','end_s','duration_s'))
         (DEST/'stress_windows.csv.gz').write_bytes(self.scenarios.getvalue())
         compare = []
         discrepancy = defaultdict(float)
-        for old,z in zip(self.legacy,self.isolated):
-            keyid = old['window_id']
-            actual,ref = idx[keyid],self.reference[keyid]
+        unverified = {}
+        for keyid,actual in idx.items():
+            z = split[keyid]
+            for field in ('host_id','duration_s','start_utc','end_utc'):
+                assert z[field]==actual[field], (keyid,field)
+            if keyid not in replay:
+                unverified[keyid] = self.no_replay[actual['host_id']]
+                continue
+            if keyid not in self.reference:
+                unverified[keyid] = 'archive window unavailable'
+                continue
+            old,ref = replay[keyid],self.reference[keyid]
+            assert actual['host_id']==old['host_id']==ref['host_id']
+            assert actual['duration_s']==old['duration_s']==int(ref['duration_s'])
             assert actual['start_utc']==old['start_utc']==ref['start_utc']
             assert actual['end_utc']==old['end_utc']==ref['end_utc']
             for m in MASKS:
@@ -291,9 +335,8 @@ class Audit:
                         assert err < (1e-7 if k.endswith('_s') else 1e-6), (keyid,k,err)
                         discrepancy[k] = max(discrepancy[k],err)
             compare.append(wide_comparison(old,actual,z))
-        if not compare:
-            raise ValueError('No valid legacy raw replay; do not claim C2a validation')
-        out(DEST/'comparison.csv',compare)
+        assert len(compare)+len(unverified)==len(idx)
+        out(DEST/'comparison.csv',compare,('window_id',))
         summary = []
         for (h,w),group in groups(compare,'host_id','duration_s').items():
             for m in MASKS:
@@ -316,12 +359,18 @@ class Audit:
                             g[prefix+'max_abs_'+col+'_W']=abs(x[prefix+s])
                             g[prefix+'max_abs_'+col+'_key']=x['window_id']
                 summary.append(g)
-        out(DEST/'summary.csv',summary)
+        out(DEST/'summary.csv',summary,('host_id','duration_s','mask'))
         changed = [x['window_id'] for x in compare if abs(x['delta_valid_NGC_s'])>1e-7]
-        save(DEST/'audit.json',dict(archive_sha256=sha(ORIGINAL),legacy_replay_n=len(compare),
+        missing = sorted(set(unverified.values()))
+        extra = {}
+        if unverified:
+            extra['unverified_windows'] = unverified
+        if self.reference.keys()-idx.keys():
+            extra['archive_only_windows'] = sorted(self.reference.keys()-idx.keys())
+        save(DEST/'audit.json',dict(archive_sha256=self.archive_sha,legacy_replay_n=len(compare),
               max_abs_legacy_vs_archive=dict(discrepancy),new_n=len(idx),
               recovered_NGC_support=changed,gate95_changes=sum(
               abs(x['key_change_'+m+'_95']) for x in compare for m in MASKS),
               raw_time_partition='UTC day 2026-03-02, N/G all, C preselected 8x900 s per host',
-              missing_inputs=[],formal=False))
-        print('C2a',len(compare),changed)
+              missing_inputs=missing,formal=False,**extra))
+        print('C2a',len(compare),changed,'unverified',len(unverified))

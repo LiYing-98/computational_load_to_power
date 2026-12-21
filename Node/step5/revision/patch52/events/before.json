@@ -1,0 +1,1268 @@
+{
+  "synthetic": true,
+  "mode": "before",
+  "sha256": {
+    "src/interval5.py": "ed8490a64ad9c874585f83b0387a228bb7f2f73daff821c3373e5ecdbcba3336",
+    "measurement_plan/analyze.py": "f1850198e3da1890ad8454eab190b741586e223265aa7e23e54ec9d128bd9ead",
+    "tests/test_events52.py": "e6ef1b14d21d5e2d8113b752e41e63b03f5c52efc46064280aec11ef200d537b"
+  },
+  "runs": [
+    {
+      "command": "python -B -X utf8 tests/test_events52.py",
+      "exit": 1
+    },
+    {
+      "command": "python -B -X utf8 -m unittest discover -s tests -p test_events52.py -v",
+      "exit": 1
+    }
+  ],
+  "cases": 48,
+  "failed": 25,
+  "details": [
+    {
+      "case": "zero_to_negative",
+      "expected": {
+        "negative_s_NG": 1,
+        "negative_s_NGC": 1,
+        "valid_NG_s": 1
+      },
+      "actual": {
+        "negative_s_NG": 1.0,
+        "negative_s_NGC": 1.0,
+        "valid_NG_s": 1.0
+      },
+      "mismatches": []
+    },
+    {
+      "case": "negative_to_zero",
+      "expected": {
+        "negative_s_NG": 1,
+        "negative_s_NGC": 1,
+        "valid_NG_s": 1
+      },
+      "actual": {
+        "negative_s_NG": 1.0,
+        "negative_s_NGC": 1.0,
+        "valid_NG_s": 1.0
+      },
+      "mismatches": []
+    },
+    {
+      "case": "zero_to_positive",
+      "expected": {
+        "negative_s_NG": 0,
+        "negative_s_NGC": 0,
+        "valid_NG_s": 1
+      },
+      "actual": {
+        "negative_s_NG": 0.0,
+        "negative_s_NGC": 0.0,
+        "valid_NG_s": 1.0
+      },
+      "mismatches": []
+    },
+    {
+      "case": "positive_to_zero",
+      "expected": {
+        "negative_s_NG": 0,
+        "negative_s_NGC": 0,
+        "valid_NG_s": 1
+      },
+      "actual": {
+        "negative_s_NG": 0.0,
+        "negative_s_NGC": 0.0,
+        "valid_NG_s": 1.0
+      },
+      "mismatches": []
+    },
+    {
+      "case": "zero",
+      "expected": {
+        "negative_s_NG": 0,
+        "negative_s_NGC": 0,
+        "valid_NG_s": 1
+      },
+      "actual": {
+        "negative_s_NG": 0.0,
+        "negative_s_NGC": 0.0,
+        "valid_NG_s": 1.0
+      },
+      "mismatches": []
+    },
+    {
+      "case": "negative",
+      "expected": {
+        "negative_s_NG": 1,
+        "negative_s_NGC": 1,
+        "valid_NG_s": 1
+      },
+      "actual": {
+        "negative_s_NG": 1.0,
+        "negative_s_NGC": 1.0,
+        "valid_NG_s": 1.0
+      },
+      "mismatches": []
+    },
+    {
+      "case": "down",
+      "expected": {
+        "negative_s_NG": 0.75,
+        "negative_s_NGC": 0.75,
+        "valid_NG_s": 1
+      },
+      "actual": {
+        "negative_s_NG": 1.0,
+        "negative_s_NGC": 1.0,
+        "valid_NG_s": 1.0
+      },
+      "mismatches": [
+        "negative_s_NG",
+        "negative_s_NGC"
+      ]
+    },
+    {
+      "case": "up",
+      "expected": {
+        "negative_s_NG": 0.25,
+        "negative_s_NGC": 0.25,
+        "valid_NG_s": 1
+      },
+      "actual": {
+        "negative_s_NG": 0.0,
+        "negative_s_NGC": 0.0,
+        "valid_NG_s": 1.0
+      },
+      "mismatches": [
+        "negative_s_NG",
+        "negative_s_NGC"
+      ]
+    },
+    {
+      "case": "multiple",
+      "expected": {
+        "negative_s_NG": 2,
+        "negative_s_NGC": 2,
+        "valid_NG_s": 3
+      },
+      "actual": {
+        "negative_s_NG": 2.0,
+        "negative_s_NGC": 2.0,
+        "valid_NG_s": 3.0
+      },
+      "mismatches": []
+    },
+    {
+      "case": "gap",
+      "expected": {
+        "negative_s_NG": 1,
+        "negative_s_NGC": 1,
+        "valid_NG_s": 2
+      },
+      "actual": {
+        "negative_s_NG": 1.0,
+        "negative_s_NGC": 1.0,
+        "valid_NG_s": 2.0
+      },
+      "mismatches": []
+    },
+    {
+      "case": "mixed_clipped",
+      "expected": {
+        "N_NGC_W": 10,
+        "G_NGC_W": 10,
+        "C_NGC_W": 1,
+        "B_NG_Wh": 0,
+        "R_NGC_Wh": -0.0002777777777777778,
+        "negative_s_NG": 0.5,
+        "negative_s_NGC": 0.75
+      },
+      "actual": {
+        "N_NGC_W": 10.0,
+        "G_NGC_W": 10.0,
+        "C_NGC_W": 1.0,
+        "B_NG_Wh": 0.0,
+        "R_NGC_Wh": -0.0002777777777777778,
+        "negative_s_NG": 0.0,
+        "negative_s_NGC": 1.0
+      },
+      "mismatches": [
+        "negative_s_NG",
+        "negative_s_NGC"
+      ]
+    },
+    {
+      "case": "partial_C",
+      "expected": {
+        "valid_NG_s": 2,
+        "valid_NGC_s": 1,
+        "negative_s_NG": 0.5,
+        "negative_s_NGC": 0.5
+      },
+      "actual": {
+        "valid_NG_s": 2.0,
+        "valid_NGC_s": 1.0,
+        "negative_s_NG": 0.0,
+        "negative_s_NGC": 0.0
+      },
+      "mismatches": [
+        "negative_s_NG",
+        "negative_s_NGC"
+      ]
+    },
+    {
+      "case": "stop",
+      "expected": {
+        "b_s": 0,
+        "r_s": 0,
+        "cut_b": 20,
+        "cut_r": 9,
+        "rows": 2,
+        "B": true,
+        "B_endpoint": true,
+        "B_safe": true,
+        "B_delay": 1,
+        "B_Wh": 0.2777777777777778,
+        "R": true,
+        "R_endpoint": true,
+        "R_safe": true,
+        "R_delay": 1,
+        "R_Wh": 0.2777777777777778
+      },
+      "actual": {
+        "b_s": 0.0,
+        "r_s": 0.0,
+        "cut_b": 20.0,
+        "cut_r": 9.0,
+        "rows": 2,
+        "B": true,
+        "B_endpoint": true,
+        "B_safe": true,
+        "B_delay": 1.0,
+        "B_Wh": 0.2777777777777778,
+        "R": true,
+        "R_endpoint": true,
+        "R_safe": true,
+        "R_delay": 1.0,
+        "R_Wh": 0.2777777777777778
+      },
+      "mismatches": []
+    },
+    {
+      "case": "F07",
+      "expected": {
+        "b_s": 0.21052631578947367,
+        "r_s": 0.42105263157894735,
+        "cut_b": 70,
+        "cut_r": 59,
+        "rows": 2,
+        "B": false,
+        "B_endpoint": true,
+        "B_safe": true,
+        "B_clear": true,
+        "B_reason": true,
+        "R": false,
+        "R_endpoint": true,
+        "R_safe": true,
+        "R_clear": true,
+        "R_reason": true
+      },
+      "actual": {
+        "b_s": 0.0,
+        "r_s": 0.0,
+        "cut_b": 70.0,
+        "cut_r": 59.0,
+        "rows": 2,
+        "B": true,
+        "B_endpoint": true,
+        "B_safe": true,
+        "B_clear": false,
+        "B_reason": false,
+        "R": true,
+        "R_endpoint": true,
+        "R_safe": true,
+        "R_clear": false,
+        "R_reason": false
+      },
+      "mismatches": [
+        "b_s",
+        "r_s",
+        "B",
+        "B_clear",
+        "B_reason",
+        "R",
+        "R_clear",
+        "R_reason"
+      ]
+    },
+    {
+      "case": "F08",
+      "expected": {
+        "b_s": 0.21052631578947367,
+        "r_s": 0.42105263157894735,
+        "cut_b": 70,
+        "cut_r": 59,
+        "rows": 2,
+        "B": false,
+        "B_endpoint": true,
+        "B_safe": true,
+        "B_clear": true,
+        "B_reason": true,
+        "R": false,
+        "R_endpoint": true,
+        "R_safe": true,
+        "R_clear": true,
+        "R_reason": true
+      },
+      "actual": {
+        "b_s": 0.20000004768371582,
+        "r_s": 0.20000004768371582,
+        "cut_b": 70.0,
+        "cut_r": 59.0,
+        "rows": 2,
+        "B": false,
+        "B_endpoint": true,
+        "B_safe": true,
+        "B_clear": true,
+        "B_reason": true,
+        "R": false,
+        "R_endpoint": true,
+        "R_safe": true,
+        "R_clear": true,
+        "R_reason": true
+      },
+      "mismatches": [
+        "b_s",
+        "r_s"
+      ]
+    },
+    {
+      "case": "R_only",
+      "expected": {
+        "b_s": 0,
+        "r_s": 0.15384615384615385,
+        "cut_b": 145,
+        "cut_r": 134,
+        "rows": 2,
+        "B": true,
+        "B_endpoint": true,
+        "B_safe": true,
+        "B_delay": 1,
+        "B_Wh": 0.2777777777777778,
+        "R": false,
+        "R_endpoint": true,
+        "R_safe": true,
+        "R_clear": true,
+        "R_reason": true
+      },
+      "actual": {
+        "b_s": 0.0,
+        "r_s": 0.0,
+        "cut_b": 145.0,
+        "cut_r": 134.0,
+        "rows": 2,
+        "B": true,
+        "B_endpoint": true,
+        "B_safe": true,
+        "B_delay": 1.0,
+        "B_Wh": 0.2777777777777778,
+        "R": true,
+        "R_endpoint": true,
+        "R_safe": true,
+        "R_clear": false,
+        "R_reason": false
+      },
+      "mismatches": [
+        "r_s",
+        "R",
+        "R_clear",
+        "R_reason"
+      ]
+    },
+    {
+      "case": "touch_R",
+      "expected": {
+        "b_s": 0,
+        "r_s": 0,
+        "cut_b": 170,
+        "cut_r": 159,
+        "rows": 2,
+        "B": true,
+        "B_endpoint": true,
+        "B_safe": true,
+        "B_delay": 1,
+        "B_Wh": 0.2777777777777778,
+        "R": true,
+        "R_endpoint": true,
+        "R_safe": true,
+        "R_delay": 1,
+        "R_Wh": 0.2777777777777778
+      },
+      "actual": {
+        "b_s": 0.0,
+        "r_s": 0.0,
+        "cut_b": 170.0,
+        "cut_r": 159.0,
+        "rows": 2,
+        "B": true,
+        "B_endpoint": true,
+        "B_safe": true,
+        "B_delay": 1.0,
+        "B_Wh": 0.2777777777777778,
+        "R": true,
+        "R_endpoint": true,
+        "R_safe": true,
+        "R_delay": 1.0,
+        "R_Wh": 0.2777777777777778
+      },
+      "mismatches": []
+    },
+    {
+      "case": "gap_C",
+      "expected": {
+        "b_s": 0,
+        "r_s": 0,
+        "cut_b": 20,
+        "cut_r": 9,
+        "rows": 2,
+        "B": true,
+        "B_endpoint": true,
+        "B_safe": true,
+        "B_delay": 1,
+        "B_Wh": 0.2777777777777778,
+        "R": false,
+        "R_endpoint": true,
+        "R_safe": true,
+        "R_clear": true,
+        "R_reason": true
+      },
+      "actual": {
+        "b_s": 0.0,
+        "r_s": 0.0,
+        "cut_b": 20.0,
+        "cut_r": 9.0,
+        "rows": 2,
+        "B": true,
+        "B_endpoint": true,
+        "B_safe": true,
+        "B_delay": 1.0,
+        "B_Wh": 0.2777777777777778,
+        "R": false,
+        "R_endpoint": true,
+        "R_safe": true,
+        "R_clear": true,
+        "R_reason": true
+      },
+      "mismatches": []
+    },
+    {
+      "case": "gap_N",
+      "expected": {
+        "b_s": 0,
+        "r_s": 0,
+        "cut_b": 20,
+        "cut_r": 9,
+        "rows": 2,
+        "B": false,
+        "B_endpoint": true,
+        "B_safe": true,
+        "B_clear": true,
+        "B_reason": true,
+        "R": false,
+        "R_endpoint": true,
+        "R_safe": true,
+        "R_clear": true,
+        "R_reason": true
+      },
+      "actual": {
+        "b_s": 0.0,
+        "r_s": 0.0,
+        "cut_b": 20.0,
+        "cut_r": 9.0,
+        "rows": 2,
+        "B": false,
+        "B_endpoint": true,
+        "B_safe": true,
+        "B_clear": true,
+        "B_reason": true,
+        "R": false,
+        "R_endpoint": true,
+        "R_safe": true,
+        "R_clear": true,
+        "R_reason": true
+      },
+      "mismatches": []
+    },
+    {
+      "case": "gap_G",
+      "expected": {
+        "b_s": 0,
+        "r_s": 0,
+        "cut_b": 20,
+        "cut_r": 9,
+        "rows": 2,
+        "B": false,
+        "B_endpoint": true,
+        "B_safe": true,
+        "B_clear": true,
+        "B_reason": true,
+        "R": false,
+        "R_endpoint": true,
+        "R_safe": true,
+        "R_clear": true,
+        "R_reason": true
+      },
+      "actual": {
+        "b_s": 0.0,
+        "r_s": 0.0,
+        "cut_b": 20.0,
+        "cut_r": 9.0,
+        "rows": 2,
+        "B": false,
+        "B_endpoint": true,
+        "B_safe": true,
+        "B_clear": true,
+        "B_reason": true,
+        "R": false,
+        "R_endpoint": true,
+        "R_safe": true,
+        "R_clear": true,
+        "R_reason": true
+      },
+      "mismatches": []
+    },
+    {
+      "case": "balanced",
+      "expected": {
+        "state": "S2",
+        "observed": [
+          true,
+          true
+        ],
+        "safe": true,
+        "reason": true
+      },
+      "actual": {
+        "state": "S2",
+        "observed": [
+          true,
+          true
+        ],
+        "safe": true,
+        "reason": true,
+        "exclusion": ""
+      },
+      "mismatches": []
+    },
+    {
+      "case": "S03",
+      "expected": {
+        "state": "unconfirmed",
+        "observed": [
+          false,
+          false
+        ],
+        "safe": true,
+        "reason": true
+      },
+      "actual": {
+        "state": "S2",
+        "observed": [
+          true,
+          true
+        ],
+        "safe": false,
+        "reason": false,
+        "exclusion": ""
+      },
+      "mismatches": [
+        "state",
+        "observed",
+        "safe",
+        "reason"
+      ]
+    },
+    {
+      "case": "new_accepts",
+      "expected": {
+        "state": "unconfirmed",
+        "observed": [
+          false,
+          false
+        ],
+        "safe": true,
+        "reason": true
+      },
+      "actual": {
+        "state": "S2",
+        "observed": [
+          true,
+          true
+        ],
+        "safe": false,
+        "reason": false,
+        "exclusion": ""
+      },
+      "mismatches": [
+        "state",
+        "observed",
+        "safe",
+        "reason"
+      ]
+    },
+    {
+      "case": "rejection_count",
+      "expected": {
+        "state": "unconfirmed",
+        "observed": [
+          false,
+          false
+        ],
+        "safe": true,
+        "reason": true
+      },
+      "actual": {
+        "state": "S2",
+        "observed": [
+          true,
+          true
+        ],
+        "safe": false,
+        "reason": false,
+        "exclusion": ""
+      },
+      "mismatches": [
+        "state",
+        "observed",
+        "safe",
+        "reason"
+      ]
+    },
+    {
+      "case": "request_count",
+      "expected": {
+        "state": "unconfirmed",
+        "observed": [
+          false,
+          false
+        ],
+        "safe": true,
+        "reason": true
+      },
+      "actual": {
+        "state": "S2",
+        "observed": [
+          true,
+          true
+        ],
+        "safe": false,
+        "reason": false,
+        "exclusion": ""
+      },
+      "mismatches": [
+        "state",
+        "observed",
+        "safe",
+        "reason"
+      ]
+    },
+    {
+      "case": "completion_count",
+      "expected": {
+        "state": "unconfirmed",
+        "observed": [
+          false,
+          false
+        ],
+        "safe": true,
+        "reason": true
+      },
+      "actual": {
+        "state": "S2",
+        "observed": [
+          true,
+          true
+        ],
+        "safe": false,
+        "reason": false,
+        "exclusion": ""
+      },
+      "mismatches": [
+        "state",
+        "observed",
+        "safe",
+        "reason"
+      ]
+    },
+    {
+      "case": "failed",
+      "expected": {
+        "state": "unconfirmed",
+        "observed": [
+          false,
+          false
+        ],
+        "safe": true,
+        "reason": true
+      },
+      "actual": {
+        "state": "S2",
+        "observed": [
+          true,
+          true
+        ],
+        "safe": false,
+        "reason": false,
+        "exclusion": ""
+      },
+      "mismatches": [
+        "state",
+        "observed",
+        "safe",
+        "reason"
+      ]
+    },
+    {
+      "case": "one_rejected",
+      "expected": {
+        "state": "S2",
+        "observed": [
+          true,
+          true
+        ],
+        "safe": true,
+        "reason": true
+      },
+      "actual": {
+        "state": "S2",
+        "observed": [
+          true,
+          true
+        ],
+        "safe": true,
+        "reason": true,
+        "exclusion": ""
+      },
+      "mismatches": []
+    },
+    {
+      "case": "one_failed",
+      "expected": {
+        "state": "S2",
+        "observed": [
+          true,
+          true
+        ],
+        "safe": true,
+        "reason": true
+      },
+      "actual": {
+        "state": "S2",
+        "observed": [
+          true,
+          true
+        ],
+        "safe": true,
+        "reason": true,
+        "exclusion": ""
+      },
+      "mismatches": []
+    },
+    {
+      "case": "boolean",
+      "expected": {
+        "state": "unconfirmed",
+        "observed": [
+          false,
+          false
+        ],
+        "safe": true,
+        "reason": true
+      },
+      "actual": {
+        "state": "S2",
+        "observed": [
+          true,
+          true
+        ],
+        "safe": false,
+        "reason": false,
+        "exclusion": ""
+      },
+      "mismatches": [
+        "state",
+        "observed",
+        "safe",
+        "reason"
+      ]
+    },
+    {
+      "case": "fractional",
+      "expected": {
+        "state": "unconfirmed",
+        "observed": [
+          false,
+          false
+        ],
+        "safe": true,
+        "reason": true
+      },
+      "actual": {
+        "state": "S2",
+        "observed": [
+          true,
+          true
+        ],
+        "safe": false,
+        "reason": false,
+        "exclusion": ""
+      },
+      "mismatches": [
+        "state",
+        "observed",
+        "safe",
+        "reason"
+      ]
+    },
+    {
+      "case": "peak_as_carry",
+      "expected": {
+        "state": "unconfirmed",
+        "observed": [
+          false,
+          false
+        ],
+        "safe": true,
+        "reason": true
+      },
+      "actual": {
+        "state": "S2",
+        "observed": [
+          true,
+          true
+        ],
+        "safe": false,
+        "reason": false,
+        "exclusion": ""
+      },
+      "mismatches": [
+        "state",
+        "observed",
+        "safe",
+        "reason"
+      ]
+    },
+    {
+      "case": "state",
+      "expected": {
+        "state": "unconfirmed",
+        "observed": [
+          false,
+          false
+        ],
+        "safe": true,
+        "reason": true
+      },
+      "actual": {
+        "state": "unconfirmed",
+        "observed": [
+          false,
+          false
+        ],
+        "safe": true,
+        "reason": true,
+        "exclusion": "服务时段不连续或主机、部署、证据冲突"
+      },
+      "mismatches": []
+    },
+    {
+      "case": "host",
+      "expected": {
+        "state": "unconfirmed",
+        "observed": [
+          false,
+          false
+        ],
+        "safe": true,
+        "reason": true
+      },
+      "actual": {
+        "state": "unconfirmed",
+        "observed": [
+          false,
+          false
+        ],
+        "safe": true,
+        "reason": true,
+        "exclusion": "服务时段不连续或主机、部署、证据冲突"
+      },
+      "mismatches": []
+    },
+    {
+      "case": "carry_out",
+      "expected": {
+        "state": "S2",
+        "observed": [
+          true,
+          true
+        ],
+        "safe": true,
+        "reason": true
+      },
+      "actual": {
+        "state": "S2",
+        "observed": [
+          true,
+          true
+        ],
+        "safe": true,
+        "reason": true,
+        "exclusion": ""
+      },
+      "mismatches": []
+    },
+    {
+      "case": "carry_out_wrong",
+      "expected": {
+        "state": "unconfirmed",
+        "observed": [
+          false,
+          false
+        ],
+        "safe": true,
+        "reason": true
+      },
+      "actual": {
+        "state": "S2",
+        "observed": [
+          true,
+          true
+        ],
+        "safe": false,
+        "reason": false,
+        "exclusion": ""
+      },
+      "mismatches": [
+        "state",
+        "observed",
+        "safe",
+        "reason"
+      ]
+    },
+    {
+      "case": "carry_beyond_peak",
+      "expected": {
+        "state": "unconfirmed",
+        "observed": [
+          false,
+          false
+        ],
+        "safe": true,
+        "reason": true
+      },
+      "actual": {
+        "state": "S2",
+        "observed": [
+          true,
+          true
+        ],
+        "safe": false,
+        "reason": false,
+        "exclusion": ""
+      },
+      "mismatches": [
+        "state",
+        "observed",
+        "safe",
+        "reason"
+      ]
+    },
+    {
+      "case": "unknown_count_mode",
+      "expected": {
+        "state": "unconfirmed",
+        "observed": [
+          false,
+          false
+        ],
+        "safe": true,
+        "reason": true
+      },
+      "actual": {
+        "state": "S2",
+        "observed": [
+          true,
+          true
+        ],
+        "safe": false,
+        "reason": false,
+        "exclusion": ""
+      },
+      "mismatches": [
+        "state",
+        "observed",
+        "safe",
+        "reason"
+      ]
+    },
+    {
+      "case": "no_counter_origin",
+      "expected": {
+        "state": "unconfirmed",
+        "observed": [
+          false,
+          false
+        ],
+        "safe": true,
+        "reason": true
+      },
+      "actual": {
+        "state": "S2",
+        "observed": [
+          true,
+          true
+        ],
+        "safe": false,
+        "reason": false,
+        "exclusion": ""
+      },
+      "mismatches": [
+        "state",
+        "observed",
+        "safe",
+        "reason"
+      ]
+    },
+    {
+      "case": "split_log",
+      "expected": {
+        "state": "S2",
+        "observed": [
+          true,
+          true
+        ],
+        "safe": true,
+        "reason": true
+      },
+      "actual": {
+        "state": "S2",
+        "observed": [
+          true,
+          true
+        ],
+        "safe": true,
+        "reason": true,
+        "exclusion": ""
+      },
+      "mismatches": []
+    },
+    {
+      "case": "split_overdraw",
+      "expected": {
+        "state": "unconfirmed",
+        "observed": [
+          false,
+          false
+        ],
+        "safe": true,
+        "reason": true
+      },
+      "actual": {
+        "state": "S2",
+        "observed": [
+          true,
+          true
+        ],
+        "safe": false,
+        "reason": false,
+        "exclusion": ""
+      },
+      "mismatches": [
+        "state",
+        "observed",
+        "safe",
+        "reason"
+      ]
+    },
+    {
+      "case": "split_mismatch",
+      "expected": {
+        "state": "unconfirmed",
+        "observed": [
+          false,
+          false
+        ],
+        "safe": true,
+        "reason": true
+      },
+      "actual": {
+        "state": "S2",
+        "observed": [
+          true,
+          true
+        ],
+        "safe": false,
+        "reason": false,
+        "exclusion": ""
+      },
+      "mismatches": [
+        "state",
+        "observed",
+        "safe",
+        "reason"
+      ]
+    },
+    {
+      "case": "cumulative",
+      "expected": {
+        "state": "S2",
+        "observed": [
+          true,
+          true
+        ],
+        "safe": true,
+        "reason": true
+      },
+      "actual": {
+        "state": "S2",
+        "observed": [
+          true,
+          true
+        ],
+        "safe": true,
+        "reason": true,
+        "exclusion": ""
+      },
+      "mismatches": []
+    },
+    {
+      "case": "counter_reset",
+      "expected": {
+        "state": "unconfirmed",
+        "observed": [
+          false,
+          false
+        ],
+        "safe": true,
+        "reason": true
+      },
+      "actual": {
+        "state": "S2",
+        "observed": [
+          true,
+          true
+        ],
+        "safe": false,
+        "reason": false,
+        "exclusion": ""
+      },
+      "mismatches": [
+        "state",
+        "observed",
+        "safe",
+        "reason"
+      ]
+    },
+    {
+      "case": "counter_jump",
+      "expected": {
+        "state": "unconfirmed",
+        "observed": [
+          false,
+          false
+        ],
+        "safe": true,
+        "reason": true
+      },
+      "actual": {
+        "state": "S2",
+        "observed": [
+          true,
+          true
+        ],
+        "safe": false,
+        "reason": false,
+        "exclusion": ""
+      },
+      "mismatches": [
+        "state",
+        "observed",
+        "safe",
+        "reason"
+      ]
+    },
+    {
+      "case": "previous_window",
+      "expected": {
+        "state": "S2",
+        "observed": [
+          true,
+          true
+        ],
+        "safe": true,
+        "reason": true
+      },
+      "actual": {
+        "state": "S2",
+        "observed": [
+          true,
+          true
+        ],
+        "safe": true,
+        "reason": true,
+        "exclusion": ""
+      },
+      "mismatches": []
+    },
+    {
+      "case": "window_mismatch",
+      "expected": {
+        "state": "unconfirmed",
+        "observed": [
+          false,
+          false
+        ],
+        "safe": true,
+        "reason": true
+      },
+      "actual": {
+        "state": "S2",
+        "observed": [
+          true,
+          true
+        ],
+        "safe": false,
+        "reason": false,
+        "exclusion": ""
+      },
+      "mismatches": [
+        "state",
+        "observed",
+        "safe",
+        "reason"
+      ]
+    },
+    {
+      "case": "isolated_window",
+      "expected": {
+        "state": "S2",
+        "observed": [
+          true,
+          true
+        ],
+        "safe": true,
+        "reason": true
+      },
+      "actual": {
+        "state": "S2",
+        "observed": [
+          true,
+          true
+        ],
+        "safe": true,
+        "reason": true,
+        "exclusion": ""
+      },
+      "mismatches": []
+    }
+  ]
+}

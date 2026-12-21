@@ -59,6 +59,117 @@ def conditions(q):
         if states==['S2','S2'] and q[fields[-1]]==q[fields[-2]]:raise ValueError('同档')
     return fields
 
+def audit_endpoint(w,state,need_c,batch):
+    """Canonical N/G[/C] are averages on ONE named support. Never mix supports."""
+    def require(ok,k):
+        if not ok:raise ValueError('端点状态或计量冲突 '+k)
+    require(known(w.get('raw_locator')),'raw_locator')
+    require(known(w.get('parent_id')),'parent_id')
+    require(w.get('background_clean') is True,'background_clean')
+    for k in ('engine_loaded','resident','warmed','ready'):
+        require(w.get(k) is (state!='S0'),k)
+    require(type(w.get('queue_empty')) is bool,'queue_empty')
+    for k in ('waiting','in_flight','decoding','arrivals','completed'):
+        require(integer(w.get(k)) and (state=='S2' or w[k]==0),k)
+    require(w['queue_empty']==(w['waiting']==0),'queue_empty')
+    for k in ('stable','events_complete'):require(w.get(k) is True,k)
+    require(type(w.get('overlaps_call')) is bool and (state=='S2' or not w['overlaps_call']),'overlaps_call')
+    if state=='S2':
+        require(w['arrivals']>0,'arrivals')
+        require(w['completed']>0,'completed')
+    for k,alias in [('warm','warmed'),('queued','waiting'),('inflight','in_flight'),
+                    ('request_count','arrivals'),('completion_count','completed')]:
+        if k in w:require(type(w[k]) is type(w[alias]) and w[k]==w[alias],k)
+    if 'plan_req_s' in w:
+        require(number(w['plan_req_s']) and w['plan_req_s']==(w.get('level') if state=='S2' and not batch else 0),'plan_req_s')
+    for k in ('accepted_req_s','completed_tok_s'):
+        if k in w:require(nonneg(w[k]) and (w[k]>0)==(state=='S2'),k)
+    for k in ('overload','background_task'):
+        if k in w:require(w[k] is False,k)
+    seconds=w['end']-w['start']
+    require(number(w.get('duration_s')) and w['duration_s']>0 and abs(w['duration_s']-seconds)<=1e-6,'duration_s')
+    for mask,component in [('NG','B')]+([('NGC','R')] if need_c else []):
+        mk='mask_'+mask;vk='valid_'+mask+'_s';ck='coverage_'+mask;ek='eligible_'+component
+        require(w.get(mk)==w['mask_N'],mk)
+        valid=w.get(vk);coverage=w.get(ck)
+        require(number(valid) and 0<valid<=seconds and valid>=.95*seconds,vk)
+        require(number(coverage) and .95<=coverage<=1 and abs(coverage-valid/seconds)<=1e-6,ck)
+        require(w.get(ek) is True,ek)
+        for k in ('pass95_'+mask,'pass_'+mask,'candidate_'+component):
+            if k in w:require(w[k] is True,k)
+        k='negative_'+mask
+        if k in w:require(w[k] is False,k)
+        k='negative_s_'+mask
+        if k in w:require(number(w[k]) and w[k]==0,k)
+    if need_c:
+        require(abs(w['valid_NG_s']-w['valid_NGC_s'])<=1e-6,'valid_NGC_s 同掩码')
+    if 'valid_s' in w:
+        require(number(w['valid_s']) and abs(w['valid_s']-w['valid_NG_s'])<=1e-6,'valid_s')
+    if 'coverage' in w:
+        require(number(w['coverage']) and .95<=w['coverage']<=1 and abs(w['coverage']-w['coverage_NG'])<=1e-6,'coverage')
+    if 'passed95' in w:require(w['passed95'] is True,'passed95')
+
+def agrees(item,k,value):
+    if k in item and (not number(item[k]) or abs(item[k]-value)>1e-6):
+        raise ValueError('功率不闭合 '+k)
+
+def end_power(w,need_c,component):
+    n=w['N_W'];g=w['G_W'];b=n-g
+    if b<0:raise ValueError('负差 B_W')
+    for k,v in [('B_W',b),('N_NG_W',n),('G_NG_W',g),('B_NG_W',b)]:
+        agrees(w,k,v)
+    # A direct B needs no C. A redundant R, however, must close on this very mask.
+    if need_c or w.get('R_W') is not None or w.get('R_NGC_W') is not None:
+        if w.get('mask_C')!=w['mask_N'] or w.get('mask_NGC')!=w['mask_N'] or not nonneg(w.get('C_W')) or w['C_W']>b:
+            raise ValueError('C_W 或 mask_C 与差额不符')
+        c=w['C_W'];residual=b-c
+        for k,v in [('R_W',residual),('N_NGC_W',n),('G_NGC_W',g),('C_NGC_W',c),
+                    ('B_NGC_W',b),('R_NGC_W',residual),('closure_W',0)]:
+            agrees(w,k,v)
+        if component=='R':return residual
+        if need_c:
+            if not nonneg(w.get('R_W')):raise ValueError('分项缺 R_W')
+            return c+w['R_W']
+    return b
+
+def summary_checks(items,obs,ends,value,need_c):
+    # Unqualified endpoint fields are only unambiguous for an absolute question.
+    # Changes use from_*/to_* for endpoint evidence, value_W for the signed delta.
+    summaries={}
+    for end in ends:
+        w=obs[end];b=w['N_W']-w['G_W']
+        values=dict(N_W=w['N_W'],G_W=w['G_W'],B_W=b,N_NG_W=w['N_W'],G_NG_W=w['G_W'],B_NG_W=b)
+        if need_c:
+            c=w['C_W']
+            values.update(C_W=c,R_W=b-c,N_NGC_W=w['N_W'],G_NGC_W=w['G_W'],B_NGC_W=b,
+                          C_NGC_W=c,R_NGC_W=b-c,closure_W=0)
+        status='state ready queue_empty in_flight waiting decoding arrivals completed warmed resident engine_loaded background_clean eligible_B valid_NG_s coverage_NG mask_NG duration_s raw_locator stable events_complete overlaps_call'.split()
+        if need_c:status+='eligible_R valid_NGC_s coverage_NGC mask_NGC'.split()
+        refs={k:w[k] for k in status}
+        refs.update(host_id=w['host_id'],deployment=w.get('deployment_id'),deployment_id=w.get('deployment_id'),
+                    rate=w.get('level'),coverage=w['coverage_NG'],passed95=True,queued=w['waiting'],
+                    inflight=w['in_flight'],warm=w['warmed'],request_count=w['arrivals'],completion_count=w['completed'])
+        summaries[end]=(values,refs)
+    for item in items:
+        agrees(item,'value_W',value)
+        for end,(values,refs) in summaries.items():
+            for prefix in ([end+'_',''] if len(ends)==1 else [end+'_']):
+                for k,v in values.items():agrees(item,prefix+k,v)
+                for k,v in refs.items():
+                    key=prefix+k
+                    if key not in item:continue
+                    a=item[key]
+                    if a!=v or type(a)!=type(v) and not (number(a) and number(v)):
+                        raise ValueError('冗余端点证据冲突 '+key)
+        if len(ends)==2:
+            for k in 'NGB'+('CR' if need_c else ''):
+                delta=summaries['to'][0][k+'_W']-summaries['from'][0][k+'_W']
+                agrees(item,'delta'+k+'_W',delta)
+                if k in 'BR':agrees(item,'cut'+k+'_W',-delta)
+            for k in sorted(set(status+list(values)+['passed95']).intersection(item)):
+                if any(item[k]!=v.get(k,refs.get(k)) for v,refs in summaries.values()):
+                    raise ValueError('双端证据未区分起末 '+k)
+
 def match(q,r,scope,reg):
     planning=scope=='planning'
     if not valid_config(r) or r.get('provenance')!='derived' or r.get('verified_NG') is not True:raise ValueError('非核实差额')
@@ -79,11 +190,14 @@ def match(q,r,scope,reg):
     # Any redundant identity carried by an observation or validation record is binding.
     context=set(BASE+DEP+LINK+OPT+TIME+LOAD+['target_id','component','route','from_state','to_state','from_req_s','to_req_s','batch','from_batch','to_batch','transfer_basis','record_id','verified_NG','verified_C','provenance'])
     def crosscheck(item,endpoint=False):
-        for k in context.intersection(item):
+        mode='P' if planning else 'K'
+        for k in ('mode','use_mode','usage_mode'):
+            if k in item and item[k]!=mode:raise ValueError('信息模式冲突 '+k)
+        for k in sorted(context.intersection(item)):
             if endpoint and k in DEP+LOAD and item.get('state')=='S0':continue
             if item[k]!=r.get(k) or type(item[k])!=type(r.get(k)) and not (number(item[k]) and number(r.get(k))):raise ValueError('冗余证据字段冲突 '+k)
         if item.get('scope',scope)!=scope:raise ValueError('审查范围冲突')
-    crosscheck(obs);crosscheck(proof)
+    for item in (r,src,obs,proof):crosscheck(item)
     if r.get('proof_hash')!=fingerprint([src,obs,proof]):raise ValueError('底表变更未复签')
     if not known(src.get('locator')) or any(src.get(k)!=r[k] for k in LINK[:3]):raise ValueError('来源或版本不匹配')
     if any(obs.get(k)!=r.get(k) for k in set(fields+LINK+OPT+['to_state','from_state'])-set(TIME[1:])):raise ValueError('证据映射不符')
@@ -113,18 +227,14 @@ def match(q,r,scope,reg):
         if state!='S0' and w.get('deployment_id')!=r['deployment_id']:raise ValueError('跨部署')
         if state=='S2' and (not number(w.get('level')) or w['level']!=q.get(end+'_req_s',q.get(end+'_batch',q.get('batch')))):raise ValueError('档位')
         if not known(w['mask_N']) or w['mask_G']!=w['mask_N'] or not all(nonneg(w.get(k)) for k in ['N_W','G_W']) or w['installed_measured']!=q['installed_gpus'] or w['all_feeds'] is not True:raise ValueError('NG 掩码或覆盖不足')
-        b=w['N_W']-w['G_W']
-        if b<0:raise ValueError('负差')
-        if need_c:
-            if w['mask_C']!=w['mask_N'] or w['packages']!=q['sockets'] or not nonneg(w.get('C_W')) or w['C_W']>b:raise ValueError('C 覆盖不足')
-            residual=b-w['C_W']
-            if q['component']=='R':b=residual
-            else:
-                if not nonneg(w.get('R_W')) or abs(w['R_W']-residual)>1e-6:raise ValueError('C+R 闭合失败')
-                b=w['C_W']+w['R_W']
-        vals.append(b)
+        audit_endpoint(w,state,need_c,r.get('service_mode')=='offline_batch')
+        if need_c and w['packages']!=q['sockets']:raise ValueError('C 覆盖不足 packages')
+        v=end_power(w,need_c,q['component'])
+        agrees(w,'value_W',v)
+        vals.append(v)
     value=vals[-1] if len(vals)==1 else vals[-1]-vals[0]
-    if not number(r.get('value_W')) or abs(r['value_W']-value)>1e-6:raise ValueError('值与有效端点不符')
+    if not number(r.get('value_W')):raise ValueError('缺少 value_W')
+    summary_checks((r,obs,proof),obs,ends,value,need_c)
 
 def grants(records,events,request,scope='planning',registry=None,reasons=None):
     """The caller must also require one match per route."""
@@ -148,7 +258,19 @@ def grants(records,events,request,scope='planning',registry=None,reasons=None):
             notes.append(str(exc))
     return matches
 
+def route_choices(hits,notes):
+    choices={}
+    for route in ('direct','split','residual'):
+        sub=[r for r in hits if r['route']==route]
+        if len(sub)==1:choices[route]=sub[0]
+        if len(sub)>1:notes.append('多个有效候选 '+route)
+    return choices
+
 def coverage(target_ids,records,events,requests,scope='planning',registry=None):
     targets=set(target_ids)
-    covered={q['target_id'] for q in requests if q['target_id'] in targets and len(grants(records,events,q,scope,registry))==1}
+    covered=set()
+    for q in requests:
+        if q['target_id'] not in targets:continue
+        choices=route_choices(grants(records,events,q,scope,registry),[])
+        if choices and (not q.get('route') or q['route'] in choices):covered.add(q['target_id'])
     return dict(denominator=len(targets),covered=len(covered),rejected=len(targets-covered))

@@ -16,7 +16,7 @@ validity_mask,时间掩码,text,未知、不适用或无授权；不得补零,�
 boundary,计量边界,text,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
 count_unit,计数单位,text,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
 installed_gpus,实装卡数,text,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
-active_gpus,参与卡数,text,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
+active_gpus,实际参与卡数，需求按补录后请求回连,text,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
 cpu_scope,封装范围,text,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
 dram_scope,内存归属,text,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
 statistic,统计量,text,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
@@ -27,7 +27,7 @@ component,分项,text,未知、不适用或无授权；不得补零,与相同rec
 unit,单位,text,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
 measured_W,独立原报W,numeric,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
 derived_W,推导或代理W,numeric,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
-predicted_W,预测W,numeric,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
+predicted_W,选中路线的唯一正式预测，禁止与 direct_W、split_W、residual_W 相加,numeric,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
 scenario_W,情景W,numeric,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
 lower_W,下界W,numeric,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
 upper_W,上界W,numeric,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
@@ -53,7 +53,7 @@ next_measurement,补测顺序,text,未知、不适用或无授权；不得补零
 start_utc,UTC起点,text,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
 end_utc,UTC右开端,text,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
 duration_s,名义时长或原报总秒,numeric,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
-plan_req_s,计划率或起末档,text,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
+plan_req_s,在线计划请求率 req/s 或起→末计划档，按补录后请求回连,text,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
 model,模型,text,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
 from_rate,起始率,text,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
 to_rate,终点率,text,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
@@ -83,10 +83,10 @@ formal_split,正式分项 C+R,bool,未知、不适用或无授权；不得补零
 formal_residual,正式 R,bool,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
 diagnostic_W,端点回查值，仅 X，勿与源行相加,numeric,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
 conditional_W,仅比例情景,numeric,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
-route,选用路线,text,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
-direct_W,直接 B值，与预测列互斥,numeric,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
-split_W,分项 C+R值，与预测列互斥,numeric,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
-residual_W,剩余项 R值，与预测列互斥,numeric,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
+route,唯一选中路线，其他候选只供核对,text,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
+direct_W,直接 B候选明细，禁止与预测列或其他路线相加,numeric,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
+split_W,分项 C+R候选明细，禁止与预测列或其他路线相加,numeric,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
+residual_W,剩余项 R候选明细，禁止与预测列或其他路线相加,numeric,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
 direct_key,直接 B批准键,text,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
 split_key,分项 C+R批准键,text,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
 residual_key,剩余项 R批准键,text,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加

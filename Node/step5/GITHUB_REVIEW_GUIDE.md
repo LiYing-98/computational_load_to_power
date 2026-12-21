@@ -1,4 +1,8 @@
-# Node_step5　5.1 本地修订审查
+# Node_step5　5.2 本地程序审查
+
+当前审查从[修订报告](revision/patch52/report.md)、[逐项矩阵](revision/patch52/acceptance_52.csv)、[运行记录](revision/patch52/commands.md)和[冻结比对](revision/patch52/frozen_diff.csv)开始。外部检查的[修正前](revision/patch52/before_52.json)和[修正后](revision/patch52/after_52.json)均为独立临时副本。科研数据与原审批登记不变。以下为 5.1 研究资料导读。
+
+## 5.1 研究回查
 
 优先看[专项报告](revision/report.md)、[逐项验收](revision/acceptance_matrix.csv)、[差异](revision/changes.csv)。[双卡标定](revision/blackwell/calibration.csv)、[路线敏感性](revision/orfeo/routes/summary.csv)和[舍入假设](revision/orfeo/rounding/differences.csv)是本轮新增的分析入口。主指标按机等权。正午先分隔原始支撑后用 split 版。不得把合成审批及端点回降当成实测事件。
 
