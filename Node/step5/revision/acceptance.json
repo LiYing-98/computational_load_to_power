@@ -1,0 +1,663 @@
+{
+  "version": "5.1",
+  "baseline": "344c8104643bf93fe443bdf3137b8827fc6fd7c7",
+  "inputs": {
+    "at": "2026-12-21T08:03:40+08:00",
+    "branch": "codex/mlenergy-phase6-step8",
+    "head": "fff442288570957431b7394fbb74d5a543d927fd",
+    "git_status_sha256": "233f7a81ac26b7f2dcceb39524445fbf3d11a4792878347af4e871ee7027a447",
+    "status_lines": 12833,
+    "stage": "?? ./",
+    "git_legacy": "344c8104643bf93fe443bdf3137b8827fc6fd7c7",
+    "manifest_sha": "39590463a133bef7a560d748da1379c7c359ab5b0cf9653082168ff60b5d433d",
+    "checked": 356,
+    "shared": 351,
+    "publication_only": [
+      ".gitattributes",
+      "GITHUB_REVIEW_GUIDE.md",
+      "NOTICE.md",
+      "analysis_drift.csv",
+      "analysis_evidence.csv"
+    ],
+    "nonmanifest": [
+      "reproducibility/public_manifest.csv",
+      "test.txt"
+    ],
+    "kit_zip_sha": "d91f9ebb07cec43c8df9306bd914bb65a4dcc798cc8b4bf6f979c795ceed98f5",
+    "kit_files": [
+      {
+        "path": "Codex_Node_step5_专项修订与补充复算任务书.md",
+        "bytes": "29184",
+        "sha256": "d45dfdad38d9e7de4d674495180152e5933502c89b8a40caa70ea41d4de72e25"
+      },
+      {
+        "path": "README.md",
+        "bytes": "2646",
+        "sha256": "9e4be163306a2b684ab2dc2c3406b0c000b85c0b6ecb94a18d228aa934c6278e"
+      },
+      {
+        "path": "acceptance_matrix.csv",
+        "bytes": "4080",
+        "sha256": "74b336c37ff0879ba62af6296fe4c08bbf1be25d5aa18d20e18c3f64ec7052ac"
+      },
+      {
+        "path": "baseline/legacy_cases.json",
+        "bytes": "20532",
+        "sha256": "ba54508b0f1d7f58b7f76bd88288393cdc0c95b02041cfcf9d2202981b3bd474"
+      },
+      {
+        "path": "baseline/recalculation.json",
+        "bytes": "21727",
+        "sha256": "0d3820cd452654f1fbd5b05278ba4efaddfc812ef74dd038d9e7750b6eab3f42"
+      },
+      {
+        "path": "baseline/table_checks.json",
+        "bytes": "1854",
+        "sha256": "1d86fcde5861c18683d990456b5a021f5b4dda8acc78e25260eb03d1567b2839"
+      },
+      {
+        "path": "probe_legacy.py",
+        "bytes": "18109",
+        "sha256": "6c51094dccba37d38e738906ee51edf7130aef20dd7c3032b62e884ef608742e"
+      },
+      {
+        "path": "recalc.py",
+        "bytes": "18025",
+        "sha256": "c41a856bf3ac544dcbfed1271b6efd87f62442026dcca53361df59ab0bc457fe"
+      },
+      {
+        "path": "verify_step5.py",
+        "bytes": "11202",
+        "sha256": "6701118d97ea7e922887e0a3564774774659631085ba24bac6b1291c3cd947db"
+      }
+    ],
+    "frozen_baseline": "71f322c5cd76d54463ff64a4611427c0187e097e119076d6310b5e91bb33299b",
+    "registry": "2e88167670aeff0f7df4a429f841d06c2b111254ad29789c6641e6b4e2f0f879"
+  },
+  "checks": [
+    {
+      "id": "A1-01",
+      "task": "A1",
+      "result": "8 相邻和 12 非相邻，B 与 R 双向逐项一致",
+      "level": "逐端点",
+      "status": "通过",
+      "source": "tests/revised/table_checks.json",
+      "source_sha256": "e678dbb6098a78bb608d2dc87ff1953b2414e2b3eefe16dc5835016d4dd0d7ac",
+      "command": "python -B -X utf8 src/blackwell5.py",
+      "exit_code": 0,
+      "table_rows": null,
+      "not_run_reason": null,
+      "allows_formal_transfer": false
+    },
+    {
+      "id": "A1-02",
+      "task": "A1",
+      "result": "20 绝对、160 有向、9 负控；回降 +31 与 −18 W",
+      "level": "原报查询",
+      "status": "通过",
+      "source": "tests/bidirectional.csv",
+      "source_sha256": "0b7f300970c1fc54f5cfab1ec8fd3fdafd5ecd3addfead4bc8b7d0eddf25073b",
+      "command": "python -B -X utf8 -m unittest discover -s tests -p test_admission5.py -v",
+      "exit_code": 0,
+      "table_rows": 189,
+      "not_run_reason": null,
+      "allows_formal_transfer": false
+    },
+    {
+      "id": "A1-03",
+      "task": "A1",
+      "result": "100/1000 台 0.000775/0.00775 MWh，五分量逐项重算",
+      "level": "条件情景",
+      "status": "通过",
+      "source": "../results/scale.csv",
+      "source_sha256": "715648db0f54f018a27586b2609ee52e451811383d324b50a97a13e5d2fc46d0",
+      "command": "python -B -X utf8 src/bridge5.py",
+      "exit_code": 0,
+      "table_rows": 283,
+      "not_run_reason": null,
+      "allows_formal_transfer": false
+    },
+    {
+      "id": "A2-01",
+      "task": "A2",
+      "result": "16 条瓦数式，OR01 的 B 为 1703.01312 W",
+      "level": "原文与两种单位",
+      "status": "通过",
+      "source": "orfeo/rounding/inputs.csv",
+      "source_sha256": "5b59df7b31f80d3ad003c91f8935ae71a6b9c06da810c65892046435bb4cb6cd",
+      "command": "python -B -X utf8 src/bridge5.py",
+      "exit_code": 0,
+      "table_rows": 8,
+      "not_run_reason": null,
+      "allows_formal_transfer": false
+    },
+    {
+      "id": "A2-02",
+      "task": "A2",
+      "result": "F10 的 700 W 限模型；S02 的 12 个回查键一致，错配拒绝",
+      "level": "逐行追溯",
+      "status": "通过",
+      "source": "../results/step6_interface.csv",
+      "source_sha256": "9317bf013c3dbd60b4219bbd1d8bceca98018367b7e57041b2ed9fa87cae730f",
+      "command": "python -B -X utf8 src/bridge5.py",
+      "exit_code": 0,
+      "table_rows": 18329,
+      "not_run_reason": null,
+      "allows_formal_transfer": false
+    },
+    {
+      "id": "B1-01",
+      "task": "B1",
+      "result": "P、K 均 0→1→0；同内容去重，同版冲突拒绝",
+      "level": "隔离合成四入口",
+      "status": "通过",
+      "source": "tests/approval.csv",
+      "source_sha256": "ce15f4688beb164034f72786949d2d877e3a96c6fa7db894e2ce11560ed53f3f",
+      "command": "python -B -X utf8 -m unittest discover -s tests -p test_admission5.py -v",
+      "exit_code": 0,
+      "table_rows": 262,
+      "not_run_reason": null,
+      "allows_formal_transfer": false
+    },
+    {
+      "id": "B1-02",
+      "task": "B1",
+      "result": "板型、电源、单位各单独重签仍被拒绝",
+      "level": "隔离合成四入口",
+      "status": "通过",
+      "source": "tests/approval.csv",
+      "source_sha256": "ce15f4688beb164034f72786949d2d877e3a96c6fa7db894e2ce11560ed53f3f",
+      "command": "python -B -X utf8 -m unittest discover -s tests -p test_admission5.py -v",
+      "exit_code": 0,
+      "table_rows": 262,
+      "not_run_reason": null,
+      "allows_formal_transfer": false
+    },
+    {
+      "id": "B1-03",
+      "task": "B1",
+      "result": "同机时间合格通过，反序、共享父窗或读数及跨机均拒绝",
+      "level": "隔离合成四入口",
+      "status": "通过",
+      "source": "tests/approval.csv",
+      "source_sha256": "ce15f4688beb164034f72786949d2d877e3a96c6fa7db894e2ce11560ed53f3f",
+      "command": "python -B -X utf8 -m unittest discover -s tests -p test_admission5.py -v",
+      "exit_code": 0,
+      "table_rows": 262,
+      "not_run_reason": null,
+      "allows_formal_transfer": false
+    },
+    {
+      "id": "B1-04",
+      "task": "B1",
+      "result": "未允许时不返回扩台总量；显式千台 324.12 MWh 仅情景",
+      "level": "隔离合成四入口",
+      "status": "通过",
+      "source": "tests/approval.csv",
+      "source_sha256": "ce15f4688beb164034f72786949d2d877e3a96c6fa7db894e2ce11560ed53f3f",
+      "command": "python -B -X utf8 -m unittest discover -s tests -p test_admission5.py -v",
+      "exit_code": 0,
+      "table_rows": 262,
+      "not_run_reason": null,
+      "allows_formal_transfer": false
+    },
+    {
+      "id": "B1-05",
+      "task": "B1",
+      "result": "直接、分项、双路均分列，缺 C 保留合格 B，缺端拒绝",
+      "level": "隔离合成四入口",
+      "status": "通过",
+      "source": "tests/approval.csv",
+      "source_sha256": "ce15f4688beb164034f72786949d2d877e3a96c6fa7db894e2ce11560ed53f3f",
+      "command": "python -B -X utf8 -m unittest discover -s tests -p test_admission5.py -v",
+      "exit_code": 0,
+      "table_rows": 262,
+      "not_run_reason": null,
+      "allows_formal_transfer": false
+    },
+    {
+      "id": "B1-06",
+      "task": "B1",
+      "result": "拒绝版本、目标、负荷及来源错配；4944 条适用原题跨入口一致",
+      "level": "隔离合成及全分母",
+      "status": "通过",
+      "source": "tests/entry_consistency.csv",
+      "source_sha256": "7ced4c0f9337458814681e49ec64fb74a1423d148412d691e760d31295578dbf",
+      "command": "python -B -X utf8 -m unittest discover -s tests -p test_admission5.py -v",
+      "exit_code": 0,
+      "table_rows": 4944,
+      "not_run_reason": null,
+      "allows_formal_transfer": false
+    },
+    {
+      "id": "B2-01",
+      "task": "B2",
+      "result": "0.8 得 760/830 W，2 得 1360/1430 W",
+      "level": "合成算术",
+      "status": "通过",
+      "source": "tests/account/gpu.csv",
+      "source_sha256": "29d0d405c4cbad2dbb29be8979212527b9787a5e613118bfaa8777955be15e9c",
+      "command": "python -B -X utf8 -m unittest discover -s tests -p test_account5r.py -v",
+      "exit_code": 0,
+      "table_rows": 85,
+      "not_run_reason": null,
+      "allows_formal_transfer": false
+    },
+    {
+      "id": "B2-02",
+      "task": "B2",
+      "result": "漏卡、负值、重复、跨机、错误类型及缺锚均拒绝",
+      "level": "合成拒用",
+      "status": "通过",
+      "source": "tests/account/gpu.csv",
+      "source_sha256": "29d0d405c4cbad2dbb29be8979212527b9787a5e613118bfaa8777955be15e9c",
+      "command": "python -B -X utf8 -m unittest discover -s tests -p test_account5r.py -v",
+      "exit_code": 0,
+      "table_rows": 85,
+      "not_run_reason": null,
+      "allows_formal_transfer": false
+    },
+    {
+      "id": "B2-03",
+      "task": "B2",
+      "result": "AC/DC 冲突、重复基载、数量冲突拒绝，允许按物理机核算",
+      "level": "合成及规模表",
+      "status": "通过",
+      "source": "tests/account/scaling.csv",
+      "source_sha256": "0824e7652cd202b118b60b6c8a67e59ba911ffbe38b79bec85b5fff6deff9f77",
+      "command": "python -B -X utf8 -m unittest discover -s tests -p test_account5r.py -v",
+      "exit_code": 0,
+      "table_rows": 22,
+      "not_run_reason": null,
+      "allows_formal_transfer": false
+    },
+    {
+      "id": "B3-01",
+      "task": "B3",
+      "result": "20 W，0.27777778 Wh，未获保证资格",
+      "level": "离线合成",
+      "status": "通过",
+      "source": "tests/account/actions.csv",
+      "source_sha256": "09e3a80594535bfd1d82a3f749afed0defe88711ffd220fccc31b57bf2a2d9cd",
+      "command": "python -B -X utf8 -m unittest discover -s tests -p test_account5r.py -v",
+      "exit_code": 0,
+      "table_rows": 66,
+      "not_run_reason": null,
+      "allows_formal_transfer": false
+    },
+    {
+      "id": "B3-02",
+      "task": "B3",
+      "result": "错阶段、跨运行、错部署、缺里程碑和时间冲突均无伪事件",
+      "level": "离线合成",
+      "status": "通过",
+      "source": "tests/account/actions.csv",
+      "source_sha256": "09e3a80594535bfd1d82a3f749afed0defe88711ffd220fccc31b57bf2a2d9cd",
+      "command": "python -B -X utf8 -m unittest discover -s tests -p test_account5r.py -v",
+      "exit_code": 0,
+      "table_rows": 66,
+      "not_run_reason": null,
+      "allows_formal_transfer": false
+    },
+    {
+      "id": "B3-03",
+      "task": "B3",
+      "result": "缺封装保留 B；端点差不升级为事件",
+      "level": "离线合成",
+      "status": "通过",
+      "source": "tests/account/actions.csv",
+      "source_sha256": "09e3a80594535bfd1d82a3f749afed0defe88711ffd220fccc31b57bf2a2d9cd",
+      "command": "python -B -X utf8 -m unittest discover -s tests -p test_account5r.py -v",
+      "exit_code": 0,
+      "table_rows": 66,
+      "not_run_reason": null,
+      "allows_formal_transfer": false
+    },
+    {
+      "id": "C1-01",
+      "task": "C1",
+      "result": "20 个标定组合、160 条预测，原报和随包基准一致",
+      "level": "论文 X",
+      "status": "通过",
+      "source": "blackwell/calibration_errors.csv",
+      "source_sha256": "1d824563ffe1eeb125c7ff8bfd5b10ef5083fb1070d7a020ecaa597aa2267b9c",
+      "command": "python -B -X utf8 src/papers5r.py",
+      "exit_code": 0,
+      "table_rows": 160,
+      "not_run_reason": null,
+      "allows_formal_transfer": false
+    },
+    {
+      "id": "C1-02",
+      "task": "C1",
+      "result": "Qwen 与 gpt-oss 的 B 分别 14.5、31.5 W",
+      "level": "已见档范围",
+      "status": "通过",
+      "source": "blackwell/bounds.csv",
+      "source_sha256": "23187e4fa9b0469ad6b40b1cde9e89457a7f5c6a0fee96ce72072b05dd422ad6",
+      "command": "python -B -X utf8 src/papers5r.py",
+      "exit_code": 0,
+      "table_rows": 8,
+      "not_run_reason": null,
+      "allows_formal_transfer": false
+    },
+    {
+      "id": "C1-03",
+      "task": "C1",
+      "result": "10 个运行点、8 个唯一相邻对，各 10 个模型，180 条独立复拟",
+      "level": "同机 X",
+      "status": "通过",
+      "source": "blackwell/folds.csv",
+      "source_sha256": "3ce549378a78f4d1fe9c2c214cedc5741f23d33baef9968042e5d18f4b30d4a8",
+      "command": "python -B -X utf8 src/papers5r.py",
+      "exit_code": 0,
+      "table_rows": 180,
+      "not_run_reason": null,
+      "allows_formal_transfer": false
+    },
+    {
+      "id": "C2a-01",
+      "task": "C2a",
+      "result": "Sum 完整、55 秒、全缺及偏差均不改变主窗",
+      "level": "合成时序",
+      "status": "通过",
+      "source": "orfeo/mask/synthetic.csv",
+      "source_sha256": "4c15060299d20159000cb28733b25d3ac70d57d5769c756cc2dc05ff1d9ba9c1",
+      "command": "python -B -X utf8 -m unittest discover -s tests -p test_mask5.py -v",
+      "exit_code": 0,
+      "table_rows": 16,
+      "not_run_reason": null,
+      "allows_formal_transfer": false
+    },
+    {
+      "id": "C2a-02",
+      "task": "C2a",
+      "result": "C1 缺末 5 秒，NG 60 s、NGC 55 s，R 未过 95%",
+      "level": "合成时序",
+      "status": "通过",
+      "source": "orfeo/mask/synthetic.csv",
+      "source_sha256": "4c15060299d20159000cb28733b25d3ac70d57d5769c756cc2dc05ff1d9ba9c1",
+      "command": "python -B -X utf8 -m unittest discover -s tests -p test_mask5.py -v",
+      "exit_code": 0,
+      "table_rows": 16,
+      "not_run_reason": null,
+      "allows_formal_transfer": false
+    },
+    {
+      "id": "C2a-03",
+      "task": "C2a",
+      "result": "10752 个时间格，4 行有效秒变动；正午原始支撑共享 21→0；70 组独立积分",
+      "level": "原始缓存与敏感性",
+      "status": "通过",
+      "source": "orfeo/mask/comparison.csv",
+      "source_sha256": "5b9ec19c649340c667ccf9b4f77a7d11de9adbec74b13142d45acf9eb3b83cf2",
+      "command": "python -B -X utf8 src/orfeo5.py",
+      "exit_code": 0,
+      "table_rows": 10752,
+      "not_run_reason": null,
+      "allows_formal_transfer": false
+    },
+    {
+      "id": "C2b-01",
+      "task": "C2b",
+      "result": "416 个测试窗；90% 训练门反转；95% 机均 15.60926/14.26132 W",
+      "level": "旧新复算",
+      "status": "通过",
+      "source": "orfeo/routes/summary.csv",
+      "source_sha256": "2644cfb9b044acec8156cc5687dee5be7cf8883be1c40c421cadd04bf02f87e1",
+      "command": "python -B -X utf8 src/route5r.py",
+      "exit_code": 0,
+      "table_rows": 748,
+      "not_run_reason": null,
+      "allows_formal_transfer": false
+    },
+    {
+      "id": "C2b-02",
+      "task": "C2b",
+      "result": "删除 gpu002 后 13.732/13.781 W；09:15 截断 15.518 W",
+      "level": "同日 X",
+      "status": "通过",
+      "source": "orfeo/routes/leave_host.csv",
+      "source_sha256": "b525bca866fa547fde9a52af402ef3b5d2586d77c63f932651d2b92808fdc913",
+      "command": "python -B -X utf8 src/route5r.py",
+      "exit_code": 0,
+      "table_rows": 336,
+      "not_run_reason": null,
+      "allows_formal_transfer": false
+    },
+    {
+      "id": "C2b-03",
+      "task": "C2b",
+      "result": "95% 新旧及隔离版同 416 个分钟键，99% 隔离后 413 个",
+      "level": "共同及全可用集",
+      "status": "通过",
+      "source": "orfeo/routes/effects.csv",
+      "source_sha256": "3e441a5ca0b61c7e9f45b290774a8ee487a03c2da4e6209d3f6377d436afccc7",
+      "command": "python -B -X utf8 src/route5r.py",
+      "exit_code": 0,
+      "table_rows": 32,
+      "not_run_reason": null,
+      "allows_formal_transfer": false
+    },
+    {
+      "id": "C3-01",
+      "task": "C3",
+      "result": "5 个换卡配置，ΔR 严格为正 1/4，舍入次序未证",
+      "level": "论文两种假设",
+      "status": "通过",
+      "source": "orfeo/rounding/differences.csv",
+      "source_sha256": "8b43a9346b3107d1c4479dfd16104cb024d8add514b077a0e00a054f6ca0552a",
+      "command": "python -B -X utf8 src/papers5r.py",
+      "exit_code": 0,
+      "table_rows": 20,
+      "not_run_reason": null,
+      "allows_formal_transfer": false
+    },
+    {
+      "id": "D-01",
+      "task": "D",
+      "result": "原 9 项方法、42+110+32 例保留，新版共 24 个方法，四个命令全过",
+      "level": "原新回归",
+      "status": "通过",
+      "source": "tests/revised/checks.json",
+      "source_sha256": "5f72781915ca64cc66c1c57fb3ceb926493935ecb528264c85b2f58258d6a08d",
+      "command": "python -B -X utf8 reproducibility/review.py",
+      "exit_code": 0,
+      "table_rows": null,
+      "not_run_reason": null,
+      "allows_formal_transfer": false
+    },
+    {
+      "id": "D-02",
+      "task": "D",
+      "result": "两轮 309 项字节一致，登记不变，94728 个历史文件未变",
+      "level": "重放与冻结",
+      "status": "通过",
+      "source": "tests/revised/replay_B.json",
+      "source_sha256": "3eb2037f87b105ac0175ef9b36da21a44ed1c7614cc2a85583049192ffdafa53",
+      "command": "python -B -X utf8 run.py --replay",
+      "exit_code": 0,
+      "table_rows": null,
+      "not_run_reason": null,
+      "allows_formal_transfer": false
+    },
+    {
+      "id": "D-03",
+      "task": "D",
+      "result": "专项 8 页、主报告 20 页、摘要 2 页；无正式参数和实际事件",
+      "level": "文件和结论审查",
+      "status": "通过",
+      "source": "report.md",
+      "source_sha256": "3b9b8db9586a8ab23a6e05c14134147e0dd669241a37f4e0225cafd433bf9c34",
+      "command": "python -B -X utf8 reproducibility/review.py",
+      "exit_code": 0,
+      "table_rows": null,
+      "not_run_reason": null,
+      "allows_formal_transfer": false
+    }
+  ],
+  "passed": 30,
+  "command_logs": [
+    "tests/original/checks.json",
+    "tests/original/tools.json",
+    "tests/revised/tools.json",
+    "tests/revised/checks.json",
+    "tests/revised/commands_A.csv",
+    "tests/revised/commands_B.csv"
+  ],
+  "verification": {
+    "status": "PASS",
+    "claim": "methods and evidence handoff only",
+    "historical_review": "re-executed, offline",
+    "version": "5.1",
+    "kit_inputs": 19,
+    "upstream_changed_reviewed": 7,
+    "deterministic_outputs": 309,
+    "cache_replay_passes": 2,
+    "command_count": 24,
+    "standalone_copy": "PASS python -I -B -X utf8 reproducibility/review.py, no upstream inputs",
+    "independent": {
+      "version": "5.1",
+      "relations": {
+        "status": "PASS",
+        "rows": 18329,
+        "types": {
+          "window": 12123,
+          "incomplete": 182,
+          "contrast": 436,
+          "reference": 68,
+          "proxy": 18,
+          "demand": 5502
+        },
+        "numeric": {
+          "window_B": 11002,
+          "window_R": 1121,
+          "contrast_B": 222,
+          "contrast_R": 214
+        },
+        "recomputed": 12559,
+        "intensity_formulas": 16,
+        "reference_links": 12,
+        "masks": 29,
+        "BW_endpoint_pairs": 20,
+        "scale": {
+          "rows": 283,
+          "both_directions": 160,
+          "absolute": 100,
+          "mixed": 4
+        }
+      },
+      "revision": {
+        "calibration_cells": 20,
+        "folds": 180,
+        "raw_check_groups": 70,
+        "mask_changes": 4,
+        "comparison": "PASS",
+        "calculable_by_mode": {
+          "X": 12
+        }
+      },
+      "BW_refit": 180,
+      "ORFEO": {
+        "grid": 10752,
+        "passed95": {
+          "NG_60": 9858,
+          "NGC_60": 822,
+          "NG_900": 658,
+          "NGC_900": 55
+        },
+        "complete": {
+          "NG_60": 9780,
+          "NGC_60": 815,
+          "NG_900": 617,
+          "NGC_900": 48
+        },
+        "same_and_expanded_mae": [
+          15.60926,
+          14.26132
+        ]
+      },
+      "registry": {
+        "windows": 11184,
+        "pairs": 222,
+        "targets": 5502,
+        "interface": 18329,
+        "query_outputs": 21,
+        "kit_and_extension": 152,
+        "additional_queries": 32
+      },
+      "status": "PASS"
+    },
+    "tests": {
+      "methods": 24,
+      "approval": 262,
+      "bidirectional": 189,
+      "calibration": 160,
+      "synthetic_masks": 16,
+      "additional_account_and_events": 173,
+      "accounting": {
+        "kit": 42,
+        "extension": 110
+      },
+      "extra_queries": 32,
+      "expected_reference_checks": 336
+    },
+    "reports": {
+      "report": {
+        "pages": 20,
+        "images": 10,
+        "min_gap_px": 15,
+        "sha256": "7308c201f6ed3b64d695ab555d66da2efe9fcbb9e8f67edd3f921eb293a8c098"
+      },
+      "decision": {
+        "pages": 2,
+        "images": 0,
+        "min_gap_px": 35,
+        "sha256": "124f4a14a78175a7320959638850870d4b10164a4687f2d73104dc5e92bf1b51"
+      },
+      "revision/report": {
+        "pages": 8,
+        "images": 2,
+        "min_gap_px": 93,
+        "sha256": "b209e2e32122873e4406ac1eaacae3da0c94baa2e121321d3f3753815119624a"
+      }
+    },
+    "frozen": {
+      "before": 94728,
+      "after": 94728,
+      "changed": [],
+      "exclude": [
+        ".cache",
+        ".git",
+        ".ipynb_checkpoints",
+        ".pytest_cache",
+        ".runtime",
+        ".venv",
+        "__pycache__",
+        "node_modules",
+        "public",
+        "venv"
+      ],
+      "symlinks": "skip",
+      "matched_git_status": true,
+      "baseline": "71f322c5cd76d54463ff64a4611427c0187e097e119076d6310b5e91bb33299b",
+      "checked": "2026-12-21T08:27:45+08:00"
+    },
+    "observations": "X only, zero approved B/R values",
+    "not_run": [
+      "uncached rebuild on new host",
+      "GPU retraining",
+      "independent end-to-end node forecast",
+      "live measurement",
+      "scheduling",
+      "git publish",
+      "Node_step6"
+    ],
+    "local_links": 471,
+    "files_excluding_manifest": 466
+  },
+  "failed_attempt": "tests/revised/replay_diagnostic.json 记录早期收集器误计自身三份回执，修复后 A、B 均通过",
+  "official": false,
+  "reason": "当前无审核通过的 P/K 参数，无已核实的真实动作，X 仅作原报诊断和情景复算。",
+  "scope_exclusions": "不重训 GPU、不运行实机、不启动后续阶段、不推送。未做全新无缓存环境恢复。"
+}

@@ -15,6 +15,53 @@ def grouped(rows,k):
     for row in rows:found[row[k]].append(row)
     return found
 
+def expected_folds(rows):
+    """Reconstruct the registered drift design from UTC key sets, with no model imports."""
+    hosts = {r['host_id']:(r['gpu_sku'],r['installed_gpus']) for r in stream('orfeo/hosts.csv')}
+    by_mask = defaultdict(list)
+    for r in rows:
+        if (r['source_id'],r['session_id'])!=('O5N','UTC0302'):
+            continue
+        for m in ('NG','NGC'):
+            if float(r['valid_'+m+'_s']) >= (.95-1e-12)*int(r['duration_s']):
+                by_mask[r['host_id'],r['duration_s'],m].append(r)
+    for z in by_mask.values():
+        z.sort(key=lambda r:r['start_utc'])
+    def early(z):
+        return [r for r in z if r['start_utc'][11:19]<'12:00:00']
+    def keys(z):
+        return frozenset(r['window_id'] for r in z)
+    expected, refusals = {}, set()
+    for (h,w,m),same in by_mask.items():
+        def record(mode,train,test,budgets,train_mask=m):
+            for budget in budgets:
+                key=mode,m,train_mask,w,h,str(budget)
+                n=len(train) if budget=='all' else budget
+                if not test or not n or n>len(train):
+                    refusals.add(key)
+                else:
+                    expected[key] = keys(train[:n]),keys(test)
+        first=early(same)
+        rest=same[len(first):]
+        record('half',first,rest,[1,3,5,'all'])
+        record('zero_half',[r for r in first if float(r['max_util_pct'])==0],
+               [r for r in rest if float(r['max_util_pct'])==0],[1,3,5,'all'])
+        other=[r for donor in hosts if donor!=h and hosts[donor]==hosts[h]
+               for r in early(by_mask[donor,w,m])]
+        record('held_host',other,rest,['all'])
+        if m=='NG':
+            record('post5',same[:5],same[5:],[1,3,5])
+            if w=='60':
+                parents={r['block_id'] for r in same[:5]}
+                record('post5_blocks',same[:5],[r for r in same[5:] if r['block_id'] not in parents],[1,3,5])
+        else:
+            record('own_NG',early(by_mask[h,w,'NG']),rest,['all'],'NG')
+    return expected,refusals
+
+
+def fold_id(row):
+    return tuple(row[k] for k in ('regime','mask','training_mask','width_s','host_id','budget'))
+
 class SourceChecks(unittest.TestCase):
     def test_bw_lstsq(self):
         bw={r['window_id']:r for r in stream('evidence/bw_windows.csv')}
@@ -92,5 +139,14 @@ class SourceChecks(unittest.TestCase):
                     target=('B'if comp=='CR'else comp)+'_'+f['mask']+'_W'
                     self.assertAlmostEqual(float(f[z])-float(r[target]),float(row[z]),places=7)
         self.assertFalse(any(remaining.values()))
-        self.assertEqual(len(fits),293)
+        old,_=expected_folds(stream('revision/orfeo/routes/legacy_windows.csv'))
+        self.assertEqual(len(old),293)
+        planned,refusals=expected_folds(om.values())
+        actual={fold_id(r):(frozenset(x['window_id']for x in members[r['train_set']]),
+                            frozenset(x['window_id']for x in members[r['test_set']])) for r in fits.values()}
+        self.assertEqual(len(actual),len(fits))
+        self.assertEqual(actual.keys(),planned.keys())
+        for k,v in planned.items():
+            self.assertEqual(actual[k],v,k)
+        self.assertEqual(refusals,{fold_id(r)for r in stream('orfeo/drift_refusals.csv')})
 if __name__=='__main__':unittest.main()

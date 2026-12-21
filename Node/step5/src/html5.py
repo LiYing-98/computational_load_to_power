@@ -1,7 +1,7 @@
 from common5 import *
 import mistune
 md=mistune.create_markdown(plugins=['table'],escape=True)
-for k in ('report','decision'):
+for k in ('report','decision','revision/report'):
  text=(R/(k+'.md')).read_text('utf-8');parts=text.split('\n---\n')
  sections='\n'.join('<article>'+md(p.strip())+'</article>'for p in parts)
  title=text.splitlines()[0].strip('# ')

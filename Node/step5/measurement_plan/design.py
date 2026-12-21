@@ -28,18 +28,18 @@ def emit(name, data, fields=None):
 
 def templates():
     extra={
-        'hosts':'session_id topology_id policy independent_N independent_domains sync_proof background_list clock_log',
+        'hosts':'session_id topology_id policy independent_N independent_domains sync_proof background_list clock_log service_source action_source',
         'channels':'session_id max_gap_s modulus_J max_W mapping_proof',
         'measurement_log':'session_id window_id end_utc event_source engine_loaded resident warm ready overlaps_call decoding stable background_clean request_count completion_count rejection_count new_accepts',
-        'windows':'schedule_id expected_state service_mode policy topology_id kind phase',
-        'pairs':'transition_ids event_block',
+        'windows':'schedule_id expected_state service_mode policy topology_id kind phase action_id',
+        'pairs':'transition_ids event_block event_source session_id block_id run_id',
     }
     for name, ext in extra.items():
         with (ROOT/'templates'/f'{name}.csv').open(encoding='utf-8-sig',newline='') as f:
             cols=next(csv.reader(f))
         emit(name, [], list(dict.fromkeys(cols+ext.split())))
     emit('readings', [], 'host_id session_id channel_id utc_time native_value quality_flag raw_locator'.split())
-    emit('milestones', [], 'host_id session_id block_id event_block milestone utc_time event_source'.split())
+    emit('milestones', [], 'host_id session_id block_id event_block milestone utc_time event_source run_id deployment_id from_window to_window quality_flag'.split())
     emit('environment', [], 'host_id session_id block_id window_id utc_time device_id metric value unit sensor_id response_s offset_ms verified quality_flag'.split())
 
 

@@ -1,8 +1,8 @@
-<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>推理服务器除 GPU 外应计多少功率</title>
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>推理服务器除 GPU 外应计多少功率　·　5.1</title>
 <style>
 *{box-sizing:border-box}body{background:#ebf1f4;margin:0;font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:#19344c;overflow-wrap:anywhere}article{margin:22px auto;background:white;max-width:935px;padding:3.8%;line-height:1.8;border-top:4px solid #117a76}h1,h2,h3{line-height:1.36;letter-spacing:.01em}h1,h2{color:#103854}h3,strong{color:#116968}h3{font-size:1.14em}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:90%;line-height:1.46}td,th{border-bottom:1px solid #dce5e8;text-align:left;padding:.49em}th{background:#153b55;color:#fff;font-weight:600}tbody tr:nth-of-type(even){background:#eff6f6}a{color:#086564;text-decoration:underline;text-underline-offset:3px}img{width:100%;height:auto;display:block}article a:hover{color:#b54f28}ul{padding-left:1.3em}li{margin:.5em 0}
 @media print{body{background:white}article{break-after:page;border:0;margin:0;padding:0}article:last-child{break-after:auto}}
-</style><body><article><h1>推理服务器除 GPU 外应计多少功率</h1>
+</style><body><article><h1>推理服务器除 GPU 外应计多少功率　·　5.1</h1>
 <p><strong>决策建议　规划阶段把非 GPU 合计 B 单列为待核参数。能测目标机时先标定 B，需要解释变化来源时加测 CPU 封装 C。调节能力另做动作试验。</strong> 现有证据不足以冻结一套按 GPU 型号、卡数或 CPU TDP 通用取值的规则。</p>
 <h2>1　哪些数值有直接依据</h2>
 <p>全路整机输入记作 N，实装全卡功率为 G。B=N−G，剩余项 R=B−C。按实装、边界、同步和状态同时核验，能给出合格裸空闲 B₀、R₀、在线待机 B₁、R₁ 和运行 B₂、R₂ 的独立推理服务器均为 <strong>0 台</strong>。事前与已标定两种模式各有 1,648 个适用问题，当前均需拒答。</p>
@@ -46,7 +46,7 @@
 </article>
 <article><h1>怎样选预测路线和补测方案</h1>
 <h2>5　什么时候可以用常量</h2>
-<p>只把常量用于同一主机、部署、策略和时间尺度下的初筛，并核对尾部误差。双卡论文只取每部署 1 请求/秒的均值，各以其余四档测试，按部署取常量的 MAE 为 <strong>19.13 W</strong>，混用一个常量为 <strong>33.50 W</strong>。两种方法都用两条低档均值，名义观测共 1,800 秒。低档仍在工作，不能用作待机。借另一部署全档均值的 MAE 为 53.60 W。</p>
+<p>五个标定档的分部署 B 误差均低于共享常量，R 仅两档改善。五档最大绝差的理论下界，Qwen 的 C、R、B 为 3.5、14、14.5 W，gpt-oss 为 14.5、21.5、31.5 W。若仅容许 20 W，后者 B、R 均须引入负荷修正。1 请求/秒仍是运行态。</p>
 <h2>6　直接预测还是分项相加</h2>
 <table>
 <thead>
@@ -84,10 +84,10 @@
 </tr>
 </tbody>
 </table>
-<p>中位数分项法在七机同支持下改善 0.91 W，换用最早五窗后优势消失。双卡原报直接线性法的运行 MAE 为 14.19 W，调档却升至 22.94 W。扩大训练样本、分项误差抵消和模型结构的作用要分别判断。两路事前正式覆盖均为 <strong>0/824 个 B 需求</strong>，无法据此认定某一路跨机更准。</p>
+<p>先切原始读数再插值，消除正午 21 个共享键，机均误差为 15.63、14.28 W。去掉 gpu002 或改用 90% 训练门会反转扩充收益。分项中位数也受单机影响。双卡直线法运行 14.19 W，调档却达 22.94 W。两路事前正式覆盖均为 <strong>0/824</strong>。</p>
 <h2>7　下一步核算能接什么</h2>
-<p>可交接公式、量纲、拒答规则、条件原报及误差场景。当前可自动接入 GPU 预测的正式 B、R 参数为零。实测 G 加回只能核对条件误差。单台同向偏 10 W，100 台偏 1 kW，1,000 台偏 10 kW，全年偏 87.6 MWh。千台按同向 31 W 端点差放大为 31 kW，不能承诺限时削减。多实例每台只记一份基载。</p>
+<p>5.1 按实际次序将削减定义为前减后。gpt-oss 8→4 削减 31 W，Qwen 16→8 为 −18 W，均仅是端点。前者千台按 15 分钟折 7.75 kWh。不得据此承诺响应。全卡比值不可重复加闲卡，参与组需补全闲卡。八卡换卡的 ΔR 正向数随取整假设为 1 或 4 组。</p>
 <h2>8　建议保留什么，下一次测什么</h2>
 <p>建议冻结定义、原始键、同窗积分和防双计测试，数值留在原报或条件层，跨机常数、同机三态差和削减时限暂缓。若只能安排一次，优先双路 EPYC 9554、四卡 H100，同步测全路 AC、全部实装 GPU、双封装和服务事件。三轮平衡执行 45 个 300 秒稳定窗，共 3 小时 45 分钟。另留预热、排空、冷却及连续往返调档时间。可识别本机三态、漂移和事件滞后，换机仍要第二台验证。</p>
-<p><a href="report.md">研究报告</a>　·　<a href="README.md">完整查核入口</a>　·　<a href="measurement_plan/README.md">补测排程</a></p>
+<p><a href="revision/report.md">专项报告</a>　·　<a href="report.md">研究报告</a>　·　<a href="README.md">完整查核入口</a>　·　<a href="measurement_plan/README.md">补测排程</a></p>
 </article></body></html>

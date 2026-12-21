@@ -1,0 +1,17 @@
+﻿case,fixture_overrides,expected,actual,reason,status
+full,none,"[60, 60, 60, 500, 500, 300, 0, true]","[60.0, 60.0, 60.0, 500.0, 500.0, 300.0, 0.0, true]",闭合与两主窗各 60 秒,pass
+sum55,Sum 0..55,"[60, 60, 55, 500, 500, 300, 0, true]","[60.0, 60.0, 55.0, 500.0, 500.0, 300.0, 0.0, true]",校验只剩 55 秒,pass
+sum0,Sum omitted,"[60, 60, 0, 500, 500, 300, null, true]","[60.0, 60.0, 0.0, 500.0, 500.0, 300.0, null, true]",缺汇总时保留 B、R,pass
+sum_nan,Sum entirely NaN,"[60, 60, 0, 500, 500, 300, null, true]","[60.0, 60.0, 0.0, 500.0, 500.0, 300.0, null, true]",无有效校验不能声称闭合,pass
+sum_slow,Sum at 3 s,"[60, 60, 0, 500, 500, 300, null, true]","[60.0, 60.0, 0.0, 500.0, 500.0, 300.0, null, true]",时标稀疏，仅校验缺失,pass
+sum_duplicate,duplicate Sum,"[60, 60, 0, 500, 500, 300, null, true]","[60.0, 60.0, 0.0, 500.0, 500.0, 300.0, null, true]",拒绝重复的校验通道,pass
+sum_offset,Sum 192 W,"[60, 60, 60, 500, 500, 300, 8, true]","[60.0, 60.0, 60.0, 500.0, 500.0, 300.0, 8.0, true]",只报告闭合差,pass
+cpu55,C1 0..55,"[60, 55, 55, 500, 500, 300, 0, false]","[60.0, 55.0, 55.0, 500.0, 500.0, 300.0, 0.0, false]",NG 不受缺封装影响,pass
+cpu_missing,C1 omitted,"[60, 0, 0, 500, null, null, null, false]","[60.0, 0.0, 0.0, 500.0, null, null, null, false]",R 无值，绝不置零,pass
+gate95,C1 0..57,"[60, 57, 57, 500, 500, 300, 0, true]","[60.0, 57.0, 57.0, 500.0, 500.0, 300.0, 0.0, true]",95% 闭门,pass
+async,C0 +0.25 s,"[60, 59.75, 59.75, 500, 500, 300, 0, true]","[60.0, 59.75, 59.75, 500.0, 500.0, 300.0, 0.0, true]",按有效交集积分,pass
+gap,"C1 gap (19,30)","[60, 49, 49, 500, 500, 300, 0, false]","[60.0, 49.0, 49.0, 500.0, 500.0, 300.0, 0.0, false]",不跨长断点,pass
+negative,N=265,"[60, 60, 60, -35, -35, -235, 0, true]","[60.0, 60.0, 60.0, -35.0, -35.0, -235.0, 0.0, true]",保留负差以待审计,pass
+duplicate,duplicate G,"""invalid or duplicate timestamps: G""","""invalid or duplicate timestamps: G""",主通道重复拒绝,pass
+cross_day,86401 s,"""window must stay within one UTC day""","""window must stay within one UTC day""",跨日实验拒绝,pass
+noon,split t=30 s,"[59, 59, 59, 500, 500, 300, 0, true]","[59.0, 59.0, 59.0, 500.0, 500.0, 300.0, 0.0, true]",跨分区插值段不可用,pass

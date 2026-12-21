@@ -1,12 +1,14 @@
 # ORFEO 单日跨时段诊断
 
-**核心结果。** 在 2026 年 3 月 2 日 UTC 后半日可同时使用节点、GPU 与 CPU 的 416 个分钟窗上，直接法与分项法使用相同前半日数据、相同均值估计时，七台主机等权 MAE 均为 15.61 W。直接法另可用未采 CPU 的较多早窗，保持同一目标、同一留出，MAE 为 14.26 W。分项中位数相对等支持的直接中位数降低 0.91 W，改善主要集中在一台主机，换成五窗标定后优势消失。由此看不出多装一路封装计量能稳定降低 B 预测误差。分项数据对解释剩余变化仍有作用。
+**核心结果。** 在 2026 年 3 月 2 日 UTC 后半日的 416 个共同分钟窗上，两条路线用同一批 406 个早窗取均值，七机等权 MAE 均为 15.61 W。直接法扩至 4882 个 NG 早窗后降为 14.26 W，按窗 P90 却从 34.95 升至 39.36 W。剔除 gpu002 即失去总体均值优势。同窗分项中位数较直接中位数低 0.91 W，剔除 dgx003 后反转。多采封装可解释剩余项，尚无充分证据确认任一路线跨机精度更好。
+
+**修订口径。** 下文按修订整日插值统计。NG 训练、NGC 测试的分钟方案中，整日插值跨训练与测试共享 21 个原始读数键（按主机、通道、时刻区分）。删去每机最后一个合格 NG 训练分钟后，共享数为 0，但测试仍使用 21 个正午前的原始读数。先切分原始支撑再插值后，共享和跨界读数均为零。该方案在 416 个共同分钟窗上，同窗均值及扩充均值的 MAE 分别为 15.63264 和 14.28421 W。详见 [原始支撑](../revision/orfeo/mask/noon_support.csv) 与 [旧新键、门槛、删机和预算比较](../revision/orfeo/routes/README.md)。
 
 上述结果均为 X。同一来源的一天，工作负荷、运行状态、部署、会话与功耗策略缺证，IPMI 输入边界、卡与封装标识、通道时钟均有限制。结论不外推到正常 LLM 推理，不提供 S0、S1、S2 的标定常量，也不作跨机验证声明。论文 8 点全部隔离。60 s 和 900 s 是同一批时间的不同聚合，不合并计数。
 
 ## 口径与时间划分
 
-按 [首次登记](../scope/extension.md) 与 [CPU 补充登记](../scope/cpu_extension.md) 执行，使用 [共同区间积分窗](windows.csv) 的 UTC0302 子集。每天每机 1440 个不重叠分钟窗、96 个名义 15 分钟格，按实际有效秒数筛选。按实际交集秒数除名义秒数，主门为 95%。N 和 G 的交集缩写为 NG，再交封装计量为 NGC。NG 单独使用 B_NG_W。两路对照一律使用 B_NGC_W、C_NGC_W、R_NGC_W。N 和 G 在两类掩码下分别积分。
+按 [首次登记](../scope/extension.md) 与 [CPU 补充登记](../scope/cpu_extension.md) 执行，使用 [共同区间积分窗](windows.csv) 的 UTC0302 子集。每天每机 1440 个不重叠分钟窗、96 个名义 15 分钟格，按实际有效秒数筛选。按实际交集秒数除名义秒数，主门为 95%。N 和 G 的交集缩写为 NG，再与 C0 和 C1 两路封装都取交集得到 NGC。Sum 只用于另外的闭合检查。NG 单独使用 B_NG_W。两路对照一律使用 B_NGC_W、C_NGC_W、R_NGC_W。N 和 G 在两类掩码下分别积分。
 
 |交集|宽度|全日排布数|采集计划内|有效窗|有效开发|共同留出|全日有效占比|
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -63,8 +65,8 @@ NG 分钟窗取前 1、3、5 窗时，七台合计有效采集为 416、1250、2
 
 ## 核验方法
 
-运行 `python -B -X utf8 src/drift5.py`。输入为本目录已积分窗与主机清单。程序核对两种交集、时间先后、同机样本分离、留机供体、算术闭合及分项误差恒等。[回执](drift_check.json) 记录输入哈希。按 [覆盖与缺测](drift_availability.csv)、[主机分布](drift_levels.csv)、[预算拒答](drift_refusals.csv) 检查有效分母。
+先运行 `python -B -X utf8 src/drift5.py` 更新原有派生表，再运行 `python -B -X utf8 src/route5r.py` 复算专项对照并生成本页。输入为本目录已积分窗与主机清单。程序核对两种交集、时间先后、同机样本分离、留机供体、算术闭合及分项误差恒等。[回执](drift_check.json) 记录输入哈希。按 [覆盖与缺测](drift_availability.csv)、[主机分布](drift_levels.csv)、[预算拒答](drift_refusals.csv) 检查有效分母。
 
 [常量预测](drift_predictions.csv) 每行对应一个 fit_id。train_set、test_set 对应 [键字典](drift_sets.csv) 中的 set_id，再以 window_id 关联本目录原窗。按 [误差](drift_errors.csv) 的 fit_id 和 window_id 取相应方法的有符号误差，列名与预测表一致。该表保留九位小数，统计使用未舍入值。mean_B、median_B 为直接法，mean_CR、median_CR 为分项和，C 和 R 列是各分项。NG 或 NGC 决定目标口径，training_mask 标记拟合口径。own_NG 用更多早窗。held_host 为留机。zero_half 两端都限零利用率，其他方案的 test_group=zero 仅限测试层。post5_blocks 排除与早窗共享的 15 分钟父段。
 
-[统计汇总](drift_metrics.csv) 含主机、GPU 组及总计，主指标取 host_equal_MAE_W。MAE_W 为按窗，valid_time_MAE_W 为按有效秒。P90 使用 0.9×(n−1) 线性插值，阈值严格超差，均为示例。逐窗 [配对与电量](drift_paired.csv) 的直接减分项绝对误差为正表示分项较好。own_NG 比较时 matched_ref 给出分项对应折。另见 [结构对照](drift_cancellation.csv) 与 [训练覆盖差异](drift_support_effect.csv)。同一窗可用于多个预算和敏感性，不能把 102549 条折窗记录当作独立实验。
+[统计汇总](drift_metrics.csv) 含主机、GPU 组及总计，主指标取 host_equal_MAE_W。MAE_W 为按窗，valid_time_MAE_W 为按有效秒。P90 使用 0.9×(n−1) 线性插值，阈值严格超差，均为示例。逐窗 [配对与电量](drift_paired.csv) 的直接减分项绝对误差为正表示分项较好。own_NG 比较时 matched_ref 给出分项对应折。另见 [结构对照](drift_cancellation.csv) 与 [训练覆盖差异](drift_support_effect.csv)。同一窗可用于多个预算和敏感性，不能把这些折窗记录当作独立实验。

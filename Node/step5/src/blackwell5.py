@@ -340,8 +340,8 @@ def analysis_rows(data):
             assert d['B']==d['N']-d['G'] and d['R']==d['N']-d['G']-d['C'] and d['B']==d['C']+d['R']
             p=dict(common,pair_id=sid([a,b]),contrast='22',from_window=a['id'],to_window=b['id'],
                 from_state='S2',to_state='S2',from_rate=a['level'],to_rate=b['level'],level=b['level'],
-                event_direction='低至高端点对照，逆向削减仅变号',observed_event=False,shared_baseline_id=a['id'],
-                validity_mask='仅均值，无共同时窗',cutB_W=-d['B'],cutR_W=-d['R'],direction=sign(d['B'],2),
+                event_direction='低至高端点对照，原向削减等于负差，反向削减等于原差',observed_event=False,shared_baseline_id=a['id'],
+                validity_mask='仅均值，无共同时窗',cutB_W=-d['B'],cutR_W=-d['R'],reverse_cutB_W=d['B'],reverse_cutR_W=d['R'],direction=sign(d['B'],2),
                 eligibility='literature_summary',reason=GAP,direction_R=sign(d['R'],3),direction_scope='仅考虑整数舍入',
                 R_minus_D_delta_W=d['net'],closure_delta_W=d['closure'],rounding_B_W=2,rounding_R_W=3,
                 observed_direction='未证实，背景和重复分布未知',delta_tok_s=b['output']-a['output'],

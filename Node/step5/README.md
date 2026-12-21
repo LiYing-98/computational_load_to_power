@@ -1,10 +1,12 @@
-# Node_step5　非 GPU 功率与剩余项
+# Node_step5　非 GPU 功率与剩余项　·　5.1 专项修订
 
-[两页决策摘要 PDF](decision.pdf)　·　[18 页研究报告 PDF](report.pdf)　·　[报告网页版](report.html)　·　[Markdown 正文](report.md)　·　[最终验收](reproducibility/acceptance.json)
+[两页决策摘要 PDF](decision.pdf)　·　[20 页研究报告 PDF](report.pdf)　·　[报告网页版](report.html)　·　[Markdown 正文](report.md)　·　[最终验收](reproducibility/acceptance.json)
+
+**本轮入口**　[专项报告 PDF](revision/report.pdf)　·　[专项报告及底表](revision/report.md)　·　[30 组验收](revision/acceptance_matrix.csv)　·　[机器回执](revision/acceptance.json)　·　[差异与复算](revision/changes.csv)　·　[网页导读](GITHUB_REVIEW_GUIDE.md)
 
 **建议先测整机输入 N 和全部实装卡 G，直接标定 B=N−G。** 若要解释变化来源，另采全部 CPU 封装 C 并计算 R=B−C。两种方法当前在事前 P 及独立标定 K 各自的正式覆盖均为 0/824 个 B 问题。没有跨机通用瓦数，也没有合格排空、卸载、重启及实际调档的限时收益。
 
-一台双卡 Blackwell 的 8 个相邻档，固定 B 的平均绝对漏算为 15.25 W，固定 R 为 10.625 W。ORFEO 七个主机名的同日 416 个三路留出分钟，同支持两路均值 MAE 均为 15.61 W；直接法用更多开发时间后为 14.26 W。两项是不同类型的事后诊断 X，不能混算，也不能作为未知服务器的事前误差。
+一台双卡 Blackwell 的 8 个相邻档，固定 B 的平均绝对漏算为 15.25 W，固定 R 为 10.625 W。ORFEO 七个主机名的同日 416 个三路留出分钟，同支持两路均值 MAE 均为 15.61 W；直接法用更多开发时间后为 14.26 W。两项是不同类型的事后诊断 X，不能混算，也不能作为未知服务器的事前误差。 先切分原始支撑后为 15.63 和 14.28 W。删机或改变训练门后可反转。查阅[查核约定](revision/README.md)了解方向、授权、卡组和同窗边界。
 
 ## 读表顺序
 
@@ -19,7 +21,7 @@
 |补充取证与反例|[双卡实验台、PDU 与分位数](trace/report.md)、[压缩推理](compressed/report.md)、[散热对照](cooling/report.md)、[桌面与 HPC](extra/report.md)、[TPB 条件差](history/tpb_conditional_X.csv)|
 |应用与交接|[查询结果](results/planning_answers.csv)、[集群](results/scale.csv)、[混合](results/mixed.csv)、[误差传播](validation/gpu_error.csv)、[交接接口](results/step6_interface.csv)、[字典](results/field_dictionary.csv)、[联合补测](measurement_plan/README.md)|
 
-图 01–08 分别展示覆盖、基线分解、部署档位、跨窗波动、路线对照、集群、同档重复和开发/留出散点。每个图在 [figures](figures/) 均有同名 CSV、SVG 和 PNG。较大 CSV 应用支持 UTF-8 的表格或程序打开，标识列按文本读取，括号、负号和空白保留。空白不是零。
+图 01–10 分别展示覆盖、基线分解、部署档位、跨窗波动、路线对照、集群、同档重复、开发/留出散点、标定敏感性和训练门槛与舍入敏感性。每个图在 [figures](figures/) 均有同名 CSV、SVG 和 PNG。较大 CSV 应用支持 UTF-8 的表格或程序打开，标识列按文本读取，括号、负号和空白保留。空白不是零。
 
 ## 如何重现
 
@@ -46,14 +48,14 @@ python -B -X utf8 -m unittest discover -s tests
 python -B -X utf8 reproducibility/review.py
 ```
 
-[重放步骤](reproducibility/commands.csv) 含 21 项调用。重放会重写本阶段生成表和图，保留预登记、原件、冻结上游和手写报告。使用本地缓存的 Step3、Step4 等原始文件及历史发布回读件，缺这些资料时请使用标准库核查。无需 Git 写入。首次登记与最终冻结对比不在重放链里，避免把新的现场变成历史起点。不要以重跑 scope5.py 或 frozen5.py --start 覆盖初始记录。两次全流程输出摘要见 [determinism.json](reproducibility/determinism.json)。早期 255 项与最终新增的散点 3 件分开留档。
+[重放步骤](reproducibility/commands.csv) 含 24 项调用。重放会重写本阶段生成表和图，保留预登记、原件、冻结上游和手写报告。使用本地缓存的 Step3、Step4 等原始文件及历史发布回读件，缺这些资料时请使用标准库核查。无需 Git 写入。首次登记与最终冻结对比不在重放链里，避免把新的现场变成历史起点。不要以重跑 scope5.py 或 frozen5.py --start 覆盖初始记录。两次全流程输出摘要见 [determinism.json](reproducibility/determinism.json)。早期 255 项与最终新增的散点 3 件分开留档。
 
 HTML 和 PDF 为另行排版成果。已运行 Python 版 Mistune 3.3.4 的 src/html5.py，再以 Node.js 24.16 的 src/print5.cjs 调用 Playwright 和无头 Edge 离线打印。见 [排版回执](reproducibility/render.json)。打印文件会含生成元数据，PDF 不属确定性重算表。网页保留本地链接，PDF 采用固定分页，外部网址仍指向原文。
 
 ## 查询和准入
 
 - P 只接受设备、策略、目标状态及计划负荷。K 另需 host_id、calibration_ref、独立且更早的同机证据。X 支持指定 S02 v2 部署的 B2、R2、dB22、dR22、cutB22、cutR22 端点。双卡原报只能按相同口径读取。改变 TP、精度或电源上限可能改变功率，拒绝不匹配的记录。其他 X 记录按原始键在专题表查看。
-- count 是开机物理数量，另给 active_nodes 时按开机子集；count_unit 为 node 或 rack，hours 为小时，instances 为同机实例数。未明示允许情景时，原报值不做多台或时长外推。柜级需明确 allow_scenario，未知构成返回互斥候选，不挑选默认。P 模式 N 可在显式情景的 components 传入同边界核算项，详见 [核算代码](src/ledger5.py) 和 [输入测试](tests/query_results.csv)。
+- count 是开机物理数量，另给 active_nodes 时按开机子集；count_unit 为 node 或 rack，hours 为小时，instances 为同机实例数。未明示允许情景时，原报值不做多台或时长外推。柜级需明确 allow_scenario，未知构成返回互斥候选，不挑选默认。P 模式 N 可在显式情景的 components 传入同边界核算项，详见 [核算代码](src/account5r.py) 和 [输入测试](tests/query_results.csv)。
 - [准入登记](parameters/registry.json) 现无正式 B/R 参数。候选需按证据指纹、版本、范围、逐次评审及撤销记录匹配。新增值必须先经过单独审查，不能把代理列改名成实测。合成测试在内存建立、批准和撤销记录，测试输出不纳入研究表。冻结快照的独立复核会阻止未经审查的资格变化。
 - 交接表的 row_type、value_type、use_mode 联合识别记录。表中每一行只承载一种量，按 dependencies 和 record_keys 找明细。reference 是历史 N 或工具，window 是条件量，contrast 保留后减前，incomplete 保存缺证或不可用算术，proxy 为 TPB 等诊断，demand 为 5,502 个问题及拒用依据。B 已含 C，B 和 C+R 二选一。alternative_group 约束同基准或同查询的多种表达。cut_W 是反向端点对照。保持 15 分钟与分钟、代理与原报、B_NG_W 与 B_NGC_W 分开。
 - 全窗总表包含未过时长门的行。ORFEO 用 mask_NG 或 mask_NGC 关联 [区间表](orfeo/intervals.csv)，取每个 UTC 目标窗与该掩码所有片段的交集。原始主次计量口另有 alt 掩码。每路功率按相邻观测线性积分，双封装汇总只做共时检验。X 的采样周期敏感性不能取代硬件刷新和校时证据。J3 等用 [独立片段](extra/intervals.csv)，双卡台用 [合并表支撑](trace/intervals.csv)，压缩实验用 [共同尾窗](compressed/masks.csv)。集群放大表只是一组独立假设，不得相加。

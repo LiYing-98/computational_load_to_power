@@ -1,6 +1,6 @@
 from common5 import *
 sys.path.insert(0,str(R))
-from lookup import ask
+from lookup import ask,job_for
 from ledger5 import grants,scale
 def merge():
  dat={};core=set(header('windows'))
@@ -12,7 +12,7 @@ def merge():
     assert f=='evidence/base_pairs.csv';continue
    for v in read(f):
     if table=='windows':
-     v={k:x for k,x in v.items()if k in core or k in ('N_W','G_W','B_W','C_W','R_W','R_proxy_W','C_proxy_W','B_arithmetic_W','R_arithmetic_W','model','level','installed_gpus','active_gpus','statistic','boundary','unit','mask_id','joined_mask','mask_X','N_Wh','G_Wh','B_Wh','R_Wh','G0_W','G1_W','join_NG','join_NGC','coverage','observed_s','passed95','PDU_W','rack_W','X_W','B_lo','B_hi','R_lo','R_hi','B_lo_W','B_hi_W','R_lo_W','R_hi_W','reported_windows','nominal_total_s','C_scope','G_scope','dram_scope')}
+     v={k:x for k,x in v.items()if k in core or k in ('N_W','G_W','B_W','C_W','R_W','R_proxy_W','C_proxy_W','B_arithmetic_W','R_arithmetic_W','model','level','installed_gpus','active_gpus','statistic','boundary','unit','mask_id','joined_mask','mask_X','N_Wh','G_Wh','B_Wh','R_Wh','G0_W','G1_W','join_NG','join_NGC','coverage','observed_s','passed95','PDU_W','rack_W','X_W','B_lo','B_hi','R_lo','R_hi','B_lo_W','B_hi_W','R_lo_W','R_hi_W','reported_windows','nominal_total_s','C_scope','G_scope','dram_scope','check_sum_s','mask_sum','C_check_W','Sum_check_W','check_status','sum_channel_id','pass95_NG','pass95_NGC')}
     rows.append(dict(v,detail=f))
   if table=='sources':
    ref=next(r for r in read('history/directory.csv')if r['source_id']=='TP'and r['stage']=='Node4')
@@ -32,10 +32,28 @@ def merge():
  for r in dat['windows'].values():
   for k,j in [('source_id','sources'),('host_id','hosts'),('deployment_id','deployments')]:assert r[k]in dat[j]
  return dat
+def project(t,job,reg,links=()):
+ if t['target_id']!=job.get('target_id') or t['usage_mode']!=job.get('use_mode'):raise ValueError('错配目标')
+ valid=yes(t['applicable']);mode=t['usage_mode'];quant=t['quantity']
+ a=ask(job,reg)[0] if valid else {}
+ formal=a.get('formal',False)
+ diag=mode=='X' and a.get('status','').startswith('原报')
+ calc=formal or diag
+ linked=calc or a.get('status')=='条件情景'
+ return dict(target_id=t['target_id'],group_id=t['group_id'],mode=mode,quantity=quant,applicable=valid,clue=bool(links),links=' '.join(sorted(set(links))),calculable=calc,formal=formal,transfer=bool(formal and a['can_plan']),refused=valid and not calc,source_id=a.get('source','') if linked else '',keys=a.get('keys','') if linked else '',diagnostic_W=a['value_W'] if diag else None,predicted_W=a['value_W'] if formal else None,reason=a.get('reason',t['exclusion']),direct=a.get('direct',False) if quant.startswith('B') else None,split=a.get('split',False) if quant.startswith('B') else None,status=a.get('status','不适用'),conditional_W=a.get('value_W') if a.get('status')=='条件情景' else None,**{k:a.get(k) for k in 'residual family_id host_id deployment_id version model calibration_ref record_id route direct_key split_key residual_key direct_W split_W residual_W direct_evidence split_evidence residual_evidence total_kW energy_MWh'.split()})
+def request_for(t,cases,extra):
+ if t['usage_mode']=='X' and t['case_ids'] and t['quantity'][1:] in ('2','22'):
+  j,=t['case_ids'].split();q=dict(cases[j],target_id=t['target_id'],use_mode='X',target=('d' if len(t['quantity'])==3 else '')+t['quantity'])
+  if len(t['quantity'])==2:q.update(from_state='',from_req_s='')
+  return q
+ return job_for(t,extra)
 def score(d):
  b={r['reference_id']:r for r in read('parameters/base.csv')};cases={r['case_id']:r for r in read('examples/planning_cases.csv')}
  reg=json.loads((R/'parameters/registry.json').read_bytes())
- rows=[];summary=[]
+ rows=[];summary=[];maps=[]
+ supplement=read('parameters/target_bindings.csv')
+ binding={r['target_id']:r for r in supplement}
+ assert len(binding)==len(supplement) and set(binding)<={r['target_id'] for r in read('scope/targets_v1.csv')}
  for t in read('scope/targets_v1.csv'):
   valid=yes(t['applicable']);quant=t['quantity'];q=quant[0];s=quant[1:];mode=t['usage_mode'];end=t['to_state'];links=[]
   # Clues are keyed upstream sources for an endpoint; they need not identify a deployment.
@@ -50,24 +68,13 @@ def score(d):
   if s=='0' and t['gpu_sku']=='B200' and t['installed_gpus']=='8':links.append('L5-N06')
   if s=='0' and t['gpu_sku']=='H100 SXM' and t['installed_gpus']=='8':links+=['L5-F01','L5-F02']
   if not valid:links=[]
-  request={k:(int(v)if k in ('installed_gpus','sockets','active_gpus','instances','memory_GB','dimm_count')and v.isdigit()else v)for k,v in t.items()if v}
-  request.update(component=q,state=end)
-  hits=grants(reg['records'],reg['events'],request,'planning'if mode=='P'else'local') if valid and len(s)==1 else []
-  formal=len(hits)==1;pred=hits[0]['value_W'] if formal else None
-  reason=t['exclusion'] if not valid else {'P':'无同边界未见主机验证','K':'缺可定位的早期标定与独立验证','X':'无匹配状态、部署和原报同口径记录'}[mode]
-  ids='';source='';w=None
-  if valid and mode=='X'and s in ('2','22'):
-   for a in t['case_ids'].split():
-    job=dict(cases[a],target=q+s if s=='2'else'd'+q+s,use_mode='X')
-    if s=='2':job.update(from_state='',from_req_s='')
-    z=ask(job)
-    if len(z)==1 and z[0]['status'].startswith('原报'):ids=z[0]['keys'];source=z[0]['source'];w=z[0]['value_W'];reason=z[0]['reason']
-  if formal:source=hits[0]['source_id'];ids=hits[0]['evidence_id'];reason='approved'
-  calc=formal or w!=None
-  rows.append(dict(target_id=t['target_id'],group_id=t['group_id'],mode=mode,quantity=quant,applicable=valid,clue=bool(links),links=' '.join(sorted(set(links))),calculable=calc,formal=formal,transfer=formal and mode=='P',refused=valid and not calc,source_id=source,keys=ids,diagnostic_W=w,predicted_W=pred,reason=reason,direct=(calc if q=='B'else None),split=(calc and all(d['windows'][key].get('C_W')and d['windows'][key].get('R_W') for key in ids.split('|')if key in d['windows']) if q=='B' and not formal else None)))
+  job=request_for(t,cases,binding.get(t['target_id']))
+  row=project(t,job,reg,links);rows.append(row)
+  maps.append(dict(target_id=t['target_id'],status=row['status'],request_json=json.dumps({k:v for k,v in job.items() if v!='' and k not in ('case_id','review_note')},ensure_ascii=False,sort_keys=True),**{k:row.get(k) or job.get(k,'') for k in 'host_id version family_id source_id keys model deployment_id calibration_ref target_start target_parent target_reading time_scale_s from_state to_state from_req_s to_req_s route direct split'.split()}))
+ out('validation/target_map.csv',maps)
  for key,v in groups(rows,'mode','quantity').items():
-  keys={k for r in v for k in r['keys'].split('|')if k};meas=[d['windows'][k]for k in keys]
-  summary.append(dict(mode=key[0],quantity=key[1],total=len(v),**{k:sum(bool(x[k])for x in v)for k in ['applicable','clue','calculable','formal','transfer','refused']},direct=sum(bool(x['direct'])for x in v)if key[1][0]=='B'else None,split=sum(bool(x['split'])for x in v)if key[1][0]=='B'else None,families=len(set(x['family_id']for x in meas)),hosts=len(set(x['host_id']for x in meas)),known_sessions=len(set(x['session_id']for x in meas if x['session_id'])),source_means=len(meas)))
+  keys={k for r in v for k in r['keys'].split('|')if k};meas=[d['windows'][k]for k in keys if k in d['windows']]+[x for x in reg.get('evidence',[]) if x['evidence_id'] in keys]
+  summary.append(dict(mode=key[0],quantity=key[1],total=len(v),**{k:sum(bool(x[k])for x in v)for k in ['applicable','clue','calculable','formal','transfer','refused']},direct=sum(bool(x['direct'])for x in v)if key[1][0]=='B'else None,split=sum(bool(x['split'])for x in v)if key[1][0]=='B'else None,families=len(set(x['family_id']for x in meas)),hosts=len(set(x['host_id']for x in meas)),known_sessions=len(set(x['session_id']for x in meas if x.get('session_id'))),source_means=len(meas)))
  out('validation/all_targets.csv',rows);out('parameters/coverage.csv',summary)
  overall=[]
  for (mode,),v in groups(rows,'mode').items():

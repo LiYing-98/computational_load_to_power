@@ -1,0 +1,26 @@
+[
+  {
+    "command": "python -B -X utf8 reproducibility/review.py",
+    "exit_code": 0,
+    "stdout": "{\"BW_refit\": 180, \"ORFEO\": {\"grid\": 10752, \"passed95\": {\"NG_60\": 9858, \"NGC_60\": 822, \"NG_900\": 658, \"NGC_900\": 55}, \"complete\": {\"NG_60\": 9780, \"NGC_60\": 815, \"NG_900\": 617, \"NGC_900\": 48}, \"same_and_expanded_mae\": [15.60926, 14.26132]}, \"registry\": {\"windows\": 11184, \"pairs\": 222, \"targets\": 5502, \"interface\": 18329, \"query_outputs\": 21, \"kit_and_extension\": 152, \"additional_queries\": 32}, \"status\": \"PASS\"}\n",
+    "stderr": ""
+  },
+  {
+    "command": "python -B -X utf8 -m unittest discover -s tests -v",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "test_accounting (test_ledger.Ledger.test_accounting) ... ok\ntest_bw_lstsq (test_sources_recheck.SourceChecks.test_bw_lstsq) ... ok\ntest_cooling_group (test_sources_recheck.SourceChecks.test_cooling_group) ... ok\ntest_extra_integral (test_sources_recheck.SourceChecks.test_extra_integral) ... ok\ntest_orfeo_drift (test_sources_recheck.SourceChecks.test_orfeo_drift) ... ok\ntest_delivery (test_study.Study.test_delivery) ... ok\ntest_live_registry (test_study.Study.test_live_registry) ... ok\ntest_planning_split (test_study.Study.test_planning_split) ... ok\ntest_queries (test_study.Study.test_queries) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 1.202s\n\nOK\n"
+  },
+  {
+    "command": "python -B -X utf8 src/compressed5.py --check",
+    "exit_code": 0,
+    "stdout": "CompressedCoT OK: 170 X-only windows, no B/R, 1700 masks, 160+1 summary groups, thermal holdout.\n",
+    "stderr": ""
+  },
+  {
+    "command": "python -B -X utf8 src/trace5_compute.py --verify",
+    "exit_code": 0,
+    "stdout": "trace5: X-only. 25 windows, 21 contrasts, 4 PDU recordings, 11 KIT vector comparisons, mixed-run folds verified.\n",
+    "stderr": ""
+  }
+]

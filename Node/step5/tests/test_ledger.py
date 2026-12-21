@@ -28,45 +28,36 @@ def synthetic_context(d):
     return {**meta, **d}
 
 
-def fixture_record(target):
-    return dict(record_id='test_'+target,source_id='synthetic',version='v1',host_id='U',target_id=target,
-                component='B',value_W=520,provenance='derived',evidence_id='test_window',boundary='AC_input',
-                state='S0',policy='balanced',gpu_sku='test_device',installed_gpus=4,
-                cpu_sku='test_package',sockets=2,verified_NG=True,verified_C=False,
-                transfer_basis='independent synthetic matched host')
+from synthetic5 import query,record as make_record,fixture,event
 
-
-def event(record,scope,version,status):
-    return dict(record_id=record['record_id'],scope=scope,revision=version,status=status,
-                reviewer='synthetic QA',fingerprint=L.fingerprint(record))
-
+def fixture_record(target,mode='P'):
+    q=dict(query(mode),target_id=target)
+    return make_record(q,value=520,ident='test_'+target)
 
 def count_targets(d):
     demands=[fixture_record(k) for k in d['demand_ids']]
     records=[fixture_record(k) for k in d['eligible_source_targets']]
-    changes=[event(r,'planning',1,'approved') for r in records]
-    before=L.coverage(d['demand_ids'],records,changes,demands)
+    reg=fixture(query(),records)
+    changes=reg['events']
+    before=L.coverage(d['demand_ids'],records,changes,demands,registry=reg)
     changes.append(event(fixture_record(d['revoked_target']),'planning',2,'revoked'))
-    after=L.coverage(d['demand_ids'],records,changes,demands)
+    after=L.coverage(d['demand_ids'],records,changes,demands,registry=reg)
     return dict(before_covered=before['covered'],after_covered=after['covered'],denominator=before['denominator'])
 
-
 def lifecycle(d):
-    record=fixture_record('fixture')
-    record['record_id']=d['record']
-    record.update(d.get('edits',{}))
-    log=[]
-    local,plan=[],[]
-    for i,step in enumerate(d['stages'],1):
-        who='planning' if step.endswith('planning') else 'local'
-        status='approved' if step.startswith('approved_') else 'revoked' if step.startswith('revoked') else step
-        log.append(event(record,who,i,status))
-        if step=='edit':
-            record['value_W']+=1
-        q={**record,**d.get('request',{})}
-        local.append(bool(L.grants([record],log,q,'local')))
-        plan.append(bool(L.grants([record],log,q,'planning')))
-    return dict(local_available=local,transferred_available=plan)
+    def path(mode,scope):
+        r=fixture_record('fixture',mode);r['record_id']=d['record']
+        reg=fixture(query(mode),[r])
+        r.update(d.get('edits',{}))
+        log=[];sequence=[]
+        for i,step in enumerate(d['stages'],1):
+            who='planning' if step.endswith('planning') else 'local'
+            status='approved' if step.startswith('approved_') else 'revoked' if step.startswith('revoked') else step
+            log.append(event(r,who,i,status))
+            if step=='edit':r['value_W']+=1
+            sequence.append(bool(L.grants([r],log,{**r,**d.get('request',{})},scope,reg)))
+        return sequence
+    return dict(local_available=path('K','local'),transferred_available=path('P','planning'))
 
 
 def pair_rows(d):
@@ -92,13 +83,30 @@ def log_case(data):
                 sensitivity_rows=len(evaluated['sensitivity']),intervals=len(evaluated['intervals']))
 
 
+def fixture_ratio(scope='all', k=.8, reference=500, B=360, all_active=False):
+    """Synthetic evidence for both sides of one ratio, never a calibration."""
+    cards=['g0','g1','g2','g3']
+    active=cards[:] if all_active else cards[:2]
+    context=dict(host_id='synthetic',deployment_id='test',ratio_contract='arithmetic_v1',ratio_scope=scope)
+    side=dict(context,gpu_ids=cards if scope=='all' else active,unit='W',duration_s=60,statistic='steady_mean')
+    d=dict(context,window_id='point',installed=len(cards),active=len(active),physical_gpu_ids=cards,
+           active_gpu_ids=active,ratio=k,ratio_definition='G_target_W/G_reference_W',ratio_matched=True,
+           reference_W=reference,reference_window_id='anchor',reference_reading_key='synthetic/anchor',
+           Bt=B,same_boundary=True,boundary='AC_input',
+           numerator=dict(side,window_id='point'),
+           denominator=dict(side,window_id='anchor',W=reference,measured=True,reading_key='synthetic/anchor'))
+    if scope=='active' and not all_active:
+        d.update(inactive_W=[30,40],inactive_gpu_ids=cards[2:],inactive_host_id='synthetic',inactive_window_id='point')
+    return d
+
+
 def fixture_log():
     """Two complete feeds, two boards, two packages. Intervals are one second, for arithmetic only."""
     import datetime
     def utc(i):
         return datetime.datetime.fromtimestamp(1700000000+i,datetime.timezone.utc).isoformat()
     context=dict(host_id='synthetic',session_id='s')
-    host=dict(context,count_unit='node',host_proof='manifest',topology_id='t',topology_source='lab',
+    host=dict(context,service_source='test',action_source='trace',count_unit='node',host_proof='manifest',topology_id='t',topology_source='lab',
               sync_proof='bench',policy='test',clock_log='lab',background_list='OS',independent_N='True',
               independent_domains='True',active_feeds='["a","b"]',installed_gpus='2',physical_gpu_ids='["a","b"]',
               installed_sockets='2',physical_socket_ids='["a","b"]')
@@ -121,7 +129,7 @@ def fixture_log():
     block=dict(context,block_id='b')
     for w,state,start,end,*_ in segments:
         shared=dict(block,run_id='run',window_id=w,deployment_id='d')
-        windows.append(dict(shared,kind='transition' if w=='drain' else 'stable',expected_state=state,phase=w,
+        windows.append(dict(shared,kind='transition' if w=='drain' else 'stable',expected_state=state,phase=w,action_id='z' if w=='drain' else '',
                             policy='test',topology_id='t',service_mode='online',plan_req_s='1' if w=='run' else '0',
                             start_utc=utc(start),end_utc=utc(end)))
         if w!='drain':
@@ -131,9 +139,11 @@ def fixture_log():
                              request_count=requests,completion_count=requests,new_accepts=requests,rejection_count='0',
                              failed='0',in_flight='0',decoding='0',queued='0',engine_loaded=active,resident=active,
                              warm=active,ready=active,overlaps_call=str(w=='run'),stable='True',background_clean='True'))
-    events=[dict(block,event_block='z',event_source='trace',milestone=k,utc_time=utc(t))
+    events=[dict(block,event_block='z',event_source='trace',run_id='run',deployment_id='d',
+                 from_window='run',to_window='post',quality_flag='ok',milestone=k,utc_time=utc(t))
             for k,t in [('stop_send',6),('last_completion',6.9),('empty_ready',7)]]
-    pairs=[dict(pair_id='stop',from_window='run',to_window='post',shared_baseline_id='post',
+    pairs=[dict(block,pair_id='stop',from_window='run',to_window='post',shared_baseline_id='post',
+                run_id='run',event_source='trace',deployment_id='d',
                 contrast='stop',transition_ids='drain',event_block='z')]
     return dict(hosts=[host],channels=channels,readings=readings,windows=windows,measurement_log=logs,
                 pairs=pairs,milestones=events)
@@ -258,7 +268,7 @@ def additional():
     add('整机基准路径',dict(Nb=900,Gb=200,Gt=800,dB=50),Nt=1550)
     add('非卡基准路径',dict(Bb=700,Gt=800,dC=30,dR=20),Nt=1550)
     add('有符号负增量',dict(Bb=700,Gt=800,dC=-30,dR=-20),Nt=1450)
-    add('完全相容的比值参考',dict(ratio=.8,ratio_matched=True,reference_W=1000,Bt=750),Nt=1550)
+    add('完全相容的比值参考',fixture_ratio(reference=1000,B=750),Nt=1550)
     for msg,d in [
         ('冲突的绝对值',dict(Bt=750,Ct=210,Rt=540)),('同时提交基准与绝对值',dict(Bt=750,Bb=700,dB=50)),
         ('重复的增量',dict(Bb=700,dC=30,dR=20,dB=50)),('缺R增量',dict(Bb=700,dC=30)),

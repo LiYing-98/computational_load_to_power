@@ -152,8 +152,13 @@ def paired(a,b,component='B',allow_reverse=False):
     """Only matched windows. The B result on the stricter mask is always distinct."""
     if not all(known(a.get(k)) and a.get(k)==b.get(k) for k in ('host_id','session_id','policy','boundary','topology_id')):
         raise ValueError('主机、会话、策略或计量边界不一致')
+    for field in ('block_id','run_id'):
+        if (field in a or field in b) and (not known(a.get(field)) or a[field]!=b.get(field)):
+            raise ValueError('实验块或运行键不一致')
     if a.get('window_id')==b.get('window_id') or not known(a.get('window_id')) or not known(b.get('window_id')):
         raise ValueError('窗口键不明或重复')
+    if not all(number(row.get(k)) for row in (a,b) for k in ('start_s','end_s')):
+        raise ValueError('窗口时序非法')
     if a['start_s']>=a['end_s'] or b['start_s']>=b['end_s']:
         raise ValueError('窗口时序非法')
     if not (a['end_s']<=b['start_s'] or (allow_reverse and b['end_s']<=a['start_s'])):
@@ -162,11 +167,30 @@ def paired(a,b,component='B',allow_reverse=False):
         raise ValueError('状态不明')
     if 'S0' not in (a['state'],b['state']) and (not known(a.get('deployment_id')) or a['deployment_id']!=b.get('deployment_id')):
         raise ValueError('部署不一致')
+    if 'S0' in (a['state'],b['state']):
+        bare,loaded=(a,b) if a['state']=='S0' else (b,a)
+        if (bare.get('deployment_id') and bare['deployment_id']!=loaded.get('deployment_id') or
+            bare.get('service_mode') not in ('',None,'bare',loaded.get('service_mode'))):
+            raise ValueError('裸空闲与原实验不匹配')
+    elif 'service_mode' in a or 'service_mode' in b:
+        if not known(a.get('service_mode')) or a['service_mode']!=b.get('service_mode'):
+            raise ValueError('服务模式不一致')
     if component not in ('B','R'):
         raise ValueError('核算分项非法')
     mask='NG' if component=='B' else 'NGC'
     if not all(x.get('pass_'+mask) is True and x.get('negative_'+mask) is False for x in (a,b)):
         raise ValueError('共同区间覆盖不足或负差')
+    for row in (a,b):
+        if 'valid_'+mask+'_s' in row:
+            if not fraction(row['valid_'+mask+'_s'],row['end_s']-row['start_s']) or row.get('negative_s_'+mask):
+                raise ValueError('共同区间覆盖不足或负差')
+        if 'mask_'+mask in row and row['mask_'+mask]!=row['window_id']+' / intervals.'+mask:
+            raise ValueError('计量掩码与窗口键不一致')
+        if any(not nonneg(row.get(k+'_'+mask+'_W')) for k in ('NGB' if component=='B' else 'NGCBR')):
+            raise ValueError('端点计量不全')
+        if abs(row['N_'+mask+'_W']-row['G_'+mask+'_W']-row['B_'+mask+'_W'])>1e-6 or (
+           component=='R' and abs(row['B_NGC_W']-row['C_NGC_W']-row['R_NGC_W'])>1e-6):
+            raise ValueError('单窗计量不闭合')
     delta={}
     for k in ('NGB' if component=='B' else 'NGCBR'):
         v=k+'_'+mask+'_W'

@@ -13,6 +13,36 @@ def eq(a,b,tol=1e-6):assert abs(float(a)-float(b))<tol,(a,b)
 def pc(err):
  a=sorted(abs(x) for x in err);h=(len(a)-1)*.90
  return a[int(h)]+(h-int(h))*(a[math.ceil(h)]-a[int(h)])
+def supplemental():
+ from statistics import mean
+ metrics={}
+ for r in rd('revision/blackwell/calibration'):
+  key=(r['rate'],r['quantity'],r['operator'])
+  assert key not in metrics
+  tests=[z for z in rd('revision/blackwell/calibration_errors') if (z['rate'],z['quantity'],z['operator'])==key]
+  assert len({x['test'] for x in tests})==len(tests)==8
+  errors=[float(x['predicted_W'])-float(x['observed_W']) for x in tests]
+  eq(mean(errors),r['bias_W']);eq(mean(map(abs,errors)),r['MAE_W']);eq(pc(errors),r['P90_W']);eq(max(map(abs,errors)),r['max_W'])
+  for t in (5,10,20,50):eq(sum(abs(x)>t for x in errors)/8,r['rate_over_'+str(t)+'W'])
+  metrics[key]=r
+ assert len(metrics)==20
+ folds=rd('revision/blackwell/folds');assert len(folds)==180
+ for r in folds:
+  if r['route']=='split':eq(float(r['error_W'])**2,float(r['eC_W'])**2+float(r['eR_W'])**2+float(r['cross_W2']))
+ mask=doc('revision/orfeo/mask/audit.json')
+ assert mask['legacy_replay_n']==mask['new_n']==len(rd('revision/orfeo/mask/comparison'))
+ assert not mask['missing_inputs'] and max(mask['max_abs_legacy_vs_archive'].values())<1e-6
+ checks=rd('revision/orfeo/mask/independent')
+ assert all(abs(float(v))<1e-6 for r in checks for k,v in r.items() if k.startswith('max_') and v)
+ routes=doc('revision/orfeo/routes/check.json')
+ assert routes['status']=='PASS'
+ for path,h in routes['inputs'].items():assert sig(path)==h
+ assert sig('parameters/registry.json')==doc('revision/tests/original/worktree.json')['registry']
+ for k in ['approval','bidirectional','entry_consistency','account/actions','account/gpu','account/scaling']:
+  a=rd('revision/tests/'+k);assert a and all(x['passed']=='True' for x in a)
+ answered=Counter(x['mode'] for x in rd('validation/all_targets')if x['calculable']=='True')
+ assert answered=={'X':12} and all(x['formal']=='False' for x in rd('validation/all_targets'))
+ return dict(calibration_cells=len(metrics),folds=len(folds),raw_check_groups=len(checks),mask_changes=len(mask['recovered_NGC_support']),comparison=routes['status'],calculable_by_mode=dict(answered))
 def history():
  assert len(unique('history/interface_keys','row_id'))==8197
  assert len(unique('history/reference_links','reference_id'))==67
@@ -133,8 +163,13 @@ def links():
  return dict(windows=len(w),pairs=len(pairs),targets=len(targets),interface=len(table),query_outputs=len(ans),kit_and_extension=len(rd('tests/ledger_results')),additional_queries=len(rd('tests/query_results')))
 if __name__=='__main__':
  if not __debug__:raise RuntimeError('enable assertions')
- history();r=dict(BW_refit=bw(),ORFEO=orfeo(),registry=links(),status='PASS')
- if (P/'reproducibility/files.csv').is_file():
-  for a in rd('reproducibility/files'):assert sig(a['path'])==a['sha256'],a['path']
- if (P/'reproducibility/public_check.json').is_file():assert doc('reproducibility/public_check.json')==r
+ sys.path.insert(0,str(P/'reproducibility'))
+ from review_relations import check
+ history();r=dict(version='5.1',relations=check(),revision=supplemental(),BW_refit=bw(),ORFEO=orfeo(),registry=links(),status='PASS')
+ if sys.argv[1:] not in ([],['--tables']):raise SystemExit(2)
+ if not sys.argv[1:]:
+  assert doc('reproducibility/public_check.json')==r
+  for name in ('files','public_manifest'):
+   for a in rd('reproducibility/'+name):
+    assert sig(a['path'])==a['sha256'] and (P/a['path']).stat().st_size==int(a['bytes']),a['path']
  print(json.dumps(r,ensure_ascii=False))

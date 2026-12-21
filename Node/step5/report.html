@@ -1,8 +1,8 @@
-<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>推理服务器的非 GPU 功率与剩余项</title>
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>推理服务器的非 GPU 功率与剩余项　·　5.1 修订版</title>
 <style>
 *{box-sizing:border-box}body{background:#ebf1f4;margin:0;font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:#19344c;overflow-wrap:anywhere}article{margin:22px auto;background:white;max-width:935px;padding:3.8%;line-height:1.8;border-top:4px solid #117a76}h1,h2,h3{line-height:1.36;letter-spacing:.01em}h1,h2{color:#103854}h3,strong{color:#116968}h3{font-size:1.14em}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:90%;line-height:1.46}td,th{border-bottom:1px solid #dce5e8;text-align:left;padding:.49em}th{background:#153b55;color:#fff;font-weight:600}tbody tr:nth-of-type(even){background:#eff6f6}a{color:#086564;text-decoration:underline;text-underline-offset:3px}img{width:100%;height:auto;display:block}article a:hover{color:#b54f28}ul{padding-left:1.3em}li{margin:.5em 0}
 @media print{body{background:white}article{break-after:page;border:0;margin:0;padding:0}article:last-child{break-after:auto}}
-</style><body><article><h1>推理服务器的非 GPU 功率与剩余项</h1>
+</style><body><article><h1>推理服务器的非 GPU 功率与剩余项　·　5.1 修订版</h1>
 <p><strong>研究结论　优先建立目标机非 GPU 合计的实测基线，按部署分别验证。</strong> 直接预测 B 只需整机与全部实装 GPU 两类计量，具备额外 CPU 数据时可以检查变化构成。当前既不能按配置清单给未建成服务器分配通用瓦数，也不能用一个固定比例把 GPU 预测扩展到整机。</p>
 <h2>研究对象和可交付范围</h2>
 <table>
@@ -43,7 +43,7 @@
 </table>
 <p>合格运行 B₂、R₂ 同样为 <strong>0 台</strong>。可按原报读数复算运行差额的核心材料是 Blackwell 一台服务器。另有 ORFEO 一台八卡推理服务器的能耗表，可按相同词元分母反折。后者与原始遥测中出现的相同主机名不重复计数。以下结果区分事前规划 P、目标机已有历史标定 K 和事后诊断 X。所有已见文献的留出结果和状态不明的跨时段模型均属 X。</p>
 <h3>两项决定</h3>
-<p><strong>运行估算</strong>　同一批 416 个后半日分钟窗中，直接和分项均值的主机等权 MAE 都为 15.61 W。直接法扩充无 CPU 记录的开发窗后为 14.26 W。减少测点可以增加可用历史，尚未证明多拟合一个分项能稳定降低误差。</p>
+<p><strong>运行估算</strong>　416 个后半日分钟窗按整日插值时，同窗均值和扩充历史均值的机均 MAE 为 15.61、14.26 W。先切分原始支撑再插值为 15.63、14.28 W。删机或改变覆盖门可反转排序。结论与适用条件见第 17–18 节。</p>
 <p><strong>调节估算</strong>　常量会把变化预测成零。gpt-oss 两次相邻升档分别漏掉 31、32 W 的非 GPU 增量，相当于相应整机差的 40.8%、42.7%。调档、停发后排空和卸载必须用各自事件检验。</p>
 <p><a href="decision.md">决策摘要</a>　·　<a href="scope/protocol.md">预登记</a>　·　<a href="README.md">数据入口</a>　·　<a href="reproducibility/review.py">独立复算程序</a></p>
 </article>
@@ -438,7 +438,7 @@
 </table>
 <h3>末位舍入能改变方向判断</h3>
 <p>按两位小数分别传播 ±0.005。对同一点共用 T，先对相减的能量列构造最坏界。没有闲卡时闲卡项为结构零。对两点变化取后态下界减前态上界，反向得上界。8 点 R 均与 Other 反折区间相交。五个相邻用卡数对照中，3 个 ΔB、1 个 ΔR 的区间严格为正。GPT-OSS 的 4→8 卡 ΔB 为 149 W，约 14–284 W，ΔR 为 153 W，约 −36 至 341 W。Llama 的 4→8 卡 ΔR 为 194 W，约 66–322 W。</p>
-<p>这些范围只反映报表精度。改变参与数也改变并行、吞吐及资源调度。不能由五对估每增加一张卡的固定影响，更不能把它们列为同部署调档。原文主机 dgx005 与下页遥测同名，论文试验时段没有逐条回连。</p>
+<p>若 Other 单独取整，五对中 ΔR 严格为正增至 4 对，GPT-OSS 4→8 卡为 99–206 W。取整顺序未证实。两种边界都只反映报表精度。换卡不等同于同部署调档。论文 dgx005 与后文遥测未按时间配对。</p>
 <p><a href="orfeo/windows.csv">逐列折算与界限</a>　·　<a href="orfeo/pairs.csv">五对变化</a></p>
 </article>
 <article><h2>9　同一主机按时间重建 N、G 与 C</h2>
@@ -566,7 +566,7 @@
 <article><h2>13　标定成本和全部可用数据</h2>
 <h3>先辨别部署，再判断要采多久</h3>
 <p>双卡两部署各用独立的 1 请求/秒均值标定，预测各自其余四档，MAE 为 17.00、21.25 W，合计 19.125 W、最大 53 W。保持两条低档均值的总预算，改用单个主机常量，合计 MAE 为 33.50 W、最大 55.5 W。借另一部署全档均值的 MAE 为 53.60 W。原表没有会话时间顺序，不能代表冷启动、重启后或异日可达精度。</p>
-<p>ORFEO 按 UTC 正午切分。对每台机器取最早 1、3、5 个达门开发窗及全部早窗，固定同一批后半日记录。主指标先在每机算 MAE 再等权平均。下表均为中位数路线，单位 W。</p>
+<p>ORFEO 以 UTC 正午划分窗。此处整日插值，跨界原始支撑见第 18 节。每机取最早 1、3、5 个及全部合格早窗测试相同晚窗。主指标按机等权，下表为中位数法，单位 W。</p>
 <table>
 <thead>
 <tr>
@@ -737,11 +737,24 @@
 <article><h2>16　交接、补测与验收意见</h2>
 <h3>本轮建议</h3>
 <p>建议保留测量定义、预登记、逐源版本、共同时间积分、唯一配对误差和准入程序。Blackwell 只作原报档位诊断，ORFEO 分为论文条件反折和另一时段的原始遥测，机柜及规模只作明确情景。暂缓冻结通用 B、R 常量、跨机回归系数和调节时限。是否冻结由研究负责人决定。</p>
-<p><a href="results/step6_interface.csv">交接表</a> 含 18,329 行，分别记录参考、条件窗、端点、缺证、代理和需求。字段字典说明 67 列。以原始键和依赖回连，互斥组不得求和。所有正式可接入与独立整机验证资格均关闭。已复查 GPU 稳态绝对 W 与相对 k 的冻结契约。未同时取得未重叠事前输入、同窗实装全卡和独立整机观测，不运行端到端试验。若使用预测 G 倒算 R 将引入 −eG；整机直接合成时 eN=eG+eB，分项法 eB=eC+eR。只在<a href="validation/gpu_error.csv">误差传播表</a>列假设偏差。</p>
+<p><a href="results/step6_interface.csv">交接表</a> 含 18,329 行，分别记录参考、条件窗、端点、缺证、代理和需求。字段字典说明 96 列。以原始键和依赖回连，互斥组不得求和。所有正式可接入与独立整机验证资格均关闭。已复查 GPU 稳态绝对 W 与相对 k 的冻结契约。未同时取得未重叠事前输入、同窗实装全卡和独立整机观测，不运行端到端试验。若使用预测 G 倒算 R 将引入 −eG；整机直接合成时 eN=eG+eB，分项法 eB=eC+eR。只在<a href="validation/gpu_error.csv">误差传播表</a>列假设偏差。</p>
 <h3>如果只能补一次</h3>
 <p>优先同一台双路 EPYC 9554、四卡 H100，校时前后保留时钟差。先做预试定低中高档，按三轮平衡顺序重复。每块测 E0 裸空闲、E1 预热待机、E2–E4 中指定运行档、E5 停发排空后待机、E6 卸载恢复。45×300 秒稳定段共 3 小时 45 分钟。另计预热、冷却、排空、异常重试和连续低中高中低、逆序往返。保留发送、接纳、完成、失败、队列、在途、延迟和恢复时间。</p>
 <p>最低测点为全路 AC 与全部实装 GPU。补两路封装才能检验 R。独立 DRAM、进风温度、转速及功率、PSU 分路、网卡和存储能帮助解释差额。E7 改参与卡数时追踪 TP、线程和 NUMA。E8 单独测并跑。随后需同机异日和第二台同型机独立留出。一台的结果只能减少本机不确定性。</p>
 <h3>验收</h3>
-<p>20 个需求案例返回 21 条记录，包含 3 个原报端点、1 个双方案柜级查询、14 个缺证、1 个不适用和 1 个非法输入。42 项指定合成测试和 110 项核算扩展、32 项查询边界检查及附加独立测试通过。缓存重放两次，258 份确定性输出一致。独立程序重新计算 180 条主要及补充留出预测和 10,752 个遥测时间格。未重训 GPU，未启动硬件、推送或进入下一阶段。</p>
+<p>20 个需求案例返回 21 条记录，包含 3 个原报端点、1 个双方案柜级查询、14 个缺证、1 个不适用和 1 个非法输入。42 项指定合成测试和 110 项核算扩展、32 项查询边界检查及附加独立测试通过。缓存重放两次，309 份确定性输出一致。独立程序重新计算 180 条主要及补充留出预测和 10,752 个遥测时间格。未重训 GPU，未启动硬件、推送或进入下一阶段。</p>
 <p><a href="measurement_plan/README.md">补测手册</a>　·　<a href="results/planning_answers.csv">规划答复</a>　·　<a href="reproducibility/determinism.json">重放回执</a>　·　<a href="README.md">验收入口</a></p>
+</article>
+<article><h2>17　专项复算　何时能按部署使用常量</h2>
+<p><img src="figures/09_calibration.png" alt="两种常量的标定档敏感性" /></p>
+<p>同一台 Blackwell 上的两种部署各用一个均值标定，另一个方案把这两点合成一个常量。两种方案都需要名义 1,800 秒，余下 8 点同题比较。按部署的 B 误差在五次比较中均下降，R 只在 1 和 4 请求/秒改善。不同标定档留下不同的测试档，不跨行挑最优值。</p>
+<p>若以全档最大绝差为准，即使使用已见数据上的最优常量，Qwen 的 C、R、B 仍至少需要 3.5、14、14.5 W 容差，gpt-oss 对应 14.5、21.5、31.5 W。扣除独立 DRAM 后，R 的下界只降至 13.5 和 21.5 W。20 W 容差下，用常量近似 gpt-oss 的 B 或 R 均不可行。</p>
+<p>预测运行功率和预测变化量分别验证。运行留一档，调档同时留出两个端点。直接线性法的运行 MAE 14.19 W 好于均值法的 16.45 W，调档 MAE 22.94 W 却高于 15.25 W。gpt-oss 8→16 整机增加 75 W，固定 B 漏掉 32 W，已知 CPU 且固定 R 仍漏掉 31 W。逐折误差和交叉项见<a href="revision/report.md">专项报告</a>。</p>
+</article>
+<article><h2>18　专项复算　时间交集、换卡与交接</h2>
+<p><img src="figures/10_sensitivity.png" alt="两项敏感性" /></p>
+<p>原始遥测复跑后，仅 4 个格子的有效时长因移除 Sum 限制而改变，95% 达门键不变。主掩码只含所需分路，Sum 只在额外交集校验。整日插值下 NG 训练和 NGC 测试共享 21 个原始支撑键。正午先分割再插值消除重叠，原 416 个 95% 测试键全部保留。此时同窗与扩充历史均值法的机均 MAE 为 15.63 与 14.28 W。</p>
+<p>整日插值的扩充历史使按窗 P90 从 34.95 升到 39.36 W。去掉 gpu002 后其余六机的均值 MAE 从 13.732 升至 13.781 W。改为 90% 训练门也会反转。依赖取整顺序的换卡对照只能给条件范围。两项诊断均不能替代异机验证。</p>
+<p>5.1 版交接中，S02 的原向变化为 D，原向削减及反向变化为 −D，反向削减为 D。仅其 16 行的 cut_W 兼容别名取 D。Qwen 16→8 为负削减，不能截零。O5P 瓦数只相减一次。四个入口共用准入逻辑，K 不默认扩台。真实审批为空，未赋予正式规划或独立验证资格。</p>
+<p><a href="revision/acceptance_matrix.csv">分项验收</a>　·　<a href="revision/changes.csv">变更记录</a>　·　<a href="revision/orfeo/mask/comparison.csv">新旧窗口</a></p>
 </article></body></html>

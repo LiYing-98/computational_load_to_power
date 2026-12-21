@@ -2,13 +2,54 @@
   "status": "PASS",
   "claim": "methods and evidence handoff only",
   "historical_review": "re-executed, offline",
+  "version": "5.1",
   "kit_inputs": 19,
   "upstream_changed_reviewed": 7,
-  "deterministic_outputs": 258,
+  "deterministic_outputs": 309,
   "cache_replay_passes": 2,
-  "command_count": 21,
+  "command_count": 24,
   "standalone_copy": "PASS python -I -B -X utf8 reproducibility/review.py, no upstream inputs",
   "independent": {
+    "version": "5.1",
+    "relations": {
+      "status": "PASS",
+      "rows": 18329,
+      "types": {
+        "window": 12123,
+        "incomplete": 182,
+        "contrast": 436,
+        "reference": 68,
+        "proxy": 18,
+        "demand": 5502
+      },
+      "numeric": {
+        "window_B": 11002,
+        "window_R": 1121,
+        "contrast_B": 222,
+        "contrast_R": 214
+      },
+      "recomputed": 12559,
+      "intensity_formulas": 16,
+      "reference_links": 12,
+      "masks": 29,
+      "BW_endpoint_pairs": 20,
+      "scale": {
+        "rows": 283,
+        "both_directions": 160,
+        "absolute": 100,
+        "mixed": 4
+      }
+    },
+    "revision": {
+      "calibration_cells": 20,
+      "folds": 180,
+      "raw_check_groups": 70,
+      "mask_changes": 4,
+      "comparison": "PASS",
+      "calculable_by_mode": {
+        "X": 12
+      }
+    },
     "BW_refit": 180,
     "ORFEO": {
       "grid": 10752,
@@ -41,7 +82,12 @@
     "status": "PASS"
   },
   "tests": {
-    "methods": 9,
+    "methods": 24,
+    "approval": 262,
+    "bidirectional": 189,
+    "calibration": 160,
+    "synthetic_masks": 16,
+    "additional_account_and_events": 173,
     "accounting": {
       "kit": 42,
       "extension": 110
@@ -51,16 +97,22 @@
   },
   "reports": {
     "report": {
-      "pages": 18,
-      "images": 8,
+      "pages": 20,
+      "images": 10,
       "min_gap_px": 15,
-      "sha256": "323d52e4c6106188cf131683ea9366f8c70e149986ad84b23c324570831b7810"
+      "sha256": "7308c201f6ed3b64d695ab555d66da2efe9fcbb9e8f67edd3f921eb293a8c098"
     },
     "decision": {
       "pages": 2,
       "images": 0,
       "min_gap_px": 35,
-      "sha256": "4c7b5142a273c0d32a6fb2694a2ae14773e89d050640e04e2711a192db05ec7b"
+      "sha256": "124f4a14a78175a7320959638850870d4b10164a4687f2d73104dc5e92bf1b51"
+    },
+    "revision/report": {
+      "pages": 8,
+      "images": 2,
+      "min_gap_px": 93,
+      "sha256": "b209e2e32122873e4406ac1eaacae3da0c94baa2e121321d3f3753815119624a"
     }
   },
   "frozen": {
@@ -82,7 +134,7 @@
     "symlinks": "skip",
     "matched_git_status": true,
     "baseline": "71f322c5cd76d54463ff64a4611427c0187e097e119076d6310b5e91bb33299b",
-    "checked": "2026-12-20T23:02:16+08:00"
+    "checked": "2026-12-21T08:27:45+08:00"
   },
   "observations": "X only, zero approved B/R values",
   "not_run": [
@@ -94,6 +146,6 @@
     "git publish",
     "Node_step6"
   ],
-  "local_links": 293,
-  "files_excluding_manifest": 350
+  "local_links": 471,
+  "files_excluding_manifest": 466
 }

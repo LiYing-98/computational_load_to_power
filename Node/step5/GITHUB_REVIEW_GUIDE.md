@@ -1,6 +1,6 @@
-# Node_step5 网页分析导读
+# Node_step5　5.1 本地修订审查
 
-本目录研究服务器非 GPU 合计 B 和剩余项 R。建议从 [两页摘要](decision.md)、[研究报告](report.md) 和 [验收记录](reproducibility/acceptance.json) 开始，再按问题核对下面的 CSV。研究文件保持交付时的内容，文中关于当时未上传的说明记录的是研究结束时的状态。
+优先看[专项报告](revision/report.md)、[逐项验收](revision/acceptance_matrix.csv)、[差异](revision/changes.csv)。[双卡标定](revision/blackwell/calibration.csv)、[路线敏感性](revision/orfeo/routes/summary.csv)和[舍入假设](revision/orfeo/rounding/differences.csv)是本轮新增的分析入口。主指标按机等权。正午先分隔原始支撑后用 split 版。不得把合成审批及端点回降当成实测事件。
 
 ## 适合先读的小表
 

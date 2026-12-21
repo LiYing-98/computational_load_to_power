@@ -25,6 +25,8 @@ def utc(x):
 
 
 def number(x):
+    if isinstance(x,bool):
+        raise ValueError('布尔量不是数值')
     n=float(x)
     if not L.number(n):
         raise ValueError('非有限值')
@@ -113,13 +115,15 @@ def channels_for(host, definitions, readings):
 
 def classify(w,logs):
     if w['kind']=='transition':
-        if not L.known(w['phase']):
+        if logs or w.get('state') not in ('',None,'transition'):
+            raise ValueError('过渡段混入稳态记录或状态冲突')
+        if not L.known(w['phase']) or w['expected_state']!='transition':
             raise ValueError('过渡窗需注明具体动作')
         return 'transition'
     if w['kind']!='stable':
         raise ValueError('未知时间窗类型')
     lines=sorted(logs,key=lambda r:utc(r['utc_time']))
-    if not lines:
+    if not lines or not L.known(w.get('service_source')):
         raise ValueError('无连续服务事件')
     previous=w['start_s']
     quantities=['request_count','completion_count','new_accepts','rejection_count','failed','in_flight','decoding','queued']
@@ -127,7 +131,8 @@ def classify(w,logs):
     for log in lines:
         if (utc(log['utc_time'])!=previous or utc(log['end_utc'])<=previous
             or any(log[k]!=w[k] for k in ('host_id','session_id','block_id','run_id','deployment_id'))
-            or not L.known(log['event_source']) or log['quality_flag']!='ok'):
+            or log['event_source']!=w['service_source'] or log['quality_flag']!='ok'
+            or log.get('state') and log['state']!=w.get('expected_state')):
             raise ValueError('服务时段不连续或主机、部署、证据冲突')
         previous=utc(log['end_utc'])
         if any(int(log[k])<0 for k in quantities):
@@ -156,9 +161,12 @@ def classify(w,logs):
         raise ValueError('登记状态与事件判定冲突')
     if state in ('S1','S2') and not L.known(w['deployment_id']):
         raise ValueError('缺部署')
+    if state=='S1' and w.get('plan_req_s') not in ('',None) and number(w['plan_req_s'])!=0:
+        raise ValueError('就绪窗存在计划发流')
     if state=='S2':
         field='batch' if w['service_mode']=='offline_batch' else 'plan_req_s'
-        if not L.known(w['service_mode']) or number(w[field])<=0 or not counts['new_accepts']:
+        if (w['service_mode'] not in (*ONLINE,'offline_batch') or number(w[field])<=0 or
+            (field=='batch' and not number(w[field]).is_integer()) or not counts['new_accepts']):
             raise ValueError('运行方式、计划负荷或接纳不足')
     return state
 
@@ -166,14 +174,17 @@ def classify(w,logs):
 def analyze_window(w,host,channels,issues,logs):
     start,end=utc(w['start_utc']),utc(w['end_utc'])
     row=dict(w,start_s=start,end_s=end,duration_s=end-start,boundary='AC_input')
-    if w['policy']!=host['policy'] or w['topology_id']!=host['topology_id']:
-        raise ValueError('策略或物理清单不一致')
-    if not all(L.known(w[f]) for f in ('run_id','block_id')):
-        raise ValueError('缺少真实运行或实验块')
+    row.update(service_source=host.get('service_source'),action_source=host.get('action_source'))
     reasons=[k+' '+msg for k,msg in issues.items()]
     try:
+        if w.get('policy')!=host.get('policy') or w.get('topology_id')!=host.get('topology_id'):
+            raise ValueError('策略或物理清单不一致')
+        if not all(L.known(w.get(f)) for f in ('run_id','block_id')):
+            raise ValueError('缺少真实运行或实验块')
+        if w.get('boundary','AC_input')!='AC_input':
+            raise ValueError('整机测量边界不符')
         row['state']=classify(row,logs)
-    except (KeyError,ValueError) as exc:
+    except (KeyError,ValueError,TypeError) as exc:
         row['state']='unconfirmed'
         reasons.append(str(exc))
     row['channel_ids']=' '.join(k for group in channels.values() for k,_,_ in group)
@@ -203,6 +214,11 @@ def analyze_window(w,host,channels,issues,logs):
                        for a,b,n,g,c in parts]
             row.update(mask_NG=w['window_id']+' / intervals.NG',mask_NGC=w['window_id']+' / intervals.NGC')
     for name in ('NG','NGC'):
+        # Never trust a caller-supplied derived eligibility flag, mask or coverage.
+        if any(w.get(k) not in (None,'') and str(w[k])!=str(row[k]) for k in
+               ('mask_'+name,'pass_'+name,'valid_'+name+'_s','coverage_'+name)):
+            reasons.append(name+' 预填掩码或覆盖与积分冲突')
+            row['pass_'+name]=False
         if not row['pass_'+name] or row['negative_'+name] or row['negative_s_'+name]:
             reasons.append(name+' 有效覆盖不足或负差待核')
             row['pass_'+name]=False
@@ -212,67 +228,136 @@ def analyze_window(w,host,channels,issues,logs):
     return row,tests,intervals
 
 
-def action_times(pair,a,b,windows,events):
-    """Elapsed & Wh for a completely logged stop, unload or shutdown. No deadline claims."""
-    if pair['contrast'] not in ('stop','unload','close'):
-        return {}
-    chain={'stop':['stop_send','last_completion','empty_ready'],
-           'unload':['stop_send','last_completion','empty_ready','begin_unload','engine_unloaded','background_restored'],
-           'close':['begin_unload','engine_unloaded','background_restored']}[pair['contrast']]
-    timeline=[event for event in events if event['event_block']==pair['event_block'] and ids(event)==ids(a)
-              and event['block_id']==a['block_id'] and L.known(event['event_source'])]
+ONLINE=('online','online_timed','online_finite')
+CHAINS={'stop':('stop_send','last_completion','empty_ready'),
+        'close':('begin_unload','engine_unloaded','background_restored'),
+        'shift':('change_level','level_stable')}
+CHAINS['unload']=CHAINS['stop']+CHAINS['close']
+LINKS=('host_id','session_id','block_id','run_id')
+EMPTY_ACTION=dict(observed_event=False,delay_s=None,last_completion_s=None,recovery_s=None,
+                  transition_Wh=None,B_transition_Wh=None,R_transition_Wh=None,
+                  guaranteed_cut_W=None,approved=False)
+
+
+def action_times(pair,a,b,windows,events,component):
+    """Run only after the component-specific endpoint comparison has succeeded."""
+    action=pair['contrast']
+    if action not in CHAINS:
+        raise ValueError('此类对照未定义实测动作')
+    event_id=pair.get('event_block')
+    src=a.get('action_source')
+    if (not L.known(event_id) or not L.known(src) or pair.get('event_source')!=src or
+            b.get('action_source')!=src or not L.known(a.get('service_source')) or
+            b.get('service_source')!=a['service_source']):
+        raise ValueError('动作键缺失或事件来源不一致')
+    if a.get('service_mode') not in ONLINE:
+        raise ValueError('在线动作不可套用到离线批量')
+    if any(pair.get(k) and pair[k]!=a[k] for k in ('service_mode','policy','topology_id','boundary')):
+        raise ValueError('动作声明与服务或测量条件冲突')
+    if not all(L.known(pair.get(k)) and pair[k]==a[k]==b[k] for k in LINKS):
+        raise ValueError('配对与运行、会话或实验块不一致')
+    if pair.get('deployment_id')!=a['deployment_id']:
+        raise ValueError('缺原常驻部署绑定')
+    if b['state']=='S0' and b.get('action_id')!=event_id:
+        raise ValueError('恢复的裸空闲未绑定本次卸载')
+    for key,side in (('from_rate',a),('to_rate',b)):
+        if action=='shift' or pair.get(key) not in (None,''):
+            expected=number(side['plan_req_s']) if side['state']=='S2' else 0
+            if number(pair[key])!=expected:
+                raise ValueError('动作档位与两端实际登记不符')
+    chain=CHAINS[action]
+    timeline=[m for m in events if m.get('event_block')==event_id]
     marker=index(timeline,lambda x:x['milestone'])
-    times=[utc(marker[m]['utc_time']) for m in chain]
-    if not L.known(pair.get('event_block')) or a['block_id']!=b['block_id'] or times!=sorted(times) or times[0]<a['end_s'] or times[-1]>b['start_s'] or times[-1]<=times[0]:
-        raise ValueError('停发、排空、卸载或恢复时序冲突')
+    if set(marker)!=set(chain):
+        raise ValueError('该动作里程碑缺失或混入无关标记')
+    for e in timeline:
+        if (any(e.get(k)!=a[k] for k in (*LINKS,'deployment_id')) or
+                e.get('from_window')!=a['window_id'] or e.get('to_window')!=b['window_id'] or
+                e.get('quality_flag')!='ok' or e.get('event_source')!=src):
+            raise ValueError('里程碑与来源、端点或动作身份不一致')
+    times={m:utc(marker[m]['utc_time']) for m in chain}
+    stamps=list(times.values())
+    if (stamps!=sorted(stamps) or stamps[0]!=a['end_s'] or stamps[-1]!=b['start_s'] or
+            stamps[-1]<=stamps[0]):
+        raise ValueError('动作时序冲突或未覆盖两端之间的完整时段')
+    phases=[]
+    if action in ('stop','unload'):
+        phases.append(('drain','stop_send','empty_ready'))
+    if action=='unload':
+        phases.append(('S1','empty_ready','begin_unload'))
+    if action in ('close','unload'):
+        phases.extend([('unload','begin_unload','engine_unloaded'),
+                       ('restore','engine_unloaded','background_restored')])
+    if action=='shift':
+        phases.append(('shift','change_level','level_stable'))
+    required=[(k,times[lo],times[hi]) for k,lo,hi in phases if times[hi]>times[lo]]
+    if any(times[j]==times[i] and k!='S1' for k,i,j in phases):
+        raise ValueError('关键阶段无正时长')
+    if not L.known(pair.get('transition_ids')):
+        raise ValueError('过渡段索引缺失')
     segs=[windows[k] for k in pair['transition_ids'].split()]
-    t=times[0]
+    t=stamps[0]
+    mask='NG' if component=='B' else 'NGC'
     for s in segs:
-        if (s['start_s']!=t or ids(s)!=ids(a) or s['block_id']!=a['block_id']
-            or s['state'] not in ('transition','S1') or s['policy']!=a['policy'] or s['topology_id']!=a['topology_id']
-            or (s['state']=='S1' and s['deployment_id']!=a['deployment_id'])
-            or not s['pass_NG'] or s['valid_NG_s']<s['duration_s']-1e-6):
-            raise ValueError('过渡时段与主机、动作或有效覆盖不匹配')
+        if (s['start_s']!=t or s['end_s']<=t or
+                any(s.get(k)!=a[k] for k in (*LINKS,'policy','topology_id','boundary','service_mode',
+                                            'deployment_id','action_source','service_source','channel_ids')) or
+                s.get('action_id')!=event_id):
+            raise ValueError('过渡段不连续或与运行、部署、策略、拓扑、通道或动作不符')
+        phase='S1' if s['state']=='S1' else s['phase'] if s['state']=='transition' else None
+        if phase=='S1' and s['state']!='S1':
+            raise ValueError('过渡段不能替代已证就绪窗口')
+        if not any(phase==key and lo<=t<s['end_s']<=hi for key,lo,hi in required):
+            raise ValueError('过渡阶段与动作里程碑不匹配')
+        if (s['pass_'+mask] is not True or s['negative_'+mask] or s['negative_s_'+mask] or
+                s['mask_'+mask]!=s['window_id']+' / intervals.'+mask or
+                abs(s['valid_'+mask+'_s']-s['duration_s'])>1e-6):
+            raise ValueError('过渡段 '+mask+' 掩码未全覆盖或有负差')
         t=s['end_s']
-    if t!=times[-1]:
+    if t!=stamps[-1]:
         raise ValueError('过渡日志不完整')
-    return dict(delay_s=t-times[0],last_completion_s=times[1]-times[0] if 'last_completion' in chain else '',
-                transition_Wh=sum(s['N_NG_Wh'] for s in segs),B_transition_Wh=sum(s['B_NG_Wh'] for s in segs),
-                R_transition_Wh=sum(s['R_NGC_Wh'] for s in segs) if all(s['pass_NGC'] and s['valid_NGC_s']>=s['duration_s']-1e-6 for s in segs) else None,
+    return dict(delay_s=t-stamps[0],last_completion_s=(times['last_completion']-stamps[0]
+                if 'last_completion' in times else None),recovery_s=(t-times['engine_unloaded']
+                if 'engine_unloaded' in times else None),
+                transition_Wh=sum(s['N_'+mask+'_Wh'] for s in segs),
+                B_transition_Wh=sum(s['B_'+mask+'_Wh'] for s in segs),
+                R_transition_Wh=sum(s['R_NGC_Wh'] for s in segs) if component=='R' else None,
                 observed_event=True)
 
 
 def analyze_pair(p,windows,events):
     a,b=windows[p['from_window']],windows[p['to_window']]
-    base=dict(pair_id=p['pair_id'],contrast=p['contrast'],host_id=a['host_id'],from_window=a['window_id'],to_window=b['window_id'],
-              from_state=a['state'],to_state=b['state'],shared_baseline_id=p['shared_baseline_id'],observed_event=False,
-              guaranteed_cut_W=None,approved=False)
-    if (p.get('host_id') and p['host_id']!=a['host_id']) or any(
-            p.get(k) and p[k]!=v for k,v in [('from_state',a['state']),('to_state',b['state'])]):
-        return [dict(base,reason='配对登记与实际窗口不符')]
-    if CONTRASTS.get(p['contrast'])!=(a['state'],b['state']):
-        return [dict(base,reason='无效的状态转换')]
-    if p['contrast']!='shift' and a['block_id']!=b['block_id']:
-        return [dict(base,reason='跨实验块')]
-    if p['contrast']=='shift':
-        if a['service_mode']!=b['service_mode']:
-            return [dict(base,reason='服务模式不一致')]
-        level='batch' if a['service_mode']=='offline_batch' else 'plan_req_s'
-        if number(a[level])==number(b[level]):
-            return [dict(base,reason='同档重复，单列波动')]
-        base.update(from_level=a[level],to_level=b[level],reload=a['block_id']!=b['block_id'])
-    why=[]
-    try:
-        base.update(action_times(p,a,b,windows,events))
-    except (KeyError,ValueError) as exc:
-        why.append('端点对照，无完整响应日志 '+str(exc))
+    base=dict(pair_id=p['pair_id'],contrast=p['contrast'],from_window=a['window_id'],to_window=b['window_id'],
+              from_state=a['state'],to_state=b['state'],shared_baseline_id=p.get('shared_baseline_id'),
+              event_block=p.get('event_block'),transition_ids=p.get('transition_ids'),event_source=p.get('event_source'),
+              **{k:a.get(k) for k in (*LINKS,'deployment_id')},**EMPTY_ACTION)
     output=[]
     for k in 'BR':
+        result=dict(base,component=k,endpoint_comparable=False,reason='')
+        output.append(result)
         try:
-            out=I.paired(a,b,k)
-            output.append(dict(base,**out,component=k,reason=' | '.join(why)))
-        except ValueError as exc:
-            output.append(dict(base,component=k,reason=' | '.join([*why,str(exc)])))
+            if any(p.get(field) and p[field]!=a.get(field) for field in LINKS):
+                raise ValueError('配对登记与主机、会话或实验块不符')
+            if any(p.get(field) and p[field]!=v for field,v in (
+                    ('from_state',a['state']),('to_state',b['state']),
+                    ('deployment_id',b['deployment_id'] if a['state']=='S0' else a['deployment_id']))):
+                raise ValueError('配对登记与实际状态或部署不符')
+            if CONTRASTS.get(p['contrast'])!=(a['state'],b['state']):
+                raise ValueError('无效状态转换。'+str(a.get('exclusion',''))+' '+str(b.get('exclusion','')))
+            if p['contrast']=='shift':
+                level='batch' if a['service_mode']=='offline_batch' else 'plan_req_s'
+                if number(a[level])==number(b[level]):
+                    raise ValueError('同档重复，单列波动')
+                result.update(from_level=a[level],to_level=b[level],reload=a['block_id']!=b['block_id'])
+            # No event fields may be populated before validating BOTH endpoint masks.
+            result.update(I.paired(a,b,k),endpoint_comparable=True)
+        except (KeyError,ValueError,TypeError,ArithmeticError,OSError) as exc:
+            result['reason']='端点不可比。'+str(exc)
+            continue
+        try:
+            result.update(action_times(p,a,b,windows,events,k))
+        except (KeyError,ValueError,TypeError,ArithmeticError,OSError) as exc:
+            result['reason']='仅保留端点差。'+str(exc)
     return output
 
 
@@ -304,7 +389,12 @@ def evaluate(tables):
     mounted={h:channels_for(x,channels.values(),raw) for h,x in hosts.items()}
     for k,w in declared.items():
         if ids(w) not in mounted:
-            raise ValueError('缺匹配的主机及会话')
+            # Declared but unmatched windows are kept as explicit rejections.
+            windows[k]=dict(w,state='unconfirmed',eligible_B=False,eligible_R=False,
+                            candidate_B=False,candidate_R=False,pass_NG=False,pass_NGC=False,
+                            start_s=utc(w['start_utc']),end_s=utc(w['end_utc']),
+                            exclusion='缺匹配的主机及会话')
+            continue
         out,tests,intervals=analyze_window(w,hosts[ids(w)],*mounted[ids(w)],logs[k])
         windows[k]=out
         sensitivity.extend(tests)

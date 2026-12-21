@@ -32,8 +32,8 @@ scenario_W,情景W,numeric,未知、不适用或无授权；不得补零,与相�
 lower_W,下界W,numeric,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
 upper_W,上界W,numeric,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
 baseline_W,基准W,numeric,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
-signed_delta_W,有符号变化W,numeric,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
-cut_W,反向削减对照W,numeric,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
+signed_delta_W,原向变化 D = X(b)−X(a),numeric,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
+cut_W,仅 S02 对照兼容别名，5.0 误存 −D，5.1 存反向削减 D,numeric,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
 formula,公式,text,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
 dependencies,依赖,text,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
 alternative_group,互斥组,text,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
@@ -62,7 +62,36 @@ to_window,终点窗,text,未知、不适用或无授权；不得补零,与相同
 session_id,会话,text,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
 run_id,运行,text,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
 block_id,同父块,text,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
+interface_version,接口版本,text,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
+observed_event,存在实测动作链,bool,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
 lower_exclusive_W,严格大于原报下界,numeric,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
 valid_s,交集有效秒,numeric,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
+intensity_formula,强度到瓦，仅一次,text,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
 B_on_NGC_W,三路重算B,numeric,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
 eligible_X_95,95%时长筛选，仅X,bool,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
+intensity_ref,表 VI 显示强度原行键,text,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
+intensity_unit,能耗强度单位,text,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
+T_tok_s,公共生成速率 token/s,numeric,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
+inactive_gpus,未参与物理卡数,text,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
+denominator_assumption,分母条件,text,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
+forward_cut_W,原向削减 a→b = −D,numeric,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
+reverse_delta_W,反向变化 b→a = −D,numeric,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
+reverse_cut_W,反向削减 b→a = D,numeric,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
+decision_status,统一查询状态,text,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
+formal_direct,正式直接 B,bool,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
+formal_split,正式分项 C+R,bool,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
+formal_residual,正式 R,bool,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
+diagnostic_W,端点回查值，仅 X，勿与源行相加,numeric,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
+conditional_W,仅比例情景,numeric,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
+route,选用路线,text,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
+direct_W,直接 B值，与预测列互斥,numeric,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
+split_W,分项 C+R值，与预测列互斥,numeric,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
+residual_W,剩余项 R值，与预测列互斥,numeric,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
+direct_key,直接 B批准键,text,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
+split_key,分项 C+R批准键,text,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
+residual_key,剩余项 R批准键,text,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
+direct_evidence,直接 B证据键,text,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
+split_evidence,分项 C+R证据键,text,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
+residual_evidence,剩余项 R证据键,text,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
+version,来源版本,text,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加
+record_id,签批记录键,text,未知、不适用或无授权；不得补零,与相同record_keys和dependencies回连，互斥行不可累加

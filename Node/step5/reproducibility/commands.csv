@@ -9,11 +9,12 @@ python -B -X utf8 src/extra5.py,0,"{'status': 'PASS', 'scope': 'X only', 'S08_ca
 python -B -X utf8 src/trace5_compute.py,0,"trace5: X-only. 25 windows, 21 contrasts, 4 PDU recordings, 11 KIT vector comparisons, mixed-run folds verified.",
 python -B -X utf8 src/compressed5.py,0,"{'sources': 3, 'summary_audit': 448, 'archive_groups': 200, 'archive_objects': 30, 'deployments': 160, 'trace_audit': 170, 'thermal_scan': 2560, 'masks': 1700, 'windows': 170, 'uncertainty': 510, 'sensitivity': 1700, 'summary_comparison': 200, 'hosts': 1, 'channels': 4, 'thermal_validation': 19, 'pairs': 0}
 CompressedCoT OK: 170 X-only windows, no B/R, 1700 masks, 160+1 summary groups, thermal holdout.",
-python -B -X utf8 src/orfeo5.py,0,ORFEO 10760 638,
-python -B -X utf8 src/drift5.py,0,"f7e239f', 'scope/extension.md': '8539bea9db5b69b03778e9acf1afb189297e325fd9e0e55e77c95b848acda5be', 'scope/cpu_extension.md': '13b692c77f379e266ed6c7e7b646cc49f8be8dfa4441d8e3bb5813340a11ed47'}, 'unique_group_count': 45, 'fold_window_predictions': 102549, 'metrics': 2728, 'paired_cancellation': 440, 'max_mse_identity_gap_W2': 7.003109203651547e-11, 'columns': ['regime', 'mask', 'training_mask', 'width_s', 'budget', 'test_group', 'aggregation', 'scope', 'model_id']}",
+python -B -X utf8 src/orfeo5.py,0,"C2a 10752 ['dgx003_60_0', 'dgx003_900_0', 'gpu001_60_0', 'gpu001_900_0']
+ORFEO 10760 731",
+python -B -X utf8 src/drift5.py,0,"0f7e239f', 'scope/extension.md': '8539bea9db5b69b03778e9acf1afb189297e325fd9e0e55e77c95b848acda5be', 'scope/cpu_extension.md': '13b692c77f379e266ed6c7e7b646cc49f8be8dfa4441d8e3bb5813340a11ed47'}, 'unique_group_count': 45, 'fold_window_predictions': 102549, 'metrics': 2728, 'paired_cancellation': 440, 'max_mse_identity_gap_W2': 6.52562448522076e-11, 'columns': ['regime', 'mask', 'training_mask', 'width_s', 'budget', 'test_group', 'aggregation', 'scope', 'model_id']}",
 python -B -X utf8 src/combine5.py,0,"cover [('P', 0), ('P', 0), ('K', 0), ('K', 0), ('X', 6), ('X', 6)]",
 python -B -X utf8 src/catalog5.py,0,source review 169 492,
-python -B -X utf8 src/bridge5.py,0,interface 18329 67,
+python -B -X utf8 src/bridge5.py,0,interface 18329 96,
 python -B -X utf8 src/fig5.py,0,"01_coverage 42
 02_states 3
 03_levels 10
@@ -22,12 +23,17 @@ python -B -X utf8 src/fig5.py,0,"01_coverage 42
 06_scale 14
 07_repeats 75
 08_scatter 50",
+python -B -X utf8 src/papers5r.py,0,"Blackwell 160 180 16
+ORFEO Counter({('Other', 'R'): 4, ('subtract', 'B'): 3, ('Other', 'B'): 3, ('subtract', 'R'): 1})",
+python -B -X utf8 src/route5r.py,0,"C2b PASS {'summary': 748, 'hosts': 5236, 'points': 48891, 'support': 19818, 'leave_host': 336, 'effects': 32, 'keys95': 6084}",
+python -B -X utf8 src/exhibits5r.py,0,"09_calibration 20
+10_sensitivity 16",
 python -B -X utf8 measurement_plan/design.py,0,"Nominal windows by plan: [('base', 45), ('day2', 45), ('second', 45), ('resident', 42), ('batch', 27), ('E7', 45), ('E8', 27)]",
 python -B -X utf8 lookup.py --input examples/planning_cases.csv --output results/planning_answers.csv,0,,
 "python -B -X utf8 lookup.py --json {""use_mode"":""X"",""target"":""dB22"",""gpu_or_platform"":""RTX PRO 6000 Blackwell"",""installed_gpus"":""2"",""active_gpus"":""1"",""cpu_sku"":""Xeon Platinum 8558"",""sockets"":""2"",""from_state"":""S2"",""to_state"":""S2"",""from_req_s"":""4"",""to_req_s"":""8"",""count"":""1"",""count_unit"":""node"",""allow_scenario"":""False"",""service_mode"":""online"",""source_id"":""S02"",""model"":""gpt-oss-20b"",""boundary"":""BMC_IPMI""} --output results/single.csv",0,,
-python -B -X utf8 -m unittest discover -s tests,0,,".........
+python -B -X utf8 -m unittest discover -s tests,0,,"........................
 ----------------------------------------------------------------------
-Ran 9 tests in <elapsed>s
+Ran 24 tests in <elapsed>s
 
 OK"
 python -B -X utf8 src/history5.py --check,0,"history OK: 8197 interface rows, 67 linked upstream, 164 rerun checks, 15 pair score groups, 442 source entries.",

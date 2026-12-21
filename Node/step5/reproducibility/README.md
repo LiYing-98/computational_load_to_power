@@ -1,5 +1,9 @@
 # 复现与审查说明
 
+## 5.1 专项修订
+
+[版本、指纹、重放和隔离审查说明](../revision/README.md)适用于本次增量。下列初版记录仍用于查找原输入，初版摘要见[归档](../revision/tests/original/acceptance.json)。本轮冻结范围见[复查](../revision/tests/final_history.json)。
+
 ## 输入版本
 
 本轮日期为 2026 年 12 月 20 日，执行包 v1.0，归档名 Node_step5_研究执行包.zip。保留原始解压副本于本机 .runtime/kit。归档、任务书和输入清单的指纹见 [kit.json](kit.json)。在开始分析前运行原包 check_inputs.py 和 benchmark.py，使用实际仓库根作为 --repo。原包程序要求新输出路径，历史回执保持不覆盖。

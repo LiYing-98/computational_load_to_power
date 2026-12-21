@@ -1,0 +1,79 @@
+{
+  "use_mode": "P",
+  "target": "N",
+  "to_state": "S2",
+  "gpu_or_platform": "synthetic",
+  "installed_gpus": 4,
+  "active_gpus": 2,
+  "boundary": "AC_input",
+  "allow_scenario": true,
+  "components": {
+    "host_id": "synthetic",
+    "deployment_id": "test",
+    "ratio_contract": "arithmetic_v1",
+    "ratio_scope": "active",
+    "window_id": "point",
+    "installed": 4,
+    "active": 2,
+    "physical_gpu_ids": [
+      "g0",
+      "g1",
+      "g2",
+      "g3"
+    ],
+    "active_gpu_ids": [
+      "g0",
+      "g1"
+    ],
+    "ratio": 0.8,
+    "ratio_definition": "G_target_W/G_reference_W",
+    "ratio_matched": true,
+    "reference_W": 500,
+    "reference_window_id": "anchor",
+    "reference_reading_key": "synthetic/anchor",
+    "Bt": 360,
+    "same_boundary": true,
+    "boundary": "AC_input",
+    "numerator": {
+      "host_id": "synthetic",
+      "deployment_id": "test",
+      "ratio_contract": "arithmetic_v1",
+      "ratio_scope": "active",
+      "gpu_ids": [
+        "g0",
+        "g1"
+      ],
+      "unit": "W",
+      "duration_s": 60,
+      "statistic": "steady_mean",
+      "window_id": "point"
+    },
+    "denominator": {
+      "host_id": "synthetic",
+      "deployment_id": "test",
+      "ratio_contract": "arithmetic_v1",
+      "ratio_scope": "active",
+      "gpu_ids": [
+        "g0",
+        "g1"
+      ],
+      "unit": "W",
+      "duration_s": 60,
+      "statistic": "steady_mean",
+      "window_id": "anchor",
+      "W": 500,
+      "measured": true,
+      "reading_key": "synthetic/anchor"
+    },
+    "inactive_W": [
+      30,
+      40
+    ],
+    "inactive_gpu_ids": [
+      "g2",
+      "g3"
+    ],
+    "inactive_host_id": "synthetic",
+    "inactive_window_id": "point"
+  }
+}

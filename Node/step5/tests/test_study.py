@@ -38,13 +38,11 @@ class Study(unittest.TestCase):
   for component in ['B','R']:
    for mode in ['P','K']:
     for state in ['S0','S1','S2']:
-     k=component+state[-1];key='fake'
-     r=dict(record_id=key,target_id=k,state=state,component=component,policy='test',source_id='s',version='v',host_id='test',evidence_id='mock',provenance='derived',verified_NG=True,verified_C=True,value_W=37.,boundary='AC_input',gpu_sku='fake',installed_gpus=4,active_gpus=2,transfer_basis='mock',sockets=2,cpu_sku='cpu',deployment_id='m',service_mode='online',planned_level=8,validated_past=True,calibration_ref='fake')
-     e=dict(scope='planning'if mode=='P'else'local',record_id=key,status='approved',revision=1,reviewer='synthetic',fingerprint=fingerprint(r))
-     q=dict(use_mode=mode,target=k,to_state=state,policy='test',boundary='AC_input',installed_gpus=4,active_gpus=2,gpu_or_platform='fake',host_id='test',sockets=2,cpu_sku='cpu',deployment_id='m',service_mode='online',to_req_s=8,calibration_ref='fake')
-     reg=dict(records=[r],events=[e])
+     from synthetic5 import query,fixture,event
+     q=query(mode,component+state[-1]);reg=fixture(q)
      self.assertIsNone(ask(q)[0]['value_W']);self.assertEqual(ask(q,reg)[0]['value_W'],37.)
-     reg['events'].append(dict(e,status='revoked',revision=2));self.assertIsNone(ask(q,reg)[0]['value_W'])
+     reg['events'].append(event(reg['records'][0],reg['events'][0]['scope'],2,'revoked'))
+     self.assertIsNone(ask(q,reg)[0]['value_W'])
  def test_planning_split(self):
   x=dict(regime='P',train_parent=['a'],test_parent=['b'],train_host=['a'],test_host=['a'])
   self.assertFalse(valid_split(x));self.assertFalse(valid_split(dict(x,held_level='host')))

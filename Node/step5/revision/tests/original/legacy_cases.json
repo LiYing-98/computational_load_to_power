@@ -1,0 +1,880 @@
+{
+  "用途": "指定旧版的离线取证。修订后须独立验收，不能用问题重现作为修复通过标准。",
+  "范围": "37 W、主机、审批、日志均为合成输入，不构成实测或正式授权。P 组关联键依次为单查、评分、交接。",
+  "校验": "18 个白名单文件的原件、临时副本和运行后原件 SHA-256 一致，临时目录已清理。",
+  "统计": {
+    "用例": 20,
+    "问题用例": 10,
+    "已重现": 10,
+    "对照用例": 10,
+    "对照通过": 10,
+    "符合旧版基线": true
+  },
+  "明细": [
+    {
+      "编号": "P00",
+      "情形": "原始空登记",
+      "输入": {
+        "需求": {
+          "target_id": "T001_P_B0",
+          "board": "PCIe",
+          "psu": "2",
+          "count_unit": "node"
+        },
+        "记录变更": null
+      },
+      "期望": {
+        "单查": {
+          "status": "缺证",
+          "value_W": null,
+          "can_plan": false
+        },
+        "全量评分": {
+          "formal": false,
+          "transfer": false,
+          "predicted_W": null
+        },
+        "Step6交接": {
+          "value_type": "missing",
+          "can_plan": false,
+          "predicted_W": null,
+          "count_unit": "node",
+          "unit": "W/台"
+        }
+      },
+      "实得": {
+        "单查": {
+          "status": "缺证",
+          "value_W": null,
+          "can_plan": false
+        },
+        "全量评分": {
+          "formal": false,
+          "transfer": false,
+          "predicted_W": null
+        },
+        "Step6交接": {
+          "value_type": "missing",
+          "count_unit": "node",
+          "unit": "W/台",
+          "can_plan": false,
+          "predicted_W": null
+        }
+      },
+      "评分行数": 5502,
+      "关联键": [
+        "",
+        "",
+        ""
+      ],
+      "对照符合预期": true
+    },
+    {
+      "编号": "P01",
+      "情形": "按旧版字段完全匹配的合成记录",
+      "输入": {
+        "需求": {
+          "target_id": "T001_P_B0",
+          "board": "PCIe",
+          "psu": "2",
+          "count_unit": "node"
+        },
+        "记录变更": {}
+      },
+      "期望": {
+        "单查": {
+          "status": "事前估计",
+          "value_W": 37.0,
+          "can_plan": true
+        },
+        "全量评分": {
+          "formal": true,
+          "transfer": true,
+          "predicted_W": 37.0
+        },
+        "Step6交接": {
+          "value_type": "approved",
+          "can_plan": true,
+          "predicted_W": 37.0,
+          "count_unit": "node",
+          "unit": "W/台"
+        }
+      },
+      "实得": {
+        "单查": {
+          "status": "事前估计",
+          "value_W": 37.0,
+          "can_plan": true
+        },
+        "全量评分": {
+          "formal": true,
+          "transfer": true,
+          "predicted_W": 37.0
+        },
+        "Step6交接": {
+          "value_type": "approved",
+          "count_unit": "node",
+          "unit": "W/台",
+          "can_plan": true,
+          "predicted_W": 37.0
+        }
+      },
+      "评分行数": 5502,
+      "关联键": [
+        "SYNTH_RECORD",
+        "SYNTH_WINDOW",
+        "SYNTH_WINDOW"
+      ],
+      "对照符合预期": true
+    },
+    {
+      "编号": "P02",
+      "情形": "同记录第 2 版事件撤销授权",
+      "输入": {
+        "需求": {
+          "target_id": "T001_P_B0",
+          "board": "PCIe",
+          "psu": "2",
+          "count_unit": "node"
+        },
+        "记录变更": {}
+      },
+      "期望": {
+        "单查": {
+          "status": "缺证",
+          "value_W": null,
+          "can_plan": false
+        },
+        "全量评分": {
+          "formal": false,
+          "transfer": false,
+          "predicted_W": null
+        },
+        "Step6交接": {
+          "value_type": "missing",
+          "can_plan": false,
+          "predicted_W": null,
+          "count_unit": "node",
+          "unit": "W/台"
+        }
+      },
+      "实得": {
+        "单查": {
+          "status": "缺证",
+          "value_W": null,
+          "can_plan": false
+        },
+        "全量评分": {
+          "formal": false,
+          "transfer": false,
+          "predicted_W": null
+        },
+        "Step6交接": {
+          "value_type": "missing",
+          "count_unit": "node",
+          "unit": "W/台",
+          "can_plan": false,
+          "predicted_W": null
+        }
+      },
+      "评分行数": 5502,
+      "关联键": [
+        "",
+        "",
+        ""
+      ],
+      "对照符合预期": true
+    },
+    {
+      "编号": "P03",
+      "情形": "板型冲突",
+      "输入": {
+        "需求": {
+          "target_id": "T001_P_B0",
+          "board": "PCIe",
+          "psu": "2",
+          "count_unit": "node"
+        },
+        "记录变更": {
+          "board": "SXM"
+        }
+      },
+      "期望": {
+        "单查": {
+          "status": "缺证",
+          "value_W": null,
+          "can_plan": false
+        },
+        "全量评分": {
+          "formal": false,
+          "transfer": false,
+          "predicted_W": null
+        },
+        "Step6交接": {
+          "value_type": "missing",
+          "can_plan": false,
+          "predicted_W": null,
+          "count_unit": "node",
+          "unit": "W/台"
+        }
+      },
+      "实得": {
+        "单查": {
+          "status": "缺证",
+          "value_W": null,
+          "can_plan": false
+        },
+        "全量评分": {
+          "formal": true,
+          "transfer": true,
+          "predicted_W": 37.0
+        },
+        "Step6交接": {
+          "value_type": "approved",
+          "count_unit": "node",
+          "unit": "W/台",
+          "can_plan": true,
+          "predicted_W": 37.0
+        }
+      },
+      "评分行数": 5502,
+      "关联键": [
+        "",
+        "SYNTH_WINDOW",
+        "SYNTH_WINDOW"
+      ],
+      "基线问题重现": true
+    },
+    {
+      "编号": "P04",
+      "情形": "PSU 数冲突",
+      "输入": {
+        "需求": {
+          "target_id": "T001_P_B0",
+          "board": "PCIe",
+          "psu": "2",
+          "count_unit": "node"
+        },
+        "记录变更": {
+          "psu": "3"
+        }
+      },
+      "期望": {
+        "单查": {
+          "status": "缺证",
+          "value_W": null,
+          "can_plan": false
+        },
+        "全量评分": {
+          "formal": false,
+          "transfer": false,
+          "predicted_W": null
+        },
+        "Step6交接": {
+          "value_type": "missing",
+          "can_plan": false,
+          "predicted_W": null,
+          "count_unit": "node",
+          "unit": "W/台"
+        }
+      },
+      "实得": {
+        "单查": {
+          "status": "缺证",
+          "value_W": null,
+          "can_plan": false
+        },
+        "全量评分": {
+          "formal": true,
+          "transfer": true,
+          "predicted_W": 37.0
+        },
+        "Step6交接": {
+          "value_type": "approved",
+          "count_unit": "node",
+          "unit": "W/台",
+          "can_plan": true,
+          "predicted_W": 37.0
+        }
+      },
+      "评分行数": 5502,
+      "关联键": [
+        "",
+        "SYNTH_WINDOW",
+        "SYNTH_WINDOW"
+      ],
+      "基线问题重现": true
+    },
+    {
+      "编号": "P05",
+      "情形": "柜级记录用于单机需求",
+      "输入": {
+        "需求": {
+          "target_id": "T001_P_B0",
+          "board": "PCIe",
+          "psu": "2",
+          "count_unit": "node"
+        },
+        "记录变更": {
+          "count_unit": "rack",
+          "unit": "W/柜"
+        }
+      },
+      "期望": {
+        "单查": {
+          "status": "缺证",
+          "value_W": null,
+          "can_plan": false
+        },
+        "全量评分": {
+          "formal": false,
+          "transfer": false,
+          "predicted_W": null
+        },
+        "Step6交接": {
+          "value_type": "missing",
+          "can_plan": false,
+          "predicted_W": null,
+          "count_unit": "node",
+          "unit": "W/台"
+        }
+      },
+      "实得": {
+        "单查": {
+          "status": "事前估计",
+          "value_W": 37.0,
+          "can_plan": true
+        },
+        "全量评分": {
+          "formal": true,
+          "transfer": true,
+          "predicted_W": 37.0
+        },
+        "Step6交接": {
+          "value_type": "approved",
+          "count_unit": "node",
+          "unit": "W/台",
+          "can_plan": true,
+          "predicted_W": 37.0
+        }
+      },
+      "评分行数": 5502,
+      "关联键": [
+        "SYNTH_RECORD",
+        "SYNTH_WINDOW",
+        "SYNTH_WINDOW"
+      ],
+      "基线问题重现": true
+    },
+    {
+      "编号": "K01",
+      "情形": "同机单台，标定早于目标",
+      "输入": {
+        "target_id": "T001_K_B0",
+        "host_id": "SYNTH_HOST",
+        "calibration_ref": "SYNTH_CAL",
+        "test_start": 10,
+        "count": 1,
+        "allow_scenario": false,
+        "calibration_end": 5,
+        "validated_past": true,
+        "hours": null
+      },
+      "期望": {
+        "status": "标定估计",
+        "value_W": 37.0,
+        "total_kW": 0.037,
+        "energy_MWh": null,
+        "can_plan": false,
+        "valid_split": true
+      },
+      "实得": {
+        "status": "标定估计",
+        "value_W": 37.0,
+        "total_kW": 0.037,
+        "energy_MWh": null,
+        "can_plan": false,
+        "valid_split": true
+      },
+      "单查": {
+        "status": "标定估计",
+        "value_W": 37.0
+      },
+      "对照符合预期": true
+    },
+    {
+      "编号": "K02",
+      "情形": "未提供主机",
+      "输入": {
+        "target_id": "T001_K_B0",
+        "host_id": "",
+        "calibration_ref": "SYNTH_CAL",
+        "test_start": 10,
+        "count": 1,
+        "allow_scenario": false,
+        "calibration_end": 5,
+        "validated_past": true,
+        "hours": null
+      },
+      "期望": {
+        "status": "缺证",
+        "value_W": null,
+        "total_kW": null,
+        "energy_MWh": null,
+        "can_plan": false,
+        "valid_split": true
+      },
+      "实得": {
+        "status": "缺证",
+        "value_W": null,
+        "total_kW": null,
+        "energy_MWh": null,
+        "can_plan": false,
+        "valid_split": true
+      },
+      "单查": {
+        "status": "缺证",
+        "value_W": null
+      },
+      "对照符合预期": true
+    },
+    {
+      "编号": "K03",
+      "情形": "单主机标定，未允许情景，禁止扩大到千台",
+      "输入": {
+        "target_id": "T001_K_B0",
+        "host_id": "SYNTH_HOST",
+        "calibration_ref": "SYNTH_CAL",
+        "test_start": 10,
+        "count": 1000,
+        "allow_scenario": false,
+        "calibration_end": 5,
+        "validated_past": true,
+        "hours": 8760
+      },
+      "期望": {
+        "total_kW": null,
+        "energy_MWh": null,
+        "can_plan": false,
+        "valid_split": true
+      },
+      "实得": {
+        "total_kW": 37.0,
+        "energy_MWh": 324.12,
+        "can_plan": false,
+        "valid_split": true
+      },
+      "单查": {
+        "status": "标定估计",
+        "value_W": 37.0
+      },
+      "基线问题重现": true
+    },
+    {
+      "编号": "K04",
+      "情形": "标定结束晚于目标开始，却自报已校验",
+      "输入": {
+        "target_id": "T001_K_B0",
+        "host_id": "SYNTH_HOST",
+        "calibration_ref": "SYNTH_CAL",
+        "test_start": 10,
+        "count": 1,
+        "allow_scenario": false,
+        "calibration_end": 20,
+        "validated_past": true,
+        "hours": null
+      },
+      "期望": {
+        "status": "缺证",
+        "value_W": null,
+        "total_kW": null,
+        "energy_MWh": null,
+        "can_plan": false,
+        "valid_split": false
+      },
+      "实得": {
+        "status": "标定估计",
+        "value_W": 37.0,
+        "total_kW": 0.037,
+        "energy_MWh": null,
+        "can_plan": false,
+        "valid_split": false
+      },
+      "单查": {
+        "status": "标定估计",
+        "value_W": 37.0
+      },
+      "基线问题重现": true
+    },
+    {
+      "编号": "G01",
+      "情形": "参与组加两张闲卡",
+      "输入": {
+        "installed": 4,
+        "active": 2,
+        "Bt": 360,
+        "same_boundary": true,
+        "G_active_group_W": 500,
+        "inactive_W": [
+          10,
+          20
+        ]
+      },
+      "期望": {
+        "accepted": true,
+        "Gt": 530,
+        "Nt": 890,
+        "status": "条件情景",
+        "value_W": 890
+      },
+      "实得": {
+        "accepted": true,
+        "Gt": 530.0,
+        "Nt": 890.0,
+        "status": "条件情景",
+        "value_W": 890.0
+      },
+      "对照符合预期": true
+    },
+    {
+      "编号": "G02",
+      "情形": "参与组加负功率闲卡",
+      "输入": {
+        "installed": 4,
+        "active": 2,
+        "Bt": 360,
+        "same_boundary": true,
+        "G_active_group_W": 500,
+        "inactive_W": [
+          -1,
+          20
+        ]
+      },
+      "期望": {
+        "accepted": false,
+        "Gt": null,
+        "Nt": null,
+        "status": "缺证",
+        "value_W": null
+      },
+      "实得": {
+        "accepted": false,
+        "Gt": null,
+        "Nt": null,
+        "status": "缺证",
+        "value_W": null
+      },
+      "对照符合预期": true
+    },
+    {
+      "编号": "G03",
+      "情形": "全卡参与且参考一致的倍率对照",
+      "输入": {
+        "installed": 4,
+        "active": 4,
+        "Bt": 360,
+        "same_boundary": true,
+        "ratio": 2,
+        "reference_W": 500,
+        "ratio_matched": true
+      },
+      "期望": {
+        "accepted": true,
+        "Gt": 1000,
+        "Nt": 1360,
+        "status": "条件情景",
+        "value_W": 1360
+      },
+      "实得": {
+        "accepted": true,
+        "Gt": 1000,
+        "Nt": 1360,
+        "status": "条件情景",
+        "value_W": 1360
+      },
+      "对照符合预期": true
+    },
+    {
+      "编号": "G04",
+      "情形": "倍率路径另给负功率闲卡",
+      "输入": {
+        "installed": 4,
+        "active": 2,
+        "Bt": 360,
+        "same_boundary": true,
+        "ratio": 2,
+        "reference_W": 500,
+        "ratio_matched": true,
+        "inactive_W": [
+          -1,
+          20
+        ]
+      },
+      "期望": {
+        "accepted": false,
+        "Gt": null,
+        "Nt": null,
+        "status": "缺证",
+        "value_W": null
+      },
+      "实得": {
+        "accepted": true,
+        "Gt": 1000,
+        "Nt": 1360,
+        "status": "条件情景",
+        "value_W": 1360
+      },
+      "基线问题重现": true
+    },
+    {
+      "编号": "G05",
+      "情形": "倍率路径另给非数字闲卡",
+      "输入": {
+        "installed": 4,
+        "active": 2,
+        "Bt": 360,
+        "same_boundary": true,
+        "ratio": 2,
+        "reference_W": 500,
+        "ratio_matched": true,
+        "inactive_W": [
+          "bad",
+          20
+        ]
+      },
+      "期望": {
+        "accepted": false,
+        "Gt": null,
+        "Nt": null,
+        "status": "缺证",
+        "value_W": null
+      },
+      "实得": {
+        "accepted": true,
+        "Gt": 1000,
+        "Nt": 1360,
+        "status": "条件情景",
+        "value_W": 1360
+      },
+      "基线问题重现": true
+    },
+    {
+      "编号": "G06",
+      "情形": "倍率路径少报一张闲卡",
+      "输入": {
+        "installed": 4,
+        "active": 2,
+        "Bt": 360,
+        "same_boundary": true,
+        "ratio": 2,
+        "reference_W": 500,
+        "ratio_matched": true,
+        "inactive_W": [
+          10
+        ]
+      },
+      "期望": {
+        "accepted": false,
+        "Gt": null,
+        "Nt": null,
+        "status": "缺证",
+        "value_W": null
+      },
+      "实得": {
+        "accepted": true,
+        "Gt": 1000,
+        "Nt": 1360,
+        "status": "条件情景",
+        "value_W": 1360
+      },
+      "基线问题重现": true
+    },
+    {
+      "编号": "M01",
+      "情形": "在线停发与排空日志齐全",
+      "输入": {
+        "phase": "drain",
+        "from_mode": "online",
+        "to_mode": "online",
+        "milestones": [
+          "stop_send",
+          "last_completion",
+          "empty_ready"
+        ]
+      },
+      "期望": {
+        "B": {
+          "observed_event": true,
+          "delay_s": 1.0,
+          "transition_Wh": 0.2777777777777778
+        },
+        "R": {
+          "observed_event": true,
+          "delay_s": 1.0,
+          "transition_Wh": 0.2777777777777778
+        }
+      },
+      "实得": {
+        "B": {
+          "observed_event": true,
+          "delay_s": 1.0,
+          "transition_Wh": 0.2777777777777778
+        },
+        "R": {
+          "observed_event": true,
+          "delay_s": 1.0,
+          "transition_Wh": 0.2777777777777778
+        }
+      },
+      "端点与资格": {
+        "from_state": "S2",
+        "to_state": "S1",
+        "cutB_W": 20.0,
+        "approved": false,
+        "guaranteed_cut_W": null,
+        "reason": ""
+      },
+      "对照符合预期": true
+    },
+    {
+      "编号": "M02",
+      "情形": "缺最后完成标记，只保留端点差",
+      "输入": {
+        "phase": "drain",
+        "from_mode": "online",
+        "to_mode": "online",
+        "milestones": [
+          "stop_send",
+          "empty_ready"
+        ]
+      },
+      "期望": {
+        "B": {
+          "observed_event": false,
+          "delay_s": null,
+          "transition_Wh": null
+        },
+        "R": {
+          "observed_event": false,
+          "delay_s": null,
+          "transition_Wh": null
+        }
+      },
+      "实得": {
+        "B": {
+          "observed_event": false,
+          "delay_s": null,
+          "transition_Wh": null
+        },
+        "R": {
+          "observed_event": false,
+          "delay_s": null,
+          "transition_Wh": null
+        }
+      },
+      "端点与资格": {
+        "from_state": "S2",
+        "to_state": "S1",
+        "cutB_W": 20.0,
+        "approved": false,
+        "guaranteed_cut_W": null,
+        "reason": "端点对照，无完整响应日志 'last_completion'"
+      },
+      "对照符合预期": true
+    },
+    {
+      "编号": "M03",
+      "情形": "把加载段当作停发排空段",
+      "输入": {
+        "phase": "load",
+        "from_mode": "online",
+        "to_mode": "online",
+        "milestones": [
+          "stop_send",
+          "last_completion",
+          "empty_ready"
+        ]
+      },
+      "期望": {
+        "B": {
+          "observed_event": false,
+          "delay_s": null,
+          "transition_Wh": null
+        },
+        "R": {
+          "observed_event": false,
+          "delay_s": null,
+          "transition_Wh": null
+        }
+      },
+      "实得": {
+        "B": {
+          "observed_event": true,
+          "delay_s": 1.0,
+          "transition_Wh": 0.2777777777777778
+        },
+        "R": {
+          "observed_event": true,
+          "delay_s": 1.0,
+          "transition_Wh": 0.2777777777777778
+        }
+      },
+      "端点与资格": {
+        "from_state": "S2",
+        "to_state": "S1",
+        "cutB_W": 20.0,
+        "approved": false,
+        "guaranteed_cut_W": null,
+        "reason": ""
+      },
+      "基线问题重现": true
+    },
+    {
+      "编号": "M04",
+      "情形": "把离线批量 S2 接到在线 S1",
+      "输入": {
+        "phase": "drain",
+        "from_mode": "offline_batch",
+        "to_mode": "online",
+        "milestones": [
+          "stop_send",
+          "last_completion",
+          "empty_ready"
+        ]
+      },
+      "期望": {
+        "B": {
+          "observed_event": false,
+          "delay_s": null,
+          "transition_Wh": null
+        },
+        "R": {
+          "observed_event": false,
+          "delay_s": null,
+          "transition_Wh": null
+        }
+      },
+      "实得": {
+        "B": {
+          "observed_event": true,
+          "delay_s": 1.0,
+          "transition_Wh": 0.2777777777777778
+        },
+        "R": {
+          "observed_event": true,
+          "delay_s": 1.0,
+          "transition_Wh": 0.2777777777777778
+        }
+      },
+      "端点与资格": {
+        "from_state": "S2",
+        "to_state": "S1",
+        "cutB_W": 20.0,
+        "approved": false,
+        "guaranteed_cut_W": null,
+        "reason": ""
+      },
+      "基线问题重现": true
+    }
+  ]
+}
