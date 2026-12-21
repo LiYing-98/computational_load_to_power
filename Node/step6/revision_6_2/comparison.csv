@@ -1,0 +1,31 @@
+﻿group,case_id,op,expected,before,after,before_N_W,before_N_lo_W,before_N_hi_W,before_fleet_kW,after_N_W,after_N_lo_W,after_N_hi_W,after_fleet_kW,after_G_W,after_on_kW,after_on_MWh,after_energy_MWh,changed,entries_agree,reason
+review10,node_ng,node,scenario,scenario,scenario,740.0,,,,740.0,,,,600.0,,,,False,True,
+review10,K_ng,interval,scenario,scenario,scenario,,760.0,800.0,,,760.0,800.0,,,,,,False,True,
+review10,node_matched,node,scenario,scenario,scenario,740.0,,,,740.0,,,,600.0,,,,False,True,
+review10,K_matched,interval,scenario,scenario,scenario,,760.0,800.0,,,760.0,800.0,,,,,,False,True,
+review10,node_impossible,node,rejected,scenario,rejected,740.0,,,,,,,,,,,,True,True,NGC 有效秒不能超过同窗 NG
+review10,K_impossible,interval,rejected,scenario,rejected,,760.0,800.0,,,,,,,,,,True,True,NGC 有效秒不能超过同窗 NG
+review10,scale_valid,scale,scenario,scenario,scenario,740.0,,,74.0,740.0,,,74.0,600.0,74.0,,,False,True,
+review10,scale_idle_more_than_all,scale,rejected,scenario,rejected,740.0,,,74.0,,,,,,,,,True,True,scale 已覆盖全部实装卡，idle_W 只能省略或为空映射
+review10,scale_B_point_outside,scale,rejected,scenario,rejected,740.0,,,74.0,,,,,,,,,True,True,B 声明值超出区间
+review10,node_B_point_outside,node,rejected,rejected,rejected,,,,,,,,,,,,,False,True,B 声明值超出区间
+variants20,W01,node,scenario,scenario,scenario,730.0,,,,730.0,,,,610.0,,,,False,True,
+variants20,W02,node,scenario,scenario,scenario,730.0,,,,730.0,,,,610.0,,,,False,True,
+variants20,W03,node,rejected,scenario,rejected,730.0,,,,,,,,,,,,True,True,NGC 覆盖率不能超过同窗 NG
+variants20,W04,node,rejected,scenario,rejected,730.0,,,,,,,,,,,,True,True,同一计量交集的 NG、NGC 有效秒必须相等
+variants20,W05,node,rejected,scenario,rejected,730.0,,,,,,,,,,,,True,True,同窗 NGC 有效范围超过 NG（有效秒与覆盖率）
+variants20,W06,node,scenario,scenario,scenario,730.0,,,,730.0,,,,610.0,,,,False,True,
+variants20,W07,interval,rejected,scenario,rejected,,760.0,800.0,,,,,,,,,,True,True,同窗 NGC 有效范围超过 NG（有效秒与覆盖率）
+variants20,W08,interval,scenario,scenario,scenario,,760.0,800.0,,,760.0,800.0,,,,,,False,True,
+variants20,W09,interval,rejected,scenario,rejected,,760.0,800.0,,,,,,,,,,True,True,同窗 NGC 有效范围超过 NG（有效秒与覆盖率）
+variants20,W10,interval,scenario,scenario,scenario,,760.0,800.0,,,760.0,800.0,,,,,,False,True,
+variants20,S01,scale,rejected,scenario,rejected,680.0,,,20.4,,,,,,,,,True,True,scale 已覆盖全部实装卡，idle_W 只能省略或为空映射
+variants20,S02,scale,rejected,scenario,rejected,680.0,,,20.4,,,,,,,,,True,True,scale 已覆盖全部实装卡，idle_W 只能省略或为空映射
+variants20,S03,scale,scenario,scenario,scenario,680.0,,,20.4,680.0,,,20.4,520.0,20.4,,,False,True,
+variants20,S04,scale,scenario,scenario,scenario,680.0,,,20.4,680.0,,,20.4,520.0,20.4,,,False,True,
+variants20,S05,scale,rejected,scenario,rejected,680.0,,,20.4,,,,,,,,,True,True,B 声明值超出区间
+variants20,S06,scale,rejected,scenario,rejected,680.0,,,20.4,,,,,,,,,True,True,B 区间缺端点或反序
+variants20,S07,scale,rejected,scenario,rejected,680.0,,,20.4,,,,,,,,,True,True,scale 的 B_lo_W 和 B_hi_W 必须成对给出有效端点
+variants20,S08,scale,rejected,scenario,rejected,680.0,,,20.4,,,,,,,,,True,True,B 声明值超出区间
+variants20,S09,scale,partial,partial,partial,,,,,,,,,520.0,,,,False,True,缺机级 B 或 C+R
+variants20,S10,scale,scenario,scenario,scenario,680.0,,,,680.0,,,,520.0,13.6,0.0272,,False,True,其余节点功率未知，仅报开机部分

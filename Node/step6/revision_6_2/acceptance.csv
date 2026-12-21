@@ -1,0 +1,13 @@
+﻿id,检查项,通过条件,实际结果,证据相对路径,状态,限制或偏差
+A1,基线,核对提交与原269项文件并复现修前差异,基线提交的 270 个 Git 对象与本地一致。269 项原清单零差异。准确复现 4+11 项错误,baseline.json|before/command.json|before/summary.json|before/kit.json,PASS,工作区 HEAD 与发布提交不同，按发布对象逐文件核对，没有回退分支
+A2,同窗计量,原NG合法路径不变且NGC矛盾均明确拒绝,NGC 为 NG 子集。显式同掩码要求相等，原秒数精确比较，换算容差 1e−9。95% 和零秒正控保留,../src/engine6.py|fixed/cross.jsonl|fixed/unit_revision_6_2.json,PASS,缺时长不换算，不由单个 mask_id 推定相等
+A3,标定与目标,分窗核查且保留原有来源隔离,K 原冲突及 W07、W09 均拒绝。W08、W10 保持可算。补测目标业务、相邻窗口及来源隔离,comparison.csv|fixed/cross.jsonl|test_revision62.py,PASS,不赋予真实标定权限
+B1,闲卡,全卡不重复计入闲卡且空映射仍有效,非空闲卡映射含零值均拒绝。空映射与省略保持合法，node 活动组可按卡补齐,comparison.csv|fixed/unit_revision_6_2.json|../audit/engine.md,PASS,scale 实装组必须完整覆盖
+B2,非GPU区间,点值和分项符合闭区间且不以区间补点值,B 与 C+R 分别核闭区间。仅有区间返回 partial，S09 只留 520 W 的 G。S10 不补机群总量,comparison.csv|fixed/cross.jsonl|test_revision62.py,PASS,区间仅校验，不能生成点值
+C1,旧版回归,53/53 + 14/14 + 29/29,修前修后均 53/53、14/14、29/29，原 53 条输出字节一致,before/legacy.log|fixed/legacy.log,PASS,修前调用旧 after，修后 test 调用旧 regress
+C2,独立复核,10/10,6/10 → 10/10，4 个反例修复，原探针退出码 1 → 0,before/probe10.jsonl|before/probe10.log|fixed/probe10.jsonl|fixed/probe10.log,PASS,原 5 个合法与 1 个已拒绝输入响应不变
+C3,变体测试,20/20,9/20 → 20/20，W03 W04 W05 W07 W09 S01 S02 S05 S06 S07 S08 均已修复,before/summary.json|fixed/summary.json|comparison.csv,PASS,无新增差异
+C4,三入口一致性,30/30且证据标记与空值正确,三入口前后各 30/30 相同。修后 13 项情景、1 项缺量、16 项拒绝。标志、空值、顺序全部符合,before/cross.jsonl|fixed/cross.jsonl|fixed/batch.jsonl|fixed/offline_compare.json,PASS,复用 10+20，不重复计算
+C5,原单测,原两套逐项说明通过失败跳过及原因,tests 30/30、revision_6_1 24/24，修前及修后均 0 失败 0 错误 0 跳过,before/unit_tests.json|before/unit_revision_6_1.json|fixed/unit_tests.json|fixed/unit_revision_6_1.json,PASS,使用本机完整研究环境
+C6,仓库新增单测,两类均有独立正反例并通过,独立新增 19 方法全部通过，0 跳过。含 11 个窗口方法和 8 个规模方法，另有正反子例,test_revision62.py|before/unit_revision_6_2.json|fixed/unit_revision_6_2.json,PASS,独立于执行包。新增测试调试过程见报告
+D1,保护和交付,科研文件未改且旧清单原件留存。最终封存及复验回执在清单外单列,原清单逐字节存档，既有 269 项中仅程序及两份说明改变。科研结果、图件、旧回执及模型未变,manifest61.csv|changes.csv|before/protect.json|fixed/protect.json|report.md|commands.csv,PASS,新清单自身不列入，最终封存与 after 回执在 .runtime 下另存

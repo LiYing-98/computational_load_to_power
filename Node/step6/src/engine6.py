@@ -213,12 +213,15 @@ def measurement_claims(*parts):
     merged={}
     for item in parts:
         for k,v in item.items():
-            if k in MEASURE_KEYS or k.startswith(('mask_','valid_','coverage_','negative_','pass_','pass95_')):
+            if k in ('start_s','end_s','duration_s'):
+                v=number(v,k,signed=k!='duration_s',positive=k=='duration_s')
+            elif k in MEASURE_KEYS or k.startswith(('mask_','valid_','coverage_','negative_','pass_','pass95_')):
                 if k.startswith(('valid_','coverage_','negative_s_')) and v is not None:
                     v=number(v,k)
-                require(k not in merged or (merged[k]==v and type(v) is type(merged[k])),k+' 冗余声明冲突')
-                merged[k]=v
-        merged.update({k:item[k] for k in ('start_s','end_s','duration_s') if k in item})
+            else:
+                continue
+            require(k not in merged or (merged[k]==v and type(v) is type(merged[k])),k+' 冗余声明冲突')
+            merged[k]=v
     return merged
 
 
@@ -272,16 +275,26 @@ def support(d, require_c=True):
     fields=['mask_id','mask_N','mask_G','mask_NG']+(['mask_C','mask_NGC'] if 'NGC' in masks else [])
     keys=[d[k]for k in fields if k in d]
     require(all(known(k) and k==keys[0] for k in keys),'同一算式混用不同计量交集')
-    if 'NGC' not in masks:
-        return
-    if d.get('valid_NG_s') is not None and d.get('valid_NGC_s') is not None:
-        require(d['valid_NG_s']==d['valid_NGC_s'],'唯一一组 N/G 不能跨不同有效时长')
-    if d.get('coverage_NG') is not None and d.get('coverage_NGC') is not None:
-        require(d['coverage_NG']==d['coverage_NGC'],'唯一一组 N/G 不能跨不同支撑')
-    for seconds,coverage in (('valid_NG_s','coverage_NGC'),('valid_NGC_s','coverage_NG')):
-        if d.get(seconds) is not None and d.get(coverage) is not None:
-            require(abs(get(d,seconds)/duration-get(d,coverage))<=F(1,10**9),
-                    '同一计量交集的 NG、NGC 有效秒与覆盖率不符')
+    # Optional NGC statistics are not a CPU qualification requirement, but
+    # they still describe a subset of NG. mask_id alone does not bind both.
+    same=('NGC' in masks or
+          ('mask_NG' in d and 'mask_NGC' in d and d['mask_NG']==d['mask_NGC']))
+    ng,ngc=get(d,'valid_NG_s'),get(d,'valid_NGC_s')
+    rate_ng,rate_ngc=get(d,'coverage_NG'),get(d,'coverage_NGC')
+    for parent,child,label in ((ng,ngc,'有效秒'),(rate_ng,rate_ngc,'覆盖率')):
+        if parent is not None and child is not None:
+            require(child<=parent,'NGC '+label+'不能超过同窗 NG')
+            require(not same or parent==child,'同一计量交集的 NG、NGC '+label+'必须相等')
+    if duration is not None:
+        # Only comparisons involving conversion to a fraction of the window
+        # use a tolerance. Do not round or infer missing duration or seconds.
+        tol=F(1,10**9)
+        for parent,child in ((None if ng is None else ng/duration,rate_ngc),
+                             (rate_ng,None if ngc is None else ngc/duration)):
+            if parent is not None and child is not None:
+                require(child-parent<=tol,'同窗 NGC 有效范围超过 NG（有效秒与覆盖率）')
+                require(not same or abs(child-parent)<=tol,
+                        '同一计量交集的 NG、NGC 有效秒与覆盖率不符')
 
 
 def non_gpu(q):
@@ -515,7 +528,7 @@ def node(q):
     counters(*inputs)
     records=evidence(*inputs)
     identity={k:v for item in inputs+records for k,v in item.items() if k in IDENTITY}
-    merged=measurement_claims(*inputs)
+    merged=measurement_claims(*inputs,*records)
     support(merged,any(v is not None and (k in ('C_W','R_W') or k.endswith('_NGC_W'))
                        for item in inputs for k,v in item.items()))
     if 'boundary' in identity:
@@ -933,6 +946,10 @@ def endpoint(q):
 
 
 def scale(q):
+    # The physical groups already cover all installed cards, including idle
+    # cards in any all-card group. No second per-card input is meaningful.
+    idle=q.get('idle_W',{})
+    require(isinstance(idle,dict) and not idle,'scale 已覆盖全部实装卡，idle_W 只能省略或为空映射')
     ids=cards(q.get('installed_ids'),'installed_ids')
     used=set()
     g=F(0)
@@ -948,7 +965,8 @@ def scale(q):
     context=[q,q.get('service',{})]+groups+records
     same_scope(*[{k:v for k,v in x.items() if k in common} for x in context])
     require(all(x['boundary'] in NODE_BOUNDARIES for x in context if 'boundary' in x),'规模试算边界非单机')
-    support(measurement_claims(*context),q.get('C_W') is not None or q.get('R_W') is not None)
+    uses_c=any(v is not None and (k in ('C_W','R_W') or k.endswith('_NGC_W')) for k,v in q.items())
+    support(measurement_claims(*context),uses_c)
     if 'gpu_ids' in q:
         require(cards(q['gpu_ids'],'gpu_ids')==ids,'合计卡组不是实装集合')
     outer_active=None
@@ -1021,11 +1039,15 @@ def scale(q):
     other=get(q,'other_W')
     hours=get(q,'hours')
     formula='N=sum(G_groups)+B; kW=(N×n_on+other×(n_all−n_on))/1000'
+    # Bounds and redundant readings constrain the point, never supply it.
+    if 'B_lo_W' in q or 'B_hi_W' in q:
+        require(q.get('B_lo_W') is not None and q.get('B_hi_W') is not None,
+                'scale 的 B_lo_W 和 B_hi_W 必须成对给出有效端点')
+    n=None if b is None else g+b
+    checked=joint_powers([q],n,g,b,c,r)
+    node_bounds([q],checked)
     if b is None:
-        joint_powers([q],None,g,None,c,r)
         return answer('partial','assumption',formula,'缺机级 B 或 C+R',G_W=g)
-    n=g+b
-    check_powers(q,n,g,b,c,r)
     running=n*on/1000
     fleet=None if other is None and total!=on else running+(other or 0)*(total-on)/1000
     return answer('scenario','assumption',formula,'其余节点功率未知，仅报开机部分' if fleet is None else '',
@@ -1087,8 +1109,9 @@ def solve(request):
             counters(q,svc,required='service' in q)
             require(not any(k.endswith(('_W','_Wh','_MWh')) for k in svc),
                     '非 node 操作的 service 仅接受业务记录，功率须在主对象声明')
-            if 'calibration' not in q:
-                support(measurement_claims(q,svc),op!='scale' or q.get('C_W') is not None or q.get('R_W') is not None)
+            # scale merges group and evidence timing before its support check.
+            if 'calibration' not in q and op!='scale':
+                support(measurement_claims(q,svc))
             if 'summary' in q:
                 raise ValueError('summary 只用于 node 单窗核对')
         z=FUNCTIONS[op](q)

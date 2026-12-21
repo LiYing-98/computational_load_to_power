@@ -1,6 +1,8 @@
 # Node_step6　规划阶段推理服务器平均功率与调节端点
 
-**当前使用 v6.1。** 请先读[专项修订报告](revision_6_1/report.md)、[原版勘误](revision_6_1/errata.md)和[本次 17 项验收](revision_6_1/acceptance.csv)。原报告、原决策和 20 项验收按发布时状态保留。新版收紧物理约束并拆分三种复核路径。仅有本目录时运行下列公开回放，不能提交新输入。无绝对权重但有核验后的上游特征、预测和 B3 时可用 [frozen 示例](revision_6_1/frozen_P0010.json)。原 profile 示例需要绝对权重。
+**当前程序为 v6.2。** 本次只修正同窗 NG 与 NGC 的有效时长、覆盖率约束，以及规模试算的闲卡和 B 区间校验。见[程序修正报告](revision_6_2/report.md)、[验收清单](revision_6_2/acceptance.csv)、[30 个补充请求对照](revision_6_2/comparison.csv)和[接口约定](audit/engine.md)。研究成果、模型和所有证据等级沿用 v6.1。
+
+**研究版本 v6.1。** 请先读[专项修订报告](revision_6_1/report.md)、[原版勘误](revision_6_1/errata.md)和[本次 17 项验收](revision_6_1/acceptance.csv)。原报告、原决策和 20 项验收按发布时状态保留。新版收紧物理约束并拆分三种复核路径。仅有本目录时运行下列公开回放，不能提交新输入。无绝对权重但有核验后的上游特征、预测和 B3 时可用 [frozen 示例](revision_6_1/frozen_P0010.json)。原 profile 示例需要绝对权重。
 
 ```text
 python -I -B -S -X utf8 Node/step6/revision_6_1/replay61.py
