@@ -1,0 +1,4 @@
+﻿stage,requested_mode,available,source_version,command,exit_code,input_sha256,output_path,model_called,support_status,missing_dependency,scope_of_claim
+E1,grid_snapshot + replay61,true,Node6.2 / research 6.1 / L1 CatBoost + B3 ExtraTrees,python -I -B -S -X utf8 Node/step6/revision_6_1/replay61.py,0,15bab6d1f863a3afbdcc45ed36825b0b9c41a21f2361594e2b90dfa14a8fc3f3,audit/live/E1.json,false,12点回放及全量指标核对,,固定发布投影，不能创建新点
+E2,frozen,true,Node6.2 / research 6.1 / L1 CatBoost + B3 ExtraTrees,python -B -X utf8 -m src.live_audit --worker frozen --out .,0,b3969f24caaaff36a8a77584ca00640fa5ee28832b42fd93d589413427dc578f,audit/live/E2.json,true,两部署各8点,,冻结 L1 绝对输出 + B3，未载入绝对工件
+E3,artifact,true,Node6.2 / research 6.1 / L1 CatBoost + B3 ExtraTrees,python -B -X utf8 -m src.live_audit --worker artifact --out .,0,5f0b696aa38d1722e4840b40b418aede4b35bc311ae6d0358714a8daab402d6a,audit/live/E3.json,true,两部署各8点，变更特征2点，缺列拒绝,,L1 与 B3 实调，支持完整新特征，未验证迁移

@@ -1,0 +1,41 @@
+{
+  "case_id": "V11",
+  "source": "scenario",
+  "mode": "grid_snapshot",
+  "boundary": "AC_input",
+  "duration_s": 90,
+  "groups": [
+    {
+      "id": "q",
+      "hardware": "T4",
+      "rack_group": "zone_a",
+      "cooling": "unspecified",
+      "gpu_model": "B200",
+      "slots": 4,
+      "sockets": 2,
+      "gpu": [
+        {
+          "kind": "run",
+          "service": "A",
+          "ref_id": "P0010",
+          "rho": 0.5,
+          "ids": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "ng": {
+        "route": "direct",
+        "B_W": 500
+      },
+      "host_ids": [
+        "host_2",
+        "host_1"
+      ]
+    }
+  ],
+  "shared_W": null
+}

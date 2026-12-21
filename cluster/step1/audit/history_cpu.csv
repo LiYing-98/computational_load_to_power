@@ -1,0 +1,82 @@
+source_id,row_type,CPU_scope,unit,value_type,eligible_cpu,reason,rows
+HF03,upstream,原表CPU，插槽完整性待核,W/台,历史原报/条件值，非准入,False,后台、服务、状态或逐插槽计时证据不全,1
+HN01,upstream,原表CPU，插槽完整性待核,W/台,历史原报/条件值，非准入,False,后台、服务、状态或逐插槽计时证据不全,1
+HN02,upstream,原表CPU，插槽完整性待核,W/台,历史原报/条件值，非准入,False,后台、服务、状态或逐插槽计时证据不全,1
+HN03,candidate_pair,按来源，不推定独立全包,W/台,对照，差值按专列分层,False,训练或混部非服务，时间窗均值,9
+HN03,observation,按来源，不推定独立全包,W/台,reported,False,训练或混部非服务，时间窗均值,6
+HN03,upstream,原表CPU，插槽完整性待核,W/台,历史原报/条件值，非准入,False,后台、服务、状态或逐插槽计时证据不全,1
+I7313,observation,单颗,W/台,exploratory,False,未给该点时长、后台与稳定判据，禁止当平均值,1
+I9686,observation,两颗，非 RAPL,W/台,exploratory,False,未给稳定窗或后台；不混合不同接口,1
+IJAVA,candidate_pair,双封装合计,W/台,对照，差值按专列分层,False,同机非 LLM，缺独立重复及成对间隔，仅作量级对照,12
+IJAVA,observation,双封装合计,W/台,exploratory,False,Java HTTP 无插桩 setup 1，非推理，未证就绪与队列,5
+IJAVA,observation,双封装合计,W/台,formal_summary,True,限原机实测，策略未知,1
+IPOLICY,candidate_pair,单处理器,W/颗,对照，差值按专列分层,False,原文同处理器微基准读图，不等同主机空闲，非 LLM,3
+IPOLICY,observation,单处理器,W/颗,exploratory,False,受控闲核策略，0 活跃核，未证明全机空闲或实装数,4
+ITRACE,observation,package-0 与 1，未核实实装数,W/台,exploratory,False,仓库 idle 线索，未提供后台或状态事件；采样分母另核,1
+IVAR,observation,实装单路,W/台,exploratory,False,SERT Idle，Turbo on，无裸机其他业务事件证据,1
+IVAR,observation,实装单路,W/台,exploratory,False,SERT Idle，平衡策略，保留范围，禁用中点代测量,1
+J1,candidate_pair,双封装,W/台,对照，差值按专列分层,False,无服务就绪和队列原始日志，收尾过短，功率列可复核但原始累计量与采集版本不全,3
+J1,candidate_pair,双封装,W/台,对照，差值按专列分层,False,无服务就绪和队列原始日志，收尾过短，功率列可复核但原始累计量与采集版本不全。R10前后C6状态冲突，单列,1
+J1,observation,双封装,W/台,exploratory,False,无服务就绪和队列原始日志，收尾过短，功率列可复核但原始累计量与采集版本不全,6
+J1,observation,双封装,W/台,exploratory,False,无服务就绪和队列原始日志，收尾过短，功率列可复核但原始累计量与采集版本不全。R10前后C6状态冲突，单列,2
+J2,candidate_pair,顶层0+1,W/台,对照，差值按专列分层,False,C3+C6 联动，顶层域缺 name 文件，非需求变化,3
+J2,observation,顶层0+1,W/台,exploratory,False,C3+C6 联动，顶层域缺 name 文件，非需求变化,6
+J3,candidate_pair,单一package通道,W/台,对照，差值按专列分层,False,台式机。同步预热后静置，缺引擎队列和其他请求日志，缺独立拓扑,66
+J3,observation,单一package通道,W/台,exploratory,False,台式机。同步预热后静置，缺引擎队列和其他请求日志，缺独立拓扑,186
+J4,candidate_pair,单一package通道,W/通道,对照，差值按专列分层,False,同实验块先后窗，缺硬件身份、背景及加载边界。短预试含生命周期开销,5
+J4,observation,单一package通道,W/通道,exploratory,False,同实验块先后窗，缺硬件身份、背景及加载边界。短预试含生命周期开销,10
+J9,candidate_pair,单一package通道,W/台,对照，差值按专列分层,False,笔记本。初检静置时持模状态未知。仅分段净能量与基线，缺时间戳和原始计数,5
+J9,observation,单一package通道,W/台,exploratory,False,笔记本。初检静置时持模状态未知。仅分段净能量与基线，缺时间戳和原始计数,10
+KNLR312v2,candidate_pair,两个顶层通道，core 未加,W/台,对照，差值按专列分层,False,未核实逐机拓扑、采集版本及父域映射，不认完整封装。同种子同轮，顺序升载及干扰未解,1022
+KNLR312v2,candidate_pair,两个顶层通道，core 未加,W/台,对照，差值按专列分层,False,未核实逐机拓扑、采集版本及父域映射，不认完整封装。后置短窗，仅观察的无活动候选，不确认 S1、无后台、持续待机或控制时延,1213
+KNLR312v2,candidate_pair,两个顶层通道，core 未加,W/台,对照，差值按专列分层,False,未核实逐机拓扑、采集版本及父域映射，不认完整封装。种子随批量变化，同档按种子出现次序及重复号对应，仅作复合对照,1200
+KNLR312v2,candidate_pair,两个顶层通道，core 未加,W/台,对照，差值按专列分层,False,未核实逐机拓扑、采集版本及父域映射，不认完整封装。连续升载，总请求数同时变动，无同档重复,200
+KNLR312v2,observation,两个顶层通道，core 未加,W/台,proxy_only,False,未核实逐机拓扑、采集版本及父域映射，不认完整封装,2424
+KNLR312v2,observation,两个顶层通道，core 未加,W/台,proxy_only_candidate,False,未核实逐机拓扑、采集版本及父域映射，不认完整封装,1214
+KNLR312v2,observation,两个顶层通道，core 未加,W/台,transient,False,未核实逐机拓扑、采集版本及父域映射，不认完整封装,2
+Kpaper,observation,单颗,W/颗,reported,False,跨机均值无配对键,2
+ML,observation,按来源，不推定独立全包,W/台,proxy,False,主机缺键；0+2 假设，1隔离，实装未知,274
+Node3/ASRock.html,upstream,未知,W/台,历史原报/条件值，非准入,False,无该参考态可信封装,1
+Node3/AgentPower.pdf,upstream,未知,W/台,历史原报/条件值，非准入,False,无该参考态可信封装,1
+Node3/BNL.pdf,upstream,未知,W/台,历史原报/条件值，非准入,False,无该参考态可信封装,1
+Node3/Charg.html,upstream,未知,W/台,历史原报/条件值，非准入,False,无该参考态可信封装,1
+Node3/DGX1pdf,upstream,未知,W/台,历史原报/条件值，非准入,False,无该参考态可信封装,1
+Node3/DGX2,upstream,未知,W/台,历史原报/条件值，非准入,False,无该参考态可信封装,1
+Node3/E27,upstream,未知,W/台,历史原报/条件值，非准入,False,无该参考态可信封装,1
+Node3/E35,upstream,未知,W/台,历史原报/条件值，非准入,False,无该参考态可信封装,1
+Node3/E44,upstream,未知,W/台,历史原报/条件值，非准入,False,无该参考态可信封装,1
+Node3/E54,upstream,未知,W/台,历史原报/条件值，非准入,False,无该参考态可信封装,1
+Node3/E59,upstream,未知,W/台,历史原报/条件值，非准入,False,无该参考态可信封装,1
+Node3/ESTexample.json,upstream,未知,W/台,历史原报/条件值，非准入,False,无该参考态可信封装,1
+Node3/H_EPA,upstream,未知,W/node,历史原报/条件值，非准入,False,无该参考态可信封装,6
+Node3/Huawei_FTPA,upstream,未知,W/rack,历史原报/条件值，非准入,False,无该参考态可信封装,2
+Node3/Huawei_FTPA,upstream,未知,W/台,历史原报/条件值，非准入,False,无该参考态可信封装,17
+Node3/KIT.pdf,upstream,未知,W/台,历史原报/条件值，非准入,False,无该参考态可信封装,1
+Node3/L01,upstream,未知,W/台,历史原报/条件值，非准入,False,无该参考态可信封装,1
+Node3/L03,upstream,未知,W/台,历史原报/条件值，非准入,False,无该参考态可信封装,1
+Node3/L04,upstream,未知,W/台,历史原报/条件值，非准入,False,无该参考态可信封装,1
+Node3/L05,upstream,未知,W/台,历史原报/条件值，非准入,False,无该参考态可信封装,1
+Node3/L05Full,upstream,未知,W/台,历史原报/条件值，非准入,False,无该参考态可信封装,1
+Node3/L06,upstream,未知,W/台,历史原报/条件值，非准入,False,无该参考态可信封装,1
+Node3/L07Fig0,upstream,未知,W/台,历史原报/条件值，非准入,False,无该参考态可信封装,1
+Node3/L08Fig0,upstream,未知,W/台,历史原报/条件值，非准入,False,无该参考态可信封装,1
+Node3/L09,upstream,未知,W/台,历史原报/条件值，非准入,False,无该参考态可信封装,1
+Node3/L10,upstream,未知,W/台,历史原报/条件值，非准入,False,无该参考态可信封装,1
+Node3/L21,upstream,未知,W/台,历史原报/条件值，非准入,False,无该参考态可信封装,2
+Node3/LLNL_SIERRA,upstream,未知,W/node_equivalent,历史原报/条件值，非准入,False,无该参考态可信封装,1
+Node3/NEF_IDRAC,upstream,未知,W/台,历史原报/条件值，非准入,False,无该参考态可信封装,2
+Node3/Node1,upstream,未知,W/台,历史原报/条件值，非准入,False,无该参考态可信封装,2
+Node3/PLUTO_K,upstream,原表CPU，插槽完整性待核,W/台,历史原报/条件值，非准入,False,无该参考态可信封装,1
+Node3/PT_H100,upstream,未知,W/台,历史原报/条件值，非准入,False,无该参考态可信封装,1
+Node3/PT_MI300X,upstream,未知,W/台,历史原报/条件值，非准入,False,无该参考态可信封装,2
+Node3/SAND_GL,upstream,未知,W/台,历史原报/条件值，非准入,False,无该参考态可信封装,1
+Node3/STH_ASR4,upstream,未知,W/台,历史原报/条件值，非准入,False,无该参考态可信封装,1
+Node3/STH_TYAN,upstream,未知,W/台,历史原报/条件值，非准入,False,无该参考态可信封装,1
+Node3/VASP_SC,upstream,未知,W/台,历史原报/条件值，非准入,False,无该参考态可信封装,1
+OP,candidate_pair,按来源，不推定独立全包,W/台,对照，差值按专列分层,False,部署联合变化与取整误差,5
+OP,observation,按来源，不推定独立全包,W/台,estimate,False,能量密度反折，不能定位该场次实际计时与各路原值,8
+OT,observation,package 0+1，排除汇总,W/台,observed_unknown_state,False,无请求/驻留/业务身份，未配对,15
+S02,candidate_pair,双封装原报,W/台,对照，差值按专列分层,False,汇总无单窗，部分测试后台影响的工况不明,8
+S02,observation,双封装原报,W/台,reported,False,汇总无单窗，部分测试后台影响的工况不明,10
+TP,observation,按来源，不推定独立全包,W/台,invalid,False,主机缺键；全零不可用，无法区分权限、读失败、硬件缺失或过滤,176
+TP,observation,按来源，不推定独立全包,W/台,proxy,False,主机缺键；两域分别过滤，实装及同步待核,9

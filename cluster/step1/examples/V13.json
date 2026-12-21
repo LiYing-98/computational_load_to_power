@@ -1,0 +1,72 @@
+{
+  "case_id": "V13",
+  "source": "scenario",
+  "mode": "grid_snapshot",
+  "boundary": "AC_input",
+  "duration_s": 900,
+  "groups": [
+    {
+      "id": "q",
+      "n": 1,
+      "hardware": "T4",
+      "rack_group": "zone_a",
+      "cooling": "unspecified",
+      "gpu_model": "B200",
+      "slots": 4,
+      "sockets": 2,
+      "gpu": [
+        {
+          "kind": "run",
+          "service": "A",
+          "ref_id": "P0010",
+          "rho": 0.5,
+          "ids": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p",
+      "n": 1,
+      "hardware": "T1",
+      "rack_group": "zone_a",
+      "cooling": "unspecified",
+      "gpu_model": "B200",
+      "slots": 1,
+      "sockets": 2,
+      "gpu": [
+        {
+          "kind": "run",
+          "service": "D",
+          "ref_id": "P0123",
+          "rho": 0.5,
+          "ids": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "shared_W": null,
+  "pool": {
+    "unit": "host",
+    "cpu": [
+      {
+        "label": "other",
+        "n": 2,
+        "W": 175
+      }
+    ],
+    "residual": [
+      {
+        "label": "case",
+        "n": 2,
+        "W": 120
+      }
+    ]
+  }
+}

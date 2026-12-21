@@ -1,0 +1,41 @@
+{
+  "case_id": "alt_design",
+  "source": "scenario",
+  "mode": "grid_snapshot",
+  "boundary": "AC_input",
+  "duration_s": 900,
+  "groups": [
+    {
+      "id": "q",
+      "n": 12,
+      "hardware": "T4",
+      "rack_group": "zone_a",
+      "cooling": "unspecified",
+      "gpu_model": "B200",
+      "slots": 4,
+      "sockets": 2,
+      "gpu": [
+        {
+          "kind": "run",
+          "service": "A",
+          "ref_id": "P0010",
+          "rho": 0.75,
+          "ids": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "ng": {
+        "route": "split",
+        "C_W": 285,
+        "R_W": 225
+      },
+      "cpu_model": "unspecified"
+    }
+  ],
+  "shared_W": null,
+  "site": "user_assumption"
+}

@@ -1,0 +1,233 @@
+{
+  "empty": {
+    "source": "scenario",
+    "boundary": "AC_input",
+    "mode": "grid_snapshot",
+    "groups": [
+      {
+        "id": "G",
+        "hardware": "T8",
+        "rack_group": "zone_a",
+        "cooling": "unspecified",
+        "gpu_model": "B200",
+        "slots": 8,
+        "sockets": 2,
+        "gpu": [
+          {
+            "kind": "bare",
+            "ids": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "per_card_W": 100
+          }
+        ],
+        "ng": {
+          "route": "split",
+          "C_W": 110,
+          "R_W": 150
+        },
+        "host_ids": [
+          "transition_test"
+        ]
+      }
+    ],
+    "shared_W": null
+  },
+  "ready": {
+    "source": "scenario",
+    "boundary": "AC_input",
+    "mode": "grid_snapshot",
+    "groups": [
+      {
+        "id": "G",
+        "hardware": "T8",
+        "rack_group": "zone_a",
+        "cooling": "unspecified",
+        "gpu_model": "B200",
+        "slots": 8,
+        "sockets": 2,
+        "gpu": [
+          {
+            "kind": "resident",
+            "ids": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "per_card_W": 180
+          }
+        ],
+        "ng": {
+          "route": "split",
+          "C_W": 160,
+          "R_W": 200
+        },
+        "host_ids": [
+          "transition_test"
+        ]
+      }
+    ],
+    "shared_W": null
+  },
+  "one_ready": {
+    "source": "scenario",
+    "boundary": "AC_input",
+    "mode": "grid_snapshot",
+    "groups": [
+      {
+        "id": "G",
+        "hardware": "T8",
+        "rack_group": "zone_a",
+        "cooling": "unspecified",
+        "gpu_model": "B200",
+        "slots": 8,
+        "sockets": 2,
+        "gpu": [
+          {
+            "kind": "run",
+            "service": "A",
+            "ref_id": "P0010",
+            "rho": null,
+            "ids": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "kind": "resident",
+            "ids": [
+              4,
+              5,
+              6,
+              7
+            ],
+            "per_card_W": 200
+          }
+        ],
+        "ng": {
+          "route": "split",
+          "C_W": 300,
+          "R_W": 260
+        },
+        "host_ids": [
+          "transition_test"
+        ]
+      }
+    ],
+    "shared_W": null
+  },
+  "two": {
+    "source": "scenario",
+    "boundary": "AC_input",
+    "mode": "grid_snapshot",
+    "groups": [
+      {
+        "id": "G",
+        "hardware": "T8",
+        "rack_group": "zone_a",
+        "cooling": "unspecified",
+        "gpu_model": "B200",
+        "slots": 8,
+        "sockets": 2,
+        "gpu": [
+          {
+            "kind": "run",
+            "service": "A",
+            "ref_id": "P0010",
+            "rho": null,
+            "ids": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "kind": "run",
+            "service": "B",
+            "ref_id": "P0010",
+            "rho": null,
+            "ids": [
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        ],
+        "ng": {
+          "route": "split",
+          "C_W": 320,
+          "R_W": 280
+        },
+        "host_ids": [
+          "transition_test"
+        ]
+      }
+    ],
+    "shared_W": null
+  },
+  "one_inactive": {
+    "source": "scenario",
+    "boundary": "AC_input",
+    "mode": "grid_snapshot",
+    "groups": [
+      {
+        "id": "G",
+        "hardware": "T8",
+        "rack_group": "zone_a",
+        "cooling": "unspecified",
+        "gpu_model": "B200",
+        "slots": 8,
+        "sockets": 2,
+        "gpu": [
+          {
+            "kind": "run",
+            "service": "A",
+            "ref_id": "P0010",
+            "rho": null,
+            "ids": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "kind": "inactive",
+            "ids": [
+              4,
+              5,
+              6,
+              7
+            ],
+            "per_card_W": 120
+          }
+        ],
+        "ng": {
+          "route": "split",
+          "C_W": 300,
+          "R_W": 260
+        },
+        "host_ids": [
+          "transition_test"
+        ]
+      }
+    ],
+    "shared_W": null
+  }
+}

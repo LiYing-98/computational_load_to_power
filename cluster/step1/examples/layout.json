@@ -1,0 +1,261 @@
+{
+  "source": "scenario",
+  "boundary": "AC_input",
+  "mode": "grid_snapshot",
+  "groups": [
+    {
+      "id": "H1",
+      "n": 40,
+      "hardware": "T8",
+      "rack_group": "RA",
+      "cooling": "unspecified",
+      "gpu_model": "B200",
+      "slots": 8,
+      "sockets": 2,
+      "gpu": [
+        {
+          "kind": "run",
+          "service": "A",
+          "ref_id": "P0010",
+          "rho": null,
+          "ids": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "kind": "run",
+          "service": "A",
+          "ref_id": "P0010",
+          "rho": null,
+          "ids": [
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "ng": {
+        "route": "split",
+        "C_W": 320,
+        "R_W": 280
+      }
+    },
+    {
+      "id": "H2",
+      "n": 30,
+      "hardware": "T8",
+      "rack_group": "RB",
+      "cooling": "unspecified",
+      "gpu_model": "B200",
+      "slots": 8,
+      "sockets": 2,
+      "gpu": [
+        {
+          "kind": "run",
+          "service": "B",
+          "ref_id": "P0010",
+          "rho": null,
+          "ids": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "kind": "run",
+          "service": "C",
+          "ref_id": "P0123",
+          "rho": null,
+          "ids": [
+            4
+          ]
+        },
+        {
+          "kind": "run",
+          "service": "C",
+          "ref_id": "P0123",
+          "rho": null,
+          "ids": [
+            5
+          ]
+        },
+        {
+          "kind": "resident",
+          "ids": [
+            6
+          ],
+          "per_card_W": 200
+        },
+        {
+          "kind": "inactive",
+          "ids": [
+            7
+          ],
+          "per_card_W": 120
+        }
+      ],
+      "ng": {
+        "route": "split",
+        "C_W": 300,
+        "R_W": 260
+      }
+    },
+    {
+      "id": "H3",
+      "n": 15,
+      "hardware": "T8",
+      "rack_group": "RC",
+      "cooling": "unspecified",
+      "gpu_model": "B200",
+      "slots": 8,
+      "sockets": 2,
+      "gpu": [
+        {
+          "kind": "run",
+          "service": "D",
+          "ref_id": "P0123",
+          "rho": null,
+          "ids": [
+            0
+          ]
+        },
+        {
+          "kind": "run",
+          "service": "D",
+          "ref_id": "P0123",
+          "rho": null,
+          "ids": [
+            1
+          ]
+        },
+        {
+          "kind": "run",
+          "service": "D",
+          "ref_id": "P0123",
+          "rho": null,
+          "ids": [
+            2
+          ]
+        },
+        {
+          "kind": "run",
+          "service": "D",
+          "ref_id": "P0123",
+          "rho": null,
+          "ids": [
+            3
+          ]
+        },
+        {
+          "kind": "run",
+          "service": "D",
+          "ref_id": "P0123",
+          "rho": null,
+          "ids": [
+            4
+          ]
+        },
+        {
+          "kind": "run",
+          "service": "D",
+          "ref_id": "P0123",
+          "rho": null,
+          "ids": [
+            5
+          ]
+        },
+        {
+          "kind": "run",
+          "service": "D",
+          "ref_id": "P0123",
+          "rho": null,
+          "ids": [
+            6
+          ]
+        },
+        {
+          "kind": "run",
+          "service": "D",
+          "ref_id": "P0123",
+          "rho": null,
+          "ids": [
+            7
+          ]
+        }
+      ],
+      "ng": {
+        "route": "split",
+        "C_W": 280,
+        "R_W": 240
+      }
+    },
+    {
+      "id": "H4",
+      "n": 10,
+      "hardware": "T8",
+      "rack_group": "RD",
+      "cooling": "unspecified",
+      "gpu_model": "B200",
+      "slots": 8,
+      "sockets": 2,
+      "gpu": [
+        {
+          "kind": "resident",
+          "ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "per_card_W": 180
+        }
+      ],
+      "ng": {
+        "route": "split",
+        "C_W": 160,
+        "R_W": 200
+      }
+    },
+    {
+      "id": "H5",
+      "n": 5,
+      "hardware": "T8",
+      "rack_group": "RE",
+      "cooling": "unspecified",
+      "gpu_model": "B200",
+      "slots": 8,
+      "sockets": 2,
+      "gpu": [
+        {
+          "kind": "bare",
+          "ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "per_card_W": 100
+        }
+      ],
+      "ng": {
+        "route": "split",
+        "C_W": 110,
+        "R_W": 150
+      }
+    }
+  ],
+  "shared_W": null
+}

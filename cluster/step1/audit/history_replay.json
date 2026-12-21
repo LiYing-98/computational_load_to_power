@@ -1,0 +1,26 @@
+[
+  {
+    "cwd": "cluster/step1",
+    "command": "python -I -B -X utf8 src/history.py --out .runtime/history_confirm",
+    "returncode": 0,
+    "stdout": "results/non_gpu_loo.csv c420b757f4053d1224d976918014da697ef6e00494704ba214041bf3c90d0d3a\nresults/non_gpu_summary.csv e522e47c6738ebe2441d20078d0b57b9d60bf7656c819d088eb2fbcc8cebf3be\nresults/measurement_plan.csv ea50ccf2aa65115f5e246d47573baff344d0ad3f2160fd894ec619010fffc3c5\naudit/history.json 38deeb0e8bcd7dcee22e7ae4dd2386449dcd17b7401e172b5b9cc20c24b9aca2\naudit/history_cpu.csv b95df7a82af279e536efe5fd5f8524ef668eafbfa041a148f6ad1bbdefcd92e4\naudit/history_bridge.csv 1bdfcbe798a3f8ca7a39423ff579d3cd8029fc33b0738bf794d691a9c2a59a0e\naudit/history_coverage.csv eb59e897b6b49607ec3ce930b880b81db5d0b329c2ea6df170f205bb00a93feb\naudit/history_hits.csv 6a5c69696e3a5c053127f8e501fb00a75440454535cc5de594add1be307c3f33\naudit/history_masks.csv 515a0574c6baa9fc1c646c7635563bfdc5c38383d35570b49add9990e31d69ee\naudit/history_channels.csv f832dd5d8a738aafd5db164356e33bf22a14d24a72a3830abac299cf414015ff\naudit/history_compare.csv 1e4b2494b5410af4b87da1563dd5da7c4ea4e4ecc5f584ccdba71cc671569b5f\naudit/history_sources.csv e25e8e1ba36c456ac7a785c56a3a378a5b24eb4459c23574065c30a8070b70fb\n",
+    "stderr": "",
+    "differences": []
+  },
+  {
+    "cwd": "cluster/step1",
+    "command": "python -I -B -X utf8 src/history.py --snapshot-only --out .runtime/history_confirm_snapshot",
+    "returncode": 0,
+    "stdout": "results/non_gpu_loo.csv c420b757f4053d1224d976918014da697ef6e00494704ba214041bf3c90d0d3a\nresults/non_gpu_summary.csv e522e47c6738ebe2441d20078d0b57b9d60bf7656c819d088eb2fbcc8cebf3be\n",
+    "stderr": "",
+    "differences": []
+  },
+  {
+    "cwd": "cluster/step1",
+    "command": "python -I -B -X utf8 tests/test_history.py -v",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "test_different_host_holes (__main__.HistoricalTests.test_different_host_holes) ... ok\ntest_held_out_label_isolation (__main__.HistoricalTests.test_held_out_label_isolation) ... ok\ntest_ignore_load_label (__main__.HistoricalTests.test_ignore_load_label) ... ok\ntest_invalid_history_detected (__main__.HistoricalTests.test_invalid_history_detected) ... ok\ntest_leave_one_out_subtraction (__main__.HistoricalTests.test_leave_one_out_subtraction) ... ok\ntest_replay_without_upstream (__main__.HistoricalTests.test_replay_without_upstream) ... ok\ntest_time_subset_not_just_seconds (__main__.HistoricalTests.test_time_subset_not_just_seconds) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.026s\n\nOK\n",
+    "differences": null
+  }
+]

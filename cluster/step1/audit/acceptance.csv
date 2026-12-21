@@ -1,0 +1,30 @@
+id,topic,criterion,status,actual,evidence_path,reason
+A01,版本与保护,记录当前版本、已有修改、上游实际读取清单及执行前后差异，无未经授权改动,PASS,95667 个对象无差异，1099 项输入核查,audit/environment.json|audit/inputs.csv|audit/freeze_before.json|audit/freeze_after.json|audit/release.json,与参考提交的 Node6 310 个文件匹配，保留工作树既有改动
+A02,协议,预登记目标、能力分支、范围、输入、比较和误差定义,PASS,实验前登记口径、种子与适用范围,audit/protocol.md|audit/preflight.json,自检值已公开，独立比较
+A03,输入依据,GPU、CPU、R、B 与闲卡每项可追溯到证据键或显式假设，单位与适用域可查,PASS,来源与硬件、单位、时间、假设逐项列出,results/parameters.csv|results/deployment.csv|examples/sources.csv|evidence.md,不移植代理瓦数，不借用历史授权
+A04,离线原表,核对12点中8个支持、2个参考、2个越界。单列 E1 完整复核情况,PASS,12 点中 8 支持、2 参考、2 越界，完整回放 2490 行及 8496 指标,results/grid_audit.csv|audit/upstream_before.json|audit/live/E1.json,精确查表与 E1 完整复核分开
+A05,已知部署实调,两部署实调 frozen 及非网格点，记录依赖、状态、警告和证据,PASS,frozen 16 次，非表列 3/4 有支持,audit/live/E2.json|results/live_points.csv|audit/live/frozen_node.jsonl,P0010 在 0.473 的局部样本稀疏
+A06,新特征实调,artifact 完整 L1 特征与缺列反例，缺权重如实标记,PASS,artifact 18 次，变更激活参数和缺列均实跑,audit/live/E3.json|audit/live/feature_gates.json|audit/live/cli_missing.json|audit/live/cli_new.json,26 列新例输出 3.511729 kW，缺列仅保留已知量
+A07,实调贯通,具备能力时提交实际模型到集群曲线的独立运行记录，快照与实调分开,PASS,两路各 192 窗，144 个唯一节点请求，整群对照最大绝差 0 kW,results/actual_series.csv|results/actual_vs_grid.csv|audit/day_node_calls.jsonl|results/actual_gpu_calls.csv,仅实例组有定位，集群端核对其余卡和非 GPU
+B01,物理库存,台数、CPU 封装、卡数及状态守恒，重复映射有反例,PASS,100 台 200 颗 800 卡，620+40+110+30,results/inventory.csv|results/aggregation_check.csv|audit/suite_03/cases.jsonl,显式物理机去重，计数组声明同质和互斥
+B02,需求,逐服务和实例计算，保留非单调和 k 大于1，0与过载不外推,PASS,四服务 290 实例，保留两个 k 大于 1 的原点,results/services.csv|results/grid_audit.csv|audit/suite_03/cases.jsonl,运行行零与过载保留缺口
+B03,混部,同机有多个实例、未参与卡、驻留卡时，GPU 全覆盖且非 GPU 只计一次,PASS,H2 各机三实例、驻留一张、未参与一张，B 每台 560 W,results/deployment.csv|results/inventory.csv|results/gpu_calls.csv,各卡恰计一次，非 GPU 不按任务分摊
+B04,分项语义,CPU 不预设状态数或将全部封装值当单颗，Residual 按对应服务器计,PASS,C 28.15 kW，R 25.35 kW，V12/V13 等价,results/boundary_examples.jsonl|results/parameters.csv|dictionary.md,单独封装与全封装口径逐一对应
+B05,入口等价,给定全场分组、按模板统计、逐机展开三条路径逐窗等价,PASS,192 窗各 7 路共 1344 行，最大服务器差低于 1.14e-13 kW,results/aggregation_check.csv|results/first_window.csv|audit/random.json,物理逐机与数量入口在相同覆盖下等价
+B06,路径等价,直接 B、分项 C+R、混合路径总量一致且分项可见性正确,PASS,直接 B 与混合路径总量一致，混合仅 40 台 C 和 R 可见,results/aggregation_check.csv|tests/test_engine.py,不生成缺失分项
+B07,缺项,未定位、缺功率、未知其余节点、仅区间均不填全量点值,PASS,未知两台只给已知 100 台，P13 仅区间,results/boundary_examples.jsonl|audit/live/feature_gates.json|results/gaps.csv,未定位瓦数不入账
+B08,物理冲突,设置矛盾时拒绝优先，不泄漏可误用的功率、区间或电量,PASS,30 个矛盾输入全拒绝,audit/suite_03/cases.jsonl|audit/verify_03.json|audit/commands/unittest02.json,拒绝结果清空计量值与明细
+C01,典型日,96个需求窗和96个参考窗，布局、曲线、分项与电量校核,PASS,day/ref 各 96 窗，12876.708559 / 13343.666689 kWh,results/series.csv|results/summary.csv|results/input_index.csv,从分表独立重建全部窗口
+C02,对照,保持参考与线性对照，按服务追溯回升，不宣称实测效果,PASS,保持参考和线性分别对照，16 个回升窗共多 25.12482 kWh,results/comparison.csv|results/rebound.csv|results/contrasts.csv,方法差没有精度含义
+C03,变时长,两组各6窗。完整3600秒，缺口仅已知2700秒，缺口不补零,PASS,3600 秒 3.985764 kWh，缺口 2700 秒已知 2.882032 kWh,results/summary.csv|results/gaps.csv|tests/test_boundaries.py,完整小时留空，其他五窗不变
+C04,历史诊断,S02 10行逐一留出，分组均值与混合均值对比，说明单机局限,PASS,10 行三法，MAE 32.7111 / 16.45 / 16.45 W,results/non_gpu_loo.csv|results/non_gpu_summary.csv|audit/history_compare.csv|evidence.md,单机历史 X，不能推广
+C05,敏感性,分量扰动、同向误差、状态守恒、相关来源及直接 B 分开报告,PASS,27 组 2592 个窗口，运行 GPU 同向 10% 影响 1092.07 kWh,results/sensitivity.csv|results/sensitivity_windows.csv|results/state_check.csv|results/measurement_plan.csv,同步和异向、状态及联合端点分别解释
+C06,机外边界,未知、明确零、独立共享项均正确，无设施侧或重复功率,PASS,缺失、明确零、完整 12 kW、仅知网络四组各 96 窗,results/external.csv|results/parameters.csv,足额情景多 288 kWh，部分机外不算完整 IT
+D01,批量回归,独立运行63条，20个情景、13个部分结果、30个拒绝，三入口一致,PASS,63 例完整结果三入口一致，20/13/30,audit/verify_03.json|audit/three.csv|audit/commands/triple.json,跨进程按序列化全字段核对
+D02,时序回归,提交192+12个窗口及原始日志。独立核验器比较通过,PASS,192+6+6 窗均通过独立比较,audit/suite_03/day.csv|audit/suite_03/transitions.jsonl|audit/suite_03/gap.jsonl|audit/suite_03/logs/verification.json|audit/run_suite_03.json,四批次独立子进程均返回 0
+D03,独立变体,随机复算、时钟、重复、换序、缺件、泄漏测试及首个反例可追溯,PASS,45 项单测通过，种子 62101，256 组共 44800 个字段对照,audit/random.json|audit/commands/unittest02.json|audit/process.md,无随机反例，开发故障与修正另列
+D04,现场证据,确认独立实测可用性、分母和边界，缺样本则说明实际缺口,PASS,七机 96 窗时长检查 NG 82、NGC 7，资格 0 窗 0 秒,audit/history.json|audit/history_masks.csv|evidence.md,时间交集不能证明计量和部署身份
+D05,现场精度,仅合格数据评分，缺独立数据时此项填 BLOCKED 或 NOT_APPLICABLE,BLOCKED,合格独立现场样本 0 窗 0 秒，评分为空,audit/history.json|results/measurement_plan.csv,无同窗全路交流输入、物理卡映射与部署身份均核实的独立集群真值
+D06,设施接口,交接表含时间、覆盖、计量与分项边界及机柜冷却信息，不虚构缺失空间分配,PASS,204 站点和 972 分区记录，最大空间功率差不超过 7e-14 kW,results/facility_input.csv|audit/scientific_review.md,单柜和冷却未知，未作设施推算
+D07,成品,报告、决策摘要、软件和示例、五组图和对应源表齐备,PASS,报告、摘要、字典、软件、样例、五组图与源表,README.md|decision.md|report.md|run.py|src/plots.py|figures/01_demand.png|figures/02_contrasts.png|figures/03_parts.png|figures/04_gap.png|figures/05_sensitivity.png,报告区分程序、情景、历史、现场
+D08,复现,干净路径重跑，保留命令、返回码、哈希、版本、缺件及下一轮采集优先级,PASS,标准库干净路径重建 28/28 文件字节相同,audit/rebuild.json|reproducibility/README.md|reproducibility/review.py|audit/environment.json|audit/history_replay.json|audit/live/verification.json,外部模型、全量历史和绘图与离线重建分开
