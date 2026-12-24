@@ -1,0 +1,82 @@
+table_name,field_name,definition,unit,data_type,level,pre_task_status,origin,source_field,transform,scope,missing_rule
+runs / prospective manifest,workload,负载类别,类别,string,任务,known,任务计划、数据清单,workload,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,training_method,预训练、继续、全参、LoRA、QLoRA 等,类别,string,任务,known,任务计划、数据清单,training_method,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,model_id,架构和检查点标识,键,string,任务,known,任务计划、数据清单,model_id,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,dataset_id,数据版本及划分,键,string,任务,known,任务计划、数据清单,dataset_id,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,planned_steps,计划成功更新次数,步,numeric,任务,known,任务计划、数据清单,planned_steps,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,planned_tokens,独立给定的计划有效词元,token,numeric,任务,known,任务计划、数据清单,planned_tokens,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,num_epochs,计划轮次,轮,numeric,任务,known,任务计划、数据清单,num_epochs,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,dataset_size,样本量,样本,numeric,任务,known,任务计划、数据清单,dataset_size,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,tail_rule,尾批丢弃、补齐或保留,策略,string,任务,known,任务计划、数据清单,tail_rule,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,resume,恢复位置及采样策略,策略,string,任务,known,任务计划、数据清单,resume,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,quality_target,质量目标与指标,类别,string,任务,known,任务计划、数据清单,quality_target,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,eval_every,评估间距及计数单位,策略,string,任务,known,任务计划、数据清单,eval_every,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,save_every,保存与恢复策略,策略,string,任务,known,任务计划、数据清单,save_every,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,params,参数总量,个,numeric,模型,known,模型规格与训练配置,params,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,trainable_params,可更新参数量,个,numeric,模型,known,模型规格与训练配置,trainable_params,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,layers,层数,层,numeric,模型,known,模型规格与训练配置,layers,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,hidden_size,隐藏维数,维,numeric,模型,known,模型规格与训练配置,hidden_size,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,attention,注意力结构及头数,类别,string,模型,known,模型规格与训练配置,attention,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,experts,专家及每词元选取策略,策略,string,模型,known,模型规格与训练配置,experts,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,rank,LoRA 秩,维,numeric,模型,known,模型规格与训练配置,rank,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,targets,注入层,类别,string,模型,known,模型规格与训练配置,targets,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,alpha,适配器缩放参数,系数,numeric,模型,known,模型规格与训练配置,alpha,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,quantization,基座量化和计算精度,策略,string,模型,known,模型规格与训练配置,quantization,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,precision,训练精度及混合规则,类别,string,模型,known,模型规格与训练配置,precision,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,optimizer,优化器与状态精度,类别,string,模型,known,模型规格与训练配置,optimizer,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,seq_len,计划长度上限,位置,numeric,模型,known,模型规格与训练配置,seq_len,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,recompute,重算范围,策略,string,模型,known,模型规格与训练配置,recompute,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,pack,拼接、截断及掩码,策略,string,模型,known,模型规格与训练配置,pack,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,microbatch,每副本微批样本数,样本,numeric,执行,known,并行和调度配置,microbatch,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,grad_accum,梯度累积次数,次,numeric,执行,known,并行和调度配置,grad_accum,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,dp,数据并行度,路,numeric,执行,known,并行和调度配置,dp,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,tp,张量并行度,路,numeric,执行,known,并行和调度配置,tp,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,pp,流水并行度,路,numeric,执行,known,并行和调度配置,pp,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,cp,上下文并行度,路,numeric,执行,known,并行和调度配置,cp,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,ep,专家并行度,路,numeric,执行,known,并行和调度配置,ep,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,shard,参数和优化器分片,策略,string,执行,known,并行和调度配置,shard,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,overlap,通信重叠配置,策略,string,执行,known,并行和调度配置,overlap,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,offload,参数与优化器卸载开关及去向,策略,string,执行,known,并行和调度配置,offload,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,data_pipeline,线程、预取及存储路径类型,策略,string,执行,known,并行和调度配置,data_pipeline,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,num_nodes,计划节点数,台,numeric,执行,known,并行和调度配置,num_nodes,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,gpu_sku,计划卡型,类别,string,执行,known,并行和调度配置,gpu_sku,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,gpus_installed,实装卡数,张,numeric,执行,known,并行和调度配置,gpus_installed,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,cpu_sku,处理器型号,类别,string,执行,known,并行和调度配置,cpu_sku,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,cpu_packages,物理封装数,颗,numeric,执行,known,并行和调度配置,cpu_packages,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,gpu_memory,卡容量与类型,GB,numeric,执行,known,并行和调度配置,gpu_memory,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,bandwidth,规格带宽,GB/s,numeric,执行,known,并行和调度配置,bandwidth,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,compute,对应精度稠密峰值,TFLOP/s,numeric,执行,known,并行和调度配置,compute,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,interconnect,节点内外互连,类别,string,执行,known,并行和调度配置,interconnect,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,tdp,标称板卡功率,W,numeric,执行,known,并行和调度配置,tdp,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,configured_cap_W,计划限功率,W,numeric,执行,known,并行和调度配置,configured_cap_W,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,software,驱动、框架与算子库,版本,string,执行,known,并行和调度配置,software,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,global_batch,计划每步全局样本数,样本,numeric,条件推导,derivable,计划清单、架构与拓扑,global_batch,等量微批×累积×DP；TP、PP 不再乘,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,positions_plan,每步张量位置,位置,numeric,条件推导,derivable,计划清单、架构与拓扑,positions_plan,定长时全局批量×序长,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,active_params,每词元激活参数,个,numeric,条件推导,derivable,计划清单、架构与拓扑,active_params,稠密可由图计数，动态路由只给计划范围,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,compute_plan,计划计算量,FLOP,numeric,条件推导,derivable,计划清单、架构与拓扑,compute_plan,需算子形状、重算与更新规则,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,bytes_plan,计划访存量,byte,numeric,条件推导,derivable,计划清单、架构与拓扑,bytes_plan,需精度、缓存、融合及激活策略,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,comm_plan,通信字节数,byte,numeric,条件推导,derivable,计划清单、架构与拓扑,comm_plan,需梯度字节、分片组及集合通信算法,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,run_id,运行定位,键,string,实绩,post_only,执行事件、传感器及同窗派生,run_id,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,completed_steps,真实成功更新,步,numeric,实绩,post_only,执行事件、传感器及同窗派生,completed_steps,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,effective_tokens,按目标掩码的有效词元,token,numeric,实绩,post_only,执行事件、传感器及同窗派生,effective_tokens,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,processed_positions,实际计算位置,位置,numeric,实绩,post_only,执行事件、传感器及同窗派生,processed_positions,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,runtime_epoch,实际轮次含尾轮,轮,numeric,实绩,post_only,执行事件、传感器及同窗派生,runtime_epoch,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,iterations,原生记录迭代,次,numeric,实绩,post_only,执行事件、传感器及同窗派生,iterations,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,gpus_active,核实执行卡数,张,numeric,实绩,post_only,执行事件、传感器及同窗派生,gpus_active,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,wall_s,作业墙钟跨度,s,numeric,实绩,post_only,执行事件、传感器及同窗派生,wall_s,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,valid_s,有效区间长度,s,numeric,实绩,post_only,执行事件、传感器及同窗派生,valid_s,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,utilization,实测利用率,%,numeric,实绩,post_only,执行事件、传感器及同窗派生,utilization,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,throughput,实测吞吐,样本/s,numeric,实绩,post_only,执行事件、传感器及同窗派生,throughput,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,frequency,实测频率,MHz,numeric,实绩,post_only,执行事件、传感器及同窗派生,frequency,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,observed_cap_W,读取的功率限制,W,numeric,实绩,post_only,执行事件、传感器及同窗派生,observed_cap_W,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,mean_W,同窗有效均功率,W,numeric,实绩,post_only,执行事件、传感器及同窗派生,mean_W,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,energy_kWh,有效段电量,kWh,numeric,实绩,post_only,执行事件、传感器及同窗派生,energy_kWh,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,coverage,有效秒数占跨度比例,比例,numeric,实绩,post_only,执行事件、传感器及同窗派生,coverage,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,mask_id,重建掩码键,键,string,实绩,post_only,执行事件、传感器及同窗派生,mask_id,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,temperature,监测温度,摄氏度,numeric,实绩,post_only,执行事件、传感器及同窗派生,temperature,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,phases,真实事件标记,标记,string,实绩,post_only,执行事件、传感器及同窗派生,phases,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,S01_update,逐次成功和跳过更新,步,numeric,历史缺件,unknown,S01 未提供,S01_update,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,S01_sync,跨机时钟偏差上界,s,numeric,历史缺件,unknown,S01 未提供,S01_sync,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,S01_exclusive,独占物理主机,标记,string,历史缺件,unknown,S01 未提供,S01_exclusive,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,S01_sensor_domain,RAPL拓扑及包络,标记,string,历史缺件,unknown,S01 未提供,S01_sensor_domain,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列
+runs / prospective manifest,S01_refresh,真实传感器刷新周期,s,numeric,历史缺件,unknown,S01 未提供,S01_refresh,原字段或配置元数据,按来源保留，known 表示部署时原则可知，不保证历史表已填,留空，缺配置或事件不反推；不适用单列

@@ -1,0 +1,9 @@
+figure_group,topic,figure_id,file_path,data_ref,script_path,coverage,status,reason,vector
+A01,机制,A01,figures/A01.png,reports/mechanism.md,src/plot.py,非实测,已绘制,计算与通信允许重叠。具体同步及卸载位置由框架和策略决定，不能将各行长度相加。,figures/A01.svg
+F02,四卡功率差异随窗口和节点规模改变,F02,figures/F02.png,nlr/jobs.csv,src/plot.py,46 jobs × 2 windows,已绘制,有效交集计时，未标定跨机时钟。中央窗口保留常规等待和评估，无法据此确认稳定训练。,figures/F02.svg
+F05,相同节点规模下，LoRA 作业的 CPU 代理中位数更高,F05,figures/F05.png,nlr/jobs.csv,src/plot.py,46 jobs × 2 windows,已绘制,有效交集计时，未标定跨机时钟。中央窗口保留常规等待和评估，无法据此确认稳定训练。不代表完整 CPU 封装，亦无卸载开关对照。,figures/F05.svg
+F02,真实单卡对照,F02b,figures/F02b.png,boards/plot.csv,src/plot.py,63 windows,已绘制,横线为三次均值。不同任务的批量、计算路径和数据不同，同卡重复不能代表型号内的全部板卡。,figures/F02b.svg
+F03,三量同口径对照,F03,figures/F03.png,boards/plot.csv,src/plot.py,12 boards,已绘制,柱为板卡等权均值，点为单板。仅含标记循环，不含作业首尾，循环次数不保证成功更新次数。此视觉任务不替代大模型。,figures/F03.svg
+F04,时序与局部,F04,figures/F04.png,nlr/curves.csv,src/plot.py,1 job,已绘制,每箱覆盖低于 95% 处断线，尾箱剔除。按 LoRA 最小作业号选取。无训练步与评估事件，低谷不指定原因。,figures/F04.svg
+F06,节点文献对照,F06,figures/F06.png,figures/node_means.csv,src/plot.py,16 summary cells,已绘制,差额为报告 N 均值减 G 均值，不具备同窗 B 或 R 资格。CPU 配置、风扇和散热条件共同变化。,figures/F06.svg
+F01,分目标覆盖,F01,figures/F01.png,figures/evidence.csv,src/plot.py,作业链、处理工况与汇总分别计数,已绘制,前六行按作业或作业链，S04 只计至少一个分支有足够覆盖的作业。末两行为处理工况和文献均值，数量不能相加。,figures/F01.svg

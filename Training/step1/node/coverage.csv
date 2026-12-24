@@ -1,0 +1,13 @@
+﻿source_id,target,evidence_type,unit_of_count,candidates_n,included_n,excluded_n,pending_n,jobs_n,hosts_n,gpu_skus_n,unknowns,reason,origin_ref
+S02,报告均值,汇总,工况,16,16,0,0,,,1,主机跨作业复用及计量独立性未证,同源论文只计一版,node/cooling.csv
+S13,PDU中位数,汇总,工况,3,3,0,0,,,1,主机跨作业复用及计量独立性未证,与 S03 不叠加,node/literature.csv
+S02,B_NG,汇总,工况,16,0,16,0,,,1,主机跨作业复用及计量独立性未证,均值无共同时间支持,node/cooling.csv
+S02,R_NGC,汇总,工况,16,0,16,0,,,1,主机跨作业复用及计量独立性未证,均值无共同时间支持,node/cooling.csv
+S04,attempt,日志,结果文件,153,148,5,0,,,1,主机跨作业复用及计量独立性未证,排除相同功率 raw 副本,node/aliases.csv
+S04,ac,日志,作业候选,148,121,27,0,,,1,主机跨作业复用及计量独立性未证,≥1条不同序列覆盖≥95%，只估记录节点均值,node/smc.csv
+S04,dc,日志,作业候选,148,121,27,0,,,1,主机跨作业复用及计量独立性未证,≥1条不同序列覆盖≥95%，只估记录节点均值,node/smc.csv
+S04,B_NG,日志,作业候选,148,0,148,0,,,1,主机跨作业复用及计量独立性未证,缺全卡和封装,node/smc.csv
+S04,R_NGC,日志,作业候选,148,0,148,0,,,1,主机跨作业复用及计量独立性未证,缺全卡和封装,node/smc.csv
+S03,new_run,处理表,工况,12,4,8,0,,,1,主机跨作业复用及计量独立性未证,SMC 复用 S04，BNL 三个、Dell 一个处理后工作负荷单列,node/kilt.csv
+S03,B_NG,处理表,工况,4,0,4,0,,,1,主机跨作业复用及计量独立性未证,非重复工况，无同窗 GPU 分项,node/kilt.csv
+S03,R_NGC,处理表,工况,4,0,4,0,,,1,主机跨作业复用及计量独立性未证,非重复工况，无同窗 GPU 分项,node/kilt.csv

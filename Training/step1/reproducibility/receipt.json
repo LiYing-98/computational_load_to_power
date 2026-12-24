@@ -1,0 +1,62 @@
+{
+  "stage": "Training_step1",
+  "taskbook_version": "1.0",
+  "executed_at": "2026-12-24T14:45:50.474841+08:00",
+  "git_head": "fff442288570957431b7394fbb74d5a543d927fd",
+  "final_state": "completed_with_blockers",
+  "source_coverage": "14 seeds; 37 source/version/attempt rows; S15 + X01-X05; not exhaustive",
+  "counts_by_unit": {
+    "runs_or_invocations": 375,
+    "windows": 6081,
+    "literature_rows": 167,
+    "contrasts": 1218,
+    "nlr_jobs": 46,
+    "mlperf_attempts": 148,
+    "board_jobs": 139,
+    "MIT_sample": 8,
+    "node_only_processed": 4,
+    "NG": 0,
+    "NGC": 0,
+    "figures": 8,
+    "historical_inputs": 141,
+    "replayed_files": 124
+  },
+  "targets_with_evidence": [
+    "GPU",
+    "CPU proxy",
+    "reported node input",
+    "native work unit",
+    "timed events",
+    "window energy"
+  ],
+  "blocked_items": [
+    "E01",
+    "E02"
+  ],
+  "open_questions": [
+    "固定量真实更新及有效Token电量",
+    "卸载开关效应与CPU占比",
+    "X04可用性",
+    "完整预训练、继续预训练及全参对照",
+    "作业阶段精确归因"
+  ],
+  "independent_review": "audit/review.md",
+  "tests_run": 22,
+  "tests_passed": 22,
+  "rebuild_command": "& \"..\\..\\step4\\.venv\\Scripts\\python.exe\" -B -u run.py rebuild",
+  "offline_check_command": "& \"..\\..\\step4\\.venv\\Scripts\\python.exe\" -B -u run.py verify",
+  "upstream_unchanged": true,
+  "models_fitted": false,
+  "hardware_experiments": false,
+  "inference_rerun": false,
+  "remote_publish": false,
+  "limitations": [
+    "仅本地数据及所查版本，非外部认证。",
+    "跨源不可拼接，窗口不代表完整作业。",
+    "异质配置未作因果识别；详见audit/blocked_branches.csv"
+  ],
+  "acceptance": {
+    "PASS": 26,
+    "BLOCKED": 2
+  }
+}

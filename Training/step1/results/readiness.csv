@@ -1,0 +1,10 @@
+target,decision,scope,minimum_needed,evidence
+GPU,可进入后续研究,NLR Kestrel H100 与 S15 单卡，分方法分平台,补齐功率限制、请求前配置、执行阶段及真实工作量,nlr/jobs.csv
+单步,需补证,日志迭代与真实更新分开,成功更新、跳步、梯度累积和流水微批事件,boards/plot.csv
+单位工作量时长,可进入后续研究,S15b 合成循环，W3 按日志迭代,推广前需掩码、工作量等价和可复现配置,boards/contrasts.csv
+能耗,可进入后续研究,仅限 S15 标记窗及同边界有效段,全程需起止、完整计量或独立电量,boards/windows.csv
+曲线,可进入后续研究,S01 保留1/60/900秒，S04可辨识阶段,需事件与时钟校准后才归因,nlr/temporal.csv
+CPU,仅可描述,S01 双顶层代理,CPU封装、主机独占、卸载开关和后台基线,nlr/between.csv
+B,需补证,S02论文差额只能作汇总,同机同次整机、全卡身份和共同有效掩码,results/components.csv
+R,需补证,没有合格三路作业,补全部封装、物理域与三路共同掩码,results/components.csv
+整机,可进入后续研究,S04指定基准计时和AC标签，S13 PDU仅摘要,补接线、校准、全机群时钟、跨平台验证,node/power_stats.csv
