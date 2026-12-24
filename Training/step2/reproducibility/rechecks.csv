@@ -1,0 +1,11 @@
+claim_id,question_id,source_ref,primary_method,independent_method,unit,reported,recomputed,max_abs_diff,tolerance,basis,outcome,limitation,evidence_path
+rawG,Q1,nlr/channels.csv,联合切点积分,全原始日志的断点并集与原函数差,W,见来源表,见对应逐次表或重建日志,4.993125912733e-10,1e-05,计数严格相等，连续量容纳浮点累积与序列化舍入,PASS,46次，条件对时,reproducibility/rebuild.log
+rawC,Q5,nlr/nodes.csv,分段平均,微焦计数累计端点差,W,见来源表,见对应逐次表或重建日志,4.922640073346e-11,1e-05,计数严格相等，连续量容纳浮点累积与序列化舍入,PASS,封装未证,reproducibility/rebuild.log
+bins,Q2,nlr/bins.csv,同掩码分箱,逐流积分后求和,J,见来源表,见对应逐次表或重建日志,5.010515451431e-07,0.001,计数严格相等，连续量容纳浮点累积与序列化舍入,PASS,两个尺度主起点,reproducibility/rebuild.log
+level,Q3,results/closure.csv,半权分解,连续段顺序交换,W,见来源表,见对应逐次表或重建日志,2.914433139267e-10,1e-06,计数严格相等，连续量容纳浮点累积与序列化舍入,PASS,LoRA两档全窗,reproducibility/rebuild.log
+time,Q3,results/closure.csv,半权分解,连续段顺序交换,W,见来源表,见对应逐次表或重建日志,3.117861524515e-11,1e-06,计数严格相等，连续量容纳浮点累积与序列化舍入,PASS,LoRA两档全窗,reproducibility/rebuild.log
+s15,Q4,boards/windows.csv,标记阶段求和,原计数器与分段差,J,见来源表,见对应逐次表或重建日志,3.201421350241e-10,1e-06,计数严格相等，连续量容纳浮点累积与序列化舍入,PASS,无外部表,reproducibility/rebuild.log
+node,Q5,node/windows.csv,主路径积分,毫秒端点，1907个原始窗,W,见来源表,见对应逐次表或重建日志,4.536377673503e-08,1e-06,计数严格相等，连续量容纳浮点累积与序列化舍入,PASS,不背书物理端口,reproducibility/rebuild.log
+events,Q2,node/phase_nodes.csv,主事件积分,204阶段均值独立裁边,W,见来源表,见对应逐次表或重建日志,4.994944902137e-09,1e-06,计数严格相等，连续量容纳浮点累积与序列化舍入,PASS,不证明外部时钟一致,reproducibility/rebuild.log
+survey,Q1,survey/independent.csv,逐段积分,281窗独立原始解析,W,见来源表,见对应逐次表或重建日志,1.818989403546e-12,1e-06,计数严格相等，连续量容纳浮点累积与序列化舍入,PASS,X09子集，X04限压缩点,reproducibility/rebuild.log
+support,Q6,extension/method_pairs.csv,记录字段匹配,逐对索引核90对MAIN记录及缺失,对,见来源表,见对应逐次表或重建日志,0,0,计数严格相等，连续量容纳浮点累积与序列化舍入,PASS,不能证明策略效应,reproducibility/rebuild.log

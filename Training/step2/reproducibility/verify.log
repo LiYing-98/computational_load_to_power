@@ -1,0 +1,99 @@
+local start 2026-12-24T17:06:09.404763+08:00
+pre-registered upstream intact 3941
+outputs.csv 236 current digests verified
+cache.csv 795 current digests verified
+START tests/boards_review.py --out .
+EXIT tests/boards_review.py 0 {
+  "status": "PASS",
+  "checks": {
+    "mark W": 1504,
+    "mark J": 1504,
+    "bin coverage s": 1920,
+    "bin energy J": 1920,
+    "reconstruction J": 1920,
+    "idle second bins": 490,
+    "idle SD W": 490,
+    "point W": 169,
+    "point s": 169,
+    "point J/unit": 169,
+    "point count": 169,
+    "paired power percent": 1318,
+    "paired J percent": 1129,
+    "state residual": 252,
+    "prior ratio pct": 43
+  },
+  "max_abs_diff": {
+    "mark W": 5.684341886080801e-13,
+    "mark J": 1.7462298274040222e-10,
+    "bin coverage s": 4.973799150320701e-14,
+    "bin energy J": 5.675246939063072e-10,
+    "reconstruction J": 8.803908713161945e-10,
+    "idle second bins": 0.0,
+    "idle SD W": 5.153710791461208e-12,
+    "point W": 6.821210263296962e-13,
+    "point s": 5.115907697472721e-13,
+    "point J/unit": 4.973799150320701e-14,
+    "point count": 0.0,
+    "paired power percent": 5.684341886080801e-13,
+    "paired J percent": 8.881784197001252e-14,
+    "state residual": 1.3855583347322e-13,
+    "prior ratio pct": 4.98511809610136e-09
+  },
+  "tolerance": "counts exact; continuous 1e-7 absolute after float reduction and CSV",
+  "median_idle_W": {
+    "S15a": 0.7970267260348441,
+    "S15b": 102.59407015808046
+  },
+  "limitations": "internal closure only for state contributions; primary aligned minute bins audited for constant and event; no second physical meter"
+}
+START tests/node_review.py --out .
+EXIT tests/node_review.py 0 node_review PASS {'seconds': (1907, 2.637534635141492e-11), 'kWh': (1907, 3.916511559509672e-11), 'node_W': (1907, 4.5363776735030115e-08), 'event_W': (204, 4.994944902136922e-09), 'gpt_delta': (1, 0.000288838414348902), 'bin_kWh': (40246, 5.9463545198923384e-12), 'mae_W': (11402, 1.0000547945310245e-08), 'peak_W': (11402, 1.0000547945310245e-08), 'abs_kWh': (11402, 6.749753317034091e-12), 'closure': (28, 9.999894245993346e-09), 'diff_W': (16, 0.0), 'pair_W': (24, 0.0)}
+START tests/survey_review.py --out .
+EXIT tests/survey_review.py 0 Survey raw independent checks: 281 max_delta_W 1.8189894035458565e-12 max_delta_s 1.8189894035458565e-12 X06 snapshots 51
+START tests/checks.py --out .
+EXIT tests/checks.py 0 boards closure 252 1.2505552149377763e-12
+node closure 28 9.999894245993346e-09
+results closure 680 7.898961484897882e-10
+connected segments W 5.038600647822022e-10
+LoRA relative time -170.09577764946883 level -51.46342955823856
+SD relative time -269.27558670044425 level -323.9541134239698
+LoRA fixed time -169.77403156623797 level -51.78517564147194
+SD fixed time -268.0689754539791 level -325.16072467043665
+nlr 15:1 checks 667 8.004708007547379e-14
+nlr curve errors 1104 9.999894245993346e-10
+extension 15:1 checks 2880 7.19979631469414e-14
+extension curve errors 5184 8.308569388049136e-10
+Independent numerical review passed 803 4171
+START tests/test_rules.py --out .
+EXIT tests/test_rules.py 0 test_adjacent (__main__.Test.test_adjacent) ... ok
+test_break (__main__.Test.test_break) ... ok
+test_card (__main__.Test.test_card) ... ok
+test_counter_underflow (__main__.Test.test_counter_underflow) ... ok
+test_decomp (__main__.Test.test_decomp) ... ok
+test_dup (__main__.Test.test_dup) ... ok
+test_expansion (__main__.Test.test_expansion) ... ok
+test_gap (__main__.Test.test_gap) ... ok
+test_lost (__main__.Test.test_lost) ... ok
+test_misaligned (__main__.Test.test_misaligned) ... ok
+test_missing (__main__.Test.test_missing) ... ok
+test_negative (__main__.Test.test_negative) ... ok
+test_overlap (__main__.Test.test_overlap) ... ok
+test_port (__main__.Test.test_port) ... ok
+test_proxy (__main__.Test.test_proxy) ... ok
+test_reset (__main__.Test.test_reset) ... ok
+test_resume (__main__.Test.test_resume) ... ok
+test_reverse (__main__.Test.test_reverse) ... ok
+test_short (__main__.Test.test_short) ... ok
+test_skips_unknown (__main__.Test.test_skips_unknown) ... ok
+test_tail_single (__main__.Test.test_tail_single) ... ok
+test_zero (__main__.Test.test_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.018s
+
+OK
+START Training_step2_kit/tools/check.py --review .
+EXIT Training_step2_kit/tools/check.py 0 执行包已核对 49 个文件、9 条来源线索、5 项既有问题和 32 个验收编号。
+交付记录格式核对通过。回执状态为 completed_with_blockers。科研结论需另行审查。
+OFFLINE CHECKS PASS
+local finish 2026-12-24T17:07:27.488742+08:00

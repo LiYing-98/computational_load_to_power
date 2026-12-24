@@ -1,0 +1,16 @@
+question_id,source,target,observed,evidence_path,limitation
+Q1,S15a,同板三任务,63 次调用，7板各9次,boards/points.csv,异板及真实供数不足
+Q1,X04,方法对照,122 MAIN，90 对含复用,extension/method_pairs.csv,精确组合无重复
+Q1,X09,可见GPU,68 可积分，32 八卡、36 单卡,survey/x09_runs.csv,4 项时钟异常
+Q2,S01,分钟、刻钟,46 作业，同支持5010/334箱,nlr/retention.csv,无逐次事件
+Q2,S15a,保存侧,30调用、120分钟箱,boards/mae_groups.csv,恢复侧仅单箱
+Q2,S04,整机阶段,GPT3 AC 3次102曲线,node/phase_summary.csv,64节点LoRA评估不可辨
+Q2,X04,压缩导出,122 MAIN共同12720/848箱,extension/scale_summary.csv,原采样峰值不可辨
+Q3,S01,节点四卡均摊,LoRA 21、扩散25,nlr/groups.csv,实际独立主机数未证
+Q3,S04,LoRA AC,1/8/64节点分别7/10/10次；事件层1与8节点6/10,node/state_groups.csv,会话复用
+Q4,S15b,等合成循环,boards计划12次、12块板、每次1500循环,boards/points.csv,无成功步与完整墙钟
+Q4,X06,周期事件,51个片段，48个可核完整周期,survey/x06_snapshots.csv,无可积分功率
+Q5,S01,CPU顶层代理,299次主机观测、62代号,nlr/cpu_spread.csv,无独立封装验证
+Q5,X09,原报package,36个单机观察窗,survey/x09_runs.csv,无整机
+Q5,ALL,NG及NGC,均为0,results/components.csv,缺同步全域
+Q6,X04,输入增量,MAIN粗组微批×累积105、保存89，精确模型同组合0,results/input_checks.csv,非独立因果证据
