@@ -1,0 +1,6 @@
+﻿figure,topic,data,source,rows,unit_note,redraw
+F01,逐作业分钟功率,figures/F01.csv,../nlr/bins.csv,5324,行标为作业号末四位。虚线为 5 分钟，灰白为未纳入的区间。每分钟有效时间至少 95%，按有效秒计量；不代表整机输入。,src/figures.py
+F02,低谷时长与位置敏感性,figures/F02.csv,results/z12/event_groups.csv | results/z12/position_groups.csv,4,8、16、32、64 卡分别有 5、5、6、5 次作业。合记须跨完整无效间隙，间隙不补时长或电量。柱上数值按 0.1 秒显示。,src/figures.py
+F03,分时重构的增益和例外,figures/F03.csv,results/z35/groups.csv,10,前四行为 S01，存在嵌套。X04 的四卡展示导出采用独立低谷规则。持平容差为 ±0.00001 W。单箱不验证时序，误差均属事后重构。,src/figures.py
+F04,评估与前块功率差,figures/F04.csv,results/z04/pairs.csv,180,中途事件共用 10 次运行。原末次均差 −74.59 W，裁末尾后 +7.22 W。电表与应用时钟未独立校准，不能据此归因于评估本身。,src/figures.py
+F05,配置联动与功率分布,figures/F05.csv,results/z35/settings.csv,89,保存字段取导出值，不代表实际执行。不同方法和模型可能共变。固定卡型、模型、方法后未见重复，无法估计单个配置的独立影响。,src/figures.py

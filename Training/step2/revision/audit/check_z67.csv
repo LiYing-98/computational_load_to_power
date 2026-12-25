@@ -1,0 +1,52 @@
+﻿check_id,metric,source_ref,evidence_level,sample_scope,weighting,unit,reference_value,recomputed_value,delta,tolerance,tolerance_basis,explanation,evidence_path
+Z06,旧表重复 required_condition,Training/step2/results/inputs.csv,原表逐行审查,11×5,按键计数或同一键对照,行,55,55,0.0,0,整数精确,配对字段原样重复,results/input_map.csv
+Z06,修订重复 required_condition,Training/step2/results/inputs.csv,修订表复核,全量修订字段,按键计数或同一键对照,行,0,0,0.0,0,整数精确,分别表述适用、遗漏影响、支持分母和离散,results/inputs.csv
+Z06,旧表重复 coverage,Training/step2/results/inputs.csv,原表逐行审查,11×5,按键计数或同一键对照,行,55,55,0.0,0,整数精确,配对字段原样重复,results/input_map.csv
+Z06,修订重复 coverage,Training/step2/results/inputs.csv,修订表复核,全量修订字段,按键计数或同一键对照,行,0,0,0.0,0,整数精确,分别表述适用、遗漏影响、支持分母和离散,results/inputs.csv
+Z06,GPU主体功率 有效数,boards/points.csv,来源明细重新筛选,phase=core,按键计数或同一键对照,条,63,63,0.0,0,整数精确,参照样本，不解释字段因果,results/input_evidence.csv
+Z06,显著低谷 有效数,nlr/dip_jobs.csv,来源明细重新筛选,LoRA、relative、全窗,按键计数或同一键对照,条,21,21,0.0,0,整数精确,参照样本，不解释字段因果,results/input_evidence.csv
+Z06,单位工作量时长 有效数,boards/points.csv,来源明细重新筛选,study=boards，work_units=1500,按键计数或同一键对照,条,12,12,0.0,0,整数精确,参照样本，不解释字段因果,results/input_evidence.csv
+Z06,作业时长 有效数,boards/chains.csv,来源明细重新筛选,按 original_job_id 配对,按键计数或同一键对照,条,30,30,0.0,0,整数精确,参照样本，不解释字段因果,results/input_evidence.csv
+Z06,电量 有效数,boards/points.csv,来源明细重新筛选,W3，H100/H200，core/steady/resume,按键计数或同一键对照,条,18,18,0.0,0,整数精确,参照样本，不解释字段因果,results/input_evidence.csv
+Z06,分钟曲线 有效数,nlr/simplification.csv,来源明细重新筛选,whole，matched，origin_s=0，scale_s=60,按键计数或同一键对照,条,46,46,0.0,0,整数精确,参照样本，不解释字段因果,results/input_evidence.csv
+Z06,刻钟曲线 有效数,nlr/simplification.csv,来源明细重新筛选,whole，matched，origin_s=0，scale_s=900,按键计数或同一键对照,条,46,46,0.0,0,整数精确,参照样本，不解释字段因果,results/input_evidence.csv
+Z06,CPU代理 有效数,nlr/nodes.csv,来源明细重新筛选,position=full,按键计数或同一键对照,条,299,299,0.0,0,整数精确,参照样本，不解释字段因果,results/input_evidence.csv
+Z06,非GPU合计B 有效数,results/components.csv,来源明细重新筛选,B_W 有同机完整分表,按键计数或同一键对照,条,0,0,0.0,0,整数精确,参照样本，不解释字段因果,results/input_evidence.csv
+Z06,机内剩余R 有效数,results/components.csv,来源明细重新筛选,R_W 有同机完整分表,按键计数或同一键对照,条,0,0,0.0,0,整数精确,参照样本，不解释字段因果,results/input_evidence.csv
+Z06,整机输入 有效数,node/attempts.csv,来源明细重新筛选,ac，multiple=3，threshold=0.95，mean_W 有值,按键计数或同一键对照,条,121,121,0.0,0,整数精确,参照样本，不解释字段因果,results/input_evidence.csv
+Z07,rows,reference/out/18_prior_hardware.csv,两阶段统一表 SQL 左连接及审查对照,ac 原命中=1,按键计数或同一键对照,个,891,891,0.0,0,整数精确,与分支表独立对照，旧表按覆盖率筛选,prior/hardware_counts.csv
+Z07,attempts,reference/out/18_prior_hardware.csv,两阶段统一表 SQL 左连接及审查对照,ac 原命中=1,按键计数或同一键对照,个,148,148,0.0,0,整数精确,与分支表独立对照，旧表按覆盖率筛选,prior/hardware_counts.csv
+Z07,eligible,reference/out/18_prior_hardware.csv,两阶段统一表 SQL 左连接及审查对照,ac 原命中=1,按键计数或同一键对照,个,768,768,0.0,0,整数精确,与分支表独立对照，旧表按覆盖率筛选,prior/hardware_counts.csv
+Z07,max_discrepancy_W,reference/out/18_prior_hardware.csv,两阶段统一表 SQL 左连接及审查对照,ac 原命中=1,按键计数或同一键对照,W,0.0,0.0,0.0,0,整数精确,与分支表独立对照，旧表按覆盖率筛选,prior/hardware_counts.csv
+Z07,rows,reference/out/18_prior_hardware.csv,两阶段统一表 SQL 左连接及审查对照,dc 原命中=0,按键计数或同一键对照,个,69,69,0.0,0,整数精确,与分支表独立对照，旧表按覆盖率筛选,prior/hardware_counts.csv
+Z07,attempts,reference/out/18_prior_hardware.csv,两阶段统一表 SQL 左连接及审查对照,dc 原命中=0,按键计数或同一键对照,个,47,47,0.0,0,整数精确,与分支表独立对照，旧表按覆盖率筛选,prior/hardware_counts.csv
+Z07,eligible,reference/out/18_prior_hardware.csv,两阶段统一表 SQL 左连接及审查对照,dc 原命中=0,按键计数或同一键对照,个,62,62,0.0,0,整数精确,与分支表独立对照，旧表按覆盖率筛选,prior/hardware_counts.csv
+Z07,max_discrepancy_W,reference/out/18_prior_hardware.csv,两阶段统一表 SQL 左连接及审查对照,dc 原命中=0,按键计数或同一键对照,W,0.0,0.0,0.0,0,整数精确,与分支表独立对照，旧表按覆盖率筛选,prior/hardware_counts.csv
+Z07,rows,reference/out/18_prior_hardware.csv,两阶段统一表 SQL 左连接及审查对照,dc 原命中=1,按键计数或同一键对照,个,822,822,0.0,0,整数精确,与分支表独立对照，旧表按覆盖率筛选,prior/hardware_counts.csv
+Z07,attempts,reference/out/18_prior_hardware.csv,两阶段统一表 SQL 左连接及审查对照,dc 原命中=1,按键计数或同一键对照,个,148,148,0.0,0,整数精确,与分支表独立对照，旧表按覆盖率筛选,prior/hardware_counts.csv
+Z07,eligible,reference/out/18_prior_hardware.csv,两阶段统一表 SQL 左连接及审查对照,dc 原命中=1,按键计数或同一键对照,个,702,702,0.0,0,整数精确,与分支表独立对照，旧表按覆盖率筛选,prior/hardware_counts.csv
+Z07,max_discrepancy_W,reference/out/18_prior_hardware.csv,两阶段统一表 SQL 左连接及审查对照,dc 原命中=1,按键计数或同一键对照,W,0.0,0.0,0.0,0,整数精确,与分支表独立对照，旧表按覆盖率筛选,prior/hardware_counts.csv
+Z07,rows,reference/out/19_prior_sources.csv,按旧键与行号反查,data/windows,按键计数或同一键对照,行,6081,6081,0.0,0,整数精确,公开及本地路径另见 paths.csv,prior/paths.csv
+Z07,unique,reference/out/19_prior_sources.csv,按旧键与行号反查,data/windows,按键计数或同一键对照,行,6081,6081,0.0,0,整数精确,公开及本地路径另见 paths.csv,prior/paths.csv
+Z07,missing_before,reference/out/19_prior_sources.csv,按旧键与行号反查,data/windows,按键计数或同一键对照,行,1528,1528,0.0,0,整数精确,公开及本地路径另见 paths.csv,prior/paths.csv
+Z07,missing_after,reference/out/19_prior_sources.csv,按旧键与行号反查,data/windows,按键计数或同一键对照,行,0,0,0.0,0,整数精确,公开及本地路径另见 paths.csv,prior/paths.csv
+Z07,key_mismatch,reference/out/19_prior_sources.csv,按旧键与行号反查,data/windows,按键计数或同一键对照,行,0,0,0.0,0,整数精确,公开及本地路径另见 paths.csv,prior/paths.csv
+Z07,source_mismatch,reference/out/19_prior_sources.csv,按旧键与行号反查,data/windows,按键计数或同一键对照,行,0,0,0.0,0,整数精确,公开及本地路径另见 paths.csv,prior/paths.csv
+Z07,rows,reference/out/19_prior_sources.csv,按旧键与行号反查,results/temporal,按键计数或同一键对照,行,10260,10260,0.0,0,整数精确,公开及本地路径另见 paths.csv,prior/paths.csv
+Z07,unique,reference/out/19_prior_sources.csv,按旧键与行号反查,results/temporal,按键计数或同一键对照,行,10260,10260,0.0,0,整数精确,公开及本地路径另见 paths.csv,prior/paths.csv
+Z07,missing_before,reference/out/19_prior_sources.csv,按旧键与行号反查,results/temporal,按键计数或同一键对照,行,9684,9684,0.0,0,整数精确,公开及本地路径另见 paths.csv,prior/paths.csv
+Z07,missing_after,reference/out/19_prior_sources.csv,按旧键与行号反查,results/temporal,按键计数或同一键对照,行,0,0,0.0,0,整数精确,公开及本地路径另见 paths.csv,prior/paths.csv
+Z07,key_mismatch,reference/out/19_prior_sources.csv,按旧键与行号反查,results/temporal,按键计数或同一键对照,行,0,0,0.0,0,整数精确,公开及本地路径另见 paths.csv,prior/paths.csv
+Z07,source_mismatch,reference/out/19_prior_sources.csv,按旧键与行号反查,results/temporal,按键计数或同一键对照,行,0,0,0.0,0,整数精确,公开及本地路径另见 paths.csv,prior/paths.csv
+Z07,rows,reference/out/19_prior_sources.csv,按旧键与行号反查,results/contrasts,按键计数或同一键对照,行,1218,1218,0.0,0,整数精确,公开及本地路径另见 paths.csv,prior/paths.csv
+Z07,unique,reference/out/19_prior_sources.csv,按旧键与行号反查,results/contrasts,按键计数或同一键对照,行,1218,1218,0.0,0,整数精确,公开及本地路径另见 paths.csv,prior/paths.csv
+Z07,missing_before,reference/out/19_prior_sources.csv,按旧键与行号反查,results/contrasts,按键计数或同一键对照,行,1179,1179,0.0,0,整数精确,公开及本地路径另见 paths.csv,prior/paths.csv
+Z07,missing_after,reference/out/19_prior_sources.csv,按旧键与行号反查,results/contrasts,按键计数或同一键对照,行,0,0,0.0,0,整数精确,公开及本地路径另见 paths.csv,prior/paths.csv
+Z07,key_mismatch,reference/out/19_prior_sources.csv,按旧键与行号反查,results/contrasts,按键计数或同一键对照,行,0,0,0.0,0,整数精确,公开及本地路径另见 paths.csv,prior/paths.csv
+Z07,source_mismatch,reference/out/19_prior_sources.csv,按旧键与行号反查,results/contrasts,按键计数或同一键对照,行,0,0,0.0,0,整数精确,公开及本地路径另见 paths.csv,prior/paths.csv
+Z07,rows,reference/out/19_prior_sources.csv,按旧键与行号反查,results/power_stats,按键计数或同一键对照,行,260,260,0.0,0,整数精确,公开及本地路径另见 paths.csv,prior/paths.csv
+Z07,unique,reference/out/19_prior_sources.csv,按旧键与行号反查,results/power_stats,按键计数或同一键对照,行,260,260,0.0,0,整数精确,公开及本地路径另见 paths.csv,prior/paths.csv
+Z07,missing_before,reference/out/19_prior_sources.csv,按旧键与行号反查,results/power_stats,按键计数或同一键对照,行,158,158,0.0,0,整数精确,公开及本地路径另见 paths.csv,prior/paths.csv
+Z07,missing_after,reference/out/19_prior_sources.csv,按旧键与行号反查,results/power_stats,按键计数或同一键对照,行,0,0,0.0,0,整数精确,公开及本地路径另见 paths.csv,prior/paths.csv
+Z07,key_mismatch,reference/out/19_prior_sources.csv,按旧键与行号反查,results/power_stats,按键计数或同一键对照,行,0,0,0.0,0,整数精确,公开及本地路径另见 paths.csv,prior/paths.csv
+Z07,source_mismatch,reference/out/19_prior_sources.csv,按旧键与行号反查,results/power_stats,按键计数或同一键对照,行,0,0,0.0,0,整数精确,公开及本地路径另见 paths.csv,prior/paths.csv

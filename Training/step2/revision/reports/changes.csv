@@ -1,0 +1,15 @@
+question_id,check_id,old_reference,old_claim,decision,revised_text,evidence_path,limitation,next_evidence
+Q1,Z08,Training/step2/reports/final_research_report.md L26–35,同型号板内任务间有功率差,保留,在同一板上三次调用取均值。H100 上 W5 减 W3 为 272.07 W，A10 仅约 0.10 W。,results/retained.csv,同型号只一板，W5 与 W4 在 H100 接近,真实供数和同型号多板复验
+Q1,Z05,Training/step2/reports/final_research_report.md L36–43,X04 按方法配对能比较观察窗均值,限定,90 对只对应 105 份导出，关键字段全匹配为零。全参对另外两法的 8 个反向差集中在未报保存参数的 4 个模型组。,results/z35/pair_summary.csv,QLoRA 减 LoRA 中另有两对同报保存间隔仍反向,同模型相同精度与实际保存日志
+Q2,Z01,Training/step2/reports/final_research_report.md L44–51 及 L95,以首末各一成描述低谷位置,限定,并列首 300 秒和末 60 秒口径。LoRA 的相对深谷秒数按作业平均有 92.99% 落在首 300 秒，不能命名为某种应用事件。,results/z12/locations.csv,扩散中段仍有大量深谷,同一作业事件及系统同步时标
+Q2,Z03,Training/step2/reports/final_research_report.md L52–73,共同支持下保留长低谷降低总体 MAE 中位数,限定,分钟和刻钟分开解释。至少三个完整刻钟的 LoRA 仅 10 作业，刻钟中位 MAE 从 11.24 至 10.85 W。X04 主层 115 份刻钟持平。,results/z35/groups.csv,N10743001 的刻钟误差变差，单箱不验证时序,补齐大卡数长观测并预定工程容差
+Q2,Z04,Training/step2/reports/final_research_report.md Q2 与 Q5,应用事件可支持阶段划分,限定,TTA 评估规律重复但分段对完整刻钟事后误差均值只改善 0.0061 W。末评保留与去末尾 15 秒分别报告。,results/z04/pairs.csv,S04 GPT-3 的阶段均值差大，端口不可套用,独立校时及覆盖末评后释放时段
+Q3,Z02,Training/step2/reports/final_research_report.md L95,最长连续谷由 149.57 秒缩至 64.26 秒,更正,严格最长观测片段的均值缩短。仅跨整段缺测且间隙不超过 0.50 秒时，最长有效秒均值从 252.54 增至 257.71。不能由此断言真实事件缩短。,results/z12/event_groups.csv,合并后仍左截断，缺口无功率证据,更早开始且不中断的独立时钟观测
+Q3,Z01,Training/step2/reports/final_research_report.md L95,64 卡中间八成平均 58.39 秒,更正,原表重算 58.38473084 秒，按两位小数为 58.38 秒。首末固定秒数切分后中段只剩 0.9054838 秒。,results/z12/position_groups.csv,位置边界与作业跨度共同变化,跨规模统一应用事件锚点
+Q3,Z08,Training/step2/reports/final_research_report.md L74–105,均值差的时间项约负 170 W,保留,限每节点四卡、作业等权、两状态。相对线占时 −170.10 W 和水平 −51.46 W。保持全组用卡总量单列。,results/z12/closure.csv,固定三档水平项转正，扩散累计低谷明显缩短,固定有效工作量及并行口径的独立重复
+Q4,Z08,Training/step2/reports/final_research_report.md L107–124,低功率未必降低单位工作电量,保留,Qwen LoRA 主窗 H100 到 H200 每日志迭代由 33.43 增至 36.07 J，保存前却由 39.84 降至 36.01 J。,results/retained.csv,阶段间板卡也变，未核成功更新或最终质量,补有效词元与恢复后的成功更新数
+Q5,Z08,Training/step2/reports/final_research_report.md L125–134,同窗 CPU 代理跨机极差 65.80 W,限定,299 机次仅 62 个主机代号，极端代号 9 次均为相应作业最高。保留全部机次。H02 与 H03 延续受阻。,results/z12/cpu_hosts.csv,主机复用且两路顶层读数不能证明完整封装,同机完整 N G C 校时及域映射
+Q5,Z07,Training/step2/reports/final_research_report.md L24 和 prior/corrections.csv R01,恢复 62 个合格窗口,限定,直流 891 窗中全表合格始终 764。合格且关联从 702 至 764。无新增测量，尝试数不代表独立设备数。,prior/hardware_counts.csv,交流分支原已全部命中,若讨论物理机复用需部署清单
+Q6,Z05,Training/step2/reports/final_research_report.md L135–140,微批与保存分组各有较小的组内偏离,限定,保存已知且满足对照的 89 份上，保存、微批、累积及二者联合逐键同分组，不支持单项效应。微批路径的 105 份另列。,results/z35/equivalence.csv,固定模型后无重复，导出保存值 20 的实际执行未核,补 8×4 配 20 或 1×32 配 4，再独立改变微批与累积
+Q6,Z06,Training/step2/results/inputs.csv 第 2–56 行及 src/decisions.py L17–20,旧表条件与缺项代价相同，覆盖与离散相同,更正,以修订版长表替代。分离目标与输入单位，明确时点、条件、公式与降级。同步相减归事后。最小充分集合未证。,results/inputs.csv,无共同验证，不设现场实测为事前输入,收集独立部署记录和运行前配置单
+Q6,Z07,Training/step2/src/integrate.py L114–119 及 prior/corrections.csv R02,四张旧表及映射只写逻辑名,更正,保留旧逻辑键并生成仓库相对路径，物理表、来源集合、键与行号全部核对。17 819 行未扩行。,prior/paths.csv,同名 BNL 键须结合原表统计量消歧,跨版本引用应保留提交与文件摘要

@@ -1,0 +1,93 @@
+local 2026-12-24T22:58:48.507925+08:00 verify
+artifact links and CSV checked 113
+Run src/baseline.py verify
+{'at': '2026-12-24T22:58:56.937062+08:00', 'head': 'fff442288570957431b7394fbb74d5a543d927fd', 'branch': 'codex/mlenergy-phase6-step8', 'step2_public': '978734189a949dd1f5b8818704c35c9ecef48bfe', 'step1_public': '09b2bb1a6c5bd3a1495b25a99770a3e05ea7d87f', 'status_records': 111018, 'status_sha256': '9eaea0db3dbe29fbc5f15d99efe4f46b83cec7d71e5bfa106883182c6692858c', 'status_summary': {' D': 12728, ' M': 3, '??': 98287}, 'python': '3.12.14', 'system': 'Windows-11-10.0.26300-SP0', 'dependencies': {'pandas': '3.0.1', 'numpy': '2.3.4', 'matplotlib': '3.11.1', 'pillow': '12.3.0'}, 'protocol': '6dd7b5c2690befd9d8cb7b21e181fd4e378a3c469ac006e8377d9f931b99b7ab', 'kit_manifest': 'b2d1e69b49ecc74a97d740635016cc95d25396cf9dddee82c966e91c974ea165', 'archive': '341be829abab461e11008daa443c185afb6f8eb56e31fa91755a298b4597d20b'}
+5543 unique baseline paths, records Counter({'upstream': 3941, 'cache': 795, 'Step2_public': 566, 'Step1_public': 313, 'local_bridge': 239, 'Step2': 236, 'Step1': 171, 'seal': 7, 'indices': 6, 'placeholder': 2})
+inputs, historical status and protocol unchanged
+
+Run src/public.py --read-only
+Training_step2_revision_kit python -B tools/check.py | return=0
+{
+  "kit_entries": 46,
+  "scope": "只检查包、指定公开文件及交付结构，不判定科研结论",
+  "public_files_excluding_manifest": 566
+}
+
+step2 python -B review.py | return=0
+{
+  "status": "PASS",
+  "files_including_manifest": 567,
+  "source_inventory": 239,
+  "local_detail_only": 5,
+  "tables_with_parts": 32,
+  "parts": 324,
+  "records_in_parts": 567725,
+  "runs": 803,
+  "windows": 4171,
+  "figures": 7,
+  "acceptance": {
+    "PASS": 30,
+    "BLOCKED": [
+      "H02",
+      "H03"
+    ]
+  },
+  "historical_replay_receipts": 181,
+  "x04_pairs": 90,
+  "x04_negative_full_pairs": 8,
+  "LoRA_delta_per_node_W": -221.55920720743552,
+  "matched_minutes": 5010,
+  "matched_quarters": 334,
+  "scope": "仅公开表与原阶段回执。未复跑原始采集，未验证预测性能。"
+}
+
+step1 python -B review.py | return=0
+{
+  "verified_files": 313,
+  "source_outputs": 173,
+  "partitioned_tables": 14,
+  "parts": 136,
+  "run_rows": 375,
+  "windows": 6081,
+  "contrasts": 1218,
+  "max_energy_error_kWh": 7.490363884699036e-11,
+  "max_delta_error_W": 8.839695198048503e-09,
+  "figures": 8,
+  "accepted": 26,
+  "blocked": [
+    "E01",
+    "E02"
+  ]
+}
+
+
+Run Training_step2_revision_kit/tools/check.py --baseline step2 --handoff revision
+{
+  "kit_entries": 46,
+  "scope": "只检查包、指定公开文件及交付结构，不判定科研结论",
+  "public_files_excluding_manifest": 566,
+  "reported_status_only": {
+    "PASS": 9
+  }
+}
+
+Run tests/z12.py --out validate_ei6_q3yc
+PASS Z01 Z02 Z08 359 audit metrics, 277192 individual comparisons
+
+Run tests/z35.py --out validate_ei6_q3yc
+Z03/Z05 independent and boundary checks passed: 266
+
+Run tests/z04.py --out validate_ei6_q3yc
+unit PASS 15
+independent Z04 PASS 89 checks
+
+Run tests/z67.py --out validate_ei6_q3yc
+Z06/07 PASS, checks 51 negative cases 8
+
+Run tests/other.py --out validate_ei6_q3yc
+202 retained results checked
+
+numeric records 967
+new output files 82 differences []
+OFFLINE VERIFY PASS
+local 2026-12-24T22:59:43.699678+08:00 PASS verify

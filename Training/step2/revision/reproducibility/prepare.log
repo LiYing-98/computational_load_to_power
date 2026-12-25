@@ -1,0 +1,37 @@
+local 2026-12-24T22:50:53.786320+08:00 prepare
+Run src/z12.py --out revision
+Z01 Z02 Z08 46 jobs 276 conservation checks
+
+Run src/z35.py --out revision
+Z03 Z05 offline 594 run scales 90 main pairs 105 unique records
+
+Run src/z04.py --out revision
+{'sources': 20, 'events': 360, 'pairs': 180, 'gaps': 34, 'runs': 10, 'bins': 12941, 'scale': 20, 'matched_scale': 20, 'overlap': 70, 'terminal': 20, 'within_run': 220, 'summary': 44, 'scale_summary': 2, 'matched_summary': 2, 'gpt3': 4}
+
+Run src/z06.py --out revision
+Z06 55 old rows 203 atomic rows Counter({'用户事前给出': 107, '运行后才知': 35, '库中查得': 25, '仍未知': 25, '有条件推导': 11})
+
+Run src/z07.py --out revision
+[{'port': 'ac', 'attempts': 148, 'missing_attempts': 0, 'missed': 0, 'missed_eligible': 0, 'power_changes': 0, 'max_original_abs_delta_W': 4.99494490214e-09, 'total_before': 891, 'linked_before': 891, 'eligible_before': 768, 'linked_eligible_before': 768, 'total_after': 891, 'linked_after': 891, 'eligible_after': 768, 'linked_eligible_after': 768}, {'port': 'dc', 'attempts': 148, 'missing_attempts': 47, 'missed': 69, 'missed_eligible': 62, 'power_changes': 0, 'max_original_abs_delta_W': 4.99585439684e-09, 'total_before': 891, 'linked_before': 822, 'eligible_before': 764, 'linked_eligible_before': 702, 'total_after': 891, 'linked_after': 891, 'eligible_after': 764, 'linked_eligible_after': 764}] [('data/windows', 6081, 1528, 0), ('results/temporal', 10260, 9684, 0), ('results/contrasts', 1218, 1179, 0), ('results/power_stats', 260, 158, 0)]
+
+Run src/figures.py --out revision
+verified figure sources [('F01', 5324), ('F02', 4), ('F03', 10), ('F04', 180), ('F05', 89)]
+
+Run tests/z12.py --out revision
+PASS Z01 Z02 Z08 359 audit metrics, 277192 individual comparisons
+
+Run tests/z35.py --out revision
+Z03/Z05 independent and boundary checks passed: 266
+
+Run tests/z04.py --out revision
+unit PASS 15
+independent Z04 PASS 89 checks
+
+Run tests/z67.py --out revision
+Z06/07 PASS, checks 51 negative cases 8
+
+Run tests/other.py --out revision
+202 retained results checked
+
+numeric records 967
+local 2026-12-24T22:51:29.503629+08:00 PASS prepare
