@@ -1,0 +1,6 @@
+﻿relation_id,target,domain,scope,rule,units,required_fields,assumed_coefficients,overlap,basis,independent_check,residual,support,counterevidence,evidence
+ER1,评估起点间隔,ML61 日志,相邻评估,前评时长+中间训练块+未标时间,s,运行键、应用时标与计数,无,时间互斥，块内并发不拆,identity,独立对照起点差,最大绝对残差 3.64e-12 s,170,使用当期实测时长，只证闭合,results/ev/cadence.csv
+ER2,后一次评估起点,ML61 日志,当次评估结束后,沿用前一块耗时，假设下一块工作量不变,s,上一块起止、当前评估终了,未知后续吞吐,不重复加内部通信,同运行历史保持,与下一起点差比较,MAE 3.511 s,170,启程前无前块，不能用于新作业,results/ev/cadence_summary.csv
+ER3,后一次评估起点,S04 GPT-3 日志,当次评估结束后,沿用前一块耗时，假设下一块工作量不变,s,上一块起止、当前评估终了,未知后续吞吐,不重复加内部通信,同运行历史保持,与下一起点差比较,MAE 0.059 s,69,恢复点与日志位置不能移作其他模型的步数,results/ev/cadence_summary.csv
+ER4,累积调用周期,X06 活动,完整 training_accum,活动并集+未标时间,s,单捕获阶段时标,无,并集消除重算,identity,零梯度、四微批、调用与余隙独立核对,检查见 audit/check_events.csv,21,绝对瓦数未观测,results/ev/x06_cycles.csv
+ER5,累积调用周期,X06 活动,完整 training_accum,微批数×本周期微批中位+清零+优化器,s,同循环各实测时长,微批近似等时,不加通信,同窗压缩,与完整周期端点比对,MAE 0.013361 s,21,仍需要本周期实测，未确证成功更新,results/ev/x06_summary.csv

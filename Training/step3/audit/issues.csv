@@ -1,0 +1,14 @@
+﻿key,status,scope,checked,impact,minimum_next,evidence
+P00-1,PASS,历史版本与本地权限,固定公开目录和原始缓存,本地版另有秒表及权限限制,按声明保留本地,audit/preflight_public.json
+P01-1,PASS,原程序版本与替代解释,三篇论文、官方v4.0与作者导出脚本,启动默认、论文措辞和运行版本有别,补启动记录,audit/up_mech.csv
+P02-1,PASS,主样本及受限诊断,全量采样间隔、缺口和卡间抵消,不能认定外部同步,同钟独立仪表,results/channels.csv
+P03-1,PASS,连续性与外层,60/120/180秒断组及过渡,两个外间隔只列假设,更长同配置时段,results/outer.csv
+P04-1,PASS,ML61与S04,应用和端口原件、错位、同宽对照及尾段,不能替代GPU,同机全卡遥测,results/ev/response.csv
+P04-2,PASS,X06活动,51捕获的微批与调用并集,无连续瓦数曲线,同时采集功率和成功更新,results/ev/x06_capture.csv
+P04-3,BLOCKED,S01活动直接对齐,核NLR归档清单、参考程序、论文与谷时序,无法定位实际评估、生成、去噪和同步事件，不能计算命中率,N10742981及无链同规模对照的同钟日志,results/mech/search.csv
+P04-4,BLOCKED,X04保存实际行为对齐,导出阶段列、作者程序与论文、同法反例,无法核实际执行间隔、阻塞和功率响应，未填虚构事件,083、025和无谷对照的逐卡时标与保存日志,results/export_check.csv
+P05-1,PASS,关系退化检验,同板重复、联合功率与实测时标,阈值闭合不能验证计算等待映射,逐秩活动追踪,results/identities.csv
+P06-1,PASS,各法逐作业可用性,按作业与参数层登记不适用及覆盖,无完整时段不补箱,足长同域测量,results/applicability.csv
+P07-1,PASS,可计算性,按原始字段逐组删除及历史代理,未获得迁移精度,同版本独立作业和平台标定,results/cost/ablation.csv
+H02,BLOCKED,原Step2遗留，非本阶段验收,继承原验收原文,不能确认实装全卡与整机输入同步,同机全卡和对应整机端口配对,audit/legacy.csv
+H03,BLOCKED,原Step2遗留，非本阶段验收,继承原验收原文,不能分离完整CPU域与其余设备,完整CPU封装同步与输入计量,audit/legacy.csv
