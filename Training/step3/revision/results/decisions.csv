@@ -1,0 +1,20 @@
+﻿source,task,scale_s,feature,scope,n_total,n_usable,effect,worst_case,inputs,decision,condition,counterexample,evidence,missing,row_key,figure_id,level
+S01,LoRA,全程,卡数与时长,8至64卡,21,21,90.33至34.43分，7.12至19.46 kWh,64卡组均34.32 kW,卡型、卡数、计划时长、独立功率标定,保留规模和时长,只供观测情景,32至64卡时长缩减较小,results/scale/summary.csv,有效工作量及结束条件,LoRA full,scale03,已验证事实
+S01,SD,全程,卡数与时长,4至64卡,25,25,8至64卡210.25至26.53分，16.90至12.65 kWh,16至32卡电量14.09升至14.62,同配置时长及批量,保留规模和时长,无法核固定量加速,N10742976多段,results/scale/summary.csv,训练量和重复控制,SD full,scale03,已验证事实
+S01,LoRA,全程,取消卡数分档,去首主体留一,21,21,MAE每卡2.37升至9.14 W,16.81 W每卡,同型其他档参考、目标卡数,条件保留等效量,只在允许约17 W每卡历史最差时粗估,N10742845,results/scale/cross_summary.csv,独立复验,LoRA loo ALL,scale03,阶段性判断
+S01,SD,全程,取消卡数分档,去首主体留一,25,25,MAE每卡26.52升至59.03 W,113.80 W每卡,同档独立参考,保留分档及形态情景,不可由事后节律选档,N10743005,results/scale/cross_summary.csv,阶段计划,SD loo ALL,stage_contrast,阶段性判断
+S01,LoRA,900,历史首段,仅先结束,21,11,MAE每四卡201.79降至36.49 W,202.44 W,独立亏电与等效时长、相对起点,保留首段等效量,有已完工可读参照,10次无前序,results/scale/comparison.csv,实际可读时点,LoRA prior ALL common 900 C1 C2,scale07,阶段性判断
+S01,SD,900,历史首段,仅先结束,25,11,MAE每四卡158.38升至192.55 W,602.66 W,同档标定及实际启动配置,分档主体为情景，首段另列,仅3次改善,N10742994,results/scale/comparison.csv,真实启动策略,SD prior ALL common 900 C1 C2,scale07,阶段性判断
+S01,LoRA,900,孤立短谷,时间轴替换,21,5,6谷，主刻钟最差1.974 W,分钟29.551 W,有效观测、邻域和容差,条件省略细节,保留累计电量，另核分钟,N10742797受影响在尾箱,results/omit/summary.csv,工程容差,LoRA isolated median,omission,阶段性判断
+S01,SD,900,孤立短谷,时间轴替换,25,4,5谷，主刻钟最差3.144 W,粗带均值3.39 W,邻域和容差,条件省略细节,只含连续可辨支持,N10742935同刻钟两次,results/omit/summary.csv,工程容差,SD isolated median,omission,阶段性判断
+S01,LoRA,60,邻近短谷,合格分钟,21,21,最差刻钟18.51 W,最差分钟240.14 W,运行长度和聚集位置,保留等效量,若分钟容差更严则需位置,N10742796,results/omit/summary.csv,分钟定位依据,LoRA cluster native,EXTRA_S01,阶段性判断
+S01,SD,900,短谷密集段,事后整段取均值,25,20,主刻钟MAE中位3.51 W,主刻钟66.41 W，尾141.85 W,独立阶段边界和段均值,保留阶段时间位置,段均不能重复扣谷,N10742937,results/omit/summary.csv,阶段锚点,SD short60 common,omission,阶段性判断
+S01,SD,60,短谷密集段,事后整段取均值,25,20,分钟MAE中位14.32 W,1506.33 W,长谷位置、时长、水平,保留时间位置,分开长低平台,N10742937第11700秒,results/omit/affected.csv,活动时标,N10742937 short60 60 11700,omission_case,已验证事实
+S01,SD,60,低幅起伏,120秒平稳块,25,16,刻钟最大0.064 W,分钟8.924 W,平台水平、允许偏差,条件省略细节,以对应块均值替代,LoRA无符合块,results/omit/summary.csv,独立稳态识别,SD quiet120 native,omission,阶段性判断
+S01,SD,900,长谷,主规则逐谷替换,25,22,MAE中位41.40 W,788.34 W,阶段位置、占比和幅值,保留时间位置,仅可替换部分,N10742981,results/omit/summary.csv,同阶段对照与日志,SD main_long common,omission,阶段性判断
+S01,SD,900,固定方波,B个例3刻钟,25,1,MAE降22.53 W，幅差保留0.198%,仅0.542 W幅差,相位、周期、阶段位置,证据不足,只验证平均与幅度分离,N10742981,results/ab/mechanism.csv,外部时标,N10742981 900,ab02,已验证事实
+S01,SD,秒级,低谷与评估批,同版参考,25,20,有段条件下评估次数相似,4卡938批对约236谷,同次评估事件、校时,证据不足,批量、去噪、日志步分开,N10743003,results/stage/scale.csv,P04-3,short60,stage_scale,科学假设
+X04,三类,秒级,短深谷,压缩导出,122,2,仅004与101可支持本判据,另120份不可辨,原生时标与逐卡功率,证据不足,不可把未见当零,101同刻钟4次孤立,results/omit/frequency.csv,原频率序列,local_short detectable,EXTRA_X04,未解决问题
+X04,qlora,60/900,方波和保存,083后半,47,1,分钟159.24至139.50 W，刻钟7.50至11.19 W,移相分钟245.03 W,保存、阻塞、并行、相位,保留平台，细节待证,不能推给其他导出,019、068、116主规则无谷,results/ab/cases.csv,P04-4,X04_083,ab02,阶段性判断
+X04,全参、LoRA、QLoRA,全程,长低平台,local70可核域,122,53,三类最大偏差25.74%、45.11%、20.34%,部分替换反向,分业务硬件时长和阶段水平,保留阶段等效量,21、17、15份分别有对照,036切换，001相对稳定,results/omit/summary.csv,导出前序列,local_long all_valid,EXTRA_X04,阶段性判断
+S01+X04,主层,全程,严格同配,M1输入,168,0,两路线共同可算0,不可给未见任务误差,任务配置和独立标定,证据不足,历史宽松互查不扩充支持,无前序作业,results/scale/strict.csv,时长边界和实际可读参照,M1头部,scale07,未解决问题

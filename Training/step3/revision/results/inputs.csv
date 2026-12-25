@@ -1,0 +1,532 @@
+﻿route,goal,field,units,role,planned_or_observed,available_at,dependencies,evidence,fallback,scenario,role_detail
+直接,M1头部,acc,微批/调用,user,计划项,计划冻结或外部库可得后,梯度累积次数，计划值,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,必填
+直接,M1头部,anchor,IANA 时区或时刻,lookup,查库,计划冻结或外部库可得后,结算起点，结算约定，历史相对秒不能给出,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,日历与截断才需
+直接,M1头部,body_W,W,cal,独立标定,计划冻结或外部库可得后,参考主体均值，其他运行同配同域标定，时窗和状态规则一致,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,必填
+直接,M1头部,cards,卡,user,计划项,计划冻结或外部库可得后,参与卡数，不能以实装卡数替代,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,必填
+直接,M1头部,dp,副本,user,计划项,计划冻结或外部库可得后,数据并行度，按数据并行组计,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,必填
+直接,M1头部,mb,样本/微批,user,计划项,计划冻结或外部库可得后,每副本微批，计划值,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,必填
+直接,M1头部,meter,类别,user,计划项,计划冻结或外部库可得后,计量端口，由硬件计划及本题功率域指定,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,必填
+直接,M1头部,method,类别或版本,user,计划项,计划冻结或外部库可得后,训练方法，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,必填
+直接,M1头部,model,类别或版本,user,计划项,计划冻结或外部库可得后,模型标识，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,必填
+直接,M1头部,plan,s,user,计划项,计划冻结或外部库可得后,计划占用长度，截断与交叠积分的时间边界,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,日历与截断才需
+直接,M1头部,pp,路,user,计划项,计划冻结或外部库可得后,流水并行度，本比较覆盖多卡并行组合,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,条件必填
+直接,M1头部,prec,类型,user,计划项,计划冻结或外部库可得后,训练精度，不能用量化位宽顶替,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,必填
+直接,M1头部,repeatable,条件,condition,成立条件,仅在外部证据成立时,独立配置可重复，跨次标定可用于同条件参考，待验证,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,必填
+直接,M1头部,seq,位置,user,计划项,计划冻结或外部库可得后,序列长度，语言任务,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,条件必填
+直接,M1头部,sku,类别,user,计划项,计划冻结或外部库可得后,加速器型号，由硬件计划及本题功率域指定,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,必填
+直接,M1头部,start,本地时刻,user,计划项,计划冻结或外部库可得后,绝对启动锚点，结算时间曲线需要,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,日历与截断才需
+直接,M1头部,task,类别或版本,user,计划项,计划冻结或外部库可得后,训练业务类别，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,必填
+直接,M1头部,tp,路,user,计划项,计划冻结或外部库可得后,张量并行度，本比较覆盖多卡并行组合,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,条件必填
+直接,M1头部,zone,IANA 时区或时刻,lookup,查库,计划冻结或外部库可得后,结算时区，结算约定，历史相对秒不能给出,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,日历与截断才需
+直接,M1头部,head_duration,s,cal,独立标定,目标开始前已知才可用,同配有效时长,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,S01-LoRA,独立标定
+直接,M1头部,head_deficit,Wh,cal,独立标定,目标开始前已知才可用,同配相对主体亏电,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,S01-LoRA,独立标定
+直接,M1含尾,acc,微批/调用,user,计划项,计划冻结或外部库可得后,梯度累积次数，计划值,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,必填
+直接,M1含尾,anchor,IANA 时区或时刻,lookup,查库,计划冻结或外部库可得后,结算起点，结算约定，历史相对秒不能给出,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,日历与截断才需
+直接,M1含尾,body_W,W,cal,独立标定,计划冻结或外部库可得后,参考主体均值，其他运行同配同域标定，时窗和状态规则一致,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,必填
+直接,M1含尾,cards,卡,user,计划项,计划冻结或外部库可得后,参与卡数，不能以实装卡数替代,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,必填
+直接,M1含尾,dp,副本,user,计划项,计划冻结或外部库可得后,数据并行度，按数据并行组计,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,必填
+直接,M1含尾,mb,样本/微批,user,计划项,计划冻结或外部库可得后,每副本微批，计划值,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,必填
+直接,M1含尾,meter,类别,user,计划项,计划冻结或外部库可得后,计量端口，由硬件计划及本题功率域指定,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,必填
+直接,M1含尾,method,类别或版本,user,计划项,计划冻结或外部库可得后,训练方法，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,必填
+直接,M1含尾,model,类别或版本,user,计划项,计划冻结或外部库可得后,模型标识，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,必填
+直接,M1含尾,plan,s,user,计划项,计划冻结或外部库可得后,计划占用长度，截断与交叠积分的时间边界,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,必填
+直接,M1含尾,pp,路,user,计划项,计划冻结或外部库可得后,流水并行度，本比较覆盖多卡并行组合,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,条件必填
+直接,M1含尾,prec,类型,user,计划项,计划冻结或外部库可得后,训练精度，不能用量化位宽顶替,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,必填
+直接,M1含尾,repeatable,条件,condition,成立条件,仅在外部证据成立时,独立配置可重复，跨次标定可用于同条件参考，待验证,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,必填
+直接,M1含尾,seq,位置,user,计划项,计划冻结或外部库可得后,序列长度，语言任务,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,条件必填
+直接,M1含尾,sku,类别,user,计划项,计划冻结或外部库可得后,加速器型号，由硬件计划及本题功率域指定,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,必填
+直接,M1含尾,start,本地时刻,user,计划项,计划冻结或外部库可得后,绝对启动锚点，结算时间曲线需要,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,日历与截断才需
+直接,M1含尾,task,类别或版本,user,计划项,计划冻结或外部库可得后,训练业务类别，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,必填
+直接,M1含尾,tp,路,user,计划项,计划冻结或外部库可得后,张量并行度，本比较覆盖多卡并行组合,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,条件必填
+直接,M1含尾,zone,IANA 时区或时刻,lookup,查库,计划冻结或外部库可得后,结算时区，结算约定，历史相对秒不能给出,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,日历与截断才需
+直接,M1含尾,head_duration,s,cal,独立标定,目标开始前已知才可用,同配有效时长,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,S01-LoRA,独立标定
+直接,M1含尾,head_deficit,Wh,cal,独立标定,目标开始前已知才可用,同配相对主体亏电,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,S01-LoRA,独立标定
+直接,M1含尾,tail_duration,s,cal,独立标定,目标开始前已知才可用,同配有效时长,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,S01-LoRA,独立标定
+直接,M1含尾,tail_deficit,Wh,cal,独立标定,目标开始前已知才可用,同配相对主体亏电,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,S01-LoRA,独立标定
+机理辅助,M1头部,J,J/原单位,cal,独立标定,计划冻结或外部库可得后,单位工作量参考能耗，独立同配置运行计量,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,必填
+机理辅助,M1头部,acc,微批/调用,user,计划项,计划冻结或外部库可得后,梯度累积次数，计划值,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,必填
+机理辅助,M1头部,anchor,IANA 时区或时刻,lookup,查库,计划冻结或外部库可得后,结算起点，结算约定，历史相对秒不能给出,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,日历与截断才需
+机理辅助,M1头部,cards,卡,user,计划项,计划冻结或外部库可得后,参与卡数，不能以实装卡数替代,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,必填
+机理辅助,M1头部,dp,副本,user,计划项,计划冻结或外部库可得后,数据并行度，按数据并行组计,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,必填
+机理辅助,M1头部,mb,样本/微批,user,计划项,计划冻结或外部库可得后,每副本微批，计划值,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,必填
+机理辅助,M1头部,meter,类别,user,计划项,计划冻结或外部库可得后,计量端口，由硬件计划及本题功率域指定,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,必填
+机理辅助,M1头部,method,类别或版本,user,计划项,计划冻结或外部库可得后,训练方法，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,必填
+机理辅助,M1头部,model,类别或版本,user,计划项,计划冻结或外部库可得后,模型标识，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,必填
+机理辅助,M1头部,plan,s,user,计划项,计划冻结或外部库可得后,计划占用长度，截断与交叠积分的时间边界,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,日历与截断才需
+机理辅助,M1头部,pp,路,user,计划项,计划冻结或外部库可得后,流水并行度，本比较覆盖多卡并行组合,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,条件必填
+机理辅助,M1头部,prec,类型,user,计划项,计划冻结或外部库可得后,训练精度，不能用量化位宽顶替,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,必填
+机理辅助,M1头部,repeatable,条件,condition,成立条件,仅在外部证据成立时,独立配置可重复，跨次标定可用于同条件参考，待验证,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,必填
+机理辅助,M1头部,seconds,s/原单位,cal,独立标定,计划冻结或外部库可得后,单位工作量参考时长，独立同配置运行计时,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,必填
+机理辅助,M1头部,seq,位置,user,计划项,计划冻结或外部库可得后,序列长度，语言任务,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,条件必填
+机理辅助,M1头部,sku,类别,user,计划项,计划冻结或外部库可得后,加速器型号，由硬件计划及本题功率域指定,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,必填
+机理辅助,M1头部,start,本地时刻,user,计划项,计划冻结或外部库可得后,绝对启动锚点，结算时间曲线需要,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,日历与截断才需
+机理辅助,M1头部,task,类别或版本,user,计划项,计划冻结或外部库可得后,训练业务类别，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,必填
+机理辅助,M1头部,tp,路,user,计划项,计划冻结或外部库可得后,张量并行度，本比较覆盖多卡并行组合,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,条件必填
+机理辅助,M1头部,unit,原单位,lookup,查库,计划冻结或外部库可得后,工作量定义，J 与秒严格共用同一原生计数口径,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,必填
+机理辅助,M1头部,zone,IANA 时区或时刻,lookup,查库,计划冻结或外部库可得后,结算时区，结算约定，历史相对秒不能给出,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,日历与截断才需
+机理辅助,M1头部,head_duration,s,cal,独立标定,目标开始前已知才可用,独立各活动墙钟并集，不重复累加重叠,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,S01-LoRA,独立标定
+机理辅助,M1头部,head_phase_energy,Wh,cal,独立标定,目标开始前已知才可用,同边界额外活动电量，按主体功率与持续秒数推导差额,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,S01-LoRA,独立标定
+机理辅助,M1含尾,J,J/原单位,cal,独立标定,计划冻结或外部库可得后,单位工作量参考能耗，独立同配置运行计量,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,必填
+机理辅助,M1含尾,acc,微批/调用,user,计划项,计划冻结或外部库可得后,梯度累积次数，计划值,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,必填
+机理辅助,M1含尾,anchor,IANA 时区或时刻,lookup,查库,计划冻结或外部库可得后,结算起点，结算约定，历史相对秒不能给出,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,日历与截断才需
+机理辅助,M1含尾,cards,卡,user,计划项,计划冻结或外部库可得后,参与卡数，不能以实装卡数替代,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,必填
+机理辅助,M1含尾,dp,副本,user,计划项,计划冻结或外部库可得后,数据并行度，按数据并行组计,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,必填
+机理辅助,M1含尾,mb,样本/微批,user,计划项,计划冻结或外部库可得后,每副本微批，计划值,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,必填
+机理辅助,M1含尾,meter,类别,user,计划项,计划冻结或外部库可得后,计量端口，由硬件计划及本题功率域指定,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,必填
+机理辅助,M1含尾,method,类别或版本,user,计划项,计划冻结或外部库可得后,训练方法，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,必填
+机理辅助,M1含尾,model,类别或版本,user,计划项,计划冻结或外部库可得后,模型标识，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,必填
+机理辅助,M1含尾,plan,s,user,计划项,计划冻结或外部库可得后,计划占用长度，截断与交叠积分的时间边界,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,必填
+机理辅助,M1含尾,pp,路,user,计划项,计划冻结或外部库可得后,流水并行度，本比较覆盖多卡并行组合,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,条件必填
+机理辅助,M1含尾,prec,类型,user,计划项,计划冻结或外部库可得后,训练精度，不能用量化位宽顶替,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,必填
+机理辅助,M1含尾,repeatable,条件,condition,成立条件,仅在外部证据成立时,独立配置可重复，跨次标定可用于同条件参考，待验证,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,必填
+机理辅助,M1含尾,seconds,s/原单位,cal,独立标定,计划冻结或外部库可得后,单位工作量参考时长，独立同配置运行计时,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,必填
+机理辅助,M1含尾,seq,位置,user,计划项,计划冻结或外部库可得后,序列长度，语言任务,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,条件必填
+机理辅助,M1含尾,sku,类别,user,计划项,计划冻结或外部库可得后,加速器型号，由硬件计划及本题功率域指定,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,必填
+机理辅助,M1含尾,start,本地时刻,user,计划项,计划冻结或外部库可得后,绝对启动锚点，结算时间曲线需要,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,日历与截断才需
+机理辅助,M1含尾,task,类别或版本,user,计划项,计划冻结或外部库可得后,训练业务类别，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,必填
+机理辅助,M1含尾,tp,路,user,计划项,计划冻结或外部库可得后,张量并行度，本比较覆盖多卡并行组合,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,条件必填
+机理辅助,M1含尾,unit,原单位,lookup,查库,计划冻结或外部库可得后,工作量定义，J 与秒严格共用同一原生计数口径,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,必填
+机理辅助,M1含尾,zone,IANA 时区或时刻,lookup,查库,计划冻结或外部库可得后,结算时区，结算约定，历史相对秒不能给出,Training/step3/results/inputs.csv  S01-LoRA / M0_900,无锚点只作负荷水平情景,S01-LoRA,日历与截断才需
+机理辅助,M1含尾,head_duration,s,cal,独立标定,目标开始前已知才可用,独立各活动墙钟并集，不重复累加重叠,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,S01-LoRA,独立标定
+机理辅助,M1含尾,head_phase_energy,Wh,cal,独立标定,目标开始前已知才可用,同边界额外活动电量，按主体功率与持续秒数推导差额,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,S01-LoRA,独立标定
+机理辅助,M1含尾,tail_duration,s,cal,独立标定,目标开始前已知才可用,独立各活动墙钟并集，不重复累加重叠,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,S01-LoRA,独立标定
+机理辅助,M1含尾,tail_phase_energy,Wh,cal,独立标定,目标开始前已知才可用,同边界额外活动电量，按主体功率与持续秒数推导差额,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,S01-LoRA,独立标定
+直接,M1头部,acc,微批/调用,user,计划项,计划冻结或外部库可得后,梯度累积次数，计划值,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,必填
+直接,M1头部,anchor,IANA 时区或时刻,lookup,查库,计划冻结或外部库可得后,结算起点，结算约定，历史相对秒不能给出,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,日历与截断才需
+直接,M1头部,body_W,W,cal,独立标定,计划冻结或外部库可得后,参考主体均值，其他运行同配同域标定，时窗和状态规则一致,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,必填
+直接,M1头部,cards,卡,user,计划项,计划冻结或外部库可得后,参与卡数，不能以实装卡数替代,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,必填
+直接,M1头部,dp,副本,user,计划项,计划冻结或外部库可得后,数据并行度，按数据并行组计,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,必填
+直接,M1头部,mb,样本/微批,user,计划项,计划冻结或外部库可得后,每副本微批，计划值,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,必填
+直接,M1头部,meter,类别,user,计划项,计划冻结或外部库可得后,计量端口，由硬件计划及本题功率域指定,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,必填
+直接,M1头部,method,类别或版本,user,计划项,计划冻结或外部库可得后,训练方法，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,必填
+直接,M1头部,model,类别或版本,user,计划项,计划冻结或外部库可得后,模型标识，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,必填
+直接,M1头部,plan,s,user,计划项,计划冻结或外部库可得后,计划占用长度，截断与交叠积分的时间边界,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,日历与截断才需
+直接,M1头部,pp,路,user,计划项,计划冻结或外部库可得后,流水并行度，本比较覆盖多卡并行组合,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,条件必填
+直接,M1头部,prec,类型,user,计划项,计划冻结或外部库可得后,训练精度，不能用量化位宽顶替,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,必填
+直接,M1头部,repeatable,条件,condition,成立条件,仅在外部证据成立时,独立配置可重复，跨次标定可用于同条件参考，待验证,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,必填
+直接,M1头部,resolution,像素×像素,user,计划项,计划冻结或外部库可得后,图像分辨率，图像任务,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,条件必填
+直接,M1头部,sku,类别,user,计划项,计划冻结或外部库可得后,加速器型号，由硬件计划及本题功率域指定,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,必填
+直接,M1头部,start,本地时刻,user,计划项,计划冻结或外部库可得后,绝对启动锚点，结算时间曲线需要,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,日历与截断才需
+直接,M1头部,task,类别或版本,user,计划项,计划冻结或外部库可得后,训练业务类别，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,必填
+直接,M1头部,tp,路,user,计划项,计划冻结或外部库可得后,张量并行度，本比较覆盖多卡并行组合,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,条件必填
+直接,M1头部,zone,IANA 时区或时刻,lookup,查库,计划冻结或外部库可得后,结算时区，结算约定，历史相对秒不能给出,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,日历与截断才需
+直接,M1头部,head_duration,s,cal,独立标定,目标开始前已知才可用,同配有效时长,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,S01-SD,独立标定
+直接,M1头部,head_deficit,Wh,cal,独立标定,目标开始前已知才可用,同配相对主体亏电,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,S01-SD,独立标定
+直接,M1含尾,acc,微批/调用,user,计划项,计划冻结或外部库可得后,梯度累积次数，计划值,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,必填
+直接,M1含尾,anchor,IANA 时区或时刻,lookup,查库,计划冻结或外部库可得后,结算起点，结算约定，历史相对秒不能给出,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,日历与截断才需
+直接,M1含尾,body_W,W,cal,独立标定,计划冻结或外部库可得后,参考主体均值，其他运行同配同域标定，时窗和状态规则一致,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,必填
+直接,M1含尾,cards,卡,user,计划项,计划冻结或外部库可得后,参与卡数，不能以实装卡数替代,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,必填
+直接,M1含尾,dp,副本,user,计划项,计划冻结或外部库可得后,数据并行度，按数据并行组计,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,必填
+直接,M1含尾,mb,样本/微批,user,计划项,计划冻结或外部库可得后,每副本微批，计划值,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,必填
+直接,M1含尾,meter,类别,user,计划项,计划冻结或外部库可得后,计量端口，由硬件计划及本题功率域指定,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,必填
+直接,M1含尾,method,类别或版本,user,计划项,计划冻结或外部库可得后,训练方法，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,必填
+直接,M1含尾,model,类别或版本,user,计划项,计划冻结或外部库可得后,模型标识，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,必填
+直接,M1含尾,plan,s,user,计划项,计划冻结或外部库可得后,计划占用长度，截断与交叠积分的时间边界,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,必填
+直接,M1含尾,pp,路,user,计划项,计划冻结或外部库可得后,流水并行度，本比较覆盖多卡并行组合,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,条件必填
+直接,M1含尾,prec,类型,user,计划项,计划冻结或外部库可得后,训练精度，不能用量化位宽顶替,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,必填
+直接,M1含尾,repeatable,条件,condition,成立条件,仅在外部证据成立时,独立配置可重复，跨次标定可用于同条件参考，待验证,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,必填
+直接,M1含尾,resolution,像素×像素,user,计划项,计划冻结或外部库可得后,图像分辨率，图像任务,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,条件必填
+直接,M1含尾,sku,类别,user,计划项,计划冻结或外部库可得后,加速器型号，由硬件计划及本题功率域指定,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,必填
+直接,M1含尾,start,本地时刻,user,计划项,计划冻结或外部库可得后,绝对启动锚点，结算时间曲线需要,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,日历与截断才需
+直接,M1含尾,task,类别或版本,user,计划项,计划冻结或外部库可得后,训练业务类别，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,必填
+直接,M1含尾,tp,路,user,计划项,计划冻结或外部库可得后,张量并行度，本比较覆盖多卡并行组合,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,条件必填
+直接,M1含尾,zone,IANA 时区或时刻,lookup,查库,计划冻结或外部库可得后,结算时区，结算约定，历史相对秒不能给出,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,日历与截断才需
+直接,M1含尾,head_duration,s,cal,独立标定,目标开始前已知才可用,同配有效时长,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,S01-SD,独立标定
+直接,M1含尾,head_deficit,Wh,cal,独立标定,目标开始前已知才可用,同配相对主体亏电,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,S01-SD,独立标定
+直接,M1含尾,tail_duration,s,cal,独立标定,目标开始前已知才可用,同配有效时长,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,S01-SD,独立标定
+直接,M1含尾,tail_deficit,Wh,cal,独立标定,目标开始前已知才可用,同配相对主体亏电,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,S01-SD,独立标定
+机理辅助,M1头部,J,J/原单位,cal,独立标定,计划冻结或外部库可得后,单位工作量参考能耗，独立同配置运行计量,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,必填
+机理辅助,M1头部,acc,微批/调用,user,计划项,计划冻结或外部库可得后,梯度累积次数，计划值,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,必填
+机理辅助,M1头部,anchor,IANA 时区或时刻,lookup,查库,计划冻结或外部库可得后,结算起点，结算约定，历史相对秒不能给出,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,日历与截断才需
+机理辅助,M1头部,cards,卡,user,计划项,计划冻结或外部库可得后,参与卡数，不能以实装卡数替代,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,必填
+机理辅助,M1头部,dp,副本,user,计划项,计划冻结或外部库可得后,数据并行度，按数据并行组计,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,必填
+机理辅助,M1头部,mb,样本/微批,user,计划项,计划冻结或外部库可得后,每副本微批，计划值,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,必填
+机理辅助,M1头部,meter,类别,user,计划项,计划冻结或外部库可得后,计量端口，由硬件计划及本题功率域指定,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,必填
+机理辅助,M1头部,method,类别或版本,user,计划项,计划冻结或外部库可得后,训练方法，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,必填
+机理辅助,M1头部,model,类别或版本,user,计划项,计划冻结或外部库可得后,模型标识，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,必填
+机理辅助,M1头部,plan,s,user,计划项,计划冻结或外部库可得后,计划占用长度，截断与交叠积分的时间边界,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,日历与截断才需
+机理辅助,M1头部,pp,路,user,计划项,计划冻结或外部库可得后,流水并行度，本比较覆盖多卡并行组合,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,条件必填
+机理辅助,M1头部,prec,类型,user,计划项,计划冻结或外部库可得后,训练精度，不能用量化位宽顶替,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,必填
+机理辅助,M1头部,repeatable,条件,condition,成立条件,仅在外部证据成立时,独立配置可重复，跨次标定可用于同条件参考，待验证,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,必填
+机理辅助,M1头部,resolution,像素×像素,user,计划项,计划冻结或外部库可得后,图像分辨率，图像任务,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,条件必填
+机理辅助,M1头部,seconds,s/原单位,cal,独立标定,计划冻结或外部库可得后,单位工作量参考时长，独立同配置运行计时,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,必填
+机理辅助,M1头部,sku,类别,user,计划项,计划冻结或外部库可得后,加速器型号，由硬件计划及本题功率域指定,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,必填
+机理辅助,M1头部,start,本地时刻,user,计划项,计划冻结或外部库可得后,绝对启动锚点，结算时间曲线需要,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,日历与截断才需
+机理辅助,M1头部,task,类别或版本,user,计划项,计划冻结或外部库可得后,训练业务类别，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,必填
+机理辅助,M1头部,tp,路,user,计划项,计划冻结或外部库可得后,张量并行度，本比较覆盖多卡并行组合,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,条件必填
+机理辅助,M1头部,unit,原单位,lookup,查库,计划冻结或外部库可得后,工作量定义，J 与秒严格共用同一原生计数口径,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,必填
+机理辅助,M1头部,zone,IANA 时区或时刻,lookup,查库,计划冻结或外部库可得后,结算时区，结算约定，历史相对秒不能给出,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,日历与截断才需
+机理辅助,M1头部,head_duration,s,cal,独立标定,目标开始前已知才可用,独立各活动墙钟并集，不重复累加重叠,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,S01-SD,独立标定
+机理辅助,M1头部,head_phase_energy,Wh,cal,独立标定,目标开始前已知才可用,同边界额外活动电量，按主体功率与持续秒数推导差额,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,S01-SD,独立标定
+机理辅助,M1含尾,J,J/原单位,cal,独立标定,计划冻结或外部库可得后,单位工作量参考能耗，独立同配置运行计量,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,必填
+机理辅助,M1含尾,acc,微批/调用,user,计划项,计划冻结或外部库可得后,梯度累积次数，计划值,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,必填
+机理辅助,M1含尾,anchor,IANA 时区或时刻,lookup,查库,计划冻结或外部库可得后,结算起点，结算约定，历史相对秒不能给出,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,日历与截断才需
+机理辅助,M1含尾,cards,卡,user,计划项,计划冻结或外部库可得后,参与卡数，不能以实装卡数替代,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,必填
+机理辅助,M1含尾,dp,副本,user,计划项,计划冻结或外部库可得后,数据并行度，按数据并行组计,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,必填
+机理辅助,M1含尾,mb,样本/微批,user,计划项,计划冻结或外部库可得后,每副本微批，计划值,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,必填
+机理辅助,M1含尾,meter,类别,user,计划项,计划冻结或外部库可得后,计量端口，由硬件计划及本题功率域指定,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,必填
+机理辅助,M1含尾,method,类别或版本,user,计划项,计划冻结或外部库可得后,训练方法，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,必填
+机理辅助,M1含尾,model,类别或版本,user,计划项,计划冻结或外部库可得后,模型标识，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,必填
+机理辅助,M1含尾,plan,s,user,计划项,计划冻结或外部库可得后,计划占用长度，截断与交叠积分的时间边界,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,必填
+机理辅助,M1含尾,pp,路,user,计划项,计划冻结或外部库可得后,流水并行度，本比较覆盖多卡并行组合,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,条件必填
+机理辅助,M1含尾,prec,类型,user,计划项,计划冻结或外部库可得后,训练精度，不能用量化位宽顶替,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,必填
+机理辅助,M1含尾,repeatable,条件,condition,成立条件,仅在外部证据成立时,独立配置可重复，跨次标定可用于同条件参考，待验证,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,必填
+机理辅助,M1含尾,resolution,像素×像素,user,计划项,计划冻结或外部库可得后,图像分辨率，图像任务,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,条件必填
+机理辅助,M1含尾,seconds,s/原单位,cal,独立标定,计划冻结或外部库可得后,单位工作量参考时长，独立同配置运行计时,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,必填
+机理辅助,M1含尾,sku,类别,user,计划项,计划冻结或外部库可得后,加速器型号，由硬件计划及本题功率域指定,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,必填
+机理辅助,M1含尾,start,本地时刻,user,计划项,计划冻结或外部库可得后,绝对启动锚点，结算时间曲线需要,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,日历与截断才需
+机理辅助,M1含尾,task,类别或版本,user,计划项,计划冻结或外部库可得后,训练业务类别，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,必填
+机理辅助,M1含尾,tp,路,user,计划项,计划冻结或外部库可得后,张量并行度，本比较覆盖多卡并行组合,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,条件必填
+机理辅助,M1含尾,unit,原单位,lookup,查库,计划冻结或外部库可得后,工作量定义，J 与秒严格共用同一原生计数口径,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,必填
+机理辅助,M1含尾,zone,IANA 时区或时刻,lookup,查库,计划冻结或外部库可得后,结算时区，结算约定，历史相对秒不能给出,Training/step3/results/inputs.csv  S01-SD / M0_900,无锚点只作负荷水平情景,S01-SD,日历与截断才需
+机理辅助,M1含尾,head_duration,s,cal,独立标定,目标开始前已知才可用,独立各活动墙钟并集，不重复累加重叠,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,S01-SD,独立标定
+机理辅助,M1含尾,head_phase_energy,Wh,cal,独立标定,目标开始前已知才可用,同边界额外活动电量，按主体功率与持续秒数推导差额,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,S01-SD,独立标定
+机理辅助,M1含尾,tail_duration,s,cal,独立标定,目标开始前已知才可用,独立各活动墙钟并集，不重复累加重叠,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,S01-SD,独立标定
+机理辅助,M1含尾,tail_phase_energy,Wh,cal,独立标定,目标开始前已知才可用,同边界额外活动电量，按主体功率与持续秒数推导差额,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,S01-SD,独立标定
+直接,M1头部,acc,微批/调用,user,计划项,计划冻结或外部库可得后,梯度累积次数，计划值,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,必填
+直接,M1头部,anchor,IANA 时区或时刻,lookup,查库,计划冻结或外部库可得后,结算起点，结算约定，历史相对秒不能给出,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,日历与截断才需
+直接,M1头部,body_W,W,cal,独立标定,计划冻结或外部库可得后,参考主体均值，其他运行同配同域标定，时窗和状态规则一致,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,必填
+直接,M1头部,cards,卡,user,计划项,计划冻结或外部库可得后,参与卡数，不能以实装卡数替代,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,必填
+直接,M1头部,dp,副本,user,计划项,计划冻结或外部库可得后,数据并行度，按数据并行组计,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,必填
+直接,M1头部,mb,样本/微批,user,计划项,计划冻结或外部库可得后,每副本微批，计划值,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,必填
+直接,M1头部,meter,类别,user,计划项,计划冻结或外部库可得后,计量端口，由硬件计划及本题功率域指定,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,必填
+直接,M1头部,method,类别或版本,user,计划项,计划冻结或外部库可得后,训练方法，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,必填
+直接,M1头部,model,类别或版本,user,计划项,计划冻结或外部库可得后,模型标识，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,必填
+直接,M1头部,plan,s,user,计划项,计划冻结或外部库可得后,计划占用长度，截断与交叠积分的时间边界,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,日历与截断才需
+直接,M1头部,pp,路,user,计划项,计划冻结或外部库可得后,流水并行度，本比较覆盖多卡并行组合,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,条件必填
+直接,M1头部,prec,类型,user,计划项,计划冻结或外部库可得后,训练精度，不能用量化位宽顶替,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,必填
+直接,M1头部,repeatable,条件,condition,成立条件,仅在外部证据成立时,独立配置可重复，跨次标定可用于同条件参考，待验证,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,必填
+直接,M1头部,save,原标签,user,计划项,计划冻结或外部库可得后,保存配置标签，仅用于 X04 配置相同核查，不证明执行,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,条件必填
+直接,M1头部,seq,位置,user,计划项,计划冻结或外部库可得后,序列长度，语言任务,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,条件必填
+直接,M1头部,sku,类别,user,计划项,计划冻结或外部库可得后,加速器型号，由硬件计划及本题功率域指定,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,必填
+直接,M1头部,start,本地时刻,user,计划项,计划冻结或外部库可得后,绝对启动锚点，结算时间曲线需要,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,日历与截断才需
+直接,M1头部,task,类别或版本,user,计划项,计划冻结或外部库可得后,训练业务类别，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,必填
+直接,M1头部,tp,路,user,计划项,计划冻结或外部库可得后,张量并行度，本比较覆盖多卡并行组合,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,条件必填
+直接,M1头部,zone,IANA 时区或时刻,lookup,查库,计划冻结或外部库可得后,结算时区，结算约定，历史相对秒不能给出,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,日历与截断才需
+直接,M1头部,head_duration,s,cal,独立标定,目标开始前已知才可用,同配有效时长,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,X04-full,独立标定
+直接,M1头部,head_deficit,Wh,cal,独立标定,目标开始前已知才可用,同配相对主体亏电,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,X04-full,独立标定
+直接,M1含尾,acc,微批/调用,user,计划项,计划冻结或外部库可得后,梯度累积次数，计划值,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,必填
+直接,M1含尾,anchor,IANA 时区或时刻,lookup,查库,计划冻结或外部库可得后,结算起点，结算约定，历史相对秒不能给出,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,日历与截断才需
+直接,M1含尾,body_W,W,cal,独立标定,计划冻结或外部库可得后,参考主体均值，其他运行同配同域标定，时窗和状态规则一致,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,必填
+直接,M1含尾,cards,卡,user,计划项,计划冻结或外部库可得后,参与卡数，不能以实装卡数替代,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,必填
+直接,M1含尾,dp,副本,user,计划项,计划冻结或外部库可得后,数据并行度，按数据并行组计,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,必填
+直接,M1含尾,mb,样本/微批,user,计划项,计划冻结或外部库可得后,每副本微批，计划值,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,必填
+直接,M1含尾,meter,类别,user,计划项,计划冻结或外部库可得后,计量端口，由硬件计划及本题功率域指定,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,必填
+直接,M1含尾,method,类别或版本,user,计划项,计划冻结或外部库可得后,训练方法，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,必填
+直接,M1含尾,model,类别或版本,user,计划项,计划冻结或外部库可得后,模型标识，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,必填
+直接,M1含尾,plan,s,user,计划项,计划冻结或外部库可得后,计划占用长度，截断与交叠积分的时间边界,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,必填
+直接,M1含尾,pp,路,user,计划项,计划冻结或外部库可得后,流水并行度，本比较覆盖多卡并行组合,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,条件必填
+直接,M1含尾,prec,类型,user,计划项,计划冻结或外部库可得后,训练精度，不能用量化位宽顶替,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,必填
+直接,M1含尾,repeatable,条件,condition,成立条件,仅在外部证据成立时,独立配置可重复，跨次标定可用于同条件参考，待验证,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,必填
+直接,M1含尾,save,原标签,user,计划项,计划冻结或外部库可得后,保存配置标签，仅用于 X04 配置相同核查，不证明执行,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,条件必填
+直接,M1含尾,seq,位置,user,计划项,计划冻结或外部库可得后,序列长度，语言任务,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,条件必填
+直接,M1含尾,sku,类别,user,计划项,计划冻结或外部库可得后,加速器型号，由硬件计划及本题功率域指定,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,必填
+直接,M1含尾,start,本地时刻,user,计划项,计划冻结或外部库可得后,绝对启动锚点，结算时间曲线需要,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,日历与截断才需
+直接,M1含尾,task,类别或版本,user,计划项,计划冻结或外部库可得后,训练业务类别，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,必填
+直接,M1含尾,tp,路,user,计划项,计划冻结或外部库可得后,张量并行度，本比较覆盖多卡并行组合,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,条件必填
+直接,M1含尾,zone,IANA 时区或时刻,lookup,查库,计划冻结或外部库可得后,结算时区，结算约定，历史相对秒不能给出,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,日历与截断才需
+直接,M1含尾,head_duration,s,cal,独立标定,目标开始前已知才可用,同配有效时长,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,X04-full,独立标定
+直接,M1含尾,head_deficit,Wh,cal,独立标定,目标开始前已知才可用,同配相对主体亏电,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,X04-full,独立标定
+直接,M1含尾,tail_duration,s,cal,独立标定,目标开始前已知才可用,同配有效时长,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,X04-full,独立标定
+直接,M1含尾,tail_deficit,Wh,cal,独立标定,目标开始前已知才可用,同配相对主体亏电,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,X04-full,独立标定
+机理辅助,M1头部,J,J/原单位,cal,独立标定,计划冻结或外部库可得后,单位工作量参考能耗，独立同配置运行计量,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,必填
+机理辅助,M1头部,acc,微批/调用,user,计划项,计划冻结或外部库可得后,梯度累积次数，计划值,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,必填
+机理辅助,M1头部,anchor,IANA 时区或时刻,lookup,查库,计划冻结或外部库可得后,结算起点，结算约定，历史相对秒不能给出,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,日历与截断才需
+机理辅助,M1头部,cards,卡,user,计划项,计划冻结或外部库可得后,参与卡数，不能以实装卡数替代,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,必填
+机理辅助,M1头部,dp,副本,user,计划项,计划冻结或外部库可得后,数据并行度，按数据并行组计,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,必填
+机理辅助,M1头部,mb,样本/微批,user,计划项,计划冻结或外部库可得后,每副本微批，计划值,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,必填
+机理辅助,M1头部,meter,类别,user,计划项,计划冻结或外部库可得后,计量端口，由硬件计划及本题功率域指定,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,必填
+机理辅助,M1头部,method,类别或版本,user,计划项,计划冻结或外部库可得后,训练方法，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,必填
+机理辅助,M1头部,model,类别或版本,user,计划项,计划冻结或外部库可得后,模型标识，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,必填
+机理辅助,M1头部,plan,s,user,计划项,计划冻结或外部库可得后,计划占用长度，截断与交叠积分的时间边界,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,日历与截断才需
+机理辅助,M1头部,pp,路,user,计划项,计划冻结或外部库可得后,流水并行度，本比较覆盖多卡并行组合,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,条件必填
+机理辅助,M1头部,prec,类型,user,计划项,计划冻结或外部库可得后,训练精度，不能用量化位宽顶替,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,必填
+机理辅助,M1头部,repeatable,条件,condition,成立条件,仅在外部证据成立时,独立配置可重复，跨次标定可用于同条件参考，待验证,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,必填
+机理辅助,M1头部,save,原标签,user,计划项,计划冻结或外部库可得后,保存配置标签，仅用于 X04 配置相同核查，不证明执行,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,条件必填
+机理辅助,M1头部,seconds,s/原单位,cal,独立标定,计划冻结或外部库可得后,单位工作量参考时长，独立同配置运行计时,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,必填
+机理辅助,M1头部,seq,位置,user,计划项,计划冻结或外部库可得后,序列长度，语言任务,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,条件必填
+机理辅助,M1头部,sku,类别,user,计划项,计划冻结或外部库可得后,加速器型号，由硬件计划及本题功率域指定,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,必填
+机理辅助,M1头部,start,本地时刻,user,计划项,计划冻结或外部库可得后,绝对启动锚点，结算时间曲线需要,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,日历与截断才需
+机理辅助,M1头部,task,类别或版本,user,计划项,计划冻结或外部库可得后,训练业务类别，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,必填
+机理辅助,M1头部,tp,路,user,计划项,计划冻结或外部库可得后,张量并行度，本比较覆盖多卡并行组合,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,条件必填
+机理辅助,M1头部,unit,原单位,lookup,查库,计划冻结或外部库可得后,工作量定义，J 与秒严格共用同一原生计数口径,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,必填
+机理辅助,M1头部,zone,IANA 时区或时刻,lookup,查库,计划冻结或外部库可得后,结算时区，结算约定，历史相对秒不能给出,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,日历与截断才需
+机理辅助,M1头部,head_duration,s,cal,独立标定,目标开始前已知才可用,独立各活动墙钟并集，不重复累加重叠,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,X04-full,独立标定
+机理辅助,M1头部,head_phase_energy,Wh,cal,独立标定,目标开始前已知才可用,同边界额外活动电量，按主体功率与持续秒数推导差额,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,X04-full,独立标定
+机理辅助,M1含尾,J,J/原单位,cal,独立标定,计划冻结或外部库可得后,单位工作量参考能耗，独立同配置运行计量,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,必填
+机理辅助,M1含尾,acc,微批/调用,user,计划项,计划冻结或外部库可得后,梯度累积次数，计划值,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,必填
+机理辅助,M1含尾,anchor,IANA 时区或时刻,lookup,查库,计划冻结或外部库可得后,结算起点，结算约定，历史相对秒不能给出,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,日历与截断才需
+机理辅助,M1含尾,cards,卡,user,计划项,计划冻结或外部库可得后,参与卡数，不能以实装卡数替代,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,必填
+机理辅助,M1含尾,dp,副本,user,计划项,计划冻结或外部库可得后,数据并行度，按数据并行组计,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,必填
+机理辅助,M1含尾,mb,样本/微批,user,计划项,计划冻结或外部库可得后,每副本微批，计划值,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,必填
+机理辅助,M1含尾,meter,类别,user,计划项,计划冻结或外部库可得后,计量端口，由硬件计划及本题功率域指定,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,必填
+机理辅助,M1含尾,method,类别或版本,user,计划项,计划冻结或外部库可得后,训练方法，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,必填
+机理辅助,M1含尾,model,类别或版本,user,计划项,计划冻结或外部库可得后,模型标识，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,必填
+机理辅助,M1含尾,plan,s,user,计划项,计划冻结或外部库可得后,计划占用长度，截断与交叠积分的时间边界,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,必填
+机理辅助,M1含尾,pp,路,user,计划项,计划冻结或外部库可得后,流水并行度，本比较覆盖多卡并行组合,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,条件必填
+机理辅助,M1含尾,prec,类型,user,计划项,计划冻结或外部库可得后,训练精度，不能用量化位宽顶替,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,必填
+机理辅助,M1含尾,repeatable,条件,condition,成立条件,仅在外部证据成立时,独立配置可重复，跨次标定可用于同条件参考，待验证,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,必填
+机理辅助,M1含尾,save,原标签,user,计划项,计划冻结或外部库可得后,保存配置标签，仅用于 X04 配置相同核查，不证明执行,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,条件必填
+机理辅助,M1含尾,seconds,s/原单位,cal,独立标定,计划冻结或外部库可得后,单位工作量参考时长，独立同配置运行计时,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,必填
+机理辅助,M1含尾,seq,位置,user,计划项,计划冻结或外部库可得后,序列长度，语言任务,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,条件必填
+机理辅助,M1含尾,sku,类别,user,计划项,计划冻结或外部库可得后,加速器型号，由硬件计划及本题功率域指定,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,必填
+机理辅助,M1含尾,start,本地时刻,user,计划项,计划冻结或外部库可得后,绝对启动锚点，结算时间曲线需要,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,日历与截断才需
+机理辅助,M1含尾,task,类别或版本,user,计划项,计划冻结或外部库可得后,训练业务类别，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,必填
+机理辅助,M1含尾,tp,路,user,计划项,计划冻结或外部库可得后,张量并行度，本比较覆盖多卡并行组合,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,条件必填
+机理辅助,M1含尾,unit,原单位,lookup,查库,计划冻结或外部库可得后,工作量定义，J 与秒严格共用同一原生计数口径,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,必填
+机理辅助,M1含尾,zone,IANA 时区或时刻,lookup,查库,计划冻结或外部库可得后,结算时区，结算约定，历史相对秒不能给出,Training/step3/results/inputs.csv  X04-full / M0_900,无锚点只作负荷水平情景,X04-full,日历与截断才需
+机理辅助,M1含尾,head_duration,s,cal,独立标定,目标开始前已知才可用,独立各活动墙钟并集，不重复累加重叠,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,X04-full,独立标定
+机理辅助,M1含尾,head_phase_energy,Wh,cal,独立标定,目标开始前已知才可用,同边界额外活动电量，按主体功率与持续秒数推导差额,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,X04-full,独立标定
+机理辅助,M1含尾,tail_duration,s,cal,独立标定,目标开始前已知才可用,独立各活动墙钟并集，不重复累加重叠,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,X04-full,独立标定
+机理辅助,M1含尾,tail_phase_energy,Wh,cal,独立标定,目标开始前已知才可用,同边界额外活动电量，按主体功率与持续秒数推导差额,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,X04-full,独立标定
+直接,M1头部,acc,微批/调用,user,计划项,计划冻结或外部库可得后,梯度累积次数，计划值,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,必填
+直接,M1头部,anchor,IANA 时区或时刻,lookup,查库,计划冻结或外部库可得后,结算起点，结算约定，历史相对秒不能给出,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,日历与截断才需
+直接,M1头部,body_W,W,cal,独立标定,计划冻结或外部库可得后,参考主体均值，其他运行同配同域标定，时窗和状态规则一致,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,必填
+直接,M1头部,cards,卡,user,计划项,计划冻结或外部库可得后,参与卡数，不能以实装卡数替代,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,必填
+直接,M1头部,dp,副本,user,计划项,计划冻结或外部库可得后,数据并行度，按数据并行组计,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,必填
+直接,M1头部,mb,样本/微批,user,计划项,计划冻结或外部库可得后,每副本微批，计划值,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,必填
+直接,M1头部,meter,类别,user,计划项,计划冻结或外部库可得后,计量端口，由硬件计划及本题功率域指定,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,必填
+直接,M1头部,method,类别或版本,user,计划项,计划冻结或外部库可得后,训练方法，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,必填
+直接,M1头部,model,类别或版本,user,计划项,计划冻结或外部库可得后,模型标识，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,必填
+直接,M1头部,plan,s,user,计划项,计划冻结或外部库可得后,计划占用长度，截断与交叠积分的时间边界,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,日历与截断才需
+直接,M1头部,pp,路,user,计划项,计划冻结或外部库可得后,流水并行度，本比较覆盖多卡并行组合,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,条件必填
+直接,M1头部,prec,类型,user,计划项,计划冻结或外部库可得后,训练精度，不能用量化位宽顶替,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,必填
+直接,M1头部,repeatable,条件,condition,成立条件,仅在外部证据成立时,独立配置可重复，跨次标定可用于同条件参考，待验证,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,必填
+直接,M1头部,save,原标签,user,计划项,计划冻结或外部库可得后,保存配置标签，仅用于 X04 配置相同核查，不证明执行,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,条件必填
+直接,M1头部,seq,位置,user,计划项,计划冻结或外部库可得后,序列长度，语言任务,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,条件必填
+直接,M1头部,sku,类别,user,计划项,计划冻结或外部库可得后,加速器型号，由硬件计划及本题功率域指定,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,必填
+直接,M1头部,start,本地时刻,user,计划项,计划冻结或外部库可得后,绝对启动锚点，结算时间曲线需要,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,日历与截断才需
+直接,M1头部,task,类别或版本,user,计划项,计划冻结或外部库可得后,训练业务类别，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,必填
+直接,M1头部,tp,路,user,计划项,计划冻结或外部库可得后,张量并行度，本比较覆盖多卡并行组合,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,条件必填
+直接,M1头部,zone,IANA 时区或时刻,lookup,查库,计划冻结或外部库可得后,结算时区，结算约定，历史相对秒不能给出,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,日历与截断才需
+直接,M1头部,head_duration,s,cal,独立标定,目标开始前已知才可用,同配有效时长,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,X04-lora,独立标定
+直接,M1头部,head_deficit,Wh,cal,独立标定,目标开始前已知才可用,同配相对主体亏电,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,X04-lora,独立标定
+直接,M1含尾,acc,微批/调用,user,计划项,计划冻结或外部库可得后,梯度累积次数，计划值,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,必填
+直接,M1含尾,anchor,IANA 时区或时刻,lookup,查库,计划冻结或外部库可得后,结算起点，结算约定，历史相对秒不能给出,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,日历与截断才需
+直接,M1含尾,body_W,W,cal,独立标定,计划冻结或外部库可得后,参考主体均值，其他运行同配同域标定，时窗和状态规则一致,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,必填
+直接,M1含尾,cards,卡,user,计划项,计划冻结或外部库可得后,参与卡数，不能以实装卡数替代,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,必填
+直接,M1含尾,dp,副本,user,计划项,计划冻结或外部库可得后,数据并行度，按数据并行组计,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,必填
+直接,M1含尾,mb,样本/微批,user,计划项,计划冻结或外部库可得后,每副本微批，计划值,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,必填
+直接,M1含尾,meter,类别,user,计划项,计划冻结或外部库可得后,计量端口，由硬件计划及本题功率域指定,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,必填
+直接,M1含尾,method,类别或版本,user,计划项,计划冻结或外部库可得后,训练方法，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,必填
+直接,M1含尾,model,类别或版本,user,计划项,计划冻结或外部库可得后,模型标识，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,必填
+直接,M1含尾,plan,s,user,计划项,计划冻结或外部库可得后,计划占用长度，截断与交叠积分的时间边界,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,必填
+直接,M1含尾,pp,路,user,计划项,计划冻结或外部库可得后,流水并行度，本比较覆盖多卡并行组合,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,条件必填
+直接,M1含尾,prec,类型,user,计划项,计划冻结或外部库可得后,训练精度，不能用量化位宽顶替,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,必填
+直接,M1含尾,repeatable,条件,condition,成立条件,仅在外部证据成立时,独立配置可重复，跨次标定可用于同条件参考，待验证,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,必填
+直接,M1含尾,save,原标签,user,计划项,计划冻结或外部库可得后,保存配置标签，仅用于 X04 配置相同核查，不证明执行,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,条件必填
+直接,M1含尾,seq,位置,user,计划项,计划冻结或外部库可得后,序列长度，语言任务,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,条件必填
+直接,M1含尾,sku,类别,user,计划项,计划冻结或外部库可得后,加速器型号，由硬件计划及本题功率域指定,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,必填
+直接,M1含尾,start,本地时刻,user,计划项,计划冻结或外部库可得后,绝对启动锚点，结算时间曲线需要,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,日历与截断才需
+直接,M1含尾,task,类别或版本,user,计划项,计划冻结或外部库可得后,训练业务类别，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,必填
+直接,M1含尾,tp,路,user,计划项,计划冻结或外部库可得后,张量并行度，本比较覆盖多卡并行组合,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,条件必填
+直接,M1含尾,zone,IANA 时区或时刻,lookup,查库,计划冻结或外部库可得后,结算时区，结算约定，历史相对秒不能给出,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,日历与截断才需
+直接,M1含尾,head_duration,s,cal,独立标定,目标开始前已知才可用,同配有效时长,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,X04-lora,独立标定
+直接,M1含尾,head_deficit,Wh,cal,独立标定,目标开始前已知才可用,同配相对主体亏电,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,X04-lora,独立标定
+直接,M1含尾,tail_duration,s,cal,独立标定,目标开始前已知才可用,同配有效时长,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,X04-lora,独立标定
+直接,M1含尾,tail_deficit,Wh,cal,独立标定,目标开始前已知才可用,同配相对主体亏电,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,X04-lora,独立标定
+机理辅助,M1头部,J,J/原单位,cal,独立标定,计划冻结或外部库可得后,单位工作量参考能耗，独立同配置运行计量,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,必填
+机理辅助,M1头部,acc,微批/调用,user,计划项,计划冻结或外部库可得后,梯度累积次数，计划值,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,必填
+机理辅助,M1头部,anchor,IANA 时区或时刻,lookup,查库,计划冻结或外部库可得后,结算起点，结算约定，历史相对秒不能给出,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,日历与截断才需
+机理辅助,M1头部,cards,卡,user,计划项,计划冻结或外部库可得后,参与卡数，不能以实装卡数替代,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,必填
+机理辅助,M1头部,dp,副本,user,计划项,计划冻结或外部库可得后,数据并行度，按数据并行组计,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,必填
+机理辅助,M1头部,mb,样本/微批,user,计划项,计划冻结或外部库可得后,每副本微批，计划值,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,必填
+机理辅助,M1头部,meter,类别,user,计划项,计划冻结或外部库可得后,计量端口，由硬件计划及本题功率域指定,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,必填
+机理辅助,M1头部,method,类别或版本,user,计划项,计划冻结或外部库可得后,训练方法，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,必填
+机理辅助,M1头部,model,类别或版本,user,计划项,计划冻结或外部库可得后,模型标识，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,必填
+机理辅助,M1头部,plan,s,user,计划项,计划冻结或外部库可得后,计划占用长度，截断与交叠积分的时间边界,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,日历与截断才需
+机理辅助,M1头部,pp,路,user,计划项,计划冻结或外部库可得后,流水并行度，本比较覆盖多卡并行组合,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,条件必填
+机理辅助,M1头部,prec,类型,user,计划项,计划冻结或外部库可得后,训练精度，不能用量化位宽顶替,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,必填
+机理辅助,M1头部,repeatable,条件,condition,成立条件,仅在外部证据成立时,独立配置可重复，跨次标定可用于同条件参考，待验证,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,必填
+机理辅助,M1头部,save,原标签,user,计划项,计划冻结或外部库可得后,保存配置标签，仅用于 X04 配置相同核查，不证明执行,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,条件必填
+机理辅助,M1头部,seconds,s/原单位,cal,独立标定,计划冻结或外部库可得后,单位工作量参考时长，独立同配置运行计时,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,必填
+机理辅助,M1头部,seq,位置,user,计划项,计划冻结或外部库可得后,序列长度，语言任务,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,条件必填
+机理辅助,M1头部,sku,类别,user,计划项,计划冻结或外部库可得后,加速器型号，由硬件计划及本题功率域指定,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,必填
+机理辅助,M1头部,start,本地时刻,user,计划项,计划冻结或外部库可得后,绝对启动锚点，结算时间曲线需要,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,日历与截断才需
+机理辅助,M1头部,task,类别或版本,user,计划项,计划冻结或外部库可得后,训练业务类别，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,必填
+机理辅助,M1头部,tp,路,user,计划项,计划冻结或外部库可得后,张量并行度，本比较覆盖多卡并行组合,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,条件必填
+机理辅助,M1头部,unit,原单位,lookup,查库,计划冻结或外部库可得后,工作量定义，J 与秒严格共用同一原生计数口径,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,必填
+机理辅助,M1头部,zone,IANA 时区或时刻,lookup,查库,计划冻结或外部库可得后,结算时区，结算约定，历史相对秒不能给出,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,日历与截断才需
+机理辅助,M1头部,head_duration,s,cal,独立标定,目标开始前已知才可用,独立各活动墙钟并集，不重复累加重叠,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,X04-lora,独立标定
+机理辅助,M1头部,head_phase_energy,Wh,cal,独立标定,目标开始前已知才可用,同边界额外活动电量，按主体功率与持续秒数推导差额,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,X04-lora,独立标定
+机理辅助,M1含尾,J,J/原单位,cal,独立标定,计划冻结或外部库可得后,单位工作量参考能耗，独立同配置运行计量,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,必填
+机理辅助,M1含尾,acc,微批/调用,user,计划项,计划冻结或外部库可得后,梯度累积次数，计划值,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,必填
+机理辅助,M1含尾,anchor,IANA 时区或时刻,lookup,查库,计划冻结或外部库可得后,结算起点，结算约定，历史相对秒不能给出,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,日历与截断才需
+机理辅助,M1含尾,cards,卡,user,计划项,计划冻结或外部库可得后,参与卡数，不能以实装卡数替代,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,必填
+机理辅助,M1含尾,dp,副本,user,计划项,计划冻结或外部库可得后,数据并行度，按数据并行组计,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,必填
+机理辅助,M1含尾,mb,样本/微批,user,计划项,计划冻结或外部库可得后,每副本微批，计划值,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,必填
+机理辅助,M1含尾,meter,类别,user,计划项,计划冻结或外部库可得后,计量端口，由硬件计划及本题功率域指定,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,必填
+机理辅助,M1含尾,method,类别或版本,user,计划项,计划冻结或外部库可得后,训练方法，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,必填
+机理辅助,M1含尾,model,类别或版本,user,计划项,计划冻结或外部库可得后,模型标识，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,必填
+机理辅助,M1含尾,plan,s,user,计划项,计划冻结或外部库可得后,计划占用长度，截断与交叠积分的时间边界,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,必填
+机理辅助,M1含尾,pp,路,user,计划项,计划冻结或外部库可得后,流水并行度，本比较覆盖多卡并行组合,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,条件必填
+机理辅助,M1含尾,prec,类型,user,计划项,计划冻结或外部库可得后,训练精度，不能用量化位宽顶替,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,必填
+机理辅助,M1含尾,repeatable,条件,condition,成立条件,仅在外部证据成立时,独立配置可重复，跨次标定可用于同条件参考，待验证,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,必填
+机理辅助,M1含尾,save,原标签,user,计划项,计划冻结或外部库可得后,保存配置标签，仅用于 X04 配置相同核查，不证明执行,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,条件必填
+机理辅助,M1含尾,seconds,s/原单位,cal,独立标定,计划冻结或外部库可得后,单位工作量参考时长，独立同配置运行计时,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,必填
+机理辅助,M1含尾,seq,位置,user,计划项,计划冻结或外部库可得后,序列长度，语言任务,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,条件必填
+机理辅助,M1含尾,sku,类别,user,计划项,计划冻结或外部库可得后,加速器型号，由硬件计划及本题功率域指定,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,必填
+机理辅助,M1含尾,start,本地时刻,user,计划项,计划冻结或外部库可得后,绝对启动锚点，结算时间曲线需要,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,日历与截断才需
+机理辅助,M1含尾,task,类别或版本,user,计划项,计划冻结或外部库可得后,训练业务类别，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,必填
+机理辅助,M1含尾,tp,路,user,计划项,计划冻结或外部库可得后,张量并行度，本比较覆盖多卡并行组合,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,条件必填
+机理辅助,M1含尾,unit,原单位,lookup,查库,计划冻结或外部库可得后,工作量定义，J 与秒严格共用同一原生计数口径,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,必填
+机理辅助,M1含尾,zone,IANA 时区或时刻,lookup,查库,计划冻结或外部库可得后,结算时区，结算约定，历史相对秒不能给出,Training/step3/results/inputs.csv  X04-lora / M0_900,无锚点只作负荷水平情景,X04-lora,日历与截断才需
+机理辅助,M1含尾,head_duration,s,cal,独立标定,目标开始前已知才可用,独立各活动墙钟并集，不重复累加重叠,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,X04-lora,独立标定
+机理辅助,M1含尾,head_phase_energy,Wh,cal,独立标定,目标开始前已知才可用,同边界额外活动电量，按主体功率与持续秒数推导差额,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,X04-lora,独立标定
+机理辅助,M1含尾,tail_duration,s,cal,独立标定,目标开始前已知才可用,独立各活动墙钟并集，不重复累加重叠,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,X04-lora,独立标定
+机理辅助,M1含尾,tail_phase_energy,Wh,cal,独立标定,目标开始前已知才可用,同边界额外活动电量，按主体功率与持续秒数推导差额,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,X04-lora,独立标定
+直接,M1头部,acc,微批/调用,user,计划项,计划冻结或外部库可得后,梯度累积次数，计划值,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,必填
+直接,M1头部,anchor,IANA 时区或时刻,lookup,查库,计划冻结或外部库可得后,结算起点，结算约定，历史相对秒不能给出,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,日历与截断才需
+直接,M1头部,body_W,W,cal,独立标定,计划冻结或外部库可得后,参考主体均值，其他运行同配同域标定，时窗和状态规则一致,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,必填
+直接,M1头部,cards,卡,user,计划项,计划冻结或外部库可得后,参与卡数，不能以实装卡数替代,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,必填
+直接,M1头部,dp,副本,user,计划项,计划冻结或外部库可得后,数据并行度，按数据并行组计,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,必填
+直接,M1头部,mb,样本/微批,user,计划项,计划冻结或外部库可得后,每副本微批，计划值,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,必填
+直接,M1头部,meter,类别,user,计划项,计划冻结或外部库可得后,计量端口，由硬件计划及本题功率域指定,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,必填
+直接,M1头部,method,类别或版本,user,计划项,计划冻结或外部库可得后,训练方法，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,必填
+直接,M1头部,model,类别或版本,user,计划项,计划冻结或外部库可得后,模型标识，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,必填
+直接,M1头部,plan,s,user,计划项,计划冻结或外部库可得后,计划占用长度，截断与交叠积分的时间边界,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,日历与截断才需
+直接,M1头部,pp,路,user,计划项,计划冻结或外部库可得后,流水并行度，本比较覆盖多卡并行组合,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,条件必填
+直接,M1头部,prec,类型,user,计划项,计划冻结或外部库可得后,训练精度，不能用量化位宽顶替,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,必填
+直接,M1头部,repeatable,条件,condition,成立条件,仅在外部证据成立时,独立配置可重复，跨次标定可用于同条件参考，待验证,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,必填
+直接,M1头部,save,原标签,user,计划项,计划冻结或外部库可得后,保存配置标签，仅用于 X04 配置相同核查，不证明执行,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,条件必填
+直接,M1头部,seq,位置,user,计划项,计划冻结或外部库可得后,序列长度，语言任务,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,条件必填
+直接,M1头部,sku,类别,user,计划项,计划冻结或外部库可得后,加速器型号，由硬件计划及本题功率域指定,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,必填
+直接,M1头部,start,本地时刻,user,计划项,计划冻结或外部库可得后,绝对启动锚点，结算时间曲线需要,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,日历与截断才需
+直接,M1头部,task,类别或版本,user,计划项,计划冻结或外部库可得后,训练业务类别，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,必填
+直接,M1头部,tp,路,user,计划项,计划冻结或外部库可得后,张量并行度，本比较覆盖多卡并行组合,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,条件必填
+直接,M1头部,zone,IANA 时区或时刻,lookup,查库,计划冻结或外部库可得后,结算时区，结算约定，历史相对秒不能给出,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,日历与截断才需
+直接,M1头部,head_duration,s,cal,独立标定,目标开始前已知才可用,同配有效时长,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,X04-qlora,独立标定
+直接,M1头部,head_deficit,Wh,cal,独立标定,目标开始前已知才可用,同配相对主体亏电,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,X04-qlora,独立标定
+直接,M1含尾,acc,微批/调用,user,计划项,计划冻结或外部库可得后,梯度累积次数，计划值,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,必填
+直接,M1含尾,anchor,IANA 时区或时刻,lookup,查库,计划冻结或外部库可得后,结算起点，结算约定，历史相对秒不能给出,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,日历与截断才需
+直接,M1含尾,body_W,W,cal,独立标定,计划冻结或外部库可得后,参考主体均值，其他运行同配同域标定，时窗和状态规则一致,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,必填
+直接,M1含尾,cards,卡,user,计划项,计划冻结或外部库可得后,参与卡数，不能以实装卡数替代,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,必填
+直接,M1含尾,dp,副本,user,计划项,计划冻结或外部库可得后,数据并行度，按数据并行组计,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,必填
+直接,M1含尾,mb,样本/微批,user,计划项,计划冻结或外部库可得后,每副本微批，计划值,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,必填
+直接,M1含尾,meter,类别,user,计划项,计划冻结或外部库可得后,计量端口，由硬件计划及本题功率域指定,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,必填
+直接,M1含尾,method,类别或版本,user,计划项,计划冻结或外部库可得后,训练方法，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,必填
+直接,M1含尾,model,类别或版本,user,计划项,计划冻结或外部库可得后,模型标识，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,必填
+直接,M1含尾,plan,s,user,计划项,计划冻结或外部库可得后,计划占用长度，截断与交叠积分的时间边界,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,必填
+直接,M1含尾,pp,路,user,计划项,计划冻结或外部库可得后,流水并行度，本比较覆盖多卡并行组合,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,条件必填
+直接,M1含尾,prec,类型,user,计划项,计划冻结或外部库可得后,训练精度，不能用量化位宽顶替,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,必填
+直接,M1含尾,repeatable,条件,condition,成立条件,仅在外部证据成立时,独立配置可重复，跨次标定可用于同条件参考，待验证,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,必填
+直接,M1含尾,save,原标签,user,计划项,计划冻结或外部库可得后,保存配置标签，仅用于 X04 配置相同核查，不证明执行,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,条件必填
+直接,M1含尾,seq,位置,user,计划项,计划冻结或外部库可得后,序列长度，语言任务,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,条件必填
+直接,M1含尾,sku,类别,user,计划项,计划冻结或外部库可得后,加速器型号，由硬件计划及本题功率域指定,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,必填
+直接,M1含尾,start,本地时刻,user,计划项,计划冻结或外部库可得后,绝对启动锚点，结算时间曲线需要,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,日历与截断才需
+直接,M1含尾,task,类别或版本,user,计划项,计划冻结或外部库可得后,训练业务类别，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,必填
+直接,M1含尾,tp,路,user,计划项,计划冻结或外部库可得后,张量并行度，本比较覆盖多卡并行组合,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,条件必填
+直接,M1含尾,zone,IANA 时区或时刻,lookup,查库,计划冻结或外部库可得后,结算时区，结算约定，历史相对秒不能给出,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,日历与截断才需
+直接,M1含尾,head_duration,s,cal,独立标定,目标开始前已知才可用,同配有效时长,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,X04-qlora,独立标定
+直接,M1含尾,head_deficit,Wh,cal,独立标定,目标开始前已知才可用,同配相对主体亏电,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,X04-qlora,独立标定
+直接,M1含尾,tail_duration,s,cal,独立标定,目标开始前已知才可用,同配有效时长,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,X04-qlora,独立标定
+直接,M1含尾,tail_deficit,Wh,cal,独立标定,目标开始前已知才可用,同配相对主体亏电,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,X04-qlora,独立标定
+机理辅助,M1头部,J,J/原单位,cal,独立标定,计划冻结或外部库可得后,单位工作量参考能耗，独立同配置运行计量,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,必填
+机理辅助,M1头部,acc,微批/调用,user,计划项,计划冻结或外部库可得后,梯度累积次数，计划值,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,必填
+机理辅助,M1头部,anchor,IANA 时区或时刻,lookup,查库,计划冻结或外部库可得后,结算起点，结算约定，历史相对秒不能给出,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,日历与截断才需
+机理辅助,M1头部,cards,卡,user,计划项,计划冻结或外部库可得后,参与卡数，不能以实装卡数替代,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,必填
+机理辅助,M1头部,dp,副本,user,计划项,计划冻结或外部库可得后,数据并行度，按数据并行组计,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,必填
+机理辅助,M1头部,mb,样本/微批,user,计划项,计划冻结或外部库可得后,每副本微批，计划值,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,必填
+机理辅助,M1头部,meter,类别,user,计划项,计划冻结或外部库可得后,计量端口，由硬件计划及本题功率域指定,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,必填
+机理辅助,M1头部,method,类别或版本,user,计划项,计划冻结或外部库可得后,训练方法，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,必填
+机理辅助,M1头部,model,类别或版本,user,计划项,计划冻结或外部库可得后,模型标识，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,必填
+机理辅助,M1头部,plan,s,user,计划项,计划冻结或外部库可得后,计划占用长度，截断与交叠积分的时间边界,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,日历与截断才需
+机理辅助,M1头部,pp,路,user,计划项,计划冻结或外部库可得后,流水并行度，本比较覆盖多卡并行组合,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,条件必填
+机理辅助,M1头部,prec,类型,user,计划项,计划冻结或外部库可得后,训练精度，不能用量化位宽顶替,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,必填
+机理辅助,M1头部,repeatable,条件,condition,成立条件,仅在外部证据成立时,独立配置可重复，跨次标定可用于同条件参考，待验证,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,必填
+机理辅助,M1头部,save,原标签,user,计划项,计划冻结或外部库可得后,保存配置标签，仅用于 X04 配置相同核查，不证明执行,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,条件必填
+机理辅助,M1头部,seconds,s/原单位,cal,独立标定,计划冻结或外部库可得后,单位工作量参考时长，独立同配置运行计时,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,必填
+机理辅助,M1头部,seq,位置,user,计划项,计划冻结或外部库可得后,序列长度，语言任务,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,条件必填
+机理辅助,M1头部,sku,类别,user,计划项,计划冻结或外部库可得后,加速器型号，由硬件计划及本题功率域指定,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,必填
+机理辅助,M1头部,start,本地时刻,user,计划项,计划冻结或外部库可得后,绝对启动锚点，结算时间曲线需要,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,日历与截断才需
+机理辅助,M1头部,task,类别或版本,user,计划项,计划冻结或外部库可得后,训练业务类别，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,必填
+机理辅助,M1头部,tp,路,user,计划项,计划冻结或外部库可得后,张量并行度，本比较覆盖多卡并行组合,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,条件必填
+机理辅助,M1头部,unit,原单位,lookup,查库,计划冻结或外部库可得后,工作量定义，J 与秒严格共用同一原生计数口径,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,必填
+机理辅助,M1头部,zone,IANA 时区或时刻,lookup,查库,计划冻结或外部库可得后,结算时区，结算约定，历史相对秒不能给出,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,日历与截断才需
+机理辅助,M1头部,head_duration,s,cal,独立标定,目标开始前已知才可用,独立各活动墙钟并集，不重复累加重叠,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,X04-qlora,独立标定
+机理辅助,M1头部,head_phase_energy,Wh,cal,独立标定,目标开始前已知才可用,同边界额外活动电量，按主体功率与持续秒数推导差额,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,X04-qlora,独立标定
+机理辅助,M1含尾,J,J/原单位,cal,独立标定,计划冻结或外部库可得后,单位工作量参考能耗，独立同配置运行计量,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,必填
+机理辅助,M1含尾,acc,微批/调用,user,计划项,计划冻结或外部库可得后,梯度累积次数，计划值,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,必填
+机理辅助,M1含尾,anchor,IANA 时区或时刻,lookup,查库,计划冻结或外部库可得后,结算起点，结算约定，历史相对秒不能给出,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,日历与截断才需
+机理辅助,M1含尾,cards,卡,user,计划项,计划冻结或外部库可得后,参与卡数，不能以实装卡数替代,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,必填
+机理辅助,M1含尾,dp,副本,user,计划项,计划冻结或外部库可得后,数据并行度，按数据并行组计,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,必填
+机理辅助,M1含尾,mb,样本/微批,user,计划项,计划冻结或外部库可得后,每副本微批，计划值,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,必填
+机理辅助,M1含尾,meter,类别,user,计划项,计划冻结或外部库可得后,计量端口，由硬件计划及本题功率域指定,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,必填
+机理辅助,M1含尾,method,类别或版本,user,计划项,计划冻结或外部库可得后,训练方法，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,必填
+机理辅助,M1含尾,model,类别或版本,user,计划项,计划冻结或外部库可得后,模型标识，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,必填
+机理辅助,M1含尾,plan,s,user,计划项,计划冻结或外部库可得后,计划占用长度，截断与交叠积分的时间边界,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,必填
+机理辅助,M1含尾,pp,路,user,计划项,计划冻结或外部库可得后,流水并行度，本比较覆盖多卡并行组合,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,条件必填
+机理辅助,M1含尾,prec,类型,user,计划项,计划冻结或外部库可得后,训练精度，不能用量化位宽顶替,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,必填
+机理辅助,M1含尾,repeatable,条件,condition,成立条件,仅在外部证据成立时,独立配置可重复，跨次标定可用于同条件参考，待验证,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,必填
+机理辅助,M1含尾,save,原标签,user,计划项,计划冻结或外部库可得后,保存配置标签，仅用于 X04 配置相同核查，不证明执行,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,条件必填
+机理辅助,M1含尾,seconds,s/原单位,cal,独立标定,计划冻结或外部库可得后,单位工作量参考时长，独立同配置运行计时,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,必填
+机理辅助,M1含尾,seq,位置,user,计划项,计划冻结或外部库可得后,序列长度，语言任务,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,条件必填
+机理辅助,M1含尾,sku,类别,user,计划项,计划冻结或外部库可得后,加速器型号，由硬件计划及本题功率域指定,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,必填
+机理辅助,M1含尾,start,本地时刻,user,计划项,计划冻结或外部库可得后,绝对启动锚点，结算时间曲线需要,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,日历与截断才需
+机理辅助,M1含尾,task,类别或版本,user,计划项,计划冻结或外部库可得后,训练业务类别，仅用计划，不依据负荷反推,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,必填
+机理辅助,M1含尾,tp,路,user,计划项,计划冻结或外部库可得后,张量并行度，本比较覆盖多卡并行组合,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,条件必填
+机理辅助,M1含尾,unit,原单位,lookup,查库,计划冻结或外部库可得后,工作量定义，J 与秒严格共用同一原生计数口径,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,必填
+机理辅助,M1含尾,zone,IANA 时区或时刻,lookup,查库,计划冻结或外部库可得后,结算时区，结算约定，历史相对秒不能给出,Training/step3/results/inputs.csv  X04-qlora / M0_900,无锚点只作负荷水平情景,X04-qlora,日历与截断才需
+机理辅助,M1含尾,head_duration,s,cal,独立标定,目标开始前已知才可用,独立各活动墙钟并集，不重复累加重叠,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,X04-qlora,独立标定
+机理辅助,M1含尾,head_phase_energy,Wh,cal,独立标定,目标开始前已知才可用,同边界额外活动电量，按主体功率与持续秒数推导差额,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,X04-qlora,独立标定
+机理辅助,M1含尾,tail_duration,s,cal,独立标定,目标开始前已知才可用,独立各活动墙钟并集，不重复累加重叠,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,X04-qlora,独立标定
+机理辅助,M1含尾,tail_phase_energy,Wh,cal,独立标定,目标开始前已知才可用,同边界额外活动电量，按主体功率与持续秒数推导差额,results/scale/strict.csv,缺时长只做完整包含时的总量条件估计，缺电量则不修正,X04-qlora,独立标定
+C0,历史互查,task,类别,user,计划,研究时按已知配置条件化,训练业务,results/donors.csv,不做同档互查,,
+C0,历史互查,hardware,型号,user,计划,研究时按已知配置条件化,计划 GPU 型号,results/donors.csv,不做同档互查,,
+C0,历史互查,active_cards,卡,user,计划,研究时按已知配置条件化,计划参与卡数,results/donors.csv,不做同档互查,,
+C0,历史互查,meter,类别,user,计划,研究时按已知配置条件化,本题为每节点均摊四卡,results/donors.csv,不做同档互查,,
+C0,历史互查,target_start,本地时标,conditional,计划,前推时才需,前推筛选与日历时间定位,results/donors.csv,留一或相对时间描述,,
+C0,历史互查,planned_duration,s,conditional,计划,完整电量或尾段才需,独立截断点,results/donors.csv,留一或相对时间描述,,
+C0,历史互查,donor_end,本地时标,lookup,其他实测,前推筛选,参考作业记录的终点,results/donors.csv,未证可得，降为按记录结束上限,,
+C0,历史互查,available_at,时刻,lookup,其他实测,前推筛选,参考资料真实可读取的时点,results/donors.csv,未证可得，降为按记录结束上限,,
+C0,历史互查,full_W,W/卡,cal,其他作业参考,先于目标才可作计划依据,积分与有效掩码,results/jobs.csv,无同层历史则留空,,
+C0,评分与诊断,实际端点,见原表,excluded,事后量,目标观测之后,不得参与参数生成,results/scale/windows.csv,无实际支持不评分,,
+C0,评分与诊断,实测功率,见原表,excluded,事后量,目标观测之后,不得参与参数生成,results/scale/windows.csv,无实际支持不评分,,
+C0,评分与诊断,缺测掩码,见原表,excluded,事后量,目标观测之后,不得参与参数生成,results/scale/windows.csv,无实际支持不评分,,
+C0,评分与诊断,实测谷位,见原表,excluded,事后量,目标观测之后,不得参与参数生成,results/scale/windows.csv,无实际支持不评分,,
+C0,评分与诊断,节律标签,见原表,excluded,事后量,目标观测之后,不得参与参数生成,results/scale/windows.csv,无实际支持不评分,,
+C1,历史互查,task,类别,user,计划,研究时按已知配置条件化,训练业务,results/donors.csv,不做同档互查,,
+C1,历史互查,hardware,型号,user,计划,研究时按已知配置条件化,计划 GPU 型号,results/donors.csv,不做同档互查,,
+C1,历史互查,active_cards,卡,user,计划,研究时按已知配置条件化,计划参与卡数,results/donors.csv,不做同档互查,,
+C1,历史互查,meter,类别,user,计划,研究时按已知配置条件化,本题为每节点均摊四卡,results/donors.csv,不做同档互查,,
+C1,历史互查,target_start,本地时标,conditional,计划,前推时才需,前推筛选与日历时间定位,results/donors.csv,留一或相对时间描述,,
+C1,历史互查,planned_duration,s,conditional,计划,完整电量或尾段才需,独立截断点,results/donors.csv,留一或相对时间描述,,
+C1,历史互查,donor_end,本地时标,lookup,其他实测,前推筛选,参考作业记录的终点,results/donors.csv,未证可得，降为按记录结束上限,,
+C1,历史互查,available_at,时刻,lookup,其他实测,前推筛选,参考资料真实可读取的时点,results/donors.csv,未证可得，降为按记录结束上限,,
+C1,历史互查,headless_W,W/卡,cal,其他作业参考,先于目标才可作计划依据,积分与有效掩码、合格首谷及其时长与电量,results/jobs.csv,无同层历史则留空,,
+C1,评分与诊断,实际端点,见原表,excluded,事后量,目标观测之后,不得参与参数生成,results/scale/windows.csv,无实际支持不评分,,
+C1,评分与诊断,实测功率,见原表,excluded,事后量,目标观测之后,不得参与参数生成,results/scale/windows.csv,无实际支持不评分,,
+C1,评分与诊断,缺测掩码,见原表,excluded,事后量,目标观测之后,不得参与参数生成,results/scale/windows.csv,无实际支持不评分,,
+C1,评分与诊断,实测谷位,见原表,excluded,事后量,目标观测之后,不得参与参数生成,results/scale/windows.csv,无实际支持不评分,,
+C1,评分与诊断,节律标签,见原表,excluded,事后量,目标观测之后,不得参与参数生成,results/scale/windows.csv,无实际支持不评分,,
+C2,历史互查,task,类别,user,计划,研究时按已知配置条件化,训练业务,results/donors.csv,不做同档互查,,
+C2,历史互查,hardware,型号,user,计划,研究时按已知配置条件化,计划 GPU 型号,results/donors.csv,不做同档互查,,
+C2,历史互查,active_cards,卡,user,计划,研究时按已知配置条件化,计划参与卡数,results/donors.csv,不做同档互查,,
+C2,历史互查,meter,类别,user,计划,研究时按已知配置条件化,本题为每节点均摊四卡,results/donors.csv,不做同档互查,,
+C2,历史互查,target_start,本地时标,conditional,计划,前推时才需,前推筛选与日历时间定位,results/donors.csv,留一或相对时间描述,,
+C2,历史互查,planned_duration,s,conditional,计划,完整电量或尾段才需,独立截断点,results/donors.csv,留一或相对时间描述,,
+C2,历史互查,donor_end,本地时标,lookup,其他实测,前推筛选,参考作业记录的终点,results/donors.csv,未证可得，降为按记录结束上限,,
+C2,历史互查,available_at,时刻,lookup,其他实测,前推筛选,参考资料真实可读取的时点,results/donors.csv,未证可得，降为按记录结束上限,,
+C2,历史互查,headless_W,W/卡,cal,其他作业参考,先于目标才可作计划依据,积分与有效掩码、合格首谷及其时长与电量,results/jobs.csv,无同层历史则留空,,
+C2,历史互查,d_s,s,cal,其他作业参考,先于目标才可作计划依据,每作业首300秒内合格谷有效秒的等权均值,results/scale/profile.csv,时长不明不算分钟,,
+C2,历史互查,e_Wh,Wh/节点四卡,cal,其他作业参考,先于目标才可作计划依据,先各作业算差再平均，绝非均时乘均功率,results/scale/profile.csv,电量不足不给定位,,
+C2,历史互查,drop_W,W/节点四卡,derived,独立推导,参考锁定,3600e/d，d=e=0退回C1,results/scale/profile.csv,不得按目标削顶,,
+C2,评分与诊断,实际端点,见原表,excluded,事后量,目标观测之后,不得参与参数生成,results/scale/windows.csv,无实际支持不评分,,
+C2,评分与诊断,实测功率,见原表,excluded,事后量,目标观测之后,不得参与参数生成,results/scale/windows.csv,无实际支持不评分,,
+C2,评分与诊断,缺测掩码,见原表,excluded,事后量,目标观测之后,不得参与参数生成,results/scale/windows.csv,无实际支持不评分,,
+C2,评分与诊断,实测谷位,见原表,excluded,事后量,目标观测之后,不得参与参数生成,results/scale/windows.csv,无实际支持不评分,,
+C2,评分与诊断,节律标签,见原表,excluded,事后量,目标观测之后,不得参与参数生成,results/scale/windows.csv,无实际支持不评分,,
+cross_body,历史互查,task,类别,user,计划,研究时按已知配置条件化,训练业务,results/donors.csv,不做同档互查,,
+cross_body,历史互查,hardware,型号,user,计划,研究时按已知配置条件化,计划 GPU 型号,results/donors.csv,不做同档互查,,
+cross_body,历史互查,active_cards,卡,user,计划,研究时按已知配置条件化,计划参与卡数,results/donors.csv,不做同档互查,,
+cross_body,历史互查,meter,类别,user,计划,研究时按已知配置条件化,本题为每节点均摊四卡,results/donors.csv,不做同档互查,,
+cross_body,历史互查,target_start,本地时标,conditional,计划,前推时才需,前推筛选与日历时间定位,results/donors.csv,留一或相对时间描述,,
+cross_body,历史互查,planned_duration,s,conditional,计划,完整电量或尾段才需,独立截断点,results/donors.csv,留一或相对时间描述,,
+cross_body,历史互查,donor_end,本地时标,lookup,其他实测,前推筛选,参考作业记录的终点,results/donors.csv,未证可得，降为按记录结束上限,,
+cross_body,历史互查,available_at,时刻,lookup,其他实测,前推筛选,参考资料真实可读取的时点,results/donors.csv,未证可得，降为按记录结束上限,,
+cross_body,历史互查,headless_W,W/卡,cal,其他作业参考,先于目标才可作计划依据,积分与有效掩码、合格首谷及其时长与电量,results/jobs.csv,无同层历史则留空,,
+cross_body,评分与诊断,实际端点,见原表,excluded,事后量,目标观测之后,不得参与参数生成,results/scale/windows.csv,无实际支持不评分,,
+cross_body,评分与诊断,实测功率,见原表,excluded,事后量,目标观测之后,不得参与参数生成,results/scale/windows.csv,无实际支持不评分,,
+cross_body,评分与诊断,缺测掩码,见原表,excluded,事后量,目标观测之后,不得参与参数生成,results/scale/windows.csv,无实际支持不评分,,
+cross_body,评分与诊断,实测谷位,见原表,excluded,事后量,目标观测之后,不得参与参数生成,results/scale/windows.csv,无实际支持不评分,,
+cross_body,评分与诊断,节律标签,见原表,excluded,事后量,目标观测之后,不得参与参数生成,results/scale/windows.csv,无实际支持不评分,,

@@ -1,0 +1,17 @@
+﻿claim_id,prior_P,revision_R,old_claim,old_value,new_value,disposition,reason,evidence,row_key,implication,figure_id,level
+C01,P00,R00,公开输入核对,三版42项,四版63项均匹配，本地59同版3文档差异1公开专用程序,扩充,加入原Step3并在独立副本核对,audit/preflight_local.json,stage=step3,区分公开复核与授权重建,CROSS_LoRA,已验证事实
+C02,P01,R05,参考程序可提示活动,配置示例不是实际部署,验证回调工具默认1而参考入口传10,细化,按批次余数记录时行数不等于批数,results/stage/search.csv,main.py,核实际入口和日志降采样,stage_scale,已验证事实
+C03,P02,R01,公开秒表可看局部,4次1秒和1次半秒,168份实测或压缩导出逐一目视，秒表相对线性积分最大差22.84 W,澄清,原区间均值和裁切线段算法不同,audit/seconds.csv,N10742933,不从展示线反推瞬时峰值,EXTRA_S01,已验证事实
+C04,P02,R02,短谷按局部损失描述,S01共10829个局部短谷,17个符合孤立初筛，11个有可靠参照，全窗至多0.0130%,限定,60秒连续邻域与双侧平台检查,results/omit/neighborhood.csv,half_s=60 classification=isolated,仅在对应容差内可忽略孤立位置,omission,阶段性判断
+C05,P02,R02,幅度及损失不能直接决定是否省略,未逐箱做此替换,扩散邻近短谷可核20次，全程差中位4.02%,补算,时间不压缩，按有效交叠积分,results/omit/summary.csv,SD cluster all_valid 900 median,至少保留阶段均值,omission,已验证事实
+C06,P03,R04,最长局部链可以描述局部节律,主规则8份有链,25次扩散中短谷密集段20次，约13秒链19次，其中稳定18次,分开分母,链需连续未截断，段允许内部缺测,results/stage/jobs.csv,N10743003,禁止外推到全程,stage_scale,已验证事实
+C07,P03,R02,用段内节律描述阶段,未量化整片取均值的最坏代价,扩散20次短谷段刻钟最差66.41 W，分钟最差1506.33 W,限定,段内夹长低平台,results/omit/affected.csv,N10742937 short60 60 11700,优先定位长低平台,omission_case,阶段性判断
+C08,P04,R05,同次活动配对受阻,P04-3和P04-4,含零段均值5、5、2.4、1.2、0.5。两来源仍无同次时标,维持阻塞,有段子集选择和参考批量矛盾,results/stage/scale.csv,short60 cards=4/8/16/32/64,不能确认评估或保存触发,stage_scale,未解决问题
+C09,P05,R03,配置约束不能直接给出活动量,全局批随档位改变,LoRA和扩散8至64卡观测跨度及电量方向不同,补算,逐作业先积分再等权,results/scale/summary.csv,scope=full metric=group_kWh,工作量未控，不报效率排名,scale03,已验证事实
+C10,P05,R04,主体水平受配置和工作方式影响,业务和规模混杂,16卡扩散去两端576.44和465.56 W每卡，分别4次和1次,补充反例,相同档位存在宽窄谷差异,results/scale/rhythm_context.csv,16卡 SD,标签只用于诊断,stage_contrast,阶段性判断
+C11,P06,R06,M1用首尾等效矩形,按墙钟放置有38/46次正差，最大1.71043 Wh,累计有效秒放置后全程残差小于2.1e-12 Wh,校正,矩形原已用有效秒却再次扣缺口,results/ab/m1.csv,N10743001 A,只改变事后诊断,ab01,已验证事实
+C12,P06,R06,B前半顺推可核后半,M1后段常值，M4共63可用,M4末段延续35、退回主体28、实际外推0,收窄,逐箱追分支,results/branches.csv,protocol=B method=M4,未验证外周期和首刻钟,ab01,已验证事实
+C13,P06,R06,主方波可降低部分MAE,N10742981的B刻钟147.73降至125.20 W,幅差273.86 W仅保留0.542 W,补充否证,箱长近整倍周期且阶段切换,results/ab/mechanism.csv,N10742981 scale_s=900,不能据此重构峰谷,ab02,已验证事实
+C14,P07,R07,严格同配事前可算性不足,原两路线共同0/168,补M1后维持0/168，宽松前推LoRA和扩散各11次,补输入审计,实际读取时间未知,results/scale/strict.csv,goal=M1头部,宽松结果不得替代严格口径,scale07,未解决问题
+C15,P07,R07,建议主体和首段等效量,历史同次结论,前推刻钟C1至C2，LoRA 201.79至36.49 W，扩散158.38至192.55 W,按业务分流,只用已结束记录的条件回放,results/scale/comparison.csv,prior common 900 C1 C2,扩散不统一套用首段,scale07,阶段性判断
+C16,P08,R08,原可执行部分通过,8通过1受阻,本次8通过1受阻，H02 H03另列,不改变原验收,增加目视与计量及输入隔离检查,audit/acceptance.csv,R05及R08,等待负责人审查,CROSS_SD,已验证事实
