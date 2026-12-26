@@ -1,0 +1,8 @@
+﻿name,change,clock,actual,expected
+timezone,"{""timezone"": ""+09:00""}",calendar,reject_clock,reject_clock
+equal_utc,"{""clock_origin"": ""2026-12-31T16:05:00+00:00"", ""timezone"": ""+00:00""}",calendar,ok,ok
+legacy_relative,"{""clock_origin"": """", ""plan_id"": """", ""timezone"": """"}",relative,ok,ok
+legacy_calendar,"{""clock_origin"": """", ""plan_id"": """", ""timezone"": """"}",calendar,missing_clock_or_plan,missing_clock_or_plan
+implicit_relative,"{""clock_origin"": """", ""plan_id"": """", ""timezone"": """"}",,explicit_clock_required,explicit_clock_required
+wrong_plan_relative,"{""plan_id"": ""elsewhere""}",relative,reject_plan,reject_plan
+wrong_age_origin,"{""clock_origin"": ""2027-01-01T00:06:00+08:00""}",relative,reject_clock,reject_clock

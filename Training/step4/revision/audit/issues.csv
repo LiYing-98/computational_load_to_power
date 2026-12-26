@@ -1,0 +1,11 @@
+﻿issue_id,task,previous_id,type,affected_claim,checked,missing,reason,workaround,minimum_next,evidence,status
+V01,R01,I08,计量,整池极值与全年电量,98套日程与种子、7组合成,非执行及四卡LoRA参数,历史未覆盖,保留未知卡时,分状态实测和四卡LoRA同机标定,results/r01/annual.csv,LIMIT
+V02,R02,P04-3,归因,扩散活动名称与同步,981和982谷、阶段时序,同次应用事件,功率形态不足以归因,仅作分段情景,逐次更新、评估生成时间与校时,results/r02/local.csv,LIMIT
+V03,R04,P04-4,归因,实际保存触发,保存间隔筛选退出,保存、阻塞与写盘时刻,名义间隔和实际时钟有别,分别登记填报与事件,已知异值对照与同次应用日志,results/r04_save.csv,LIMIT
+V04,R03,I07,采样,短谷及因果,源记录间隔、精度、同窗,原频率和进度,仅两份达短谷门槛,同导出域内比较,同进度、等工作量、同精度重复与原频率,results/r03_pairs.csv,LIMIT
+V05,R02,I06,时间,真实滚动预测,先结束与留一对照,归档可读时刻和时区,先结束不保证可读,仅作上限,独立批次及入库时间,results/r02_jobs.csv,LIMIT
+V06,R05,H02,边界,整机与设施,GPU组功率,整机输入,本轮未授权跨域,仅报GPU,同步全机输入和拓扑,reports/r05.md,OUT_OF_SCOPE
+V07,R05,H03,边界,CPU与Residual,原计量边界,同步同机通道,不混算,保留未知,全封装和同窗总表,reports/r05.md,OUT_OF_SCOPE
+V08,R05,I06,路线B,完工时间与能效,外给计划,同次工作量与达标,研究范围外,日程外给,同任务工作量与吞吐,reports/main.md,OUT_OF_SCOPE
+V09,R05,I10,极值,秒级峰值,20个未约束越界,独立容量边界,等能波形不约束峰值,只作压力情景,同步和实测上限,results/r05_amplitude.csv,LIMIT
+V10,R04,I06,支持,强配置外推,完整名命中、互指、回退,严格同配重复,同三元组仅一份,原序回退，披露覆盖,各域相同完整型和配置多次测量,results/r04_edges.csv,LIMIT

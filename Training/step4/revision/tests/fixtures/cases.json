@@ -1,0 +1,87 @@
+{
+  "G01": {
+    "input": {
+      "scope": "known_components",
+      "step_s": 60,
+      "two_groups_W": [[0,0],[100,100],[null,null],[600,300],[500,300],[null,null],[50,null],[80,null]]
+    },
+    "expected": {
+      "known_W": [0,200,null,900,800,null,50,80],
+      "total_W": [0,200,null,900,800,null,null,null],
+      "known_bins": 6, "known_adjacent_pairs": 3,
+      "known_min_W": 0, "known_max_W": 900, "known_ramp_W": 200,
+      "known_kWh": "203/6000", "total_kWh": null, "total_peak_W": null
+    }
+  },
+  "G02": {
+    "input": {
+      "scope": "known_components",
+      "step_s": 60,
+      "two_groups_W": [[100,100],[null,null],[800,200]]
+    },
+    "expected": {
+      "known_W": [200,null,1000], "total_W": [200,null,1000],
+      "known_bins": 2, "known_adjacent_pairs": 0,
+      "known_min_W": 200, "known_max_W": 1000, "known_ramp_W": null,
+      "known_kWh": "1/50", "total_kWh": null, "total_peak_W": null
+    }
+  },
+  "G03": {
+    "input": {"scope": "known_components", "step_s": 60, "two_groups_W": [[null,null],[null,null]]},
+    "expected": {
+      "known_W": [null,null], "total_W": [null,null],
+      "known_bins": 0, "known_adjacent_pairs": 0,
+      "known_min_W": null, "known_max_W": null, "known_ramp_W": null,
+      "known_kWh": null, "total_kWh": null, "total_peak_W": null
+    }
+  },
+  "C01": {
+    "input": {
+      "clock_origin": "2027-01-01T00:05:00+08:00", "duration_s": 7500,
+      "group_intervals_s_W": [[0,600,300],[600,3300,600],[3300,6900,900],[6900,7500,1200]],
+      "observed_minus_predicted_W": 60
+    },
+    "expected": {
+      "calendar_q_edges_s": [0,600,1500,2400,3300,4200,5100,6000,6900,7500],
+      "calendar_q_W": [300,600,600,600,900,900,900,900,1200],
+      "calendar_h_edges_s": [0,3300,6900,7500],
+      "calendar_h_W": ["6000/11",900,1200],
+      "scored_calendar_q": 7, "scored_calendar_h": 1,
+      "calendar_q_MAE_W": 60, "calendar_h_MAE_W": 60,
+      "relative_first_q_W": 400, "planned_kWh": "8/5"
+    }
+  },
+  "C02": {
+    "input": {
+      "clock_origin": "2027-01-01T00:00:00+08:00", "duration_s": 3600,
+      "prediction_W": 600, "observation_W": 500, "observed_gap_s": [0,3]
+    },
+    "expected": {
+      "at95": {"minute_count":60, "quarter_count":4, "hour_count":1, "quarter_valid_s":3597, "quarter_MAE_W":100},
+      "at99": {"minute_count":59, "quarter_count":3, "hour_count":0, "quarter_valid_s":2700, "quarter_MAE_W":100}
+    }
+  },
+  "A01": {
+    "input": {
+      "clock_origin": "2027-01-31T23:59:00+08:00", "duration_s": 960,
+      "cards": 4, "base_W_card": 500, "start_s": 180, "loss_Wh_card": 20,
+      "cut_s": 60, "second_origin": "2027-02-01T00:00:00+08:00", "age_s": 60
+    },
+    "expected": {
+      "direct": {"mean_W":"5360/3","energy_kWh":"67/150"},
+      "resumed": {"mean_W":"5360/3","energy_kWh":"67/150"},
+      "independent": {"mean_W":"5360/3","energy_kWh":"67/150"}
+    }
+  },
+  "I01": {
+    "input": {
+      "metadata": {"plan_id":"p","group_key":"g1","domain":"group","clock_origin":"2027-01-01T00:00:00+08:00"},
+      "duration_s":900, "prediction_W":1200, "observation_W":1100,
+      "observed_overrides":{"control":{},"other_plan":{"plan_id":"q"},"other_origin":{"clock_origin":"2027-01-01T00:15:00+08:00"},"other_group":{"group_key":"g2"},"other_domain":{"domain":"node4_mean"}}
+    },
+    "expected": {
+      "control":{"quarter_count":1,"quarter_MAE_W":100},
+      "other_plan":"reject_plan","other_origin":"reject_clock","other_group":"reject_group","other_domain":"reject_domain"
+    }
+  }
+}

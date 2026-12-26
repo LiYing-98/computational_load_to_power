@@ -1,0 +1,53 @@
+﻿check_id,task,scope,protocol,keys,baseline_value,revised_value,independent_value,units,tolerance,difference,result,explanation,evidence
+R03_001,R03,pairs,without_power,exact_keys,,0,0,pairs,0,0,PASS,Step3 逐字段交叉匹配,results/r03/manifest.csv
+R03_002,R03,pairs,remove_first_0,n_scored,,38.0,38,pairs,0,0.0,PASS,Step3 分钟重新聚合，逐对同窗先作差,results/r03/pair_summary.csv
+R03_003,R03,pairs,remove_first_0,positive,,34.0,34,pairs,0,0.0,PASS,Step3 分钟重新聚合，逐对同窗先作差,results/r03/pair_summary.csv
+R03_004,R03,pairs,remove_first_0,n_windows,,251.0,251,windows,0,0.0,PASS,Step3 分钟重新聚合，逐对同窗先作差,results/r03/pair_summary.csv
+R03_005,R03,pairs,remove_first_0,mean_W4,,139.52266607648036,139.52266607648087,W4,1e-06,5.115907697472721e-13,PASS,Step3 分钟重新聚合，逐对同窗先作差,results/r03/pair_summary.csv
+R03_006,R03,pairs,remove_first_0,median_W4,,132.56500743521428,132.5650074349238,W4,1e-06,2.9046987037872896e-10,PASS,Step3 分钟重新聚合，逐对同窗先作差,results/r03/pair_summary.csv
+R03_007,R03,pairs,remove_first_0,max_difference,,1.8501111753721489e-09,0,W4,1e-06,1.8501111753721489e-09,PASS,逐对均差最大偏差,results/r03_pairs.csv
+R03_008,R03,pairs,remove_first_1,n_scored,,34.0,34,pairs,0,0.0,PASS,Step3 分钟重新聚合，逐对同窗先作差,results/r03/pair_summary.csv
+R03_009,R03,pairs,remove_first_1,positive,,31.0,31,pairs,0,0.0,PASS,Step3 分钟重新聚合，逐对同窗先作差,results/r03/pair_summary.csv
+R03_010,R03,pairs,remove_first_1,n_windows,,213.0,213,windows,0,0.0,PASS,Step3 分钟重新聚合，逐对同窗先作差,results/r03/pair_summary.csv
+R03_011,R03,pairs,remove_first_1,mean_W4,,155.13593516290044,155.13593516287207,W4,1e-06,2.83648660115432e-11,PASS,Step3 分钟重新聚合，逐对同窗先作差,results/r03/pair_summary.csv
+R03_012,R03,pairs,remove_first_1,median_W4,,166.1125197045357,166.11251970457863,W4,1e-06,4.291678123991005e-11,PASS,Step3 分钟重新聚合，逐对同窗先作差,results/r03/pair_summary.csv
+R03_013,R03,pairs,remove_first_1,max_difference,,2.1905179892200977e-09,0,W4,1e-06,2.1905179892200977e-09,PASS,逐对均差最大偏差,results/r03_pairs.csv
+R03_014,R03,prediction,same,max_delta_valid_s,,0.0,0,s,1e-09,0.0,PASS,Step3 独立划分与分钟积分，含尾窗全可见按全时段求差,results/r03/independent.csv
+R03_015,R03,prediction,same,max_delta_card_h,,0.0,0,GPU_h,1e-09,0.0,PASS,Step3 独立划分与分钟积分，含尾窗全可见按全时段求差,results/r03/independent.csv
+R03_016,R03,prediction,same,max_delta_mae_W4,,1.8222863218397833e-09,0,W4,1e-06,1.8222863218397833e-09,PASS,Step3 独立划分与分钟积分，含尾窗全可见按全时段求差,results/r03/independent.csv
+R03_017,R03,prediction,same,max_delta_sum_abs_kWh,,4.100164652243166e-12,0,kWh,1e-09,4.100164652243166e-12,PASS,Step3 独立划分与分钟积分，含尾窗全可见按全时段求差,results/r03/independent.csv
+R03_018,R03,prediction,same,max_delta_net_abs_kWh,,4.100164652243166e-12,0,kWh,1e-09,4.100164652243166e-12,PASS,Step3 独立划分与分钟积分，含尾窗全可见按全时段求差,results/r03/independent.csv
+R03_019,R03,prediction,same,max_delta_visible_abs_kWh,,3.3545388689049105e-12,0,kWh,1e-09,3.3545388689049105e-12,PASS,Step3 独立划分与分钟积分，含尾窗全可见按全时段求差,results/r03/independent.csv
+R03_020,R03,prediction,same,max_delta_pred_W4,,4.829985300602857e-10,0,W4,1e-06,4.829985300602857e-10,PASS,Step3 独立划分与分钟积分，含尾窗全可见按全时段求差,results/r03/independent.csv
+R03_021,R03,classification,same,lora,142.7056388159171,102.04189800658288,102.04189800651466,W4,1e-06,6.822631348768482e-11,PASS,原基准粗类与修订单加方法，用 Step3 同模型排除或同档留一核对,results/r03_comparisons.csv
+R03_022,R03,classification,same,lora_gain,,40.66374080933422,40.66374080929878,W4,1e-06,3.54418716597138e-11,PASS,逐作业配对，基准减候选,results/r03_comparisons.csv
+R03_023,R03,classification,same,qlora,116.71435576801223,92.89825323440978,92.89825323434334,W4,1e-06,6.643574579356937e-11,PASS,原基准粗类与修订单加方法，用 Step3 同模型排除或同档留一核对,results/r03_comparisons.csv
+R03_024,R03,classification,same,qlora_gain,,23.81610253360243,23.816102533666744,W4,1e-06,6.431477572732547e-11,PASS,逐作业配对，基准减候选,results/r03_comparisons.csv
+R03_025,R03,classification,same,peft,128.82393082442243,97.15836045780861,97.15836045774134,W4,1e-06,6.727418622176629e-11,PASS,原基准粗类与修订单加方法，用 Step3 同模型排除或同档留一核对,results/r03_comparisons.csv
+R03_026,R03,classification,same,peft_gain,,31.665570366613835,31.66557036663167,W4,1e-06,1.7834622667578515e-11,PASS,逐作业配对，基准减候选,results/r03_comparisons.csv
+R03_027,R03,classification,same,full,132.34691943301996,132.34691943301996,132.34691943303562,W4,1e-06,1.5660361896152608e-11,PASS,原基准粗类与修订单加方法，用 Step3 同模型排除或同档留一核对,results/r03_comparisons.csv
+R03_028,R03,classification,same,full_gain,,0.0,0.0,W4,1e-06,0.0,PASS,逐作业配对，基准减候选,results/r03_comparisons.csv
+R03_029,R03,classification,same,all,129.80574732190044,106.96500804106422,106.96500804102008,W4,1e-06,4.4138914745417424e-11,PASS,原基准粗类与修订单加方法，用 Step3 同模型排除或同档留一核对,results/r03_comparisons.csv
+R03_030,R03,classification,same,all_gain,,22.840739280836207,22.84073928084907,W4,1e-06,1.2864376230936614e-11,PASS,逐作业配对，基准减候选,results/r03_comparisons.csv
+R03_031,R03,prediction,exclude_model,max_delta_valid_s,,0.0,0,s,1e-09,0.0,PASS,Step3 独立划分与分钟积分，含尾窗全可见按全时段求差,results/r03/independent.csv
+R03_032,R03,prediction,exclude_model,max_delta_card_h,,0.0,0,GPU_h,1e-09,0.0,PASS,Step3 独立划分与分钟积分，含尾窗全可见按全时段求差,results/r03/independent.csv
+R03_033,R03,prediction,exclude_model,max_delta_mae_W4,,1.7804495655582286e-09,0,W4,1e-06,1.7804495655582286e-09,PASS,Step3 独立划分与分钟积分，含尾窗全可见按全时段求差,results/r03/independent.csv
+R03_034,R03,prediction,exclude_model,max_delta_sum_abs_kWh,,4.00590671745249e-12,0,kWh,1e-09,4.00590671745249e-12,PASS,Step3 独立划分与分钟积分，含尾窗全可见按全时段求差,results/r03/independent.csv
+R03_035,R03,prediction,exclude_model,max_delta_net_abs_kWh,,4.00590671745249e-12,0,kWh,1e-09,4.00590671745249e-12,PASS,Step3 独立划分与分钟积分，含尾窗全可见按全时段求差,results/r03/independent.csv
+R03_036,R03,prediction,exclude_model,max_delta_visible_abs_kWh,,3.3545388689049105e-12,0,kWh,1e-09,3.3545388689049105e-12,PASS,Step3 独立划分与分钟积分，含尾窗全可见按全时段求差,results/r03/independent.csv
+R03_037,R03,prediction,exclude_model,max_delta_pred_W4,,4.829985300602857e-10,0,W4,1e-06,4.829985300602857e-10,PASS,Step3 独立划分与分钟积分，含尾窗全可见按全时段求差,results/r03/independent.csv
+R03_038,R03,classification,exclude_model,lora,141.97090632065996,102.04189800658288,102.04189800651466,W4,1e-06,6.822631348768482e-11,PASS,原基准粗类与修订单加方法，用 Step3 同模型排除或同档留一核对,results/r03_comparisons.csv
+R03_039,R03,classification,exclude_model,lora_gain,,39.929008314077095,39.92900831403669,W4,1e-06,4.0401459955319297e-11,PASS,逐作业配对，基准减候选,results/r03_comparisons.csv
+R03_040,R03,classification,exclude_model,qlora,116.48021325501422,92.89825323440978,92.89825323434334,W4,1e-06,6.643574579356937e-11,PASS,原基准粗类与修订单加方法，用 Step3 同模型排除或同档留一核对,results/r03_comparisons.csv
+R03_041,R03,classification,exclude_model,qlora_gain,,23.581960020604438,23.581960020668248,W4,1e-06,6.38102903849358e-11,PASS,逐作业配对，基准减候选,results/r03_comparisons.csv
+R03_042,R03,classification,exclude_model,peft,128.3565588878719,97.15836045780861,97.15836045774134,W4,1e-06,6.727418622176629e-11,PASS,原基准粗类与修订单加方法，用 Step3 同模型排除或同档留一核对,results/r03_comparisons.csv
+R03_043,R03,classification,exclude_model,peft_gain,,31.19819843006329,31.198198430078545,W4,1e-06,1.525535253676935e-11,PASS,逐作业配对，基准减候选,results/r03_comparisons.csv
+R03_044,R03,classification,exclude_model,full,132.34691943301996,132.34691943301996,132.34691943303562,W4,1e-06,1.5660361896152608e-11,PASS,原基准粗类与修订单加方法，用 Step3 同模型排除或同档留一核对,results/r03_comparisons.csv
+R03_045,R03,classification,exclude_model,full_gain,,0.0,0.0,W4,1e-06,0.0,PASS,逐作业配对，基准减候选,results/r03_comparisons.csv
+R03_046,R03,classification,exclude_model,all,129.46862658078203,106.96500804106422,106.96500804102008,W4,1e-06,4.4138914745417424e-11,PASS,原基准粗类与修订单加方法，用 Step3 同模型排除或同档留一核对,results/r03_comparisons.csv
+R03_047,R03,classification,exclude_model,all_gain,,22.50361853971778,22.503618539728787,W4,1e-06,1.1006306976923952e-11,PASS,逐作业配对，基准减候选,results/r03_comparisons.csv
+R03_048,R03,isolation,all,masked_output,,0,0,mismatches,0,0,PASS,逐折核对摘要，遮蔽和篡改分别测试,audit/r03_isolation.csv
+R03_049,R03,D03,toy,"keep=2,4",,1,1,boolean,0,0,PASS,先求共同窗再删首，共同条件按原位置取交集,tests/r03.py
+R03_050,R03,fallback,toy,empty_method,,1,1,boolean,0,0,PASS,方法无同值，按粗类回退,tests/r03.py
+R03_051,R03,fallback,toy,empty_pool,,1,1,boolean,0,0,PASS,无历史不静默估零,tests/r03.py
+R03_052,R03,reference,same,max_step4_score_delta,0,1.6824230897327652e-09,0,W4,1e-06,1.6824230897327652e-09,PASS,五个 F 分支 610 条对照原主窗评分,results/r03/scores.csv
