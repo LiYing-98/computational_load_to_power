@@ -1,0 +1,14 @@
+﻿issue_id,task,inherited_id,scope,status,checked,available,missing,impact,alternative,minimum_next,evidence
+I01,T08,P04-3,S01 扩散阶段归因,BLOCKED,原版及修订同批检索和原始谷对,功率节律、参考代码、25次记录,同次应用行为和对时,无法核实评估、生成、通信与同步,两态及阶段参数仅作统计表达,981及982逐次成功更新、累计样本、评估生成起止、设备校时,../step3/revision/results/stage/search.csv
+I02,T08,P04-4,X04 保存归因,BLOCKED,083、014和上冲对照及目录字段,导出及名义保存规则,写盘阻塞与实际更新起止,无法证明保存触发,同标签对照和相位敏感性,保存事件、阻塞区间、原频率逐卡功率与时钟,results/shape/x04_B.csv
+I03,T07,H02,整机输入,OUT_OF_SCOPE,原机组及集群计量约定,GPU组资源,全部实装卡与全路交流测量,不能还原整机,GPU已知项小计,同机全卡与各输入回路同窗,../step3/revision/audit/issues.csv
+I04,T07,H03,CPU 与 Residual,OUT_OF_SCOPE,前期边界和掩码,RAPL 可用性掩码,完整 CPU 封装、同机总表和归属,无法分解其余部分,预留每机一次接口,H02及拓扑和各封装功率,../step3/revision/audit/issues.csv
+I05,T01,I06,固定训练量和时间,OUT_OF_SCOPE,计时、应用与名义字段,跨度与有效秒,有效工作量、吞吐和真实边界,不可估算完工和固定量加速,运行计划外给,同次令牌或样本、达标、独立吞吐和分配释放记录,../step3/revision/results/jobs.csv
+I06,T04,I07,时间前推与同配,LIMIT,先结束窗口、同源身份及历史严格规则,S01可核结束上限22次同业务，X04内部留出,归档可读时间、真实时区、严格共同0/168,无真正滚动部署和外部盲测结论,按同档同型号逐项匹配并披露回退,归档可读时点、全配置与后续独立批次,results/fit/historical_prior.csv
+I07,T06,,原分辨率,LIMIT,251份导出和S01有效通道,X04主层122，短谷判据仅2份有间隔支持,原采集点及传感器刷新,短时误差无法全面验证,原导出段与主分钟刻钟分开,补齐逐卡原时间戳与刷新,results/jobs.csv
+I08,T07,,千卡计划,LIMIT,16卡组、4卡余量、未使用卡,可追踪已知卡时电量,4卡LoRA与未运行的状态功率,全池总量及峰值缺项,仅报已知合计与896整组情景,补测4卡LoRA、空闲、驻留或关机以及换批,results/pool.csv
+I09,T05,,年度外推,LIMIT,全年日历、参数和续算,可生成条件曲线,跨季节同计划实测,无长期误差或情景概率,多种接续和同步备选,跨月状态、错峰与独立功率记录,reports/planning.md
+I10,T06,,模板能量归一,LIMIT,块内相位及历史峰谷,逐块等能、约束对照,物理瞬时边界,不能用未约束展开估容量,另算振幅收缩,实测功率上限、同步单元与高频通道,results/transfer/amplitude.csv
+I11,T06,,数值回归,RESOLVED,恒值阈值舍入与误差统计,恒值精确回填及全样本断言,无,旧调试占比弃用,仅配对差计胜负，重新验算,无,audit/check_cross.csv
+I12,T04,,整档划分索引,RESOLVED,整档键按源、卡型、卡数绑定,25次跨档均可核验，计数短段20次,无,早期空池结果弃用,加非空断言与按卡重新计算,无,audit/check_cross.csv
+I13,T05,,种子覆盖,RESOLVED,外部覆盖种子时的续算状态,事件、状态摘要按实际种子登记,无,早期默认摘要已纠正,同种子重测,无,src/plan_generate.py

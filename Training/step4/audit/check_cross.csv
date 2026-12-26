@@ -1,0 +1,57 @@
+﻿check_id,task,case_id,scope,metric,unit,expected,actual,abs_diff,tolerance,method,evidence,status,note
+CV000,T02,lock,independent,changed,files,0,0,0,0,锁定记录与文件重新比对,audit/lock.json,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV001,T02,observation_lock,independent,changed,files,0,0,0,0,锁定记录与文件重新比对,audit/observation_lock.json,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV002,T02,index,independent,views,views,686,686,0,0,逐行计数,results/observations.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV003,T02,index,independent,jobs_with_views,jobs,168,168,0,0,全程与前中后索引,results/observations.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV004,T08,local70,independent,identity_symmetric_difference,pairs,0,0,0,0,从原版逐谷端点和有效块重建,results/mechanism/adjacent.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV005,T08,local70,independent,n,pairs,9577,9577,0,0,从原版逐谷端点和有效块重建,results/mechanism/adjacent.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV006,T08,local70,independent,band,pairs,9458,9458,0,0,从原版逐谷端点和有效块重建,results/mechanism/adjacent.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV007,T08,local70,independent,card64,pairs,16,16,0,0,从原版逐谷端点和有效块重建,results/mechanism/adjacent.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV008,T08,local70,independent,review_n,pairs,9577,9577,0,0,从原版逐谷端点和有效块重建,results/mechanism/adjacent.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV009,T08,local70,independent,review_band,pairs,9458,9458,0,0,从原版逐谷端点和有效块重建,results/mechanism/adjacent.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV010,T08,local70,independent,episode_sizes,job_rule,0,0,0,0,从原版逐谷端点和有效块重建,results/mechanism/episodes.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV011,T08,local70,independent,held_scale,events,0,3.333298081997782e-10,3.333298081997782e-10,1e-07,从原版逐谷端点和有效块重建,results/mechanism/scale.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV012,T04,transfer,independent,history_invalid,jobs,0,0,0,0,锁表、原版全程、实际区间逐项积分,results/transfer/sealed.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV013,T04,transfer,independent,plan24_closure,kWh,0,8.518625804754265e-10,8.518625804754265e-10,1e-07,锁表、原版全程、实际区间逐项积分,results/transfer/sealed.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV014,T04,transfer,independent,constant_occupancy,pp,0,0.0,0.0,1e-08,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV015,T04,transfer,independent,N10742981_blocks_quarter_MAE,W,468.0127245642723,468.012724563,1.272269400942605e-09,2e-05,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV016,T04,transfer,independent,N10742981_blocks_card_h,card h,31.899431217777778,31.8994312178,2.2222224060897133e-11,1e-06,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV017,T04,transfer,independent,N10742981_matched_quarter_MAE,W,447.1324457718951,447.132445772,1.0487610779819079e-10,2e-05,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV018,T04,transfer,independent,N10742981_matched_card_h,card h,31.899431217777778,31.8994312178,2.2222224060897133e-11,1e-06,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV019,T04,transfer,independent,N10742981_phase0_quarter_MAE,W,468.088548119738,468.088548128,8.262020401161863e-09,2e-05,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV020,T04,transfer,independent,N10742981_phase0_card_h,card h,31.899431217777778,31.8994312178,2.2222224060897133e-11,1e-06,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV021,T04,transfer,independent,N10742982_blocks_quarter_MAE,W,47.867316915560096,47.867316915,5.600924168902566e-10,2e-05,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV022,T04,transfer,independent,N10742982_blocks_card_h,card h,23.929691657777777,23.9296916578,2.2222224060897133e-11,1e-06,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV023,T04,transfer,independent,N10742982_matched_quarter_MAE,W,81.14266973766183,81.1426697378,1.3817214039590908e-10,2e-05,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV024,T04,transfer,independent,N10742982_matched_card_h,card h,23.929691657777777,23.9296916578,2.2222224060897133e-11,1e-06,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV025,T04,transfer,independent,N10742982_phase0_quarter_MAE,W,47.90742419264592,47.9074241984,5.754081655595655e-09,2e-05,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV026,T04,transfer,independent,N10742982_phase0_card_h,card h,23.929691657777777,23.9296916578,2.2222224060897133e-11,1e-06,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV027,T04,transfer,independent,N10742937_blocks_quarter_MAE,W,8.081066633341486,8.08106663325,9.14859299427917e-11,2e-05,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV028,T04,transfer,independent,N10742937_blocks_card_h,card h,26.980419927777778,26.9804199278,2.2222224060897133e-11,1e-06,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV029,T04,transfer,independent,N10742937_matched_quarter_MAE,W,65.29660808544276,65.2966080852,2.4274982024508063e-10,2e-05,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV030,T04,transfer,independent,N10742937_matched_card_h,card h,26.980419927777778,26.9804199278,2.2222224060897133e-11,1e-06,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV031,T04,transfer,independent,N10742937_phase0_quarter_MAE,W,8.12504194993001,8.12504194498,4.950010179527453e-09,2e-05,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV032,T04,transfer,independent,N10742937_phase0_card_h,card h,26.980419927777778,26.9804199278,2.2222224060897133e-11,1e-06,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV033,T04,transfer,independent,X04_083_blocks_quarter_MAE,W,23.52830142298098,23.528301423,1.901767632261908e-11,2e-05,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV034,T04,transfer,independent,X04_083_blocks_card_h,card h,7.0,7.0,0.0,1e-06,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV035,T04,transfer,independent,X04_083_matched_quarter_MAE,W,23.52830142298098,23.528301423,1.901767632261908e-11,2e-05,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV036,T04,transfer,independent,X04_083_matched_card_h,card h,7.0,7.0,0.0,1e-06,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV037,T04,transfer,independent,X04_083_phase0_quarter_MAE,W,23.52830142298098,23.528301423,1.901767632261908e-11,2e-05,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV038,T04,transfer,independent,X04_083_phase0_card_h,card h,7.0,7.0,0.0,1e-06,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV039,T04,transfer,independent,X04_014_blocks_quarter_MAE,W,40.99967153924765,40.9996715393,5.235278877080418e-11,2e-05,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV040,T04,transfer,independent,X04_014_blocks_card_h,card h,7.0,7.0,0.0,1e-06,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV041,T04,transfer,independent,X04_014_matched_quarter_MAE,W,40.902739833914325,40.9027398342,2.856737069123483e-10,2e-05,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV042,T04,transfer,independent,X04_014_matched_card_h,card h,7.0,7.0,0.0,1e-06,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV043,T04,transfer,independent,X04_014_phase0_quarter_MAE,W,40.99967153924765,40.9996715393,5.235278877080418e-11,2e-05,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV044,T04,transfer,independent,X04_014_phase0_card_h,card h,7.0,7.0,0.0,1e-06,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV045,T04,prior_transfer,independent,history_invalid,jobs,0,0,0,0,锁表、原版全程、实际区间逐项积分,results/prior_transfer/sealed.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV046,T04,prior_transfer,independent,plan24_closure,kWh,0,4.791971264239692e-10,4.791971264239692e-10,1e-07,锁表、原版全程、实际区间逐项积分,results/prior_transfer/sealed.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV047,T04,prior_transfer,independent,constant_occupancy,pp,0,0.0,0.0,1e-08,锁表、原版全程、实际区间逐项积分,results/prior_transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV048,T04,prior_transfer,independent,N10742995_blocks_quarter_MAE,W,377.5338665489544,377.533866548,9.544010026729666e-10,2e-05,锁表、原版全程、实际区间逐项积分,results/prior_transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV049,T04,prior_transfer,independent,N10742995_blocks_card_h,card h,23.863162195555557,23.8631621956,4.4444448121794267e-11,1e-06,锁表、原版全程、实际区间逐项积分,results/prior_transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV050,T04,prior_transfer,independent,N10742995_matched_quarter_MAE,W,376.5827557244465,376.58275572,4.446462753548985e-09,2e-05,锁表、原版全程、实际区间逐项积分,results/prior_transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV051,T04,prior_transfer,independent,N10742995_matched_card_h,card h,23.863162195555557,23.8631621956,4.4444448121794267e-11,1e-06,锁表、原版全程、实际区间逐项积分,results/prior_transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV052,T04,prior_transfer,independent,N10742995_phase0_quarter_MAE,W,377.6366191103173,377.636619109,1.3173462320992257e-09,2e-05,锁表、原版全程、实际区间逐项积分,results/prior_transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV053,T04,prior_transfer,independent,N10742995_phase0_card_h,card h,23.863162195555557,23.8631621956,4.4444448121794267e-11,1e-06,锁表、原版全程、实际区间逐项积分,results/prior_transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV054,T06,transfer,independent,bounded_excess,W,0,0,0,1e-05,约束变体与历史实测端点核对,results/transfer/amplitude.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV055,T06,prior_transfer,independent,bounded_excess,W,0,0,0,1e-05,约束变体与历史实测端点核对,results/prior_transfer/amplitude.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度

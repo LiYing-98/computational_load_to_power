@@ -1,0 +1,406 @@
+﻿check_id,task,case_id,scope,metric,unit,expected,actual,abs_diff,tolerance,method,evidence,status,note
+CV000,T02,lock,independent,changed,files,0,0,0,0,锁定记录与文件重新比对,audit/lock.json,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV001,T02,observation_lock,independent,changed,files,0,0,0,0,锁定记录与文件重新比对,audit/observation_lock.json,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV002,T02,index,independent,views,views,686,686,0,0,逐行计数,results/observations.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV003,T02,index,independent,jobs_with_views,jobs,168,168,0,0,全程与前中后索引,results/observations.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV004,T08,local70,independent,identity_symmetric_difference,pairs,0,0,0,0,从原版逐谷端点和有效块重建,results/mechanism/adjacent.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV005,T08,local70,independent,n,pairs,9577,9577,0,0,从原版逐谷端点和有效块重建,results/mechanism/adjacent.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV006,T08,local70,independent,band,pairs,9458,9458,0,0,从原版逐谷端点和有效块重建,results/mechanism/adjacent.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV007,T08,local70,independent,card64,pairs,16,16,0,0,从原版逐谷端点和有效块重建,results/mechanism/adjacent.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV008,T08,local70,independent,review_n,pairs,9577,9577,0,0,从原版逐谷端点和有效块重建,results/mechanism/adjacent.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV009,T08,local70,independent,review_band,pairs,9458,9458,0,0,从原版逐谷端点和有效块重建,results/mechanism/adjacent.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV010,T08,local70,independent,episode_sizes,job_rule,0,0,0,0,从原版逐谷端点和有效块重建,results/mechanism/episodes.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV011,T08,local70,independent,held_scale,events,0,3.333298081997782e-10,3.333298081997782e-10,1e-07,从原版逐谷端点和有效块重建,results/mechanism/scale.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV012,T04,transfer,independent,history_invalid,jobs,0,0,0,0,锁表、原版全程、实际区间逐项积分,results/transfer/sealed.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV013,T04,transfer,independent,plan24_closure,kWh,0,8.518625804754265e-10,8.518625804754265e-10,1e-07,锁表、原版全程、实际区间逐项积分,results/transfer/sealed.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV014,T04,transfer,independent,constant_occupancy,pp,0,0.0,0.0,1e-08,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV015,T04,transfer,independent,N10742981_blocks_quarter_MAE,W,468.0127245642723,468.012724563,1.272269400942605e-09,2e-05,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV016,T04,transfer,independent,N10742981_blocks_card_h,card h,31.899431217777778,31.8994312178,2.2222224060897133e-11,1e-06,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV017,T04,transfer,independent,N10742981_matched_quarter_MAE,W,447.1324457718951,447.132445772,1.0487610779819079e-10,2e-05,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV018,T04,transfer,independent,N10742981_matched_card_h,card h,31.899431217777778,31.8994312178,2.2222224060897133e-11,1e-06,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV019,T04,transfer,independent,N10742981_phase0_quarter_MAE,W,468.088548119738,468.088548128,8.262020401161863e-09,2e-05,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV020,T04,transfer,independent,N10742981_phase0_card_h,card h,31.899431217777778,31.8994312178,2.2222224060897133e-11,1e-06,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV021,T04,transfer,independent,N10742982_blocks_quarter_MAE,W,47.867316915560096,47.867316915,5.600924168902566e-10,2e-05,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV022,T04,transfer,independent,N10742982_blocks_card_h,card h,23.929691657777777,23.9296916578,2.2222224060897133e-11,1e-06,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV023,T04,transfer,independent,N10742982_matched_quarter_MAE,W,81.14266973766183,81.1426697378,1.3817214039590908e-10,2e-05,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV024,T04,transfer,independent,N10742982_matched_card_h,card h,23.929691657777777,23.9296916578,2.2222224060897133e-11,1e-06,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV025,T04,transfer,independent,N10742982_phase0_quarter_MAE,W,47.90742419264592,47.9074241984,5.754081655595655e-09,2e-05,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV026,T04,transfer,independent,N10742982_phase0_card_h,card h,23.929691657777777,23.9296916578,2.2222224060897133e-11,1e-06,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV027,T04,transfer,independent,N10742937_blocks_quarter_MAE,W,8.081066633341486,8.08106663325,9.14859299427917e-11,2e-05,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV028,T04,transfer,independent,N10742937_blocks_card_h,card h,26.980419927777778,26.9804199278,2.2222224060897133e-11,1e-06,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV029,T04,transfer,independent,N10742937_matched_quarter_MAE,W,65.29660808544276,65.2966080852,2.4274982024508063e-10,2e-05,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV030,T04,transfer,independent,N10742937_matched_card_h,card h,26.980419927777778,26.9804199278,2.2222224060897133e-11,1e-06,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV031,T04,transfer,independent,N10742937_phase0_quarter_MAE,W,8.12504194993001,8.12504194498,4.950010179527453e-09,2e-05,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV032,T04,transfer,independent,N10742937_phase0_card_h,card h,26.980419927777778,26.9804199278,2.2222224060897133e-11,1e-06,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV033,T04,transfer,independent,X04_083_blocks_quarter_MAE,W,23.52830142298098,23.528301423,1.901767632261908e-11,2e-05,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV034,T04,transfer,independent,X04_083_blocks_card_h,card h,7.0,7.0,0.0,1e-06,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV035,T04,transfer,independent,X04_083_matched_quarter_MAE,W,23.52830142298098,23.528301423,1.901767632261908e-11,2e-05,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV036,T04,transfer,independent,X04_083_matched_card_h,card h,7.0,7.0,0.0,1e-06,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV037,T04,transfer,independent,X04_083_phase0_quarter_MAE,W,23.52830142298098,23.528301423,1.901767632261908e-11,2e-05,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV038,T04,transfer,independent,X04_083_phase0_card_h,card h,7.0,7.0,0.0,1e-06,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV039,T04,transfer,independent,X04_014_blocks_quarter_MAE,W,40.99967153924765,40.9996715393,5.235278877080418e-11,2e-05,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV040,T04,transfer,independent,X04_014_blocks_card_h,card h,7.0,7.0,0.0,1e-06,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV041,T04,transfer,independent,X04_014_matched_quarter_MAE,W,40.902739833914325,40.9027398342,2.856737069123483e-10,2e-05,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV042,T04,transfer,independent,X04_014_matched_card_h,card h,7.0,7.0,0.0,1e-06,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV043,T04,transfer,independent,X04_014_phase0_quarter_MAE,W,40.99967153924765,40.9996715393,5.235278877080418e-11,2e-05,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV044,T04,transfer,independent,X04_014_phase0_card_h,card h,7.0,7.0,0.0,1e-06,锁表、原版全程、实际区间逐项积分,results/transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV045,T04,prior_transfer,independent,history_invalid,jobs,0,0,0,0,锁表、原版全程、实际区间逐项积分,results/prior_transfer/sealed.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV046,T04,prior_transfer,independent,plan24_closure,kWh,0,4.791971264239692e-10,4.791971264239692e-10,1e-07,锁表、原版全程、实际区间逐项积分,results/prior_transfer/sealed.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV047,T04,prior_transfer,independent,constant_occupancy,pp,0,0.0,0.0,1e-08,锁表、原版全程、实际区间逐项积分,results/prior_transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV048,T04,prior_transfer,independent,N10742995_blocks_quarter_MAE,W,377.5338665489544,377.533866548,9.544010026729666e-10,2e-05,锁表、原版全程、实际区间逐项积分,results/prior_transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV049,T04,prior_transfer,independent,N10742995_blocks_card_h,card h,23.863162195555557,23.8631621956,4.4444448121794267e-11,1e-06,锁表、原版全程、实际区间逐项积分,results/prior_transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV050,T04,prior_transfer,independent,N10742995_matched_quarter_MAE,W,376.5827557244465,376.58275572,4.446462753548985e-09,2e-05,锁表、原版全程、实际区间逐项积分,results/prior_transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV051,T04,prior_transfer,independent,N10742995_matched_card_h,card h,23.863162195555557,23.8631621956,4.4444448121794267e-11,1e-06,锁表、原版全程、实际区间逐项积分,results/prior_transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV052,T04,prior_transfer,independent,N10742995_phase0_quarter_MAE,W,377.6366191103173,377.636619109,1.3173462320992257e-09,2e-05,锁表、原版全程、实际区间逐项积分,results/prior_transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV053,T04,prior_transfer,independent,N10742995_phase0_card_h,card h,23.863162195555557,23.8631621956,4.4444448121794267e-11,1e-06,锁表、原版全程、实际区间逐项积分,results/prior_transfer/scores.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV054,T06,transfer,independent,bounded_excess,W,0,0,0,1e-05,约束变体与历史实测端点核对,results/transfer/amplitude.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+CV055,T06,prior_transfer,independent,bounded_excess,W,0,0,0,1e-05,约束变体与历史实测端点核对,results/prior_transfer/amplitude.csv,PASS,0为精确计数，连续量容差限数值舍入与历史表精度
+FIT001,T01,identity,internal,symmetric_diff,runs,0,0,0,0,Step3 runs vs reconstructed manifest,results/jobs.csv,PASS,
+FIT002,T01,X04,internal,unique_runs,runs,251,251,0,0,count each original hash family independently,results/jobs.csv,PASS,
+FIT003,T01,X04,internal,known_precision,runs,9,9,0,0,original X04 metadata,results/fields.csv,PASS,
+FIT004,T01,strict,internal,eligible,runs,0,0,0,0,all original strict routes,results/fields.csv,PASS,原严格同配，当前为宽松条件
+FIT005,T04,group,internal,candidate_set_mismatches,fold_targets,0,0,0,0,rebuild training sets without splits or target measurements,audit/splits.csv,PASS,
+FIT006,T04,isolation,internal,identical_digest,predictions,12312,12312,0,0,deleted vs replaced vs prior future injection,audit/isolation.csv,PASS,所有层次与分项，覆盖弃算
+FIT007,T04,B0,internal,business_swap,predictions,1986,1986,0,0,identity and task removed from B0 model inputs,audit/isolation.csv,PASS,
+FIT008,T04,fit,internal,outside_training_or_link_mismatch,registries,0,0,0,0,resolve donors including aliases,results/donors.csv,PASS,
+FIT009,T04,B0_B1,internal,unexpected_donor_rule,registries,0,0,0,0,rebuild baseline and business filter,results/fit/registry.csv,PASS,
+FIT010,T04,F_R,internal,max_abs_difference,W4,0,4.329194780439138e-09,4.329194780439138e-09,1e-06,original aggregate and matrix least squares on every primary registry,results/fit/registry.csv,PASS,允许公开表小数舍入
+FIT011,T08,LoRA,internal,supported,count,11,11,0,0,original prior by independent clocks and support,results/fit/historical_prior.csv,PASS,
+FIT012,T08,LoRA,internal,windows,count,36,36,0,0,original prior by independent clocks and support,results/fit/historical_prior.csv,PASS,
+FIT013,T08,LoRA,internal,improved,count,11,11,0,0,original prior by independent clocks and support,results/fit/historical_prior.csv,PASS,
+FIT014,T08,SD,internal,supported,count,11,11,0,0,original prior by independent clocks and support,results/fit/historical_prior.csv,PASS,
+FIT015,T08,SD,internal,windows,count,82,82,0,0,original prior by independent clocks and support,results/fit/historical_prior.csv,PASS,
+FIT016,T08,SD,internal,improved,count,3,3,0,0,original prior by independent clocks and support,results/fit/historical_prior.csv,PASS,
+FIT017,T08,prior,internal,seconds,s,0,3.524291969370097e-12,3.524291969370097e-12,1e-06,reintegrate from independent Step3 windows and disjoint support,results/fit/prior_windows.csv,PASS,公开表舍入与浮点累积的绝对容差；原前推有同业务历史的22次
+FIT018,T08,prior,internal,card_hours,GPU_h,0,2.4253192047278088e-14,2.4253192047278088e-14,1e-08,reintegrate from independent Step3 windows and disjoint support,results/fit/prior_windows.csv,PASS,公开表舍入与浮点累积的绝对容差；原前推有同业务历史的22次
+FIT019,T08,prior,internal,prediction,W4,0,1.0772055247798562e-08,1.0772055247798562e-08,1e-06,reintegrate from independent Step3 windows and disjoint support,results/fit/prior_windows.csv,PASS,公开表舍入与浮点累积的绝对容差；原前推有同业务历史的22次
+FIT020,T08,prior,internal,energy,kWh_group,0,1.886135692075186e-11,1.886135692075186e-11,1e-08,reintegrate from independent Step3 windows and disjoint support,results/fit/prior_windows.csv,PASS,公开表舍入与浮点累积的绝对容差；原前推有同业务历史的22次
+FIT021,T08,prior,internal,vs_old,W4,0,4.630123839888256e-09,4.630123839888256e-09,1e-06,reintegrate from independent Step3 windows and disjoint support,results/fit/prior_windows.csv,PASS,公开表舍入与浮点累积的绝对容差；原前推有同业务历史的22次
+FIT022,T08,prior,internal,vs_new,W4,0,7.313815331144724e-09,7.313815331144724e-09,1e-06,reintegrate from independent Step3 windows and disjoint support,results/fit/prior_windows.csv,PASS,公开表舍入与浮点累积的绝对容差；原前推有同业务历史的22次
+FIT023,T08,N10742995,internal,record_span,s,2949.274994,2949.274994,0.0,1e-07,Step3 original 50 bins + support vs direct Step4 integration,results/scores.csv,PASS,prior-N10742995-B1-S/full，含尾段，32卡8节点，四卡均值及整组电量
+FIT024,T08,N10742995,internal,valid,s,2931.878114,2931.878114,0.0,1e-07,Step3 original 50 bins + support vs direct Step4 integration,results/scores.csv,PASS,prior-N10742995-B1-S/full，含尾段，32卡8节点，四卡均值及整组电量
+FIT025,T08,N10742995,internal,time,GPU_h,26.061138791111112,26.061138791111112,0.0,1e-08,Step3 original 50 bins + support vs direct Step4 integration,results/scores.csv,PASS,prior-N10742995-B1-S/full，含尾段，32卡8节点，四卡均值及整组电量
+FIT026,T08,N10742995,internal,observed_mean,W4,2175.8511345392217,2175.8511345388442,3.774403012357652e-10,1e-06,Step3 original 50 bins + support vs direct Step4 integration,results/scores.csv,PASS,prior-N10742995-B1-S/full，含尾段，32卡8节点，四卡均值及整组电量
+FIT027,T08,N10742995,internal,observed_energy,kWh_group,14.17628960150581,14.176289601503349,2.460254222569347e-12,1e-08,Step3 original 50 bins + support vs direct Step4 integration,results/scores.csv,PASS,prior-N10742995-B1-S/full，含尾段，32卡8节点，四卡均值及整组电量
+FIT028,T08,N10742995,internal,predicted_mean,W4,1735.4854414920785,1735.4854414966687,4.590219759847969e-09,1e-06,Step3 original 50 bins + support vs direct Step4 integration,results/scores.csv,PASS,prior-N10742995-B1-S/full，含尾段，32卡8节点，四卡均值及整组电量
+FIT029,T08,N10742995,internal,predicted_energy,kWh_group,11.307181740169451,11.307181740199356,2.9904967391303217e-11,1e-08,Step3 original 50 bins + support vs direct Step4 integration,results/scores.csv,PASS,prior-N10742995-B1-S/full，含尾段，32卡8节点，四卡均值及整组电量
+PLAN0001,T08,sync,synthetic,max_window_1,W,0,0.0,0.0,1e-08,原题逐秒重算后按实际窗长加权,results/plan/fixtures.csv,PASS,
+PLAN0002,T08,sync,synthetic,integral_1,kWh,0.825,0.825,0.0,1e-10,原题总电量,results/plan/fixtures.csv,PASS,
+PLAN0003,T08,sync,synthetic,max,W,4900,4900.0,0.0,1e-08,原题上峰,results/plan/fixtures.csv,PASS,
+PLAN0004,T08,sync,synthetic,min,W,1700,1700.0,0.0,1e-08,原题下谷,results/plan/fixtures.csv,PASS,
+PLAN0005,T08,sync,synthetic,active,kWh,0.8,0.8,0.0,1e-10,分状态求和,results/plan/fixtures.csv,PASS,
+PLAN0006,T08,sync,synthetic,idle,kWh,0.025,0.025,0.0,1e-10,分状态求和,results/plan/fixtures.csv,PASS,
+PLAN0007,T08,sync,synthetic,max_window_60,W,0,0.0,0.0,1e-08,原题逐秒重算后按实际窗长加权,results/plan/fixtures.csv,PASS,
+PLAN0008,T08,sync,synthetic,integral_60,kWh,0.825,0.825,0.0,1e-10,原题总电量,results/plan/fixtures.csv,PASS,
+PLAN0009,T08,sync,synthetic,max_window_900,W,0,4.547473508864641e-13,4.547473508864641e-13,1e-08,原题逐秒重算后按实际窗长加权,results/plan/fixtures.csv,PASS,
+PLAN0010,T08,sync,synthetic,integral_900,kWh,0.825,0.8250000000000001,1.1102230246251565e-16,1e-10,原题总电量,results/plan/fixtures.csv,PASS,
+PLAN0011,T08,sync,synthetic,n_900,count,1,1,0,0,保留残窗,results/plan/fixtures.csv,PASS,
+PLAN0012,T08,sync,synthetic,q1,W,3300,3300.0000000000005,4.547473508864641e-13,1e-08,原题刻钟值,results/plan/fixtures.csv,PASS,
+PLAN0013,T08,sync,synthetic,max_window_3600,W,0,4.547473508864641e-13,4.547473508864641e-13,1e-08,原题逐秒重算后按实际窗长加权,results/plan/fixtures.csv,PASS,
+PLAN0014,T08,sync,synthetic,integral_3600,kWh,0.825,0.8250000000000001,1.1102230246251565e-16,1e-10,原题总电量,results/plan/fixtures.csv,PASS,
+PLAN0015,T08,stagger,synthetic,max_window_1,W,0,4.547473508864641e-13,4.547473508864641e-13,1e-08,原题逐秒重算后按实际窗长加权,results/plan/fixtures.csv,PASS,
+PLAN0016,T08,stagger,synthetic,integral_1,kWh,0.825,0.8250000000000001,1.1102230246251565e-16,1e-10,原题总电量,results/plan/fixtures.csv,PASS,
+PLAN0017,T08,stagger,synthetic,max,W,3300,3300.0000000000005,4.547473508864641e-13,1e-08,原题上峰,results/plan/fixtures.csv,PASS,
+PLAN0018,T08,stagger,synthetic,min,W,3300,3300.0000000000005,4.547473508864641e-13,1e-08,原题下谷,results/plan/fixtures.csv,PASS,
+PLAN0019,T08,stagger,synthetic,active,kWh,0.8,0.8,0.0,1e-10,分状态求和,results/plan/fixtures.csv,PASS,
+PLAN0020,T08,stagger,synthetic,idle,kWh,0.025,0.025,0.0,1e-10,分状态求和,results/plan/fixtures.csv,PASS,
+PLAN0021,T08,stagger,synthetic,max_window_60,W,0,0.0,0.0,1e-08,原题逐秒重算后按实际窗长加权,results/plan/fixtures.csv,PASS,
+PLAN0022,T08,stagger,synthetic,integral_60,kWh,0.825,0.825,0.0,1e-10,原题总电量,results/plan/fixtures.csv,PASS,
+PLAN0023,T08,stagger,synthetic,max_window_900,W,0,4.547473508864641e-13,4.547473508864641e-13,1e-08,原题逐秒重算后按实际窗长加权,results/plan/fixtures.csv,PASS,
+PLAN0024,T08,stagger,synthetic,integral_900,kWh,0.825,0.8250000000000001,1.1102230246251565e-16,1e-10,原题总电量,results/plan/fixtures.csv,PASS,
+PLAN0025,T08,stagger,synthetic,n_900,count,1,1,0,0,保留残窗,results/plan/fixtures.csv,PASS,
+PLAN0026,T08,stagger,synthetic,q1,W,3300,3300.0000000000005,4.547473508864641e-13,1e-08,原题刻钟值,results/plan/fixtures.csv,PASS,
+PLAN0027,T08,stagger,synthetic,max_window_3600,W,0,4.547473508864641e-13,4.547473508864641e-13,1e-08,原题逐秒重算后按实际窗长加权,results/plan/fixtures.csv,PASS,
+PLAN0028,T08,stagger,synthetic,integral_3600,kWh,0.825,0.8250000000000001,1.1102230246251565e-16,1e-10,原题总电量,results/plan/fixtures.csv,PASS,
+PLAN0029,T08,cold,synthetic,max_window_1,W,0,0.0,0.0,1e-08,原题逐秒重算后按实际窗长加权,results/plan/fixtures.csv,PASS,
+PLAN0030,T08,cold,synthetic,integral_1,kWh,0.53,0.53,0.0,1e-10,原题总电量,results/plan/fixtures.csv,PASS,
+PLAN0031,T08,cold,synthetic,max,W,2000,2000.0,0.0,1e-08,原题上峰,results/plan/fixtures.csv,PASS,
+PLAN0032,T08,cold,synthetic,min,W,200,200.0,0.0,1e-08,原题下谷,results/plan/fixtures.csv,PASS,
+PLAN0033,T08,cold,synthetic,active,kWh,0.48333333333333334,0.48333333333333334,0.0,1e-10,分状态求和,results/plan/fixtures.csv,PASS,
+PLAN0034,T08,cold,synthetic,idle,kWh,0.04666666666666667,0.04666666666666667,0.0,1e-10,分状态求和,results/plan/fixtures.csv,PASS,
+PLAN0035,T08,cold,synthetic,max_window_60,W,0,0.0,0.0,1e-08,原题逐秒重算后按实际窗长加权,results/plan/fixtures.csv,PASS,
+PLAN0036,T08,cold,synthetic,integral_60,kWh,0.53,0.53,0.0,1e-10,原题总电量,results/plan/fixtures.csv,PASS,
+PLAN0037,T08,cold,synthetic,max_window_900,W,0,0.0,0.0,1e-08,原题逐秒重算后按实际窗长加权,results/plan/fixtures.csv,PASS,
+PLAN0038,T08,cold,synthetic,integral_900,kWh,0.53,0.53,0.0,1e-10,原题总电量,results/plan/fixtures.csv,PASS,
+PLAN0039,T08,cold,synthetic,n_900,count,2,2,0,0,保留残窗,results/plan/fixtures.csv,PASS,
+PLAN0040,T08,cold,synthetic,q1,W,220,220.0,0.0,1e-08,原题刻钟值,results/plan/fixtures.csv,PASS,
+PLAN0041,T08,cold,synthetic,q2,W,1900,1900.0,0.0,1e-08,原题刻钟值,results/plan/fixtures.csv,PASS,
+PLAN0042,T08,cold,synthetic,max_window_3600,W,0,0.0,0.0,1e-08,原题逐秒重算后按实际窗长加权,results/plan/fixtures.csv,PASS,
+PLAN0043,T08,cold,synthetic,integral_3600,kWh,0.53,0.53,0.0,1e-10,原题总电量,results/plan/fixtures.csv,PASS,
+PLAN0044,T08,warm,synthetic,max_window_1,W,0,0.0,0.0,1e-08,原题逐秒重算后按实际窗长加权,results/plan/fixtures.csv,PASS,
+PLAN0045,T08,warm,synthetic,integral_1,kWh,0.5425,0.5425,0.0,1e-10,原题总电量,results/plan/fixtures.csv,PASS,
+PLAN0046,T08,warm,synthetic,max,W,2000,2000.0,0.0,1e-08,原题上峰,results/plan/fixtures.csv,PASS,
+PLAN0047,T08,warm,synthetic,min,W,200,200.0,0.0,1e-08,原题下谷,results/plan/fixtures.csv,PASS,
+PLAN0048,T08,warm,synthetic,active,kWh,0.49583333333333335,0.49583333333333335,0.0,1e-10,分状态求和,results/plan/fixtures.csv,PASS,
+PLAN0049,T08,warm,synthetic,idle,kWh,0.04666666666666667,0.04666666666666667,0.0,1e-10,分状态求和,results/plan/fixtures.csv,PASS,
+PLAN0050,T08,warm,synthetic,max_window_60,W,0,0.0,0.0,1e-08,原题逐秒重算后按实际窗长加权,results/plan/fixtures.csv,PASS,
+PLAN0051,T08,warm,synthetic,integral_60,kWh,0.5425,0.5425,0.0,1e-10,原题总电量,results/plan/fixtures.csv,PASS,
+PLAN0052,T08,warm,synthetic,max_window_900,W,0,0.0,0.0,1e-08,原题逐秒重算后按实际窗长加权,results/plan/fixtures.csv,PASS,
+PLAN0053,T08,warm,synthetic,integral_900,kWh,0.5425,0.5425,0.0,1e-10,原题总电量,results/plan/fixtures.csv,PASS,
+PLAN0054,T08,warm,synthetic,n_900,count,2,2,0,0,保留残窗,results/plan/fixtures.csv,PASS,
+PLAN0055,T08,warm,synthetic,q1,W,220,220.0,0.0,1e-08,原题刻钟值,results/plan/fixtures.csv,PASS,
+PLAN0056,T08,warm,synthetic,q2,W,1950,1950.0,0.0,1e-08,原题刻钟值,results/plan/fixtures.csv,PASS,
+PLAN0057,T08,warm,synthetic,max_window_3600,W,0,0.0,0.0,1e-08,原题逐秒重算后按实际窗长加权,results/plan/fixtures.csv,PASS,
+PLAN0058,T08,warm,synthetic,integral_3600,kWh,0.5425,0.5425,0.0,1e-10,原题总电量,results/plan/fixtures.csv,PASS,
+PLAN0059,T08,tail,synthetic,max_window_1,W,0,0.0,0.0,1e-08,原题逐秒重算后按实际窗长加权,results/plan/fixtures.csv,PASS,
+PLAN0060,T08,tail,synthetic,integral_1,kWh,0.4068888888888889,0.4068888888888889,0.0,1e-10,原题总电量,results/plan/fixtures.csv,PASS,
+PLAN0061,T08,tail,synthetic,max,W,2400,2400.0,0.0,1e-08,原题上峰,results/plan/fixtures.csv,PASS,
+PLAN0062,T08,tail,synthetic,min,W,800,800.0,0.0,1e-08,原题下谷,results/plan/fixtures.csv,PASS,
+PLAN0063,T08,tail,synthetic,active,kWh,0.4068888888888889,0.4068888888888889,0.0,1e-10,分状态求和,results/plan/fixtures.csv,PASS,
+PLAN0064,T08,tail,synthetic,idle,kWh,0,0.0,0.0,1e-10,分状态求和,results/plan/fixtures.csv,PASS,
+PLAN0065,T08,tail,synthetic,max_window_60,W,0,0.0,0.0,1e-08,原题逐秒重算后按实际窗长加权,results/plan/fixtures.csv,PASS,
+PLAN0066,T08,tail,synthetic,integral_60,kWh,0.4068888888888889,0.4068888888888889,0.0,1e-10,原题总电量,results/plan/fixtures.csv,PASS,
+PLAN0067,T08,tail,synthetic,max_window_900,W,0,0.0,0.0,1e-08,原题逐秒重算后按实际窗长加权,results/plan/fixtures.csv,PASS,
+PLAN0068,T08,tail,synthetic,integral_900,kWh,0.4068888888888889,0.4068888888888889,0.0,1e-10,原题总电量,results/plan/fixtures.csv,PASS,
+PLAN0069,T08,tail,synthetic,n_900,count,2,2,0,0,保留残窗,results/plan/fixtures.csv,PASS,
+PLAN0070,T08,tail,synthetic,q1,W,1600,1600.0,0.0,1e-08,原题刻钟值,results/plan/fixtures.csv,PASS,
+PLAN0071,T08,tail,synthetic,q2,W,2254.5454545454545,2254.5454545454545,0.0,1e-08,原题刻钟值,results/plan/fixtures.csv,PASS,
+PLAN0072,T08,tail,synthetic,max_window_3600,W,0,0.0,0.0,1e-08,原题逐秒重算后按实际窗长加权,results/plan/fixtures.csv,PASS,
+PLAN0073,T08,tail,synthetic,integral_3600,kWh,0.4068888888888889,0.4068888888888889,0.0,1e-10,原题总电量,results/plan/fixtures.csv,PASS,
+PLAN0074,T08,resource24,synthetic,running,card_h,21552,21552.0,0.0,1e-08,总资源卡时按独占组拆分,results/plan/resource_only.csv,PASS,
+PLAN0075,T08,resource24,synthetic,unknown,card_h,24000,24000.0,0.0,1e-08,缺参数卡时,results/plan/resource_only.csv,PASS,
+PLAN0076,T08,resource24,synthetic,windows,count,96,96,0,0,实际生成窗数,results/plan/resource_only.csv,PASS,
+PLAN0077,T08,resource8760,synthetic,running,card_h,7866480,7866480.0,0.0,1e-08,总资源卡时按独占组拆分,results/plan/resource_only.csv,PASS,
+PLAN0078,T08,resource8760,synthetic,unknown,card_h,8760000,8760000.0,0.0,1e-08,缺参数卡时,results/plan/resource_only.csv,PASS,
+PLAN0079,T08,resource8760,synthetic,windows,count,35040,35040,0,0,实际生成窗数,results/plan/resource_only.csv,PASS,
+PLAN0080,T08,duplicate_card,synthetic,reject,code,duplicate,duplicate,0,0,原题逐字段替换,plans/plans.json,PASS,
+PLAN0081,T08,unknown_card,synthetic,reject,code,card_id,card_id,0,0,原题逐字段替换,plans/plans.json,PASS,
+PLAN0082,T08,bad_phase,synthetic,reject,code,phase,phase,0,0,原题逐字段替换,plans/plans.json,PASS,
+PLAN0083,T08,start_after_end,synthetic,reject,code,start,start,0,0,原题逐字段替换,plans/plans.json,PASS,
+PLAN0084,T08,lost_remainder,synthetic,reject,code,groups,groups,0,0,原题逐字段替换,plans/plans.json,PASS,
+PLAN0085,T08,double_count,synthetic,reject,code,balance,balance,0,0,原题逐字段替换,plans/plans.json,PASS,
+PLAN0086,T08,gap,synthetic,reject,code,coverage,coverage,0,0,原题逐字段替换,plans/plans.json,PASS,
+PLAN0087,T08,start_s,synthetic,reject,code,zero_d,zero_d,0,0,非法启动,tests/plan_check.py,PASS,
+PLAN0088,T08,loss_Wh,synthetic,reject,code,startup_negative,startup_negative,0,0,非法启动,tests/plan_check.py,PASS,
+PLAN0089,T08,overlap,synthetic,reject,code,duplicate,duplicate,0,0,时段交叠,tests/plan_check.py,PASS,
+PLAN0090,T08,no_param,synthetic,missing_total,bool,1,1,0,1e-08,缺功率留空,tests/plan_check.py,PASS,
+PLAN0091,T08,no_param,synthetic,unknown,card_h,1.0666666666666667,1.0666666666666667,0.0,1e-08,只对已知空闲功率积分,tests/plan_check.py,PASS,
+PLAN0092,T08,masked,synthetic,valid,s,900,900.0,0.0,1e-08,左闭右开，掩掉60秒,tests/plan_check.py,PASS,
+PLAN0093,T08,masked,synthetic,bias,W,0,0.0,0.0,1e-08,线性端点与常值段梯形同积分,tests/plan_check.py,PASS,
+PLAN0094,T08,masked,synthetic,eligible_900,count,0,0,0,1e-08,分钟覆盖不合格与首窗残窗剔除,tests/plan_check.py,PASS,
+PLAN0095,T08,decimal,synthetic,fractional,kWh,0.5312083333333333,0.5312083333333333,0.0,1e-10,小数秒交叠,tests/plan_check.py,PASS,
+PLAN0096,T08,joint,synthetic,startup_cycle,kWh,0.016666666666666666,0.016666666666666666,0.0,1e-10,两态叠启动，按交集扣一次,tests/plan_check.py,PASS,
+PLAN0097,T07,demo,conditional,active,kWh,9.288924684002401,9.288924683998887,3.5136338283336954e-12,1e-07,原版去首边界表独立积分，按计划扣单次亏电,results/pool.csv,PASS,
+PLAN0098,T07,demo,conditional,active,card_h,16.0,16.0,0.0,1e-08,组数和停机秒数手算,results/pool.csv,PASS,
+PLAN0099,T07,demo,conditional,unknown,card_h,0.0,0.0,0.0,1e-08,只扣换批预留时间,results/pool.csv,PASS,
+PLAN0100,T07,demo,conditional,calendar,s,3600,3600.0,0.0,1e-08,计划长度,results/pool.csv,PASS,
+PLAN0101,T07,demo,conditional,known_mean,W,9288.9246840024,9288.924683998888,3.512468538247049e-09,1e-06,交叠分项电量除计划时长,results/pool.csv,PASS,
+PLAN0102,T07,continuous,conditional,active,kWh,235.82381790017843,235.82381790011303,6.539835339935962e-11,1e-07,原版去首边界表独立积分，按计划扣单次亏电,results/pool.csv,PASS,
+PLAN0103,T07,continuous,conditional,active,card_h,384.0,384.0,0.0,1e-08,组数和停机秒数手算,results/pool.csv,PASS,
+PLAN0104,T07,continuous,conditional,unknown,card_h,0.0,0.0,0.0,1e-08,只扣换批预留时间,results/pool.csv,PASS,
+PLAN0105,T07,continuous,conditional,calendar,s,86400,86400.0,0.0,1e-08,计划长度,results/pool.csv,PASS,
+PLAN0106,T07,continuous,conditional,known_mean,W,9825.992412507434,9825.99241250471,2.724846126511693e-09,1e-06,交叠分项电量除计划时长,results/pool.csv,PASS,
+PLAN0107,T07,restart,conditional,active,kWh,233.02172540363043,233.0217254035609,6.95195012667682e-11,1e-07,原版去首边界表独立积分，按计划扣单次亏电,results/pool.csv,PASS,
+PLAN0108,T07,restart,conditional,active,card_h,384.0,384.0,0.0,1e-08,组数和停机秒数手算,results/pool.csv,PASS,
+PLAN0109,T07,restart,conditional,unknown,card_h,0.0,0.0,0.0,1e-08,只扣换批预留时间,results/pool.csv,PASS,
+PLAN0110,T07,restart,conditional,calendar,s,86400,86400.0,0.0,1e-08,计划长度,results/pool.csv,PASS,
+PLAN0111,T07,restart,conditional,known_mean,W,9709.238558484602,9709.238558481704,2.8976501198485494e-09,1e-06,交叠分项电量除计划时长,results/pool.csv,PASS,
+PLAN0112,T07,reserve,conditional,active,kWh,228.91783241058377,228.91783241051536,6.841105459898245e-11,1e-07,原版去首边界表独立积分，按计划扣单次亏电,results/pool.csv,PASS,
+PLAN0113,T07,reserve,conditional,active,card_h,377.3333333333333,377.3333333333333,0.0,1e-08,组数和停机秒数手算,results/pool.csv,PASS,
+PLAN0114,T07,reserve,conditional,unknown,card_h,6.666666666666667,6.666666666666667,0.0,1e-08,只扣换批预留时间,results/pool.csv,PASS,
+PLAN0115,T07,reserve,conditional,calendar,s,86400,86400.0,0.0,1e-08,计划长度,results/pool.csv,PASS,
+PLAN0116,T07,reserve,conditional,known_mean,W,9538.243017107658,9538.243017104805,2.852175384759903e-09,1e-06,交叠分项电量除计划时长,results/pool.csv,PASS,
+PLAN0117,T05,demo,conditional,starter,W,1730.8072355050354,1730.8072354904007,1.4634679246228188e-08,1e-06,原版边界作业等权，先按同一计量域还原,results/plan/events.csv,PASS,
+PLAN0118,T05,demo,conditional,starter,s,248.5062098,248.5062098,0.0,1e-08,首段秒数独立重估,results/plan/events.csv,PASS,
+PLAN0119,T07,B0_365d,conditional,duration,s,31536000,31536000.0,0.0,1e-08,日历秒数,results/pool.csv,PASS,
+PLAN0120,T07,B0_365d,conditional,known,kWh,4392853.868667869,4392853.868667807,6.146728992462158e-08,1e-05,独立读取scale/levels，不调用候选库,results/pool.csv,PASS,
+PLAN0121,T07,B0_365d,conditional,unknown,card_h,893520,893520.0,0.0,1e-08,总卡时减已覆盖卡时,results/pool.csv,PASS,
+PLAN0122,T07,B0_365d,conditional,missing_total,bool,1,1,0,1e-08,保留空值，禁止全池冒认,results/pool.csv,PASS,
+PLAN0123,T07,B0_365d,conditional,known_power,W,501467.3366059211,501467.3366059141,6.984919309616089e-09,1e-06,已知项等效平均,results/pool.csv,PASS,
+PLAN0124,T07,B0_365d,conditional,windows_900,count,35040,35040,0,0,完整日历窗,results/plan/B0_365d_900.csv,PASS,
+PLAN0125,T07,B0_365d,conditional,calendar_900,s,0,0.0,0.0,1e-08,首尾及无跳时,results/plan/B0_365d_900.csv,PASS,
+PLAN0126,T07,B0_365d,conditional,active_900,card_h,7866480,7866480.0,0.0,1e-08,稽核全年运行卡时,results/plan/B0_365d_900.csv,PASS,
+PLAN0127,T07,B0_365d,conditional,balance_900,count,0,0,0,0,逐窗卡时次序,results/plan/B0_365d_900.csv,PASS,
+PLAN0128,T07,B0_365d,conditional,known_900,kWh,4392853.868667869,4392853.868667869,0.0,1e-05,全年自然窗分项加总,results/plan/B0_365d_900.csv,PASS,
+PLAN0129,T07,B0_365d,conditional,windows_3600,count,8760,8760,0,0,完整日历窗,results/plan/B0_365d_3600.csv,PASS,
+PLAN0130,T07,B0_365d,conditional,calendar_3600,s,0,0.0,0.0,1e-08,首尾及无跳时,results/plan/B0_365d_3600.csv,PASS,
+PLAN0131,T07,B0_365d,conditional,active_3600,card_h,7866480,7866480.0,0.0,1e-08,稽核全年运行卡时,results/plan/B0_365d_3600.csv,PASS,
+PLAN0132,T07,B0_365d,conditional,balance_3600,count,0,0,0,0,逐窗卡时次序,results/plan/B0_365d_3600.csv,PASS,
+PLAN0133,T07,B0_365d,conditional,known_3600,kWh,4392853.868667869,4392853.868667869,0.0,1e-05,全年自然窗分项加总,results/plan/B0_365d_3600.csv,PASS,
+PLAN0134,T07,B0_365d,conditional,nesting,kWh,0,0.0,0.0,1e-07,刻钟四联复核小时,results/plan/B0_365d_3600.csv,PASS,
+PLAN0135,T07,B1_365d,conditional,duration,s,31536000,31536000.0,0.0,1e-08,日历秒数,results/pool.csv,PASS,
+PLAN0136,T07,B1_365d,conditional,known,kWh,4539770.003757071,4539770.00375712,4.936009645462036e-08,1e-05,独立读取scale/levels，不调用候选库,results/pool.csv,PASS,
+PLAN0137,T07,B1_365d,conditional,unknown,card_h,911040,911040.0,0.0,1e-08,总卡时减已覆盖卡时,results/pool.csv,PASS,
+PLAN0138,T07,B1_365d,conditional,missing_total,bool,1,1,0,1e-08,保留空值，禁止全池冒认,results/pool.csv,PASS,
+PLAN0139,T07,B1_365d,conditional,known_power,W,518238.5849037752,518238.58490378084,5.6461431086063385e-09,1e-06,已知项等效平均,results/pool.csv,PASS,
+PLAN0140,T07,B1_365d,conditional,windows_900,count,35040,35040,0,0,完整日历窗,results/plan/B1_365d_900.csv,PASS,
+PLAN0141,T07,B1_365d,conditional,calendar_900,s,0,0.0,0.0,1e-08,首尾及无跳时,results/plan/B1_365d_900.csv,PASS,
+PLAN0142,T07,B1_365d,conditional,active_900,card_h,7866480,7866480.0,0.0,1e-08,稽核全年运行卡时,results/plan/B1_365d_900.csv,PASS,
+PLAN0143,T07,B1_365d,conditional,balance_900,count,0,0,0,0,逐窗卡时次序,results/plan/B1_365d_900.csv,PASS,
+PLAN0144,T07,B1_365d,conditional,known_900,kWh,4539770.003757071,4539770.003757071,0.0,1e-05,全年自然窗分项加总,results/plan/B1_365d_900.csv,PASS,
+PLAN0145,T07,B1_365d,conditional,windows_3600,count,8760,8760,0,0,完整日历窗,results/plan/B1_365d_3600.csv,PASS,
+PLAN0146,T07,B1_365d,conditional,calendar_3600,s,0,0.0,0.0,1e-08,首尾及无跳时,results/plan/B1_365d_3600.csv,PASS,
+PLAN0147,T07,B1_365d,conditional,active_3600,card_h,7866480,7866480.0,0.0,1e-08,稽核全年运行卡时,results/plan/B1_365d_3600.csv,PASS,
+PLAN0148,T07,B1_365d,conditional,balance_3600,count,0,0,0,0,逐窗卡时次序,results/plan/B1_365d_3600.csv,PASS,
+PLAN0149,T07,B1_365d,conditional,known_3600,kWh,4539770.003757071,4539770.003757071,0.0,1e-05,全年自然窗分项加总,results/plan/B1_365d_3600.csv,PASS,
+PLAN0150,T07,B1_365d,conditional,nesting,kWh,0,0.0,0.0,1e-07,刻钟四联复核小时,results/plan/B1_365d_3600.csv,PASS,
+PLAN0151,T07,phase_67,conditional,max_error_kWh,kWh,0,6.065903335183975e-11,6.065903335183975e-11,1e-07,完整周期加余时闭式积分，独立重建高态,results/plan/analytical.csv,PASS,
+PLAN0152,T07,phase_67,conditional,max_error_peak_W,W,0,4.3655745685100555e-11,4.3655745685100555e-11,1e-05,完整周期加余时闭式积分，独立重建高态,results/plan/analytical.csv,PASS,
+PLAN0153,T07,phase_2412,conditional,length,s,3600,3600.0,0.0,1e-08,外生时域,results/plan/analytical.csv,PASS,
+PLAN0154,T07,phase_2412,conditional,hours,card_h,128,128.0,0.0,1e-08,八个16卡组,results/plan/analytical.csv,PASS,
+PLAN0155,T07,phase_2412,conditional,energy,kWh,62.37272841715632,62.37272841709582,6.049560852261493e-11,1e-07,完整周期加余时,results/plan/analytical.csv,PASS,
+PLAN0156,T07,phase_2412,conditional,mean,W,62372.728417156315,62372.72841709582,6.0492311604321e-08,1e-05,独立闭式积分,results/plan/analytical.csv,PASS,
+PLAN0157,T07,all,conditional,group_energy,kWh,0,6.146728992462158e-08,6.146728992462158e-08,1e-05,逐组直接积分与统一时钟和比较,results/plan/closure.csv,PASS,
+PLAN0158,T07,all,conditional,running,card_h,0,0.0,0.0,1e-08,逐组运行卡时与资源池比较,results/plan/closure.csv,PASS,
+PLAN0159,T07,all,conditional,windows_energy,kWh,0,6.146728992462158e-08,6.146728992462158e-08,1e-05,统一窗对事件积分,results/plan/metrics.csv,PASS,
+PLAN0160,T05,resume,conditional,snapshot,bool,1,1,0,1e-08,JSON恢复相位、计划余量和随机抽样,plans/state.json,PASS,
+PLAN0161,T05,resume,conditional,stream_power,W,0,0.0,0.0,1e-08,跨边界同支撑逐段复查,plans/resume.json,PASS,
+PLAN0162,T05,resume,conditional,stream_cards,cards,0,0.0,0.0,0,运行、空闲、未估状态复查,plans/resume.json,PASS,
+PLAN0163,T05,demo,conditional,stream_power,W,0,0.0,0.0,1e-08,跨边界同支撑逐段复查,plans/demo.json,PASS,
+PLAN0164,T05,demo,conditional,stream_cards,cards,0,0.0,0.0,0,运行、空闲、未估状态复查,plans/demo.json,PASS,
+PLAN0165,T05,regroup,conditional,stream_power,W,0,0.0,0.0,1e-08,跨边界同支撑逐段复查,plans/regroup.json,PASS,
+PLAN0166,T05,regroup,conditional,stream_cards,cards,0,0.0,0.0,0,运行、空闲、未估状态复查,plans/regroup.json,PASS,
+PLAN0167,T05,resume,conditional,reject_new_seed,code,resume_mismatch,resume_mismatch,0,0,续接不允许重新抽样,plans/state.json,PASS,
+PLAN0168,T07,B0,conditional,swap_label,bool,1,1,0,1e-08,计划业务标签替换，分组与曲线不变,plans/B0_1d.json,PASS,
+PLAN0169,T07,group_domain,conditional,energy,kWh,9.288924683998887,9.288924683998887,0.0,1e-08,整组域不再乘卡数,plans/demo.json,PASS,
+SH0001,T03,主层,168 主层记录,作业集差,份,0,0,0,0,集合异或,results/shape/support.csv,PASS,舍入和累加容差
+SH0002,T03,主层,首段亏电,历史差最大值,Wh,0,6.84963197272737e-12,6.84963197272737e-12,1e-06,修订作业表复核,results/shape/branches.csv,PASS,舍入和累加容差
+SH0003,T03,主层,首谷长度,历史差最大值,s,0,8.5265128291212e-14,8.5265128291212e-14,1e-06,修订作业表复核,results/shape/branches.csv,PASS,舍入和累加容差
+SH0004,T03,主层,主体,历史差最大值,W,0,9.27684595808387e-11,9.27684595808387e-11,1e-05,修订作业表逐项核对,results/shape/branches.csv,PASS,舍入和累加容差
+SH0005,T03,全部等能表达,1524 条,全记录净电差最大值,J,0,2.5331974029541e-07,2.5331974029541e-07,0.0001,逐分支读回,results/shape/branches.csv,PASS,舍入和累加容差
+SH0006,T03,实测两态,9390 周期,按时间边界复核最大差,J,0,1.10594555735588e-09,1.10594555735588e-09,1e-05,按低段结束切分,results/shape/cycles.csv,PASS,舍入和累加容差
+SH0007,T03,链内展开,662 段,逐周期差值求和最大值,J,0,8.38190317153931e-09,8.38190317153931e-09,0.0001,按链独立求和,results/shape/cycles.csv,PASS,舍入和累加容差
+SH0008,T06,全部分钟,逐作业含尾窗,时间键数量,窗,19302,19302,0,0,Step3 原观测表,results/shape/windows.csv,PASS,舍入和累加容差
+SH0009,T06,全部分钟,逐作业含尾窗,valid_s 最大差,s,0,4.70379291073186e-12,4.70379291073186e-12,1e-06,Step3 原观测表,results/shape/windows.csv,PASS,舍入和累加容差
+SH0010,T06,全部分钟,逐作业含尾窗,actual_W 最大差,W,0,5.00040187034756e-09,5.00040187034756e-09,1e-05,Step3 原观测表,results/shape/windows.csv,PASS,舍入和累加容差
+SH0011,T06,细到粗,900s 含残窗,最大电量差,J,0,7.79982656240463e-09,7.79982656240463e-09,0.0001,逐分钟瓦秒和对直接积分,results/shape/windows.csv,PASS,舍入和累加容差
+SH0012,T06,细到粗,900s 含残窗,最大有效秒差,s,0,5.6843418860808e-13,5.6843418860808e-13,1e-06,逐分钟秒数和,results/shape/windows.csv,PASS,舍入和累加容差
+SH0013,T06,细到粗,900s eligible,合格标签差,个,0,0,0,0,逐分钟掩码取交集,results/shape/windows.csv,PASS,舍入和累加容差
+SH0014,T06,细到粗,900s eligible99,合格标签差,个,0,0,0,0,逐分钟掩码取交集,results/shape/windows.csv,PASS,舍入和累加容差
+SH0015,T06,细到粗,3600s 含残窗,最大电量差,J,0,3.16649675369263e-08,3.16649675369263e-08,0.0001,逐分钟瓦秒和对直接积分,results/shape/windows.csv,PASS,舍入和累加容差
+SH0016,T06,细到粗,3600s 含残窗,最大有效秒差,s,0,5.00222085975111e-12,5.00222085975111e-12,1e-06,逐分钟秒数和,results/shape/windows.csv,PASS,舍入和累加容差
+SH0017,T06,细到粗,3600s eligible,合格标签差,个,0,0,0,0,逐分钟掩码取交集,results/shape/windows.csv,PASS,舍入和累加容差
+SH0018,T06,细到粗,3600s eligible99,合格标签差,个,0,0,0,0,逐分钟掩码取交集,results/shape/windows.csv,PASS,舍入和累加容差
+SH0019,T06,细到粗,0s 含残窗,最大电量差,J,0,1.49011611938477e-07,1.49011611938477e-07,0.0001,逐分钟瓦秒和对直接积分,results/shape/windows.csv,PASS,舍入和累加容差
+SH0020,T06,细到粗,0s 含残窗,最大有效秒差,s,0,1.09139364212751e-11,1.09139364212751e-11,1e-06,逐分钟秒数和,results/shape/windows.csv,PASS,舍入和累加容差
+SH0021,T08,X04前半推后半,共同支持,窗口键,个,1104,1104,0,0,对照修订历史窗口,results/shape/x04_windows.csv,PASS,舍入和累加容差
+SH0022,T08,X04前半推后半,五条记录含固定移相,功率最大差,W,0,6.69615474180318e-11,6.69615474180318e-11,1e-05,历史时间窗交叉复核,results/shape/x04_windows.csv,PASS,舍入和累加容差
+SH0023,T08,X04_083,60s M1,原共同 MAE,W,159.24,159.242201794393,0.00220179439278922,0.005,同窗逐条重算,results/shape/x04_windows.csv,PASS,历史报告保留两位小数
+SH0024,T08,X04_083,60s M2,原共同 MAE,W,139.5,139.50016864871,0.000168648710342723,0.005,同窗逐条重算,results/shape/x04_windows.csv,PASS,历史报告保留两位小数
+SH0025,T08,X04_083,900s M1,原共同 MAE,W,7.5,7.49750153392154,0.00249846607846305,0.005,同窗逐条重算,results/shape/x04_windows.csv,PASS,历史报告保留两位小数
+SH0026,T08,X04_083,900s M2,原共同 MAE,W,11.19,11.187200969896,0.00279903010403082,0.005,同窗逐条重算,results/shape/x04_windows.csv,PASS,历史报告保留两位小数
+SH0027,T08,X04可辨门槛,2Δ<5 秒,名单差,份,0,0,0,0,原检出间隔,results/shape/support.csv,PASS,舍入和累加容差
+SH0028,T08,short60,60s,整段替换最大差,W,1506.33,1506.3272512598,0.00274874019987692,0.005,直接逐窗找极值,results/shape/windows.csv,PASS,历史两位小数
+SH0029,T08,short60,900s,整段替换最大差,W,66.41,66.4065841433803,0.00341585661968224,0.005,直接逐窗找极值,results/shape/windows.csv,PASS,历史两位小数
+SH0030,T08,S01,段,支持数,个,75,75,0,0,分作业重计,results/shape/support.csv,PASS,舍入和累加容差
+SH0031,T08,S01,作业,支持数,个,20,20,0,0,分作业重计,results/shape/support.csv,PASS,舍入和累加容差
+SH0032,T08,S01,孤立短谷,支持数,个,11,11,0,0,分作业重计,results/shape/support.csv,PASS,舍入和累加容差
+SH0033,T08,N10742937,N10742937 @11700–11760,有效秒,s,59.7997099999993,59.7997099999993,2.1316282072803e-14,1e-06,逐线段裁切,results/shape/windows.csv,PASS,舍入和累加容差
+SH0034,T08,N10742937,N10742937 @11700–11760,观测均值,W,1009.29868760098,1009.29868760183,8.45147951622494e-10,1e-05,逐段梯形,results/shape/windows.csv,PASS,舍入和累加容差
+SH0035,T08,N10742937,N10742937 @11700–11760,组卡时,card h,0.0664441222222215,0.0664441222222214,2.77555756156289e-17,1e-07,节点×4逐片核算,results/shape/windows.csv,PASS,舍入和累加容差
+SH0036,T08,N10742937,N10742937 @11700–11760,组电量,kWh,0.0167654913394219,0.0167654913394359,1.40339129206524e-14,1e-08,逐段梯形,results/shape/windows.csv,PASS,舍入和累加容差
+SH0037,T08,N10742937,N10742937 @11700–11760 A,表达均值,W,2479.06336491323,2479.06336491322,1.00044417195022e-11,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0038,T08,N10742937,N10742937 @11700–11760 E,表达均值,W,2390.03783142326,2390.03783142325,1.00044417195022e-11,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0039,T08,N10742937,N10742937 @11700–11760 EC,表达均值,W,2390.03783142326,2390.03783142325,1.00044417195022e-11,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0040,T08,N10742937,N10742937 @11700–11760 F,表达均值,W,2472.2830619692,2472.28306196926,6.04813976678997e-11,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0041,T08,N10742937,N10742937 @11700–11760 G,表达均值,W,2457.85497423745,2457.85497423738,7.27595761418343e-11,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0042,T08,N10742937,N10742937 @11700–11760 H,表达均值,W,2479.06336491323,2479.06336491322,1.00044417195022e-11,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0043,T08,N10742937,N10742937 @11700–11760 L,表达均值,W,1075.41225721718,1075.41225721719,1.00044417195022e-11,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0044,T08,N10742937,N10742937 @11700–11760 P,表达均值,W,1072.18877191258,1072.18877191259,8.64019966684282e-12,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0045,T08,N10742937,N10742937 @11700–11760 PC,表达均值,W,1072.18877191258,1072.18877191253,5.13864506501704e-11,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0046,T08,N10742937,N10742937 @11700–11760 rare,表达均值,W,1009.29868760098,1009.29868760183,8.45147951622494e-10,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0047,T08,N10742937,N10742937 @11700–11760 s_E,表达均值,W,2230.67017100014,2230.67017100054,3.95175447920337e-10,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0048,T08,N10742937,N10742937 @11700–11760 s_EC,表达均值,W,2230.67017100014,2230.67017100054,3.95175447920337e-10,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0049,T08,N10742937,N10742937 @11700–11760 s_F,表达均值,W,2515.62593886119,2515.62593886163,4.37921698903665e-10,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0050,T08,N10742937,N10742937 @11700–11760 s_L,表达均值,W,1072.14272727246,1072.1427272729,4.44515535491519e-10,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0051,T08,N10742937,N10742937 @11700–11760 s_P,表达均值,W,1070.27715516922,1070.27715516963,4.07681000069715e-10,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0052,T08,N10742937,N10742937 @11700–11760 s_PC,表达均值,W,1070.27715516922,1070.27715516963,4.07681000069715e-10,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0053,T08,N10742937,N10742937 @11700–11760 s_gapL,表达均值,W,1011.08206842242,1011.08206842283,4.1154635255225e-10,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0054,T08,N10742937,N10742937 @11700–11760 s_gapP,表达均值,W,1010.80706969161,1010.80706969206,4.53155735158361e-10,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0055,T08,N10742937,N10742937 @11700–11760 s_gapPC,表达均值,W,1010.80706969161,1010.807069692,3.93129084841348e-10,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0056,T08,N10742988,N10742988 @4740–4800,有效秒,s,59.1990070000002,59.1990070000002,3.5527136788005e-14,1e-06,逐线段裁切,results/shape/windows.csv,PASS,舍入和累加容差
+SH0057,T08,N10742988,N10742988 @4740–4800,观测均值,W,1133.10659325034,1133.10659325056,2.22371454583481e-10,1e-05,逐段梯形,results/shape/windows.csv,PASS,舍入和累加容差
+SH0058,T08,N10742988,N10742988 @4740–4800,组卡时,card h,0.263106697777779,0.263106697777779,1.66533453693773e-16,1e-07,节点×4逐片核算,results/shape/windows.csv,PASS,舍入和累加容差
+SH0059,T08,N10742988,N10742988 @4740–4800,组电量,kWh,0.0745319834950812,0.0745319834950959,1.46688217128599e-14,1e-08,逐段梯形,results/shape/windows.csv,PASS,舍入和累加容差
+SH0060,T08,N10742988,N10742988 @4740–4800 A,表达均值,W,2298.3092944532,2298.3092944532,0,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0061,T08,N10742988,N10742988 @4740–4800 E,表达均值,W,2227.76174261005,2227.76174261005,3.18323145620525e-12,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0062,T08,N10742988,N10742988 @4740–4800 EC,表达均值,W,2201.16849735956,2201.16849735955,1.00044417195022e-11,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0063,T08,N10742988,N10742988 @4740–4800 F,表达均值,W,2244.16182844963,2244.16182844962,1.00044417195022e-11,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0064,T08,N10742988,N10742988 @4740–4800 G,表达均值,W,2228.5585689398,2228.55856893985,4.63842297904193e-11,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0065,T08,N10742988,N10742988 @4740–4800 H,表达均值,W,2298.3092944532,2298.3092944532,0,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0066,T08,N10742988,N10742988 @4740–4800 L,表达均值,W,2331.43826568666,2331.43826568666,0,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0067,T08,N10742988,N10742988 @4740–4800 P,表达均值,W,2267.99265436802,2267.99265436802,3.18323145620525e-12,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0068,T08,N10742988,N10742988 @4740–4800 PC,表达均值,W,2241.39940911753,2241.39940911752,1.00044417195022e-11,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0069,T08,N10742988,N10742988 @4740–4800 s_E,表达均值,W,2106.36801130814,2106.3680113084,2.62843968812376e-10,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0070,T08,N10742988,N10742988 @4740–4800 s_EC,表达均值,W,2079.77476605764,2079.77476605787,2.25554686039686e-10,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0071,T08,N10742988,N10742988 @4740–4800 s_F,表达均值,W,2240.21845172792,2240.21845172818,2.60570232057944e-10,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0072,T08,N10742988,N10742988 @4740–4800 s_L,表达均值,W,2240.21845172792,2240.21845172818,2.60570232057944e-10,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0073,T08,N10742988,N10742988 @4740–4800 s_P,表达均值,W,2106.36801130814,2106.3680113084,2.62843968812376e-10,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0074,T08,N10742988,N10742988 @4740–4800 s_PC,表达均值,W,2079.77476605764,2079.77476605787,2.25554686039686e-10,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0075,T08,N10742988,N10742988 @4740–4800 s_gapL,表达均值,W,1219.19302306013,1219.19302306038,2.54203769145533e-10,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0076,T08,N10742988,N10742988 @4740–4800 s_gapP,表达均值,W,1215.38083030943,1215.38083030969,2.60797605733387e-10,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0077,T08,N10742988,N10742988 @4740–4800 s_gapPC,表达均值,W,1188.78758505894,1188.78758505917,2.33740138355643e-10,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0078,T08,X04_083,X04_083 @3600–4500,有效秒,s,900,900,0,1e-06,逐线段裁切,results/shape/windows.csv,PASS,舍入和累加容差
+SH0079,T08,X04_083,X04_083 @3600–4500,观测均值,W,899.266601273625,899.266601273624,6.82121026329696e-13,1e-05,逐段梯形,results/shape/windows.csv,PASS,舍入和累加容差
+SH0080,T08,X04_083,X04_083 @3600–4500,组卡时,card h,1,1,0,1e-07,节点×4逐片核算,results/shape/windows.csv,PASS,舍入和累加容差
+SH0081,T08,X04_083,X04_083 @3600–4500,组电量,kWh,0.224816650318406,0.224816650318406,1.66533453693773e-16,1e-08,逐段梯形,results/shape/windows.csv,PASS,舍入和累加容差
+SH0082,T08,X04_083,X04_083 @3600–4500 A,表达均值,W,879.293517996958,879.293517996958,0,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0083,T08,X04_083,X04_083 @3600–4500 E,表达均值,W,878.558943292242,878.558943292242,1.13686837721616e-13,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0084,T08,X04_083,X04_083 @3600–4500 EC,表达均值,W,895.022838355925,895.022838355925,3.41060513164848e-13,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0085,T08,X04_083,X04_083 @3600–4500 F,表达均值,W,860.432755746215,860.432755746215,0,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0086,T08,X04_083,X04_083 @3600–4500 G,表达均值,W,877.284206873267,877.284206873266,7.95807864051312e-13,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0087,T08,X04_083,X04_083 @3600–4500 H,表达均值,W,879.293517996958,879.293517996958,0,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0088,T08,X04_083,X04_083 @3600–4500 L,表达均值,W,886.216225843088,886.216225843088,0,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0089,T08,X04_083,X04_083 @3600–4500 P,表达均值,W,878.558943292242,878.558943292242,1.13686837721616e-13,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0090,T08,X04_083,X04_083 @3600–4500 PC,表达均值,W,895.022838355925,895.022838355925,3.41060513164848e-13,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0091,T08,X04_014,X04_014 @0–900,有效秒,s,900,900,0,1e-06,逐线段裁切,results/shape/windows.csv,PASS,舍入和累加容差
+SH0092,T08,X04_014,X04_014 @0–900,观测均值,W,734.287919098148,734.287919098148,2.27373675443232e-13,1e-05,逐段梯形,results/shape/windows.csv,PASS,舍入和累加容差
+SH0093,T08,X04_014,X04_014 @0–900,组卡时,card h,1,1,0,1e-07,节点×4逐片核算,results/shape/windows.csv,PASS,舍入和累加容差
+SH0094,T08,X04_014,X04_014 @0–900,组电量,kWh,0.183571979774537,0.183571979774537,8.32667268468867e-17,1e-08,逐段梯形,results/shape/windows.csv,PASS,舍入和累加容差
+SH0095,T08,X04_014,X04_014 @0–900 A,表达均值,W,743.800021565169,743.800021565169,2.27373675443232e-13,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0096,T08,X04_014,X04_014 @0–900 E,表达均值,W,743.800021565169,743.800021565169,2.27373675443232e-13,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0097,T08,X04_014,X04_014 @0–900 EC,表达均值,W,743.800021565169,743.800021565169,2.27373675443232e-13,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0098,T08,X04_014,X04_014 @0–900 F,表达均值,W,788.115613921328,788.115613921328,0,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0099,T08,X04_014,X04_014 @0–900 G,表达均值,W,788.115613921328,788.115613921328,0,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0100,T08,X04_014,X04_014 @0–900 H,表达均值,W,794.46222899708,794.46222899708,0,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0101,T08,X04_014,X04_014 @0–900 L,表达均值,W,743.800021565169,743.800021565169,2.27373675443232e-13,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0102,T08,X04_014,X04_014 @0–900 P,表达均值,W,743.800021565169,743.800021565169,2.27373675443232e-13,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0103,T08,X04_014,X04_014 @0–900 PC,表达均值,W,743.800021565169,743.800021565169,2.27373675443232e-13,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0104,T08,N10742766,N10742766 @0–900,有效秒,s,894.593299,894.593299,0,1e-06,逐线段裁切,results/shape/windows.csv,PASS,舍入和累加容差
+SH0105,T08,N10742766,N10742766 @0–900,观测均值,W,1898.35505379297,1898.35505379299,1.59161572810262e-11,1e-05,逐段梯形,results/shape/windows.csv,PASS,舍入和累加容差
+SH0106,T08,N10742766,N10742766 @0–900,组卡时,card h,7.95194043555556,7.95194043555556,0,1e-07,节点×4逐片核算,results/shape/windows.csv,PASS,舍入和累加容差
+SH0107,T08,N10742766,N10742766 @0–900,组电量,kWh,3.7739015783244,3.77390157832443,3.15303338993544e-14,1e-08,逐段梯形,results/shape/windows.csv,PASS,舍入和累加容差
+SH0108,T08,N10742766,N10742766 @0–900 A,表达均值,W,1882.23735436616,1882.23735436616,4.77484718430787e-12,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0109,T08,N10742766,N10742766 @0–900 E,表达均值,W,1882.23735436616,1882.23735436616,4.77484718430787e-12,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0110,T08,N10742766,N10742766 @0–900 EC,表达均值,W,1882.23735436616,1882.23735436616,4.77484718430787e-12,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0111,T08,N10742766,N10742766 @0–900 F,表达均值,W,2184.04253389347,2184.04253389347,4.54747350886464e-13,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0112,T08,N10742766,N10742766 @0–900 G,表达均值,W,2184.04253389347,2184.04253389347,4.54747350886464e-13,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0113,T08,N10742766,N10742766 @0–900 H,表达均值,W,2414.73678099255,2414.73678099255,9.09494701772928e-13,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0114,T08,N10742766,N10742766 @0–900 L,表达均值,W,1882.23735436616,1882.23735436616,4.77484718430787e-12,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0115,T08,N10742766,N10742766 @0–900 P,表达均值,W,1882.23735436616,1882.23735436616,4.77484718430787e-12,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0116,T08,N10742766,N10742766 @0–900 PC,表达均值,W,1882.23735436616,1882.23735436616,4.77484718430787e-12,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0117,T08,N10742981,N10742981 @4500–5400,有效秒,s,896.595759000002,896.595759000002,3.41060513164848e-13,1e-06,逐线段裁切,results/shape/windows.csv,PASS,舍入和累加容差
+SH0118,T08,N10742981,N10742981 @4500–5400,观测均值,W,1732.92184212314,1732.92184212291,2.33740138355643e-10,1e-05,逐段梯形,results/shape/windows.csv,PASS,舍入和累加容差
+SH0119,T08,N10742981,N10742981 @4500–5400,组卡时,card h,3.98487004000001,3.98487004000001,1.77635683940025e-15,1e-07,节点×4逐片核算,results/shape/windows.csv,PASS,舍入和累加容差
+SH0120,T08,N10742981,N10742981 @4500–5400,组电量,kWh,1.72636708258453,1.7263670825843,2.32036612146658e-13,1e-08,逐段梯形,results/shape/windows.csv,PASS,舍入和累加容差
+SH0121,T08,N10742981,N10742981 @4500–5400 A,表达均值,W,1850.76607452789,1850.76607452789,0,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0122,T08,N10742981,N10742981 @4500–5400 E,表达均值,W,1863.21164527927,1863.21164527927,1.13686837721616e-12,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0123,T08,N10742981,N10742981 @4500–5400 EC,表达均值,W,1863.21164527927,1863.21164527927,1.81898940354586e-12,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0124,T08,N10742981,N10742981 @4500–5400 F,表达均值,W,1835.12522649042,1835.12522649042,2.27373675443232e-13,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0125,T08,N10742981,N10742981 @4500–5400 G,表达均值,W,1837.77344145177,1837.77344145181,3.93356458516791e-11,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0126,T08,N10742981,N10742981 @4500–5400 H,表达均值,W,1850.76607452789,1850.76607452789,0,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0127,T08,N10742981,N10742981 @4500–5400 L,表达均值,W,1682.8822673959,1682.88226739589,6.13908923696727e-12,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0128,T08,N10742981,N10742981 @4500–5400 P,表达均值,W,1697.91498772851,1697.91498772851,4.77484718430787e-12,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0129,T08,N10742981,N10742981 @4500–5400 PC,表达均值,W,1697.91498772851,1697.91498772851,4.09272615797818e-12,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0130,T08,N10742982,N10742982 @0–900,有效秒,s,897.196849,897.196849,1.13686837721616e-13,1e-06,逐线段裁切,results/shape/windows.csv,PASS,舍入和累加容差
+SH0131,T08,N10742982,N10742982 @0–900,观测均值,W,1738.10990977978,1738.10990977979,7.73070496506989e-12,1e-05,逐段梯形,results/shape/windows.csv,PASS,舍入和累加容差
+SH0132,T08,N10742982,N10742982 @0–900,组卡时,card h,3.98754155111111,3.98754155111111,4.44089209850063e-16,1e-07,节点×4逐片核算,results/shape/windows.csv,PASS,舍入和累加容差
+SH0133,T08,N10742982,N10742982 @0–900,组电量,kWh,1.73269637141122,1.73269637141122,7.54951656745106e-15,1e-08,逐段梯形,results/shape/windows.csv,PASS,舍入和累加容差
+SH0134,T08,N10742982,N10742982 @0–900 A,表达均值,W,1832.06671772294,1832.06671772294,4.32009983342141e-12,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0135,T08,N10742982,N10742982 @0–900 E,表达均值,W,1763.91700778551,1763.91700778551,1.13686837721616e-12,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0136,T08,N10742982,N10742982 @0–900 EC,表达均值,W,1763.91700778551,1763.91700778551,1.13686837721616e-12,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0137,T08,N10742982,N10742982 @0–900 F,表达均值,W,2230.29097099407,2230.29097099407,4.54747350886464e-13,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0138,T08,N10742982,N10742982 @0–900 G,表达均值,W,2229.20850903061,2229.20850903061,2.27373675443232e-12,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0139,T08,N10742982,N10742982 @0–900 H,表达均值,W,2306.00631172664,2306.00631172664,0,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0140,T08,N10742982,N10742982 @0–900 L,表达均值,W,1857.78082143515,1857.78082143514,6.59383658785373e-12,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0141,T08,N10742982,N10742982 @0–900 P,表达均值,W,1798.15254623337,1798.15254623337,3.86535248253495e-12,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0142,T08,N10742982,N10742982 @0–900 PC,表达均值,W,1798.15254623337,1798.15254623337,3.86535248253495e-12,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0143,T08,N10742982,N10742982 @0–900 s_E,表达均值,W,1738.10990977978,1738.10990977979,7.73070496506989e-12,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0144,T08,N10742982,N10742982 @0–900 s_EC,表达均值,W,1738.10990977978,1738.10990977979,7.73070496506989e-12,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0145,T08,N10742982,N10742982 @0–900 s_F,表达均值,W,1738.10990977978,1738.10990977979,7.73070496506989e-12,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0146,T08,N10742982,N10742982 @0–900 s_L,表达均值,W,1738.10990977978,1738.10990977979,7.73070496506989e-12,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0147,T08,N10742982,N10742982 @0–900 s_P,表达均值,W,1738.10990977978,1738.10990977979,7.73070496506989e-12,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0148,T08,N10742982,N10742982 @0–900 s_PC,表达均值,W,1738.10990977978,1738.10990977979,7.73070496506989e-12,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0149,T08,N10742982,N10742982 @0–900 s_gapL,表达均值,W,1738.10990977978,1738.10990977979,7.73070496506989e-12,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0150,T08,N10742982,N10742982 @0–900 s_gapP,表达均值,W,1738.10990977978,1738.10990977979,7.73070496506989e-12,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差
+SH0151,T08,N10742982,N10742982 @0–900 s_gapPC,表达均值,W,1738.10990977978,1738.10990977979,7.73070496506989e-12,1e-05,支持块逐段交叠及两态原函数,results/shape/windows.csv,PASS,舍入和累加容差

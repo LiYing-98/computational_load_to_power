@@ -1,0 +1,66 @@
+{
+  "generate": "python -B src/plan_generate.py --plan plans/demo.json --registry registry/parameters.csv --out .runtime/example_review",
+  "evaluate": "python -B src/plan_evaluate.py --intervals .runtime/example_review/intervals.csv --observed plans/synthetic_observed.csv --out .runtime/eval_review",
+  "intervals": [
+    {
+      "plan_id": "entry",
+      "scenario_id": "demo",
+      "seed": "2412",
+      "group_key": "g1",
+      "start_s": "0",
+      "end_s": "248.5062098",
+      "state": "active",
+      "stage": "startup+base",
+      "cards": "16",
+      "domain": "group",
+      "group_W": "1730.8072354904007",
+      "group_kWh": "0.11947676277392652",
+      "registry_id": "S01_LoRA_16_headless",
+      "reason": ""
+    },
+    {
+      "plan_id": "entry",
+      "scenario_id": "demo",
+      "seed": "2412",
+      "group_key": "g1",
+      "start_s": "248.5062098",
+      "end_s": "3600",
+      "state": "active",
+      "stage": "base",
+      "cards": "16",
+      "domain": "group",
+      "group_W": "9849.343183309311",
+      "group_kWh": "9.169447921224961",
+      "registry_id": "S01_LoRA_16_headless",
+      "reason": ""
+    }
+  ],
+  "hour": [
+    {
+      "start_s": "0.0",
+      "end_s": "3600.0",
+      "local_start": "2027-01-01T00:00:00+08:00",
+      "scale_s": "3600",
+      "partial": "False",
+      "installed_card_h": "16.0",
+      "allocated_card_h": "16.0",
+      "running_card_h": "16.0",
+      "unknown_card_h": "0.0",
+      "active_unknown_h": "0.0",
+      "allocated_idle_unknown_h": "0.0",
+      "other_unknown_h": "0.0",
+      "active_kWh": "9.288924683998887",
+      "allocated_idle_kWh": "0.0",
+      "other_kWh": "0.0",
+      "known_kWh": "9.288924683998887",
+      "total_kWh": "9.288924683998887",
+      "mean_W": "9288.924683998888",
+      "known_W": "9288.924683998888",
+      "running_fraction": "1.0"
+    }
+  ],
+  "exit": [
+    0,
+    0
+  ]
+}

@@ -1,0 +1,645 @@
+﻿source,field,tier,unit,role,known_at,definition,n_total,n_known,provenance,use_allowed,fallback,note,task,gpu,cards,n_values,known_fraction
+S01,gpu,B0,型号,用户填写,若事前声明,GPU 型号,46,46,Training/step3/revision/results/jobs.csv,条件可用,无同型则弃算,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,1,1.0
+S01,active_cards,B0,卡,计划,若事前声明,单组运行卡数,46,46,Training/step3/revision/results/jobs.csv,条件可用,无同型则弃算,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,5,1.0
+S01,business,B1,类,用户填写,若事前声明,扩散 / 语言全参 / 语言高效微调,46,46,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,2,1.0
+S01,method,B2,类,用户填写,若事前声明,全参、LoRA、QLoRA 或扩散,46,46,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,2,1.0
+S01,size_B,B2,十亿,查表,若事前声明,明确型号名义规模首个数值 B，E、乘积及无值留空,46,21,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,1,0.45652173913043476
+S01,model,B2,型号,用户填写,若事前声明,完整型号，相同规模并不等同,46,46,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,2,1.0
+S01,precision,B2,类型,用户填写,若事前声明,明确的训练精度，不以量化推断,46,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,0,0.0
+S01,batch,B3,样本/步,用户填写,若事前声明,名义全局批量,46,21,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,4,0.45652173913043476
+S01,microbatch,B3,样本,用户填写,若事前声明,名义微批大小,46,21,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,1,0.45652173913043476
+S01,accum,B3,微批/步,用户填写,若事前声明,名义累积次数,46,21,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,1,0.45652173913043476
+S01,seq_or_resolution,B3,令牌或像素,用户填写,若事前声明,计划序列长度或分辨率,46,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,0,0.0
+S01,dp,B3,路,用户填写,若事前声明,数据并行,46,21,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,4,0.45652173913043476
+S01,tp,B3,路,用户填写,若事前声明,张量并行,46,21,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,1,0.45652173913043476
+S01,pp,B3,路,用户填写,若事前声明,流水并行,46,21,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,1,0.45652173913043476
+S01,save_rule,B3,步,用户填写,若事前声明,名义保存间隔，未报不作关闭,46,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,0,0.0
+S01,eval_step,B3,步,用户填写,若事前声明,可绑定的计划验证间隔,46,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,0,0.0
+S01,full_W,CAL,W,历史估计,独立历史测量后，可读时点未证,独立作业全窗均值，四卡域,46,46,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,46,1.0
+S01,body_W,CAL,W,历史估计,独立历史测量后，可读时点未证,独立作业仅去首谷后，四卡域,46,46,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,46,1.0
+S01,e_Wh,CAL,Wh,历史估计,独立历史测量后，可读时点未证,独立作业首谷四卡亏电,46,46,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,46,1.0
+S01,d_s,CAL,s,历史估计,独立历史测量后，可读时点未证,独立作业首谷有效时长,46,46,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,46,1.0
+S01,start,CLOCK,原时标,假设,记录或外部给出,记录首点，非生产入场承诺,46,46,Training/step3/revision/results/jobs.csv,前推可用上界,保留未知,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,46,1.0
+S01,span_s,POST,s,仅限评价,事后,观测跨度,46,46,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,46,1.0
+S01,valid_s,POST,s,仅限评价,事后,有效秒,46,46,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,46,1.0
+S01,readable_at,CLOCK,时刻,历史估计,记录或外部给出,历史结果可读时刻,46,0,Training/step3/revision/results/jobs.csv,前推可用上界,保留未知,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,0,0.0
+S01,observed_end,POST,原时标,仅限评价,事后,观测末时刻，仅历史供体可筛前推,46,46,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,46,1.0
+S01,work_qty,A,任务量,仅限评价,未绑定,已完成训练工作量，保留接口,46,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,0,0.0
+S01,throughput,A,任务量/s,仅限评价,未绑定,实际吞吐，保留接口,46,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,0,0.0
+S01,quality_reached,A,布尔,仅限评价,未绑定,达到目标质量，保留接口,46,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,0,0.0
+X04,gpu,B0,型号,用户填写,若事前声明,GPU 型号,122,122,Training/step3/revision/results/jobs.csv,条件可用,无同型则弃算,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,3,1.0
+X04,active_cards,B0,卡,计划,若事前声明,单组运行卡数,122,122,Training/step3/revision/results/jobs.csv,条件可用,无同型则弃算,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,1,1.0
+X04,business,B1,类,用户填写,若事前声明,扩散 / 语言全参 / 语言高效微调,122,122,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,2,1.0
+X04,method,B2,类,用户填写,若事前声明,全参、LoRA、QLoRA 或扩散,122,122,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,3,1.0
+X04,size_B,B2,十亿,查表,若事前声明,明确型号名义规模首个数值 B，E、乘积及无值留空,122,111,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,28,0.9098360655737705
+X04,model,B2,型号,用户填写,若事前声明,完整型号，相同规模并不等同,122,122,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,47,1.0
+X04,precision,B2,类型,用户填写,若事前声明,明确的训练精度，不以量化推断,122,9,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,1,0.07377049180327869
+X04,batch,B3,样本/步,用户填写,若事前声明,名义全局批量,122,122,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,1,1.0
+X04,microbatch,B3,样本,用户填写,若事前声明,名义微批大小,122,122,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,2,1.0
+X04,accum,B3,微批/步,用户填写,若事前声明,名义累积次数,122,122,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,2,1.0
+X04,seq_or_resolution,B3,令牌或像素,用户填写,若事前声明,计划序列长度或分辨率,122,122,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,3,1.0
+X04,dp,B3,路,用户填写,若事前声明,数据并行,122,122,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,1,1.0
+X04,tp,B3,路,用户填写,若事前声明,张量并行,122,122,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,1,1.0
+X04,pp,B3,路,用户填写,若事前声明,流水并行,122,122,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,1,1.0
+X04,save_rule,B3,步,用户填写,若事前声明,名义保存间隔，未报不作关闭,122,106,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,2,0.8688524590163934
+X04,eval_step,B3,步,用户填写,若事前声明,可绑定的计划验证间隔,122,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,0,0.0
+X04,full_W,CAL,W,历史估计,独立历史测量后，可读时点未证,独立作业全窗均值，四卡域,122,122,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,122,1.0
+X04,body_W,CAL,W,历史估计,独立历史测量后，可读时点未证,独立作业仅去首谷后，四卡域,122,122,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,122,1.0
+X04,e_Wh,CAL,Wh,历史估计,独立历史测量后，可读时点未证,独立作业首谷四卡亏电,122,122,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,87,1.0
+X04,d_s,CAL,s,历史估计,独立历史测量后，可读时点未证,独立作业首谷有效时长,122,122,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,65,1.0
+X04,start,CLOCK,原时标,假设,记录或外部给出,记录首点，非生产入场承诺,122,0,Training/step3/revision/results/jobs.csv,前推可用上界,保留未知,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,0,0.0
+X04,span_s,POST,s,仅限评价,事后,观测跨度,122,122,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,112,1.0
+X04,valid_s,POST,s,仅限评价,事后,有效秒,122,122,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,112,1.0
+X04,readable_at,CLOCK,时刻,历史估计,记录或外部给出,历史结果可读时刻,122,0,Training/step3/revision/results/jobs.csv,前推可用上界,保留未知,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,0,0.0
+X04,observed_end,POST,原时标,仅限评价,事后,观测末时刻，仅历史供体可筛前推,122,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,0,0.0
+X04,work_qty,A,任务量,仅限评价,未绑定,已完成训练工作量，保留接口,122,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,0,0.0
+X04,throughput,A,任务量/s,仅限评价,未绑定,实际吞吐，保留接口,122,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,0,0.0
+X04,quality_reached,A,布尔,仅限评价,未绑定,达到目标质量，保留接口,122,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,*,*,*,0,0.0
+S01,gpu,B0,型号,用户填写,若事前声明,GPU 型号,21,21,Training/step3/revision/results/jobs.csv,条件可用,无同型则弃算,名义值不证明实际执行。历史出现不保证上线可用,LoRA,*,*,1,1.0
+S01,active_cards,B0,卡,计划,若事前声明,单组运行卡数,21,21,Training/step3/revision/results/jobs.csv,条件可用,无同型则弃算,名义值不证明实际执行。历史出现不保证上线可用,LoRA,*,*,4,1.0
+S01,business,B1,类,用户填写,若事前声明,扩散 / 语言全参 / 语言高效微调,21,21,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,*,*,1,1.0
+S01,method,B2,类,用户填写,若事前声明,全参、LoRA、QLoRA 或扩散,21,21,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,*,*,1,1.0
+S01,size_B,B2,十亿,查表,若事前声明,明确型号名义规模首个数值 B，E、乘积及无值留空,21,21,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,*,*,1,1.0
+S01,model,B2,型号,用户填写,若事前声明,完整型号，相同规模并不等同,21,21,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,*,*,1,1.0
+S01,precision,B2,类型,用户填写,若事前声明,明确的训练精度，不以量化推断,21,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,*,*,0,0.0
+S01,batch,B3,样本/步,用户填写,若事前声明,名义全局批量,21,21,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,*,*,4,1.0
+S01,microbatch,B3,样本,用户填写,若事前声明,名义微批大小,21,21,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,*,*,1,1.0
+S01,accum,B3,微批/步,用户填写,若事前声明,名义累积次数,21,21,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,*,*,1,1.0
+S01,seq_or_resolution,B3,令牌或像素,用户填写,若事前声明,计划序列长度或分辨率,21,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,*,*,0,0.0
+S01,dp,B3,路,用户填写,若事前声明,数据并行,21,21,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,*,*,4,1.0
+S01,tp,B3,路,用户填写,若事前声明,张量并行,21,21,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,*,*,1,1.0
+S01,pp,B3,路,用户填写,若事前声明,流水并行,21,21,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,*,*,1,1.0
+S01,save_rule,B3,步,用户填写,若事前声明,名义保存间隔，未报不作关闭,21,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,*,*,0,0.0
+S01,eval_step,B3,步,用户填写,若事前声明,可绑定的计划验证间隔,21,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,*,*,0,0.0
+S01,full_W,CAL,W,历史估计,独立历史测量后，可读时点未证,独立作业全窗均值，四卡域,21,21,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,*,*,21,1.0
+S01,body_W,CAL,W,历史估计,独立历史测量后，可读时点未证,独立作业仅去首谷后，四卡域,21,21,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,*,*,21,1.0
+S01,e_Wh,CAL,Wh,历史估计,独立历史测量后，可读时点未证,独立作业首谷四卡亏电,21,21,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,*,*,21,1.0
+S01,d_s,CAL,s,历史估计,独立历史测量后，可读时点未证,独立作业首谷有效时长,21,21,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,*,*,21,1.0
+S01,start,CLOCK,原时标,假设,记录或外部给出,记录首点，非生产入场承诺,21,21,Training/step3/revision/results/jobs.csv,前推可用上界,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,*,*,21,1.0
+S01,span_s,POST,s,仅限评价,事后,观测跨度,21,21,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,*,*,21,1.0
+S01,valid_s,POST,s,仅限评价,事后,有效秒,21,21,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,*,*,21,1.0
+S01,readable_at,CLOCK,时刻,历史估计,记录或外部给出,历史结果可读时刻,21,0,Training/step3/revision/results/jobs.csv,前推可用上界,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,*,*,0,0.0
+S01,observed_end,POST,原时标,仅限评价,事后,观测末时刻，仅历史供体可筛前推,21,21,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,*,*,21,1.0
+S01,work_qty,A,任务量,仅限评价,未绑定,已完成训练工作量，保留接口,21,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,*,*,0,0.0
+S01,throughput,A,任务量/s,仅限评价,未绑定,实际吞吐，保留接口,21,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,*,*,0,0.0
+S01,quality_reached,A,布尔,仅限评价,未绑定,达到目标质量，保留接口,21,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,*,*,0,0.0
+S01,gpu,B0,型号,用户填写,若事前声明,GPU 型号,25,25,Training/step3/revision/results/jobs.csv,条件可用,无同型则弃算,名义值不证明实际执行。历史出现不保证上线可用,SD,*,*,1,1.0
+S01,active_cards,B0,卡,计划,若事前声明,单组运行卡数,25,25,Training/step3/revision/results/jobs.csv,条件可用,无同型则弃算,名义值不证明实际执行。历史出现不保证上线可用,SD,*,*,5,1.0
+S01,business,B1,类,用户填写,若事前声明,扩散 / 语言全参 / 语言高效微调,25,25,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,*,*,1,1.0
+S01,method,B2,类,用户填写,若事前声明,全参、LoRA、QLoRA 或扩散,25,25,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,*,*,1,1.0
+S01,size_B,B2,十亿,查表,若事前声明,明确型号名义规模首个数值 B，E、乘积及无值留空,25,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,*,*,0,0.0
+S01,model,B2,型号,用户填写,若事前声明,完整型号，相同规模并不等同,25,25,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,*,*,1,1.0
+S01,precision,B2,类型,用户填写,若事前声明,明确的训练精度，不以量化推断,25,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,*,*,0,0.0
+S01,batch,B3,样本/步,用户填写,若事前声明,名义全局批量,25,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,*,*,0,0.0
+S01,microbatch,B3,样本,用户填写,若事前声明,名义微批大小,25,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,*,*,0,0.0
+S01,accum,B3,微批/步,用户填写,若事前声明,名义累积次数,25,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,*,*,0,0.0
+S01,seq_or_resolution,B3,令牌或像素,用户填写,若事前声明,计划序列长度或分辨率,25,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,*,*,0,0.0
+S01,dp,B3,路,用户填写,若事前声明,数据并行,25,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,*,*,0,0.0
+S01,tp,B3,路,用户填写,若事前声明,张量并行,25,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,*,*,0,0.0
+S01,pp,B3,路,用户填写,若事前声明,流水并行,25,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,*,*,0,0.0
+S01,save_rule,B3,步,用户填写,若事前声明,名义保存间隔，未报不作关闭,25,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,*,*,0,0.0
+S01,eval_step,B3,步,用户填写,若事前声明,可绑定的计划验证间隔,25,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,*,*,0,0.0
+S01,full_W,CAL,W,历史估计,独立历史测量后，可读时点未证,独立作业全窗均值，四卡域,25,25,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,*,*,25,1.0
+S01,body_W,CAL,W,历史估计,独立历史测量后，可读时点未证,独立作业仅去首谷后，四卡域,25,25,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,*,*,25,1.0
+S01,e_Wh,CAL,Wh,历史估计,独立历史测量后，可读时点未证,独立作业首谷四卡亏电,25,25,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,*,*,25,1.0
+S01,d_s,CAL,s,历史估计,独立历史测量后，可读时点未证,独立作业首谷有效时长,25,25,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,*,*,25,1.0
+S01,start,CLOCK,原时标,假设,记录或外部给出,记录首点，非生产入场承诺,25,25,Training/step3/revision/results/jobs.csv,前推可用上界,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,*,*,25,1.0
+S01,span_s,POST,s,仅限评价,事后,观测跨度,25,25,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,*,*,25,1.0
+S01,valid_s,POST,s,仅限评价,事后,有效秒,25,25,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,*,*,25,1.0
+S01,readable_at,CLOCK,时刻,历史估计,记录或外部给出,历史结果可读时刻,25,0,Training/step3/revision/results/jobs.csv,前推可用上界,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,*,*,0,0.0
+S01,observed_end,POST,原时标,仅限评价,事后,观测末时刻，仅历史供体可筛前推,25,25,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,*,*,25,1.0
+S01,work_qty,A,任务量,仅限评价,未绑定,已完成训练工作量，保留接口,25,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,*,*,0,0.0
+S01,throughput,A,任务量/s,仅限评价,未绑定,实际吞吐，保留接口,25,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,*,*,0,0.0
+S01,quality_reached,A,布尔,仅限评价,未绑定,达到目标质量，保留接口,25,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,*,*,0,0.0
+X04,gpu,B0,型号,用户填写,若事前声明,GPU 型号,34,34,Training/step3/revision/results/jobs.csv,条件可用,无同型则弃算,名义值不证明实际执行。历史出现不保证上线可用,full,*,*,2,1.0
+X04,active_cards,B0,卡,计划,若事前声明,单组运行卡数,34,34,Training/step3/revision/results/jobs.csv,条件可用,无同型则弃算,名义值不证明实际执行。历史出现不保证上线可用,full,*,*,1,1.0
+X04,business,B1,类,用户填写,若事前声明,扩散 / 语言全参 / 语言高效微调,34,34,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,full,*,*,1,1.0
+X04,method,B2,类,用户填写,若事前声明,全参、LoRA、QLoRA 或扩散,34,34,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,full,*,*,1,1.0
+X04,size_B,B2,十亿,查表,若事前声明,明确型号名义规模首个数值 B，E、乘积及无值留空,34,31,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,full,*,*,21,0.9117647058823529
+X04,model,B2,型号,用户填写,若事前声明,完整型号，相同规模并不等同,34,34,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,full,*,*,34,1.0
+X04,precision,B2,类型,用户填写,若事前声明,明确的训练精度，不以量化推断,34,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,full,*,*,0,0.0
+X04,batch,B3,样本/步,用户填写,若事前声明,名义全局批量,34,34,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,full,*,*,1,1.0
+X04,microbatch,B3,样本,用户填写,若事前声明,名义微批大小,34,34,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,full,*,*,2,1.0
+X04,accum,B3,微批/步,用户填写,若事前声明,名义累积次数,34,34,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,full,*,*,2,1.0
+X04,seq_or_resolution,B3,令牌或像素,用户填写,若事前声明,计划序列长度或分辨率,34,34,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,full,*,*,2,1.0
+X04,dp,B3,路,用户填写,若事前声明,数据并行,34,34,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,full,*,*,1,1.0
+X04,tp,B3,路,用户填写,若事前声明,张量并行,34,34,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,full,*,*,1,1.0
+X04,pp,B3,路,用户填写,若事前声明,流水并行,34,34,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,full,*,*,1,1.0
+X04,save_rule,B3,步,用户填写,若事前声明,名义保存间隔，未报不作关闭,34,30,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,full,*,*,2,0.8823529411764706
+X04,eval_step,B3,步,用户填写,若事前声明,可绑定的计划验证间隔,34,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,full,*,*,0,0.0
+X04,full_W,CAL,W,历史估计,独立历史测量后，可读时点未证,独立作业全窗均值，四卡域,34,34,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,full,*,*,34,1.0
+X04,body_W,CAL,W,历史估计,独立历史测量后，可读时点未证,独立作业仅去首谷后，四卡域,34,34,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,full,*,*,34,1.0
+X04,e_Wh,CAL,Wh,历史估计,独立历史测量后，可读时点未证,独立作业首谷四卡亏电,34,34,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,full,*,*,15,1.0
+X04,d_s,CAL,s,历史估计,独立历史测量后，可读时点未证,独立作业首谷有效时长,34,34,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,full,*,*,15,1.0
+X04,start,CLOCK,原时标,假设,记录或外部给出,记录首点，非生产入场承诺,34,0,Training/step3/revision/results/jobs.csv,前推可用上界,保留未知,名义值不证明实际执行。历史出现不保证上线可用,full,*,*,0,0.0
+X04,span_s,POST,s,仅限评价,事后,观测跨度,34,34,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,full,*,*,34,1.0
+X04,valid_s,POST,s,仅限评价,事后,有效秒,34,34,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,full,*,*,34,1.0
+X04,readable_at,CLOCK,时刻,历史估计,记录或外部给出,历史结果可读时刻,34,0,Training/step3/revision/results/jobs.csv,前推可用上界,保留未知,名义值不证明实际执行。历史出现不保证上线可用,full,*,*,0,0.0
+X04,observed_end,POST,原时标,仅限评价,事后,观测末时刻，仅历史供体可筛前推,34,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,full,*,*,0,0.0
+X04,work_qty,A,任务量,仅限评价,未绑定,已完成训练工作量，保留接口,34,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,full,*,*,0,0.0
+X04,throughput,A,任务量/s,仅限评价,未绑定,实际吞吐，保留接口,34,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,full,*,*,0,0.0
+X04,quality_reached,A,布尔,仅限评价,未绑定,达到目标质量，保留接口,34,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,full,*,*,0,0.0
+X04,gpu,B0,型号,用户填写,若事前声明,GPU 型号,47,47,Training/step3/revision/results/jobs.csv,条件可用,无同型则弃算,名义值不证明实际执行。历史出现不保证上线可用,qlora,*,*,2,1.0
+X04,active_cards,B0,卡,计划,若事前声明,单组运行卡数,47,47,Training/step3/revision/results/jobs.csv,条件可用,无同型则弃算,名义值不证明实际执行。历史出现不保证上线可用,qlora,*,*,1,1.0
+X04,business,B1,类,用户填写,若事前声明,扩散 / 语言全参 / 语言高效微调,47,47,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,qlora,*,*,1,1.0
+X04,method,B2,类,用户填写,若事前声明,全参、LoRA、QLoRA 或扩散,47,47,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,qlora,*,*,1,1.0
+X04,size_B,B2,十亿,查表,若事前声明,明确型号名义规模首个数值 B，E、乘积及无值留空,47,43,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,qlora,*,*,28,0.9148936170212766
+X04,model,B2,型号,用户填写,若事前声明,完整型号，相同规模并不等同,47,47,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,qlora,*,*,47,1.0
+X04,precision,B2,类型,用户填写,若事前声明,明确的训练精度，不以量化推断,47,7,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,qlora,*,*,1,0.14893617021276595
+X04,batch,B3,样本/步,用户填写,若事前声明,名义全局批量,47,47,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,qlora,*,*,1,1.0
+X04,microbatch,B3,样本,用户填写,若事前声明,名义微批大小,47,47,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,qlora,*,*,2,1.0
+X04,accum,B3,微批/步,用户填写,若事前声明,名义累积次数,47,47,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,qlora,*,*,2,1.0
+X04,seq_or_resolution,B3,令牌或像素,用户填写,若事前声明,计划序列长度或分辨率,47,47,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,qlora,*,*,2,1.0
+X04,dp,B3,路,用户填写,若事前声明,数据并行,47,47,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,qlora,*,*,1,1.0
+X04,tp,B3,路,用户填写,若事前声明,张量并行,47,47,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,qlora,*,*,1,1.0
+X04,pp,B3,路,用户填写,若事前声明,流水并行,47,47,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,qlora,*,*,1,1.0
+X04,save_rule,B3,步,用户填写,若事前声明,名义保存间隔，未报不作关闭,47,39,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,qlora,*,*,2,0.8297872340425532
+X04,eval_step,B3,步,用户填写,若事前声明,可绑定的计划验证间隔,47,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,qlora,*,*,0,0.0
+X04,full_W,CAL,W,历史估计,独立历史测量后，可读时点未证,独立作业全窗均值，四卡域,47,47,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,qlora,*,*,47,1.0
+X04,body_W,CAL,W,历史估计,独立历史测量后，可读时点未证,独立作业仅去首谷后，四卡域,47,47,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,qlora,*,*,47,1.0
+X04,e_Wh,CAL,Wh,历史估计,独立历史测量后，可读时点未证,独立作业首谷四卡亏电,47,47,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,qlora,*,*,44,1.0
+X04,d_s,CAL,s,历史估计,独立历史测量后，可读时点未证,独立作业首谷有效时长,47,47,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,qlora,*,*,36,1.0
+X04,start,CLOCK,原时标,假设,记录或外部给出,记录首点，非生产入场承诺,47,0,Training/step3/revision/results/jobs.csv,前推可用上界,保留未知,名义值不证明实际执行。历史出现不保证上线可用,qlora,*,*,0,0.0
+X04,span_s,POST,s,仅限评价,事后,观测跨度,47,47,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,qlora,*,*,46,1.0
+X04,valid_s,POST,s,仅限评价,事后,有效秒,47,47,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,qlora,*,*,46,1.0
+X04,readable_at,CLOCK,时刻,历史估计,记录或外部给出,历史结果可读时刻,47,0,Training/step3/revision/results/jobs.csv,前推可用上界,保留未知,名义值不证明实际执行。历史出现不保证上线可用,qlora,*,*,0,0.0
+X04,observed_end,POST,原时标,仅限评价,事后,观测末时刻，仅历史供体可筛前推,47,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,qlora,*,*,0,0.0
+X04,work_qty,A,任务量,仅限评价,未绑定,已完成训练工作量，保留接口,47,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,qlora,*,*,0,0.0
+X04,throughput,A,任务量/s,仅限评价,未绑定,实际吞吐，保留接口,47,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,qlora,*,*,0,0.0
+X04,quality_reached,A,布尔,仅限评价,未绑定,达到目标质量，保留接口,47,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,qlora,*,*,0,0.0
+X04,gpu,B0,型号,用户填写,若事前声明,GPU 型号,41,41,Training/step3/revision/results/jobs.csv,条件可用,无同型则弃算,名义值不证明实际执行。历史出现不保证上线可用,lora,*,*,3,1.0
+X04,active_cards,B0,卡,计划,若事前声明,单组运行卡数,41,41,Training/step3/revision/results/jobs.csv,条件可用,无同型则弃算,名义值不证明实际执行。历史出现不保证上线可用,lora,*,*,1,1.0
+X04,business,B1,类,用户填写,若事前声明,扩散 / 语言全参 / 语言高效微调,41,41,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,*,*,1,1.0
+X04,method,B2,类,用户填写,若事前声明,全参、LoRA、QLoRA 或扩散,41,41,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,*,*,1,1.0
+X04,size_B,B2,十亿,查表,若事前声明,明确型号名义规模首个数值 B，E、乘积及无值留空,41,37,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,*,*,25,0.9024390243902439
+X04,model,B2,型号,用户填写,若事前声明,完整型号，相同规模并不等同,41,41,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,*,*,41,1.0
+X04,precision,B2,类型,用户填写,若事前声明,明确的训练精度，不以量化推断,41,2,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,*,*,1,0.04878048780487805
+X04,batch,B3,样本/步,用户填写,若事前声明,名义全局批量,41,41,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,*,*,1,1.0
+X04,microbatch,B3,样本,用户填写,若事前声明,名义微批大小,41,41,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,*,*,2,1.0
+X04,accum,B3,微批/步,用户填写,若事前声明,名义累积次数,41,41,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,*,*,2,1.0
+X04,seq_or_resolution,B3,令牌或像素,用户填写,若事前声明,计划序列长度或分辨率,41,41,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,*,*,2,1.0
+X04,dp,B3,路,用户填写,若事前声明,数据并行,41,41,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,*,*,1,1.0
+X04,tp,B3,路,用户填写,若事前声明,张量并行,41,41,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,*,*,1,1.0
+X04,pp,B3,路,用户填写,若事前声明,流水并行,41,41,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,*,*,1,1.0
+X04,save_rule,B3,步,用户填写,若事前声明,名义保存间隔，未报不作关闭,41,37,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,*,*,2,0.9024390243902439
+X04,eval_step,B3,步,用户填写,若事前声明,可绑定的计划验证间隔,41,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,*,*,0,0.0
+X04,full_W,CAL,W,历史估计,独立历史测量后，可读时点未证,独立作业全窗均值，四卡域,41,41,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,lora,*,*,41,1.0
+X04,body_W,CAL,W,历史估计,独立历史测量后，可读时点未证,独立作业仅去首谷后，四卡域,41,41,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,lora,*,*,41,1.0
+X04,e_Wh,CAL,Wh,历史估计,独立历史测量后，可读时点未证,独立作业首谷四卡亏电,41,41,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,lora,*,*,30,1.0
+X04,d_s,CAL,s,历史估计,独立历史测量后，可读时点未证,独立作业首谷有效时长,41,41,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,lora,*,*,25,1.0
+X04,start,CLOCK,原时标,假设,记录或外部给出,记录首点，非生产入场承诺,41,0,Training/step3/revision/results/jobs.csv,前推可用上界,保留未知,名义值不证明实际执行。历史出现不保证上线可用,lora,*,*,0,0.0
+X04,span_s,POST,s,仅限评价,事后,观测跨度,41,41,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,lora,*,*,40,1.0
+X04,valid_s,POST,s,仅限评价,事后,有效秒,41,41,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,lora,*,*,40,1.0
+X04,readable_at,CLOCK,时刻,历史估计,记录或外部给出,历史结果可读时刻,41,0,Training/step3/revision/results/jobs.csv,前推可用上界,保留未知,名义值不证明实际执行。历史出现不保证上线可用,lora,*,*,0,0.0
+X04,observed_end,POST,原时标,仅限评价,事后,观测末时刻，仅历史供体可筛前推,41,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,lora,*,*,0,0.0
+X04,work_qty,A,任务量,仅限评价,未绑定,已完成训练工作量，保留接口,41,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,lora,*,*,0,0.0
+X04,throughput,A,任务量/s,仅限评价,未绑定,实际吞吐，保留接口,41,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,lora,*,*,0,0.0
+X04,quality_reached,A,布尔,仅限评价,未绑定,达到目标质量，保留接口,41,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,lora,*,*,0,0.0
+S01,gpu,B0,型号,用户填写,若事前声明,GPU 型号,6,6,Training/step3/revision/results/jobs.csv,条件可用,无同型则弃算,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,32,1,1.0
+S01,active_cards,B0,卡,计划,若事前声明,单组运行卡数,6,6,Training/step3/revision/results/jobs.csv,条件可用,无同型则弃算,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,32,1,1.0
+S01,business,B1,类,用户填写,若事前声明,扩散 / 语言全参 / 语言高效微调,6,6,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,32,1,1.0
+S01,method,B2,类,用户填写,若事前声明,全参、LoRA、QLoRA 或扩散,6,6,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,32,1,1.0
+S01,size_B,B2,十亿,查表,若事前声明,明确型号名义规模首个数值 B，E、乘积及无值留空,6,6,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,32,1,1.0
+S01,model,B2,型号,用户填写,若事前声明,完整型号，相同规模并不等同,6,6,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,32,1,1.0
+S01,precision,B2,类型,用户填写,若事前声明,明确的训练精度，不以量化推断,6,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,32,0,0.0
+S01,batch,B3,样本/步,用户填写,若事前声明,名义全局批量,6,6,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,32,1,1.0
+S01,microbatch,B3,样本,用户填写,若事前声明,名义微批大小,6,6,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,32,1,1.0
+S01,accum,B3,微批/步,用户填写,若事前声明,名义累积次数,6,6,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,32,1,1.0
+S01,seq_or_resolution,B3,令牌或像素,用户填写,若事前声明,计划序列长度或分辨率,6,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,32,0,0.0
+S01,dp,B3,路,用户填写,若事前声明,数据并行,6,6,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,32,1,1.0
+S01,tp,B3,路,用户填写,若事前声明,张量并行,6,6,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,32,1,1.0
+S01,pp,B3,路,用户填写,若事前声明,流水并行,6,6,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,32,1,1.0
+S01,save_rule,B3,步,用户填写,若事前声明,名义保存间隔，未报不作关闭,6,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,32,0,0.0
+S01,eval_step,B3,步,用户填写,若事前声明,可绑定的计划验证间隔,6,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,32,0,0.0
+S01,full_W,CAL,W,历史估计,独立历史测量后，可读时点未证,独立作业全窗均值，四卡域,6,6,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,32,6,1.0
+S01,body_W,CAL,W,历史估计,独立历史测量后，可读时点未证,独立作业仅去首谷后，四卡域,6,6,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,32,6,1.0
+S01,e_Wh,CAL,Wh,历史估计,独立历史测量后，可读时点未证,独立作业首谷四卡亏电,6,6,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,32,6,1.0
+S01,d_s,CAL,s,历史估计,独立历史测量后，可读时点未证,独立作业首谷有效时长,6,6,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,32,6,1.0
+S01,start,CLOCK,原时标,假设,记录或外部给出,记录首点，非生产入场承诺,6,6,Training/step3/revision/results/jobs.csv,前推可用上界,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,32,6,1.0
+S01,span_s,POST,s,仅限评价,事后,观测跨度,6,6,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,32,6,1.0
+S01,valid_s,POST,s,仅限评价,事后,有效秒,6,6,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,32,6,1.0
+S01,readable_at,CLOCK,时刻,历史估计,记录或外部给出,历史结果可读时刻,6,0,Training/step3/revision/results/jobs.csv,前推可用上界,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,32,0,0.0
+S01,observed_end,POST,原时标,仅限评价,事后,观测末时刻，仅历史供体可筛前推,6,6,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,32,6,1.0
+S01,work_qty,A,任务量,仅限评价,未绑定,已完成训练工作量，保留接口,6,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,32,0,0.0
+S01,throughput,A,任务量/s,仅限评价,未绑定,实际吞吐，保留接口,6,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,32,0,0.0
+S01,quality_reached,A,布尔,仅限评价,未绑定,达到目标质量，保留接口,6,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,32,0,0.0
+S01,gpu,B0,型号,用户填写,若事前声明,GPU 型号,5,5,Training/step3/revision/results/jobs.csv,条件可用,无同型则弃算,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,8,1,1.0
+S01,active_cards,B0,卡,计划,若事前声明,单组运行卡数,5,5,Training/step3/revision/results/jobs.csv,条件可用,无同型则弃算,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,8,1,1.0
+S01,business,B1,类,用户填写,若事前声明,扩散 / 语言全参 / 语言高效微调,5,5,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,8,1,1.0
+S01,method,B2,类,用户填写,若事前声明,全参、LoRA、QLoRA 或扩散,5,5,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,8,1,1.0
+S01,size_B,B2,十亿,查表,若事前声明,明确型号名义规模首个数值 B，E、乘积及无值留空,5,5,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,8,1,1.0
+S01,model,B2,型号,用户填写,若事前声明,完整型号，相同规模并不等同,5,5,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,8,1,1.0
+S01,precision,B2,类型,用户填写,若事前声明,明确的训练精度，不以量化推断,5,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,8,0,0.0
+S01,batch,B3,样本/步,用户填写,若事前声明,名义全局批量,5,5,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,8,1,1.0
+S01,microbatch,B3,样本,用户填写,若事前声明,名义微批大小,5,5,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,8,1,1.0
+S01,accum,B3,微批/步,用户填写,若事前声明,名义累积次数,5,5,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,8,1,1.0
+S01,seq_or_resolution,B3,令牌或像素,用户填写,若事前声明,计划序列长度或分辨率,5,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,8,0,0.0
+S01,dp,B3,路,用户填写,若事前声明,数据并行,5,5,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,8,1,1.0
+S01,tp,B3,路,用户填写,若事前声明,张量并行,5,5,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,8,1,1.0
+S01,pp,B3,路,用户填写,若事前声明,流水并行,5,5,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,8,1,1.0
+S01,save_rule,B3,步,用户填写,若事前声明,名义保存间隔，未报不作关闭,5,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,8,0,0.0
+S01,eval_step,B3,步,用户填写,若事前声明,可绑定的计划验证间隔,5,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,8,0,0.0
+S01,full_W,CAL,W,历史估计,独立历史测量后，可读时点未证,独立作业全窗均值，四卡域,5,5,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,8,5,1.0
+S01,body_W,CAL,W,历史估计,独立历史测量后，可读时点未证,独立作业仅去首谷后，四卡域,5,5,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,8,5,1.0
+S01,e_Wh,CAL,Wh,历史估计,独立历史测量后，可读时点未证,独立作业首谷四卡亏电,5,5,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,8,5,1.0
+S01,d_s,CAL,s,历史估计,独立历史测量后，可读时点未证,独立作业首谷有效时长,5,5,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,8,5,1.0
+S01,start,CLOCK,原时标,假设,记录或外部给出,记录首点，非生产入场承诺,5,5,Training/step3/revision/results/jobs.csv,前推可用上界,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,8,5,1.0
+S01,span_s,POST,s,仅限评价,事后,观测跨度,5,5,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,8,5,1.0
+S01,valid_s,POST,s,仅限评价,事后,有效秒,5,5,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,8,5,1.0
+S01,readable_at,CLOCK,时刻,历史估计,记录或外部给出,历史结果可读时刻,5,0,Training/step3/revision/results/jobs.csv,前推可用上界,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,8,0,0.0
+S01,observed_end,POST,原时标,仅限评价,事后,观测末时刻，仅历史供体可筛前推,5,5,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,8,5,1.0
+S01,work_qty,A,任务量,仅限评价,未绑定,已完成训练工作量，保留接口,5,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,8,0,0.0
+S01,throughput,A,任务量/s,仅限评价,未绑定,实际吞吐，保留接口,5,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,8,0,0.0
+S01,quality_reached,A,布尔,仅限评价,未绑定,达到目标质量，保留接口,5,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,8,0,0.0
+S01,gpu,B0,型号,用户填写,若事前声明,GPU 型号,5,5,Training/step3/revision/results/jobs.csv,条件可用,无同型则弃算,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,16,1,1.0
+S01,active_cards,B0,卡,计划,若事前声明,单组运行卡数,5,5,Training/step3/revision/results/jobs.csv,条件可用,无同型则弃算,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,16,1,1.0
+S01,business,B1,类,用户填写,若事前声明,扩散 / 语言全参 / 语言高效微调,5,5,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,16,1,1.0
+S01,method,B2,类,用户填写,若事前声明,全参、LoRA、QLoRA 或扩散,5,5,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,16,1,1.0
+S01,size_B,B2,十亿,查表,若事前声明,明确型号名义规模首个数值 B，E、乘积及无值留空,5,5,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,16,1,1.0
+S01,model,B2,型号,用户填写,若事前声明,完整型号，相同规模并不等同,5,5,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,16,1,1.0
+S01,precision,B2,类型,用户填写,若事前声明,明确的训练精度，不以量化推断,5,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,16,0,0.0
+S01,batch,B3,样本/步,用户填写,若事前声明,名义全局批量,5,5,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,16,1,1.0
+S01,microbatch,B3,样本,用户填写,若事前声明,名义微批大小,5,5,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,16,1,1.0
+S01,accum,B3,微批/步,用户填写,若事前声明,名义累积次数,5,5,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,16,1,1.0
+S01,seq_or_resolution,B3,令牌或像素,用户填写,若事前声明,计划序列长度或分辨率,5,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,16,0,0.0
+S01,dp,B3,路,用户填写,若事前声明,数据并行,5,5,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,16,1,1.0
+S01,tp,B3,路,用户填写,若事前声明,张量并行,5,5,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,16,1,1.0
+S01,pp,B3,路,用户填写,若事前声明,流水并行,5,5,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,16,1,1.0
+S01,save_rule,B3,步,用户填写,若事前声明,名义保存间隔，未报不作关闭,5,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,16,0,0.0
+S01,eval_step,B3,步,用户填写,若事前声明,可绑定的计划验证间隔,5,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,16,0,0.0
+S01,full_W,CAL,W,历史估计,独立历史测量后，可读时点未证,独立作业全窗均值，四卡域,5,5,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,16,5,1.0
+S01,body_W,CAL,W,历史估计,独立历史测量后，可读时点未证,独立作业仅去首谷后，四卡域,5,5,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,16,5,1.0
+S01,e_Wh,CAL,Wh,历史估计,独立历史测量后，可读时点未证,独立作业首谷四卡亏电,5,5,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,16,5,1.0
+S01,d_s,CAL,s,历史估计,独立历史测量后，可读时点未证,独立作业首谷有效时长,5,5,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,16,5,1.0
+S01,start,CLOCK,原时标,假设,记录或外部给出,记录首点，非生产入场承诺,5,5,Training/step3/revision/results/jobs.csv,前推可用上界,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,16,5,1.0
+S01,span_s,POST,s,仅限评价,事后,观测跨度,5,5,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,16,5,1.0
+S01,valid_s,POST,s,仅限评价,事后,有效秒,5,5,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,16,5,1.0
+S01,readable_at,CLOCK,时刻,历史估计,记录或外部给出,历史结果可读时刻,5,0,Training/step3/revision/results/jobs.csv,前推可用上界,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,16,0,0.0
+S01,observed_end,POST,原时标,仅限评价,事后,观测末时刻，仅历史供体可筛前推,5,5,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,16,5,1.0
+S01,work_qty,A,任务量,仅限评价,未绑定,已完成训练工作量，保留接口,5,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,16,0,0.0
+S01,throughput,A,任务量/s,仅限评价,未绑定,实际吞吐，保留接口,5,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,16,0,0.0
+S01,quality_reached,A,布尔,仅限评价,未绑定,达到目标质量，保留接口,5,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,16,0,0.0
+S01,gpu,B0,型号,用户填写,若事前声明,GPU 型号,5,5,Training/step3/revision/results/jobs.csv,条件可用,无同型则弃算,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,64,1,1.0
+S01,active_cards,B0,卡,计划,若事前声明,单组运行卡数,5,5,Training/step3/revision/results/jobs.csv,条件可用,无同型则弃算,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,64,1,1.0
+S01,business,B1,类,用户填写,若事前声明,扩散 / 语言全参 / 语言高效微调,5,5,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,64,1,1.0
+S01,method,B2,类,用户填写,若事前声明,全参、LoRA、QLoRA 或扩散,5,5,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,64,1,1.0
+S01,size_B,B2,十亿,查表,若事前声明,明确型号名义规模首个数值 B，E、乘积及无值留空,5,5,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,64,1,1.0
+S01,model,B2,型号,用户填写,若事前声明,完整型号，相同规模并不等同,5,5,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,64,1,1.0
+S01,precision,B2,类型,用户填写,若事前声明,明确的训练精度，不以量化推断,5,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,64,0,0.0
+S01,batch,B3,样本/步,用户填写,若事前声明,名义全局批量,5,5,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,64,1,1.0
+S01,microbatch,B3,样本,用户填写,若事前声明,名义微批大小,5,5,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,64,1,1.0
+S01,accum,B3,微批/步,用户填写,若事前声明,名义累积次数,5,5,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,64,1,1.0
+S01,seq_or_resolution,B3,令牌或像素,用户填写,若事前声明,计划序列长度或分辨率,5,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,64,0,0.0
+S01,dp,B3,路,用户填写,若事前声明,数据并行,5,5,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,64,1,1.0
+S01,tp,B3,路,用户填写,若事前声明,张量并行,5,5,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,64,1,1.0
+S01,pp,B3,路,用户填写,若事前声明,流水并行,5,5,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,64,1,1.0
+S01,save_rule,B3,步,用户填写,若事前声明,名义保存间隔，未报不作关闭,5,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,64,0,0.0
+S01,eval_step,B3,步,用户填写,若事前声明,可绑定的计划验证间隔,5,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,64,0,0.0
+S01,full_W,CAL,W,历史估计,独立历史测量后，可读时点未证,独立作业全窗均值，四卡域,5,5,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,64,5,1.0
+S01,body_W,CAL,W,历史估计,独立历史测量后，可读时点未证,独立作业仅去首谷后，四卡域,5,5,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,64,5,1.0
+S01,e_Wh,CAL,Wh,历史估计,独立历史测量后，可读时点未证,独立作业首谷四卡亏电,5,5,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,64,5,1.0
+S01,d_s,CAL,s,历史估计,独立历史测量后，可读时点未证,独立作业首谷有效时长,5,5,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,64,5,1.0
+S01,start,CLOCK,原时标,假设,记录或外部给出,记录首点，非生产入场承诺,5,5,Training/step3/revision/results/jobs.csv,前推可用上界,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,64,5,1.0
+S01,span_s,POST,s,仅限评价,事后,观测跨度,5,5,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,64,5,1.0
+S01,valid_s,POST,s,仅限评价,事后,有效秒,5,5,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,64,5,1.0
+S01,readable_at,CLOCK,时刻,历史估计,记录或外部给出,历史结果可读时刻,5,0,Training/step3/revision/results/jobs.csv,前推可用上界,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,64,0,0.0
+S01,observed_end,POST,原时标,仅限评价,事后,观测末时刻，仅历史供体可筛前推,5,5,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,64,5,1.0
+S01,work_qty,A,任务量,仅限评价,未绑定,已完成训练工作量，保留接口,5,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,64,0,0.0
+S01,throughput,A,任务量/s,仅限评价,未绑定,实际吞吐，保留接口,5,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,64,0,0.0
+S01,quality_reached,A,布尔,仅限评价,未绑定,达到目标质量，保留接口,5,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,LoRA,H100,64,0,0.0
+S01,gpu,B0,型号,用户填写,若事前声明,GPU 型号,5,5,Training/step3/revision/results/jobs.csv,条件可用,无同型则弃算,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,4,1,1.0
+S01,active_cards,B0,卡,计划,若事前声明,单组运行卡数,5,5,Training/step3/revision/results/jobs.csv,条件可用,无同型则弃算,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,4,1,1.0
+S01,business,B1,类,用户填写,若事前声明,扩散 / 语言全参 / 语言高效微调,5,5,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,4,1,1.0
+S01,method,B2,类,用户填写,若事前声明,全参、LoRA、QLoRA 或扩散,5,5,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,4,1,1.0
+S01,size_B,B2,十亿,查表,若事前声明,明确型号名义规模首个数值 B，E、乘积及无值留空,5,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,4,0,0.0
+S01,model,B2,型号,用户填写,若事前声明,完整型号，相同规模并不等同,5,5,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,4,1,1.0
+S01,precision,B2,类型,用户填写,若事前声明,明确的训练精度，不以量化推断,5,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,4,0,0.0
+S01,batch,B3,样本/步,用户填写,若事前声明,名义全局批量,5,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,4,0,0.0
+S01,microbatch,B3,样本,用户填写,若事前声明,名义微批大小,5,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,4,0,0.0
+S01,accum,B3,微批/步,用户填写,若事前声明,名义累积次数,5,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,4,0,0.0
+S01,seq_or_resolution,B3,令牌或像素,用户填写,若事前声明,计划序列长度或分辨率,5,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,4,0,0.0
+S01,dp,B3,路,用户填写,若事前声明,数据并行,5,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,4,0,0.0
+S01,tp,B3,路,用户填写,若事前声明,张量并行,5,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,4,0,0.0
+S01,pp,B3,路,用户填写,若事前声明,流水并行,5,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,4,0,0.0
+S01,save_rule,B3,步,用户填写,若事前声明,名义保存间隔，未报不作关闭,5,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,4,0,0.0
+S01,eval_step,B3,步,用户填写,若事前声明,可绑定的计划验证间隔,5,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,4,0,0.0
+S01,full_W,CAL,W,历史估计,独立历史测量后，可读时点未证,独立作业全窗均值，四卡域,5,5,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,4,5,1.0
+S01,body_W,CAL,W,历史估计,独立历史测量后，可读时点未证,独立作业仅去首谷后，四卡域,5,5,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,4,5,1.0
+S01,e_Wh,CAL,Wh,历史估计,独立历史测量后，可读时点未证,独立作业首谷四卡亏电,5,5,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,4,5,1.0
+S01,d_s,CAL,s,历史估计,独立历史测量后，可读时点未证,独立作业首谷有效时长,5,5,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,4,5,1.0
+S01,start,CLOCK,原时标,假设,记录或外部给出,记录首点，非生产入场承诺,5,5,Training/step3/revision/results/jobs.csv,前推可用上界,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,4,5,1.0
+S01,span_s,POST,s,仅限评价,事后,观测跨度,5,5,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,4,5,1.0
+S01,valid_s,POST,s,仅限评价,事后,有效秒,5,5,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,4,5,1.0
+S01,readable_at,CLOCK,时刻,历史估计,记录或外部给出,历史结果可读时刻,5,0,Training/step3/revision/results/jobs.csv,前推可用上界,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,4,0,0.0
+S01,observed_end,POST,原时标,仅限评价,事后,观测末时刻，仅历史供体可筛前推,5,5,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,4,5,1.0
+S01,work_qty,A,任务量,仅限评价,未绑定,已完成训练工作量，保留接口,5,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,4,0,0.0
+S01,throughput,A,任务量/s,仅限评价,未绑定,实际吞吐，保留接口,5,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,4,0,0.0
+S01,quality_reached,A,布尔,仅限评价,未绑定,达到目标质量，保留接口,5,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,4,0,0.0
+S01,gpu,B0,型号,用户填写,若事前声明,GPU 型号,6,6,Training/step3/revision/results/jobs.csv,条件可用,无同型则弃算,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,8,1,1.0
+S01,active_cards,B0,卡,计划,若事前声明,单组运行卡数,6,6,Training/step3/revision/results/jobs.csv,条件可用,无同型则弃算,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,8,1,1.0
+S01,business,B1,类,用户填写,若事前声明,扩散 / 语言全参 / 语言高效微调,6,6,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,8,1,1.0
+S01,method,B2,类,用户填写,若事前声明,全参、LoRA、QLoRA 或扩散,6,6,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,8,1,1.0
+S01,size_B,B2,十亿,查表,若事前声明,明确型号名义规模首个数值 B，E、乘积及无值留空,6,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,8,0,0.0
+S01,model,B2,型号,用户填写,若事前声明,完整型号，相同规模并不等同,6,6,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,8,1,1.0
+S01,precision,B2,类型,用户填写,若事前声明,明确的训练精度，不以量化推断,6,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,8,0,0.0
+S01,batch,B3,样本/步,用户填写,若事前声明,名义全局批量,6,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,8,0,0.0
+S01,microbatch,B3,样本,用户填写,若事前声明,名义微批大小,6,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,8,0,0.0
+S01,accum,B3,微批/步,用户填写,若事前声明,名义累积次数,6,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,8,0,0.0
+S01,seq_or_resolution,B3,令牌或像素,用户填写,若事前声明,计划序列长度或分辨率,6,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,8,0,0.0
+S01,dp,B3,路,用户填写,若事前声明,数据并行,6,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,8,0,0.0
+S01,tp,B3,路,用户填写,若事前声明,张量并行,6,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,8,0,0.0
+S01,pp,B3,路,用户填写,若事前声明,流水并行,6,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,8,0,0.0
+S01,save_rule,B3,步,用户填写,若事前声明,名义保存间隔，未报不作关闭,6,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,8,0,0.0
+S01,eval_step,B3,步,用户填写,若事前声明,可绑定的计划验证间隔,6,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,8,0,0.0
+S01,full_W,CAL,W,历史估计,独立历史测量后，可读时点未证,独立作业全窗均值，四卡域,6,6,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,8,6,1.0
+S01,body_W,CAL,W,历史估计,独立历史测量后，可读时点未证,独立作业仅去首谷后，四卡域,6,6,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,8,6,1.0
+S01,e_Wh,CAL,Wh,历史估计,独立历史测量后，可读时点未证,独立作业首谷四卡亏电,6,6,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,8,6,1.0
+S01,d_s,CAL,s,历史估计,独立历史测量后，可读时点未证,独立作业首谷有效时长,6,6,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,8,6,1.0
+S01,start,CLOCK,原时标,假设,记录或外部给出,记录首点，非生产入场承诺,6,6,Training/step3/revision/results/jobs.csv,前推可用上界,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,8,6,1.0
+S01,span_s,POST,s,仅限评价,事后,观测跨度,6,6,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,8,6,1.0
+S01,valid_s,POST,s,仅限评价,事后,有效秒,6,6,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,8,6,1.0
+S01,readable_at,CLOCK,时刻,历史估计,记录或外部给出,历史结果可读时刻,6,0,Training/step3/revision/results/jobs.csv,前推可用上界,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,8,0,0.0
+S01,observed_end,POST,原时标,仅限评价,事后,观测末时刻，仅历史供体可筛前推,6,6,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,8,6,1.0
+S01,work_qty,A,任务量,仅限评价,未绑定,已完成训练工作量，保留接口,6,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,8,0,0.0
+S01,throughput,A,任务量/s,仅限评价,未绑定,实际吞吐，保留接口,6,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,8,0,0.0
+S01,quality_reached,A,布尔,仅限评价,未绑定,达到目标质量，保留接口,6,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,8,0,0.0
+S01,gpu,B0,型号,用户填写,若事前声明,GPU 型号,5,5,Training/step3/revision/results/jobs.csv,条件可用,无同型则弃算,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,16,1,1.0
+S01,active_cards,B0,卡,计划,若事前声明,单组运行卡数,5,5,Training/step3/revision/results/jobs.csv,条件可用,无同型则弃算,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,16,1,1.0
+S01,business,B1,类,用户填写,若事前声明,扩散 / 语言全参 / 语言高效微调,5,5,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,16,1,1.0
+S01,method,B2,类,用户填写,若事前声明,全参、LoRA、QLoRA 或扩散,5,5,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,16,1,1.0
+S01,size_B,B2,十亿,查表,若事前声明,明确型号名义规模首个数值 B，E、乘积及无值留空,5,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,16,0,0.0
+S01,model,B2,型号,用户填写,若事前声明,完整型号，相同规模并不等同,5,5,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,16,1,1.0
+S01,precision,B2,类型,用户填写,若事前声明,明确的训练精度，不以量化推断,5,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,16,0,0.0
+S01,batch,B3,样本/步,用户填写,若事前声明,名义全局批量,5,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,16,0,0.0
+S01,microbatch,B3,样本,用户填写,若事前声明,名义微批大小,5,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,16,0,0.0
+S01,accum,B3,微批/步,用户填写,若事前声明,名义累积次数,5,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,16,0,0.0
+S01,seq_or_resolution,B3,令牌或像素,用户填写,若事前声明,计划序列长度或分辨率,5,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,16,0,0.0
+S01,dp,B3,路,用户填写,若事前声明,数据并行,5,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,16,0,0.0
+S01,tp,B3,路,用户填写,若事前声明,张量并行,5,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,16,0,0.0
+S01,pp,B3,路,用户填写,若事前声明,流水并行,5,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,16,0,0.0
+S01,save_rule,B3,步,用户填写,若事前声明,名义保存间隔，未报不作关闭,5,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,16,0,0.0
+S01,eval_step,B3,步,用户填写,若事前声明,可绑定的计划验证间隔,5,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,16,0,0.0
+S01,full_W,CAL,W,历史估计,独立历史测量后，可读时点未证,独立作业全窗均值，四卡域,5,5,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,16,5,1.0
+S01,body_W,CAL,W,历史估计,独立历史测量后，可读时点未证,独立作业仅去首谷后，四卡域,5,5,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,16,5,1.0
+S01,e_Wh,CAL,Wh,历史估计,独立历史测量后，可读时点未证,独立作业首谷四卡亏电,5,5,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,16,5,1.0
+S01,d_s,CAL,s,历史估计,独立历史测量后，可读时点未证,独立作业首谷有效时长,5,5,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,16,5,1.0
+S01,start,CLOCK,原时标,假设,记录或外部给出,记录首点，非生产入场承诺,5,5,Training/step3/revision/results/jobs.csv,前推可用上界,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,16,5,1.0
+S01,span_s,POST,s,仅限评价,事后,观测跨度,5,5,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,16,5,1.0
+S01,valid_s,POST,s,仅限评价,事后,有效秒,5,5,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,16,5,1.0
+S01,readable_at,CLOCK,时刻,历史估计,记录或外部给出,历史结果可读时刻,5,0,Training/step3/revision/results/jobs.csv,前推可用上界,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,16,0,0.0
+S01,observed_end,POST,原时标,仅限评价,事后,观测末时刻，仅历史供体可筛前推,5,5,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,16,5,1.0
+S01,work_qty,A,任务量,仅限评价,未绑定,已完成训练工作量，保留接口,5,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,16,0,0.0
+S01,throughput,A,任务量/s,仅限评价,未绑定,实际吞吐，保留接口,5,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,16,0,0.0
+S01,quality_reached,A,布尔,仅限评价,未绑定,达到目标质量，保留接口,5,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,16,0,0.0
+S01,gpu,B0,型号,用户填写,若事前声明,GPU 型号,5,5,Training/step3/revision/results/jobs.csv,条件可用,无同型则弃算,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,32,1,1.0
+S01,active_cards,B0,卡,计划,若事前声明,单组运行卡数,5,5,Training/step3/revision/results/jobs.csv,条件可用,无同型则弃算,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,32,1,1.0
+S01,business,B1,类,用户填写,若事前声明,扩散 / 语言全参 / 语言高效微调,5,5,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,32,1,1.0
+S01,method,B2,类,用户填写,若事前声明,全参、LoRA、QLoRA 或扩散,5,5,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,32,1,1.0
+S01,size_B,B2,十亿,查表,若事前声明,明确型号名义规模首个数值 B，E、乘积及无值留空,5,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,32,0,0.0
+S01,model,B2,型号,用户填写,若事前声明,完整型号，相同规模并不等同,5,5,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,32,1,1.0
+S01,precision,B2,类型,用户填写,若事前声明,明确的训练精度，不以量化推断,5,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,32,0,0.0
+S01,batch,B3,样本/步,用户填写,若事前声明,名义全局批量,5,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,32,0,0.0
+S01,microbatch,B3,样本,用户填写,若事前声明,名义微批大小,5,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,32,0,0.0
+S01,accum,B3,微批/步,用户填写,若事前声明,名义累积次数,5,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,32,0,0.0
+S01,seq_or_resolution,B3,令牌或像素,用户填写,若事前声明,计划序列长度或分辨率,5,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,32,0,0.0
+S01,dp,B3,路,用户填写,若事前声明,数据并行,5,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,32,0,0.0
+S01,tp,B3,路,用户填写,若事前声明,张量并行,5,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,32,0,0.0
+S01,pp,B3,路,用户填写,若事前声明,流水并行,5,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,32,0,0.0
+S01,save_rule,B3,步,用户填写,若事前声明,名义保存间隔，未报不作关闭,5,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,32,0,0.0
+S01,eval_step,B3,步,用户填写,若事前声明,可绑定的计划验证间隔,5,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,32,0,0.0
+S01,full_W,CAL,W,历史估计,独立历史测量后，可读时点未证,独立作业全窗均值，四卡域,5,5,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,32,5,1.0
+S01,body_W,CAL,W,历史估计,独立历史测量后，可读时点未证,独立作业仅去首谷后，四卡域,5,5,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,32,5,1.0
+S01,e_Wh,CAL,Wh,历史估计,独立历史测量后，可读时点未证,独立作业首谷四卡亏电,5,5,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,32,5,1.0
+S01,d_s,CAL,s,历史估计,独立历史测量后，可读时点未证,独立作业首谷有效时长,5,5,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,32,5,1.0
+S01,start,CLOCK,原时标,假设,记录或外部给出,记录首点，非生产入场承诺,5,5,Training/step3/revision/results/jobs.csv,前推可用上界,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,32,5,1.0
+S01,span_s,POST,s,仅限评价,事后,观测跨度,5,5,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,32,5,1.0
+S01,valid_s,POST,s,仅限评价,事后,有效秒,5,5,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,32,5,1.0
+S01,readable_at,CLOCK,时刻,历史估计,记录或外部给出,历史结果可读时刻,5,0,Training/step3/revision/results/jobs.csv,前推可用上界,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,32,0,0.0
+S01,observed_end,POST,原时标,仅限评价,事后,观测末时刻，仅历史供体可筛前推,5,5,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,32,5,1.0
+S01,work_qty,A,任务量,仅限评价,未绑定,已完成训练工作量，保留接口,5,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,32,0,0.0
+S01,throughput,A,任务量/s,仅限评价,未绑定,实际吞吐，保留接口,5,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,32,0,0.0
+S01,quality_reached,A,布尔,仅限评价,未绑定,达到目标质量，保留接口,5,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,32,0,0.0
+S01,gpu,B0,型号,用户填写,若事前声明,GPU 型号,4,4,Training/step3/revision/results/jobs.csv,条件可用,无同型则弃算,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,64,1,1.0
+S01,active_cards,B0,卡,计划,若事前声明,单组运行卡数,4,4,Training/step3/revision/results/jobs.csv,条件可用,无同型则弃算,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,64,1,1.0
+S01,business,B1,类,用户填写,若事前声明,扩散 / 语言全参 / 语言高效微调,4,4,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,64,1,1.0
+S01,method,B2,类,用户填写,若事前声明,全参、LoRA、QLoRA 或扩散,4,4,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,64,1,1.0
+S01,size_B,B2,十亿,查表,若事前声明,明确型号名义规模首个数值 B，E、乘积及无值留空,4,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,64,0,0.0
+S01,model,B2,型号,用户填写,若事前声明,完整型号，相同规模并不等同,4,4,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,64,1,1.0
+S01,precision,B2,类型,用户填写,若事前声明,明确的训练精度，不以量化推断,4,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,64,0,0.0
+S01,batch,B3,样本/步,用户填写,若事前声明,名义全局批量,4,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,64,0,0.0
+S01,microbatch,B3,样本,用户填写,若事前声明,名义微批大小,4,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,64,0,0.0
+S01,accum,B3,微批/步,用户填写,若事前声明,名义累积次数,4,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,64,0,0.0
+S01,seq_or_resolution,B3,令牌或像素,用户填写,若事前声明,计划序列长度或分辨率,4,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,64,0,0.0
+S01,dp,B3,路,用户填写,若事前声明,数据并行,4,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,64,0,0.0
+S01,tp,B3,路,用户填写,若事前声明,张量并行,4,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,64,0,0.0
+S01,pp,B3,路,用户填写,若事前声明,流水并行,4,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,64,0,0.0
+S01,save_rule,B3,步,用户填写,若事前声明,名义保存间隔，未报不作关闭,4,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,64,0,0.0
+S01,eval_step,B3,步,用户填写,若事前声明,可绑定的计划验证间隔,4,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,64,0,0.0
+S01,full_W,CAL,W,历史估计,独立历史测量后，可读时点未证,独立作业全窗均值，四卡域,4,4,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,64,4,1.0
+S01,body_W,CAL,W,历史估计,独立历史测量后，可读时点未证,独立作业仅去首谷后，四卡域,4,4,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,64,4,1.0
+S01,e_Wh,CAL,Wh,历史估计,独立历史测量后，可读时点未证,独立作业首谷四卡亏电,4,4,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,64,4,1.0
+S01,d_s,CAL,s,历史估计,独立历史测量后，可读时点未证,独立作业首谷有效时长,4,4,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,64,4,1.0
+S01,start,CLOCK,原时标,假设,记录或外部给出,记录首点，非生产入场承诺,4,4,Training/step3/revision/results/jobs.csv,前推可用上界,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,64,4,1.0
+S01,span_s,POST,s,仅限评价,事后,观测跨度,4,4,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,64,4,1.0
+S01,valid_s,POST,s,仅限评价,事后,有效秒,4,4,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,64,4,1.0
+S01,readable_at,CLOCK,时刻,历史估计,记录或外部给出,历史结果可读时刻,4,0,Training/step3/revision/results/jobs.csv,前推可用上界,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,64,0,0.0
+S01,observed_end,POST,原时标,仅限评价,事后,观测末时刻，仅历史供体可筛前推,4,4,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,64,4,1.0
+S01,work_qty,A,任务量,仅限评价,未绑定,已完成训练工作量，保留接口,4,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,64,0,0.0
+S01,throughput,A,任务量/s,仅限评价,未绑定,实际吞吐，保留接口,4,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,64,0,0.0
+S01,quality_reached,A,布尔,仅限评价,未绑定,达到目标质量，保留接口,4,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,SD,H100,64,0,0.0
+X04,gpu,B0,型号,用户填写,若事前声明,GPU 型号,32,32,Training/step3/revision/results/jobs.csv,条件可用,无同型则弃算,名义值不证明实际执行。历史出现不保证上线可用,full,H200,4,1,1.0
+X04,active_cards,B0,卡,计划,若事前声明,单组运行卡数,32,32,Training/step3/revision/results/jobs.csv,条件可用,无同型则弃算,名义值不证明实际执行。历史出现不保证上线可用,full,H200,4,1,1.0
+X04,business,B1,类,用户填写,若事前声明,扩散 / 语言全参 / 语言高效微调,32,32,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,full,H200,4,1,1.0
+X04,method,B2,类,用户填写,若事前声明,全参、LoRA、QLoRA 或扩散,32,32,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,full,H200,4,1,1.0
+X04,size_B,B2,十亿,查表,若事前声明,明确型号名义规模首个数值 B，E、乘积及无值留空,32,29,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,full,H200,4,21,0.90625
+X04,model,B2,型号,用户填写,若事前声明,完整型号，相同规模并不等同,32,32,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,full,H200,4,32,1.0
+X04,precision,B2,类型,用户填写,若事前声明,明确的训练精度，不以量化推断,32,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,full,H200,4,0,0.0
+X04,batch,B3,样本/步,用户填写,若事前声明,名义全局批量,32,32,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,full,H200,4,1,1.0
+X04,microbatch,B3,样本,用户填写,若事前声明,名义微批大小,32,32,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,full,H200,4,2,1.0
+X04,accum,B3,微批/步,用户填写,若事前声明,名义累积次数,32,32,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,full,H200,4,2,1.0
+X04,seq_or_resolution,B3,令牌或像素,用户填写,若事前声明,计划序列长度或分辨率,32,32,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,full,H200,4,2,1.0
+X04,dp,B3,路,用户填写,若事前声明,数据并行,32,32,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,full,H200,4,1,1.0
+X04,tp,B3,路,用户填写,若事前声明,张量并行,32,32,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,full,H200,4,1,1.0
+X04,pp,B3,路,用户填写,若事前声明,流水并行,32,32,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,full,H200,4,1,1.0
+X04,save_rule,B3,步,用户填写,若事前声明,名义保存间隔，未报不作关闭,32,28,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,full,H200,4,2,0.875
+X04,eval_step,B3,步,用户填写,若事前声明,可绑定的计划验证间隔,32,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,full,H200,4,0,0.0
+X04,full_W,CAL,W,历史估计,独立历史测量后，可读时点未证,独立作业全窗均值，四卡域,32,32,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,full,H200,4,32,1.0
+X04,body_W,CAL,W,历史估计,独立历史测量后，可读时点未证,独立作业仅去首谷后，四卡域,32,32,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,full,H200,4,32,1.0
+X04,e_Wh,CAL,Wh,历史估计,独立历史测量后，可读时点未证,独立作业首谷四卡亏电,32,32,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,full,H200,4,14,1.0
+X04,d_s,CAL,s,历史估计,独立历史测量后，可读时点未证,独立作业首谷有效时长,32,32,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,full,H200,4,14,1.0
+X04,start,CLOCK,原时标,假设,记录或外部给出,记录首点，非生产入场承诺,32,0,Training/step3/revision/results/jobs.csv,前推可用上界,保留未知,名义值不证明实际执行。历史出现不保证上线可用,full,H200,4,0,0.0
+X04,span_s,POST,s,仅限评价,事后,观测跨度,32,32,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,full,H200,4,32,1.0
+X04,valid_s,POST,s,仅限评价,事后,有效秒,32,32,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,full,H200,4,32,1.0
+X04,readable_at,CLOCK,时刻,历史估计,记录或外部给出,历史结果可读时刻,32,0,Training/step3/revision/results/jobs.csv,前推可用上界,保留未知,名义值不证明实际执行。历史出现不保证上线可用,full,H200,4,0,0.0
+X04,observed_end,POST,原时标,仅限评价,事后,观测末时刻，仅历史供体可筛前推,32,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,full,H200,4,0,0.0
+X04,work_qty,A,任务量,仅限评价,未绑定,已完成训练工作量，保留接口,32,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,full,H200,4,0,0.0
+X04,throughput,A,任务量/s,仅限评价,未绑定,实际吞吐，保留接口,32,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,full,H200,4,0,0.0
+X04,quality_reached,A,布尔,仅限评价,未绑定,达到目标质量，保留接口,32,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,full,H200,4,0,0.0
+X04,gpu,B0,型号,用户填写,若事前声明,GPU 型号,40,40,Training/step3/revision/results/jobs.csv,条件可用,无同型则弃算,名义值不证明实际执行。历史出现不保证上线可用,qlora,H200,4,1,1.0
+X04,active_cards,B0,卡,计划,若事前声明,单组运行卡数,40,40,Training/step3/revision/results/jobs.csv,条件可用,无同型则弃算,名义值不证明实际执行。历史出现不保证上线可用,qlora,H200,4,1,1.0
+X04,business,B1,类,用户填写,若事前声明,扩散 / 语言全参 / 语言高效微调,40,40,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,qlora,H200,4,1,1.0
+X04,method,B2,类,用户填写,若事前声明,全参、LoRA、QLoRA 或扩散,40,40,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,qlora,H200,4,1,1.0
+X04,size_B,B2,十亿,查表,若事前声明,明确型号名义规模首个数值 B，E、乘积及无值留空,40,38,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,qlora,H200,4,27,0.95
+X04,model,B2,型号,用户填写,若事前声明,完整型号，相同规模并不等同,40,40,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,qlora,H200,4,40,1.0
+X04,precision,B2,类型,用户填写,若事前声明,明确的训练精度，不以量化推断,40,7,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,qlora,H200,4,1,0.175
+X04,batch,B3,样本/步,用户填写,若事前声明,名义全局批量,40,40,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,qlora,H200,4,1,1.0
+X04,microbatch,B3,样本,用户填写,若事前声明,名义微批大小,40,40,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,qlora,H200,4,2,1.0
+X04,accum,B3,微批/步,用户填写,若事前声明,名义累积次数,40,40,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,qlora,H200,4,2,1.0
+X04,seq_or_resolution,B3,令牌或像素,用户填写,若事前声明,计划序列长度或分辨率,40,40,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,qlora,H200,4,2,1.0
+X04,dp,B3,路,用户填写,若事前声明,数据并行,40,40,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,qlora,H200,4,1,1.0
+X04,tp,B3,路,用户填写,若事前声明,张量并行,40,40,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,qlora,H200,4,1,1.0
+X04,pp,B3,路,用户填写,若事前声明,流水并行,40,40,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,qlora,H200,4,1,1.0
+X04,save_rule,B3,步,用户填写,若事前声明,名义保存间隔，未报不作关闭,40,32,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,qlora,H200,4,2,0.8
+X04,eval_step,B3,步,用户填写,若事前声明,可绑定的计划验证间隔,40,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,qlora,H200,4,0,0.0
+X04,full_W,CAL,W,历史估计,独立历史测量后，可读时点未证,独立作业全窗均值，四卡域,40,40,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,qlora,H200,4,40,1.0
+X04,body_W,CAL,W,历史估计,独立历史测量后，可读时点未证,独立作业仅去首谷后，四卡域,40,40,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,qlora,H200,4,40,1.0
+X04,e_Wh,CAL,Wh,历史估计,独立历史测量后，可读时点未证,独立作业首谷四卡亏电,40,40,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,qlora,H200,4,38,1.0
+X04,d_s,CAL,s,历史估计,独立历史测量后，可读时点未证,独立作业首谷有效时长,40,40,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,qlora,H200,4,30,1.0
+X04,start,CLOCK,原时标,假设,记录或外部给出,记录首点，非生产入场承诺,40,0,Training/step3/revision/results/jobs.csv,前推可用上界,保留未知,名义值不证明实际执行。历史出现不保证上线可用,qlora,H200,4,0,0.0
+X04,span_s,POST,s,仅限评价,事后,观测跨度,40,40,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,qlora,H200,4,40,1.0
+X04,valid_s,POST,s,仅限评价,事后,有效秒,40,40,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,qlora,H200,4,40,1.0
+X04,readable_at,CLOCK,时刻,历史估计,记录或外部给出,历史结果可读时刻,40,0,Training/step3/revision/results/jobs.csv,前推可用上界,保留未知,名义值不证明实际执行。历史出现不保证上线可用,qlora,H200,4,0,0.0
+X04,observed_end,POST,原时标,仅限评价,事后,观测末时刻，仅历史供体可筛前推,40,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,qlora,H200,4,0,0.0
+X04,work_qty,A,任务量,仅限评价,未绑定,已完成训练工作量，保留接口,40,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,qlora,H200,4,0,0.0
+X04,throughput,A,任务量/s,仅限评价,未绑定,实际吞吐，保留接口,40,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,qlora,H200,4,0,0.0
+X04,quality_reached,A,布尔,仅限评价,未绑定,达到目标质量，保留接口,40,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,qlora,H200,4,0,0.0
+X04,gpu,B0,型号,用户填写,若事前声明,GPU 型号,33,33,Training/step3/revision/results/jobs.csv,条件可用,无同型则弃算,名义值不证明实际执行。历史出现不保证上线可用,lora,H200,4,1,1.0
+X04,active_cards,B0,卡,计划,若事前声明,单组运行卡数,33,33,Training/step3/revision/results/jobs.csv,条件可用,无同型则弃算,名义值不证明实际执行。历史出现不保证上线可用,lora,H200,4,1,1.0
+X04,business,B1,类,用户填写,若事前声明,扩散 / 语言全参 / 语言高效微调,33,33,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,H200,4,1,1.0
+X04,method,B2,类,用户填写,若事前声明,全参、LoRA、QLoRA 或扩散,33,33,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,H200,4,1,1.0
+X04,size_B,B2,十亿,查表,若事前声明,明确型号名义规模首个数值 B，E、乘积及无值留空,33,31,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,H200,4,23,0.9393939393939394
+X04,model,B2,型号,用户填写,若事前声明,完整型号，相同规模并不等同,33,33,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,H200,4,33,1.0
+X04,precision,B2,类型,用户填写,若事前声明,明确的训练精度，不以量化推断,33,1,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,H200,4,1,0.030303030303030304
+X04,batch,B3,样本/步,用户填写,若事前声明,名义全局批量,33,33,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,H200,4,1,1.0
+X04,microbatch,B3,样本,用户填写,若事前声明,名义微批大小,33,33,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,H200,4,2,1.0
+X04,accum,B3,微批/步,用户填写,若事前声明,名义累积次数,33,33,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,H200,4,2,1.0
+X04,seq_or_resolution,B3,令牌或像素,用户填写,若事前声明,计划序列长度或分辨率,33,33,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,H200,4,2,1.0
+X04,dp,B3,路,用户填写,若事前声明,数据并行,33,33,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,H200,4,1,1.0
+X04,tp,B3,路,用户填写,若事前声明,张量并行,33,33,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,H200,4,1,1.0
+X04,pp,B3,路,用户填写,若事前声明,流水并行,33,33,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,H200,4,1,1.0
+X04,save_rule,B3,步,用户填写,若事前声明,名义保存间隔，未报不作关闭,33,29,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,H200,4,2,0.8787878787878788
+X04,eval_step,B3,步,用户填写,若事前声明,可绑定的计划验证间隔,33,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,H200,4,0,0.0
+X04,full_W,CAL,W,历史估计,独立历史测量后，可读时点未证,独立作业全窗均值，四卡域,33,33,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,lora,H200,4,33,1.0
+X04,body_W,CAL,W,历史估计,独立历史测量后，可读时点未证,独立作业仅去首谷后，四卡域,33,33,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,lora,H200,4,33,1.0
+X04,e_Wh,CAL,Wh,历史估计,独立历史测量后，可读时点未证,独立作业首谷四卡亏电,33,33,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,lora,H200,4,25,1.0
+X04,d_s,CAL,s,历史估计,独立历史测量后，可读时点未证,独立作业首谷有效时长,33,33,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,lora,H200,4,21,1.0
+X04,start,CLOCK,原时标,假设,记录或外部给出,记录首点，非生产入场承诺,33,0,Training/step3/revision/results/jobs.csv,前推可用上界,保留未知,名义值不证明实际执行。历史出现不保证上线可用,lora,H200,4,0,0.0
+X04,span_s,POST,s,仅限评价,事后,观测跨度,33,33,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,lora,H200,4,32,1.0
+X04,valid_s,POST,s,仅限评价,事后,有效秒,33,33,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,lora,H200,4,32,1.0
+X04,readable_at,CLOCK,时刻,历史估计,记录或外部给出,历史结果可读时刻,33,0,Training/step3/revision/results/jobs.csv,前推可用上界,保留未知,名义值不证明实际执行。历史出现不保证上线可用,lora,H200,4,0,0.0
+X04,observed_end,POST,原时标,仅限评价,事后,观测末时刻，仅历史供体可筛前推,33,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,lora,H200,4,0,0.0
+X04,work_qty,A,任务量,仅限评价,未绑定,已完成训练工作量，保留接口,33,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,lora,H200,4,0,0.0
+X04,throughput,A,任务量/s,仅限评价,未绑定,实际吞吐，保留接口,33,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,lora,H200,4,0,0.0
+X04,quality_reached,A,布尔,仅限评价,未绑定,达到目标质量，保留接口,33,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,lora,H200,4,0,0.0
+X04,gpu,B0,型号,用户填写,若事前声明,GPU 型号,7,7,Training/step3/revision/results/jobs.csv,条件可用,无同型则弃算,名义值不证明实际执行。历史出现不保证上线可用,qlora,H100,4,1,1.0
+X04,active_cards,B0,卡,计划,若事前声明,单组运行卡数,7,7,Training/step3/revision/results/jobs.csv,条件可用,无同型则弃算,名义值不证明实际执行。历史出现不保证上线可用,qlora,H100,4,1,1.0
+X04,business,B1,类,用户填写,若事前声明,扩散 / 语言全参 / 语言高效微调,7,7,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,qlora,H100,4,1,1.0
+X04,method,B2,类,用户填写,若事前声明,全参、LoRA、QLoRA 或扩散,7,7,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,qlora,H100,4,1,1.0
+X04,size_B,B2,十亿,查表,若事前声明,明确型号名义规模首个数值 B，E、乘积及无值留空,7,5,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,qlora,H100,4,3,0.7142857142857143
+X04,model,B2,型号,用户填写,若事前声明,完整型号，相同规模并不等同,7,7,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,qlora,H100,4,7,1.0
+X04,precision,B2,类型,用户填写,若事前声明,明确的训练精度，不以量化推断,7,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,qlora,H100,4,0,0.0
+X04,batch,B3,样本/步,用户填写,若事前声明,名义全局批量,7,7,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,qlora,H100,4,1,1.0
+X04,microbatch,B3,样本,用户填写,若事前声明,名义微批大小,7,7,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,qlora,H100,4,1,1.0
+X04,accum,B3,微批/步,用户填写,若事前声明,名义累积次数,7,7,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,qlora,H100,4,1,1.0
+X04,seq_or_resolution,B3,令牌或像素,用户填写,若事前声明,计划序列长度或分辨率,7,7,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,qlora,H100,4,1,1.0
+X04,dp,B3,路,用户填写,若事前声明,数据并行,7,7,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,qlora,H100,4,1,1.0
+X04,tp,B3,路,用户填写,若事前声明,张量并行,7,7,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,qlora,H100,4,1,1.0
+X04,pp,B3,路,用户填写,若事前声明,流水并行,7,7,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,qlora,H100,4,1,1.0
+X04,save_rule,B3,步,用户填写,若事前声明,名义保存间隔，未报不作关闭,7,7,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,qlora,H100,4,1,1.0
+X04,eval_step,B3,步,用户填写,若事前声明,可绑定的计划验证间隔,7,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,qlora,H100,4,0,0.0
+X04,full_W,CAL,W,历史估计,独立历史测量后，可读时点未证,独立作业全窗均值，四卡域,7,7,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,qlora,H100,4,7,1.0
+X04,body_W,CAL,W,历史估计,独立历史测量后，可读时点未证,独立作业仅去首谷后，四卡域,7,7,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,qlora,H100,4,7,1.0
+X04,e_Wh,CAL,Wh,历史估计,独立历史测量后，可读时点未证,独立作业首谷四卡亏电,7,7,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,qlora,H100,4,7,1.0
+X04,d_s,CAL,s,历史估计,独立历史测量后，可读时点未证,独立作业首谷有效时长,7,7,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,qlora,H100,4,7,1.0
+X04,start,CLOCK,原时标,假设,记录或外部给出,记录首点，非生产入场承诺,7,0,Training/step3/revision/results/jobs.csv,前推可用上界,保留未知,名义值不证明实际执行。历史出现不保证上线可用,qlora,H100,4,0,0.0
+X04,span_s,POST,s,仅限评价,事后,观测跨度,7,7,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,qlora,H100,4,6,1.0
+X04,valid_s,POST,s,仅限评价,事后,有效秒,7,7,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,qlora,H100,4,6,1.0
+X04,readable_at,CLOCK,时刻,历史估计,记录或外部给出,历史结果可读时刻,7,0,Training/step3/revision/results/jobs.csv,前推可用上界,保留未知,名义值不证明实际执行。历史出现不保证上线可用,qlora,H100,4,0,0.0
+X04,observed_end,POST,原时标,仅限评价,事后,观测末时刻，仅历史供体可筛前推,7,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,qlora,H100,4,0,0.0
+X04,work_qty,A,任务量,仅限评价,未绑定,已完成训练工作量，保留接口,7,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,qlora,H100,4,0,0.0
+X04,throughput,A,任务量/s,仅限评价,未绑定,实际吞吐，保留接口,7,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,qlora,H100,4,0,0.0
+X04,quality_reached,A,布尔,仅限评价,未绑定,达到目标质量，保留接口,7,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,qlora,H100,4,0,0.0
+X04,gpu,B0,型号,用户填写,若事前声明,GPU 型号,6,6,Training/step3/revision/results/jobs.csv,条件可用,无同型则弃算,名义值不证明实际执行。历史出现不保证上线可用,lora,H100,4,1,1.0
+X04,active_cards,B0,卡,计划,若事前声明,单组运行卡数,6,6,Training/step3/revision/results/jobs.csv,条件可用,无同型则弃算,名义值不证明实际执行。历史出现不保证上线可用,lora,H100,4,1,1.0
+X04,business,B1,类,用户填写,若事前声明,扩散 / 语言全参 / 语言高效微调,6,6,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,H100,4,1,1.0
+X04,method,B2,类,用户填写,若事前声明,全参、LoRA、QLoRA 或扩散,6,6,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,H100,4,1,1.0
+X04,size_B,B2,十亿,查表,若事前声明,明确型号名义规模首个数值 B，E、乘积及无值留空,6,5,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,H100,4,3,0.8333333333333334
+X04,model,B2,型号,用户填写,若事前声明,完整型号，相同规模并不等同,6,6,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,H100,4,6,1.0
+X04,precision,B2,类型,用户填写,若事前声明,明确的训练精度，不以量化推断,6,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,H100,4,0,0.0
+X04,batch,B3,样本/步,用户填写,若事前声明,名义全局批量,6,6,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,H100,4,1,1.0
+X04,microbatch,B3,样本,用户填写,若事前声明,名义微批大小,6,6,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,H100,4,1,1.0
+X04,accum,B3,微批/步,用户填写,若事前声明,名义累积次数,6,6,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,H100,4,1,1.0
+X04,seq_or_resolution,B3,令牌或像素,用户填写,若事前声明,计划序列长度或分辨率,6,6,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,H100,4,1,1.0
+X04,dp,B3,路,用户填写,若事前声明,数据并行,6,6,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,H100,4,1,1.0
+X04,tp,B3,路,用户填写,若事前声明,张量并行,6,6,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,H100,4,1,1.0
+X04,pp,B3,路,用户填写,若事前声明,流水并行,6,6,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,H100,4,1,1.0
+X04,save_rule,B3,步,用户填写,若事前声明,名义保存间隔，未报不作关闭,6,6,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,H100,4,1,1.0
+X04,eval_step,B3,步,用户填写,若事前声明,可绑定的计划验证间隔,6,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,H100,4,0,0.0
+X04,full_W,CAL,W,历史估计,独立历史测量后，可读时点未证,独立作业全窗均值，四卡域,6,6,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,lora,H100,4,6,1.0
+X04,body_W,CAL,W,历史估计,独立历史测量后，可读时点未证,独立作业仅去首谷后，四卡域,6,6,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,lora,H100,4,6,1.0
+X04,e_Wh,CAL,Wh,历史估计,独立历史测量后，可读时点未证,独立作业首谷四卡亏电,6,6,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,lora,H100,4,5,1.0
+X04,d_s,CAL,s,历史估计,独立历史测量后，可读时点未证,独立作业首谷有效时长,6,6,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,lora,H100,4,5,1.0
+X04,start,CLOCK,原时标,假设,记录或外部给出,记录首点，非生产入场承诺,6,0,Training/step3/revision/results/jobs.csv,前推可用上界,保留未知,名义值不证明实际执行。历史出现不保证上线可用,lora,H100,4,0,0.0
+X04,span_s,POST,s,仅限评价,事后,观测跨度,6,6,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,lora,H100,4,6,1.0
+X04,valid_s,POST,s,仅限评价,事后,有效秒,6,6,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,lora,H100,4,6,1.0
+X04,readable_at,CLOCK,时刻,历史估计,记录或外部给出,历史结果可读时刻,6,0,Training/step3/revision/results/jobs.csv,前推可用上界,保留未知,名义值不证明实际执行。历史出现不保证上线可用,lora,H100,4,0,0.0
+X04,observed_end,POST,原时标,仅限评价,事后,观测末时刻，仅历史供体可筛前推,6,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,lora,H100,4,0,0.0
+X04,work_qty,A,任务量,仅限评价,未绑定,已完成训练工作量，保留接口,6,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,lora,H100,4,0,0.0
+X04,throughput,A,任务量/s,仅限评价,未绑定,实际吞吐，保留接口,6,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,lora,H100,4,0,0.0
+X04,quality_reached,A,布尔,仅限评价,未绑定,达到目标质量，保留接口,6,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,lora,H100,4,0,0.0
+X04,gpu,B0,型号,用户填写,若事前声明,GPU 型号,2,2,Training/step3/revision/results/jobs.csv,条件可用,无同型则弃算,名义值不证明实际执行。历史出现不保证上线可用,full,H100,4,1,1.0
+X04,active_cards,B0,卡,计划,若事前声明,单组运行卡数,2,2,Training/step3/revision/results/jobs.csv,条件可用,无同型则弃算,名义值不证明实际执行。历史出现不保证上线可用,full,H100,4,1,1.0
+X04,business,B1,类,用户填写,若事前声明,扩散 / 语言全参 / 语言高效微调,2,2,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,full,H100,4,1,1.0
+X04,method,B2,类,用户填写,若事前声明,全参、LoRA、QLoRA 或扩散,2,2,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,full,H100,4,1,1.0
+X04,size_B,B2,十亿,查表,若事前声明,明确型号名义规模首个数值 B，E、乘积及无值留空,2,2,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,full,H100,4,2,1.0
+X04,model,B2,型号,用户填写,若事前声明,完整型号，相同规模并不等同,2,2,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,full,H100,4,2,1.0
+X04,precision,B2,类型,用户填写,若事前声明,明确的训练精度，不以量化推断,2,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,full,H100,4,0,0.0
+X04,batch,B3,样本/步,用户填写,若事前声明,名义全局批量,2,2,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,full,H100,4,1,1.0
+X04,microbatch,B3,样本,用户填写,若事前声明,名义微批大小,2,2,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,full,H100,4,1,1.0
+X04,accum,B3,微批/步,用户填写,若事前声明,名义累积次数,2,2,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,full,H100,4,1,1.0
+X04,seq_or_resolution,B3,令牌或像素,用户填写,若事前声明,计划序列长度或分辨率,2,2,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,full,H100,4,1,1.0
+X04,dp,B3,路,用户填写,若事前声明,数据并行,2,2,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,full,H100,4,1,1.0
+X04,tp,B3,路,用户填写,若事前声明,张量并行,2,2,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,full,H100,4,1,1.0
+X04,pp,B3,路,用户填写,若事前声明,流水并行,2,2,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,full,H100,4,1,1.0
+X04,save_rule,B3,步,用户填写,若事前声明,名义保存间隔，未报不作关闭,2,2,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,full,H100,4,1,1.0
+X04,eval_step,B3,步,用户填写,若事前声明,可绑定的计划验证间隔,2,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,full,H100,4,0,0.0
+X04,full_W,CAL,W,历史估计,独立历史测量后，可读时点未证,独立作业全窗均值，四卡域,2,2,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,full,H100,4,2,1.0
+X04,body_W,CAL,W,历史估计,独立历史测量后，可读时点未证,独立作业仅去首谷后，四卡域,2,2,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,full,H100,4,2,1.0
+X04,e_Wh,CAL,Wh,历史估计,独立历史测量后，可读时点未证,独立作业首谷四卡亏电,2,2,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,full,H100,4,2,1.0
+X04,d_s,CAL,s,历史估计,独立历史测量后，可读时点未证,独立作业首谷有效时长,2,2,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,full,H100,4,2,1.0
+X04,start,CLOCK,原时标,假设,记录或外部给出,记录首点，非生产入场承诺,2,0,Training/step3/revision/results/jobs.csv,前推可用上界,保留未知,名义值不证明实际执行。历史出现不保证上线可用,full,H100,4,0,0.0
+X04,span_s,POST,s,仅限评价,事后,观测跨度,2,2,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,full,H100,4,2,1.0
+X04,valid_s,POST,s,仅限评价,事后,有效秒,2,2,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,full,H100,4,2,1.0
+X04,readable_at,CLOCK,时刻,历史估计,记录或外部给出,历史结果可读时刻,2,0,Training/step3/revision/results/jobs.csv,前推可用上界,保留未知,名义值不证明实际执行。历史出现不保证上线可用,full,H100,4,0,0.0
+X04,observed_end,POST,原时标,仅限评价,事后,观测末时刻，仅历史供体可筛前推,2,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,full,H100,4,0,0.0
+X04,work_qty,A,任务量,仅限评价,未绑定,已完成训练工作量，保留接口,2,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,full,H100,4,0,0.0
+X04,throughput,A,任务量/s,仅限评价,未绑定,实际吞吐，保留接口,2,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,full,H100,4,0,0.0
+X04,quality_reached,A,布尔,仅限评价,未绑定,达到目标质量，保留接口,2,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,full,H100,4,0,0.0
+X04,gpu,B0,型号,用户填写,若事前声明,GPU 型号,2,2,Training/step3/revision/results/jobs.csv,条件可用,无同型则弃算,名义值不证明实际执行。历史出现不保证上线可用,lora,A100,4,1,1.0
+X04,active_cards,B0,卡,计划,若事前声明,单组运行卡数,2,2,Training/step3/revision/results/jobs.csv,条件可用,无同型则弃算,名义值不证明实际执行。历史出现不保证上线可用,lora,A100,4,1,1.0
+X04,business,B1,类,用户填写,若事前声明,扩散 / 语言全参 / 语言高效微调,2,2,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,A100,4,1,1.0
+X04,method,B2,类,用户填写,若事前声明,全参、LoRA、QLoRA 或扩散,2,2,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,A100,4,1,1.0
+X04,size_B,B2,十亿,查表,若事前声明,明确型号名义规模首个数值 B，E、乘积及无值留空,2,1,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,A100,4,1,0.5
+X04,model,B2,型号,用户填写,若事前声明,完整型号，相同规模并不等同,2,2,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,A100,4,2,1.0
+X04,precision,B2,类型,用户填写,若事前声明,明确的训练精度，不以量化推断,2,1,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,A100,4,1,0.5
+X04,batch,B3,样本/步,用户填写,若事前声明,名义全局批量,2,2,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,A100,4,1,1.0
+X04,microbatch,B3,样本,用户填写,若事前声明,名义微批大小,2,2,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,A100,4,1,1.0
+X04,accum,B3,微批/步,用户填写,若事前声明,名义累积次数,2,2,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,A100,4,1,1.0
+X04,seq_or_resolution,B3,令牌或像素,用户填写,若事前声明,计划序列长度或分辨率,2,2,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,A100,4,1,1.0
+X04,dp,B3,路,用户填写,若事前声明,数据并行,2,2,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,A100,4,1,1.0
+X04,tp,B3,路,用户填写,若事前声明,张量并行,2,2,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,A100,4,1,1.0
+X04,pp,B3,路,用户填写,若事前声明,流水并行,2,2,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,A100,4,1,1.0
+X04,save_rule,B3,步,用户填写,若事前声明,名义保存间隔，未报不作关闭,2,2,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,A100,4,1,1.0
+X04,eval_step,B3,步,用户填写,若事前声明,可绑定的计划验证间隔,2,0,Training/step3/revision/results/jobs.csv,条件可用,跳过此条件,名义值不证明实际执行。历史出现不保证上线可用,lora,A100,4,0,0.0
+X04,full_W,CAL,W,历史估计,独立历史测量后，可读时点未证,独立作业全窗均值，四卡域,2,2,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,lora,A100,4,2,1.0
+X04,body_W,CAL,W,历史估计,独立历史测量后，可读时点未证,独立作业仅去首谷后，四卡域,2,2,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,lora,A100,4,2,1.0
+X04,e_Wh,CAL,Wh,历史估计,独立历史测量后，可读时点未证,独立作业首谷四卡亏电,2,2,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,lora,A100,4,2,1.0
+X04,d_s,CAL,s,历史估计,独立历史测量后，可读时点未证,独立作业首谷有效时长,2,2,Training/step3/revision/results/jobs.csv,仅训练折估计,保留未知,名义值不证明实际执行。历史出现不保证上线可用,lora,A100,4,2,1.0
+X04,start,CLOCK,原时标,假设,记录或外部给出,记录首点，非生产入场承诺,2,0,Training/step3/revision/results/jobs.csv,前推可用上界,保留未知,名义值不证明实际执行。历史出现不保证上线可用,lora,A100,4,0,0.0
+X04,span_s,POST,s,仅限评价,事后,观测跨度,2,2,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,lora,A100,4,2,1.0
+X04,valid_s,POST,s,仅限评价,事后,有效秒,2,2,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,lora,A100,4,2,1.0
+X04,readable_at,CLOCK,时刻,历史估计,记录或外部给出,历史结果可读时刻,2,0,Training/step3/revision/results/jobs.csv,前推可用上界,保留未知,名义值不证明实际执行。历史出现不保证上线可用,lora,A100,4,0,0.0
+X04,observed_end,POST,原时标,仅限评价,事后,观测末时刻，仅历史供体可筛前推,2,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,lora,A100,4,0,0.0
+X04,work_qty,A,任务量,仅限评价,未绑定,已完成训练工作量，保留接口,2,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,lora,A100,4,0,0.0
+X04,throughput,A,任务量/s,仅限评价,未绑定,实际吞吐，保留接口,2,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,lora,A100,4,0,0.0
+X04,quality_reached,A,布尔,仅限评价,未绑定,达到目标质量，保留接口,2,0,Training/step3/revision/results/jobs.csv,不作目标输入,保留未知,名义值不证明实际执行。历史出现不保证上线可用,lora,A100,4,0,0.0

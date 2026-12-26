@@ -1,0 +1,74 @@
+{
+  "scope": "synthetic_arithmetic_only",
+  "hardware": "DEMO-GPU",
+  "origin": "2027-01-01T00:00:00+08:00",
+  "unit": {"time": "s", "power": "W", "energy": "kWh"},
+  "idle_W_card": 50,
+  "pulse": {"high_W_card": 600, "low_W_card": 200, "high_s": 10, "low_s": 10},
+  "startup": {"start_W_card": 125, "body_W_card": 500, "cold_s": 120, "warm_s": 90},
+  "toy_cases": [
+    {
+      "id": "sync", "installed": 10, "duration_s": 900,
+      "groups": [
+        {"cards": [0,1,2,3], "start_s": 0, "mode": "ongoing", "phase_s": 0},
+        {"cards": [4,5,6,7], "start_s": 0, "mode": "ongoing", "phase_s": 0}
+      ],
+      "expected": {"active_kWh": 0.800, "idle_kWh": 0.025, "total_kWh": 0.825,
+                   "min_1s_W": 1700, "max_1s_W": 4900, "means_900s_W": [3300]}
+    },
+    {
+      "id": "stagger", "installed": 10, "duration_s": 900,
+      "groups": [
+        {"cards": [0,1,2,3], "start_s": 0, "mode": "ongoing", "phase_s": 0},
+        {"cards": [4,5,6,7], "start_s": 0, "mode": "ongoing", "phase_s": 10}
+      ],
+      "expected": {"active_kWh": 0.800, "idle_kWh": 0.025, "total_kWh": 0.825,
+                   "min_1s_W": 3300, "max_1s_W": 3300, "means_900s_W": [3300]}
+    },
+    {
+      "id": "cold", "installed": 4, "duration_s": 1800,
+      "groups": [{"cards": [0,1,2,3], "start_s": 840, "mode": "cold"}],
+      "expected": {"active_kWh": 0.48333333333333334, "idle_kWh": 0.04666666666666667, "total_kWh": 0.5300,
+                   "min_1s_W": 200, "max_1s_W": 2000, "means_900s_W": [220,1900]}
+    },
+    {
+      "id": "warm", "installed": 4, "duration_s": 1800,
+      "groups": [{"cards": [0,1,2,3], "start_s": 840, "mode": "warm"}],
+      "expected": {"active_kWh": 0.49583333333333335, "idle_kWh": 0.04666666666666667, "total_kWh": 0.5425,
+                   "min_1s_W": 200, "max_1s_W": 2000, "means_900s_W": [220,1950]}
+    },
+    {
+      "id": "tail", "installed": 4, "duration_s": 911,
+      "groups": [{"cards": [0,1,2,3], "start_s": 0, "mode": "ongoing", "phase_s": 0}],
+      "expected": {"active_kWh": 0.4068888888888889, "idle_kWh": 0, "total_kWh": 0.4068888888888889,
+                   "min_1s_W": 800, "max_1s_W": 2400, "means_900s_W": [1600,2254.5454545454545]}
+    }
+  ],
+  "schedule_only": {
+    "installed": 1000, "group_size": 16, "actual_job_start": null,
+    "boundary_state": "already_running", "initial_phase": "unknown",
+    "service_assumption": "continuous_backlog_while_running",
+    "transition_assumption": "no_extra_downtime_in_plan",
+    "group_phase_options": ["aligned", "fixed_offsets", "seeded_random_offsets"],
+    "group_seed_example": 2412, "parameter_source": "not_provided",
+    "resolution_s": [1,60,900,3600],
+    "periods": [
+      {"from_s": 0, "to_s": 28800, "running": 896, "full_groups": 56, "extra_group_cards": 0, "idle": 104},
+      {"from_s": 28800, "to_s": 72000, "running": 900, "full_groups": 56, "extra_group_cards": 4, "idle": 100},
+      {"from_s": 72000, "to_s": 86400, "running": 896, "full_groups": 56, "extra_group_cards": 0, "idle": 104}
+    ],
+    "horizons": [
+      {"hours": 24, "repeat_schedule_days": 1, "n_900s": 96, "active_card_h": 21552},
+      {"hours": 8760, "repeat_schedule_days": 365, "n_900s": 35040, "active_card_h": 7866480}
+    ]
+  },
+  "must_reject": [
+    {"id": "duplicate_card", "base": "sync", "path": ["groups",1,"cards",0], "value": 3, "error": "duplicate"},
+    {"id": "unknown_card", "base": "sync", "path": ["groups",1,"cards",0], "value": 10, "error": "card_id"},
+    {"id": "bad_phase", "base": "sync", "path": ["groups",0,"phase_s"], "value": 20, "error": "phase"},
+    {"id": "start_after_end", "base": "cold", "path": ["groups",0,"start_s"], "value": 1800, "error": "start"},
+    {"id": "lost_remainder", "base": "schedule_only", "path": ["periods",1,"extra_group_cards"], "value": 0, "error": "groups"},
+    {"id": "double_count", "base": "schedule_only", "path": ["periods",1,"idle"], "value": 104, "error": "balance"},
+    {"id": "gap", "base": "schedule_only", "path": ["periods",1,"from_s"], "value": 28801, "error": "coverage"}
+  ]
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "start": "2026-12-26T16:13:53.904964+08:00",
+    "finish": "2026-12-26T16:13:54.546246+08:00",
+    "command": "python -B src/fit.py --lock --repo ../.. --out <OUT>",
+    "exit": 0,
+    "stdout": "splits 390 68575 29aba3ab173b25c12af295ecd02dc4329fea34175b0f612caa18019557a7354b\r\n",
+    "stderr": ""
+  },
+  {
+    "start": "2026-12-26T16:13:54.556964+08:00",
+    "finish": "2026-12-26T16:14:06.196249+08:00",
+    "command": "python -B ../step3/revision/src/raw.py --repo ../.. --out <OUT>",
+    "exit": 0,
+    "stdout": "0 X04_001\r\n20 X04_096\r\n40 X04_040\r\n60 X04_099\r\n80 X04_014\r\n100 X04_087\r\n120 X04_151\r\n140 N10742844\r\n160 N10742993\r\nmesh complete\r\n",
+    "stderr": ""
+  },
+  {
+    "start": "2026-12-26T16:14:06.197248+08:00",
+    "finish": "2026-12-26T16:14:46.845600+08:00",
+    "command": "python -B src/fit.py --repo ../.. --out <OUT>",
+    "exit": 0,
+    "stdout": "splits 390 68575 29aba3ab173b25c12af295ecd02dc4329fea34175b0f612caa18019557a7354b\r\ngenerated predictions 12312 unique curves 2906 donor rows 157430\r\nscores 110808\r\ncomparisons 30970 field_effects 1352\r\n",
+    "stderr": ""
+  },
+  {
+    "start": "2026-12-26T16:14:46.846625+08:00",
+    "finish": "2026-12-26T16:14:50.352678+08:00",
+    "command": "python -B tests/fit.py --repo ../.. --out <OUT>",
+    "exit": 0,
+    "stdout": "LoRA 232.8887 201.7879 36.4937\r\nSD 178.6882 158.3842 192.5494\r\n29 checks\r\n[]\r\n",
+    "stderr": ""
+  },
+  {
+    "start": "2026-12-26T16:14:50.353689+08:00",
+    "finish": "2026-12-26T16:15:11.662115+08:00",
+    "command": "python -B src/shape.py --repo ../.. --out <OUT>",
+    "exit": 0,
+    "stdout": "shape 0 N10742766\r\nshape 25 N10742939\r\nshape 50 X04_006\r\nshape 75 X04_044\r\nshape 100 X04_075\r\nshape 125 X04_105\r\nshape 150 X04_139\r\nTables {'intervals': 16633, 'branches': 1702, 'scores': 22729, 'windows': 22874, 'overlay': 19302, 'support': 168, 'cycles': 9390, 'chains': 662, 'gap_rule': 164, 'detail937': 240, 'x04_windows': 1104, 'x04_B': 150}\r\n",
+    "stderr": ""
+  },
+  {
+    "start": "2026-12-26T16:15:11.663247+08:00",
+    "finish": "2026-12-26T16:15:15.174542+08:00",
+    "command": "python -B tests/shape.py --repo ../.. --out <OUT>",
+    "exit": 0,
+    "stdout": "151 checks 0 failed\r\n",
+    "stderr": ""
+  },
+  {
+    "start": "2026-12-26T16:15:15.175743+08:00",
+    "finish": "2026-12-26T16:15:19.448188+08:00",
+    "command": "python -B src/shape_fig.py --repo ../.. --out <OUT>",
+    "exit": 0,
+    "stdout": "shape_scales, shape_parameters, shape_low, shape_x04\r\n",
+    "stderr": ""
+  },
+  {
+    "start": "2026-12-26T16:15:19.450260+08:00",
+    "finish": "2026-12-26T16:15:29.338669+08:00",
+    "command": "python -B src/plan.py --repo ../.. --out <OUT>",
+    "exit": 0,
+    "stdout": "OK scenarios 103 registry IDs 31 schedule rows 5582 phase trials 64\r\n",
+    "stderr": "findfont: Failed to find font weight semibold, now using 700.\r\n"
+  },
+  {
+    "start": "2026-12-26T16:15:29.339792+08:00",
+    "finish": "2026-12-26T16:15:30.920379+08:00",
+    "command": "python -B tests/plan_check.py --repo ../.. --out <OUT>",
+    "exit": 0,
+    "stdout": "checks 169 failed 0\r\n",
+    "stderr": ""
+  },
+  {
+    "start": "2026-12-26T16:15:30.921375+08:00",
+    "finish": "2026-12-26T16:15:35.298309+08:00",
+    "command": "python -B src/mechanism.py --repo ../.. --out <OUT>",
+    "exit": 0,
+    "stdout": "an   11.607   3.191  14.799  2352.866\r\nstd     0.058   2.879   2.898   285.964\r\nmin    11.446   1.460  12.976  1742.165\r\n25%    11.599   1.576  13.177  2403.868\r\n50%    11.621   1.680  13.290  2509.839\r\n75%    11.643   2.348  13.794  2518.722\r\nmax    11.683   9.827  21.464  2536.979\r\n                      ae_H_s  ae_L_s  ae_T_s     ae_D  ae_PH_W   ae_PL_W  ae_amplitude_W  ae_mean_W\r\nprotocol method                                                                                    \r\nblock    independent  0.0422  2.5030  2.5222  12.2974   5.1055  203.3868        199.3468   260.8329\r\npool     independent  0.0410  2.3781  2.3976  11.6648   5.1202  188.0225        184.0140   247.2114\r\nsame     independent  0.0412  2.0371  2.0576   9.1268   6.0163  141.4183        138.1116   203.4040\r\n         share_H      0.0410  2.0371  2.0567   9.1274   6.0163  141.4183        138.1116   203.3788\r\n         share_H_PH   0.0410  2.0371  2.0567   9.1274   5.1202  141.4183        139.2531   202.4122\r\n       delta_H_s  delta_L_s  delta_T_s  delta_D  delta_PH_W  delta_PL_W  delta_amplitude_W  delta_mean_W  delta_H_median  delta_L_median\r\ncount    21.0000    21.0000    21.0000  21.0000     21.0000     21.0000            21.0000       21.0000         21.0000         21.0000\r\n50%       0.0437     0.0983     0.1283   0.0074      1.0505     32.7808            35.0240       11.9253          0.0079          0.0041\r\nmax       0.3688     2.1015     2.4703   0.1197      3.3103    422.0800           423.4193      276.2015          0.0296          0.0876\r\n                     ae_direct  ae_inverse         gain\r\nprotocol metric                                        \r\nblock    count       82.550776    1.448197    81.102579\r\n         length_s  1073.904606   21.441656  1052.462950\r\npool     count       68.960526    1.230921    67.729605\r\n         length_s   897.168540   19.516012   877.652528\r\nsame     count        0.920000    0.920000     0.000000\r\n         length_s    18.372866   18.372866     0.000000\r\n",
+    "stderr": ""
+  },
+  {
+    "start": "2026-12-26T16:15:35.299369+08:00",
+    "finish": "2026-12-26T16:15:41.988274+08:00",
+    "command": "python -B src/transfer.py --repo ../.. --out <OUT>",
+    "exit": 0,
+    "stdout": "                 observed_chain  predict_chain  conditional  donor_has_chain\r\nsource business                                                             \r\nS01    LoRA                   4              2            3                6\r\n       SD                    22             21           21               21\r\nX04    full                   3              0            3                0\r\n       lora                   0              0            0                0\r\n       qlora                  2              0            2                0\r\n                        ldc_W    ae_duty     ae_ramp  offset0_mae_W\r\nbusiness candidate                                                 \r\nLoRA     blocks     97.246573   3.656327  220.033115      88.859097\r\n         phase0      0.066589   0.270465    0.000000       0.231353\r\nSD       blocks     74.821787   0.064349  116.179442      24.388463\r\n         phase0      4.221137   0.376673  125.994506      -0.358162\r\nfull     blocks     16.428429  26.229541   20.927587       7.129888\r\n         phase0      0.000000   0.000000    0.000000       0.000000\r\nlora     blocks     -2.279010   7.556180   78.052645      -6.510076\r\n         phase0      0.000000   0.000000    0.000000       0.000000\r\nqlora    blocks      8.742279  -3.058793   50.282287       7.716178\r\n         phase0      0.000000   0.000000    0.000000       0.000000\r\n",
+    "stderr": ""
+  },
+  {
+    "start": "2026-12-26T16:15:41.989376+08:00",
+    "finish": "2026-12-26T16:15:46.624686+08:00",
+    "command": "python -B src/transfer.py --prior --repo ../.. --out <OUT>",
+    "exit": 0,
+    "stdout": "                 observed_chain  predict_chain  conditional  donor_has_chain\r\nsource business                                                             \r\nS01    LoRA                   2              4            2                5\r\n       SD                     9             10            9               11\r\n                        ldc_W   ae_duty     ae_ramp  offset0_mae_W\r\nbusiness candidate                                                \r\nLoRA     blocks     92.021823  3.514132  294.563569      83.357934\r\n         phase0      0.106137  0.516348    0.000000       0.303132\r\nSD       blocks     82.694903 -7.218815  443.946931      29.295006\r\n         phase0      1.891050 -1.794914    0.000000      -3.979438\r\n",
+    "stderr": ""
+  },
+  {
+    "start": "2026-12-26T16:15:46.625714+08:00",
+    "finish": "2026-12-26T16:15:55.461474+08:00",
+    "command": "python -B src/analysis4.py --repo ../.. --out <OUT>",
+    "exit": 0,
+    "stdout": "observations 686, curves 3706 minutes\r\n",
+    "stderr": ""
+  },
+  {
+    "start": "2026-12-26T16:15:55.462478+08:00",
+    "finish": "2026-12-26T16:15:56.784519+08:00",
+    "command": "python -B tests/recheck4.py --repo ../.. --out <OUT>",
+    "exit": 0,
+    "stdout": "independent cross checks 56\r\n",
+    "stderr": ""
+  },
+  {
+    "start": "2026-12-26T16:15:56.785512+08:00",
+    "finish": "2026-12-26T16:16:00.648068+08:00",
+    "command": "python -B src/decide.py --repo ../.. --out <OUT>",
+    "exit": 0,
+    "stdout": "checks 405 figures 19 decisions 264\r\n",
+    "stderr": ""
+  }
+]

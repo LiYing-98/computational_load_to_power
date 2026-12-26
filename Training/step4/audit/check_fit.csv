@@ -1,0 +1,30 @@
+﻿check_id,task,case_id,scope,metric,unit,expected,actual,abs_diff,tolerance,method,evidence,status,note
+FIT001,T01,identity,internal,symmetric_diff,runs,0,0,0,0,Step3 runs vs reconstructed manifest,results/jobs.csv,PASS,
+FIT002,T01,X04,internal,unique_runs,runs,251,251,0,0,count each original hash family independently,results/jobs.csv,PASS,
+FIT003,T01,X04,internal,known_precision,runs,9,9,0,0,original X04 metadata,results/fields.csv,PASS,
+FIT004,T01,strict,internal,eligible,runs,0,0,0,0,all original strict routes,results/fields.csv,PASS,原严格同配，当前为宽松条件
+FIT005,T04,group,internal,candidate_set_mismatches,fold_targets,0,0,0,0,rebuild training sets without splits or target measurements,audit/splits.csv,PASS,
+FIT006,T04,isolation,internal,identical_digest,predictions,12312,12312,0,0,deleted vs replaced vs prior future injection,audit/isolation.csv,PASS,所有层次与分项，覆盖弃算
+FIT007,T04,B0,internal,business_swap,predictions,1986,1986,0,0,identity and task removed from B0 model inputs,audit/isolation.csv,PASS,
+FIT008,T04,fit,internal,outside_training_or_link_mismatch,registries,0,0,0,0,resolve donors including aliases,results/donors.csv,PASS,
+FIT009,T04,B0_B1,internal,unexpected_donor_rule,registries,0,0,0,0,rebuild baseline and business filter,results/fit/registry.csv,PASS,
+FIT010,T04,F_R,internal,max_abs_difference,W4,0,4.329194780439138e-09,4.329194780439138e-09,1e-06,original aggregate and matrix least squares on every primary registry,results/fit/registry.csv,PASS,允许公开表小数舍入
+FIT011,T08,LoRA,internal,supported,count,11,11,0,0,original prior by independent clocks and support,results/fit/historical_prior.csv,PASS,
+FIT012,T08,LoRA,internal,windows,count,36,36,0,0,original prior by independent clocks and support,results/fit/historical_prior.csv,PASS,
+FIT013,T08,LoRA,internal,improved,count,11,11,0,0,original prior by independent clocks and support,results/fit/historical_prior.csv,PASS,
+FIT014,T08,SD,internal,supported,count,11,11,0,0,original prior by independent clocks and support,results/fit/historical_prior.csv,PASS,
+FIT015,T08,SD,internal,windows,count,82,82,0,0,original prior by independent clocks and support,results/fit/historical_prior.csv,PASS,
+FIT016,T08,SD,internal,improved,count,3,3,0,0,original prior by independent clocks and support,results/fit/historical_prior.csv,PASS,
+FIT017,T08,prior,internal,seconds,s,0,3.524291969370097e-12,3.524291969370097e-12,1e-06,reintegrate from independent Step3 windows and disjoint support,results/fit/prior_windows.csv,PASS,公开表舍入与浮点累积的绝对容差；原前推有同业务历史的22次
+FIT018,T08,prior,internal,card_hours,GPU_h,0,2.4253192047278088e-14,2.4253192047278088e-14,1e-08,reintegrate from independent Step3 windows and disjoint support,results/fit/prior_windows.csv,PASS,公开表舍入与浮点累积的绝对容差；原前推有同业务历史的22次
+FIT019,T08,prior,internal,prediction,W4,0,1.0772055247798562e-08,1.0772055247798562e-08,1e-06,reintegrate from independent Step3 windows and disjoint support,results/fit/prior_windows.csv,PASS,公开表舍入与浮点累积的绝对容差；原前推有同业务历史的22次
+FIT020,T08,prior,internal,energy,kWh_group,0,1.886135692075186e-11,1.886135692075186e-11,1e-08,reintegrate from independent Step3 windows and disjoint support,results/fit/prior_windows.csv,PASS,公开表舍入与浮点累积的绝对容差；原前推有同业务历史的22次
+FIT021,T08,prior,internal,vs_old,W4,0,4.630123839888256e-09,4.630123839888256e-09,1e-06,reintegrate from independent Step3 windows and disjoint support,results/fit/prior_windows.csv,PASS,公开表舍入与浮点累积的绝对容差；原前推有同业务历史的22次
+FIT022,T08,prior,internal,vs_new,W4,0,7.313815331144724e-09,7.313815331144724e-09,1e-06,reintegrate from independent Step3 windows and disjoint support,results/fit/prior_windows.csv,PASS,公开表舍入与浮点累积的绝对容差；原前推有同业务历史的22次
+FIT023,T08,N10742995,internal,record_span,s,2949.274994,2949.274994,0.0,1e-07,Step3 original 50 bins + support vs direct Step4 integration,results/scores.csv,PASS,prior-N10742995-B1-S/full，含尾段，32卡8节点，四卡均值及整组电量
+FIT024,T08,N10742995,internal,valid,s,2931.878114,2931.878114,0.0,1e-07,Step3 original 50 bins + support vs direct Step4 integration,results/scores.csv,PASS,prior-N10742995-B1-S/full，含尾段，32卡8节点，四卡均值及整组电量
+FIT025,T08,N10742995,internal,time,GPU_h,26.061138791111112,26.061138791111112,0.0,1e-08,Step3 original 50 bins + support vs direct Step4 integration,results/scores.csv,PASS,prior-N10742995-B1-S/full，含尾段，32卡8节点，四卡均值及整组电量
+FIT026,T08,N10742995,internal,observed_mean,W4,2175.8511345392217,2175.8511345388442,3.774403012357652e-10,1e-06,Step3 original 50 bins + support vs direct Step4 integration,results/scores.csv,PASS,prior-N10742995-B1-S/full，含尾段，32卡8节点，四卡均值及整组电量
+FIT027,T08,N10742995,internal,observed_energy,kWh_group,14.17628960150581,14.176289601503349,2.460254222569347e-12,1e-08,Step3 original 50 bins + support vs direct Step4 integration,results/scores.csv,PASS,prior-N10742995-B1-S/full，含尾段，32卡8节点，四卡均值及整组电量
+FIT028,T08,N10742995,internal,predicted_mean,W4,1735.4854414920785,1735.4854414966687,4.590219759847969e-09,1e-06,Step3 original 50 bins + support vs direct Step4 integration,results/scores.csv,PASS,prior-N10742995-B1-S/full，含尾段，32卡8节点，四卡均值及整组电量
+FIT029,T08,N10742995,internal,predicted_energy,kWh_group,11.307181740169451,11.307181740199356,2.9904967391303217e-11,1e-08,Step3 original 50 bins + support vs direct Step4 integration,results/scores.csv,PASS,prior-N10742995-B1-S/full，含尾段，32卡8节点，四卡均值及整组电量
