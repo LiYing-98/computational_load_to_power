@@ -1,0 +1,41 @@
+﻿case,clock,target,expected,actual,status,reason,result,evidence
+obs_zero,calendar,group g,invalid_positive_card_count,invalid_positive_card_count,reject,identity group=g side=observation row=2 reason=invalid_positive_card_count,PASS,results/ib/extra/obs_zero/receipt.json
+obs_negative,calendar,group g,invalid_positive_card_count,invalid_positive_card_count,reject,identity group=g side=observation row=2 reason=invalid_positive_card_count,PASS,results/ib/extra/obs_negative/receipt.json
+obs_fraction,calendar,group g,invalid_positive_card_count,invalid_positive_card_count,reject,identity group=g side=observation row=2 reason=invalid_positive_card_count,PASS,results/ib/extra/obs_fraction/receipt.json
+obs_bool,calendar,group g,invalid_positive_card_count,invalid_positive_card_count,reject,identity group=g side=observation row=2 reason=invalid_positive_card_count,PASS,results/ib/extra/obs_bool/receipt.json
+obs_missing_term,calendar,group g,invalid_card_ids,invalid_card_ids,reject,identity group=g side=observation row=2 reason=invalid_card_ids,PASS,results/ib/extra/obs_missing_term/receipt.json
+obs_negative_id,calendar,group g,invalid_card_ids,invalid_card_ids,reject,identity group=g side=observation row=2 reason=invalid_card_ids,PASS,results/ib/extra/obs_negative_id/receipt.json
+obs_large,calendar,group g,count_vs_ids,count_vs_ids,reject,identity group=g side=observation row=2 reason=count_vs_ids,PASS,results/ib/extra/obs_large/receipt.json
+obs_masked_late,calendar,group g,card_ids_conflict,card_ids_conflict,reject,identity group=g side=observation row=2 reason=card_ids_conflict,PASS,results/ib/extra/obs_masked_late/receipt.json
+obs_masked_late_relative,relative,group g,card_ids_conflict,card_ids_conflict,reject,identity group=g side=observation row=2 reason=card_ids_conflict,PASS,results/ib/extra/obs_masked_late_relative/receipt.json
+obs_partial_count,calendar,group g,count_only,count_only,scored,,PASS,results/ib/extra/obs_partial_count/receipt.json
+obs_partial_unknown,calendar,group g,unverified,unverified,scored,,PASS,results/ib/extra/obs_partial_unknown/receipt.json
+obs_partial_unknown_relative,relative,group g,unverified,unverified,scored,,PASS,results/ib/extra/obs_partial_unknown_relative/receipt.json
+obs_mixed_anchored,calendar,group g,verified,verified,scored,,PASS,results/ib/extra/obs_mixed_anchored/receipt.json
+obs_plan,calendar,group g,reject_plan,reject_plan,reject,reject_plan,PASS,results/ib/extra/obs_plan/receipt.json
+obs_domain,calendar,group g,reject_domain,reject_domain,reject,reject_domain,PASS,results/ib/extra/obs_domain/receipt.json
+obs_zone,calendar,group g,reject_clock,reject_clock,reject,reject_clock,PASS,results/ib/extra/obs_zone/receipt.json
+obs_epoch,calendar,group g,reject_clock,reject_clock,reject,reject_clock,PASS,results/ib/extra/obs_epoch/receipt.json
+obs_legacy,calendar,group g,missing_clock_or_plan,missing_clock_or_plan,reject,missing_clock_or_plan,PASS,results/ib/extra/obs_legacy/receipt.json
+obs_legacy_relative,relative,group g,verified,verified,scored,,PASS,results/ib/extra/obs_legacy_relative/receipt.json
+side_number,relative,group g,count_vs_ids,count_vs_ids,reject,identity group=g side=prediction row=2 reason=count_vs_ids,PASS,results/ib/extra/side_number/receipt.json
+side_later,relative,group g,card_ids_conflict,card_ids_conflict,reject,identity group=g side=prediction row=2 reason=card_ids_conflict,PASS,results/ib/extra/side_later/receipt.json
+side_pred_partial,relative,group g,count_only,count_only,scored,,PASS,results/ib/extra/side_pred_partial/receipt.json
+side_pred_missing,relative,group g,unverified,unverified,scored,,PASS,results/ib/extra/side_pred_missing/receipt.json
+side_pred_series_only,relative,group g,count_only,count_only,scored,,PASS,results/ib/extra/side_pred_series_only/receipt.json
+side_wrong_group,relative,group g,reject_group,reject_group,reject,reject_group,PASS,results/ib/extra/side_wrong_group/receipt.json
+side_no_intersection,relative,group g,card_ids_conflict,card_ids_conflict,reject,identity group=g side=observation row=1 reason=card_ids_conflict,PASS,results/ib/extra/side_no_intersection/receipt.json
+side_earlier_unknown,relative,group g,card_ids_conflict,card_ids_conflict,reject,identity group=g side=observation row=2 reason=card_ids_conflict,PASS,results/ib/extra/side_earlier_unknown/receipt.json
+side_other_group,relative,group g,verified,verified,scored,,PASS,results/ib/extra/side_other_group/receipt.json
+B0_space,,plan,known,known,known,,PASS,results/ib/extra/B0_space/receipt.json
+B0_spaced_sd,,plan,business_conflict,business_conflict,reject,B0 group=g reason=business_conflict,PASS,results/ib/extra/B0_spaced_sd/receipt.json
+B0_null,,plan,business_not_string,business_not_string,reject,B0 group=g reason=business_not_string,PASS,results/ib/extra/B0_null/receipt.json
+B0_bool,,plan,business_not_string,business_not_string,reject,B0 group=g reason=business_not_string,PASS,results/ib/extra/B0_bool/receipt.json
+B0_num,,plan,business_not_string,business_not_string,reject,B0 group=g reason=business_not_string,PASS,results/ib/extra/B0_num/receipt.json
+B0_list,,plan,business_not_string,business_not_string,reject,B0 group=g reason=business_not_string,PASS,results/ib/extra/B0_list/receipt.json
+B0_mapping,,plan,business_not_string,business_not_string,reject,B0 group=g reason=business_not_string,PASS,results/ib/extra/B0_mapping/receipt.json
+resume_ok,,plan,known,known,known,,PASS,results/ib/extra/resume_ok/receipt.json
+resume_bad,,plan,business_conflict,business_conflict,reject,B0 group=g reason=business_conflict,PASS,results/ib/extra/resume_bad/receipt.json
+multi_no_parameter,,plan,known,known,known,,PASS,results/ib/extra/multi_no_parameter/receipt.json
+multi_bad_unknown,,plan,business_conflict,business_conflict,reject,B0 group=h reason=business_conflict,PASS,results/ib/extra/multi_bad_unknown/receipt.json
+multi_bad_match,,plan,business_conflict,business_conflict,reject,B0 group=h reason=business_conflict,PASS,results/ib/extra/multi_bad_match/receipt.json

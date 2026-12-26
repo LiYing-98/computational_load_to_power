@@ -1,0 +1,66 @@
+{
+  "stage": "Training/step4/revision_2",
+  "status": "completed",
+  "decision": "pending_scientific_review",
+  "frozen": false,
+  "published": false,
+  "fixed_reference": "9afea29b65aca4823067b1ca5a07508b08e1d879",
+  "kit_sha256": "ceb819686d2223ab016ef328bda294f486430bc7eb6391bc61e6380835ebee78",
+  "checks": {
+    "M": "PASS",
+    "I": "PASS",
+    "B": "PASS",
+    "REG": "PASS"
+  },
+  "blockers": [],
+  "inputs": {
+    "matched_public": 130,
+    "protected": 4583,
+    "outside_status_unchanged": true
+  },
+  "corrected_cases": {
+    "M": 8,
+    "I": 28,
+    "B": 8,
+    "total": 44,
+    "failed": 0
+  },
+  "historical_regression": {
+    "fixtures": 7,
+    "catalog": 47,
+    "schedule_seed_pairs": 98,
+    "archive_fields": 5510,
+    "independent_fields": 1531
+  },
+  "replay": {
+    "keyed_tables": 20,
+    "keyed_rows": 10921,
+    "files": 854,
+    "differences": 0,
+    "independent_copy": "PASS"
+  },
+  "tolerances_absolute": {
+    "W": 0.00001,
+    "kWh": 1e-9,
+    "s": 0.000001,
+    "ordering": "exact"
+  },
+  "inherited_precision_limit": {
+    "annual_sums_s": [
+      900,
+      3600
+    ],
+    "single_window_scale0": "unchanged_between_versions_but_outside_absolute_tolerance_vs_decimal",
+    "evidence": "results/reg/scale0_roundoff.csv"
+  },
+  "review_limits": [
+    "仅作现有 S01 扩散训练同批内部复核",
+    "先结束只对应 3 个代表，另 14 次缺同档历史，历史当时可读性未证",
+    "合成用例与日历不代表实测预测精度",
+    "不重估参数、相位和偏移，未更新原 R03 和 R04",
+    "整年单窗累计不作为高精度年表依据"
+  ],
+  "report": "reports/main.md",
+  "acceptance": "audit/acceptance.csv",
+  "file_manifest": "audit/outputs.csv"
+}

@@ -1,0 +1,86 @@
+[
+  {
+    "command": "python -B src/baseline.py --repo ../../.. --out .runtime/clean_01",
+    "started": "2026-12-26T21:34:19.500951+08:00",
+    "elapsed_s": 22.094,
+    "code": 0,
+    "log_tail": "verified 130 listed, 4583 protected"
+  },
+  {
+    "command": "python -B src/m.py --repo ../../.. --out .runtime/clean_01 --part legacy",
+    "started": "2026-12-26T21:34:41.603618+08:00",
+    "elapsed_s": 2.469,
+    "code": 0,
+    "log_tail": "legacy origin matched 50 requests, forecasts 1265 events"
+  },
+  {
+    "command": "python -B tests/ib_cases.py --repo ../../.. --out .runtime/clean_01 --part frozen",
+    "started": "2026-12-26T21:34:44.080203+08:00",
+    "elapsed_s": 9.469,
+    "code": 0,
+    "log_tail": "frozen 36 {'scored': 28, 'known': 5, 'unknown': 3, 'reject': 0}"
+  },
+  {
+    "command": "python -B src/m.py --repo ../../.. --out .runtime/clean_01 --part seal",
+    "started": "2026-12-26T21:34:53.551610+08:00",
+    "elapsed_s": 1.094,
+    "code": 0,
+    "log_tail": "M sealed 50 requests, 108 plans, 114 candidates, 100 isolation checks"
+  },
+  {
+    "command": "python -B src/m.py --repo ../../.. --out .runtime/clean_01 --part view",
+    "started": "2026-12-26T21:34:54.646168+08:00",
+    "elapsed_s": 3.968,
+    "code": 0,
+    "log_tail": "M view ready 34 rows including tails"
+  },
+  {
+    "command": "python -B src/m.py --repo ../../.. --out .runtime/clean_01 --part score",
+    "started": "2026-12-26T21:34:58.606188+08:00",
+    "elapsed_s": 0.735,
+    "code": 0,
+    "log_tail": "M score 108 36 10"
+  },
+  {
+    "command": "python -B tests/ib_cases.py --repo ../../.. --out .runtime/clean_01 --part corrected",
+    "started": "2026-12-26T21:34:59.351831+08:00",
+    "elapsed_s": 18.968,
+    "code": 0,
+    "log_tail": "corrected 36 {'scored': 10, 'known': 3, 'unknown': 2, 'reject': 21}\r\nAdditional IB checks (not part of 44): 40"
+  },
+  {
+    "command": "python -B src/regression.py --repo ../../.. --out .runtime/clean_01",
+    "started": "2026-12-26T21:35:18.316725+08:00",
+    "elapsed_s": 10.938,
+    "code": 0,
+    "log_tail": "REG comparisons 5510 failures 0"
+  },
+  {
+    "command": "python -B tests/independent_m.py --repo ../../.. --out .runtime/clean_01",
+    "started": "2026-12-26T21:35:29.247421+08:00",
+    "elapsed_s": 1.125,
+    "code": 0,
+    "log_tail": "458411e-09, 'group_kW_as_W': 8.836650522425771e-08, 'job_abs_kWh': 4.108602347230317e-11, 'delta_W4': 4.408178710946231e-09, 'cohort_W4': 2.590411440905882e-09, 'cohort_group_W': 3.4707227314356714e-08, 'cohort_abs_kWh': 1.0062706223834539e-10, 'cohort_gain_W4': 1.2503944546438106e-09, 'median_gain_W4': 1.8617498653838993e-09, 'catalog_W4': 1.2568079910124652e-09, 'contribution_W4': 9.157261615655443e-10, 'contrast_W4': 1.0526086668960488e-09}}"
+  },
+  {
+    "command": "python -B tests/reg_check.py --repo ../../.. --out .runtime/clean_01",
+    "started": "2026-12-26T21:35:30.376196+08:00",
+    "elapsed_s": 0.578,
+    "code": 0,
+    "log_tail": "7, 'original_schedule_seeds': 98, 'archive_fields': 5510, 'independent_fields': 1531, 'independent_failures': 0, 'archive_scopes': Counter({'pool': 3920, 'annual': 520, 'schedules': 490, 'catalog': 470, 'continuation': 85, 'fixtures': 7, 'metadata': 7, 'offgrid': 4, 'annual_window': 4, 'reserve': 3}), 'independent_scopes': Counter({'schedules': 686, 'annual': 468, 'catalog': 325, 'zero_unknown': 26, 'midnight': 13, 'offgrid': 8, 'reserve': 5})}"
+  },
+  {
+    "command": "python -B tests/cases.py --repo ../../.. --out .runtime/clean_01",
+    "started": "2026-12-26T21:35:30.956705+08:00",
+    "elapsed_s": 1.813,
+    "code": 0,
+    "log_tail": "PASS new 44, archived/revised IB receipts 72 additional 40 M permutations incl empty 1480"
+  },
+  {
+    "command": "python -B src/baseline.py --repo ../../.. --out .runtime/clean_01 --end",
+    "started": "2026-12-26T21:35:32.776512+08:00",
+    "elapsed_s": 16.75,
+    "code": 0,
+    "log_tail": "protected AND external worktree unchanged"
+  }
+]

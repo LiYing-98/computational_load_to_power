@@ -1,0 +1,37 @@
+[
+  {
+    "command": "python -B src/baseline.py --repo ../../.. --out .runtime/independent_01",
+    "started": "2026-12-26T21:35:11.758545+08:00",
+    "elapsed_s": 27.312,
+    "code": 0,
+    "log_tail": "verified 130 listed, 4583 protected"
+  },
+  {
+    "command": "python -B tests/independent_m.py --repo ../../.. --out .runtime/independent_01",
+    "started": "2026-12-26T21:35:41.284168+08:00",
+    "elapsed_s": 1.219,
+    "code": 0,
+    "log_tail": "458411e-09, 'group_kW_as_W': 8.836650522425771e-08, 'job_abs_kWh': 4.108602347230317e-11, 'delta_W4': 4.408178710946231e-09, 'cohort_W4': 2.590411440905882e-09, 'cohort_group_W': 3.4707227314356714e-08, 'cohort_abs_kWh': 1.0062706223834539e-10, 'cohort_gain_W4': 1.2503944546438106e-09, 'median_gain_W4': 1.8617498653838993e-09, 'catalog_W4': 1.2568079910124652e-09, 'contribution_W4': 9.157261615655443e-10, 'contrast_W4': 1.0526086668960488e-09}}"
+  },
+  {
+    "command": "python -B tests/reg_check.py --repo ../../.. --out .runtime/independent_01",
+    "started": "2026-12-26T21:35:42.500085+08:00",
+    "elapsed_s": 0.562,
+    "code": 0,
+    "log_tail": "7, 'original_schedule_seeds': 98, 'archive_fields': 5510, 'independent_fields': 1531, 'independent_failures': 0, 'archive_scopes': Counter({'pool': 3920, 'annual': 520, 'schedules': 490, 'catalog': 470, 'continuation': 85, 'fixtures': 7, 'metadata': 7, 'offgrid': 4, 'annual_window': 4, 'reserve': 3}), 'independent_scopes': Counter({'schedules': 686, 'annual': 468, 'catalog': 325, 'zero_unknown': 26, 'midnight': 13, 'offgrid': 8, 'reserve': 5})}"
+  },
+  {
+    "command": "python -B tests/cases.py --repo ../../.. --out .runtime/independent_01",
+    "started": "2026-12-26T21:35:43.067540+08:00",
+    "elapsed_s": 1.532,
+    "code": 0,
+    "log_tail": "PASS new 44, archived/revised IB receipts 72 additional 40 M permutations incl empty 1480"
+  },
+  {
+    "command": "python -B src/baseline.py --repo ../../.. --out .runtime/independent_01 --end",
+    "started": "2026-12-26T21:35:44.600481+08:00",
+    "elapsed_s": 15.437,
+    "code": 0,
+    "log_tail": "protected AND external worktree unchanged"
+  }
+]

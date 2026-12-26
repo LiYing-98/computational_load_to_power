@@ -1,0 +1,146 @@
+{
+  "G01": {
+    "scope": "known_components",
+    "step_s": 60,
+    "two_groups_W": [
+      [
+        0,
+        0
+      ],
+      [
+        100,
+        100
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        600,
+        300
+      ],
+      [
+        500,
+        300
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        50,
+        null
+      ],
+      [
+        80,
+        null
+      ]
+    ]
+  },
+  "G02": {
+    "scope": "known_components",
+    "step_s": 60,
+    "two_groups_W": [
+      [
+        100,
+        100
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        800,
+        200
+      ]
+    ]
+  },
+  "G03": {
+    "scope": "known_components",
+    "step_s": 60,
+    "two_groups_W": [
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ]
+    ]
+  },
+  "C01": {
+    "clock_origin": "2027-01-01T00:05:00+08:00",
+    "duration_s": 7500,
+    "group_intervals_s_W": [
+      [
+        0,
+        600,
+        300
+      ],
+      [
+        600,
+        3300,
+        600
+      ],
+      [
+        3300,
+        6900,
+        900
+      ],
+      [
+        6900,
+        7500,
+        1200
+      ]
+    ],
+    "observed_minus_predicted_W": 60
+  },
+  "C02": {
+    "clock_origin": "2027-01-01T00:00:00+08:00",
+    "duration_s": 3600,
+    "prediction_W": 600,
+    "observation_W": 500,
+    "observed_gap_s": [
+      0,
+      3
+    ]
+  },
+  "A01": {
+    "clock_origin": "2027-01-31T23:59:00+08:00",
+    "duration_s": 960,
+    "cards": 4,
+    "base_W_card": 500,
+    "start_s": 180,
+    "loss_Wh_card": 20,
+    "cut_s": 60,
+    "second_origin": "2027-02-01T00:00:00+08:00",
+    "age_s": 60
+  },
+  "I01": {
+    "metadata": {
+      "plan_id": "p",
+      "group_key": "g1",
+      "domain": "group",
+      "clock_origin": "2027-01-01T00:00:00+08:00"
+    },
+    "duration_s": 900,
+    "prediction_W": 1200,
+    "observation_W": 1100,
+    "observed_overrides": {
+      "control": {},
+      "other_plan": {
+        "plan_id": "q"
+      },
+      "other_origin": {
+        "clock_origin": "2027-01-01T00:15:00+08:00"
+      },
+      "other_group": {
+        "group_key": "g2"
+      },
+      "other_domain": {
+        "domain": "node4_mean"
+      }
+    }
+  }
+}
