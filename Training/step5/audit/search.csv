@@ -1,0 +1,12 @@
+﻿search_id,date_local,entry,keywords,outcome,evidence,limit
+L0,2026-12-26,"Step2 survey, CPU/step3, Node/step4","registry.csv, hardware_inventory, RAPL, Vinnana, X09, idle, inference, serving",18 线索按原重合组保留，10 个 CPU 调研入口只继承,audit/inherited_catalog.csv,旧访问不记作新下载
+S1,2026-12-26,NLR / OEDI / arXiv / NLR HPC / TOP500,"Kestrel H100 EPYC 9554 GPU nodes, data.nlr.gov 312 license, 2604.07345 idle",原站 312 v2 和论文正文、附录 A 已打开，OEDI 8651 及作者外复用目录同族,S01 S01L S01P HW1 DUP1 DUP2,元数据更新与文件版本分开
+S2,2026-12-26,DOISerbia / 本地论文,"Vinnana power CPU mixed GPU 55.354 RTX, Koszchar Xception",网页检索可定位，正文直开失败，按历史哈希读本机原文第 9、11、12、15、19 页,VIN,论文表均值
+S3,2026-12-26,Figshare / Scientific Data / 本地归档,High-resolution AI Data Center Training Workloads CPU RTX 3060 31654879,Figshare API、网页与论文直接访问受限，已开缓存元数据、README、LICENSE、95 CSV 并按独立时钟复算,X09,原包限许可边界
+S4,2026-12-26,Zenodo / OEDI / GitHub 作者仓库,neural networks multi GPU training CPU GPU power RAPL energy BUTTER-E power measurements CPU DRAM,查原始说明的节点瓦特列、每分钟和许可证，另查 GPU 板级包,BT1 BT2 Z1,无目标 CPU 对照
+S5,2026-12-26,SIAM / arXiv / GitHub,Energy Consumption in Parallel Neural Network Training Perun Huber ResNet FourCastNet raw data zenodo,出版 PDF 正文、代码说明、入口源文件及本机预印本图 6 和 7 已打开，LICENSE 路径 404，单页网络截图失败,HB HB1,未取得逐次 CPU 原表
+S6,2026-12-26,arXiv / Zenodo / GitHub,"CPU offloading energy consumption ZeRO DeepSpeed GPU RAPL dataset, Cross-Layer GH200 optimizer activation offload CPU power raw",核对 GH200 控制项和板级测点，未获得同域逐次可配对原始流,GH,批量变化且与 S01 平台不同
+S7,2026-12-26,Zenodo / GitHub / arXiv,"dataloader workers CPU power RAPL PyTorch preprocessing training, data staging, datasets raw power",查脚本线程参数默认值、GH200 数据管线及代码能耗项目,HB1 GH G1,默认值不能证明参数实际使用
+S8,2026-12-26,Hugging Face / GitHub / Zenodo,GPU CPU power traces deep learning training cpu_energy energy logs GPU RAPL datacenter traces dataset,实验日志数据卡、混合 HPC 遥测字段及 GPU 板级说明,HF Z2 Z1,不能识别目标任务、封装或全部 GPU
+S9,2026-12-26,arXiv / IOP / Zenodo,training H100 node power models PDU BMC IPMI GPU power CPU RAPL aggregate simultaneous measurement idle input,IOP 入口受限，另读 arXiv H100 论文，复核功率计和组件同时观测可能性,HN VIN Z2 GH,整机总量不能补 CPU 标签
+S10,2026-12-26,作者论文附件及开源工具,"training 1 2 4 8 GPUs RAPL power raw supplementary Xception, multi-GPU scaling environmental effect",RAW 附件可读，另一多卡论文全文入口失败，保留排除原因,SUP ALT,不能把电量份额、能耗软件或总功率当目标标签

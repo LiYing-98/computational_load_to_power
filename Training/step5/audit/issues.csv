@@ -1,0 +1,17 @@
+﻿issue_id,task,observation,response,effect,state,evidence
+I01,T00,包先在本阶段临时目录独立展开，START_HERE 指定包位置在仓库外,将本次解出的独立目录移到工程工作区根的 .runtime，原包与历史无覆盖，按清单校验,正式成果与材料分离,resolved,audit/package.txt
+I02,T00,本机 HEAD 与基准不同，初检 30 PUBLIC、4 LOCAL_VARIANT、1 DIFFERENT，按预期返回 REVIEW,检查差异，按历史回读与固定提交的树对象号、SHA-256 及字节核验另存 35 项,固定版复检全通过，原工作区保留,resolved,audit/differences.csv
+I03,T01,原包机器命名与匿名缓存路径不能直接等同,按时间、累计列、四卡数据和原文件对应关系逐机配对，复核 598 流,只证明同一来源代号的内部对应,resolved,audit/raw_match.csv
+I04,T01,初查时局部变量与工作路径同名，且个别目录表的来源键与初查预期不同,分开变量，按实际表头及原目录命名空间重新核对,早期查看未作为正式计算，原表不改,resolved,audit/inherited_catalog.csv
+I05,T01,计数器负增量、长间隔与辅助功率列非有限值,使用原累计值和有效交集，排除无效增量，另计 CPU 单独掩码,未把缺口补成零或正常区间,retained,results/meter/channels.csv
+I06,T04,Vinnana 及 X09 原站直开受限,改读本机已留存原文，检查许可、校验值及所有 CSV，保留来源链接,版本和标签资格可查，不能据此新增同域样本,resolved_by_cache,audit/external/readback.csv
+I07,T04,SIAM 单页截图失败，作者仓库 LICENSE 直链 404，部分论文入口受限,阅读可得出版正文、本机预印本图和作者说明，未取得材料只保留入口,未转发受限内容，缺逐次标签仍明示,limited,audit/search.csv
+I08,T06,隔离测试早期日期对象无法直接参与 JSON 序列化,将测试中时钟格式规范为 ISO 字符串，重新运行目标替换、移除与打乱,368 折预测和参数摘要均一致,resolved,audit/isolation.csv
+I09,T07,合成计划汇总时 plan_id 的输入与返回字段重复,按同一 ID 合并并逐条比对函数和命令行,19 项均重新计算，拒绝与未知分别记录,resolved,plans/summary.csv
+I10,T08,首次空目录复跑末步失败，环境回执的键顺序不同,保留失败退出码与差异，统一环境字段顺序，再从新目录独立复跑,核心表数值差为零，第二次通过,resolved,reproducibility/first_attempt.json
+I11,T02,秒块补查初次用全部块的索引套在完整块上，首例 502 与 462 不等,保留完整块的原始编号，只算真正相邻的局部峰距，缺口断开,20 套设置及 90 窗独立复核，未改主线预测,resolved,audit/independent/cycles.csv
+I12,T08,首轮复跑之后增加秒块核算和判断一致性核对,按同一数据从第三个空目录运行全部 26 步，增加两个键值对照表,151 项产物一致，未隐藏第一次失败,resolved,reproducibility/replay.json
+I13,T00,一次维护脚本尝试匹配已经排序的差异键，编辑条件未命中,核实已有代码已逐个排序，无需重复更改,无数值或内容影响,no_change,src/inputs.py
+I14,T09,首个受限环境中的临时离线浏览器未能启动,使用获准的独立临时环境，离线读本阶段审阅页并核对桌面和手机宽度,368 折共 1840 行主要模型数据均可查,resolved,reproducibility/review.json
+I15,T09,首次检查交付目录时，在汇出独立复核表之前先查了该表证据路径,先汇总实测检查结果，再按验收表核对路径，完整重跑,研究预测与独立数据不变,resolved,tests/delivery.py
+I16,T09,摘要第二及第五页首次排版时超过预留页脚边界,调整图表间距，改写含代号的标题后旧文本断言提示变化，核对原意并增加新标题、分折估参及两类业务断言，重新回读,成品六页，无越界，已独立回读,resolved,reproducibility/brief.json

@@ -1,0 +1,69 @@
+{
+  "result": "PASS",
+  "start": "2026-12-27T00:26:32.309507+08:00",
+  "finished": "2026-12-27T00:27:12.808446+08:00",
+  "scientific_status": "completed_with_blockers",
+  "log": [
+    {
+      "command": "python -B -X utf8 KIT/examples/check.py tests/actual.json",
+      "program_sha256": "847d601ed0d111513fdaedd1058ad00c2d6e9fd5048cbf7767ebb49b5b7c625e",
+      "exit_code": 0,
+      "stdout": "Adapter export matches all 13 examples. Verify provenance separately.",
+      "stderr": ""
+    },
+    {
+      "command": "python -B -X utf8 src/planner.py plans/requests.json",
+      "program_sha256": "ae5581017be85a811474584458cef4c249433733dbc4aaf31984d2ec84faaf21",
+      "exit_code": 0,
+      "stderr": "",
+      "output_sha256": "5fa5a3fa4348caf7f1918b9e4aadcbce520e65b11f9c0b54d683d25fe14e980a"
+    },
+    {
+      "command": "python -B -X utf8 src/review.py ",
+      "program_sha256": "6503c8b50a6a16c11409a1489bf1760162dbe17f1d83fa952f2043f16e8ab2ed",
+      "exit_code": 0,
+      "stdout": "offline reader 300127 mistune 3.3.4 beautifulsoup4 4.15.0",
+      "stderr": ""
+    },
+    {
+      "command": "python -B -X utf8 src/dictionary.py ",
+      "program_sha256": "597f5477220ef48c6a40515e1fd74e0f28888ba282be93632fe0df8fed6b59b3",
+      "exit_code": 0,
+      "stdout": "tables 120 unique records 1238309",
+      "stderr": ""
+    },
+    {
+      "command": "python -B -X utf8 KIT/tools/check.py --handoff .",
+      "program_sha256": "5a1fca52d1fe1a705cd0fd0937ec87ea54391b4891eef37a8d6a4fa9e5f502be",
+      "exit_code": 0,
+      "stdout": "Package files: 29 Tasks: 10 Handoff structure: checked",
+      "stderr": ""
+    }
+  ],
+  "protected_objects": 6429,
+  "outside_git_unchanged": true,
+  "local_links_checked": 380,
+  "unique_keys_all_tables": true,
+  "registered_tables": 120,
+  "registered_records": 1238309,
+  "template_headers": [
+    "audit/acceptance.csv",
+    "audit/fields.csv",
+    "audit/rechecks.csv",
+    "audit/sources.csv",
+    "audit/splits.csv",
+    "figures/index.csv",
+    "plans/balance.csv",
+    "registry/parameters.csv",
+    "results/decisions.csv",
+    "results/factors.csv",
+    "results/hosts.csv",
+    "results/jobs.csv",
+    "results/predictions.csv",
+    "results/scores.csv"
+  ],
+  "check_source_sha256": "1bde7f08ecad019f434e766181404b6e4e36f393592df50b60abf779bf75e2fc",
+  "replay_driver_sha256": "1469f6f51a270f8fcbfda78a83a3eafa8d194ea8095de131caeee1e86afc5ec8",
+  "command": "python -B -X utf8 tests/delivery.py --build",
+  "manifest": "reproducibility/files.csv excludes only itself, transient .runtime and bytecode caches"
+}

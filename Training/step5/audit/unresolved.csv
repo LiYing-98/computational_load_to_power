@@ -1,0 +1,13 @@
+﻿id,task,status,question,effect,needed,current_treatment,evidence
+U01,T06,BLOCKED,在预测时是否已能读到先结束历史,先结束无法替代真实上线历史可用性,统一时区的归档入库、可读时间和版本日志,readable 全部无支持，不填精度,audit/clock_check.csv
+U02,T06,BLOCKED,实际开工事件与共同观测起点差多少,首五分钟只属条件回放,同一时基下调度、训练进程、首批与读表事件,无可信开工时默认不分段，另列切点敏感性,results/sensitivity/anchors.csv
+U03,T06,BLOCKED,无交集代号能否代表陌生实物,不能据此承诺新机泛化或使用逐机偏移,资产映射、主机重用、独占、角色、频率及绑定日志,保留同源代号限制的实算结果,results/sensitivity/restrictions.csv
+U04,T06,BLOCKED,跨平台及与推理共用,单一平台留出后无同域参数,至少第二平台同任务、同域校准标签，独立训练和推理作业,platform 无支持，其他平台返回未知,audit/sources.csv
+U05,T01,BLOCKED,双顶层是否完整覆盖每机所有 CPU 封装,精度只相对代理成立,逐机物理路数、域图、计数器上限、时钟校准与独立仪表,保留顶层 0+2，禁止再加 core 或乘路数,results/meter/channels.csv
+U06,T05,BLOCKED,同机部分卡数的独立效应,无法给部分卡功率或按卡缩放,同机同任务固定负担的实际 1、2、4 卡逐次同域运行,C2A 无参数，装箱给占用条件和已知小计,plans/packing.csv
+U07,T05,BLOCKED,卸载与加载分别影响多大,任务名和方法说明不能识别独立效应,同机卸载交叉切换、加载线程与预处理单因素对照,C2O、C2L 留空,reports/external.md
+U08,T05,BLOCKED,空闲、就绪、运行、混部的分离,不能用跨节点空闲或其他业务混部值补齐,同机同域同配置的状态和并发对应计量,保留运行绝对值，共享服务器 CPU 只记一次,plans/balance.csv
+U09,T07,BLOCKED,服务器输入与所有组件同期实测,无法报告整机精度或残差,同机外部输入测点、子域树、全部 GPU 及交集时间,仅保留计量接口，未拟合剩余项,reports/interfaces.md
+U10,T03,BLOCKED,持续高位、长节律和台阶归因,不能确定角色、存取、保存还是后台负担,调度与事件日志、分进程计数、主机与角色交叉,仅保留图与事后损失,reports/observations.md
+U11,T01,BLOCKED,五次单节点扩散缺原元数据,配置与身份完整性不足,原始元数据及作业记录,保留左连接空值及实测，不挪用相邻记录,audit/groups.csv
+U12,T06,BLOCKED,候选选择是否能在全新样本重复,已有数据回顾兼有选择偏差，工程容限未指定,新日期整组作业、独立保留主机和预先约定容限,不声称盲测或达标,reports/validation.md

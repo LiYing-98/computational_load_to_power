@@ -1,0 +1,121 @@
+﻿path,primary_key,rows,fields,units,denominator,reproduce,scope
+audit/versions.csv,path,35,10,标识、记录数或见列内单位,固定公开入口，逐项比对,src/inputs.py,单位和适用细节见 reports/metric_guide.md
+audit/differences.csv,path field,17,6,标识、记录数或见列内单位,一项版本差异或一次说明替换,src/inputs.py,单位和适用细节见 reports/metric_guide.md
+audit/groups.csv,run_id,46,24,标识、记录数或见列内单位,每个原始作业，时钟精度 µs,src/groups.py,单位和适用细节见 reports/metric_guide.md
+audit/requests.csv,run_id,46,12,秒,每个原始作业，时钟精度 µs,src/groups.py,单位和适用细节见 reports/metric_guide.md
+audit/clock_check.csv,run_id,46,5,标识、记录数或见列内单位,每个原始作业，时钟精度 µs,src/groups.py,单位和适用细节见 reports/metric_guide.md
+audit/folds.csv,fold,368,11,比例,一个目标与一种历史口径，比例按目标主机数,src/groups.py,单位和适用细节见 reports/metric_guide.md
+audit/splits.csv,scheme target_run history_run,16928,15,标识、记录数或见列内单位,允许与未允许的全部目标和历史组合,src/groups.py,单位和适用细节见 reports/metric_guide.md
+audit/host_sets.csv,run_id,46,2,标识、记录数或见列内单位,原始作业的机器代号集合,src/history.py,单位和适用细节见 reports/metric_guide.md
+audit/isolation.csv,fold,368,14,W,每折 13 个方法，摘要应完全相等,tests/isolation.py,单位和适用细节见 reports/metric_guide.md
+audit/boundaries.csv,run_id,46,14,W,每次实际请求的边界和正负对照,tests/isolation.py,单位和适用细节见 reports/metric_guide.md
+audit/raw_match.csv,run_id host_id channel,598,13,µs,每个输入文件和对应原始列,src/raw.py,单位和适用细节见 reports/metric_guide.md
+audit/inherited_catalog.csv,catalog local_id,28,12,标识、记录数或见列内单位,原目录独立命名空间，按重合族去重,src/catalog.py,单位和适用细节见 reports/metric_guide.md
+audit/decision_check.csv,comparison scope,12,9,W,两种历史条件下独立重算的候选与群体,src/decisions.py,单位和适用细节见 reports/metric_guide.md
+audit/external/x09.csv,key,95,27,W、秒、比例,单一 CSV 或重复引用，eligible 时同 GPU 时间，报告封装 W,src/external.py,单位和适用细节见 reports/metric_guide.md
+audit/external/hardware.csv,hardware_config_id,7,35,W,推理 CPU 编目配置级，型号仅作参考,src/external.py,单位和适用细节见 reports/metric_guide.md
+audit/external/vinnana.csv,id,6,23,W、秒,10 次汇总为一行，时间和功率是论文均值,src/external.py,单位和适用细节见 reports/metric_guide.md
+audit/external/readback.csv,path,4,3,字节,本地原件，字节与摘要,src/external.py,单位和适用细节见 reports/metric_guide.md
+audit/external/other_protected.csv,path_from_workspace,2,3,字节,工作区相对路径与原件摘要,src/catalog.py,单位和适用细节见 reports/metric_guide.md
+audit/search.csv,search_id,11,7,标识、记录数或见列内单位,一次定向检索或同一问题的一组检索,人工审查，见 README.md / reports,单位和适用细节见 reports/metric_guide.md
+audit/sources.csv,source_id,21,16,标识、记录数或见列内单位,每一版本入口或待核线索，不做跨源汇池,人工审查，见 README.md / reports,单位和适用细节见 reports/metric_guide.md
+audit/fields.csv,source_id field,25,8,标识、记录数或见列内单位,一组同口径字段,人工审查，见 README.md / reports,单位和适用细节见 reports/metric_guide.md
+audit/issues.csv,issue_id,16,7,标识、记录数或见列内单位,一次问题或恢复记录,人工审查，见 README.md / reports,单位和适用细节见 reports/metric_guide.md
+audit/unresolved.csv,id,12,8,标识、记录数或见列内单位,一项尚缺的外部验证,人工审查，见 README.md / reports,单位和适用细节见 reports/metric_guide.md
+audit/acceptance.csv,task,10,6,标识、记录数或见列内单位,科研任务书每一任务,人工审查，见 README.md / reports,单位和适用细节见 reports/metric_guide.md
+audit/rechecks.csv,check_id,188,10,标识、记录数或见列内单位,复核组，逐项最大绝对差、断言或计数,tests/delivery.py,单位和适用细节见 reports/metric_guide.md
+audit/independent/checks.csv,test tolerance,151,9,标识、记录数或见列内单位,独立复算比较次数，最差值为绝对差最大的一项,tests/independent.py,单位和适用细节见 reports/metric_guide.md
+audit/independent/example_histories.csv,run_id model donor,31,7,W、秒,一折中一项历史值，作业等权,tests/independent.py,单位和适用细节见 reports/metric_guide.md
+audit/independent/example_steps.csv,run_id model quarter,16,12,W、秒,一折内第几个刻钟，从零开始,tests/independent.py,单位和适用细节见 reports/metric_guide.md
+audit/independent/macro.csv,scheme method view,154,6,W,有支持且有完整刻钟的作业,tests/independent.py,单位和适用细节见 reports/metric_guide.md
+audit/independent/paired.csv,scheme comparison group,174,9,W,直接可比刻钟作业,tests/independent.py,单位和适用细节见 reports/metric_guide.md
+audit/independent/physical.csv,run_id,46,15,W、秒,完整作业及各级实际合格箱,tests/independent.py,单位和适用细节见 reports/metric_guide.md
+audit/independent/recomputed.csv,scheme run_id method,3432,10,kWh、W,每折有历史的方法,tests/independent.py,单位和适用细节见 reports/metric_guide.md
+audit/independent/verdicts.csv,comparison group,12,10,W,四种切分收益方向诊断，非验收线,tests/independent.py,单位和适用细节见 reports/metric_guide.md
+figures/atlas_index.csv,figure_id,11,10,秒,作业全图和首轮专题,src/plots.py,单位和适用细节见 reports/metric_guide.md
+figures/panels.csv,run_id,46,13,秒,每次作业全程与局部,src/plots.py,单位和适用细节见 reports/metric_guide.md
+figures/host_key.csv,host_id,62,2,标识、记录数或见列内单位,每个匿名源代号一行，仅同源可比,src/plots.py,单位和适用细节见 reports/metric_guide.md
+figures/observations.csv,run_id,46,12,W,每个面板初判与事后核实,src/shapes.py,单位和适用细节见 reports/metric_guide.md
+figures/examples.csv,figure_id extreme,8,11,W,每对候选在共同支持上最有利及最不利作业,src/figures.py,单位和适用细节见 reports/metric_guide.md
+figures/index.csv,figure_id,23,10,秒,图题、范围、原始表和条件,src/figures.py,单位和适用细节见 reports/metric_guide.md
+registry/history.csv,run_id,46,10,W,全程或相应历史段按有效秒加权的节点均摊 W,src/history.py,单位和适用细节见 reports/metric_guide.md
+registry/folds.csv,params_id parameter,3802,24,秒,一组可用历史与一个阶段，跨作业等权。used 表示贡献组,src/estimate.py,单位和适用细节见 reports/metric_guide.md
+registry/candidates.csv,params_id parameter,30,24,秒,一组可用历史与一个阶段，跨作业等权。used 表示贡献组,src/estimate.py,单位和适用细节见 reports/metric_guide.md
+registry/parameters.csv,params_id parameter,3832,24,秒,一组可用历史与一个阶段，跨作业等权。used 表示贡献组,src/estimate.py,单位和适用细节见 reports/metric_guide.md
+registry/mixture.csv,label,6,8,W、比例,情景权重按在运行节点比例，archive 单列作业占比,src/estimate.py,单位和适用细节见 reports/metric_guide.md
+plans/balance.csv,plan_id node_or_pool start,63,23,kWh、节点小时、kW、W,互斥原子时段，一个物理节点或独立同质池计一次,src/plans.py,单位和适用细节见 reports/metric_guide.md
+plans/windows.csv,plan_id grid_index,36,14,kWh、节点小时、kW,窗口实际时长，末窗不补齐，未排期只报功率,src/plans.py,单位和适用细节见 reports/metric_guide.md
+plans/summary.csv,plan_id,19,17,kWh、节点小时、kW、秒,单个合成计划，不跨计划加总,src/plans.py,单位和适用细节见 reports/metric_guide.md
+plans/packing.csv,total_cards label,4,7,标识、记录数或见列内单位,固定四卡容量下的两种条件分配,src/plans.py,单位和适用细节见 reports/metric_guide.md
+plans/cancellation.csv,positive_10W,5,9,kWh、kW、比例,1000 台人为指定的正负方向构成,src/plans.py,单位和适用细节见 reports/metric_guide.md
+results/jobs.csv,run_id,46,38,kWh、W、秒,一作业内共同有效秒及所有物理节点,src/meter.py,单位和适用细节见 reports/metric_guide.md
+results/hosts.csv,run_id host_id position,1196,17,kWh、W、秒,逐机整段或早中晚段，不跨位置相加,src/meter.py,单位和适用细节见 reports/metric_guide.md
+results/windows.csv,run_id scale_s start_s,5812,19,kWh、W、秒,作业均摊 CPU 与四卡 GPU 的相同有效时间,src/meter.py,单位和适用细节见 reports/metric_guide.md
+results/meter/channels.csv,run_id host_id channel,598,25,W、秒,每机每类采集流，原始单位见 unit,src/meter.py,单位和适用细节见 reports/metric_guide.md
+results/meter/cpu_support.csv,run_id mode,92,11,W、秒,全机 CPU 有效交集对照 joint,src/meter.py,单位和适用细节见 reports/metric_guide.md
+results/meter/cpu_windows.csv,run_id scale_s start_s,5750,11,W、秒,按同跨度改变掩码，不改变归档筛选,src/meter.py,单位和适用细节见 reports/metric_guide.md
+results/meter/host_windows.csv,run_id host_id scale_s start_s,18638,11,kWh、W、秒,真实逐机值，分母为共同有效秒,src/meter.py,单位和适用细节见 reports/metric_guide.md
+results/meter/masks.csv,run_id mask block,11820,6,µs、秒,每种掩码的一段有效区间，端点微秒,src/meter.py,单位和适用细节见 reports/metric_guide.md
+results/meter/seconds.csv.gz,run_id start_s,320963,5,W、秒,每秒内共同有效时长，尾秒按实际长度,src/meter.py,单位和适用细节见 reports/metric_guide.md
+results/meter/stages.csv,run_id split_s position,276,7,W、秒、比例,起点至分界或分界至结束，每机权重相同,src/meter.py,单位和适用细节见 reports/metric_guide.md
+results/shape/directions.csv,run_id start_s,288,9,W、秒,连续完整刻钟，abs_product 为两差绝对积 W²,src/shapes.py,单位和适用细节见 reports/metric_guide.md
+results/shape/events.csv,run_id sign event_no,9997,13,kWh、W、秒,主体秒均值上下 10 W 的相邻完整秒事件,src/shapes.py,单位和适用细节见 reports/metric_guide.md
+results/shape/excursions.csv,run_id threshold_W sign,276,18,W、秒、比例,按阈值和方向，主体合格秒为分母,src/shapes.py,单位和适用细节见 reports/metric_guide.md
+results/shape/job.csv,run_id,46,31,kWh、W、秒、%,作业或首后段，均为事后描述,src/shapes.py,单位和适用细节见 reports/metric_guide.md
+results/shape/rhythm.csv,run_id scale_s,92,12,秒,主体有效成对秒或分钟，半段另核,src/shapes.py,单位和适用细节见 reports/metric_guide.md
+results/shape/selection.csv,test,5,7,秒,按规则入选的单个作业或相邻对，分母见 denominator,src/shapes.py,单位和适用细节见 reports/metric_guide.md
+results/shape/simplification.csv,run_id method,460,19,kWh、W、秒、%,同一作业事后替代，分钟与刻钟同各自有效时间,src/shapes.py,单位和适用细节见 reports/metric_guide.md
+results/shape/steps.csv,run_id width_min rank,1324,9,W、秒、分钟,在两侧均清晰分离的相邻分钟中排序,src/shapes.py,单位和适用细节见 reports/metric_guide.md
+results/shape/cycles_second.csv,run_id offset_s,20,23,kWh、W、秒、%,候选秒块，连续结构用无缺口块、替代能量用全部成块有效秒,src/shortcycle.py,单位和适用细节见 reports/metric_guide.md
+results/shape/cycles_phase.csv,run_id offset_s phase_s,260,11,W、秒,无缺口秒块内相同相位,src/shortcycle.py,单位和适用细节见 reports/metric_guide.md
+results/shape/cycles_quarter.csv,run_id offset_s start_s,90,9,kWh、W、秒,替代后的每个完整刻钟相对实际变化,src/shortcycle.py,单位和适用细节见 reports/metric_guide.md
+audit/independent/cycles.csv,run_id offset_s,20,7,W、秒,只计跨刻钟截断块，与逐秒替代结果对账,tests/cycles.py,单位和适用细节见 reports/metric_guide.md
+results/shape/cycle_extremes.csv,run_id cycle,44,10,W、秒、分钟,固定候选周期的各完整轮，阶段序号按分钟,src/details.py,单位和适用细节见 reports/metric_guide.md
+results/shape/hot_minutes.csv,run_id host_id start_s,196,16,kWh、W、秒,至少一台超过 360 W 的分钟，同窗列出所有机器,src/details.py,单位和适用细节见 reports/metric_guide.md
+results/shape/peak_deltas.csv,run_id host_id row0,1790,13,W、µs、秒、µJ,本作业最强一秒内使用的原始计数间隔，行号从 0 计,src/details.py,单位和适用细节见 reports/metric_guide.md
+results/shape/peak_host.csv,run_id host_id,299,9,W、秒,同作业最强一秒，每台两列顶层贡献,src/details.py,单位和适用细节见 reports/metric_guide.md
+results/shape/phase_episodes.csv,run_id from_s,487,8,秒、分钟,连续高或低相位段，边缘删失单列,src/details.py,单位和适用细节见 reports/metric_guide.md
+results/shape/phase_jobs.csv,run_id,11,29,kWh、W、秒、分钟、比例,相位至少三轮的主体分钟，舍弃代价按相同有效秒,src/details.py,单位和适用细节见 reports/metric_guide.md
+results/shape/phase_profile.csv,run_id phase_min,663,13,W、分钟,不短于三轮的相位均值,src/details.py,单位和适用细节见 reports/metric_guide.md
+results/shape/phase_quarters.csv,run_id start_s,216,7,kWh、W、秒、分钟,将折叠形态均值化后每个完整刻钟变化,src/details.py,单位和适用细节见 reports/metric_guide.md
+results/shape/thresholds.csv,threshold_W,3,6,W,逐机完整分钟总数,src/details.py,单位和适用细节见 reports/metric_guide.md
+results/factors.csv,factor comparison,28,12,W,各项对照按 sample_unit 解释,src/factors.py,单位和适用细节见 reports/metric_guide.md
+results/factors/association.csv,business phase scale_s,24,14,秒,分业务及阶段，有效秒加权和作业等权两套,src/factors.py,单位和适用细节见 reports/metric_guide.md
+results/factors/between_jobs.csv,business nodes,17,6,标识、记录数或见列内单位,作业均值等权，all 是边际组，勿重复相加,src/factors.py,单位和适用细节见 reports/metric_guide.md
+results/factors/grids.csv,business nodes,17,22,kW、W、秒,作业均值等权，all 是边际组，勿重复相加,src/factors.py,单位和适用细节见 reports/metric_guide.md
+results/factors/comparisons.csv,comparison,20,21,kW、W,同卡业务或同业务跨机档，全部交叉配对,src/factors.py,单位和适用细节见 reports/metric_guide.md
+results/factors/correlations.csv,run_id scale_s phase,365,13,秒,至少三个有效值且两序列有变化,src/factors.py,单位和适用细节见 reports/metric_guide.md
+results/factors/exposure.csv,run_id alias,299,11,W,主机对同次作业中位偏差,src/factors.py,单位和适用细节见 reports/metric_guide.md
+results/factors/host_history.csv,host_id,62,12,W,实际出现过的作业，每台代号统计,src/factors.py,单位和适用细节见 reports/metric_guide.md
+results/factors/host_ranges.csv,run_id,46,10,W,同作业主机极差,src/factors.py,单位和适用细节见 reports/metric_guide.md
+results/factors/leave_host.csv,business nodes excluded,494,11,W,逐台删一敏感性，去掉后无机的作业不保留,src/factors.py,单位和适用细节见 reports/metric_guide.md
+results/factors/leave_host_contrasts.csv,comparison excluded,705,3,W,逐台剔除仍有支持的对照,src/factors.py,单位和适用细节见 reports/metric_guide.md
+results/factors/overlap.csv,left right,1035,12,标识、记录数或见列内单位,每对不同作业一次，重合按源代号,src/factors.py,单位和适用细节见 reports/metric_guide.md
+results/factors/paired_hosts.csv,comparison alias,148,8,W,共用代号两侧先各自平均,src/factors.py,单位和适用细节见 reports/metric_guide.md
+results/factors/pairs.csv,comparison left right,519,9,kW、W,作业交叉对，不等于独立实验数,src/factors.py,单位和适用细节见 reports/metric_guide.md
+results/factors/quarter_pairs.csv,left right start_s,685,13,W、秒,相同业务及规模、同相对刻钟,src/factors.py,单位和适用细节见 reports/metric_guide.md
+results/locked.csv,scheme run_id method,4784,21,W、秒,一折一法在统一外部时域的分段预测，不含目标,src/estimate.py,单位和适用细节见 reports/metric_guide.md
+results/predictions.csv,scheme run_id method scale_s start_s,41184,26,kWh、kW、W、秒,已锁定的入折预测连接原生时间窗，分钟含尾段,src/score.py,单位和适用细节见 reports/metric_guide.md
+results/predictions_min.csv.gz,scheme run_id method scale_s start_s,558480,26,kWh、kW、W、秒,已锁定的入折预测连接原生时间窗，分钟含尾段,src/score.py,单位和适用细节见 reports/metric_guide.md
+results/job_scores.csv,scheme run_id method period,28704,54,kWh、kW、W、秒、%、比例,一作业内按有效秒加权，full 的 MAE 为全程一值,src/score.py,单位和适用细节见 reports/metric_guide.md
+results/support.csv,scheme run_id method,4784,30,节点小时、秒、比例,各作业观测跨度，缺口与有效段缺参分列,src/score.py,单位和适用细节见 reports/metric_guide.md
+results/host_errors.csv.gz,scheme run_id method period host_id start_s,99996,14,kWh、W、秒,同次作业内每机实际值及偏差,src/score.py,单位和适用细节见 reports/metric_guide.md
+results/host_balance.csv,scheme run_id method period start_s,28587,16,kWh、W、秒、比例,同次作业同步计量，抵消分母为各机绝差和,src/score.py,单位和适用细节见 reports/metric_guide.md
+results/coverage.csv,scheme method period,624,33,节点小时、秒、比例,全部请求、可评分机会、直接与服务覆盖分列,src/comparisons.py,单位和适用细节见 reports/metric_guide.md
+results/scores.csv,scheme comparison support_set method period,5328,41,kWh、kW、W、秒、%、比例,共同支持或单法作业等权，电量为算术合计,src/comparisons.py,单位和适用细节见 reports/metric_guide.md
+results/gains.csv,scheme comparison support_set period axis level,3660,40,kWh、W、秒,相同作业、尺度、掩码，改善为前者减后者,src/comparisons.py,单位和适用细节见 reports/metric_guide.md
+results/pairs.csv,scheme comparison support_set period run_id,22718,24,kWh、W、秒、比例,共同比较中每次作业一行，主对照全尺度及敏感性刻钟,src/comparisons.py,单位和适用细节见 reports/metric_guide.md
+results/strata.csv,scheme period method support_set axis level,9340,43,kWh、kW、W、秒、%、比例,相应分组内有合格窗且有支持的作业,src/comparisons.py,单位和适用细节见 reports/metric_guide.md
+results/tolerance.csv,scheme method period view tol_W,2005,11,W、秒、比例,支持内作业数，分别比较作业 MAE 和最大窗,src/comparisons.py,单位和适用细节见 reports/metric_guide.md
+results/sensitivity/anchors.csv,business scheme period model,360,20,kWh、W、秒,各启动设定与 C1 的共同直接支持,src/sensitivity.py,单位和适用细节见 reports/metric_guide.md
+results/sensitivity/cancellation.csv,scheme method support,40,11,kWh、比例,逐机、逐窗、逐作业、总净值的抵消顺序,src/sensitivity.py,单位和适用细节见 reports/metric_guide.md
+results/sensitivity/composition.csv,run_id,46,14,W、比例,按目标开始时刻排布，严格先结束作业,src/sensitivity.py,单位和适用细节见 reports/metric_guide.md
+results/sensitivity/membership.csv,scheme run_id method,3432,11,比例,有历史时实际用于参数的代号交集,src/sensitivity.py,单位和适用细节见 reports/metric_guide.md
+results/sensitivity/restrictions.csv,business A B method,75,21,kWh、W、秒,同一候选改变历史限制，取可估同一目标,src/sensitivity.py,单位和适用细节见 reports/metric_guide.md
+results/sensitivity/subgroups.csv,business scheme baseline model axis level,141,22,kWh、W、秒,按实际入参主机重合或高位代号分层,src/sensitivity.py,单位和适用细节见 reports/metric_guide.md
+results/decisions.csv,scope model,20,19,W、比例,研究判断，改善为共同作业的 MAE 降幅,src/decisions.py,单位和适用细节见 reports/metric_guide.md
+results/summary.csv,scheme model view,80,20,kWh、W、%,单候选直接或服务口径的全部合格刻钟,src/decisions.py,单位和适用细节见 reports/metric_guide.md
+tests/boundary_cases.csv,case,39,9,标识、记录数或见列内单位,真实原型与 CLI 每个合成测试,tests/contracts.py,单位和适用细节见 reports/metric_guide.md
+reproducibility/protected.csv,project_path,6427,4,字节,工作区相对路径，字节与 SHA-256,src/inputs.py,单位和适用细节见 reports/metric_guide.md
+reproducibility/replay_files.csv,path,151,6,字节,正式成果和空目录重算的单个文件,tests/replay.py,单位和适用细节见 reports/metric_guide.md
+reproducibility/replay_numbers.csv,path,26,8,标识、记录数或见列内单位,正式成果和空目录重算的单个文件,tests/replay.py,单位和适用细节见 reports/metric_guide.md

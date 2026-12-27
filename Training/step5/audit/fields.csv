@@ -1,0 +1,26 @@
+﻿source_id,field,unit,scope,known_when,allowed_use,evidence,unknown_rule
+S01,platform / domain,标识,物理平台,事前查验,限定同域，C0 到 C3,audit/external/hardware.csv,跨平台、域不符或缺平台返回未知
+S01,CPU SKU / sockets / installed GPUs,型号 路 张,每机,事前配置登记,硬件参考，不放大或缩小功率,audit/external/hardware.csv,逐台实装未核，禁止 TDP 比例迁移
+S01,state / occupied servers / pool_size,台,服务器或独立资源池,外部给定,运行资格、同步计一次,plans/requests.json,不得以总卡数推断占用
+S01,horizon_s / start / end / step_s,s 或单一时区 ISO,计划,外部给定,日程裁剪、均值与电量积分,audit/requests.csv,无时域仅报在运功率
+S01,business,LoRA 或 SD,作业,事前申报，回放视为给定,C1、C2N、C3B,audit/requests.csv,业务未知与历史不足回退 C0，明确其他业务不套用
+S01,nodes / job_nodes,台,同一训练作业,事前给定,C2N 单项试验，其他候选仅用于范围和汇总,audit/requests.csv,总在运规模不等同单作业规模
+S01,cards / active_cards,张及局部卡位,物理服务器,事前计划,查冲突和适用范围，不作系数,plans/balance.csv,显式部分卡不估，缺分配说明参考占用假设
+S01,offload / loader_workers,设置及线程数,作业,可选事前信息,独立效应未识别,results/factors.csv,缺失不赋默认开关，明确指定但无法匹配则未知
+S01,start_at / start_anchor,ISO 或相对零点,作业,需可信事前给定,C3 阶段锚点，采集原点仅条件回放,audit/groups.csv,无锚点禁用启动分支
+S01,run_id / group_id / repeat / session,标识,作业,划分可知,仅用于折、重复与来源审计,audit/groups.csv,禁止按编号猜测时序
+S01,host_id / host_set / alias,代号,服务器,分组或计划实体可知,配对、折筛选、冲突检查和计量,audit/groups.csv,缺代号不当陌生主机，不作模型输入
+S01,start_local / end_local,本地时间微秒,原始作业,采集后,只在切分中按目标开始和历史结束判断先后,audit/splits.csv,时区校准未证，不将目标结束给预测
+S01,readable_at,本地时刻,历史作业,需可追溯入库时间,严格到达约束,audit/clock_check.csv,缺失不通过可读折
+S01,channel 0 and 2,µJ,每台两列顶层计数,运行后,历史计量与目标复核,audit/raw_match.csv,无父域完整性证明，只称代理
+S01,channel 1 and 3 / raw W,µJ 和 W,core 子域与报告功率,运行后,仅审查，禁止重复加计,results/meter/channels.csv,不得替代顶层累计能量
+S01,full_W / startN_W / bodyN_W,W/节点,完整历史或各段,合格历史且折内,候选等权均值,registry/history.csv,缺相应历史按既定顺序退回，历史为空未知
+S01,CPU_proxy_W / proxy_W,W/节点或 W/台,均摊或实机,目标运行后,仅评分、计量诊断,results/jobs.csv,无支持不填零
+S01,NVML / actual_W / GPU predicted,mW 到 W/节点,四卡,事后或其他系统输出,仅同窗诊断，禁止作为任何 CPU 估计输入,results/windows.csv,缺失不推算
+S01,valid_s / mask / kept / is_tail / common,秒或标记,实际窗口,运行后,评分、支持与守恒检查,results/meter/masks.csv,裁剪有效秒，不按墙钟补齐
+S01,realized end / elapsed fraction / stage / throughput,秒或事后标签,目标作业,事后,仅计量、探索或路线 A 索引,results/shape/job.csv,禁用作输入
+S01,idle / ready / off / mixed,状态,服务器,计划给定，功率待测,仅登记完整性,plans/balance.csv,缺真实参数留未知，测试零值独立
+VIN,CPU_W / node_W,W,10 次重复均值,论文已发布,方向性验证及接口线索,audit/external/vinnana.csv,不复制为独立样本
+X09,CPU Package Power / cpu_power_W,W,单机报告值,事后,独立数据资格复核,audit/external/x09.csv,八卡列空不当零
+CPU/step3,package / proxy,W,历史推理,既有研究,机制和硬件编目,audit/inherited_catalog.csv,禁止移植参数
+TEST,fixture_parameters,W,合成测试平台,测试给定,与真实参数库隔离,tests/synthetic_calls.json,空缺保持未知，数值零合法

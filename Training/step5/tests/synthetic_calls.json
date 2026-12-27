@@ -1,0 +1,1196 @@
+{
+  "W01": {
+    "input": {
+      "kind": "score",
+      "hosts": 4,
+      "valid_s": [
+        900,
+        864
+      ],
+      "truth_mean_W": [
+        240,
+        260
+      ],
+      "pred_mean_W": [
+        250,
+        250
+      ]
+    },
+    "result": {
+      "MAE_W": 10.0,
+      "bias_W": 0.20408163265306123,
+      "group_net_kWh": 0.0004,
+      "group_abs_kWh": 0.0196
+    }
+  },
+  "W02": {
+    "input": {
+      "kind": "macro",
+      "job_times_s": [
+        900,
+        2700
+      ],
+      "job_MAE_W": [
+        20,
+        4
+      ]
+    },
+    "result": {
+      "macro_MAE_W": 12.0,
+      "duration_weighted_W": 8.0
+    }
+  },
+  "W03": {
+    "input": {
+      "kind": "host_sum",
+      "true_W": [
+        230,
+        270
+      ],
+      "pred_W": [
+        250,
+        250
+      ],
+      "seconds": 900
+    },
+    "result": {
+      "host_MAE_W": 20.0,
+      "group_error_W": 0.0,
+      "group_net_kWh": 0.0
+    }
+  },
+  "H01": {
+    "input": {
+      "kind": "history",
+      "target": {
+        "group": "T",
+        "starts": 100,
+        "hosts": [
+          "A"
+        ]
+      },
+      "history": [
+        {
+          "id": "h1",
+          "group": "g1",
+          "ends": 90,
+          "readable": 95,
+          "hosts": [
+            "C"
+          ]
+        },
+        {
+          "id": "h2",
+          "group": "g2",
+          "ends": 100,
+          "readable": 100,
+          "hosts": [
+            "B"
+          ]
+        },
+        {
+          "id": "h3",
+          "group": "T",
+          "ends": 50,
+          "readable": 60,
+          "hosts": [
+            "D"
+          ]
+        },
+        {
+          "id": "h4",
+          "group": "g4",
+          "ends": 80,
+          "readable": 85,
+          "hosts": [
+            "A",
+            "E"
+          ]
+        },
+        {
+          "id": "h5",
+          "group": "g5",
+          "ends": 110,
+          "readable": 120,
+          "hosts": [
+            "F"
+          ]
+        },
+        {
+          "id": "h6",
+          "group": "g6",
+          "ends": 70,
+          "readable": null,
+          "hosts": [
+            "B"
+          ]
+        },
+        {
+          "id": "h7",
+          "group": "g7",
+          "ends": 60,
+          "readable": 130,
+          "hosts": [
+            "G"
+          ]
+        }
+      ]
+    },
+    "result": {
+      "prior": [
+        "h1",
+        "h4",
+        "h6",
+        "h7"
+      ],
+      "disjoint": [
+        "h1",
+        "h2",
+        "h5",
+        "h6",
+        "h7"
+      ],
+      "prior_disjoint": [
+        "h1",
+        "h6",
+        "h7"
+      ],
+      "readable_prior_disjoint": [
+        "h1"
+      ]
+    }
+  },
+  "P01": {
+    "requests": [
+      {
+        "plan": {
+          "plan_id": "P01",
+          "servers": [
+            {
+              "id": "A"
+            },
+            {
+              "id": "B"
+            }
+          ],
+          "periods": [
+            {
+              "entity": "A",
+              "task": "same",
+              "state": "running"
+            },
+            {
+              "entity": "B",
+              "task": "same",
+              "state": "running"
+            }
+          ],
+          "platform": "TEST",
+          "start": "2026-01-01T00:00:00",
+          "end": "2026-01-01T00:15:00"
+        },
+        "fixture_parameters": {
+          "running": 240
+        }
+      }
+    ],
+    "observed": [
+      {
+        "plan_id": "P01",
+        "step_s": 900,
+        "mode": "external_schedule",
+        "library": "test",
+        "start": "2026-01-01T00:00:00",
+        "end": "2026-01-01T00:15:00",
+        "status": "ok",
+        "complete": true,
+        "power_kW": 0.48,
+        "known_kW": 0.48,
+        "known_kWh": 0.12,
+        "unknown_node_h": 0.0,
+        "total_kWh": 0.12,
+        "known_node_h": 0.5,
+        "seconds": 900.0,
+        "windows": [
+          {
+            "plan_id": "P01",
+            "grid_index": 0,
+            "start": "2026-01-01T00:00:00",
+            "end": "2026-01-01T00:15:00",
+            "status": "ok",
+            "complete": true,
+            "power_kW": 0.48,
+            "known_kW": 0.48,
+            "known_kWh": 0.12,
+            "unknown_node_h": 0.0,
+            "total_kWh": 0.12,
+            "known_node_h": 0.5,
+            "seconds": 900.0
+          }
+        ],
+        "balance": [
+          {
+            "plan_id": "P01",
+            "start": "2026-01-01T00:00:00",
+            "end": "2026-01-01T00:15:00",
+            "node_or_pool": "A",
+            "state": "running",
+            "concurrent_tasks": 1,
+            "tasks": "same",
+            "known_kWh": 0.06,
+            "unknown_node_h": 0.0,
+            "complete": true,
+            "total_kWh": 0.06,
+            "power_kW": 0.24,
+            "method": "hypothetical_running",
+            "reason": "test_only",
+            "params_id": "synthetic/running",
+            "per_node_W": 240,
+            "nodes": 1,
+            "platform": "TEST",
+            "scope": "synthetic",
+            "nominal_domain": "RAPL_top0+2_proxy",
+            "support_jobs": null,
+            "grid_index": 0,
+            "known_node_h": 0.25
+          },
+          {
+            "plan_id": "P01",
+            "start": "2026-01-01T00:00:00",
+            "end": "2026-01-01T00:15:00",
+            "node_or_pool": "B",
+            "state": "running",
+            "concurrent_tasks": 1,
+            "tasks": "same",
+            "known_kWh": 0.06,
+            "unknown_node_h": 0.0,
+            "complete": true,
+            "total_kWh": 0.06,
+            "power_kW": 0.24,
+            "method": "hypothetical_running",
+            "reason": "test_only",
+            "params_id": "synthetic/running",
+            "per_node_W": 240,
+            "nodes": 1,
+            "platform": "TEST",
+            "scope": "synthetic",
+            "nominal_domain": "RAPL_top0+2_proxy",
+            "support_jobs": null,
+            "grid_index": 0,
+            "known_node_h": 0.25
+          }
+        ]
+      }
+    ],
+    "cli_returncode": 0,
+    "cli_equal": true,
+    "result": {
+      "status": "ok",
+      "total_kWh": 0.12
+    }
+  },
+  "P02": {
+    "requests": [
+      {
+        "plan": {
+          "plan_id": "P02",
+          "servers": [
+            {
+              "id": "A"
+            }
+          ],
+          "periods": [
+            {
+              "entity": "A",
+              "task": "x",
+              "state": "running",
+              "cards": [
+                0,
+                1
+              ]
+            },
+            {
+              "entity": "A",
+              "task": "y",
+              "state": "running",
+              "cards": [
+                2,
+                3
+              ]
+            }
+          ],
+          "platform": "TEST",
+          "start": "2026-01-01T00:00:00",
+          "end": "2026-01-01T00:15:00"
+        },
+        "fixture_parameters": {
+          "mixed": 270,
+          "running": null
+        }
+      }
+    ],
+    "observed": [
+      {
+        "plan_id": "P02",
+        "step_s": 900,
+        "mode": "external_schedule",
+        "library": "test",
+        "start": "2026-01-01T00:00:00",
+        "end": "2026-01-01T00:15:00",
+        "status": "ok",
+        "complete": true,
+        "power_kW": 0.27,
+        "known_kW": 0.27,
+        "known_kWh": 0.0675,
+        "unknown_node_h": 0.0,
+        "total_kWh": 0.0675,
+        "known_node_h": 0.25,
+        "seconds": 900.0,
+        "windows": [
+          {
+            "plan_id": "P02",
+            "grid_index": 0,
+            "start": "2026-01-01T00:00:00",
+            "end": "2026-01-01T00:15:00",
+            "status": "ok",
+            "complete": true,
+            "power_kW": 0.27,
+            "known_kW": 0.27,
+            "known_kWh": 0.0675,
+            "unknown_node_h": 0.0,
+            "total_kWh": 0.0675,
+            "known_node_h": 0.25,
+            "seconds": 900.0
+          }
+        ],
+        "balance": [
+          {
+            "plan_id": "P02",
+            "start": "2026-01-01T00:00:00",
+            "end": "2026-01-01T00:15:00",
+            "node_or_pool": "A",
+            "state": "mixed",
+            "concurrent_tasks": 2,
+            "tasks": "x|y",
+            "known_kWh": 0.0675,
+            "unknown_node_h": 0.0,
+            "complete": true,
+            "total_kWh": 0.0675,
+            "power_kW": 0.27,
+            "method": "hypothetical_mixed",
+            "reason": "test_only",
+            "params_id": "synthetic/mixed",
+            "per_node_W": 270,
+            "nodes": 1,
+            "platform": "TEST",
+            "scope": "synthetic",
+            "nominal_domain": "RAPL_top0+2_proxy",
+            "support_jobs": null,
+            "grid_index": 0,
+            "known_node_h": 0.25
+          }
+        ]
+      }
+    ],
+    "cli_returncode": 0,
+    "cli_equal": true,
+    "result": {
+      "status": "ok",
+      "total_kWh": 0.0675
+    }
+  },
+  "P03": {
+    "requests": [
+      {
+        "plan": {
+          "plan_id": "P03",
+          "servers": [
+            {
+              "id": "A"
+            },
+            {
+              "id": "B"
+            }
+          ],
+          "periods": [
+            {
+              "entity": "A",
+              "task": "x",
+              "state": "running",
+              "cards": [
+                0,
+                1
+              ]
+            },
+            {
+              "entity": "A",
+              "task": "y",
+              "state": "running",
+              "cards": [
+                2,
+                3
+              ]
+            },
+            {
+              "entity": "B",
+              "task": "z",
+              "state": "running",
+              "cards": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "platform": "TEST",
+          "start": "2026-01-01T00:00:00",
+          "end": "2026-01-01T00:15:00"
+        },
+        "fixture_parameters": {
+          "mixed": null,
+          "running": 240
+        }
+      }
+    ],
+    "observed": [
+      {
+        "plan_id": "P03",
+        "step_s": 900,
+        "mode": "external_schedule",
+        "library": "test",
+        "start": "2026-01-01T00:00:00",
+        "end": "2026-01-01T00:15:00",
+        "status": "partial",
+        "complete": false,
+        "power_kW": null,
+        "known_kW": 0.24,
+        "known_kWh": 0.06,
+        "unknown_node_h": 0.25,
+        "total_kWh": null,
+        "known_node_h": 0.25,
+        "seconds": 900.0,
+        "windows": [
+          {
+            "plan_id": "P03",
+            "grid_index": 0,
+            "start": "2026-01-01T00:00:00",
+            "end": "2026-01-01T00:15:00",
+            "status": "partial",
+            "complete": false,
+            "power_kW": null,
+            "known_kW": 0.24,
+            "known_kWh": 0.06,
+            "unknown_node_h": 0.25,
+            "total_kWh": null,
+            "known_node_h": 0.25,
+            "seconds": 900.0
+          }
+        ],
+        "balance": [
+          {
+            "plan_id": "P03",
+            "start": "2026-01-01T00:00:00",
+            "end": "2026-01-01T00:15:00",
+            "node_or_pool": "A",
+            "state": "mixed",
+            "concurrent_tasks": 2,
+            "tasks": "x|y",
+            "known_kWh": 0.0,
+            "unknown_node_h": 0.25,
+            "complete": false,
+            "total_kWh": null,
+            "power_kW": null,
+            "method": "unknown",
+            "reason": "no_hypothetical_mixed",
+            "params_id": "",
+            "per_node_W": null,
+            "nodes": 1,
+            "platform": "TEST",
+            "scope": "unidentified",
+            "nominal_domain": "RAPL_top0+2_proxy",
+            "support_jobs": null,
+            "grid_index": 0,
+            "known_node_h": 0.0
+          },
+          {
+            "plan_id": "P03",
+            "start": "2026-01-01T00:00:00",
+            "end": "2026-01-01T00:15:00",
+            "node_or_pool": "B",
+            "state": "running",
+            "concurrent_tasks": 1,
+            "tasks": "z",
+            "known_kWh": 0.06,
+            "unknown_node_h": 0.0,
+            "complete": true,
+            "total_kWh": 0.06,
+            "power_kW": 0.24,
+            "method": "hypothetical_running",
+            "reason": "test_only",
+            "params_id": "synthetic/running",
+            "per_node_W": 240,
+            "nodes": 1,
+            "platform": "TEST",
+            "scope": "synthetic",
+            "nominal_domain": "RAPL_top0+2_proxy",
+            "support_jobs": null,
+            "grid_index": 0,
+            "known_node_h": 0.25
+          }
+        ]
+      }
+    ],
+    "cli_returncode": 0,
+    "cli_equal": true,
+    "result": {
+      "status": "partial",
+      "total_kWh": null,
+      "unknown_node_h": 0.25,
+      "known_kWh": 0.06
+    }
+  },
+  "P04": {
+    "requests": [
+      {
+        "plan": {
+          "plan_id": "P04-all",
+          "servers": [
+            {
+              "id": "test"
+            }
+          ],
+          "periods": [
+            {
+              "entity": "test",
+              "task": "t",
+              "state": "running",
+              "start_at": "2026-01-01T23:58:00"
+            }
+          ],
+          "platform": "TEST",
+          "start": "2026-01-01T23:58:00",
+          "end": "2026-01-02T00:13:00"
+        },
+        "fixture_parameters": {
+          "head": 180,
+          "running": 270,
+          "boundary_s": 300
+        }
+      },
+      {
+        "plan": {
+          "plan_id": "P04-left",
+          "servers": [
+            {
+              "id": "test"
+            }
+          ],
+          "periods": [
+            {
+              "entity": "test",
+              "task": "t",
+              "state": "running",
+              "start_at": "2026-01-01T23:58:00"
+            }
+          ],
+          "platform": "TEST",
+          "start": "2026-01-01T23:58:00",
+          "end": "2026-01-02T00:00:00"
+        },
+        "fixture_parameters": {
+          "head": 180,
+          "running": 270,
+          "boundary_s": 300
+        }
+      },
+      {
+        "plan": {
+          "plan_id": "P04-right",
+          "servers": [
+            {
+              "id": "test"
+            }
+          ],
+          "periods": [
+            {
+              "entity": "test",
+              "task": "t",
+              "state": "running",
+              "start_at": "2026-01-01T23:58:00"
+            }
+          ],
+          "platform": "TEST",
+          "start": "2026-01-02T00:00:00",
+          "end": "2026-01-02T00:13:00"
+        },
+        "fixture_parameters": {
+          "head": 180,
+          "running": 270,
+          "boundary_s": 300
+        }
+      }
+    ],
+    "observed": [
+      {
+        "plan_id": "P04-all",
+        "step_s": 900,
+        "mode": "external_schedule",
+        "library": "test",
+        "start": "2026-01-01T23:58:00",
+        "end": "2026-01-02T00:13:00",
+        "status": "ok",
+        "complete": true,
+        "power_kW": 0.24,
+        "known_kW": 0.24,
+        "known_kWh": 0.06,
+        "unknown_node_h": 0.0,
+        "total_kWh": 0.06,
+        "known_node_h": 0.25,
+        "seconds": 900.0,
+        "windows": [
+          {
+            "plan_id": "P04-all",
+            "grid_index": 0,
+            "start": "2026-01-01T23:58:00",
+            "end": "2026-01-02T00:13:00",
+            "status": "ok",
+            "complete": true,
+            "power_kW": 0.24,
+            "known_kW": 0.24,
+            "known_kWh": 0.06,
+            "unknown_node_h": 0.0,
+            "total_kWh": 0.06,
+            "known_node_h": 0.25,
+            "seconds": 900.0
+          }
+        ],
+        "balance": [
+          {
+            "plan_id": "P04-all",
+            "start": "2026-01-01T23:58:00",
+            "end": "2026-01-02T00:03:00",
+            "node_or_pool": "test",
+            "state": "running",
+            "concurrent_tasks": 1,
+            "tasks": "t",
+            "known_kWh": 0.015,
+            "unknown_node_h": 0.0,
+            "complete": true,
+            "total_kWh": 0.015,
+            "power_kW": 0.18,
+            "method": "hypothetical_head",
+            "reason": "test_only",
+            "params_id": "synthetic/head",
+            "per_node_W": 180,
+            "nodes": 1,
+            "platform": "TEST",
+            "scope": "synthetic",
+            "nominal_domain": "RAPL_top0+2_proxy",
+            "support_jobs": null,
+            "grid_index": 0,
+            "known_node_h": 0.08333333333333333
+          },
+          {
+            "plan_id": "P04-all",
+            "start": "2026-01-02T00:03:00",
+            "end": "2026-01-02T00:13:00",
+            "node_or_pool": "test",
+            "state": "running",
+            "concurrent_tasks": 1,
+            "tasks": "t",
+            "known_kWh": 0.045,
+            "unknown_node_h": 0.0,
+            "complete": true,
+            "total_kWh": 0.045,
+            "power_kW": 0.27,
+            "method": "hypothetical_running",
+            "reason": "test_only",
+            "params_id": "synthetic/running",
+            "per_node_W": 270,
+            "nodes": 1,
+            "platform": "TEST",
+            "scope": "synthetic",
+            "nominal_domain": "RAPL_top0+2_proxy",
+            "support_jobs": null,
+            "grid_index": 0,
+            "known_node_h": 0.16666666666666666
+          }
+        ]
+      },
+      {
+        "plan_id": "P04-left",
+        "step_s": 900,
+        "mode": "external_schedule",
+        "library": "test",
+        "start": "2026-01-01T23:58:00",
+        "end": "2026-01-02T00:00:00",
+        "status": "ok",
+        "complete": true,
+        "power_kW": 0.18,
+        "known_kW": 0.18,
+        "known_kWh": 0.005999999999999999,
+        "unknown_node_h": 0.0,
+        "total_kWh": 0.005999999999999999,
+        "known_node_h": 0.03333333333333333,
+        "seconds": 120.0,
+        "windows": [
+          {
+            "plan_id": "P04-left",
+            "grid_index": 0,
+            "start": "2026-01-01T23:58:00",
+            "end": "2026-01-02T00:00:00",
+            "status": "ok",
+            "complete": true,
+            "power_kW": 0.18,
+            "known_kW": 0.18,
+            "known_kWh": 0.005999999999999999,
+            "unknown_node_h": 0.0,
+            "total_kWh": 0.005999999999999999,
+            "known_node_h": 0.03333333333333333,
+            "seconds": 120.0
+          }
+        ],
+        "balance": [
+          {
+            "plan_id": "P04-left",
+            "start": "2026-01-01T23:58:00",
+            "end": "2026-01-02T00:00:00",
+            "node_or_pool": "test",
+            "state": "running",
+            "concurrent_tasks": 1,
+            "tasks": "t",
+            "known_kWh": 0.005999999999999999,
+            "unknown_node_h": 0.0,
+            "complete": true,
+            "total_kWh": 0.005999999999999999,
+            "power_kW": 0.18,
+            "method": "hypothetical_head",
+            "reason": "test_only",
+            "params_id": "synthetic/head",
+            "per_node_W": 180,
+            "nodes": 1,
+            "platform": "TEST",
+            "scope": "synthetic",
+            "nominal_domain": "RAPL_top0+2_proxy",
+            "support_jobs": null,
+            "grid_index": 0,
+            "known_node_h": 0.03333333333333333
+          }
+        ]
+      },
+      {
+        "plan_id": "P04-right",
+        "step_s": 900,
+        "mode": "external_schedule",
+        "library": "test",
+        "start": "2026-01-02T00:00:00",
+        "end": "2026-01-02T00:13:00",
+        "status": "ok",
+        "complete": true,
+        "power_kW": 0.24923076923076923,
+        "known_kW": 0.24923076923076923,
+        "known_kWh": 0.054,
+        "unknown_node_h": 0.0,
+        "total_kWh": 0.054,
+        "known_node_h": 0.21666666666666667,
+        "seconds": 780.0,
+        "windows": [
+          {
+            "plan_id": "P04-right",
+            "grid_index": 0,
+            "start": "2026-01-02T00:00:00",
+            "end": "2026-01-02T00:13:00",
+            "status": "ok",
+            "complete": true,
+            "power_kW": 0.24923076923076923,
+            "known_kW": 0.24923076923076923,
+            "known_kWh": 0.054,
+            "unknown_node_h": 0.0,
+            "total_kWh": 0.054,
+            "known_node_h": 0.21666666666666667,
+            "seconds": 780.0
+          }
+        ],
+        "balance": [
+          {
+            "plan_id": "P04-right",
+            "start": "2026-01-02T00:00:00",
+            "end": "2026-01-02T00:03:00",
+            "node_or_pool": "test",
+            "state": "running",
+            "concurrent_tasks": 1,
+            "tasks": "t",
+            "known_kWh": 0.009,
+            "unknown_node_h": 0.0,
+            "complete": true,
+            "total_kWh": 0.009,
+            "power_kW": 0.18,
+            "method": "hypothetical_head",
+            "reason": "test_only",
+            "params_id": "synthetic/head",
+            "per_node_W": 180,
+            "nodes": 1,
+            "platform": "TEST",
+            "scope": "synthetic",
+            "nominal_domain": "RAPL_top0+2_proxy",
+            "support_jobs": null,
+            "grid_index": 0,
+            "known_node_h": 0.05
+          },
+          {
+            "plan_id": "P04-right",
+            "start": "2026-01-02T00:03:00",
+            "end": "2026-01-02T00:13:00",
+            "node_or_pool": "test",
+            "state": "running",
+            "concurrent_tasks": 1,
+            "tasks": "t",
+            "known_kWh": 0.045,
+            "unknown_node_h": 0.0,
+            "complete": true,
+            "total_kWh": 0.045,
+            "power_kW": 0.27,
+            "method": "hypothetical_running",
+            "reason": "test_only",
+            "params_id": "synthetic/running",
+            "per_node_W": 270,
+            "nodes": 1,
+            "platform": "TEST",
+            "scope": "synthetic",
+            "nominal_domain": "RAPL_top0+2_proxy",
+            "support_jobs": null,
+            "grid_index": 0,
+            "known_node_h": 0.16666666666666666
+          }
+        ]
+      }
+    ],
+    "cli_returncode": 0,
+    "cli_equal": true,
+    "result": {
+      "before_kWh": 0.005999999999999999,
+      "after_kWh": 0.054,
+      "total_kWh": 0.06,
+      "mean_W": 240.0
+    }
+  },
+  "P05": {
+    "requests": [
+      {
+        "plan": {
+          "plan_id": "P05",
+          "servers": [
+            {
+              "id": "A"
+            }
+          ],
+          "periods": [
+            {
+              "entity": "A",
+              "task": "x",
+              "state": "running",
+              "cards": [
+                0,
+                1
+              ]
+            },
+            {
+              "entity": "A",
+              "task": "y",
+              "state": "running",
+              "cards": [
+                1,
+                2
+              ]
+            }
+          ],
+          "platform": "TEST",
+          "start": "2026-01-01T00:00:00",
+          "end": "2026-01-01T00:15:00"
+        },
+        "fixture_parameters": {
+          "mixed": null,
+          "running": null
+        }
+      }
+    ],
+    "observed": [
+      {
+        "status": "reject",
+        "error": "overlapping local GPU assignment"
+      }
+    ],
+    "cli_returncode": 0,
+    "cli_equal": true,
+    "result": {
+      "status": "reject"
+    }
+  },
+  "P06": {
+    "requests": [
+      {
+        "plan": {
+          "plan_id": "P06",
+          "servers": [
+            {
+              "id": "A"
+            }
+          ],
+          "periods": [
+            {
+              "entity": "A",
+              "state": "off"
+            }
+          ],
+          "platform": "TEST",
+          "start": "2026-01-01T00:00:00",
+          "end": "2026-01-01T00:15:00"
+        },
+        "fixture_parameters": {
+          "off": 0,
+          "running": null
+        }
+      }
+    ],
+    "observed": [
+      {
+        "plan_id": "P06",
+        "step_s": 900,
+        "mode": "external_schedule",
+        "library": "test",
+        "start": "2026-01-01T00:00:00",
+        "end": "2026-01-01T00:15:00",
+        "status": "ok",
+        "complete": true,
+        "power_kW": 0.0,
+        "known_kW": 0.0,
+        "known_kWh": 0.0,
+        "unknown_node_h": 0.0,
+        "total_kWh": 0.0,
+        "known_node_h": 0.25,
+        "seconds": 900.0,
+        "windows": [
+          {
+            "plan_id": "P06",
+            "grid_index": 0,
+            "start": "2026-01-01T00:00:00",
+            "end": "2026-01-01T00:15:00",
+            "status": "ok",
+            "complete": true,
+            "power_kW": 0.0,
+            "known_kW": 0.0,
+            "known_kWh": 0.0,
+            "unknown_node_h": 0.0,
+            "total_kWh": 0.0,
+            "known_node_h": 0.25,
+            "seconds": 900.0
+          }
+        ],
+        "balance": [
+          {
+            "plan_id": "P06",
+            "start": "2026-01-01T00:00:00",
+            "end": "2026-01-01T00:15:00",
+            "node_or_pool": "A",
+            "state": "off",
+            "concurrent_tasks": 0,
+            "tasks": "",
+            "known_kWh": 0.0,
+            "unknown_node_h": 0.0,
+            "complete": true,
+            "total_kWh": 0.0,
+            "power_kW": 0.0,
+            "method": "hypothetical_off",
+            "reason": "test_only",
+            "params_id": "synthetic/off",
+            "per_node_W": 0,
+            "nodes": 1,
+            "platform": "TEST",
+            "scope": "synthetic",
+            "nominal_domain": "RAPL_top0+2_proxy",
+            "support_jobs": null,
+            "grid_index": 0,
+            "known_node_h": 0.25
+          }
+        ]
+      }
+    ],
+    "cli_returncode": 0,
+    "cli_equal": true,
+    "result": {
+      "status": "ok",
+      "total_kWh": 0.0,
+      "unknown_node_h": 0.0
+    }
+  },
+  "P07": {
+    "requests": [
+      {
+        "plan": {
+          "plan_id": "P07",
+          "servers": [
+            {
+              "id": "A"
+            }
+          ],
+          "periods": [
+            {
+              "entity": "A",
+              "task": "x",
+              "state": "running"
+            }
+          ],
+          "platform": "TEST",
+          "start": "2026-01-01T00:00:00",
+          "end": "2026-01-01T00:15:00"
+        },
+        "fixture_parameters": {
+          "off": null,
+          "running": null
+        }
+      }
+    ],
+    "observed": [
+      {
+        "plan_id": "P07",
+        "step_s": 900,
+        "mode": "external_schedule",
+        "library": "test",
+        "start": "2026-01-01T00:00:00",
+        "end": "2026-01-01T00:15:00",
+        "status": "unknown",
+        "complete": false,
+        "power_kW": null,
+        "known_kW": null,
+        "known_kWh": 0.0,
+        "unknown_node_h": 0.25,
+        "total_kWh": null,
+        "known_node_h": 0.0,
+        "seconds": 900.0,
+        "windows": [
+          {
+            "plan_id": "P07",
+            "grid_index": 0,
+            "start": "2026-01-01T00:00:00",
+            "end": "2026-01-01T00:15:00",
+            "status": "unknown",
+            "complete": false,
+            "power_kW": null,
+            "known_kW": null,
+            "known_kWh": 0.0,
+            "unknown_node_h": 0.25,
+            "total_kWh": null,
+            "known_node_h": 0.0,
+            "seconds": 900.0
+          }
+        ],
+        "balance": [
+          {
+            "plan_id": "P07",
+            "start": "2026-01-01T00:00:00",
+            "end": "2026-01-01T00:15:00",
+            "node_or_pool": "A",
+            "state": "running",
+            "concurrent_tasks": 1,
+            "tasks": "x",
+            "known_kWh": 0.0,
+            "unknown_node_h": 0.25,
+            "complete": false,
+            "total_kWh": null,
+            "power_kW": null,
+            "method": "unknown",
+            "reason": "no_hypothetical_running",
+            "params_id": "",
+            "per_node_W": null,
+            "nodes": 1,
+            "platform": "TEST",
+            "scope": "unidentified",
+            "nominal_domain": "RAPL_top0+2_proxy",
+            "support_jobs": null,
+            "grid_index": 0,
+            "known_node_h": 0.0
+          }
+        ]
+      }
+    ],
+    "cli_returncode": 0,
+    "cli_equal": true,
+    "result": {
+      "status": "unknown",
+      "total_kWh": null,
+      "unknown_node_h": 0.25
+    }
+  },
+  "P08": {
+    "requests": [
+      {
+        "plan": {
+          "plan_id": "P08",
+          "servers": [
+            {
+              "id": "test"
+            }
+          ],
+          "periods": [
+            {
+              "entity": "test",
+              "task": "x",
+              "state": "running",
+              "business": "LoRA",
+              "business_known": false
+            }
+          ],
+          "platform": "TEST",
+          "start": "2026-01-01T00:00:00",
+          "end": "2026-01-01T00:15:00"
+        },
+        "fixture_parameters": {}
+      }
+    ],
+    "observed": [
+      {
+        "status": "reject",
+        "error": "business fields conflict"
+      }
+    ],
+    "cli_returncode": 0,
+    "cli_equal": true,
+    "result": {
+      "status": "reject"
+    }
+  },
+  "P09": {
+    "requests": [
+      {
+        "plan": {
+          "plan_id": "P09",
+          "servers": [
+            {
+              "id": "A",
+              "platform": "X"
+            },
+            {
+              "id": "A",
+              "platform": "Y"
+            }
+          ],
+          "periods": [],
+          "start": "2026-01-01T00:00:00",
+          "end": "2026-01-01T00:15:00"
+        }
+      }
+    ],
+    "observed": [
+      {
+        "status": "reject",
+        "error": "duplicate or conflicting physical server"
+      }
+    ],
+    "cli_returncode": 0,
+    "cli_equal": true,
+    "result": {
+      "status": "reject"
+    }
+  }
+}
