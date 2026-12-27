@@ -1,0 +1,13 @@
+id,source,locator,url,finding,decision,checked_on
+R01,EnergyPlus 25.2,Zone air heat balance / Zone Sensible Heat Capacity Multiplier,https://bigladdersoftware.com/epx/docs/25-2/engineering-reference/basis-for-the-zone-and-air-system-integration.html,区域显热平衡与等效热容思路,仅取物理结构，未照搬其积分器或热容参数,2026-12-27
+R02,BCCampus Engineering Thermodynamics,6.4.3,https://pressbooks.bccampus.ca/thermo1/chapter/6-4-carnot-cycles/,逆卡诺使用冷端绝对温度与温升,可逆上限，不能确定实际机组效率,2026-12-27
+R03,Ibrahim et al. ITherm 2012,公开摘要，DOI 10.1109/ITHERM.2012.6231467,https://researchconnect.suny.edu/en/publications/thermal-mass-characterization-of-a-server-at-different-fan-speeds/,研究对象为 2 RU 服务器，平均热容 12 kJ/K，风量影响换热系数,只作量级参考，不外推本站 AI 服务器或参与比例,2026-12-27
+R04,ASHRAE AI framework,"Energy and Thermal Efficiency / Recommended Practices, Continuous monitoring",https://www.ashrae.org/technical-resources/topics-and-initiatives/ai-data-center/energy-and-thermal-efficiency,机架进风应细粒度监测,平均温度不能替代热点约束,2026-12-27
+R05,LBNL-5763E,正文 §4.3 Table 7 及 §5.1 50B Test 3,https://eta-publications.lbl.gov/sites/default/files/LBNL-5763E.pdf,案例温控试验平均降幅约为设施需求的 1.6%，提出分步恢复,参考恢复设计，不套用站点降幅,2026-12-27
+R06,Airedale EasiCool,手册 p.61 标准风冷冷凝器表及脚注 1，网页索引页文本,https://www.airedale.com/wp-content/uploads/2020/01/TM_EASICOOL_EZRE_7525389_1.19.0_12_2021.pdf#page=61,回风 24℃/45%，室外 35→40℃ 时毛显冷 26.4→25.4 kW,无配对功率，原 PDF 直开失败，已核原域名页索引,2026-12-27
+R07,Airedale InRak,产品网页 Technical Data，DX 表及注 1–3,https://www.airedale.com/inrak/,毛总制冷量 36 kW，输入 11.98 kW，额定进风 35℃、24% RH,只作原口径 EER 对照，未映射到本模型,2026-12-27
+R08,EnergyPlus 25.1,"Group Coil Cooling DX, Rated COP",https://bigladdersoftware.com/epx/docs/25-1/input-output-reference/group-coil-cooling-dx.html,所述盘管口径包含压缩机、冷凝风机，不含送风机,提示风机计量差异，不能用于推断具体厂家范围,2026-12-27
+R09,NIST Chemistry WebBook Fe,"Solid phase heat capacity, Shomate 298–700 K",https://webbook.nist.gov/cgi/cbook.cgi?ID=C7439896&Mask=2,298.15 K 时按纯铁 Shomate 系数计算比热,材料量级参照，未将纯铁视为整机组成,2026-12-27
+R10,NVIDIA DGX H100/H200,"Introduction / System specifications, System Weight",https://docs.nvidia.com/dgx/dgxh100-user-guide/introduction-to-dgxh100.html,系统最大质量 130.45 kg,不当作实际安装质量，不据此指定材料、机型或热参与比例,2026-12-27
+R11,Vertiv Liebert CRV,CRD25/CRD35 User Manual p.16 Table 2.6，原域名页索引,https://www.vertiv.com/4aab78/globalassets/shared/vertiv-liebert-crv-crd25-and-crd35-row-based-cooling-system-user-manual.pdf#page=16,给出净显冷与整机输入，35℃/24% RH 回风，室外 35℃,可核算原表净显冷比值，风侧测点超出本模型域,2026-12-27
+R12,Vertiv Liebert CRV,SL-11998 p.2，Direct Expansion 及脚注，原域名页索引,https://www.vertiv.com/49fb1c/globalassets/products/thermal-management/in-row-cooling/vertiv-liebert-crv-data-sheet-sl-11998.pdf#page=2,直膨型，37℃/24% RH 回风对应额定净显冷 25 和 36 kW,不同文件与工况，不合并拟合,2026-12-27

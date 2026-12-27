@@ -1,0 +1,45 @@
+{
+  "passed": true,
+  "source": "API.md",
+  "python_snippets": 4,
+  "cli": [
+    {
+      "command": "python -B examples/call.py",
+      "exit": 0
+    },
+    {
+      "command": "python -B run.py --template demo --out work/day",
+      "exit": 0
+    },
+    {
+      "command": "python -B run.py --case configs/interior.json --out work/interior",
+      "exit": 0
+    },
+    {
+      "command": "python -B run.py --template demo --it data/it_day.csv --weather data/weather.csv --baseline --out work/only_A",
+      "exit": 0
+    },
+    {
+      "command": "python -B run.py --template demo --refine --out work/paired_fine",
+      "exit": 0
+    },
+    {
+      "command": "python -B run.py --template demo --replay C1 B 0.10 15 --out work/key_B",
+      "exit": 0
+    },
+    {
+      "command": "python -B run.py --template demo --refine --replay C1 C 0.10 15 --out work/key_C_fine",
+      "exit": 0
+    }
+  ],
+  "compared_windows": [
+    "day",
+    "interior",
+    "paired_fine"
+  ],
+  "single_key_decisions": [
+    "B feasible",
+    "C fine ramp_cap_conflict"
+  ],
+  "note": "All output directories set to unused temporary folders"
+}

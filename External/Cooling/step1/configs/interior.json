@@ -1,0 +1,109 @@
+{
+  "model": {
+    "id": "INTERIOR_ZONE_X",
+    "evidence": "synthetic_scenario",
+    "formal": false,
+    "reference": "paired_day_only",
+    "it": "data/it_day.csv",
+    "weather": "data/weather.csv",
+    "schedule": "examples/modes.json",
+    "room": {
+      "length_m": 36,
+      "width_m": 24,
+      "height_m": 4.8,
+      "wall_exposed_m2": 235,
+      "roof_exposed_m2": 0,
+      "wall_U_W_m2K": 0.5,
+      "roof_U_W_m2K": 0.5,
+      "solar_area_m2": 0,
+      "solar_effective_fraction": 0.02,
+      "ach_per_h": 0.12,
+      "light_W_m2": 2.5,
+      "other_sensible_kW": 0,
+      "it_heat_fraction": 1.0,
+      "air_volume_m3": 3600,
+      "rho_kg_m3": 1.2,
+      "cp_kJ_kgK": 1.005,
+      "geometry_note": "中间层部分外墙，扣除实体及隔断占用，邻区按 25℃",
+      "adjacent": [
+        {
+          "id": "corridor",
+          "U_W_m2K": 1.25,
+          "area_m2": 240,
+          "T_C": 25
+        }
+      ]
+    },
+    "mass": {
+      "mode": "C2",
+      "k_C": null,
+      "components": [
+        {
+          "id": "servers",
+          "mass_kg": 4000,
+          "cp_kJ_kgK": 0.5,
+          "alpha": 0.6
+        },
+        {
+          "id": "cabinets",
+          "mass_kg": 1500,
+          "cp_kJ_kgK": 0.5,
+          "alpha": 0.4
+        },
+        {
+          "id": "envelope",
+          "mass_kg": 120000,
+          "cp_kJ_kgK": 0.84,
+          "alpha": 0.15
+        }
+      ]
+    },
+    "plant": {
+      "kind": "equivalent_air_cooled_DX_net_sensible_inclusive",
+      "n_enabled": 7,
+      "q_rated_per_unit_kW": 105,
+      "p_rated_per_unit_kW": 28,
+      "t_in_rated_C": 25,
+      "t_out_rated_C": 35,
+      "evap_gap_K": 11,
+      "cond_gap_K": 11,
+      "room_domain_C": [
+        20,
+        30
+      ],
+      "outside_domain_C": [
+        15,
+        45
+      ],
+      "available_cooling_kW": 710,
+      "auxiliary_included": true,
+      "part_load_factor": 1.0
+    },
+    "control": {
+      "initial_C": 24,
+      "normal_target_C": 24,
+      "scenario_band_C": [
+        22,
+        26
+      ],
+      "restore_tau_s": 180,
+      "ramp_kWth_s": 30,
+      "q_initial": "balanced",
+      "dt_s": 5,
+      "refine_dt_s": 2.5,
+      "recovery_tol_K": 0.1,
+      "recovery_tol_kWe": 1,
+      "hold_s": 300
+    }
+  },
+  "input_root": "..",
+  "clock": {
+    "site": "planning_site",
+    "series": "day",
+    "start": "2026-01-01T00:00:00+08:00",
+    "duration_s": 86400,
+    "evidence": "synthetic_scenario"
+  },
+  "origin": "独立迁移情景，沿用同一合成天气与冻结 IT",
+  "notes": "中间层、额定 105/28、可用 710 kW，附加显热关闭。C2 仅用于测试参数替换，设备及材料均为假设。"
+}

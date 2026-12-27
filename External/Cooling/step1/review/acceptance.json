@@ -1,0 +1,129 @@
+{
+  "project": "External_Cooling_step1",
+  "module_version": "1.0.0",
+  "execution_package": "v1.0",
+  "as_of": "2026-12-27",
+  "release": "LOCAL_FOR_REVIEW",
+  "frozen": false,
+  "formal": false,
+  "field_accuracy_verified": false,
+  "real_dispatch_capacity_verified": false,
+  "env": {
+    "os": "Windows 11",
+    "arch": "AMD64",
+    "runtime": "CPython 3.12.16",
+    "engine_dependencies": "standard library only",
+    "optional_pdf": "ReportLab 4.4.10, Microsoft YaHei, Microsoft YaHei Bold"
+  },
+  "acceptance": {
+    "materials": "PASS",
+    "calculation": "PASS",
+    "scenario_experiments": "PASS",
+    "independent_arithmetic": "PASS",
+    "field_accuracy": "PENDING_DATA",
+    "external_research_review": "PENDING_REVIEW"
+  },
+  "original_kit": {
+    "verified_files": 27,
+    "windows": 96,
+    "it_kWh": 13151.139918856567
+  },
+  "version_evidence": "review/upstream.json",
+  "checks": {
+    "probe": 50,
+    "accepted_legal": 31,
+    "rejected": 19,
+    "day_checks": 1734968,
+    "trace_rows": 69120,
+    "window_rows": 384,
+    "metrics_rows": 4,
+    "flex_crosschecks": 14,
+    "project_tests": 37,
+    "fault_and_control_cases": 29,
+    "key_replays": 7,
+    "repeat_identical_files": 45,
+    "official_receipts_identical": true,
+    "independent_scenarios": 547,
+    "independent_checks": 13675,
+    "max_numeric_abs_difference_across_fields": 3.732871824146944e-11,
+    "additional_15min_resolutions": 52,
+    "supplementary_balance_rows": 15,
+    "changed_grid_decisions": 23
+  },
+  "baseline": {
+    "mode": "A",
+    "status": "ok",
+    "reason": "",
+    "formal": false,
+    "complete": true,
+    "valid_s": 86400.0,
+    "period_s": 86400.0,
+    "known_cool_kWh": 2992.58077588356,
+    "known_pair_kWh": 16143.720694740126,
+    "E_cool_kWh": 2992.58077588356,
+    "E_pair_kWh": 16143.720694740126,
+    "mean_cool_kW": 124.69086566181501,
+    "peak_step_cool_kW": 154.2671821472291,
+    "peak_step_s": 47700.0,
+    "observed_min_C": 24,
+    "observed_max_C": 24,
+    "first_out_of_band_s": null,
+    "first_capacity_limit_s": null,
+    "first_ramp_limit_s": null,
+    "first_cap_active_s": null,
+    "first_cap_miss_s": null,
+    "first_jump_s": null,
+    "first_domain_exit_s": null,
+    "max_heat_deficit_kW": 0,
+    "heat_deficit_kWhth": 0.0
+  },
+  "grid": {
+    "results/run_01/flex.csv": {
+      "rows": 273,
+      "breakdown": {
+        "feasible": 141,
+        "temperature_band": 27,
+        "ramp_cap_conflict": 105
+      },
+      "recovered": 273
+    },
+    "results/run_01/refined/flex.csv": {
+      "rows": 273,
+      "breakdown": {
+        "feasible": 118,
+        "temperature_band": 8,
+        "ramp_cap_conflict": 147
+      },
+      "recovered": 273
+    },
+    "results/run_01/stress_up.csv": {
+      "rows": 1,
+      "breakdown": {
+        "temperature_band": 1
+      },
+      "recovered": 1
+    }
+  },
+  "failed_checks": [],
+  "infeasible_outcomes": "review/constraints.csv",
+  "limit": "Time-step-sensitive instantaneous delivery; no matching field observations.",
+  "command_exits": {
+    "batch_01.log": "exit=0 elapsed_s=143.5509478",
+    "batch_02.log": "exit=0 elapsed_s=172.8045748",
+    "check_run_01.log": "exit=0",
+    "check_run_02.log": "exit=0",
+    "effects_01.log": "exit=0 elapsed_s=4.0206021",
+    "evidence_01.log": "exit=0 elapsed_s=0.4206492",
+    "example_01.log": "exit=0 elapsed_s=3.3430072",
+    "faults_01.log": "exit=0 elapsed_s=0.9017346",
+    "figures_01.log": "exit=0 elapsed_s=0.6094501",
+    "independent_01.log": "exit=0 elapsed_s=13.0073029",
+    "limit_01.log": "exit=0 elapsed_s=50.9491071",
+    "local_01.log": "exit=0 elapsed_s=2.2195325",
+    "materials.log": "exit=0",
+    "pdf_01.log": "exit=0 elapsed_s=3.1442297",
+    "ramp_01.log": "exit=0 elapsed_s=4.0870174",
+    "replay_01.log": "exit=0 elapsed_s=15.4464795",
+    "tests_01.log": "exit=0 elapsed_s=4.3136777"
+  }
+}

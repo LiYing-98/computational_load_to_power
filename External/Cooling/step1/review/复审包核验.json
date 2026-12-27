@@ -1,0 +1,256 @@
+{
+  "passed": true,
+  "filename": "External_Cooling_step1_独立科研复审包_v1.0.zip",
+  "zip_sha256": "dc1406ecf5ecfcfd7254e3d914748febd2a43cda56be111915447689b0b7c8f2",
+  "archive_bytes": 3011620,
+  "entries": 148,
+  "manifest_files": 147,
+  "all_zip_bytes_match": true,
+  "archive_root": "External/Cooling/step1/",
+  "extraction_readback": true,
+  "tests": 37,
+  "svg_match": 8,
+  "independent_receipt_match": true,
+  "external_kit_receipts_match": true,
+  "third_clean_study_via_extracted_zip": true,
+  "regenerated_45_files_match": true,
+  "python_site_packages_disabled": true,
+  "kit_separate": true,
+  "field_accuracy_verified": false,
+  "commands": [
+    {
+      "cwd": "$MODULE",
+      "command": "python -S -B -X utf8 verify.py",
+      "exit": 0,
+      "stdout": [
+        "Manifest files verified: 147",
+        "Archived batch files: 45",
+        "Receipts, step counts, failure tests and comparison boundaries OK",
+        "No field validation or operational capacity certification."
+      ],
+      "stderr": []
+    },
+    {
+      "cwd": "$MODULE",
+      "command": "python -S -B -X utf8 -m unittest discover -s tests -v",
+      "exit": 0,
+      "stdout": [],
+      "stderr": [
+        "test_zone_allocations (test_thermal.Thermal.test_zone_allocations) ... ok",
+        "",
+        "----------------------------------------------------------------------",
+        "Ran 37 tests in 1.977s",
+        "",
+        "OK"
+      ]
+    },
+    {
+      "cwd": "$MODULE",
+      "command": "python -S -B -X utf8 examples/call.py",
+      "exit": 0,
+      "stdout": [
+        "{",
+        "  \"steady_kW\": 129.25875,",
+        "  \"first_T_C\": 24.0,",
+        "  \"after_step_C\": 24.008291873963515,",
+        "  \"windows\": 96,",
+        "  \"E_cool_kWh\": 2992.58077588356,",
+        "  \"E_pair_kWh\": 16143.720694740126,",
+        "  \"modeled_5s_min_kW\": {",
+        "    \"B\": 15.043097759645491,",
+        "    \"C\": 15.043097759645491",
+        "  },",
+        "  \"evidence\": \"synthetic_scenario\",",
+        "  \"formal\": false",
+        "}"
+      ],
+      "stderr": []
+    },
+    {
+      "cwd": "$MODULE",
+      "command": "python -S -B -X utf8 figures.py --exports results/run_01 --out $TMP\\charts",
+      "exit": 0,
+      "stdout": [
+        "01_heat 稳态显热由 IT 主导",
+        "02_cop 同一显冷量下的温度效应",
+        "03_step 阶跃响应与热容",
+        "04_strategies 事件前后制冷功率与室温",
+        "05_duration 各时长的最大持续电功率",
+        "06_cycle 预冷、事件与恢复的净电量",
+        "07_resolution 指令刚下达时的爬坡影响",
+        "08_electric 百台演示日的电力需求"
+      ],
+      "stderr": []
+    },
+    {
+      "cwd": "$MODULE",
+      "command": "python -S -B -X utf8 independent.py --exports results/run_01 --out $TMP\\independent.json",
+      "exit": 0,
+      "stdout": [
+        "main 273 6825 independent comparisons",
+        "refined 273 6825 independent comparisons",
+        "stress 1 25 independent comparisons"
+      ],
+      "stderr": []
+    },
+    {
+      "cwd": "$KIT",
+      "command": "python -S -B -X utf8 check_all.py --adapter $MODULE\\adapter.py --exports $MODULE\\results\\run_01 --out $TMP\\check_archive",
+      "exit": 0,
+      "stdout": [
+        "KIT OK | INPUTS ONLY | NO MODEL TESTED {'verified_files': 27, 'windows': 96, 'it_kWh': 13151.139918856567}",
+        "SELF-TEST OK | 50 case definitions | NO MODEL TESTED",
+        "COMPONENTS 50/50 | $TMP\\check_archive\\probe.json",
+        "DAY OK | 5 s paired export only",
+        "FLEX OK | 273 summaries only | no dynamics verified",
+        "REGRESSION OK | still requires project tests, evidence and review"
+      ],
+      "stderr": []
+    },
+    {
+      "cwd": "$MODULE",
+      "command": "python -S -B -X utf8 study.py --out $TMP\\batch",
+      "exit": 0,
+      "stdout": [
+        "day and hourly balances complete",
+        "geometry, COP, step, inertia and transfer complete",
+        "grid 5 C0 91 in 22.6 s",
+        "grid 5 C1 91 in 47.5 s",
+        "grid 5 C2 91 in 68.0 s",
+        "resolution 2.5 done",
+        "resolution 1.25 done",
+        "resolution 0.625 done",
+        "grid 2.5 C0 91 in 48.2 s",
+        "grid 2.5 C1 91 in 79.2 s",
+        "grid 2.5 C2 91 in 108.8 s",
+        "Study exports complete. Run the independent audits separately."
+      ],
+      "stderr": []
+    },
+    {
+      "cwd": "$MODULE",
+      "command": "python -S -B -X utf8 verify.py --compare $TMP\\batch",
+      "exit": 0,
+      "stdout": [
+        "Manifest files verified: 147",
+        "Archived batch files: 45",
+        "Receipts, step counts, failure tests and comparison boundaries OK",
+        "New batch files identical: 45",
+        "No field validation or operational capacity certification."
+      ],
+      "stderr": []
+    },
+    {
+      "cwd": "$KIT",
+      "command": "python -S -B -X utf8 check_all.py --adapter $MODULE\\adapter.py --exports $TMP\\batch --out $TMP\\check_fresh",
+      "exit": 0,
+      "stdout": [
+        "KIT OK | INPUTS ONLY | NO MODEL TESTED {'verified_files': 27, 'windows': 96, 'it_kWh': 13151.139918856567}",
+        "SELF-TEST OK | 50 case definitions | NO MODEL TESTED",
+        "COMPONENTS 50/50 | $TMP\\check_fresh\\probe.json",
+        "DAY OK | 5 s paired export only",
+        "FLEX OK | 273 summaries only | no dynamics verified",
+        "REGRESSION OK | still requires project tests, evidence and review"
+      ],
+      "stderr": []
+    }
+  ],
+  "supplementary": {
+    "passed": true,
+    "zip_sha256": "dc1406ecf5ecfcfd7254e3d914748febd2a43cda56be111915447689b0b7c8f2",
+    "file_counts": {
+      "evidence_01": 3,
+      "faults_01": 2,
+      "ramp_01": 2,
+      "effects_01": 1,
+      "replay_01": 2,
+      "limit_01": 2,
+      "local_01": 5
+    },
+    "supplementary_files": 17,
+    "reproduced_identically": true,
+    "local_link_recheck": "External/IT/step1 read only, optional",
+    "commands": [
+      {
+        "cwd": "$MODULE",
+        "command": "python -S -B -X utf8 evidence.py --out $TMP\\evidence_01",
+        "exit": 0,
+        "stdout": [
+          "14 ratings screened. No matched field points."
+        ],
+        "stderr": []
+      },
+      {
+        "cwd": "$MODULE",
+        "command": "python -S -B -X utf8 failures.py --out $TMP\\faults_01",
+        "exit": 0,
+        "stdout": [
+          "29 faults and controls passed"
+        ],
+        "stderr": []
+      },
+      {
+        "cwd": "$MODULE",
+        "command": "python -S -B -X utf8 diagnose.py --exports results/run_01 --out $TMP\\ramp_01",
+        "exit": 0,
+        "stdout": [
+          "Reconciled first-step commands and common feasible grid points."
+        ],
+        "stderr": []
+      },
+      {
+        "cwd": "$MODULE",
+        "command": "python -S -B -X utf8 explain_balance.py --exports results/run_01 --out $TMP\\effects_01",
+        "exit": 0,
+        "stdout": [
+          "{'mode': 'B', 'phase': 'day', 'env_kWh': -0.05445434406329874, 'air_kWh': -0.021461417954358696, 'heat_load_effect_kWh': -0.07591576201765744, 'storage_timing_kWh': 0.00632545509387565, 'cop_effect_kWh': -1.2378576696068526, 'actual_delta_kWh': -1.307447976510379, 'residual_kWh': -2.0255352285817538e-11}",
+          "{'mode': 'C', 'phase': 'day', 'env_kWh': 0.3012541118624033, 'air_kWh': 0.11872956173400627, 'heat_load_effect_kWh': 0.4199836735964096, 'storage_timing_kWh': -0.04368370304359081, 'cop_effect_kWh': 7.1915612003321305, 'actual_delta_kWh': 7.56786117090505, 'residual_kWh': -2.0100174042760408e-11}",
+          "{'mode': 'D', 'phase': 'day', 'env_kWh': -0.08187202598177197, 'air_kWh': -0.03226721023987461, 'heat_load_effect_kWh': -0.1141392362216466, 'storage_timing_kWh': 0.007058404345652866, 'cop_effect_kWh': -1.8582781266033566, 'actual_delta_kWh': -1.9653589584593907, 'residual_kWh': -1.9959602950895122e-11}"
+        ],
+        "stderr": []
+      },
+      {
+        "cwd": "$MODULE",
+        "command": "python -S -B -X utf8 replay_cases.py --exports results/run_01 --out $TMP\\replay_01",
+        "exit": 0,
+        "stdout": [
+          "7 CLI replays agree with the original grid, first risk tick and post-release trace."
+        ],
+        "stderr": []
+      },
+      {
+        "cwd": "$MODULE",
+        "command": "python -S -B -X utf8 limit_15.py --exports results/run_01 --out $TMP\\limit_01",
+        "exit": 0,
+        "stdout": [
+          "5 s / C1 checked 13",
+          "2.5 s / C1 checked 13",
+          "1.25 s / C1 checked 13",
+          "0.625 s / C1 checked 13"
+        ],
+        "stderr": []
+      },
+      {
+        "cwd": "$MODULE",
+        "command": "python -S -B -X utf8 connect.py --it-root $IT --out $TMP\\local_01",
+        "exit": 0,
+        "stdout": [
+          "Local link verified {'demo': 96, 'v02_model_it': 96, 'v02_gap_it': 40}"
+        ],
+        "stderr": []
+      }
+    ]
+  },
+  "calculation_files_verified": 62,
+  "upstream_sha256_check_count": 1155,
+  "upstream_changes": 0,
+  "tracked_git_state_unchanged": true,
+  "report_pdf": {
+    "sha256": "50a18e754241fa32a52730589ec1b4d2dd901943f0fcc1d157fc327f6aeafd70",
+    "pages": 17,
+    "outline_items": 17,
+    "rendered_all_pages_with_poppler": true,
+    "external_link_targets_match_markdown": 13,
+    "figures_regenerated": 8
+  }
+}
