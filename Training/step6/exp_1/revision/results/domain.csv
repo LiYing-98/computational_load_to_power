@@ -1,0 +1,11 @@
+﻿output,point,expression,PSU,prerequisite,usage
+N,ac_inlet,全进线有功电量 / 同窗秒,是,同机独占、全路、同状态、时钟、表计及无复位,合格输入，现缺
+B,ac_inlet,N − G,是,全卡同时覆盖，B 已含 CPU,不可再加 C
+R,ac_inlet,N − G − C,是,仅完整封装域,不能搭配代理
+R_proxy,ac_inlet,N − G − C_proxy,是,代理匹配，包含 C − C_proxy,不能解释为设备净值
+K,component,G + C_proxy,否,明确槽位，分项按台计一次,非全机或直流实测总和
+DC,dc_output,G + C + U,否,各项直流等效、无缺漏、无重叠,U 不含电源损耗
+scenario,AC估算,Σ D_j / η_j,是，情景,分担与效率适用，禁止二次换算,仅情景，非全机标签
+unknown,BMC / IPMI,缺测点或量型,未知,核实实际传感器及端口,拒绝交流差额
+shared,架级,共享电源未拆分,未知,只保留共享边界,不得均摊
+apparent,VA,视在功率,不适用,不替代有功电量,拒绝

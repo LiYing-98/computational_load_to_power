@@ -1,0 +1,98 @@
+[
+  {
+    "entry": "run.py",
+    "stdin": "{\"op\":\"budget\",\"hosts\":1000,\"duration_h\":8760,\"reference_per_host_W\":3000,\"tolerance_fraction\":0.01,\"overestimate_per_host_W\":{\"G\":0,\"C\":0,\"R\":-50}}",
+    "file": null,
+    "stdout": "{\r\n  \"scope\": \"synthetic_only\",\r\n  \"operation\": \"budget\",\r\n  \"status\": \"ok\",\r\n  \"values\": {\r\n    \"allow_R_W\": 30.0,\r\n    \"raw_allow_R_W\": 30.0,\r\n    \"remaining_positive\": true,\r\n    \"single_R_W\": 30.0,\r\n    \"shortfall_W\": 0.0,\r\n    \"delta_kW\": -50.0,\r\n    \"delta_kWh\": -438000.0,\r\n    \"within_budget\": false,\r\n    \"guaranteed_given_absolute_bounds\": false\r\n  },\r\n  \"units\": \"W/host, kW, kWh\",\r\n  \"reasons\": [\r\n    \"declared boundary only\"\r\n  ],\r\n  \"notes\": [],\r\n  \"path\": \"accounting.compute/budget\",\r\n  \"approved\": false,\r\n  \"independently_verified\": false,\r\n  \"psu_loss_included\": null,\r\n  \"measurement\": {\r\n    \"target\": \"AC active input, all server inlets\",\r\n    \"unit_scope\": \"per host budget and whole jobs\",\r\n    \"cpu_domain\": null,\r\n    \"known_components_include_psu\": null,\r\n    \"evidence\": \"synthetic_only\",\r\n    \"excluded\": \"UPS\\u3001\\u673a\\u5916\\u914d\\u7535\\u3001\\u5171\\u4eab\\u7f51\\u7edc\\u53ca\\u5916\\u4f9b\\u51b7\\u5374\",\r\n    \"note\": \"\\u5408\\u6210\\u9884\\u7b97\\u6216\\u8bef\\u5dee\\u4ee3\\u6570\\u3002\\u9884\\u7559\\u5728\\u4ea4\\u6d41\\u4fa7\\uff0c\\u672a\\u6d4b\\u91cf\\u4efb\\u4f55\\u8f93\\u5165\\u3002\"\r\n  }\r\n}\r\n",
+    "stderr": "",
+    "exit": 0
+  },
+  {
+    "entry": "run.py",
+    "stdin": "{\"op\":\"budget\",\"hosts\":1000,\"duration_h\":8760,\"reference_per_host_W\":3000,\"tolerance_fraction\":0.01,\"overestimate_per_host_W\":{\"G\":30,\"C\":10,\"R\":-50}}",
+    "file": null,
+    "stdout": "{\r\n  \"scope\": \"synthetic_only\",\r\n  \"operation\": \"budget\",\r\n  \"status\": \"ok\",\r\n  \"values\": {\r\n    \"allow_R_W\": 0.0,\r\n    \"raw_allow_R_W\": -10.0,\r\n    \"remaining_positive\": false,\r\n    \"single_R_W\": 30.0,\r\n    \"shortfall_W\": 10.0,\r\n    \"delta_kW\": -10.0,\r\n    \"delta_kWh\": -87600.0,\r\n    \"within_budget\": true,\r\n    \"guaranteed_given_absolute_bounds\": false\r\n  },\r\n  \"units\": \"W/host, kW, kWh\",\r\n  \"reasons\": [\r\n    \"declared boundary only\"\r\n  ],\r\n  \"notes\": [\r\n    \"no remaining guarantee\"\r\n  ],\r\n  \"path\": \"accounting.compute/budget\",\r\n  \"approved\": false,\r\n  \"independently_verified\": false,\r\n  \"psu_loss_included\": null,\r\n  \"measurement\": {\r\n    \"target\": \"AC active input, all server inlets\",\r\n    \"unit_scope\": \"per host budget and whole jobs\",\r\n    \"cpu_domain\": null,\r\n    \"known_components_include_psu\": null,\r\n    \"evidence\": \"synthetic_only\",\r\n    \"excluded\": \"UPS\\u3001\\u673a\\u5916\\u914d\\u7535\\u3001\\u5171\\u4eab\\u7f51\\u7edc\\u53ca\\u5916\\u4f9b\\u51b7\\u5374\",\r\n    \"note\": \"\\u5408\\u6210\\u9884\\u7b97\\u6216\\u8bef\\u5dee\\u4ee3\\u6570\\u3002\\u9884\\u7559\\u5728\\u4ea4\\u6d41\\u4fa7\\uff0c\\u672a\\u6d4b\\u91cf\\u4efb\\u4f55\\u8f93\\u5165\\u3002\"\r\n  }\r\n}\r\n",
+    "stderr": "",
+    "exit": 0
+  },
+  {
+    "entry": "run.py",
+    "stdin": "{\"op\":\"budget\",\"hosts\":1000,\"duration_h\":8760,\"reference_per_host_W\":3000,\"tolerance_fraction\":0.01,\"overestimate_per_host_W\":{\"G\":0,\"C\":0,\"R\":50}}",
+    "file": null,
+    "stdout": "{\r\n  \"scope\": \"synthetic_only\",\r\n  \"operation\": \"budget\",\r\n  \"status\": \"ok\",\r\n  \"values\": {\r\n    \"allow_R_W\": 30.0,\r\n    \"raw_allow_R_W\": 30.0,\r\n    \"remaining_positive\": true,\r\n    \"single_R_W\": 30.0,\r\n    \"shortfall_W\": 0.0,\r\n    \"delta_kW\": 50.0,\r\n    \"delta_kWh\": 438000.0,\r\n    \"within_budget\": false,\r\n    \"guaranteed_given_absolute_bounds\": false\r\n  },\r\n  \"units\": \"W/host, kW, kWh\",\r\n  \"reasons\": [\r\n    \"declared boundary only\"\r\n  ],\r\n  \"notes\": [],\r\n  \"path\": \"accounting.compute/budget\",\r\n  \"approved\": false,\r\n  \"independently_verified\": false,\r\n  \"psu_loss_included\": null,\r\n  \"measurement\": {\r\n    \"target\": \"AC active input, all server inlets\",\r\n    \"unit_scope\": \"per host budget and whole jobs\",\r\n    \"cpu_domain\": null,\r\n    \"known_components_include_psu\": null,\r\n    \"evidence\": \"synthetic_only\",\r\n    \"excluded\": \"UPS\\u3001\\u673a\\u5916\\u914d\\u7535\\u3001\\u5171\\u4eab\\u7f51\\u7edc\\u53ca\\u5916\\u4f9b\\u51b7\\u5374\",\r\n    \"note\": \"\\u5408\\u6210\\u9884\\u7b97\\u6216\\u8bef\\u5dee\\u4ee3\\u6570\\u3002\\u9884\\u7559\\u5728\\u4ea4\\u6d41\\u4fa7\\uff0c\\u672a\\u6d4b\\u91cf\\u4efb\\u4f55\\u8f93\\u5165\\u3002\"\r\n  }\r\n}\r\n",
+    "stderr": "",
+    "exit": 0
+  },
+  {
+    "entry": "run.py",
+    "stdin": "{\"op\":\"budget\",\"hosts\":1000,\"duration_h\":8760,\"reference_per_host_W\":3000,\"tolerance_fraction\":0.01,\"overestimate_per_host_W\":{\"G\":30,\"C\":10,\"R\":50}}",
+    "file": null,
+    "stdout": "{\r\n  \"scope\": \"synthetic_only\",\r\n  \"operation\": \"budget\",\r\n  \"status\": \"ok\",\r\n  \"values\": {\r\n    \"allow_R_W\": 0.0,\r\n    \"raw_allow_R_W\": -10.0,\r\n    \"remaining_positive\": false,\r\n    \"single_R_W\": 30.0,\r\n    \"shortfall_W\": 10.0,\r\n    \"delta_kW\": 90.0,\r\n    \"delta_kWh\": 788400.0,\r\n    \"within_budget\": false,\r\n    \"guaranteed_given_absolute_bounds\": false\r\n  },\r\n  \"units\": \"W/host, kW, kWh\",\r\n  \"reasons\": [\r\n    \"declared boundary only\"\r\n  ],\r\n  \"notes\": [\r\n    \"no remaining guarantee\"\r\n  ],\r\n  \"path\": \"accounting.compute/budget\",\r\n  \"approved\": false,\r\n  \"independently_verified\": false,\r\n  \"psu_loss_included\": null,\r\n  \"measurement\": {\r\n    \"target\": \"AC active input, all server inlets\",\r\n    \"unit_scope\": \"per host budget and whole jobs\",\r\n    \"cpu_domain\": null,\r\n    \"known_components_include_psu\": null,\r\n    \"evidence\": \"synthetic_only\",\r\n    \"excluded\": \"UPS\\u3001\\u673a\\u5916\\u914d\\u7535\\u3001\\u5171\\u4eab\\u7f51\\u7edc\\u53ca\\u5916\\u4f9b\\u51b7\\u5374\",\r\n    \"note\": \"\\u5408\\u6210\\u9884\\u7b97\\u6216\\u8bef\\u5dee\\u4ee3\\u6570\\u3002\\u9884\\u7559\\u5728\\u4ea4\\u6d41\\u4fa7\\uff0c\\u672a\\u6d4b\\u91cf\\u4efb\\u4f55\\u8f93\\u5165\\u3002\"\r\n  }\r\n}\r\n",
+    "stderr": "",
+    "exit": 0
+  },
+  {
+    "entry": "run.py",
+    "stdin": "{\"op\":\"budget\",\"hosts\":1000,\"duration_h\":8760,\"reference_per_host_W\":3000,\"tolerance_fraction\":0.03,\"overestimate_per_host_W\":{\"G\":0,\"C\":0,\"R\":-50}}",
+    "file": null,
+    "stdout": "{\r\n  \"scope\": \"synthetic_only\",\r\n  \"operation\": \"budget\",\r\n  \"status\": \"ok\",\r\n  \"values\": {\r\n    \"allow_R_W\": 90.0,\r\n    \"raw_allow_R_W\": 90.0,\r\n    \"remaining_positive\": true,\r\n    \"single_R_W\": 90.0,\r\n    \"shortfall_W\": 0.0,\r\n    \"delta_kW\": -50.0,\r\n    \"delta_kWh\": -438000.0,\r\n    \"within_budget\": true,\r\n    \"guaranteed_given_absolute_bounds\": true\r\n  },\r\n  \"units\": \"W/host, kW, kWh\",\r\n  \"reasons\": [\r\n    \"declared boundary only\"\r\n  ],\r\n  \"notes\": [],\r\n  \"path\": \"accounting.compute/budget\",\r\n  \"approved\": false,\r\n  \"independently_verified\": false,\r\n  \"psu_loss_included\": null,\r\n  \"measurement\": {\r\n    \"target\": \"AC active input, all server inlets\",\r\n    \"unit_scope\": \"per host budget and whole jobs\",\r\n    \"cpu_domain\": null,\r\n    \"known_components_include_psu\": null,\r\n    \"evidence\": \"synthetic_only\",\r\n    \"excluded\": \"UPS\\u3001\\u673a\\u5916\\u914d\\u7535\\u3001\\u5171\\u4eab\\u7f51\\u7edc\\u53ca\\u5916\\u4f9b\\u51b7\\u5374\",\r\n    \"note\": \"\\u5408\\u6210\\u9884\\u7b97\\u6216\\u8bef\\u5dee\\u4ee3\\u6570\\u3002\\u9884\\u7559\\u5728\\u4ea4\\u6d41\\u4fa7\\uff0c\\u672a\\u6d4b\\u91cf\\u4efb\\u4f55\\u8f93\\u5165\\u3002\"\r\n  }\r\n}\r\n",
+    "stderr": "",
+    "exit": 0
+  },
+  {
+    "entry": "run.py",
+    "stdin": "{\"op\":\"budget\",\"hosts\":1000,\"duration_h\":8760,\"reference_per_host_W\":3000,\"tolerance_fraction\":0.03,\"overestimate_per_host_W\":{\"G\":30,\"C\":10,\"R\":-50}}",
+    "file": null,
+    "stdout": "{\r\n  \"scope\": \"synthetic_only\",\r\n  \"operation\": \"budget\",\r\n  \"status\": \"ok\",\r\n  \"values\": {\r\n    \"allow_R_W\": 50.0,\r\n    \"raw_allow_R_W\": 50.0,\r\n    \"remaining_positive\": true,\r\n    \"single_R_W\": 90.0,\r\n    \"shortfall_W\": 0.0,\r\n    \"delta_kW\": -10.0,\r\n    \"delta_kWh\": -87600.0,\r\n    \"within_budget\": true,\r\n    \"guaranteed_given_absolute_bounds\": true\r\n  },\r\n  \"units\": \"W/host, kW, kWh\",\r\n  \"reasons\": [\r\n    \"declared boundary only\"\r\n  ],\r\n  \"notes\": [],\r\n  \"path\": \"accounting.compute/budget\",\r\n  \"approved\": false,\r\n  \"independently_verified\": false,\r\n  \"psu_loss_included\": null,\r\n  \"measurement\": {\r\n    \"target\": \"AC active input, all server inlets\",\r\n    \"unit_scope\": \"per host budget and whole jobs\",\r\n    \"cpu_domain\": null,\r\n    \"known_components_include_psu\": null,\r\n    \"evidence\": \"synthetic_only\",\r\n    \"excluded\": \"UPS\\u3001\\u673a\\u5916\\u914d\\u7535\\u3001\\u5171\\u4eab\\u7f51\\u7edc\\u53ca\\u5916\\u4f9b\\u51b7\\u5374\",\r\n    \"note\": \"\\u5408\\u6210\\u9884\\u7b97\\u6216\\u8bef\\u5dee\\u4ee3\\u6570\\u3002\\u9884\\u7559\\u5728\\u4ea4\\u6d41\\u4fa7\\uff0c\\u672a\\u6d4b\\u91cf\\u4efb\\u4f55\\u8f93\\u5165\\u3002\"\r\n  }\r\n}\r\n",
+    "stderr": "",
+    "exit": 0
+  },
+  {
+    "entry": "run.py",
+    "stdin": "{\"op\":\"budget\",\"hosts\":1000,\"duration_h\":8760,\"reference_per_host_W\":3000,\"tolerance_fraction\":0.03,\"overestimate_per_host_W\":{\"G\":0,\"C\":0,\"R\":50}}",
+    "file": null,
+    "stdout": "{\r\n  \"scope\": \"synthetic_only\",\r\n  \"operation\": \"budget\",\r\n  \"status\": \"ok\",\r\n  \"values\": {\r\n    \"allow_R_W\": 90.0,\r\n    \"raw_allow_R_W\": 90.0,\r\n    \"remaining_positive\": true,\r\n    \"single_R_W\": 90.0,\r\n    \"shortfall_W\": 0.0,\r\n    \"delta_kW\": 50.0,\r\n    \"delta_kWh\": 438000.0,\r\n    \"within_budget\": true,\r\n    \"guaranteed_given_absolute_bounds\": true\r\n  },\r\n  \"units\": \"W/host, kW, kWh\",\r\n  \"reasons\": [\r\n    \"declared boundary only\"\r\n  ],\r\n  \"notes\": [],\r\n  \"path\": \"accounting.compute/budget\",\r\n  \"approved\": false,\r\n  \"independently_verified\": false,\r\n  \"psu_loss_included\": null,\r\n  \"measurement\": {\r\n    \"target\": \"AC active input, all server inlets\",\r\n    \"unit_scope\": \"per host budget and whole jobs\",\r\n    \"cpu_domain\": null,\r\n    \"known_components_include_psu\": null,\r\n    \"evidence\": \"synthetic_only\",\r\n    \"excluded\": \"UPS\\u3001\\u673a\\u5916\\u914d\\u7535\\u3001\\u5171\\u4eab\\u7f51\\u7edc\\u53ca\\u5916\\u4f9b\\u51b7\\u5374\",\r\n    \"note\": \"\\u5408\\u6210\\u9884\\u7b97\\u6216\\u8bef\\u5dee\\u4ee3\\u6570\\u3002\\u9884\\u7559\\u5728\\u4ea4\\u6d41\\u4fa7\\uff0c\\u672a\\u6d4b\\u91cf\\u4efb\\u4f55\\u8f93\\u5165\\u3002\"\r\n  }\r\n}\r\n",
+    "stderr": "",
+    "exit": 0
+  },
+  {
+    "entry": "run.py",
+    "stdin": "{\"op\":\"budget\",\"hosts\":1000,\"duration_h\":8760,\"reference_per_host_W\":3000,\"tolerance_fraction\":0.03,\"overestimate_per_host_W\":{\"G\":30,\"C\":10,\"R\":50}}",
+    "file": null,
+    "stdout": "{\r\n  \"scope\": \"synthetic_only\",\r\n  \"operation\": \"budget\",\r\n  \"status\": \"ok\",\r\n  \"values\": {\r\n    \"allow_R_W\": 50.0,\r\n    \"raw_allow_R_W\": 50.0,\r\n    \"remaining_positive\": true,\r\n    \"single_R_W\": 90.0,\r\n    \"shortfall_W\": 0.0,\r\n    \"delta_kW\": 90.0,\r\n    \"delta_kWh\": 788400.0,\r\n    \"within_budget\": true,\r\n    \"guaranteed_given_absolute_bounds\": true\r\n  },\r\n  \"units\": \"W/host, kW, kWh\",\r\n  \"reasons\": [\r\n    \"declared boundary only\"\r\n  ],\r\n  \"notes\": [],\r\n  \"path\": \"accounting.compute/budget\",\r\n  \"approved\": false,\r\n  \"independently_verified\": false,\r\n  \"psu_loss_included\": null,\r\n  \"measurement\": {\r\n    \"target\": \"AC active input, all server inlets\",\r\n    \"unit_scope\": \"per host budget and whole jobs\",\r\n    \"cpu_domain\": null,\r\n    \"known_components_include_psu\": null,\r\n    \"evidence\": \"synthetic_only\",\r\n    \"excluded\": \"UPS\\u3001\\u673a\\u5916\\u914d\\u7535\\u3001\\u5171\\u4eab\\u7f51\\u7edc\\u53ca\\u5916\\u4f9b\\u51b7\\u5374\",\r\n    \"note\": \"\\u5408\\u6210\\u9884\\u7b97\\u6216\\u8bef\\u5dee\\u4ee3\\u6570\\u3002\\u9884\\u7559\\u5728\\u4ea4\\u6d41\\u4fa7\\uff0c\\u672a\\u6d4b\\u91cf\\u4efb\\u4f55\\u8f93\\u5165\\u3002\"\r\n  }\r\n}\r\n",
+    "stderr": "",
+    "exit": 0
+  },
+  {
+    "entry": "run.py",
+    "stdin": "{\"op\":\"budget\",\"hosts\":1000,\"duration_h\":8760,\"reference_per_host_W\":3000,\"tolerance_fraction\":0.05,\"overestimate_per_host_W\":{\"G\":0,\"C\":0,\"R\":-50}}",
+    "file": null,
+    "stdout": "{\r\n  \"scope\": \"synthetic_only\",\r\n  \"operation\": \"budget\",\r\n  \"status\": \"ok\",\r\n  \"values\": {\r\n    \"allow_R_W\": 150.0,\r\n    \"raw_allow_R_W\": 150.0,\r\n    \"remaining_positive\": true,\r\n    \"single_R_W\": 150.0,\r\n    \"shortfall_W\": 0.0,\r\n    \"delta_kW\": -50.0,\r\n    \"delta_kWh\": -438000.0,\r\n    \"within_budget\": true,\r\n    \"guaranteed_given_absolute_bounds\": true\r\n  },\r\n  \"units\": \"W/host, kW, kWh\",\r\n  \"reasons\": [\r\n    \"declared boundary only\"\r\n  ],\r\n  \"notes\": [],\r\n  \"path\": \"accounting.compute/budget\",\r\n  \"approved\": false,\r\n  \"independently_verified\": false,\r\n  \"psu_loss_included\": null,\r\n  \"measurement\": {\r\n    \"target\": \"AC active input, all server inlets\",\r\n    \"unit_scope\": \"per host budget and whole jobs\",\r\n    \"cpu_domain\": null,\r\n    \"known_components_include_psu\": null,\r\n    \"evidence\": \"synthetic_only\",\r\n    \"excluded\": \"UPS\\u3001\\u673a\\u5916\\u914d\\u7535\\u3001\\u5171\\u4eab\\u7f51\\u7edc\\u53ca\\u5916\\u4f9b\\u51b7\\u5374\",\r\n    \"note\": \"\\u5408\\u6210\\u9884\\u7b97\\u6216\\u8bef\\u5dee\\u4ee3\\u6570\\u3002\\u9884\\u7559\\u5728\\u4ea4\\u6d41\\u4fa7\\uff0c\\u672a\\u6d4b\\u91cf\\u4efb\\u4f55\\u8f93\\u5165\\u3002\"\r\n  }\r\n}\r\n",
+    "stderr": "",
+    "exit": 0
+  },
+  {
+    "entry": "run.py",
+    "stdin": "{\"op\":\"budget\",\"hosts\":1000,\"duration_h\":8760,\"reference_per_host_W\":3000,\"tolerance_fraction\":0.05,\"overestimate_per_host_W\":{\"G\":30,\"C\":10,\"R\":-50}}",
+    "file": null,
+    "stdout": "{\r\n  \"scope\": \"synthetic_only\",\r\n  \"operation\": \"budget\",\r\n  \"status\": \"ok\",\r\n  \"values\": {\r\n    \"allow_R_W\": 110.0,\r\n    \"raw_allow_R_W\": 110.0,\r\n    \"remaining_positive\": true,\r\n    \"single_R_W\": 150.0,\r\n    \"shortfall_W\": 0.0,\r\n    \"delta_kW\": -10.0,\r\n    \"delta_kWh\": -87600.0,\r\n    \"within_budget\": true,\r\n    \"guaranteed_given_absolute_bounds\": true\r\n  },\r\n  \"units\": \"W/host, kW, kWh\",\r\n  \"reasons\": [\r\n    \"declared boundary only\"\r\n  ],\r\n  \"notes\": [],\r\n  \"path\": \"accounting.compute/budget\",\r\n  \"approved\": false,\r\n  \"independently_verified\": false,\r\n  \"psu_loss_included\": null,\r\n  \"measurement\": {\r\n    \"target\": \"AC active input, all server inlets\",\r\n    \"unit_scope\": \"per host budget and whole jobs\",\r\n    \"cpu_domain\": null,\r\n    \"known_components_include_psu\": null,\r\n    \"evidence\": \"synthetic_only\",\r\n    \"excluded\": \"UPS\\u3001\\u673a\\u5916\\u914d\\u7535\\u3001\\u5171\\u4eab\\u7f51\\u7edc\\u53ca\\u5916\\u4f9b\\u51b7\\u5374\",\r\n    \"note\": \"\\u5408\\u6210\\u9884\\u7b97\\u6216\\u8bef\\u5dee\\u4ee3\\u6570\\u3002\\u9884\\u7559\\u5728\\u4ea4\\u6d41\\u4fa7\\uff0c\\u672a\\u6d4b\\u91cf\\u4efb\\u4f55\\u8f93\\u5165\\u3002\"\r\n  }\r\n}\r\n",
+    "stderr": "",
+    "exit": 0
+  },
+  {
+    "entry": "run.py",
+    "stdin": "{\"op\":\"budget\",\"hosts\":1000,\"duration_h\":8760,\"reference_per_host_W\":3000,\"tolerance_fraction\":0.05,\"overestimate_per_host_W\":{\"G\":0,\"C\":0,\"R\":50}}",
+    "file": null,
+    "stdout": "{\r\n  \"scope\": \"synthetic_only\",\r\n  \"operation\": \"budget\",\r\n  \"status\": \"ok\",\r\n  \"values\": {\r\n    \"allow_R_W\": 150.0,\r\n    \"raw_allow_R_W\": 150.0,\r\n    \"remaining_positive\": true,\r\n    \"single_R_W\": 150.0,\r\n    \"shortfall_W\": 0.0,\r\n    \"delta_kW\": 50.0,\r\n    \"delta_kWh\": 438000.0,\r\n    \"within_budget\": true,\r\n    \"guaranteed_given_absolute_bounds\": true\r\n  },\r\n  \"units\": \"W/host, kW, kWh\",\r\n  \"reasons\": [\r\n    \"declared boundary only\"\r\n  ],\r\n  \"notes\": [],\r\n  \"path\": \"accounting.compute/budget\",\r\n  \"approved\": false,\r\n  \"independently_verified\": false,\r\n  \"psu_loss_included\": null,\r\n  \"measurement\": {\r\n    \"target\": \"AC active input, all server inlets\",\r\n    \"unit_scope\": \"per host budget and whole jobs\",\r\n    \"cpu_domain\": null,\r\n    \"known_components_include_psu\": null,\r\n    \"evidence\": \"synthetic_only\",\r\n    \"excluded\": \"UPS\\u3001\\u673a\\u5916\\u914d\\u7535\\u3001\\u5171\\u4eab\\u7f51\\u7edc\\u53ca\\u5916\\u4f9b\\u51b7\\u5374\",\r\n    \"note\": \"\\u5408\\u6210\\u9884\\u7b97\\u6216\\u8bef\\u5dee\\u4ee3\\u6570\\u3002\\u9884\\u7559\\u5728\\u4ea4\\u6d41\\u4fa7\\uff0c\\u672a\\u6d4b\\u91cf\\u4efb\\u4f55\\u8f93\\u5165\\u3002\"\r\n  }\r\n}\r\n",
+    "stderr": "",
+    "exit": 0
+  },
+  {
+    "entry": "run.py",
+    "stdin": "{\"op\":\"budget\",\"hosts\":1000,\"duration_h\":8760,\"reference_per_host_W\":3000,\"tolerance_fraction\":0.05,\"overestimate_per_host_W\":{\"G\":30,\"C\":10,\"R\":50}}",
+    "file": null,
+    "stdout": "{\r\n  \"scope\": \"synthetic_only\",\r\n  \"operation\": \"budget\",\r\n  \"status\": \"ok\",\r\n  \"values\": {\r\n    \"allow_R_W\": 110.0,\r\n    \"raw_allow_R_W\": 110.0,\r\n    \"remaining_positive\": true,\r\n    \"single_R_W\": 150.0,\r\n    \"shortfall_W\": 0.0,\r\n    \"delta_kW\": 90.0,\r\n    \"delta_kWh\": 788400.0,\r\n    \"within_budget\": true,\r\n    \"guaranteed_given_absolute_bounds\": true\r\n  },\r\n  \"units\": \"W/host, kW, kWh\",\r\n  \"reasons\": [\r\n    \"declared boundary only\"\r\n  ],\r\n  \"notes\": [],\r\n  \"path\": \"accounting.compute/budget\",\r\n  \"approved\": false,\r\n  \"independently_verified\": false,\r\n  \"psu_loss_included\": null,\r\n  \"measurement\": {\r\n    \"target\": \"AC active input, all server inlets\",\r\n    \"unit_scope\": \"per host budget and whole jobs\",\r\n    \"cpu_domain\": null,\r\n    \"known_components_include_psu\": null,\r\n    \"evidence\": \"synthetic_only\",\r\n    \"excluded\": \"UPS\\u3001\\u673a\\u5916\\u914d\\u7535\\u3001\\u5171\\u4eab\\u7f51\\u7edc\\u53ca\\u5916\\u4f9b\\u51b7\\u5374\",\r\n    \"note\": \"\\u5408\\u6210\\u9884\\u7b97\\u6216\\u8bef\\u5dee\\u4ee3\\u6570\\u3002\\u9884\\u7559\\u5728\\u4ea4\\u6d41\\u4fa7\\uff0c\\u672a\\u6d4b\\u91cf\\u4efb\\u4f55\\u8f93\\u5165\\u3002\"\r\n  }\r\n}\r\n",
+    "stderr": "",
+    "exit": 0
+  }
+]

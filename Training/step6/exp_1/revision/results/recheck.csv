@@ -1,0 +1,30 @@
+﻿metric,unit,actual,evidence,note
+sd_n,次,5,tests/independent_scales.csv,单机四卡扩散作业。主机行重建，逐点明细见 independent_windows.csv
+q_count,窗,120,tests/independent_scales.csv,各前六小时合格刻钟。主机行重建，逐点明细见 independent_windows.csv
+h_count,窗,30,tests/independent_scales.csv,连续四窗有效秒加权。主机行重建，逐点明细见 independent_windows.csv
+r240_q_over,窗,51,tests/independent_scales.csv,R_proxy 固定240 W，刻钟超过3000 W。主机行重建，逐点明细见 independent_windows.csv
+r240_h_over,窗,0,tests/independent_scales.csv,同一支持，小时超过3000 W。主机行重建，逐点明细见 independent_windows.csv
+r240_q_energy,kWh,88.10958131358441,tests/independent_scales.csv,120窗累计情景电量。主机行重建，逐点明细见 independent_windows.csv
+r240_h_energy,kWh,88.10958131358441,tests/independent_scales.csv,30窗累计情景电量。主机行重建，逐点明细见 independent_windows.csv
+r240_q_headroom,W,203.67988088351817,tests/independent_scales.csv,120窗中最小差额空间，3000 减已知两项。主机行重建，逐点明细见 independent_windows.csv
+r240_h_headroom,W,244.98814145355564,tests/independent_scales.csv,30窗中最小差额空间，3000 减已知两项。主机行重建，逐点明细见 independent_windows.csv
+r240_after1h,窗,46,tests/independent_scales.csv,每次去首小时后的100窗超限。主机行重建，逐点明细见 independent_windows.csv
+r240_flat_c,窗,51,tests/independent_scales.csv,仅替换 CPU 代理为每次有效秒加权均值。主机行重建，逐点明细见 independent_windows.csv
+r240_flat_g,窗,0,tests/independent_scales.csv,仅替换 GPU 为每次有效秒加权均值。主机行重建，逐点明细见 independent_windows.csv
+delta_min_valid_q,窗,24,tests/independent_scales.csv,原 min_10 未舍入 U，120 窗可算数。主机行重建，逐点明细见 independent_windows.csv
+delta_min_valid_h,窗,6,tests/independent_scales.csv,原 min_10 未舍入 U，30 小时可算数。主机行重建，逐点明细见 independent_windows.csv
+delta_min_over_q,窗,8,tests/independent_scales.csv,原 min_10 可算刻钟中超限数。主机行重建，逐点明细见 independent_windows.csv
+d_u150_q_over,窗,65,tests/independent_scales.csv,U=150，Delta静态，120窗全覆盖。主机行重建，逐点明细见 independent_windows.csv
+d_u150_h_over,窗,18,tests/independent_scales.csv,U=150，Delta静态，30窗全覆盖。主机行重建，逐点明细见 independent_windows.csv
+h_u150_q_over,窗,55,tests/independent_scales.csv,U=150，HPE静态，120窗全覆盖。主机行重建，逐点明细见 independent_windows.csv
+h_u150_h_over,窗,6,tests/independent_scales.csv,U=150，HPE静态，30窗全覆盖。主机行重建，逐点明细见 independent_windows.csv
+d_u150_ac,W,3019.301460754224,tests/independent_grid.csv,冻结两项，1+2，U=150，Delta。单机 U=150 W，1+2
+h_u150_ac,W,2983.071402095048,tests/independent_grid.csv,冻结两项，1+2，U=150，HPE。单机 U=150 W，1+2
+d_cut,W,131.51827773046097,tests/independent_cuts.csv,Delta三电源，十台，零预留，U 临界。按单只直流输出二分，1+2，n=10
+h_cut,W,166.4482288624872,tests/independent_cuts.csv,HPE三电源，十台，零预留，U 临界。按单只直流输出二分，1+2，n=10
+d_cut40,W,93.38731994569343,tests/independent_cuts.csv,Delta三电源，十台，交流侧每台预留40，U 临界。按单只直流输出二分，1+2，n=10
+h_cut40,W,127.63805403014459,tests/independent_cuts.csv,HPE三电源，十台，交流侧每台预留40，U 临界。按单只直流输出二分，1+2，n=10
+lora_cancelled,次,11,tests/independent_jobs.csv,LoRA 取消作业。作业终态与逐主机刻钟去重
+lora_cancelled_q,窗,38,tests/independent_jobs.csv,LoRA 取消作业刻钟。作业终态与逐主机刻钟去重
+lora_cancelled_h,窗,5,tests/independent_jobs.csv,LoRA 取消作业小时。作业终态与逐主机刻钟去重
+ac_labels_original,次,0,tests/independent_jobs.csv,原固定版46次中已证实的同域全路整机电量。作业终态与逐主机刻钟去重

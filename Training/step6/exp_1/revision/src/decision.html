@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';img-src data:;script-src 'unsafe-inline';style-src 'unsafe-inline';connect-src 'none';object-src 'none'">
+<title>服务器容量试算 · 训练业务专项修订</title>
+<style>
+:root{--bg:#f4f6f6;--paper:#fff;--ink:#153448;--sub:#516978;--line:#dbe3e6;--green:#006e62;--soft:#e6f4ef;--warn:#984521;--pale:#fff2e6;font:15px/1.65 'Microsoft YaHei UI','PingFang SC',sans-serif;color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box}body,p,h1,h2,h3{margin:0}body{font-variant-numeric:tabular-nums}header,footer,.layout,.lower{max-width:1180px;margin:auto;padding-left:22px;padding-right:22px}
+header{padding-top:30px;padding-bottom:21px}header nav{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #cbd8db;padding-bottom:14px;margin-bottom:22px}nav b,nav a{font-size:13px}
+nav b{letter-spacing:1.5px;color:var(--green)}nav a,footer a{color:#096258;text-underline-offset:4px}h1{font-size:clamp(25px,3vw,32px);font-weight:700;line-height:1.4;letter-spacing:.03em}
+header p{margin-top:5px;color:var(--sub)}
+.layout{display:grid;grid-template-columns:minmax(285px,340px) minmax(0,1fr);gap:22px;align-items:start}
+section,.warn,#invalid{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:22px;min-width:0}
+label{display:block;color:var(--ink);font-size:14px;font-weight:600;margin:16px 0 0}
+button,input,select{font:inherit;border-radius:7px;min-height:42px;min-width:0;max-width:100%;line-height:1.5}
+input,select{border:1px solid #b9cbd2;width:100%;background:#fff;color:var(--ink);padding:8px 10px;font-weight:400;margin-top:5px}
+button{background:var(--green);color:white;border:1px solid transparent;cursor:pointer;padding:7px 14px;font-weight:600}
+button:hover:not(:disabled){background:#004d46}button:disabled{background:#e5e9e9;color:#6b7b81;cursor:not-allowed}button.alt{background:transparent;color:var(--green);border:1px solid #b0cfcb}button.alt:hover{color:white}
+:focus-visible{outline:3px solid #1483ac;outline-offset:2px}
+.two,.trialbox,.lower{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lower{gap:22px;margin-top:22px}
+h2{font-size:18px;line-height:1.45;font-weight:700}h3{font-size:15px}small,.sub,footer{display:block;color:var(--sub);font-size:13px}
+.smallhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#reset{font-size:13px;padding:4px 10px;min-height:32px}
+hr{height:1px;border:0;border-top:1px solid var(--line);margin:19px 0 12px}
+.warn,#invalid{margin-bottom:13px;background:var(--pale);border-color:#efc9a3;color:#733819;padding:14px 19px}
+.warn b{display:block;margin-bottom:3px}
+.hero{color:#fff;background:#113b4e;border:none;padding:23px 26px}
+.hero h2{color:#abddd3;font-size:15px}.hero p,.hero small,.hero .sub{color:#d7e5eb}.hero .sub{margin-top:6px}
+.hero output{display:block;font-size:clamp(32px,4vw,49px);font-weight:650;line-height:1.4;margin:4px 0;white-space:normal;overflow-wrap:anywhere}
+.hero output span{font-size:16px;color:#d7e5eb;font-weight:400}.hero button{background:#caf2df;color:#064e48;border:0}
+.hero button:hover:not(:disabled){background:white;color:#004843}.hero button:disabled{background:#476676;color:#d5e0e1}.hero small{font-size:13px}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px;padding-top:14px;border-top:1px solid #50717f;gap:12px}
+.strip strong{display:block;margin-top:3px;font-size:18px;overflow-wrap:anywhere}.strip span{color:#b6d4dc;font-size:13px}
+.stack section+section{margin-top:16px}
+details{margin-top:15px}summary{cursor:pointer;color:var(--green)}
+table{width:100%;border-collapse:collapse;margin:12px 0 10px;table-layout:auto;font-size:14px}th,td{text-align:right;padding:9px 8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}th:first-child,td:first-child{text-align:left}th{font-size:13px;color:var(--sub);font-weight:500;background:#f5f8f8}tr.current td{font-weight:700;color:var(--green);background:var(--soft)}
+td button{font-size:13px;min-height:32px;padding:5px 9px}
+.trialbox{align-items:end;grid-template-columns:minmax(180px,1fr) auto}
+.positive,.negative,.neutral{margin-top:14px;background:var(--soft);color:#105b4e;border-radius:8px;padding:13px 15px;overflow-wrap:anywhere}
+.negative{background:var(--pale);color:#873a15}.neutral{background:#edf3f6;color:#445d6c}
+.risk{color:var(--warn)}.good{color:var(--green)}.intro{color:var(--sub);font-size:14px;margin-top:6px}
+footer{padding-top:20px;padding-bottom:36px}footer div{border-top:1px solid var(--line);padding-top:17px}footer a{margin-right:18px}
+#marginNote{margin-top:10px}input:invalid{border-color:#cf4c27}
+[hidden]{display:none!important}
+@media(max-width:850px){.layout,.lower{grid-template-columns:1fr;gap:14px}.layout>aside>section{padding:16px}header,footer,.layout,.lower{padding-left:14px;padding-right:14px}.lower{margin-top:14px}.hero{padding:19px}header{padding-top:20px}nav b,nav a{font-size:12px}header nav{gap:10px}header p{font-size:14px}}
+@media(max-width:540px){:root{font-size:14px}.strip{grid-template-columns:1fr 1fr}.strip div:last-child{grid-column:1/-1}.two{gap:10px}section{padding:15px}label{font-size:13px;margin-top:12px}td,th,td button{font-size:12px;padding:6px 3px}.trialbox{grid-template-columns:1fr auto}.hero .smallhead{display:block}#fill{margin-top:9px}.hero output{font-size:36px}#cfg{font-size:14px}.hero small{overflow-wrap:anywhere}.current td{font-size:12px}input{font-size:16px}}
+@media print{header{padding-top:0}body{background:white}nav a,button{display:none}.layout,.lower{display:block}section{break-inside:avoid;margin:10px 0}.hero{background:#eff8f9;color:#132d3d}.hero h2,.hero p,.hero small,.hero span,.hero .sub,.hero output span{color:#132d3d}.strip{border-color:#b9cbd2}}
+</style></head>
+<body><header><nav><b>算电协同　/　训练业务</b><a href="main.html">阅读专项报告 ↗</a></nav>
+<h1>训练服务器还能容纳多少功率？</h1>
+<p>输入并发作业数和交流预算，按完整作业比较部署方案。仅作离线条件试算，整机功率尚无独立实测验证。</p></header>
+<main><div class="layout">
+<aside><section>
+<div class="smallhead"><h2>配置与预算</h2><button type="button" class="alt" id="reset">恢复示例</button></div>
+<label>单个作业的部署规模<select id="cfg"></select></label>
+<p class="sub" id="state"></p>
+<div class="two"><label>独立作业数<input id="jobs" value="10" inputmode="numeric" autocomplete="off"></label>
+<label>交流预算 / kW<input id="limit" value="30" inputmode="decimal"></label></div>
+<label>全部作业同时运行时长 / h<input id="time" inputmode="decimal" placeholder="可空，留空不推算电量"></label>
+<hr><h3>已知分项的交流预留</h3>
+<p class="sub">每台各留多少瓦，由规划人员给定。仅扣预算一次。</p>
+<div class="two"><label>全卡 GPU / W<input id="g" value="0" inputmode="decimal"></label><label>CPU 代理 / W<input id="c" value="0" inputmode="decimal"></label></div>
+<p id="marginNote" class="sub"></p>
+<hr><h3>数据范围</h3><p class="intro">Kestrel 配置。每台双路 EPYC 9554、4 张 H100。仅限同型、独占、全卡工作的 S01 实例。</p>
+<p class="intro" id="parts"></p>
+</section></aside>
+<div class="stack">
+<div id="warning" class="warn" role="alert" hidden></div>
+<div id="invalid" role="alert" hidden>请核实输入。作业数限 1 至 1,000,000 的整数，预算、整机分母和已填时长必须为正。请输入普通十进制数，预留不得为负。</div>
+<div id="results" aria-live="polite">
+<section class="hero"><div class="smallhead"><div><h2>每台可回填的剩余功率上限</h2><output id="safe"></output></div>
+<button id="fill" type="button">将上限填入试算</button></div>
+<p id="theory"></p><small class="sub" id="advice"></small>
+<div class="strip"><div><span>占用服务器</span><strong id="nodes"></strong></div>
+<div><span>已知分项合计</span><strong id="known"></strong></div><div><span>已知分项电量</span><strong id="energy"></strong></div></div>
+</section>
+<section><h2>相邻作业数</h2>
+<p class="intro">每次增减一个完整作业。表内上限均按单台计算，单位为 W。</p>
+<table id="levels"><thead><tr><th>作业数</th><th>台数</th><th>理论值<br>四舍五入</th><th>可执行值<br>向下取分</th><th>选择</th></tr></thead><tbody></tbody></table>
+<div class="trialbox"><label>假设含损耗差额 R<sub>proxy</sub> / W 每台<input id="trial" placeholder="不填则只计算上限" inputmode="decimal"></label>
+<button type="button" id="clear" class="alt">清空试值</button></div>
+<div id="outcome" class="neutral"></div>
+<p class="intro">差额包含服务器电源损耗和 CPU 代理未覆盖部分，不再除以效率。全路有功实测、独立验证均缺失。</p>
+</section></div></div></div>
+<div class="lower">
+<section id="psu"><h2>换一条供电曲线会怎样？</h2>
+<p class="intro">仅单机四卡扩散可用。独立输入其他直流负载 U，不叠加上方差额。两路分别均分，230 V 条件，实装与实际分担未知。</p>
+<div id="supplyControls"><div class="two"><label>每台 U / W<input id="u" inputmode="decimal" placeholder="无默认值"></label>
+<label>投入的电源<select id="count"><option value="1">1 只 12 V ＋ 2 只 54 V</option><option value="2">2 只 12 V ＋ 4 只 54 V</option></select></label></div>
+<button type="button" id="uExample" style="margin-top:12px" class="alt">试算 U = 150 W</button></div>
+<div id="power"></div></section>
+<section><h2>误差容限另算</h2><p class="intro">整机允许总偏差扣除两个已知分项的假设绝对上界。此处借用左上输入的两项预留作上界情景，不代表历史保证。</p>
+<label>假设整机功率分母 / W 每台<input id="ref" inputmode="decimal" value="3000"></label>
+<table id="tol"><thead><tr><th>容限</th><th>总预算 / W</th><th>可余误差 / W</th></tr></thead><tbody></tbody></table>
+<p class="sub">负数表示两项假设上界已用尽总容限。误差预算不能用作剩余功率值。</p></section>
+</div></main>
+<footer><div>同一时刻的独立作业按相同均值同时占用。刻钟峰窗和额定供电能力须分开复核。页面仅在本机计算，不保存输入。<br><a href="interface.md">接口说明</a><a href="../results/profiles.csv">九档作业证据</a><a href="../results/cuts.csv">分路临界表</a><a href="../audit/NOTICE.md">许可与署名</a></div></footer>
+<script id="math">
+// Canonical decimal input to scaled BigInt. Decisions stay exact. Number is used only to format the old display fields.
+const refData=__PROFILES__,curves=__CURVES__,Q=10n**30n;
+function num(x){
+  const s=String(x).trim(),r=/^([0-9]{1,13})(?:\.([0-9]{1,30}))?$/.exec(s);
+  if(!r)throw Error('需要非负十进制数')
+  const n=BigInt(r[1])*Q+BigInt((r[2]||'').padEnd(30,'0'));
+  if(n>1000000000000n*Q)throw Error('超过本页范围')
+  return n
+}
+const units=(x)=>Number(x)/1e30;
+function decimal(a,b,k=2,down=false){
+  if(b<=0n)throw Error('分母错误')
+  const t=10n**BigInt(k),n=(a<0n?-a:a)*t;
+  const x=down?n/b:(2n*n+b)/(2n*b)
+  return (a<0n?'-':'')+String(x/t)+(k?'.'+String(x%t).padStart(k,'0'):'')
+}
+function capPoint(H,K,m,j){
+  const n=m*j,u=BigInt(n),gap=H-u*K,den=u*Q;
+  return {jobs:j,n,cap:units(gap)/n,exact:decimal(gap,den,12),display:decimal(gap,den),
+    executable:gap<0n?null:decimal(gap,den,2,true),negative:gap<0n}
+}
+function verdict(H,m,n,numer,den){
+  const v=H*den-numer*BigInt(n),jobs=H*den/(BigInt(m)*numer);
+  return {possible:v>=0n,jobs:String(jobs),hosts:String(jobs*BigInt(m)),room:decimal(v,den*Q,6),roomExact:decimal(v,den*Q,30),
+          kw:decimal(numer*BigInt(n),den*Q*1000n,6)}
+}
+function calc(id,count,budget,g,c,ref,hours,residual=null){
+  try{
+    if(!Object.hasOwn(refData,id)||!/^\d+$/.test(String(count))||+count<1||+count>1e6)return null
+    count=+count
+    const rec=refData[id],m=rec.m,n=m*count,base=num(rec.g)+num(rec.c),margin=num(g)+num(c),H=num(budget)*1000n,p=num(ref)
+    if(!p||!H)return null
+    const duration=hours===null?null:num(hours)
+    if(duration!==null&&(duration===0n||duration>1000000000n*Q))return null
+    const z=capPoint(H,base+margin,m,count),b=BigInt(n),u=units(base*b)/1000
+    const levels=[count-1,count,count+1].filter(v=>v>0&&v<=1e6).map(j=>{
+      const item=capPoint(H,base+margin,m,j);return {...item,parts:units(base)*item.n/1000}
+    })
+    const fractions=[1,3,5].map(pct=>{
+      const left=p*BigInt(pct)-100n*margin
+      return {pct,one:units(p)*pct/100,left:units(left)/100,negative:left<0n}
+    })
+    const trial=residual===null?null:verdict(H,m,n,base+num(residual)+margin,1n)
+    const actualTrial=residual===null?null:decimal(b*(base+num(residual)),1000n*Q,6)
+    return {...z,hosts:n,k:units(base),used:u,held:units(margin*b)/1000,unit:n/1000,
+      levels,fractions,unitKWh:duration===null?null:units(duration)*n/1000,knownKWh:duration===null?null:units(duration)*u,
+      trial,actualTrial,history:rec.complete===0?{code:'NO_COMPLETED_RUN',job_nodes:m,runs:rec.runs,completed:0,job_count:count}:null}
+  }catch(e){return null}
+}
+// Exact fraction for AC from one DC rail. Loaded watts, not a nameplate ratio, for the Delta measured abscissa.
+function convert(line,d,z){
+  const count=BigInt(z)
+  if(d>count*3000n*Q)return null
+  for(let i=1;i<line.length;i++){
+    let [xa,ya]=line[i-1].map(num),[xb,yb]=line[i].map(num)
+    if(d>=xa*count&&d<=xb*count){
+      const den=ya*(xb*count-d)+yb*(d-xa*count)
+      return [d*count*(xb-xa)*Q,den]
+    }
+  }
+  return null
+}
+function conditional(id,count,budget,g,c,U,group){
+  if(id!=='SD-01'||!['1','2'].includes(String(group))||U===null)return null
+  const n=+count
+  try{
+    let dc=num(U),rec=refData[id],v=num(rec.g),cpu=num(rec.c),m=num(g)+num(c)
+    if(!Number.isInteger(n)||n<1||n>1e6||num(budget)<=0n)return null
+    return ['Delta','HPE'].map(tag=>{
+      let a=convert(curves[tag]['12'],cpu+dc,+group),b=convert(curves[tag]['54'],v,2*group)
+      if(!a||!b)return {tag,available:false,missing:(!a?'12 V ':'')+(!b?'54 V':'')}
+      const top=a[0]*b[1]+a[1]*b[0],bot=a[1]*b[1],base=bot*Q;
+      return {tag,available:true,ac:decimal(top,base,4),loss:decimal(top-(cpu+dc+v)*bot,base,4),
+        residual:decimal(top-(cpu+v)*bot,base,4),power:decimal(top*BigInt(n),base*1000n,6),
+        ...verdict(num(budget)*1000n,1,n,top+m*bot,bot)}
+    })
+  }catch(e){return null}
+}
+</script>
+<script>
+const $=id=>document.getElementById(id),set=(k,v)=>$(k).textContent=v,fmt=(n,d=3)=>n.toLocaleString('zh-CN',{minimumFractionDigits:d,maximumFractionDigits:d})
+const val=id=>$(id).value.trim(),optional=id=>val(id)||null;
+for(const [k,x] of Object.entries(refData))$('cfg').add(new Option(x.label,k,k==='SD-01',k==='SD-01'))
+function cells(row,values){
+  for(const s of values){let td=document.createElement('td');td.textContent=s;row.append(td)}
+}
+function show(){
+  let id=val('cfg'),profile=refData[id],count=val('jobs'),budget=val('limit'),g=val('g'),c=val('c')
+  let v=calc(id,count,budget,g,c,val('ref'),optional('time'))
+  let t=$('levels').tBodies[0],e=$('tol').tBodies[0]
+  t.replaceChildren();e.replaceChildren();$('power').replaceChildren()
+  $('warning').hidden=true;$('warning').replaceChildren();$('warning').removeAttribute('data-code')
+  $('supplyControls').hidden=id!=='SD-01'||!v
+  set('parts','每台四卡合计 '+fmt(+profile.g,2)+' W，CPU 代理 '+fmt(+profile.c,2)+' W。两项均未计入服务器供电损耗。')
+  set('state','历史记录 '+profile.runs+' 次，正常完成 '+profile.complete+' 次。'+profile.q+' 个作业刻钟，'+profile.h+' 个完整小时窗。')
+  $('results').hidden=!v;$('invalid').hidden=!!v;set('marginNote','')
+  if(!v){$('fill').disabled=true;set('safe','');set('power','请先修正输入。');set('outcome','');return}
+  if(v.history){
+    const w=$('warning');w.hidden=false;w.dataset.code=v.history.code
+    let a=document.createElement('b');a.textContent='本批 '+v.jobs+' 个作业均使用 '+profile.m+' 台 LoRA 档'
+    w.append(a,document.createTextNode('历史 '+profile.runs+' 次全部取消，正常完成 0 次。仅支持片段回放及按外部日程试算已知分项，不能推断完工时间、完整任务电量或阶段占比。'))
+  }
+  set('safe',v.executable===null?'预算不足':v.executable)
+  if(v.executable!==null){const u=document.createElement('span');u.textContent=' W / 台';$('safe').append(u)}
+  $('fill').disabled=v.executable===null
+  $('fill').onclick=()=>{if(v.executable===null)return;$('trial').value=v.executable;show();$('trial').focus()}
+  set('theory','理论上限约 '+v.exact+' W/台，四舍五入显示为 '+v.display+' W/台。')
+  set('advice',v.negative?'即便剩余功率为零，已知项与预留也超预算。':'可执行值从完整精度向下取到 0.01 W，回填请用上方数值。')
+  set('nodes',fmt(v.hosts,0)+' 台');set('known',fmt(v.used,4)+' kW')
+  set('energy',v.knownKWh===null?'时长未给定':fmt(v.knownKWh,4)+' kWh')
+  set('marginNote','已预留 '+fmt(v.held)+' kW。每台差额变化 1 W，整批变化 '+fmt(v.unit)+' kW'+(v.unitKWh===null?'。':'，本时段变化 '+fmt(v.unitKWh,5)+' kWh。'))
+  for(let a of v.levels){
+    const r=t.insertRow();if(a.jobs===v.jobs)r.className='current'
+    cells(r,[a.jobs,a.n,a.display,a.executable===null?'不足':a.executable])
+    const button=document.createElement('button');button.type='button';button.className='alt';button.dataset.jobs=a.jobs
+    button.disabled=a.jobs===v.jobs;button.textContent=button.disabled?'当前':'选用'
+    button.setAttribute('aria-label','选择 '+a.jobs+' 个作业')
+    button.onclick=()=>{$('jobs').value=a.jobs;$('trial').value='';show()}
+    r.insertCell().append(button)
+  }
+  for(let f of v.fractions){let r=e.insertRow();cells(r,[f.pct+'%',fmt(f.one,2),fmt(f.left,2)]);r.lastChild.className=f.negative?'risk':'good'}
+  let trial=null
+  if(optional('trial')!==null)trial=calc(id,count,budget,g,c,val('ref'),optional('time'),val('trial'))
+  const out=$('outcome')
+  if(!trial){out.className='neutral';out.textContent=optional('trial')===null?'输入假设差额或回填上限，可查看预算与最大整作业数。':'请输入非负十进制试值，最多 30 位小数。'}
+  else{
+    const z=trial.trial;out.className=z.possible?'positive':'negative'
+    const room=Number(z.room)===0 && Number(z.roomExact)!==0?z.roomExact:z.room
+    out.textContent=(z.possible?'满足预算':'超出预算')+'。试算 '+trial.actualTrial+' kW，含预留后 '+z.kw+' kW，余量 '+room+' W。最多 '+z.jobs+' 个作业，共 '+z.hosts+' 台。'
+  }
+  const cases=conditional(id,count,budget,g,c,optional('u'),val('count'))
+  if(!cases){set('power',id!=='SD-01'?'本档缺少可用分路依据。':(optional('u')===null?'请输入其他直流负载。':'请核实 U 的非负十进制值。'));$('power').className='neutral'}
+  else{
+    $('power').className=''
+    for(const x of cases){
+      const msg=document.createElement('div')
+      msg.className=!x.available?'neutral':x.possible?'positive':'negative'
+      msg.textContent=x.tag+'　'+(!x.available?'未知。'+x.missing.trim()+' 支路超出可用范围，不推断台数。':
+        (x.possible?'满足预算':'超出预算')+'。每台输入 '+x.ac+' W，含电源损耗 '+x.loss+' W。整批 '+x.power+' kW，计预留后余量 '+x.room+' W，可放 '+x.hosts+' 台。')
+      $('power').append(msg)
+    }
+  }
+}
+for(const x of document.querySelectorAll('input,select'))x.addEventListener('input',()=>{
+  if(x.id==='cfg'){$('trial').value='';$('u').value='';$('count').value='1'}
+  show()
+})
+$('clear').onclick=()=>{$('trial').value='';show()}
+$('uExample').onclick=()=>{$('u').value='150';show()}
+$('reset').onclick=()=>{
+  for(const [k,v]of Object.entries({cfg:'SD-01',jobs:'10',limit:'30',g:'0',c:'0',trial:'',time:'',ref:'3000',u:'',count:'1'}))$(k).value=v
+  show()
+}
+show()
+</script></body></html>

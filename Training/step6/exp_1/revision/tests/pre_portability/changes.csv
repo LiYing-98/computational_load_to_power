@@ -1,0 +1,591 @@
+﻿i,kind,name,entry,field,old,new,why
+0,plan,board_complete,run.py,conversion.covered_AC_W,<missing>,1016.9049121972109,R02 | 保留有曲线的可核小计
+0,plan,board_complete,run.py,history_warnings,<missing>,[],R05 | 单作业历史适用性，空数组代表无该项警示
+0,plan,board_complete,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+0,plan,board_complete,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""deployment"",""cpu_domain"":""package"",""known_components_include_psu"":null,""evidence"":""scenario"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""每台设备清单为直流。转换成功后的整批情景值才含一次电源损耗。"",""voltage_check"":""未确认，限用户声明的合成算术，不能用于实际设备选型""}",R01 | 补充边界和证据元数据
+0,plan,board_complete,run.py,psu_loss_included,<missing>,true,R01 | 补充边界和证据元数据
+1,plan,board_missing,run.py,history_warnings,<missing>,[],R05 | 单作业历史适用性，空数组代表无该项警示
+1,plan,board_missing,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+1,plan,board_missing,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""deployment"",""cpu_domain"":""package"",""known_components_include_psu"":null,""evidence"":""scenario"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""每台设备清单为直流。转换成功后的整批情景值才含一次电源损耗。"",""voltage_check"":""未确认，限用户声明的合成算术，不能用于实际设备选型""}",R01 | 补充边界和证据元数据
+1,plan,board_missing,run.py,psu_loss_included,<missing>,null,R01 | 补充边界和证据元数据
+2,plan,branch,run.py,history_warnings,<missing>,[],R05 | 单作业历史适用性，空数组代表无该项警示
+2,plan,branch,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+2,plan,branch,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""deployment"",""cpu_domain"":null,""known_components_include_psu"":false,""evidence"":""unresolved"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""已知 G 和 CPU 代理按物理机及时段去重，不含服务器 PSU 损耗。无完整全路实测。"",""verified_inlet_nodes"":0,""verified_inlet_node_h"":0,""usage"":""无全路实证。历史 coverage 是上游分母换算，极小尾数不表示取得全路观测。""}",R01 | 补充边界和证据元数据
+2,plan,branch,run.py,psu_loss_included,<missing>,null,R01 | 补充边界和证据元数据
+3,plan,case10,run.py,history_warnings,<missing>,[],R05 | 单作业历史适用性，空数组代表无该项警示
+3,plan,case10,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+3,plan,case10,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""deployment"",""cpu_domain"":""RAPL_top0+2_proxy"",""known_components_include_psu"":false,""evidence"":""scenario"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""已知分项不含服务器电源损耗，试算总量逐情景含一次。交流预留只影响预算。"",""verified_inlet_nodes"":0,""verified_inlet_node_h"":0,""usage"":""无全路实证。历史 coverage 是上游分母换算，极小尾数不表示取得全路观测。""}",R01 | 补充边界和证据元数据
+3,plan,case10,run.py,psu_loss_included,<missing>,null,R01 | 补充边界和证据元数据
+3,plan,case10,run.py,trial_cases[0].conversion,<missing>,"{""model"":""Delta"",""source"":""D12 + D54"",""input_V"":230,""assumption"":""DC equivalence, loads disjoint, active supplies equally loaded per rail; actual installation unknown"",""branches"":[{""rail_V"":12,""units"":1,""unit_dc_W"":301.89,""low_W"":301.89,""high_W"":2997.59,""eta"":0.9229,""unit_ac_W"":327.11019612092315,""unit_loss_W"":25.220196120923177,""rail_input_W"":327.11019612092315,""rail_loss_W"":25.220196120923177,""missing"":""""},{""rail_V"":54,""units"":2,""unit_dc_W"":1234.8148218262697,""low_W"":302.0,""high_W"":3000.0,""eta"":0.9505833108112773,""unit_ac_W"":1299.0074702367901,""unit_loss_W"":64.19264841052032,""rail_input_W"":2598.0149404735803,""rail_loss_W"":128.38529682104064,""missing"":""""}],""DC_W"":2771.5196436525393,""AC_W"":2925.125136594503,""loss_W"":153.6054929419638,""R_proxy_W"":213.9335915928718,""covered_AC_W"":2925.125136594503,""missing"":[]}",R02/R04 | 逐路损耗与回填字段
+3,plan,case10,run.py,trial_cases[0].display_R_W,<missing>,"""288.81""",R02/R04 | 逐路损耗与回填字段
+3,plan,case10,run.py,trial_cases[0].executable_R_W,<missing>,"""288.80""",R02/R04 | 逐路损耗与回填字段
+3,plan,case10,run.py,trial_cases[0].limit_R_exact,<missing>,"""577616909996737/2000000000000""",R02/R04 | 逐路损耗与回填字段
+3,plan,case10,run.py,trial_cases[0].limit_reason,<missing>,null,R02/R04 | 逐路损耗与回填字段
+3,plan,case10,run.py,trial_cases[0].other_dc_W,<missing>,60.328098650908,R02/R04 | 逐路损耗与回填字段
+3,plan,case10,run.py,trial_cases[0].psu_loss_included,<missing>,true,R02/R04 | 逐路损耗与回填字段
+3,plan,case10,run.py,trial_cases[0].reserve_ac_W,<missing>,0.0,R02/R04 | 逐路损耗与回填字段
+3,plan,case10,run.py,trial_cases[0].rounding,<missing>,"""display only: nearest cent; executable: exact rational floor to 0.01 W""",R02/R04 | 逐路损耗与回填字段
+3,plan,case10,run.py,trial_cases[0].step_W,<missing>,"""0.01""",R02/R04 | 逐路损耗与回填字段
+3,plan,case10,run.py,trial_cases[1].conversion,<missing>,"{""model"":""Delta"",""source"":""D12 + D54"",""input_V"":230,""assumption"":""DC equivalence, loads disjoint, active supplies equally loaded per rail; actual installation unknown"",""branches"":[{""rail_V"":12,""units"":1,""unit_dc_W"":603.39,""low_W"":301.89,""high_W"":2997.59,""eta"":0.9449,""unit_ac_W"":638.5755106360461,""unit_loss_W"":35.18551063604614,""rail_input_W"":638.5755106360461,""rail_loss_W"":35.18551063604614,""missing"":""""},{""rail_V"":54,""units"":2,""unit_dc_W"":1234.8148218262697,""low_W"":302.0,""high_W"":3000.0,""eta"":0.9505833108112773,""unit_ac_W"":1299.0074702367901,""unit_loss_W"":64.19264841052032,""rail_input_W"":2598.0149404735803,""rail_loss_W"":128.38529682104064,""missing"":""""}],""DC_W"":3073.0196436525393,""AC_W"":3236.5904511096264,""loss_W"":163.57080745708677,""R_proxy_W"":525.3989061079948,""covered_AC_W"":3236.5904511096264,""missing"":[]}",R02/R04 | 逐路损耗与回填字段
+3,plan,case10,run.py,trial_cases[1].display_R_W,<missing>,"""288.81""",R02/R04 | 逐路损耗与回填字段
+3,plan,case10,run.py,trial_cases[1].executable_R_W,<missing>,"""288.80""",R02/R04 | 逐路损耗与回填字段
+3,plan,case10,run.py,trial_cases[1].limit_R_exact,<missing>,"""577616909996737/2000000000000""",R02/R04 | 逐路损耗与回填字段
+3,plan,case10,run.py,trial_cases[1].limit_reason,<missing>,null,R02/R04 | 逐路损耗与回填字段
+3,plan,case10,run.py,trial_cases[1].other_dc_W,<missing>,361.828098650908,R02/R04 | 逐路损耗与回填字段
+3,plan,case10,run.py,trial_cases[1].psu_loss_included,<missing>,true,R02/R04 | 逐路损耗与回填字段
+3,plan,case10,run.py,trial_cases[1].reserve_ac_W,<missing>,0.0,R02/R04 | 逐路损耗与回填字段
+3,plan,case10,run.py,trial_cases[1].rounding,<missing>,"""display only: nearest cent; executable: exact rational floor to 0.01 W""",R02/R04 | 逐路损耗与回填字段
+3,plan,case10,run.py,trial_cases[1].step_W,<missing>,"""0.01""",R02/R04 | 逐路损耗与回填字段
+3,plan,case10,run.py,trial_cases[2].conversion,<missing>,"{""model"":""Delta"",""source"":""D12 + D54"",""input_V"":230,""assumption"":""DC equivalence, loads disjoint, active supplies equally loaded per rail; actual installation unknown"",""branches"":[{""rail_V"":12,""units"":1,""unit_dc_W"":603.78,""low_W"":301.89,""high_W"":2997.59,""eta"":0.9449030699809304,""unit_ac_W"":638.9861766585066,""unit_loss_W"":35.20617665850657,""rail_input_W"":638.9861766585066,""rail_loss_W"":35.20617665850657,""missing"":""""},{""rail_V"":54,""units"":2,""unit_dc_W"":1234.8148218262697,""low_W"":302.0,""high_W"":3000.0,""eta"":0.9505833108112773,""unit_ac_W"":1299.0074702367901,""unit_loss_W"":64.19264841052032,""rail_input_W"":2598.0149404735803,""rail_loss_W"":128.38529682104064,""missing"":""""}],""DC_W"":3073.4096436525397,""AC_W"":3237.0011171320866,""loss_W"":163.5914734795472,""R_proxy_W"":525.8095721304552,""covered_AC_W"":3237.0011171320866,""missing"":[]}",R02/R04 | 逐路损耗与回填字段
+3,plan,case10,run.py,trial_cases[2].display_R_W,<missing>,"""288.81""",R02/R04 | 逐路损耗与回填字段
+3,plan,case10,run.py,trial_cases[2].executable_R_W,<missing>,"""288.80""",R02/R04 | 逐路损耗与回填字段
+3,plan,case10,run.py,trial_cases[2].limit_R_exact,<missing>,"""577616909996737/2000000000000""",R02/R04 | 逐路损耗与回填字段
+3,plan,case10,run.py,trial_cases[2].limit_reason,<missing>,null,R02/R04 | 逐路损耗与回填字段
+3,plan,case10,run.py,trial_cases[2].other_dc_W,<missing>,362.218098650908,R02/R04 | 逐路损耗与回填字段
+3,plan,case10,run.py,trial_cases[2].psu_loss_included,<missing>,true,R02/R04 | 逐路损耗与回填字段
+3,plan,case10,run.py,trial_cases[2].reserve_ac_W,<missing>,0.0,R02/R04 | 逐路损耗与回填字段
+3,plan,case10,run.py,trial_cases[2].rounding,<missing>,"""display only: nearest cent; executable: exact rational floor to 0.01 W""",R02/R04 | 逐路损耗与回填字段
+3,plan,case10,run.py,trial_cases[2].step_W,<missing>,"""0.01""",R02/R04 | 逐路损耗与回填字段
+3,plan,case10,run.py,trial_cases[3].conversion,<missing>,"{""model"":""Delta"",""source"":""D12 + D54"",""input_V"":230,""assumption"":""DC equivalence, loads disjoint, active supplies equally loaded per rail; actual installation unknown"",""branches"":[{""rail_V"":12,""units"":2,""unit_dc_W"":301.89,""low_W"":301.89,""high_W"":2997.59,""eta"":0.9229,""unit_ac_W"":327.11019612092315,""unit_loss_W"":25.220196120923177,""rail_input_W"":654.2203922418463,""rail_loss_W"":50.440392241846354,""missing"":""""},{""rail_V"":54,""units"":4,""unit_dc_W"":617.4074109131349,""low_W"":302.0,""high_W"":3000.0,""eta"":0.9473697838663253,""unit_ac_W"":651.7068851335157,""unit_loss_W"":34.29947422038085,""rail_input_W"":2606.827540534063,""rail_loss_W"":137.1978968815234,""missing"":""""}],""DC_W"":3073.4096436525397,""AC_W"":3261.0479327759094,""loss_W"":187.63828912336976,""R_proxy_W"":549.8563877742778,""covered_AC_W"":3261.0479327759094,""missing"":[]}",R02/R04 | 逐路损耗与回填字段
+3,plan,case10,run.py,trial_cases[3].display_R_W,<missing>,"""288.81""",R02/R04 | 逐路损耗与回填字段
+3,plan,case10,run.py,trial_cases[3].executable_R_W,<missing>,"""288.80""",R02/R04 | 逐路损耗与回填字段
+3,plan,case10,run.py,trial_cases[3].limit_R_exact,<missing>,"""577616909996737/2000000000000""",R02/R04 | 逐路损耗与回填字段
+3,plan,case10,run.py,trial_cases[3].limit_reason,<missing>,null,R02/R04 | 逐路损耗与回填字段
+3,plan,case10,run.py,trial_cases[3].other_dc_W,<missing>,362.218098650908,R02/R04 | 逐路损耗与回填字段
+3,plan,case10,run.py,trial_cases[3].psu_loss_included,<missing>,true,R02/R04 | 逐路损耗与回填字段
+3,plan,case10,run.py,trial_cases[3].reserve_ac_W,<missing>,0.0,R02/R04 | 逐路损耗与回填字段
+3,plan,case10,run.py,trial_cases[3].rounding,<missing>,"""display only: nearest cent; executable: exact rational floor to 0.01 W""",R02/R04 | 逐路损耗与回填字段
+3,plan,case10,run.py,trial_cases[3].step_W,<missing>,"""0.01""",R02/R04 | 逐路损耗与回填字段
+3,plan,case10,run.py,trial_cases[4].conversion,<missing>,"{""model"":""Delta"",""source"":""D12 + D54"",""input_V"":230,""assumption"":""DC equivalence, loads disjoint, active supplies equally loaded per rail; actual installation unknown"",""branches"":[{""rail_V"":12,""units"":2,""unit_dc_W"":150.945,""low_W"":301.89,""high_W"":2997.59,""eta"":null,""unit_ac_W"":null,""unit_loss_W"":null,""rail_input_W"":null,""rail_loss_W"":null,""missing"":""below_curve""},{""rail_V"":54,""units"":4,""unit_dc_W"":617.4074109131349,""low_W"":302.0,""high_W"":3000.0,""eta"":0.9473697838663253,""unit_ac_W"":651.7068851335157,""unit_loss_W"":34.29947422038085,""rail_input_W"":2606.827540534063,""rail_loss_W"":137.1978968815234,""missing"":""""}],""DC_W"":2771.5196436525393,""AC_W"":null,""loss_W"":null,""R_proxy_W"":null,""covered_AC_W"":2606.827540534063,""missing"":[""12V:below_curve""]}",R02/R04 | 逐路损耗与回填字段
+3,plan,case10,run.py,trial_cases[4].display_R_W,<missing>,"""288.81""",R02/R04 | 逐路损耗与回填字段
+3,plan,case10,run.py,trial_cases[4].executable_R_W,<missing>,"""288.80""",R02/R04 | 逐路损耗与回填字段
+3,plan,case10,run.py,trial_cases[4].limit_R_exact,<missing>,"""577616909996737/2000000000000""",R02/R04 | 逐路损耗与回填字段
+3,plan,case10,run.py,trial_cases[4].limit_reason,<missing>,null,R02/R04 | 逐路损耗与回填字段
+3,plan,case10,run.py,trial_cases[4].other_dc_W,<missing>,60.328098650908,R02/R04 | 逐路损耗与回填字段
+3,plan,case10,run.py,trial_cases[4].psu_loss_included,<missing>,null,R02/R04 | 逐路损耗与回填字段
+3,plan,case10,run.py,trial_cases[4].reserve_ac_W,<missing>,0.0,R02/R04 | 逐路损耗与回填字段
+3,plan,case10,run.py,trial_cases[4].rounding,<missing>,"""display only: nearest cent; executable: exact rational floor to 0.01 W""",R02/R04 | 逐路损耗与回填字段
+3,plan,case10,run.py,trial_cases[4].step_W,<missing>,"""0.01""",R02/R04 | 逐路损耗与回填字段
+4,plan,case11,run.py,history_warnings,<missing>,[],R05 | 单作业历史适用性，空数组代表无该项警示
+4,plan,case11,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+4,plan,case11,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""deployment"",""cpu_domain"":""RAPL_top0+2_proxy"",""known_components_include_psu"":false,""evidence"":""scenario"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""已知分项不含服务器电源损耗，试算总量逐情景含一次。交流预留只影响预算。"",""verified_inlet_nodes"":0,""verified_inlet_node_h"":0,""usage"":""无全路实证。历史 coverage 是上游分母换算，极小尾数不表示取得全路观测。""}",R01 | 补充边界和证据元数据
+4,plan,case11,run.py,psu_loss_included,<missing>,null,R01 | 补充边界和证据元数据
+4,plan,case11,run.py,trial_cases[0].conversion,<missing>,"{""model"":""Delta"",""source"":""D12 + D54"",""input_V"":230,""assumption"":""DC equivalence, loads disjoint, active supplies equally loaded per rail; actual installation unknown"",""branches"":[{""rail_V"":12,""units"":1,""unit_dc_W"":301.89,""low_W"":301.89,""high_W"":2997.59,""eta"":0.9229,""unit_ac_W"":327.11019612092315,""unit_loss_W"":25.220196120923177,""rail_input_W"":327.11019612092315,""rail_loss_W"":25.220196120923177,""missing"":""""},{""rail_V"":54,""units"":2,""unit_dc_W"":1234.8148218262697,""low_W"":302.0,""high_W"":3000.0,""eta"":0.9505833108112773,""unit_ac_W"":1299.0074702367901,""unit_loss_W"":64.19264841052032,""rail_input_W"":2598.0149404735803,""rail_loss_W"":128.38529682104064,""missing"":""""}],""DC_W"":2771.5196436525393,""AC_W"":2925.125136594503,""loss_W"":153.6054929419638,""R_proxy_W"":213.9335915928718,""covered_AC_W"":2925.125136594503,""missing"":[]}",R02/R04 | 逐路损耗与回填字段
+4,plan,case11,run.py,trial_cases[0].display_R_W,<missing>,"""16.08""",R02/R04 | 逐路损耗与回填字段
+4,plan,case11,run.py,trial_cases[0].executable_R_W,<missing>,"""16.08""",R02/R04 | 逐路损耗与回填字段
+4,plan,case11,run.py,trial_cases[0].limit_R_exact,<missing>,"""353786009964107/22000000000000""",R02/R04 | 逐路损耗与回填字段
+4,plan,case11,run.py,trial_cases[0].limit_reason,<missing>,null,R02/R04 | 逐路损耗与回填字段
+4,plan,case11,run.py,trial_cases[0].other_dc_W,<missing>,60.328098650908,R02/R04 | 逐路损耗与回填字段
+4,plan,case11,run.py,trial_cases[0].psu_loss_included,<missing>,true,R02/R04 | 逐路损耗与回填字段
+4,plan,case11,run.py,trial_cases[0].reserve_ac_W,<missing>,0.0,R02/R04 | 逐路损耗与回填字段
+4,plan,case11,run.py,trial_cases[0].rounding,<missing>,"""display only: nearest cent; executable: exact rational floor to 0.01 W""",R02/R04 | 逐路损耗与回填字段
+4,plan,case11,run.py,trial_cases[0].step_W,<missing>,"""0.01""",R02/R04 | 逐路损耗与回填字段
+4,plan,case11,run.py,trial_cases[1].conversion,<missing>,"{""model"":""Delta"",""source"":""D12 + D54"",""input_V"":230,""assumption"":""DC equivalence, loads disjoint, active supplies equally loaded per rail; actual installation unknown"",""branches"":[{""rail_V"":12,""units"":1,""unit_dc_W"":603.39,""low_W"":301.89,""high_W"":2997.59,""eta"":0.9449,""unit_ac_W"":638.5755106360461,""unit_loss_W"":35.18551063604614,""rail_input_W"":638.5755106360461,""rail_loss_W"":35.18551063604614,""missing"":""""},{""rail_V"":54,""units"":2,""unit_dc_W"":1234.8148218262697,""low_W"":302.0,""high_W"":3000.0,""eta"":0.9505833108112773,""unit_ac_W"":1299.0074702367901,""unit_loss_W"":64.19264841052032,""rail_input_W"":2598.0149404735803,""rail_loss_W"":128.38529682104064,""missing"":""""}],""DC_W"":3073.0196436525393,""AC_W"":3236.5904511096264,""loss_W"":163.57080745708677,""R_proxy_W"":525.3989061079948,""covered_AC_W"":3236.5904511096264,""missing"":[]}",R02/R04 | 逐路损耗与回填字段
+4,plan,case11,run.py,trial_cases[1].display_R_W,<missing>,"""16.08""",R02/R04 | 逐路损耗与回填字段
+4,plan,case11,run.py,trial_cases[1].executable_R_W,<missing>,"""16.08""",R02/R04 | 逐路损耗与回填字段
+4,plan,case11,run.py,trial_cases[1].limit_R_exact,<missing>,"""353786009964107/22000000000000""",R02/R04 | 逐路损耗与回填字段
+4,plan,case11,run.py,trial_cases[1].limit_reason,<missing>,null,R02/R04 | 逐路损耗与回填字段
+4,plan,case11,run.py,trial_cases[1].other_dc_W,<missing>,361.828098650908,R02/R04 | 逐路损耗与回填字段
+4,plan,case11,run.py,trial_cases[1].psu_loss_included,<missing>,true,R02/R04 | 逐路损耗与回填字段
+4,plan,case11,run.py,trial_cases[1].reserve_ac_W,<missing>,0.0,R02/R04 | 逐路损耗与回填字段
+4,plan,case11,run.py,trial_cases[1].rounding,<missing>,"""display only: nearest cent; executable: exact rational floor to 0.01 W""",R02/R04 | 逐路损耗与回填字段
+4,plan,case11,run.py,trial_cases[1].step_W,<missing>,"""0.01""",R02/R04 | 逐路损耗与回填字段
+4,plan,case11,run.py,trial_cases[2].conversion,<missing>,"{""model"":""Delta"",""source"":""D12 + D54"",""input_V"":230,""assumption"":""DC equivalence, loads disjoint, active supplies equally loaded per rail; actual installation unknown"",""branches"":[{""rail_V"":12,""units"":1,""unit_dc_W"":603.78,""low_W"":301.89,""high_W"":2997.59,""eta"":0.9449030699809304,""unit_ac_W"":638.9861766585066,""unit_loss_W"":35.20617665850657,""rail_input_W"":638.9861766585066,""rail_loss_W"":35.20617665850657,""missing"":""""},{""rail_V"":54,""units"":2,""unit_dc_W"":1234.8148218262697,""low_W"":302.0,""high_W"":3000.0,""eta"":0.9505833108112773,""unit_ac_W"":1299.0074702367901,""unit_loss_W"":64.19264841052032,""rail_input_W"":2598.0149404735803,""rail_loss_W"":128.38529682104064,""missing"":""""}],""DC_W"":3073.4096436525397,""AC_W"":3237.0011171320866,""loss_W"":163.5914734795472,""R_proxy_W"":525.8095721304552,""covered_AC_W"":3237.0011171320866,""missing"":[]}",R02/R04 | 逐路损耗与回填字段
+4,plan,case11,run.py,trial_cases[2].display_R_W,<missing>,"""16.08""",R02/R04 | 逐路损耗与回填字段
+4,plan,case11,run.py,trial_cases[2].executable_R_W,<missing>,"""16.08""",R02/R04 | 逐路损耗与回填字段
+4,plan,case11,run.py,trial_cases[2].limit_R_exact,<missing>,"""353786009964107/22000000000000""",R02/R04 | 逐路损耗与回填字段
+4,plan,case11,run.py,trial_cases[2].limit_reason,<missing>,null,R02/R04 | 逐路损耗与回填字段
+4,plan,case11,run.py,trial_cases[2].other_dc_W,<missing>,362.218098650908,R02/R04 | 逐路损耗与回填字段
+4,plan,case11,run.py,trial_cases[2].psu_loss_included,<missing>,true,R02/R04 | 逐路损耗与回填字段
+4,plan,case11,run.py,trial_cases[2].reserve_ac_W,<missing>,0.0,R02/R04 | 逐路损耗与回填字段
+4,plan,case11,run.py,trial_cases[2].rounding,<missing>,"""display only: nearest cent; executable: exact rational floor to 0.01 W""",R02/R04 | 逐路损耗与回填字段
+4,plan,case11,run.py,trial_cases[2].step_W,<missing>,"""0.01""",R02/R04 | 逐路损耗与回填字段
+4,plan,case11,run.py,trial_cases[3].conversion,<missing>,"{""model"":""Delta"",""source"":""D12 + D54"",""input_V"":230,""assumption"":""DC equivalence, loads disjoint, active supplies equally loaded per rail; actual installation unknown"",""branches"":[{""rail_V"":12,""units"":2,""unit_dc_W"":301.89,""low_W"":301.89,""high_W"":2997.59,""eta"":0.9229,""unit_ac_W"":327.11019612092315,""unit_loss_W"":25.220196120923177,""rail_input_W"":654.2203922418463,""rail_loss_W"":50.440392241846354,""missing"":""""},{""rail_V"":54,""units"":4,""unit_dc_W"":617.4074109131349,""low_W"":302.0,""high_W"":3000.0,""eta"":0.9473697838663253,""unit_ac_W"":651.7068851335157,""unit_loss_W"":34.29947422038085,""rail_input_W"":2606.827540534063,""rail_loss_W"":137.1978968815234,""missing"":""""}],""DC_W"":3073.4096436525397,""AC_W"":3261.0479327759094,""loss_W"":187.63828912336976,""R_proxy_W"":549.8563877742778,""covered_AC_W"":3261.0479327759094,""missing"":[]}",R02/R04 | 逐路损耗与回填字段
+4,plan,case11,run.py,trial_cases[3].display_R_W,<missing>,"""16.08""",R02/R04 | 逐路损耗与回填字段
+4,plan,case11,run.py,trial_cases[3].executable_R_W,<missing>,"""16.08""",R02/R04 | 逐路损耗与回填字段
+4,plan,case11,run.py,trial_cases[3].limit_R_exact,<missing>,"""353786009964107/22000000000000""",R02/R04 | 逐路损耗与回填字段
+4,plan,case11,run.py,trial_cases[3].limit_reason,<missing>,null,R02/R04 | 逐路损耗与回填字段
+4,plan,case11,run.py,trial_cases[3].other_dc_W,<missing>,362.218098650908,R02/R04 | 逐路损耗与回填字段
+4,plan,case11,run.py,trial_cases[3].psu_loss_included,<missing>,true,R02/R04 | 逐路损耗与回填字段
+4,plan,case11,run.py,trial_cases[3].reserve_ac_W,<missing>,0.0,R02/R04 | 逐路损耗与回填字段
+4,plan,case11,run.py,trial_cases[3].rounding,<missing>,"""display only: nearest cent; executable: exact rational floor to 0.01 W""",R02/R04 | 逐路损耗与回填字段
+4,plan,case11,run.py,trial_cases[3].step_W,<missing>,"""0.01""",R02/R04 | 逐路损耗与回填字段
+4,plan,case11,run.py,trial_cases[4].conversion,<missing>,"{""model"":""Delta"",""source"":""D12 + D54"",""input_V"":230,""assumption"":""DC equivalence, loads disjoint, active supplies equally loaded per rail; actual installation unknown"",""branches"":[{""rail_V"":12,""units"":2,""unit_dc_W"":150.945,""low_W"":301.89,""high_W"":2997.59,""eta"":null,""unit_ac_W"":null,""unit_loss_W"":null,""rail_input_W"":null,""rail_loss_W"":null,""missing"":""below_curve""},{""rail_V"":54,""units"":4,""unit_dc_W"":617.4074109131349,""low_W"":302.0,""high_W"":3000.0,""eta"":0.9473697838663253,""unit_ac_W"":651.7068851335157,""unit_loss_W"":34.29947422038085,""rail_input_W"":2606.827540534063,""rail_loss_W"":137.1978968815234,""missing"":""""}],""DC_W"":2771.5196436525393,""AC_W"":null,""loss_W"":null,""R_proxy_W"":null,""covered_AC_W"":2606.827540534063,""missing"":[""12V:below_curve""]}",R02/R04 | 逐路损耗与回填字段
+4,plan,case11,run.py,trial_cases[4].display_R_W,<missing>,"""16.08""",R02/R04 | 逐路损耗与回填字段
+4,plan,case11,run.py,trial_cases[4].executable_R_W,<missing>,"""16.08""",R02/R04 | 逐路损耗与回填字段
+4,plan,case11,run.py,trial_cases[4].limit_R_exact,<missing>,"""353786009964107/22000000000000""",R02/R04 | 逐路损耗与回填字段
+4,plan,case11,run.py,trial_cases[4].limit_reason,<missing>,null,R02/R04 | 逐路损耗与回填字段
+4,plan,case11,run.py,trial_cases[4].other_dc_W,<missing>,60.328098650908,R02/R04 | 逐路损耗与回填字段
+4,plan,case11,run.py,trial_cases[4].psu_loss_included,<missing>,null,R02/R04 | 逐路损耗与回填字段
+4,plan,case11,run.py,trial_cases[4].reserve_ac_W,<missing>,0.0,R02/R04 | 逐路损耗与回填字段
+4,plan,case11,run.py,trial_cases[4].rounding,<missing>,"""display only: nearest cent; executable: exact rational floor to 0.01 W""",R02/R04 | 逐路损耗与回填字段
+4,plan,case11,run.py,trial_cases[4].step_W,<missing>,"""0.01""",R02/R04 | 逐路损耗与回填字段
+5,plan,case9,run.py,history_warnings,<missing>,[],R05 | 单作业历史适用性，空数组代表无该项警示
+5,plan,case9,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+5,plan,case9,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""deployment"",""cpu_domain"":""RAPL_top0+2_proxy"",""known_components_include_psu"":false,""evidence"":""scenario"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""已知分项不含服务器电源损耗，试算总量逐情景含一次。交流预留只影响预算。"",""verified_inlet_nodes"":0,""verified_inlet_node_h"":0,""usage"":""无全路实证。历史 coverage 是上游分母换算，极小尾数不表示取得全路观测。""}",R01 | 补充边界和证据元数据
+5,plan,case9,run.py,psu_loss_included,<missing>,null,R01 | 补充边界和证据元数据
+5,plan,case9,run.py,trial_cases[0].conversion,<missing>,"{""model"":""Delta"",""source"":""D12 + D54"",""input_V"":230,""assumption"":""DC equivalence, loads disjoint, active supplies equally loaded per rail; actual installation unknown"",""branches"":[{""rail_V"":12,""units"":1,""unit_dc_W"":301.89,""low_W"":301.89,""high_W"":2997.59,""eta"":0.9229,""unit_ac_W"":327.11019612092315,""unit_loss_W"":25.220196120923177,""rail_input_W"":327.11019612092315,""rail_loss_W"":25.220196120923177,""missing"":""""},{""rail_V"":54,""units"":2,""unit_dc_W"":1234.8148218262697,""low_W"":302.0,""high_W"":3000.0,""eta"":0.9505833108112773,""unit_ac_W"":1299.0074702367901,""unit_loss_W"":64.19264841052032,""rail_input_W"":2598.0149404735803,""rail_loss_W"":128.38529682104064,""missing"":""""}],""DC_W"":2771.5196436525393,""AC_W"":2925.125136594503,""loss_W"":153.6054929419638,""R_proxy_W"":213.9335915928718,""covered_AC_W"":2925.125136594503,""missing"":[]}",R02/R04 | 逐路损耗与回填字段
+5,plan,case9,run.py,trial_cases[0].display_R_W,<missing>,"""622.14""",R02/R04 | 逐路损耗与回填字段
+5,plan,case9,run.py,trial_cases[0].executable_R_W,<missing>,"""622.14""",R02/R04 | 逐路损耗与回填字段
+5,plan,case9,run.py,trial_cases[0].limit_R_exact,<missing>,"""3732850729990211/6000000000000""",R02/R04 | 逐路损耗与回填字段
+5,plan,case9,run.py,trial_cases[0].limit_reason,<missing>,null,R02/R04 | 逐路损耗与回填字段
+5,plan,case9,run.py,trial_cases[0].other_dc_W,<missing>,60.328098650908,R02/R04 | 逐路损耗与回填字段
+5,plan,case9,run.py,trial_cases[0].psu_loss_included,<missing>,true,R02/R04 | 逐路损耗与回填字段
+5,plan,case9,run.py,trial_cases[0].reserve_ac_W,<missing>,0.0,R02/R04 | 逐路损耗与回填字段
+5,plan,case9,run.py,trial_cases[0].rounding,<missing>,"""display only: nearest cent; executable: exact rational floor to 0.01 W""",R02/R04 | 逐路损耗与回填字段
+5,plan,case9,run.py,trial_cases[0].step_W,<missing>,"""0.01""",R02/R04 | 逐路损耗与回填字段
+5,plan,case9,run.py,trial_cases[1].conversion,<missing>,"{""model"":""Delta"",""source"":""D12 + D54"",""input_V"":230,""assumption"":""DC equivalence, loads disjoint, active supplies equally loaded per rail; actual installation unknown"",""branches"":[{""rail_V"":12,""units"":1,""unit_dc_W"":603.39,""low_W"":301.89,""high_W"":2997.59,""eta"":0.9449,""unit_ac_W"":638.5755106360461,""unit_loss_W"":35.18551063604614,""rail_input_W"":638.5755106360461,""rail_loss_W"":35.18551063604614,""missing"":""""},{""rail_V"":54,""units"":2,""unit_dc_W"":1234.8148218262697,""low_W"":302.0,""high_W"":3000.0,""eta"":0.9505833108112773,""unit_ac_W"":1299.0074702367901,""unit_loss_W"":64.19264841052032,""rail_input_W"":2598.0149404735803,""rail_loss_W"":128.38529682104064,""missing"":""""}],""DC_W"":3073.0196436525393,""AC_W"":3236.5904511096264,""loss_W"":163.57080745708677,""R_proxy_W"":525.3989061079948,""covered_AC_W"":3236.5904511096264,""missing"":[]}",R02/R04 | 逐路损耗与回填字段
+5,plan,case9,run.py,trial_cases[1].display_R_W,<missing>,"""622.14""",R02/R04 | 逐路损耗与回填字段
+5,plan,case9,run.py,trial_cases[1].executable_R_W,<missing>,"""622.14""",R02/R04 | 逐路损耗与回填字段
+5,plan,case9,run.py,trial_cases[1].limit_R_exact,<missing>,"""3732850729990211/6000000000000""",R02/R04 | 逐路损耗与回填字段
+5,plan,case9,run.py,trial_cases[1].limit_reason,<missing>,null,R02/R04 | 逐路损耗与回填字段
+5,plan,case9,run.py,trial_cases[1].other_dc_W,<missing>,361.828098650908,R02/R04 | 逐路损耗与回填字段
+5,plan,case9,run.py,trial_cases[1].psu_loss_included,<missing>,true,R02/R04 | 逐路损耗与回填字段
+5,plan,case9,run.py,trial_cases[1].reserve_ac_W,<missing>,0.0,R02/R04 | 逐路损耗与回填字段
+5,plan,case9,run.py,trial_cases[1].rounding,<missing>,"""display only: nearest cent; executable: exact rational floor to 0.01 W""",R02/R04 | 逐路损耗与回填字段
+5,plan,case9,run.py,trial_cases[1].step_W,<missing>,"""0.01""",R02/R04 | 逐路损耗与回填字段
+5,plan,case9,run.py,trial_cases[2].conversion,<missing>,"{""model"":""Delta"",""source"":""D12 + D54"",""input_V"":230,""assumption"":""DC equivalence, loads disjoint, active supplies equally loaded per rail; actual installation unknown"",""branches"":[{""rail_V"":12,""units"":1,""unit_dc_W"":603.78,""low_W"":301.89,""high_W"":2997.59,""eta"":0.9449030699809304,""unit_ac_W"":638.9861766585066,""unit_loss_W"":35.20617665850657,""rail_input_W"":638.9861766585066,""rail_loss_W"":35.20617665850657,""missing"":""""},{""rail_V"":54,""units"":2,""unit_dc_W"":1234.8148218262697,""low_W"":302.0,""high_W"":3000.0,""eta"":0.9505833108112773,""unit_ac_W"":1299.0074702367901,""unit_loss_W"":64.19264841052032,""rail_input_W"":2598.0149404735803,""rail_loss_W"":128.38529682104064,""missing"":""""}],""DC_W"":3073.4096436525397,""AC_W"":3237.0011171320866,""loss_W"":163.5914734795472,""R_proxy_W"":525.8095721304552,""covered_AC_W"":3237.0011171320866,""missing"":[]}",R02/R04 | 逐路损耗与回填字段
+5,plan,case9,run.py,trial_cases[2].display_R_W,<missing>,"""622.14""",R02/R04 | 逐路损耗与回填字段
+5,plan,case9,run.py,trial_cases[2].executable_R_W,<missing>,"""622.14""",R02/R04 | 逐路损耗与回填字段
+5,plan,case9,run.py,trial_cases[2].limit_R_exact,<missing>,"""3732850729990211/6000000000000""",R02/R04 | 逐路损耗与回填字段
+5,plan,case9,run.py,trial_cases[2].limit_reason,<missing>,null,R02/R04 | 逐路损耗与回填字段
+5,plan,case9,run.py,trial_cases[2].other_dc_W,<missing>,362.218098650908,R02/R04 | 逐路损耗与回填字段
+5,plan,case9,run.py,trial_cases[2].psu_loss_included,<missing>,true,R02/R04 | 逐路损耗与回填字段
+5,plan,case9,run.py,trial_cases[2].reserve_ac_W,<missing>,0.0,R02/R04 | 逐路损耗与回填字段
+5,plan,case9,run.py,trial_cases[2].rounding,<missing>,"""display only: nearest cent; executable: exact rational floor to 0.01 W""",R02/R04 | 逐路损耗与回填字段
+5,plan,case9,run.py,trial_cases[2].step_W,<missing>,"""0.01""",R02/R04 | 逐路损耗与回填字段
+5,plan,case9,run.py,trial_cases[3].conversion,<missing>,"{""model"":""Delta"",""source"":""D12 + D54"",""input_V"":230,""assumption"":""DC equivalence, loads disjoint, active supplies equally loaded per rail; actual installation unknown"",""branches"":[{""rail_V"":12,""units"":2,""unit_dc_W"":301.89,""low_W"":301.89,""high_W"":2997.59,""eta"":0.9229,""unit_ac_W"":327.11019612092315,""unit_loss_W"":25.220196120923177,""rail_input_W"":654.2203922418463,""rail_loss_W"":50.440392241846354,""missing"":""""},{""rail_V"":54,""units"":4,""unit_dc_W"":617.4074109131349,""low_W"":302.0,""high_W"":3000.0,""eta"":0.9473697838663253,""unit_ac_W"":651.7068851335157,""unit_loss_W"":34.29947422038085,""rail_input_W"":2606.827540534063,""rail_loss_W"":137.1978968815234,""missing"":""""}],""DC_W"":3073.4096436525397,""AC_W"":3261.0479327759094,""loss_W"":187.63828912336976,""R_proxy_W"":549.8563877742778,""covered_AC_W"":3261.0479327759094,""missing"":[]}",R02/R04 | 逐路损耗与回填字段
+5,plan,case9,run.py,trial_cases[3].display_R_W,<missing>,"""622.14""",R02/R04 | 逐路损耗与回填字段
+5,plan,case9,run.py,trial_cases[3].executable_R_W,<missing>,"""622.14""",R02/R04 | 逐路损耗与回填字段
+5,plan,case9,run.py,trial_cases[3].limit_R_exact,<missing>,"""3732850729990211/6000000000000""",R02/R04 | 逐路损耗与回填字段
+5,plan,case9,run.py,trial_cases[3].limit_reason,<missing>,null,R02/R04 | 逐路损耗与回填字段
+5,plan,case9,run.py,trial_cases[3].other_dc_W,<missing>,362.218098650908,R02/R04 | 逐路损耗与回填字段
+5,plan,case9,run.py,trial_cases[3].psu_loss_included,<missing>,true,R02/R04 | 逐路损耗与回填字段
+5,plan,case9,run.py,trial_cases[3].reserve_ac_W,<missing>,0.0,R02/R04 | 逐路损耗与回填字段
+5,plan,case9,run.py,trial_cases[3].rounding,<missing>,"""display only: nearest cent; executable: exact rational floor to 0.01 W""",R02/R04 | 逐路损耗与回填字段
+5,plan,case9,run.py,trial_cases[3].step_W,<missing>,"""0.01""",R02/R04 | 逐路损耗与回填字段
+5,plan,case9,run.py,trial_cases[4].conversion,<missing>,"{""model"":""Delta"",""source"":""D12 + D54"",""input_V"":230,""assumption"":""DC equivalence, loads disjoint, active supplies equally loaded per rail; actual installation unknown"",""branches"":[{""rail_V"":12,""units"":2,""unit_dc_W"":150.945,""low_W"":301.89,""high_W"":2997.59,""eta"":null,""unit_ac_W"":null,""unit_loss_W"":null,""rail_input_W"":null,""rail_loss_W"":null,""missing"":""below_curve""},{""rail_V"":54,""units"":4,""unit_dc_W"":617.4074109131349,""low_W"":302.0,""high_W"":3000.0,""eta"":0.9473697838663253,""unit_ac_W"":651.7068851335157,""unit_loss_W"":34.29947422038085,""rail_input_W"":2606.827540534063,""rail_loss_W"":137.1978968815234,""missing"":""""}],""DC_W"":2771.5196436525393,""AC_W"":null,""loss_W"":null,""R_proxy_W"":null,""covered_AC_W"":2606.827540534063,""missing"":[""12V:below_curve""]}",R02/R04 | 逐路损耗与回填字段
+5,plan,case9,run.py,trial_cases[4].display_R_W,<missing>,"""622.14""",R02/R04 | 逐路损耗与回填字段
+5,plan,case9,run.py,trial_cases[4].executable_R_W,<missing>,"""622.14""",R02/R04 | 逐路损耗与回填字段
+5,plan,case9,run.py,trial_cases[4].limit_R_exact,<missing>,"""3732850729990211/6000000000000""",R02/R04 | 逐路损耗与回填字段
+5,plan,case9,run.py,trial_cases[4].limit_reason,<missing>,null,R02/R04 | 逐路损耗与回填字段
+5,plan,case9,run.py,trial_cases[4].other_dc_W,<missing>,60.328098650908,R02/R04 | 逐路损耗与回填字段
+5,plan,case9,run.py,trial_cases[4].psu_loss_included,<missing>,null,R02/R04 | 逐路损耗与回填字段
+5,plan,case9,run.py,trial_cases[4].reserve_ac_W,<missing>,0.0,R02/R04 | 逐路损耗与回填字段
+5,plan,case9,run.py,trial_cases[4].rounding,<missing>,"""display only: nearest cent; executable: exact rational floor to 0.01 W""",R02/R04 | 逐路损耗与回填字段
+5,plan,case9,run.py,trial_cases[4].step_W,<missing>,"""0.01""",R02/R04 | 逐路损耗与回填字段
+6,plan,count10,run.py,history_warnings,<missing>,[],R05 | 单作业历史适用性，空数组代表无该项警示
+6,plan,count10,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+6,plan,count10,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""deployment"",""cpu_domain"":null,""known_components_include_psu"":false,""evidence"":""unresolved"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""已知 G 和 CPU 代理按物理机及时段去重，不含服务器 PSU 损耗。无完整全路实测。"",""verified_inlet_nodes"":0,""verified_inlet_node_h"":null,""usage"":""无全路实证。历史 coverage 是上游分母换算，极小尾数不表示取得全路观测。""}",R01 | 补充边界和证据元数据
+6,plan,count10,run.py,psu_loss_included,<missing>,null,R01 | 补充边界和证据元数据
+7,plan,empty_device,run.py,conversion.covered_AC_W,<missing>,1009.6643128656997,R02 | 保留有曲线的可核小计
+7,plan,empty_device,run.py,history_warnings,<missing>,[],R05 | 单作业历史适用性，空数组代表无该项警示
+7,plan,empty_device,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+7,plan,empty_device,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""deployment"",""cpu_domain"":""package"",""known_components_include_psu"":null,""evidence"":""scenario"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""每台设备清单为直流。转换成功后的整批情景值才含一次电源损耗。"",""voltage_check"":""未确认，限用户声明的合成算术，不能用于实际设备选型""}",R01 | 补充边界和证据元数据
+7,plan,empty_device,run.py,psu_loss_included,<missing>,true,R01 | 补充边界和证据元数据
+8,plan,four_dense,run.py,history_warnings,<missing>,[],R05 | 单作业历史适用性，空数组代表无该项警示
+8,plan,four_dense,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+8,plan,four_dense,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""deployment"",""cpu_domain"":""RAPL_top0+2_proxy"",""known_components_include_psu"":false,""evidence"":""frozen_components"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""已知 G 和 CPU 代理按物理机及时段去重，不含服务器 PSU 损耗。无完整全路实测。"",""verified_inlet_nodes"":0,""verified_inlet_node_h"":0,""usage"":""无全路实证。历史 coverage 是上游分母换算，极小尾数不表示取得全路观测。""}",R01 | 补充边界和证据元数据
+8,plan,four_dense,run.py,psu_loss_included,<missing>,false,R01 | 补充边界和证据元数据
+9,plan,four_spread,run.py,history_warnings,<missing>,[],R05 | 单作业历史适用性，空数组代表无该项警示
+9,plan,four_spread,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+9,plan,four_spread,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""deployment"",""cpu_domain"":""RAPL_top0+2_proxy"",""known_components_include_psu"":false,""evidence"":""unresolved"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""已知 G 和 CPU 代理按物理机及时段去重，不含服务器 PSU 损耗。无完整全路实测。"",""verified_inlet_nodes"":0,""verified_inlet_node_h"":0,""usage"":""无全路实证。历史 coverage 是上游分母换算，极小尾数不表示取得全路观测。""}",R01 | 补充边界和证据元数据
+9,plan,four_spread,run.py,psu_loss_included,<missing>,null,R01 | 补充边界和证据元数据
+10,plan,LoRA,run.py,history_warnings,<missing>,"[{""code"":""NO_COMPLETED_RUN"",""business"":""LoRA"",""job_nodes"":2,""runs"":5,""completed"":0,""configuration"":""LoRA-02"",""job_id"":""same_job"",""affected"":""same_job"",""job_count"":1,""incomplete"":false,""matched_parts"":true,""origin"":""exp/results/jobs.csv + known_groups.csv, S01 deployment"",""message"":""same_job 所用 2 台 LoRA 档有 5 次历史作业，正常完成 0 次，全部取消。仅可回放已有分项，或按外部明确占用日程试算。不可据此预测正常完工时间、全程电量或阶段占比。缺机或时段缺报仍为空。""}]",R05 | 单作业历史适用性，空数组代表无该项警示
+10,plan,LoRA,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+10,plan,LoRA,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""deployment"",""cpu_domain"":""RAPL_top0+2_proxy"",""known_components_include_psu"":false,""evidence"":""frozen_components"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""已知 G 和 CPU 代理按物理机及时段去重，不含服务器 PSU 损耗。无完整全路实测。"",""verified_inlet_nodes"":0,""verified_inlet_node_h"":0,""usage"":""无全路实证。历史 coverage 是上游分母换算，极小尾数不表示取得全路观测。""}",R01 | 补充边界和证据元数据
+10,plan,LoRA,run.py,psu_loss_included,<missing>,false,R01 | 补充边界和证据元数据
+11,plan,LoRA_one_named,run.py,history_warnings,<missing>,"[{""code"":""NO_COMPLETED_RUN"",""business"":""LoRA"",""job_nodes"":2,""runs"":5,""completed"":0,""configuration"":""LoRA-02"",""job_id"":""same_job"",""affected"":""same_job"",""job_count"":1,""incomplete"":true,""matched_parts"":false,""origin"":""exp/results/jobs.csv + known_groups.csv, S01 deployment"",""message"":""same_job 所用 2 台 LoRA 档有 5 次历史作业，正常完成 0 次，全部取消。仅可回放已有分项，或按外部明确占用日程试算。不可据此预测正常完工时间、全程电量或阶段占比。缺机或时段缺报仍为空。""}]",R05 | 单作业历史适用性，空数组代表无该项警示
+11,plan,LoRA_one_named,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+11,plan,LoRA_one_named,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""deployment"",""cpu_domain"":""RAPL_top0+2_proxy"",""known_components_include_psu"":false,""evidence"":""unresolved"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""已知 G 和 CPU 代理按物理机及时段去重，不含服务器 PSU 损耗。无完整全路实测。"",""verified_inlet_nodes"":0,""verified_inlet_node_h"":0,""usage"":""无全路实证。历史 coverage 是上游分母换算，极小尾数不表示取得全路观测。""}",R01 | 补充边界和证据元数据
+11,plan,LoRA_one_named,run.py,psu_loss_included,<missing>,null,R01 | 补充边界和证据元数据
+12,plan,LoRA_staggered,run.py,history_warnings,<missing>,"[{""code"":""NO_COMPLETED_RUN"",""business"":""LoRA"",""job_nodes"":2,""runs"":5,""completed"":0,""configuration"":""LoRA-02"",""job_id"":""same_job"",""affected"":""same_job"",""job_count"":1,""incomplete"":true,""matched_parts"":true,""origin"":""exp/results/jobs.csv + known_groups.csv, S01 deployment"",""message"":""same_job 所用 2 台 LoRA 档有 5 次历史作业，正常完成 0 次，全部取消。仅可回放已有分项，或按外部明确占用日程试算。不可据此预测正常完工时间、全程电量或阶段占比。缺机或时段缺报仍为空。""}]",R05 | 单作业历史适用性，空数组代表无该项警示
+12,plan,LoRA_staggered,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+12,plan,LoRA_staggered,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""deployment"",""cpu_domain"":""RAPL_top0+2_proxy"",""known_components_include_psu"":false,""evidence"":""frozen_components"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""已知 G 和 CPU 代理按物理机及时段去重，不含服务器 PSU 损耗。无完整全路实测。"",""verified_inlet_nodes"":0,""verified_inlet_node_h"":0,""usage"":""无全路实证。历史 coverage 是上游分母换算，极小尾数不表示取得全路观测。""}",R01 | 补充边界和证据元数据
+12,plan,LoRA_staggered,run.py,psu_loss_included,<missing>,false,R01 | 补充边界和证据元数据
+13,plan,midnight_900,run.py,history_warnings,<missing>,[],R05 | 单作业历史适用性，空数组代表无该项警示
+13,plan,midnight_900,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+13,plan,midnight_900,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""deployment"",""cpu_domain"":""per ledger row"",""known_components_include_psu"":null,""evidence"":""scenario"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""仅合成声明，B 或配套的 R 约定包含损耗，未提供的组分不能补齐。""}",R01 | 补充边界和证据元数据
+13,plan,midnight_900,run.py,psu_loss_included,<missing>,true,R01 | 补充边界和证据元数据
+14,plan,midnight_real,run.py,history_warnings,<missing>,[],R05 | 单作业历史适用性，空数组代表无该项警示
+14,plan,midnight_real,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+14,plan,midnight_real,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""deployment"",""cpu_domain"":""RAPL_top0+2_proxy"",""known_components_include_psu"":false,""evidence"":""frozen_components"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""已知 G 和 CPU 代理按物理机及时段去重，不含服务器 PSU 损耗。无完整全路实测。"",""verified_inlet_nodes"":0,""verified_inlet_node_h"":0,""usage"":""无全路实证。历史 coverage 是上游分母换算，极小尾数不表示取得全路观测。""}",R01 | 补充边界和证据元数据
+14,plan,midnight_real,run.py,psu_loss_included,<missing>,false,R01 | 补充边界和证据元数据
+15,plan,min_10,run.py,history_warnings,<missing>,[],R05 | 单作业历史适用性，空数组代表无该项警示
+15,plan,min_10,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+15,plan,min_10,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""deployment"",""cpu_domain"":""RAPL_top0+2_proxy"",""known_components_include_psu"":false,""evidence"":""scenario"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""已知分项不含服务器电源损耗，试算总量逐情景含一次。交流预留只影响预算。"",""verified_inlet_nodes"":0,""verified_inlet_node_h"":0,""usage"":""无全路实证。历史 coverage 是上游分母换算，极小尾数不表示取得全路观测。""}",R01 | 补充边界和证据元数据
+15,plan,min_10,run.py,psu_loss_included,<missing>,true,R01 | 补充边界和证据元数据
+15,plan,min_10,run.py,trial_cases[0].conversion,<missing>,"{""model"":""Delta"",""source"":""D12 + D54"",""input_V"":230,""assumption"":""DC equivalence, loads disjoint, active supplies equally loaded per rail; actual installation unknown"",""branches"":[{""rail_V"":12,""units"":1,""unit_dc_W"":301.89,""low_W"":301.89,""high_W"":2997.59,""eta"":0.9229,""unit_ac_W"":327.11019612092315,""unit_loss_W"":25.220196120923177,""rail_input_W"":327.11019612092315,""rail_loss_W"":25.220196120923177,""missing"":""""},{""rail_V"":54,""units"":2,""unit_dc_W"":1234.8148218262697,""low_W"":302.0,""high_W"":3000.0,""eta"":0.9505833108112773,""unit_ac_W"":1299.0074702367901,""unit_loss_W"":64.19264841052032,""rail_input_W"":2598.0149404735803,""rail_loss_W"":128.38529682104064,""missing"":""""}],""DC_W"":2771.5196436525393,""AC_W"":2925.125136594503,""loss_W"":153.6054929419638,""R_proxy_W"":213.9335915928718,""covered_AC_W"":2925.125136594503,""missing"":[]}",R02/R04 | 逐路损耗与回填字段
+15,plan,min_10,run.py,trial_cases[0].display_R_W,<missing>,"""288.81""",R02/R04 | 逐路损耗与回填字段
+15,plan,min_10,run.py,trial_cases[0].executable_R_W,<missing>,"""288.80""",R02/R04 | 逐路损耗与回填字段
+15,plan,min_10,run.py,trial_cases[0].limit_R_exact,<missing>,"""577616909996737/2000000000000""",R02/R04 | 逐路损耗与回填字段
+15,plan,min_10,run.py,trial_cases[0].limit_reason,<missing>,null,R02/R04 | 逐路损耗与回填字段
+15,plan,min_10,run.py,trial_cases[0].other_dc_W,<missing>,60.328098650908,R02/R04 | 逐路损耗与回填字段
+15,plan,min_10,run.py,trial_cases[0].psu_loss_included,<missing>,true,R02/R04 | 逐路损耗与回填字段
+15,plan,min_10,run.py,trial_cases[0].reserve_ac_W,<missing>,0.0,R02/R04 | 逐路损耗与回填字段
+15,plan,min_10,run.py,trial_cases[0].rounding,<missing>,"""display only: nearest cent; executable: exact rational floor to 0.01 W""",R02/R04 | 逐路损耗与回填字段
+15,plan,min_10,run.py,trial_cases[0].step_W,<missing>,"""0.01""",R02/R04 | 逐路损耗与回填字段
+16,plan,min_20,run.py,history_warnings,<missing>,[],R05 | 单作业历史适用性，空数组代表无该项警示
+16,plan,min_20,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+16,plan,min_20,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""deployment"",""cpu_domain"":""RAPL_top0+2_proxy"",""known_components_include_psu"":false,""evidence"":""scenario"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""已知分项不含服务器电源损耗，试算总量逐情景含一次。交流预留只影响预算。"",""verified_inlet_nodes"":0,""verified_inlet_node_h"":0,""usage"":""无全路实证。历史 coverage 是上游分母换算，极小尾数不表示取得全路观测。""}",R01 | 补充边界和证据元数据
+16,plan,min_20,run.py,psu_loss_included,<missing>,true,R01 | 补充边界和证据元数据
+16,plan,min_20,run.py,trial_cases[0].conversion,<missing>,"{""model"":""Delta"",""source"":""D12 + D54"",""input_V"":230,""assumption"":""DC equivalence, loads disjoint, active supplies equally loaded per rail; actual installation unknown"",""branches"":[{""rail_V"":12,""units"":1,""unit_dc_W"":603.39,""low_W"":301.89,""high_W"":2997.59,""eta"":0.9449,""unit_ac_W"":638.5755106360461,""unit_loss_W"":35.18551063604614,""rail_input_W"":638.5755106360461,""rail_loss_W"":35.18551063604614,""missing"":""""},{""rail_V"":54,""units"":2,""unit_dc_W"":1234.8148218262697,""low_W"":302.0,""high_W"":3000.0,""eta"":0.9505833108112773,""unit_ac_W"":1299.0074702367901,""unit_loss_W"":64.19264841052032,""rail_input_W"":2598.0149404735803,""rail_loss_W"":128.38529682104064,""missing"":""""}],""DC_W"":3073.0196436525393,""AC_W"":3236.5904511096264,""loss_W"":163.57080745708677,""R_proxy_W"":525.3989061079948,""covered_AC_W"":3236.5904511096264,""missing"":[]}",R02/R04 | 逐路损耗与回填字段
+16,plan,min_20,run.py,trial_cases[0].display_R_W,<missing>,"""288.81""",R02/R04 | 逐路损耗与回填字段
+16,plan,min_20,run.py,trial_cases[0].executable_R_W,<missing>,"""288.80""",R02/R04 | 逐路损耗与回填字段
+16,plan,min_20,run.py,trial_cases[0].limit_R_exact,<missing>,"""577616909996737/2000000000000""",R02/R04 | 逐路损耗与回填字段
+16,plan,min_20,run.py,trial_cases[0].limit_reason,<missing>,null,R02/R04 | 逐路损耗与回填字段
+16,plan,min_20,run.py,trial_cases[0].other_dc_W,<missing>,361.828098650908,R02/R04 | 逐路损耗与回填字段
+16,plan,min_20,run.py,trial_cases[0].psu_loss_included,<missing>,true,R02/R04 | 逐路损耗与回填字段
+16,plan,min_20,run.py,trial_cases[0].reserve_ac_W,<missing>,0.0,R02/R04 | 逐路损耗与回填字段
+16,plan,min_20,run.py,trial_cases[0].rounding,<missing>,"""display only: nearest cent; executable: exact rational floor to 0.01 W""",R02/R04 | 逐路损耗与回填字段
+16,plan,min_20,run.py,trial_cases[0].step_W,<missing>,"""0.01""",R02/R04 | 逐路损耗与回填字段
+17,plan,min_same,run.py,history_warnings,<missing>,[],R05 | 单作业历史适用性，空数组代表无该项警示
+17,plan,min_same,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+17,plan,min_same,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""deployment"",""cpu_domain"":""RAPL_top0+2_proxy"",""known_components_include_psu"":false,""evidence"":""scenario"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""已知分项不含服务器电源损耗，试算总量逐情景含一次。交流预留只影响预算。"",""verified_inlet_nodes"":0,""verified_inlet_node_h"":0,""usage"":""无全路实证。历史 coverage 是上游分母换算，极小尾数不表示取得全路观测。""}",R01 | 补充边界和证据元数据
+17,plan,min_same,run.py,psu_loss_included,<missing>,true,R01 | 补充边界和证据元数据
+17,plan,min_same,run.py,trial_cases[0].conversion,<missing>,"{""model"":""Delta"",""source"":""D12 + D54"",""input_V"":230,""assumption"":""DC equivalence, loads disjoint, active supplies equally loaded per rail; actual installation unknown"",""branches"":[{""rail_V"":12,""units"":1,""unit_dc_W"":603.78,""low_W"":301.89,""high_W"":2997.59,""eta"":0.9449030699809304,""unit_ac_W"":638.9861766585066,""unit_loss_W"":35.20617665850657,""rail_input_W"":638.9861766585066,""rail_loss_W"":35.20617665850657,""missing"":""""},{""rail_V"":54,""units"":2,""unit_dc_W"":1234.8148218262697,""low_W"":302.0,""high_W"":3000.0,""eta"":0.9505833108112773,""unit_ac_W"":1299.0074702367901,""unit_loss_W"":64.19264841052032,""rail_input_W"":2598.0149404735803,""rail_loss_W"":128.38529682104064,""missing"":""""}],""DC_W"":3073.4096436525397,""AC_W"":3237.0011171320866,""loss_W"":163.5914734795472,""R_proxy_W"":525.8095721304552,""covered_AC_W"":3237.0011171320866,""missing"":[]}",R02/R04 | 逐路损耗与回填字段
+17,plan,min_same,run.py,trial_cases[0].display_R_W,<missing>,"""288.81""",R02/R04 | 逐路损耗与回填字段
+17,plan,min_same,run.py,trial_cases[0].executable_R_W,<missing>,"""288.80""",R02/R04 | 逐路损耗与回填字段
+17,plan,min_same,run.py,trial_cases[0].limit_R_exact,<missing>,"""577616909996737/2000000000000""",R02/R04 | 逐路损耗与回填字段
+17,plan,min_same,run.py,trial_cases[0].limit_reason,<missing>,null,R02/R04 | 逐路损耗与回填字段
+17,plan,min_same,run.py,trial_cases[0].other_dc_W,<missing>,362.218098650908,R02/R04 | 逐路损耗与回填字段
+17,plan,min_same,run.py,trial_cases[0].psu_loss_included,<missing>,true,R02/R04 | 逐路损耗与回填字段
+17,plan,min_same,run.py,trial_cases[0].reserve_ac_W,<missing>,0.0,R02/R04 | 逐路损耗与回填字段
+17,plan,min_same,run.py,trial_cases[0].rounding,<missing>,"""display only: nearest cent; executable: exact rational floor to 0.01 W""",R02/R04 | 逐路损耗与回填字段
+17,plan,min_same,run.py,trial_cases[0].step_W,<missing>,"""0.01""",R02/R04 | 逐路损耗与回填字段
+18,plan,mixed_budget,run.py,history_warnings,<missing>,[],R05 | 单作业历史适用性，空数组代表无该项警示
+18,plan,mixed_budget,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+18,plan,mixed_budget,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""deployment"",""cpu_domain"":""per member"",""known_components_include_psu"":null,""evidence"":""scenario"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""组合假设的 R 与已知项同域，R 含损耗。仅判同期情景。""}",R01 | 补充边界和证据元数据
+18,plan,mixed_budget,run.py,psu_loss_included,<missing>,true,R01 | 补充边界和证据元数据
+19,plan,mixed_real,run.py,history_warnings,<missing>,"[{""code"":""NO_COMPLETED_RUN"",""business"":""LoRA"",""job_nodes"":2,""runs"":5,""completed"":0,""configuration"":""LoRA-02"",""job_id"":""same_job"",""affected"":""same_job"",""job_count"":1,""incomplete"":false,""matched_parts"":true,""origin"":""exp/results/jobs.csv + known_groups.csv, S01 deployment"",""message"":""same_job 所用 2 台 LoRA 档有 5 次历史作业，正常完成 0 次，全部取消。仅可回放已有分项，或按外部明确占用日程试算。不可据此预测正常完工时间、全程电量或阶段占比。缺机或时段缺报仍为空。""}]",R05 | 单作业历史适用性，空数组代表无该项警示
+19,plan,mixed_real,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+19,plan,mixed_real,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""deployment"",""cpu_domain"":""RAPL_top0+2_proxy"",""known_components_include_psu"":false,""evidence"":""frozen_components"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""已知 G 和 CPU 代理按物理机及时段去重，不含服务器 PSU 损耗。无完整全路实测。"",""verified_inlet_nodes"":0,""verified_inlet_node_h"":0,""usage"":""无全路实证。历史 coverage 是上游分母换算，极小尾数不表示取得全路观测。""}",R01 | 补充边界和证据元数据
+19,plan,mixed_real,run.py,psu_loss_included,<missing>,false,R01 | 补充边界和证据元数据
+20,plan,mixed_unknown,run.py,history_warnings,<missing>,[],R05 | 单作业历史适用性，空数组代表无该项警示
+20,plan,mixed_unknown,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+20,plan,mixed_unknown,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""deployment"",""cpu_domain"":""per ledger row"",""known_components_include_psu"":null,""evidence"":""scenario"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""仅合成声明，B 或配套的 R 约定包含损耗，未提供的组分不能补齐。""}",R01 | 补充边界和证据元数据
+20,plan,mixed_unknown,run.py,psu_loss_included,<missing>,null,R01 | 补充边界和证据元数据
+21,plan,no_deployment_size,run.py,history_warnings,<missing>,[],R05 | 单作业历史适用性，空数组代表无该项警示
+21,plan,no_deployment_size,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+21,plan,no_deployment_size,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""deployment"",""cpu_domain"":null,""known_components_include_psu"":false,""evidence"":""unresolved"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""已知 G 和 CPU 代理按物理机及时段去重，不含服务器 PSU 损耗。无完整全路实测。"",""verified_inlet_nodes"":0,""verified_inlet_node_h"":null,""usage"":""无全路实证。历史 coverage 是上游分母换算，极小尾数不表示取得全路观测。""}",R01 | 补充边界和证据元数据
+21,plan,no_deployment_size,run.py,psu_loss_included,<missing>,null,R01 | 补充边界和证据元数据
+22,plan,one_sided,run.py,history_warnings,<missing>,[],R05 | 单作业历史适用性，空数组代表无该项警示
+22,plan,one_sided,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+22,plan,one_sided,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""deployment"",""cpu_domain"":null,""known_components_include_psu"":null,""evidence"":""engineering"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""厂商条件上限，不推运行均值或分解电源损耗。""}",R01 | 补充边界和证据元数据
+22,plan,one_sided,run.py,psu_loss_included,<missing>,null,R01 | 补充边界和证据元数据
+23,plan,partial_slots,run.py,history_warnings,<missing>,[],R05 | 单作业历史适用性，空数组代表无该项警示
+23,plan,partial_slots,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+23,plan,partial_slots,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""deployment"",""cpu_domain"":null,""known_components_include_psu"":false,""evidence"":""unresolved"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""已知 G 和 CPU 代理按物理机及时段去重，不含服务器 PSU 损耗。无完整全路实测。"",""verified_inlet_nodes"":0,""verified_inlet_node_h"":null,""usage"":""无全路实证。历史 coverage 是上游分母换算，极小尾数不表示取得全路观测。""}",R01 | 补充边界和证据元数据
+23,plan,partial_slots,run.py,psu_loss_included,<missing>,null,R01 | 补充边界和证据元数据
+24,plan,redundant_outside,run.py,history_warnings,<missing>,[],R05 | 单作业历史适用性，空数组代表无该项警示
+24,plan,redundant_outside,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+24,plan,redundant_outside,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""deployment"",""cpu_domain"":""RAPL_top0+2_proxy"",""known_components_include_psu"":false,""evidence"":""scenario"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""已知分项不含服务器电源损耗，试算总量逐情景含一次。交流预留只影响预算。"",""verified_inlet_nodes"":0,""verified_inlet_node_h"":0,""usage"":""无全路实证。历史 coverage 是上游分母换算，极小尾数不表示取得全路观测。""}",R01 | 补充边界和证据元数据
+24,plan,redundant_outside,run.py,psu_loss_included,<missing>,null,R01 | 补充边界和证据元数据
+24,plan,redundant_outside,run.py,trial_cases[0].conversion,<missing>,"{""model"":""Delta"",""source"":""D12 + D54"",""input_V"":230,""assumption"":""DC equivalence, loads disjoint, active supplies equally loaded per rail; actual installation unknown"",""branches"":[{""rail_V"":12,""units"":2,""unit_dc_W"":150.945,""low_W"":301.89,""high_W"":2997.59,""eta"":null,""unit_ac_W"":null,""unit_loss_W"":null,""rail_input_W"":null,""rail_loss_W"":null,""missing"":""below_curve""},{""rail_V"":54,""units"":4,""unit_dc_W"":617.4074109131349,""low_W"":302.0,""high_W"":3000.0,""eta"":0.9473697838663253,""unit_ac_W"":651.7068851335157,""unit_loss_W"":34.29947422038085,""rail_input_W"":2606.827540534063,""rail_loss_W"":137.1978968815234,""missing"":""""}],""DC_W"":2771.5196436525393,""AC_W"":null,""loss_W"":null,""R_proxy_W"":null,""covered_AC_W"":2606.827540534063,""missing"":[""12V:below_curve""]}",R02/R04 | 逐路损耗与回填字段
+24,plan,redundant_outside,run.py,trial_cases[0].display_R_W,<missing>,"""288.81""",R02/R04 | 逐路损耗与回填字段
+24,plan,redundant_outside,run.py,trial_cases[0].executable_R_W,<missing>,"""288.80""",R02/R04 | 逐路损耗与回填字段
+24,plan,redundant_outside,run.py,trial_cases[0].limit_R_exact,<missing>,"""577616909996737/2000000000000""",R02/R04 | 逐路损耗与回填字段
+24,plan,redundant_outside,run.py,trial_cases[0].limit_reason,<missing>,null,R02/R04 | 逐路损耗与回填字段
+24,plan,redundant_outside,run.py,trial_cases[0].other_dc_W,<missing>,60.328098650908,R02/R04 | 逐路损耗与回填字段
+24,plan,redundant_outside,run.py,trial_cases[0].psu_loss_included,<missing>,null,R02/R04 | 逐路损耗与回填字段
+24,plan,redundant_outside,run.py,trial_cases[0].reserve_ac_W,<missing>,0.0,R02/R04 | 逐路损耗与回填字段
+24,plan,redundant_outside,run.py,trial_cases[0].rounding,<missing>,"""display only: nearest cent; executable: exact rational floor to 0.01 W""",R02/R04 | 逐路损耗与回填字段
+24,plan,redundant_outside,run.py,trial_cases[0].step_W,<missing>,"""0.01""",R02/R04 | 逐路损耗与回填字段
+25,plan,redundant_same,run.py,history_warnings,<missing>,[],R05 | 单作业历史适用性，空数组代表无该项警示
+25,plan,redundant_same,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+25,plan,redundant_same,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""deployment"",""cpu_domain"":""RAPL_top0+2_proxy"",""known_components_include_psu"":false,""evidence"":""scenario"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""已知分项不含服务器电源损耗，试算总量逐情景含一次。交流预留只影响预算。"",""verified_inlet_nodes"":0,""verified_inlet_node_h"":0,""usage"":""无全路实证。历史 coverage 是上游分母换算，极小尾数不表示取得全路观测。""}",R01 | 补充边界和证据元数据
+25,plan,redundant_same,run.py,psu_loss_included,<missing>,true,R01 | 补充边界和证据元数据
+25,plan,redundant_same,run.py,trial_cases[0].conversion,<missing>,"{""model"":""Delta"",""source"":""D12 + D54"",""input_V"":230,""assumption"":""DC equivalence, loads disjoint, active supplies equally loaded per rail; actual installation unknown"",""branches"":[{""rail_V"":12,""units"":2,""unit_dc_W"":301.89,""low_W"":301.89,""high_W"":2997.59,""eta"":0.9229,""unit_ac_W"":327.11019612092315,""unit_loss_W"":25.220196120923177,""rail_input_W"":654.2203922418463,""rail_loss_W"":50.440392241846354,""missing"":""""},{""rail_V"":54,""units"":4,""unit_dc_W"":617.4074109131349,""low_W"":302.0,""high_W"":3000.0,""eta"":0.9473697838663253,""unit_ac_W"":651.7068851335157,""unit_loss_W"":34.29947422038085,""rail_input_W"":2606.827540534063,""rail_loss_W"":137.1978968815234,""missing"":""""}],""DC_W"":3073.4096436525397,""AC_W"":3261.0479327759094,""loss_W"":187.63828912336976,""R_proxy_W"":549.8563877742778,""covered_AC_W"":3261.0479327759094,""missing"":[]}",R02/R04 | 逐路损耗与回填字段
+25,plan,redundant_same,run.py,trial_cases[0].display_R_W,<missing>,"""288.81""",R02/R04 | 逐路损耗与回填字段
+25,plan,redundant_same,run.py,trial_cases[0].executable_R_W,<missing>,"""288.80""",R02/R04 | 逐路损耗与回填字段
+25,plan,redundant_same,run.py,trial_cases[0].limit_R_exact,<missing>,"""577616909996737/2000000000000""",R02/R04 | 逐路损耗与回填字段
+25,plan,redundant_same,run.py,trial_cases[0].limit_reason,<missing>,null,R02/R04 | 逐路损耗与回填字段
+25,plan,redundant_same,run.py,trial_cases[0].other_dc_W,<missing>,362.218098650908,R02/R04 | 逐路损耗与回填字段
+25,plan,redundant_same,run.py,trial_cases[0].psu_loss_included,<missing>,true,R02/R04 | 逐路损耗与回填字段
+25,plan,redundant_same,run.py,trial_cases[0].reserve_ac_W,<missing>,0.0,R02/R04 | 逐路损耗与回填字段
+25,plan,redundant_same,run.py,trial_cases[0].rounding,<missing>,"""display only: nearest cent; executable: exact rational floor to 0.01 W""",R02/R04 | 逐路损耗与回填字段
+25,plan,redundant_same,run.py,trial_cases[0].step_W,<missing>,"""0.01""",R02/R04 | 逐路损耗与回填字段
+26,plan,SD,run.py,history_warnings,<missing>,[],R05 | 单作业历史适用性，空数组代表无该项警示
+26,plan,SD,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+26,plan,SD,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""deployment"",""cpu_domain"":""RAPL_top0+2_proxy"",""known_components_include_psu"":false,""evidence"":""frozen_components"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""已知 G 和 CPU 代理按物理机及时段去重，不含服务器 PSU 损耗。无完整全路实测。"",""verified_inlet_nodes"":0,""verified_inlet_node_h"":0,""usage"":""无全路实证。历史 coverage 是上游分母换算，极小尾数不表示取得全路观测。""}",R01 | 补充边界和证据元数据
+26,plan,SD,run.py,psu_loss_included,<missing>,false,R01 | 补充边界和证据元数据
+27,plan,sd10,run.py,history_warnings,<missing>,[],R05 | 单作业历史适用性，空数组代表无该项警示
+27,plan,sd10,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+27,plan,sd10,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""deployment"",""cpu_domain"":""RAPL_top0+2_proxy"",""known_components_include_psu"":false,""evidence"":""frozen_components"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""已知 G 和 CPU 代理按物理机及时段去重，不含服务器 PSU 损耗。无完整全路实测。"",""verified_inlet_nodes"":0,""verified_inlet_node_h"":null,""usage"":""无全路实证。历史 coverage 是上游分母换算，极小尾数不表示取得全路观测。""}",R01 | 补充边界和证据元数据
+27,plan,sd10,run.py,psu_loss_included,<missing>,false,R01 | 补充边界和证据元数据
+28,plan,transition,run.py,history_warnings,<missing>,"[{""code"":""NO_COMPLETED_RUN"",""business"":""LoRA"",""job_nodes"":2,""runs"":5,""completed"":0,""configuration"":""LoRA-02"",""job_id"":""j2"",""affected"":""j2"",""job_count"":1,""incomplete"":false,""matched_parts"":true,""origin"":""exp/results/jobs.csv + known_groups.csv, S01 deployment"",""message"":""j2 所用 2 台 LoRA 档有 5 次历史作业，正常完成 0 次，全部取消。仅可回放已有分项，或按外部明确占用日程试算。不可据此预测正常完工时间、全程电量或阶段占比。缺机或时段缺报仍为空。""}]",R05 | 单作业历史适用性，空数组代表无该项警示
+28,plan,transition,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+28,plan,transition,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""deployment"",""cpu_domain"":""RAPL_top0+2_proxy"",""known_components_include_psu"":false,""evidence"":""frozen_components"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""已知 G 和 CPU 代理按物理机及时段去重，不含服务器 PSU 损耗。无完整全路实测。"",""verified_inlet_nodes"":0,""verified_inlet_node_h"":0,""usage"":""无全路实证。历史 coverage 是上游分母换算，极小尾数不表示取得全路观测。""}",R01 | 补充边界和证据元数据
+28,plan,transition,run.py,psu_loss_included,<missing>,false,R01 | 补充边界和证据元数据
+29,plan,two_LoRA_jobs,run.py,history_warnings,<missing>,"[{""code"":""NO_COMPLETED_RUN"",""business"":""LoRA"",""job_nodes"":2,""runs"":5,""completed"":0,""configuration"":""LoRA-02"",""job_id"":null,""affected"":""整批 2 个独立作业"",""job_count"":2,""incomplete"":false,""matched_parts"":true,""origin"":""exp/results/jobs.csv + known_groups.csv, S01 deployment"",""message"":""整批 2 个独立作业 所用 2 台 LoRA 档有 5 次历史作业，正常完成 0 次，全部取消。仅可回放已有分项，或按外部明确占用日程试算。不可据此预测正常完工时间、全程电量或阶段占比。缺机或时段缺报仍为空。""}]",R05 | 单作业历史适用性，空数组代表无该项警示
+29,plan,two_LoRA_jobs,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+29,plan,two_LoRA_jobs,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""deployment"",""cpu_domain"":""RAPL_top0+2_proxy"",""known_components_include_psu"":false,""evidence"":""frozen_components"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""已知 G 和 CPU 代理按物理机及时段去重，不含服务器 PSU 损耗。无完整全路实测。"",""verified_inlet_nodes"":0,""verified_inlet_node_h"":0,""usage"":""无全路实证。历史 coverage 是上游分母换算，极小尾数不表示取得全路观测。""}",R01 | 补充边界和证据元数据
+29,plan,two_LoRA_jobs,run.py,psu_loss_included,<missing>,false,R01 | 补充边界和证据元数据
+30,plan,type_count,run.py,history_warnings,<missing>,[],R05 | 单作业历史适用性，空数组代表无该项警示
+30,plan,type_count,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+30,plan,type_count,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""deployment"",""cpu_domain"":null,""known_components_include_psu"":null,""evidence"":""unresolved"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""已知 G 和 CPU 代理按物理机及时段去重，不含服务器 PSU 损耗。无完整全路实测。"",""verified_inlet_nodes"":0,""verified_inlet_node_h"":null,""usage"":""无全路实证。历史 coverage 是上游分母换算，极小尾数不表示取得全路观测。""}",R01 | 补充边界和证据元数据
+30,plan,type_count,run.py,psu_loss_included,<missing>,null,R01 | 补充边界和证据元数据
+31,plan,type_count_timed,run.py,history_warnings,<missing>,[],R05 | 单作业历史适用性，空数组代表无该项警示
+31,plan,type_count_timed,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+31,plan,type_count_timed,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""deployment"",""cpu_domain"":null,""known_components_include_psu"":null,""evidence"":""unresolved"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""已知 G 和 CPU 代理按物理机及时段去重，不含服务器 PSU 损耗。无完整全路实测。"",""verified_inlet_nodes"":0,""verified_inlet_node_h"":0,""usage"":""无全路实证。历史 coverage 是上游分母换算，极小尾数不表示取得全路观测。""}",R01 | 补充边界和证据元数据
+31,plan,type_count_timed,run.py,psu_loss_included,<missing>,null,R01 | 补充边界和证据元数据
+32,plan,type_unknown,run.py,history_warnings,<missing>,[],R05 | 单作业历史适用性，空数组代表无该项警示
+32,plan,type_unknown,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+32,plan,type_unknown,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""deployment"",""cpu_domain"":null,""known_components_include_psu"":false,""evidence"":""unresolved"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""已知 G 和 CPU 代理按物理机及时段去重，不含服务器 PSU 损耗。无完整全路实测。"",""verified_inlet_nodes"":0,""verified_inlet_node_h"":null,""usage"":""无全路实证。历史 coverage 是上游分母换算，极小尾数不表示取得全路观测。""}",R01 | 补充边界和证据元数据
+32,plan,type_unknown,run.py,psu_loss_included,<missing>,null,R01 | 补充边界和证据元数据
+33,plan,work,run.py,history_warnings,<missing>,[],R05 | 单作业历史适用性，空数组代表无该项警示
+33,plan,work,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+33,plan,work,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""deployment"",""cpu_domain"":""RAPL_top0+2_proxy"",""known_components_include_psu"":false,""evidence"":""frozen_components"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""已知 G 和 CPU 代理按物理机及时段去重，不含服务器 PSU 损耗。无完整全路实测。"",""verified_inlet_nodes"":0,""verified_inlet_node_h"":null,""usage"":""无全路实证。历史 coverage 是上游分母换算，极小尾数不表示取得全路观测。""}",R01 | 补充边界和证据元数据
+33,plan,work,run.py,psu_loss_included,<missing>,false,R01 | 补充边界和证据元数据
+34,plan,work_rate,run.py,history_warnings,<missing>,[],R05 | 单作业历史适用性，空数组代表无该项警示
+34,plan,work_rate,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+34,plan,work_rate,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""deployment"",""cpu_domain"":""RAPL_top0+2_proxy"",""known_components_include_psu"":false,""evidence"":""frozen_components"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""已知 G 和 CPU 代理按物理机及时段去重，不含服务器 PSU 损耗。无完整全路实测。"",""verified_inlet_nodes"":0,""verified_inlet_node_h"":null,""usage"":""无全路实证。历史 coverage 是上游分母换算，极小尾数不表示取得全路观测。""}",R01 | 补充边界和证据元数据
+34,plan,work_rate,run.py,psu_loss_included,<missing>,false,R01 | 补充边界和证据元数据
+35,variant,sum_changed,run.py,approved,<missing>,false,R01 | 补充边界和证据元数据
+35,variant,sum_changed,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+35,variant,sum_changed,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""single host"",""cpu_domain"":""package"",""known_components_include_psu"":null,""evidence"":""synthetic_only"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""合成输入侧 B 或同域 C+R，损耗已包含，禁止二次折算。""}",R01 | 补充边界和证据元数据
+35,variant,sum_changed,run.py,psu_loss_included,<missing>,true,R01 | 补充边界和证据元数据
+37,variant,wrong_scope,run.py,approved,<missing>,false,R01 | 补充边界和证据元数据
+37,variant,wrong_scope,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+39,variant,second_loss,run.py,approved,<missing>,false,R01 | 补充边界和证据元数据
+39,variant,second_loss,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+41,variant,plus_B,run.py,approved,<missing>,false,R01 | 补充边界和证据元数据
+41,variant,plus_B,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+43,variant,unknown_card,run.py,approved,<missing>,false,R01 | 补充边界和证据元数据
+43,variant,unknown_card,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+45,variant,negative_card,run.py,approved,<missing>,false,R01 | 补充边界和证据元数据
+45,variant,negative_card,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+47,variant,empty_slots,run.py,approved,<missing>,false,R01 | 补充边界和证据元数据
+47,variant,empty_slots,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+49,variant,empty_domain,run.py,approved,<missing>,false,R01 | 补充边界和证据元数据
+49,variant,empty_domain,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+51,variant,one_domain_missing,run.py,approved,<missing>,false,R01 | 补充边界和证据元数据
+51,variant,one_domain_missing,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+53,variant,null_idle,run.py,approved,<missing>,false,R01 | 补充边界和证据元数据
+53,variant,null_idle,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+53,variant,null_idle,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""single host"",""cpu_domain"":""package"",""known_components_include_psu"":null,""evidence"":""synthetic_only"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""合成输入侧 B 或同域 C+R，损耗已包含，禁止二次折算。""}",R01 | 补充边界和证据元数据
+53,variant,null_idle,run.py,psu_loss_included,<missing>,null,R01 | 补充边界和证据元数据
+55,variant,unit_B,run.py,approved,<missing>,false,R01 | 补充边界和证据元数据
+55,variant,unit_B,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+55,variant,unit_B,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""single host"",""cpu_domain"":null,""known_components_include_psu"":null,""evidence"":""synthetic_only"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""合成输入侧 B 或同域 C+R，损耗已包含，禁止二次折算。""}",R01 | 补充边界和证据元数据
+55,variant,unit_B,run.py,psu_loss_included,<missing>,true,R01 | 补充边界和证据元数据
+57,variant,proxy_Y,run.py,approved,<missing>,false,R01 | 补充边界和证据元数据
+57,variant,proxy_Y,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+57,variant,proxy_Y,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""single host"",""cpu_domain"":""proxy_Y"",""known_components_include_psu"":null,""evidence"":""synthetic_only"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""合成输入侧 B 或同域 C+R，损耗已包含，禁止二次折算。""}",R01 | 补充边界和证据元数据
+57,variant,proxy_Y,run.py,psu_loss_included,<missing>,true,R01 | 补充边界和证据元数据
+59,variant,dc_changed,run.py,approved,<missing>,false,R01 | 补充边界和证据元数据
+59,variant,dc_changed,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+59,variant,dc_changed,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""single host"",""cpu_domain"":""package"",""known_components_include_psu"":null,""evidence"":""synthetic_only"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""直流合计仅转换一次。N、R 含电源损耗。""}",R01 | 补充边界和证据元数据
+59,variant,dc_changed,run.py,psu_loss_included,<missing>,true,R01 | 补充边界和证据元数据
+61,variant,dc_no_curve,run.py,approved,<missing>,false,R01 | 补充边界和证据元数据
+61,variant,dc_no_curve,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+61,variant,dc_no_curve,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""single host"",""cpu_domain"":""package"",""known_components_include_psu"":null,""evidence"":""synthetic_only"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""直流合计仅转换一次。N、R 含电源损耗。""}",R01 | 补充边界和证据元数据
+61,variant,dc_no_curve,run.py,psu_loss_included,<missing>,null,R01 | 补充边界和证据元数据
+63,variant,efficiency_0,run.py,approved,<missing>,false,R01 | 补充边界和证据元数据
+63,variant,efficiency_0,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+65,variant,efficiency_1,run.py,approved,<missing>,false,R01 | 补充边界和证据元数据
+65,variant,efficiency_1,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+67,variant,efficiency_2,run.py,approved,<missing>,false,R01 | 补充边界和证据元数据
+67,variant,efficiency_2,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+69,variant,efficiency_3,run.py,approved,<missing>,false,R01 | 补充边界和证据元数据
+69,variant,efficiency_3,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+71,variant,efficiency_4,run.py,approved,<missing>,false,R01 | 补充边界和证据元数据
+71,variant,efficiency_4,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+73,variant,energy_changed,run.py,approved,<missing>,false,R01 | 补充边界和证据元数据
+73,variant,energy_changed,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+73,variant,energy_changed,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""single host"",""cpu_domain"":""package"",""known_components_include_psu"":null,""evidence"":""synthetic_only"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""合成同窗电量，B 含 CPU。多台只报组级。""}",R01 | 补充边界和证据元数据
+73,variant,energy_changed,run.py,psu_loss_included,<missing>,true,R01 | 补充边界和证据元数据
+75,variant,energy_shift,run.py,approved,<missing>,false,R01 | 补充边界和证据元数据
+75,variant,energy_shift,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+77,variant,energy_unit,run.py,approved,<missing>,false,R01 | 补充边界和证据元数据
+77,variant,energy_unit,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+79,variant,energy_reset,run.py,approved,<missing>,false,R01 | 补充边界和证据元数据
+79,variant,energy_reset,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+81,variant,energy_reverse,run.py,approved,<missing>,false,R01 | 补充边界和证据元数据
+81,variant,energy_reverse,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+83,variant,energy_group,run.py,approved,<missing>,false,R01 | 补充边界和证据元数据
+83,variant,energy_group,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+83,variant,energy_group,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""group"",""cpu_domain"":""package"",""known_components_include_psu"":null,""evidence"":""synthetic_only"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""合成同窗电量，B 含 CPU。多台只报组级。""}",R01 | 补充边界和证据元数据
+83,variant,energy_group,run.py,psu_loss_included,<missing>,true,R01 | 补充边界和证据元数据
+85,variant,energy_B_only,run.py,approved,<missing>,false,R01 | 补充边界和证据元数据
+85,variant,energy_B_only,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+85,variant,energy_B_only,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""single host"",""cpu_domain"":null,""known_components_include_psu"":null,""evidence"":""synthetic_only"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""合成同窗电量，B 含 CPU。多台只报组级。""}",R01 | 补充边界和证据元数据
+85,variant,energy_B_only,run.py,psu_loss_included,<missing>,true,R01 | 补充边界和证据元数据
+87,variant,energy_negative,run.py,approved,<missing>,false,R01 | 补充边界和证据元数据
+87,variant,energy_negative,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+87,variant,energy_negative,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""single host"",""cpu_domain"":""package"",""known_components_include_psu"":null,""evidence"":""synthetic_only"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""合成同窗电量，B 含 CPU。多台只报组级。""}",R01 | 补充边界和证据元数据
+87,variant,energy_negative,run.py,psu_loss_included,<missing>,true,R01 | 补充边界和证据元数据
+89,variant,energy_proxy,run.py,approved,<missing>,false,R01 | 补充边界和证据元数据
+89,variant,energy_proxy,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+89,variant,energy_proxy,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""single host"",""cpu_domain"":""proxy_A"",""known_components_include_psu"":null,""evidence"":""synthetic_only"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""合成同窗电量，B 含 CPU。多台只报组级。""}",R01 | 补充边界和证据元数据
+89,variant,energy_proxy,run.py,psu_loss_included,<missing>,true,R01 | 补充边界和证据元数据
+91,variant,capacity_equality,run.py,approved,<missing>,false,R01 | 补充边界和证据元数据
+91,variant,capacity_equality,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+91,variant,capacity_equality,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""per host budget and whole jobs"",""cpu_domain"":null,""known_components_include_psu"":null,""evidence"":""synthetic_only"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""合成预算或误差代数。预留在交流侧，未测量任何输入。""}",R01 | 补充边界和证据元数据
+91,variant,capacity_equality,run.py,psu_loss_included,<missing>,null,R01 | 补充边界和证据元数据
+91,variant,capacity_equality,run.py,values.display_R_W,<missing>,"""300.00""",R04 | 执行上限、精确余量及物理资格
+91,variant,capacity_equality,run.py,values.excess_W,<missing>,"[0.0,0.0,0.06]",R04 | 执行上限、精确余量及物理资格
+91,variant,capacity_equality,run.py,values.executable_R_W,<missing>,"""300.00""",R04 | 执行上限、精确余量及物理资格
+91,variant,capacity_equality,run.py,values.hosts_per_job,<missing>,1,R04 | 执行上限、精确余量及物理资格
+91,variant,capacity_equality,run.py,values.limit_R_exact,<missing>,"""300""",R04 | 执行上限、精确余量及物理资格
+91,variant,capacity_equality,run.py,values.limit_reason,<missing>,null,R04 | 执行上限、精确余量及物理资格
+91,variant,capacity_equality,run.py,values.physical_possible,<missing>,"[true,true,false]",R04 | 执行上限、精确余量及物理资格
+91,variant,capacity_equality,run.py,values.physical_trial,<missing>,"[true,true,true]",R04 | 执行上限、精确余量及物理资格
+91,variant,capacity_equality,run.py,values.room_exact,<missing>,"[""3/50"",""0"",""-3/50""]",R04 | 执行上限、精确余量及物理资格
+91,variant,capacity_equality,run.py,values.rounding,<missing>,"""display only: nearest cent; executable: exact rational floor to 0.01 W""",R04 | 执行上限、精确余量及物理资格
+91,variant,capacity_equality,run.py,values.step_W,<missing>,"""0.01""",R04 | 执行上限、精确余量及物理资格
+93,variant,whole_job,run.py,approved,<missing>,false,R01 | 补充边界和证据元数据
+93,variant,whole_job,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+93,variant,whole_job,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""per host budget and whole jobs"",""cpu_domain"":null,""known_components_include_psu"":null,""evidence"":""synthetic_only"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""合成预算或误差代数。预留在交流侧，未测量任何输入。""}",R01 | 补充边界和证据元数据
+93,variant,whole_job,run.py,psu_loss_included,<missing>,null,R01 | 补充边界和证据元数据
+93,variant,whole_job,run.py,values.display_R_W,<missing>,"""300.00""",R04 | 执行上限、精确余量及物理资格
+93,variant,whole_job,run.py,values.excess_W,<missing>,"[0.0,0.0,0.06]",R04 | 执行上限、精确余量及物理资格
+93,variant,whole_job,run.py,values.executable_R_W,<missing>,"""300.00""",R04 | 执行上限、精确余量及物理资格
+93,variant,whole_job,run.py,values.hosts_per_job,<missing>,2,R04 | 执行上限、精确余量及物理资格
+93,variant,whole_job,run.py,values.limit_R_exact,<missing>,"""300""",R04 | 执行上限、精确余量及物理资格
+93,variant,whole_job,run.py,values.limit_reason,<missing>,null,R04 | 执行上限、精确余量及物理资格
+93,variant,whole_job,run.py,values.physical_possible,<missing>,"[true,true,false]",R04 | 执行上限、精确余量及物理资格
+93,variant,whole_job,run.py,values.physical_trial,<missing>,"[true,true,true]",R04 | 执行上限、精确余量及物理资格
+93,variant,whole_job,run.py,values.room_exact,<missing>,"[""3/50"",""0"",""-3/50""]",R04 | 执行上限、精确余量及物理资格
+93,variant,whole_job,run.py,values.rounding,<missing>,"""display only: nearest cent; executable: exact rational floor to 0.01 W""",R04 | 执行上限、精确余量及物理资格
+93,variant,whole_job,run.py,values.step_W,<missing>,"""0.01""",R04 | 执行上限、精确余量及物理资格
+95,variant,partial_block,run.py,approved,<missing>,false,R01 | 补充边界和证据元数据
+95,variant,partial_block,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+97,variant,negative_critical,run.py,approved,<missing>,false,R01 | 补充边界和证据元数据
+97,variant,negative_critical,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+97,variant,negative_critical,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""per host budget and whole jobs"",""cpu_domain"":null,""known_components_include_psu"":null,""evidence"":""synthetic_only"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""合成预算或误差代数。预留在交流侧，未测量任何输入。""}",R01 | 补充边界和证据元数据
+97,variant,negative_critical,run.py,psu_loss_included,<missing>,null,R01 | 补充边界和证据元数据
+97,variant,negative_critical,run.py,values.display_R_W,<missing>,"""-100.00""",R04 | 执行上限、精确余量及物理资格
+97,variant,negative_critical,run.py,values.excess_W,<missing>,"[2399.94,2400.0,2400.06]",R04 | 执行上限、精确余量及物理资格
+97,variant,negative_critical,run.py,values.executable_R_W,<missing>,null,R04 | 执行上限、精确余量及物理资格
+97,variant,negative_critical,run.py,values.hosts_per_job,<missing>,1,R04 | 执行上限、精确余量及物理资格
+97,variant,negative_critical,run.py,values.limit_R_exact,<missing>,"""-100""",R04 | 执行上限、精确余量及物理资格
+97,variant,negative_critical,run.py,values.limit_reason,<missing>,"""已知分项与预留已超过预算，即使试值为零也不足""",R04 | 执行上限、精确余量及物理资格
+97,variant,negative_critical,run.py,values.physical_possible,<missing>,"[false,false,false]",R04 | 执行上限、精确余量及物理资格
+97,variant,negative_critical,run.py,values.physical_trial,<missing>,"[true,true,true]",R04 | 执行上限、精确余量及物理资格
+97,variant,negative_critical,run.py,values.room_exact,<missing>,"[""-119997/50"",""-2400"",""-120003/50""]",R04 | 执行上限、精确余量及物理资格
+97,variant,negative_critical,run.py,values.rounding,<missing>,"""display only: nearest cent; executable: exact rational floor to 0.01 W""",R04 | 执行上限、精确余量及物理资格
+97,variant,negative_critical,run.py,values.step_W,<missing>,"""0.01""",R04 | 执行上限、精确余量及物理资格
+99,variant,boolean_count,run.py,approved,<missing>,false,R01 | 补充边界和证据元数据
+99,variant,boolean_count,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+101,variant,budget_changed,run.py,approved,<missing>,false,R01 | 补充边界和证据元数据
+101,variant,budget_changed,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+101,variant,budget_changed,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""per host budget and whole jobs"",""cpu_domain"":null,""known_components_include_psu"":null,""evidence"":""synthetic_only"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""合成预算或误差代数。预留在交流侧，未测量任何输入。""}",R01 | 补充边界和证据元数据
+101,variant,budget_changed,run.py,psu_loss_included,<missing>,null,R01 | 补充边界和证据元数据
+103,variant,no_headroom,run.py,approved,<missing>,false,R01 | 补充边界和证据元数据
+103,variant,no_headroom,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+103,variant,no_headroom,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""per host budget and whole jobs"",""cpu_domain"":null,""known_components_include_psu"":null,""evidence"":""synthetic_only"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""合成预算或误差代数。预留在交流侧，未测量任何输入。""}",R01 | 补充边界和证据元数据
+103,variant,no_headroom,run.py,psu_loss_included,<missing>,null,R01 | 补充边界和证据元数据
+105,variant,opposite_signs,run.py,approved,<missing>,false,R01 | 补充边界和证据元数据
+105,variant,opposite_signs,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+105,variant,opposite_signs,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""per host budget and whole jobs"",""cpu_domain"":null,""known_components_include_psu"":null,""evidence"":""synthetic_only"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""合成预算或误差代数。预留在交流侧，未测量任何输入。""}",R01 | 补充边界和证据元数据
+105,variant,opposite_signs,run.py,psu_loss_included,<missing>,null,R01 | 补充边界和证据元数据
+107,variant,missing_time,run.py,approved,<missing>,false,R01 | 补充边界和证据元数据
+107,variant,missing_time,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+107,variant,missing_time,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""per host budget and whole jobs"",""cpu_domain"":null,""known_components_include_psu"":null,""evidence"":""synthetic_only"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""合成预算或误差代数。预留在交流侧，未测量任何输入。""}",R01 | 补充边界和证据元数据
+107,variant,missing_time,run.py,psu_loss_included,<missing>,null,R01 | 补充边界和证据元数据
+109,variant,legacy_injection,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+110,variant,legacy_row_watts,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+111,variant,duplicate_identical,run.py,history_warnings,<missing>,[],R05 | 单作业历史适用性，空数组代表无该项警示
+111,variant,duplicate_identical,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+111,variant,duplicate_identical,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""deployment"",""cpu_domain"":""RAPL_top0+2_proxy"",""known_components_include_psu"":false,""evidence"":""frozen_components"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""已知 G 和 CPU 代理按物理机及时段去重，不含服务器 PSU 损耗。无完整全路实测。"",""verified_inlet_nodes"":0,""verified_inlet_node_h"":0,""usage"":""无全路实证。历史 coverage 是上游分母换算，极小尾数不表示取得全路观测。""}",R01 | 补充边界和证据元数据
+111,variant,duplicate_identical,run.py,psu_loss_included,<missing>,false,R01 | 补充边界和证据元数据
+112,variant,overlap,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+113,variant,duplicate_slot,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+114,variant,unknown_slot,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+115,variant,not_exclusive,run.py,history_warnings,<missing>,[],R05 | 单作业历史适用性，空数组代表无该项警示
+115,variant,not_exclusive,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+115,variant,not_exclusive,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""deployment"",""cpu_domain"":""RAPL_top0+2_proxy"",""known_components_include_psu"":false,""evidence"":""unresolved"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""已知 G 和 CPU 代理按物理机及时段去重，不含服务器 PSU 损耗。无完整全路实测。"",""verified_inlet_nodes"":0,""verified_inlet_node_h"":0,""usage"":""无全路实证。历史 coverage 是上游分母换算，极小尾数不表示取得全路观测。""}",R01 | 补充边界和证据元数据
+115,variant,not_exclusive,run.py,psu_loss_included,<missing>,null,R01 | 补充边界和证据元数据
+116,variant,state_unknown,run.py,history_warnings,<missing>,[],R05 | 单作业历史适用性，空数组代表无该项警示
+116,variant,state_unknown,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+116,variant,state_unknown,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""deployment"",""cpu_domain"":""RAPL_top0+2_proxy"",""known_components_include_psu"":false,""evidence"":""unresolved"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""已知 G 和 CPU 代理按物理机及时段去重，不含服务器 PSU 损耗。无完整全路实测。"",""verified_inlet_nodes"":0,""verified_inlet_node_h"":0,""usage"":""无全路实证。历史 coverage 是上游分母换算，极小尾数不表示取得全路观测。""}",R01 | 补充边界和证据元数据
+116,variant,state_unknown,run.py,psu_loss_included,<missing>,null,R01 | 补充边界和证据元数据
+117,variant,group_metadata_conflict,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+118,variant,card_split,run.py,history_warnings,<missing>,[],R05 | 单作业历史适用性，空数组代表无该项警示
+118,variant,card_split,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+118,variant,card_split,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""deployment"",""cpu_domain"":""RAPL_top0+2_proxy"",""known_components_include_psu"":false,""evidence"":""unresolved"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""已知 G 和 CPU 代理按物理机及时段去重，不含服务器 PSU 损耗。无完整全路实测。"",""verified_inlet_nodes"":0,""verified_inlet_node_h"":0,""usage"":""无全路实证。历史 coverage 是上游分母换算，极小尾数不表示取得全路观测。""}",R01 | 补充边界和证据元数据
+118,variant,card_split,run.py,psu_loss_included,<missing>,null,R01 | 补充边界和证据元数据
+119,variant,missing_member,run.py,history_warnings,<missing>,"[{""code"":""NO_COMPLETED_RUN"",""business"":""LoRA"",""job_nodes"":2,""runs"":5,""completed"":0,""configuration"":""LoRA-02"",""job_id"":""same_job"",""affected"":""same_job"",""job_count"":1,""incomplete"":true,""matched_parts"":false,""origin"":""exp/results/jobs.csv + known_groups.csv, S01 deployment"",""message"":""same_job 所用 2 台 LoRA 档有 5 次历史作业，正常完成 0 次，全部取消。仅可回放已有分项，或按外部明确占用日程试算。不可据此预测正常完工时间、全程电量或阶段占比。缺机或时段缺报仍为空。""}]",R05 | 单作业历史适用性，空数组代表无该项警示
+119,variant,missing_member,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+119,variant,missing_member,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""deployment"",""cpu_domain"":""RAPL_top0+2_proxy"",""known_components_include_psu"":false,""evidence"":""unresolved"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""已知 G 和 CPU 代理按物理机及时段去重，不含服务器 PSU 损耗。无完整全路实测。"",""verified_inlet_nodes"":0,""verified_inlet_node_h"":0,""usage"":""无全路实证。历史 coverage 是上游分母换算，极小尾数不表示取得全路观测。""}",R01 | 补充边界和证据元数据
+119,variant,missing_member,run.py,psu_loss_included,<missing>,null,R01 | 补充边界和证据元数据
+120,variant,partial_overlap,run.py,history_warnings,<missing>,"[{""code"":""NO_COMPLETED_RUN"",""business"":""LoRA"",""job_nodes"":2,""runs"":5,""completed"":0,""configuration"":""LoRA-02"",""job_id"":""same_job"",""affected"":""same_job"",""job_count"":1,""incomplete"":true,""matched_parts"":true,""origin"":""exp/results/jobs.csv + known_groups.csv, S01 deployment"",""message"":""same_job 所用 2 台 LoRA 档有 5 次历史作业，正常完成 0 次，全部取消。仅可回放已有分项，或按外部明确占用日程试算。不可据此预测正常完工时间、全程电量或阶段占比。缺机或时段缺报仍为空。""}]",R05 | 单作业历史适用性，空数组代表无该项警示
+120,variant,partial_overlap,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+120,variant,partial_overlap,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""deployment"",""cpu_domain"":""RAPL_top0+2_proxy"",""known_components_include_psu"":false,""evidence"":""frozen_components"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""已知 G 和 CPU 代理按物理机及时段去重，不含服务器 PSU 损耗。无完整全路实测。"",""verified_inlet_nodes"":0,""verified_inlet_node_h"":0,""usage"":""无全路实证。历史 coverage 是上游分母换算，极小尾数不表示取得全路观测。""}",R01 | 补充边界和证据元数据
+120,variant,partial_overlap,run.py,psu_loss_included,<missing>,false,R01 | 补充边界和证据元数据
+121,variant,snapshot,run.py,history_warnings,<missing>,[],R05 | 单作业历史适用性，空数组代表无该项警示
+121,variant,snapshot,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+121,variant,snapshot,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""deployment"",""cpu_domain"":""RAPL_top0+2_proxy"",""known_components_include_psu"":false,""evidence"":""frozen_components"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""已知 G 和 CPU 代理按物理机及时段去重，不含服务器 PSU 损耗。无完整全路实测。"",""verified_inlet_nodes"":0,""verified_inlet_node_h"":null,""usage"":""无全路实证。历史 coverage 是上游分母换算，极小尾数不表示取得全路观测。""}",R01 | 补充边界和证据元数据
+121,variant,snapshot,run.py,psu_loss_included,<missing>,false,R01 | 补充边界和证据元数据
+125,variant,unknown_type,run.py,history_warnings,<missing>,[],R05 | 单作业历史适用性，空数组代表无该项警示
+125,variant,unknown_type,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+125,variant,unknown_type,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""deployment"",""cpu_domain"":null,""known_components_include_psu"":false,""evidence"":""unresolved"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""已知 G 和 CPU 代理按物理机及时段去重，不含服务器 PSU 损耗。无完整全路实测。"",""verified_inlet_nodes"":0,""verified_inlet_node_h"":null,""usage"":""无全路实证。历史 coverage 是上游分母换算，极小尾数不表示取得全路观测。""}",R01 | 补充边界和证据元数据
+125,variant,unknown_type,run.py,psu_loss_included,<missing>,null,R01 | 补充边界和证据元数据
+127,variant,missing_occupancy,run.py,history_warnings,<missing>,[],R05 | 单作业历史适用性，空数组代表无该项警示
+127,variant,missing_occupancy,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+127,variant,missing_occupancy,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""deployment"",""cpu_domain"":null,""known_components_include_psu"":false,""evidence"":""unresolved"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""已知 G 和 CPU 代理按物理机及时段去重，不含服务器 PSU 损耗。无完整全路实测。"",""verified_inlet_nodes"":0,""verified_inlet_node_h"":null,""usage"":""无全路实证。历史 coverage 是上游分母换算，极小尾数不表示取得全路观测。""}",R01 | 补充边界和证据元数据
+127,variant,missing_occupancy,run.py,psu_loss_included,<missing>,null,R01 | 补充边界和证据元数据
+128,variant,incomplete_size,run.py,history_warnings,<missing>,[],R05 | 单作业历史适用性，空数组代表无该项警示
+128,variant,incomplete_size,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+128,variant,incomplete_size,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""deployment"",""cpu_domain"":null,""known_components_include_psu"":false,""evidence"":""unresolved"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""已知 G 和 CPU 代理按物理机及时段去重，不含服务器 PSU 损耗。无完整全路实测。"",""verified_inlet_nodes"":0,""verified_inlet_node_h"":null,""usage"":""无全路实证。历史 coverage 是上游分母换算，极小尾数不表示取得全路观测。""}",R01 | 补充边界和证据元数据
+128,variant,incomplete_size,run.py,psu_loss_included,<missing>,null,R01 | 补充边界和证据元数据
+129,variant,no_duration_from_work,run.py,history_warnings,<missing>,[],R05 | 单作业历史适用性，空数组代表无该项警示
+129,variant,no_duration_from_work,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+129,variant,no_duration_from_work,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""deployment"",""cpu_domain"":""RAPL_top0+2_proxy"",""known_components_include_psu"":false,""evidence"":""frozen_components"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""已知 G 和 CPU 代理按物理机及时段去重，不含服务器 PSU 损耗。无完整全路实测。"",""verified_inlet_nodes"":0,""verified_inlet_node_h"":null,""usage"":""无全路实证。历史 coverage 是上游分母换算，极小尾数不表示取得全路观测。""}",R01 | 补充边界和证据元数据
+129,variant,no_duration_from_work,run.py,psu_loss_included,<missing>,false,R01 | 补充边界和证据元数据
+138,variant,heterogeneous,run.py,history_warnings,<missing>,[],R05 | 单作业历史适用性，空数组代表无该项警示
+138,variant,heterogeneous,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+138,variant,heterogeneous,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""deployment"",""cpu_domain"":""per member"",""known_components_include_psu"":null,""evidence"":""scenario"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""组合假设的 R 与已知项同域，R 含损耗。仅判同期情景。""}",R01 | 补充边界和证据元数据
+138,variant,heterogeneous,run.py,psu_loss_included,<missing>,true,R01 | 补充边界和证据元数据
+146,variant,out_of_curve,run.py,conversion.covered_AC_W,<missing>,716.1042197064081,R02 | 保留有曲线的可核小计
+146,variant,out_of_curve,run.py,history_warnings,<missing>,[],R05 | 单作业历史适用性，空数组代表无该项警示
+146,variant,out_of_curve,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+146,variant,out_of_curve,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""deployment"",""cpu_domain"":""package"",""known_components_include_psu"":null,""evidence"":""scenario"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""每台设备清单为直流。转换成功后的整批情景值才含一次电源损耗。"",""voltage_check"":""未确认，限用户声明的合成算术，不能用于实际设备选型""}",R01 | 补充边界和证据元数据
+146,variant,out_of_curve,run.py,psu_loss_included,<missing>,null,R01 | 补充边界和证据元数据
+147,variant,component_missing,run.py,history_warnings,<missing>,[],R05 | 单作业历史适用性，空数组代表无该项警示
+147,variant,component_missing,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+147,variant,component_missing,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""deployment"",""cpu_domain"":""package"",""known_components_include_psu"":null,""evidence"":""scenario"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""每台设备清单为直流。转换成功后的整批情景值才含一次电源损耗。"",""voltage_check"":""未确认，限用户声明的合成算术，不能用于实际设备选型""}",R01 | 补充边界和证据元数据
+147,variant,component_missing,run.py,psu_loss_included,<missing>,null,R01 | 补充边界和证据元数据
+149,variant,insufficient_inventory,run.py,history_warnings,<missing>,[],R05 | 单作业历史适用性，空数组代表无该项警示
+149,variant,insufficient_inventory,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据
+149,variant,insufficient_inventory,run.py,measurement,<missing>,"{""target"":""AC active input, all server inlets"",""unit_scope"":""deployment"",""cpu_domain"":""package"",""known_components_include_psu"":null,""evidence"":""scenario"",""excluded"":""UPS、机外配电、共享网络及外供冷却"",""note"":""每台设备清单为直流。转换成功后的整批情景值才含一次电源损耗。"",""voltage_check"":""未确认，限用户声明的合成算术，不能用于实际设备选型""}",R01 | 补充边界和证据元数据
+149,variant,insufficient_inventory,run.py,psu_loss_included,<missing>,null,R01 | 补充边界和证据元数据
+151,variant,meter_all_inlets,run.py,reasons[0],"""all_inlets unconfirmed""","""missing fields: ['node_boundary', 'quantity']""",R01 | 缺交流测点或有功量型，收回旧差额或明确拒绝原因
+152,variant,meter_all_cards,run.py,reasons[0],"""all_cards unconfirmed""","""missing fields: ['node_boundary', 'quantity']""",R01 | 缺交流测点或有功量型，收回旧差额或明确拒绝原因
+153,variant,meter_time_aligned,run.py,reasons[0],"""time_aligned unconfirmed""","""missing fields: ['node_boundary', 'quantity']""",R01 | 缺交流测点或有功量型，收回旧差额或明确拒绝原因
+154,variant,meter_exclusive,run.py,reasons[0],"""exclusive unconfirmed""","""missing fields: ['node_boundary', 'quantity']""",R01 | 缺交流测点或有功量型，收回旧差额或明确拒绝原因
+155,variant,meter_meter_reset_absent,run.py,reasons[0],"""meter_reset_absent unconfirmed""","""missing fields: ['node_boundary', 'quantity']""",R01 | 缺交流测点或有功量型，收回旧差额或明确拒绝原因
+156,variant,meter_physical_meter,run.py,reasons[0],"""physical_meter unconfirmed""","""missing fields: ['node_boundary', 'quantity']""",R01 | 缺交流测点或有功量型，收回旧差额或明确拒绝原因
+157,variant,meter_same_state,run.py,reasons[0],"""same_state unconfirmed""","""missing fields: ['node_boundary', 'quantity']""",R01 | 缺交流测点或有功量型，收回旧差额或明确拒绝原因
+158,variant,duplicate_asset,run.py,reasons[0],"""ambiguous physical inventory""","""missing fields: ['node_boundary', 'quantity']""",R01 | 缺交流测点或有功量型，收回旧差额或明确拒绝原因
+159,variant,declared_domain_conflict,run.py,reasons[0],"""counter scope conflict""","""missing fields: ['node_boundary', 'quantity']""",R01 | 缺交流测点或有功量型，收回旧差额或明确拒绝原因
+160,variant,covered_single,run.py,independently_verified,false,<missing>,R01 | 缺交流测点或有功量型，收回旧差额或明确拒绝原因
+160,variant,covered_single,run.py,missing,[],<missing>,R01 | 缺交流测点或有功量型，收回旧差额或明确拒绝原因
+160,variant,covered_single,run.py,negative,false,<missing>,R01 | 缺交流测点或有功量型，收回旧差额或明确拒绝原因
+160,variant,covered_single,run.py,reasons,<missing>,"[""missing fields: ['node_boundary', 'quantity']""]",R01 | 缺交流测点或有功量型，收回旧差额或明确拒绝原因
+160,variant,covered_single,run.py,scope,"""declared_interval_only""",<missing>,R01 | 缺交流测点或有功量型，收回旧差额或明确拒绝原因
+160,variant,covered_single,run.py,source,"""synthetic M""",<missing>,R01 | 缺交流测点或有功量型，收回旧差额或明确拒绝原因
+160,variant,covered_single,run.py,status,"""ok""","""reject""",R01 | 缺交流测点或有功量型，收回旧差额或明确拒绝原因
+160,variant,covered_single,run.py,units,"""W; single interval""",<missing>,R01 | 缺交流测点或有功量型，收回旧差额或明确拒绝原因
+160,variant,covered_single,run.py,values,"{""mean_B_W"":560.0,""mean_R_proxy_W"":320.0,""host_R_proxy_W"":320.0}",<missing>,R01 | 缺交流测点或有功量型，收回旧差额或明确拒绝原因
+161,variant,covered_group,run.py,independently_verified,false,<missing>,R01 | 缺交流测点或有功量型，收回旧差额或明确拒绝原因
+161,variant,covered_group,run.py,missing,[],<missing>,R01 | 缺交流测点或有功量型，收回旧差额或明确拒绝原因
+161,variant,covered_group,run.py,negative,false,<missing>,R01 | 缺交流测点或有功量型，收回旧差额或明确拒绝原因
+161,variant,covered_group,run.py,reasons,<missing>,"[""missing fields: ['node_boundary', 'quantity']""]",R01 | 缺交流测点或有功量型，收回旧差额或明确拒绝原因
+161,variant,covered_group,run.py,scope,"""declared_interval_only""",<missing>,R01 | 缺交流测点或有功量型，收回旧差额或明确拒绝原因
+161,variant,covered_group,run.py,source,"""synthetic M""",<missing>,R01 | 缺交流测点或有功量型，收回旧差额或明确拒绝原因
+161,variant,covered_group,run.py,status,"""ok""","""reject""",R01 | 缺交流测点或有功量型，收回旧差额或明确拒绝原因
+161,variant,covered_group,run.py,units,"""W; aggregate only""",<missing>,R01 | 缺交流测点或有功量型，收回旧差额或明确拒绝原因
+161,variant,covered_group,run.py,values,"{""mean_B_W"":1120.0,""mean_R_proxy_W"":640.0,""host_R_proxy_W"":null}",<missing>,R01 | 缺交流测点或有功量型，收回旧差额或明确拒绝原因
+162,variant,verified_NG_only,run.py,independently_verified,false,<missing>,R01 | 缺交流测点或有功量型，收回旧差额或明确拒绝原因
+162,variant,verified_NG_only,run.py,missing,"[""C""]",<missing>,R01 | 缺交流测点或有功量型，收回旧差额或明确拒绝原因
+162,variant,verified_NG_only,run.py,negative,false,<missing>,R01 | 缺交流测点或有功量型，收回旧差额或明确拒绝原因
+162,variant,verified_NG_only,run.py,reasons,<missing>,"[""missing fields: ['node_boundary', 'quantity']""]",R01 | 缺交流测点或有功量型，收回旧差额或明确拒绝原因
+162,variant,verified_NG_only,run.py,scope,"""declared_interval_only""",<missing>,R01 | 缺交流测点或有功量型，收回旧差额或明确拒绝原因
+162,variant,verified_NG_only,run.py,source,"""synthetic M""",<missing>,R01 | 缺交流测点或有功量型，收回旧差额或明确拒绝原因
+162,variant,verified_NG_only,run.py,status,"""partial""","""reject""",R01 | 缺交流测点或有功量型，收回旧差额或明确拒绝原因
+162,variant,verified_NG_only,run.py,units,"""W; single interval""",<missing>,R01 | 缺交流测点或有功量型，收回旧差额或明确拒绝原因
+162,variant,verified_NG_only,run.py,values,"{""mean_B_W"":560.0,""mean_R_W"":null,""host_R_W"":null}",<missing>,R01 | 缺交流测点或有功量型，收回旧差额或明确拒绝原因
+163,variant,unsupported_op,run.py,approved,<missing>,false,R01 | 补充边界和证据元数据
+163,variant,unsupported_op,run.py,independently_verified,<missing>,false,R01 | 补充边界和证据元数据

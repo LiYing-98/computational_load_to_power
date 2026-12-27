@@ -1,0 +1,55 @@
+{
+  "utc": "2026-12-27T14:13:31.465944+00:00",
+  "program": {
+    "accounting.py": "b8850e0b7ac413ecdc9ad227a9e79dcf32207f2116b242c037980574bd7fd216",
+    "conversion.py": "991da3962b2e8a0476f6a8d66c7c4f9917b89fc74cadc5ec91089f5bbde2e185",
+    "frozen.py": "08aa4ccca2e1da19705d29c83c121475928176d2c858eb5dba8eb0ce20f9ed9d",
+    "history.py": "efecf1d7dcef09c8f6a930675d00bc4aa334beebf5aa6d38e82649eb5fcca202",
+    "pins.py": "7dab8b0887ab7b27365dbecf226317fdc687d7922873f5afdf4b27228294e60b",
+    "planning.py": "fb1979e1ee4c042795358102edb849c304f99c22b9cb1a289fa92d5f3ec62b6c",
+    "qa_adapter.py": "ad76711885d4eb52ddabaff283b011f20b89cedda33d91b66cece9a61ec100af",
+    "run.py": "3bb38274af877b4b9a93dc10b997dd1d385387e2697059e9d166628a7c5b4c4f",
+    "supply.py": "1f78fd9afd05278c24ea8f1d9ffe1e2c9c5dc7faf93b29f11bdbfae4eb373c72"
+  },
+  "commands": [
+    {
+      "arguments": [
+        "$KIT\\qa\\check.py",
+        "--run",
+        "$STAGE\\prototype\\qa_adapter.py",
+        "--save",
+        "$RECEIPT\\answers.json"
+      ],
+      "exit": 0,
+      "stdout": "{\"status\": \"PASS\", \"passed\": 15, \"total\": 15, \"failed\": [], \"unexpected\": []}\r\n",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "$KIT\\tools\\gate.py",
+        "$EXP",
+        "$FIXED",
+        "$STAGE\\prototype\\run.py",
+        "$RECEIPT\\gate.json"
+      ],
+      "exit": 0,
+      "stdout": "{\"tool\": \"revision_gate_1\", \"entry_sha256\": \"3bb38274af877b4b9a93dc10b997dd1d385387e2697059e9d166628a7c5b4c4f\", \"status\": \"PASS\", \"checks\": 107, \"passed\": 107, \"calls\": 124}\r\nR01 {'ok': 13}\r\nR02 {'ok': 6}\r\nR04 {'ok': 77}\r\nR05 {'ok': 10}\r\nR06 {'ok': 1}\r\n",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "$KIT\\qa\\check.py",
+        "--answers",
+        "$RECEIPT\\answers.json"
+      ],
+      "exit": 0,
+      "stdout": "{\"status\": \"PASS\", \"passed\": 15, \"total\": 15, \"failed\": [], \"unexpected\": []}\r\n",
+      "stderr": ""
+    }
+  ],
+  "artifacts": {
+    "answers.json": "2965b90ef70d89600c02ed569a62a900ac31013f48bfd85e53d58939d4cd916f",
+    "gate.json": "394e2e679817162d7863c2aee15897c1122056d3727904da2c95ee45ab5cc394",
+    "qa_raw.jsonl": "bbb58d4ae92d27dfea983df4216df77e320c0da57f0b376db3813996fd5082ab"
+  }
+}

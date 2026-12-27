@@ -1,0 +1,354 @@
+[
+  {
+    "step": "kit",
+    "command": [
+      "$PYTHON",
+      "-B",
+      "$KIT\\tools\\check.py",
+      "--exp",
+      "$WORK\\exp"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "stdout": "KIT_OK 24 files, 6 tasks, 29 references, 107 CLI checks plus 15 original QA.\r\nEXP1_PINNED_FILES_OK 260 Run the original verifier separately to check unexpected files.\r\n",
+    "stderr": ""
+  },
+  {
+    "step": "old_delivery",
+    "command": [
+      "$PYTHON",
+      "-B",
+      "$WORK\\exp\\src\\verify_delivery.py"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "stdout": "{\"result\": \"PASS\", \"research_status\": \"completed_with_blockers\", \"jobs\": 46, \"job_q\": 334, \"hours\": 62, \"independent_joint_labels\": 0, \"original_plans\": 12, \"plans\": 35, \"official\": 15, \"extra_calls\": 131, \"independent\": 9, \"portable_plans\": 35, \"print_pages\": 20, \"local_links\": 282, \"column_checks\": 1025, \"source_ids\": 66, \"figures\": 15, \"replay\": \"check_04\", \"exact\": 167, \"adapter_path_only\": 1, \"protected\": 918, \"handoff\": \"PASS\", \"verified_files\": 259, \"manifest_sha256\": \"caa09730d89775fe7b702d5a6dc6289f8bafa8c9d1aab4d756ce27ea43e1d518\"}\r\n",
+    "stderr": ""
+  },
+  {
+    "step": "historical",
+    "command": [
+      "$PYTHON",
+      "-B",
+      "$KIT\\tools\\baseline.py",
+      "$WORK\\fixed",
+      "--replay"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "stdout": "{\r\n  \"commit\": \"3594842b6bf56b4bacf3132141eb6897805cb55c\",\r\n  \"counts\": {\r\n    \"EXACT\": 72\r\n  },\r\n  \"files\": [\r\n    {\r\n      \"path\": \"Node/step3/analysis_reference.csv\",\r\n      \"role\": \"reference\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"8cc596fbf100ea2335ef316cab7cb35210648a32506b7e47f1054adc527de9d1\"\r\n    },\r\n    {\r\n      \"path\": \"Node/step3/parameters/host_control.csv\",\r\n      \"role\": \"reference\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"15d037641b4050ede22d198e178896fac6be44325e36d22788c7c13035fe428c\"\r\n    },\r\n    {\r\n      \"path\": \"Node/step3/parameters/non_gpu.csv\",\r\n      \"role\": \"reference\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"61536bb43df4f957139f2f289c2a0212e57762da7c33a957607fcfcf7e7f4f3d\"\r\n    },\r\n    {\r\n      \"path\": \"Node/step3/reports/host_analysis.md\",\r\n      \"role\": \"reference\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"a21c64275a29405e02446ba64a68be976b44e459a4af783e55659c4cc7fd1f7b\"\r\n    },\r\n    {\r\n      \"path\": \"Node/step3/reports/revision.md\",\r\n      \"role\": \"reference\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"717e1b6d4f914a4ef053c598264dcf6a7b1d158567ee46614cc06bd2b966c6ea\"\r\n    },\r\n    {\r\n      \"path\": \"Node/step3/validation/host_transfer_stress.csv\",\r\n      \"role\": \"reference\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"4a9275bb1e0c65f325bab83ee9eff5ce141d0a2b00f15e25f87bc1de3ea33742\"\r\n    },\r\n    {\r\n      \"path\": \"Node/step5/cooling/report.md\",\r\n      \"role\": \"reference\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"09c8b9f7f45d7442551689fa2ea2befbc5398f7f2e82fedeaff36fda4a6a41c8\"\r\n    },\r\n    {\r\n      \"path\": \"Node/step5/evidence/bw_windows.csv\",\r\n      \"role\": \"reference\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"c219726ca62091510ba89cfc758ffc2ebcbfc85aa750efb5cf2d71c7c3bc0c48\"\r\n    },\r\n    {\r\n      \"path\": \"Node/step5/revision/patch52/report.md\",\r\n      \"role\": \"reference\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"4c39d39c9c12424cf7a76688e3c5fe90834c276b4df303dcd3647ca9deee2ec5\"\r\n    },\r\n    {\r\n      \"path\": \"Node/step5/revision/report.md\",\r\n      \"role\": \"reference\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"3b9b8db9586a8ab23a6e05c14134147e0dd669241a37f4e0225cafd433bf9c34\"\r\n    },\r\n    {\r\n      \"path\": \"Node/step6/revision_6_1/report.md\",\r\n      \"role\": \"reference\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"c6a1d482fb78aec756c68e03f3aa896c53569c9349bc7be0bb781a50b4804c8c\"\r\n    },\r\n    {\r\n      \"path\": \"Node/step6/revision_6_2/report.md\",\r\n      \"role\": \"reference\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"ba6ab92c26b7ceea7d3cd2be20c7033870af233bfdd6bc4aa71b99f289f5644c\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step4/revision/registry/parameters.csv\",\r\n      \"role\": \"replay\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"a5fdedf0753bd77d68b1f62e68d875126e1c3bbde15b9e23ad2339d408ee8110\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step4/revision_2/reports/main.md\",\r\n      \"role\": \"history\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"0c1e8219b218e90e0040cddc23b94427f002fe3830ef4d0bb1ecee3cf17d4cea\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step5/audit/groups.csv\",\r\n      \"role\": \"groups\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"f127cff75dfa24a66ce81104f99f5f5aa6a59dd83c3eb974a7d7deb4dd02b040\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step5/revision/registry/applicability.csv\",\r\n      \"role\": \"replay\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"3f2a223526c0c0b0733edd9356a922a61a1af1781021d94a89e27e3ba2fa5814\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step5/revision/reports/main.md\",\r\n      \"role\": \"groups\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"c633c5dbd4242dce57e955fca03b54de1c3056ac29118df295496320f1f03527\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step5/revision/reports/platform.md\",\r\n      \"role\": \"groups\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"ee7f0e117dc05d07ef897a323471f37518c3333363c01e1629ca45c40e92cae1\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step6/audit/exposure_keys.csv\",\r\n      \"role\": \"history\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"c29c939ce024b1e095aa486ef4941c1f97b57bc1aa988b7a4c6b3b2c38f2035c\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step6/audit/kestrel.csv\",\r\n      \"role\": \"history\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"b79977e700b0523578ed2bbf0d5057922871140682664b6ce7b2495730bfa68b\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step6/audit/paper_columns.csv\",\r\n      \"role\": \"history\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"34cd2b007994e115a44d54f5fa2a6ddc77d1752870552b84f4d4d7a2d890b7c2\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step6/audit/paper_sources.json\",\r\n      \"role\": \"history\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"d7e675d9e21422306d3fe7ffd9f00a8f62820b19c29ba51bb870e7f3bccc5c16\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step6/audit/sources/files.csv\",\r\n      \"role\": \"history\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"cffaf078bc4164d1e3a390eabee1858ebb8be625c1314b80b01002278886ac1a\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step6/reports/main.md\",\r\n      \"role\": \"history\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"efa6dac217a91b3897a8aacf07d47ad3df36162afb3cd1ffb6982294d402f47d\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step6/reports/sources.md\",\r\n      \"role\": \"history\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"6ea049c5f984a8d53cf40544eefe33d4b3a892d8e8e2b3cc5dadcba79842150f\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step6/revision/audit/NOTICE.md\",\r\n      \"role\": \"history\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"d1ef43c0cba27ef70eaee4c6b7fdeb50db01e3a00fc6cb15d854916af110085e\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step6/revision/audit/acceptance.csv\",\r\n      \"role\": \"history\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"db1fb1ee4d6fa9ece26fe7af156ca06bc3dc14ef117d50b6ac6fa8b3ed5d54bd\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step6/revision/plans/frozen.json\",\r\n      \"role\": \"replay\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"27d4fc78f7d8abd596346258504efd75c6285c0a616114c7dda82778576c804c\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step6/revision/plans/measurement_checks.csv\",\r\n      \"role\": \"groups\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"c411cde6293134d5da77d86bd2586457091fac1e00956999eba810f3780c0ff2\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step6/revision/plans/measurement_design.csv\",\r\n      \"role\": \"groups\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"6d9314fae476e40a75776932b663efab6196ac69db5a20750adbcbf48f66bc39\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step6/revision/plans/minimal.json\",\r\n      \"role\": \"replay\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"6baa745116865c7be4b277113da93f901bec01f8bcb817b347d3b43ad62e048d\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step6/revision/plans/requests/LoRA.json\",\r\n      \"role\": \"replay\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"71ed0714ff7b7f3a48bdb1631e75b64f7774bf120700e638775859e85efda692\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step6/revision/plans/requests/LoRA_one_named.json\",\r\n      \"role\": \"replay\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"4ec49815d802e4abe1e2c1eeab458f8b2a7d62053b17f99a97856e5ed4064a99\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step6/revision/plans/requests/LoRA_staggered.json\",\r\n      \"role\": \"replay\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"75caeb72ce1f274345944badb5077062f2e0a221c39851d2296e4f270dbe768c\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step6/revision/plans/requests/SD.json\",\r\n      \"role\": \"replay\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"12956cb866842e69ddd6652814449e41a38ec81c03c25b946cd39ca2a07c7377\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step6/revision/plans/requests/four_dense.json\",\r\n      \"role\": \"replay\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"a66cad39dd22fdfda4a12b71a5416cd40cf771b62b0a0c08f58084a47a9dc290\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step6/revision/plans/requests/four_spread.json\",\r\n      \"role\": \"replay\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"fde071be7ee292392f8c17fd46bcda46b4f7dbb87dea01f2cca1fc87a9bd7302\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step6/revision/plans/requests/midnight_900.json\",\r\n      \"role\": \"replay\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"0efed7bc17de4f1a92c4c867ca2b2ae52f61d90a9662a8617011e25ec0277a14\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step6/revision/plans/requests/midnight_real.json\",\r\n      \"role\": \"replay\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"609997a1796f398814621ef032bdd1aa3a451782df31163d8d436bdec872d2e2\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step6/revision/plans/requests/mixed_real.json\",\r\n      \"role\": \"replay\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"bfc4fc8db5997c4d30369a59d3761d76e05a2d73a4fef24c3bd382667b8f7378\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step6/revision/plans/requests/mixed_unknown.json\",\r\n      \"role\": \"replay\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"d340d0e6e62433c3d9c822d20c8eb06257056e50d79fde08c596b727aaadaab5\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step6/revision/plans/requests/type_count.json\",\r\n      \"role\": \"replay\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"f4d5fec2b96192f76ac4c65cfb1ae51e8e6b9770906bb1ae9d696fb66e9bf690\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step6/revision/plans/requests/type_count_timed.json\",\r\n      \"role\": \"replay\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"b83c27f5f072b80b2e618163d9fe484add06b8fd4193719e65da8ed48dcc2072\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step6/revision/plans/summary.csv\",\r\n      \"role\": \"history\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"ada5f9ecf2dc3646949bc4bc76139bb54ed9ed2e29c9686901328aff8c9a19ba\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step6/revision/plans/synthetic.json\",\r\n      \"role\": \"replay\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"c743336823b03e95e039d0696ebc807c36394895e95c79561ff01b3316c89e3e\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step6/revision/prototype/scenario.py\",\r\n      \"role\": \"replay\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"8ad87f0812fb80888ca37615bca192cc4e1a7f36790ba1931ea6954dd4c4d580\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step6/revision/prototype/src/base.py\",\r\n      \"role\": \"replay\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"39810236a17b2a82a66ca6bef07747ece1cf783aba70622166eeac821fc8df79\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step6/revision/prototype/src/meter.py\",\r\n      \"role\": \"replay\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"043cf3aa04b8c7936c7c2e40f436231b0a48331fee42042b68688fe712d2b063\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step6/revision/prototype/src/planner.py\",\r\n      \"role\": \"replay\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"0fe84614bf90580d43d0fe4ec8488dc1447e4256063fccbbc25ad56158b81c45\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step6/revision/reports/approximation.md\",\r\n      \"role\": \"history\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"521d19d8dafab2e27727db1202f6e644402f8218c814c7b702b55e0bf0c224ce\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step6/revision/reports/eagle.md\",\r\n      \"role\": \"history\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"40e47f2b79c5c8d9d3d9d963d2ca1aaa22fcd519bf0ce90f37b1f407fabac14d\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step6/revision/reports/hours.md\",\r\n      \"role\": \"history\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"36f9b67befa105a6d2b1728622e0c44f992bba21113bb8487b92d8fb8d2d6380\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step6/revision/reports/interfaces.md\",\r\n      \"role\": \"history\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"5271481455d123e2229efd3c89b1b8514e947020dc57a817c340b31ef0d26a91\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step6/revision/reports/main.md\",\r\n      \"role\": \"history\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"51d8cc73643fb9aca87867f1037490d66f026a4b6bf621540775c746e306f05a\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step6/revision/reports/measurement.md\",\r\n      \"role\": \"groups\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"b8b03142c04d481c22259425d696c43e29e6ac1b1f200995bb4fe491da9f13ae\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step6/revision/reports/timechain.md\",\r\n      \"role\": \"history\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"8902f7be8978d9ac9b1f0028706ff2f9de64e127cae380213e71fa2dba3bc2c1\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step6/revision/reports/transfer.md\",\r\n      \"role\": \"history\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"0ce785d53bd1c4e2243f458b1d14a372dc87d13915b5ce42ee04b3d7582dd963\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step6/revision/results/candidates.csv\",\r\n      \"role\": \"history\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"fc955cbd5a2c4de767466efa0390faeefba1d5a1efb2d6fe91ddf98d748c98d7\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step6/revision/results/eagle/donors.csv\",\r\n      \"role\": \"history\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"ce0542bb741e8de5c07fdb2f228efb201f9d6e2a5a875874ba8c8dfb6bff6c25\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step6/revision/results/eagle/paired900.csv\",\r\n      \"role\": \"history\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"6c7b354d4e57dfd1045574313881e0c323ba97b8d706f3f0d0a0550d7778cdb9\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step6/revision/results/eagle/same_runs.csv\",\r\n      \"role\": \"history\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"097630c96dd1be269a5eded8bfc185e83fffbac25e7a99d5871944de65b19a2c\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step6/revision/results/measurement/coverage.json\",\r\n      \"role\": \"groups\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"46bab1206088f5afa5825e7f09720b4dc0f9eedececd525e0ab1f0c8fcc6b571\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step6/revision/results/measurement/runs.csv\",\r\n      \"role\": \"groups\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"4fa15d9b27b57aa267db091afac3055f04e55ba72a760542044288456c359fa7\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step6/revision/results/measurement/windows.csv\",\r\n      \"role\": \"groups\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"35be6fca5c3fd12e0ea535f76011e539b8a4762bccb26c58d60d1890644a8741\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step6/revision/results/papers/bounds.csv\",\r\n      \"role\": \"history\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"b8db563b0fa3e169195aeb7a454c0763542591b5b79aac4d82cc49e738faead3\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step6/revision/results/papers/levels.csv\",\r\n      \"role\": \"history\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"ebd31103ceaba8f75bf565e01fcf74d40681292251757665f965e9b747ad04ee\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step6/revision/results/transfer.csv\",\r\n      \"role\": \"history\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"75c3c85a49c4d818a1eb4a04098035467609ae659a841cdd20cfd0ff43b39668\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step6/revision/results/transfer/hardware.json\",\r\n      \"role\": \"history\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"f59860c285a6e5ece08eda99ef864daa67ff4b89dda2b641b98e5e11b693de8d\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step6/revision/results/transfer/similar_cpu.csv\",\r\n      \"role\": \"history\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"07f348b48451102dd7a43716476a1f2598a5d0456e62e9f0e4b04dcd75c241d4\"\r\n    },\r\n    {\r\n      \"path\": \"Training/step6/revision/sources.csv\",\r\n      \"role\": \"history\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"463f584ec9f4441fa996182de702f1bf6bc92338ec976793f2b2f350dc0d8e72\"\r\n    },\r\n    {\r\n      \"path\": \"cluster/step1/evidence.md\",\r\n      \"role\": \"reference\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"b7c50d585c7170c52eaa8e09fb607f3ccb4aaead830b885926f964e4a0ef7eaa\"\r\n    },\r\n    {\r\n      \"path\": \"cluster/step1/results/non_gpu_loo.csv\",\r\n      \"role\": \"reference\",\r\n      \"status\": \"EXACT\",\r\n      \"sha256\": \"c420b757f4053d1224d976918014da697ef6e00494704ba214041bf3c90d0d3a\"\r\n    }\r\n  ],\r\n  \"replay_files_exact\": true,\r\n  \"replay_requested\": true,\r\n  \"plans\": [\r\n    {\r\n      \"name\": \"type_count\",\r\n      \"status\": \"PASS\",\r\n      \"exit\": 0\r\n    },\r\n    {\r\n      \"name\": \"type_count_timed\",\r\n      \"status\": \"PASS\",\r\n      \"exit\": 0\r\n    },\r\n    {\r\n      \"name\": \"SD\",\r\n      \"status\": \"PASS\",\r\n      \"exit\": 0\r\n    },\r\n    {\r\n      \"name\": \"LoRA\",\r\n      \"status\": \"PASS\",\r\n      \"exit\": 0\r\n    },\r\n    {\r\n      \"name\": \"LoRA_one_named\",\r\n      \"status\": \"PASS\",\r\n      \"exit\": 0\r\n    },\r\n    {\r\n      \"name\": \"LoRA_staggered\",\r\n      \"status\": \"PASS\",\r\n      \"exit\": 0\r\n    },\r\n    {\r\n      \"name\": \"four_dense\",\r\n      \"status\": \"PASS\",\r\n      \"exit\": 0\r\n    },\r\n    {\r\n      \"name\": \"four_spread\",\r\n      \"status\": \"PASS\",\r\n      \"exit\": 0\r\n    },\r\n    {\r\n      \"name\": \"mixed_real\",\r\n      \"status\": \"PASS\",\r\n      \"exit\": 0\r\n    },\r\n    {\r\n      \"name\": \"midnight_real\",\r\n      \"status\": \"PASS\",\r\n      \"exit\": 0\r\n    },\r\n    {\r\n      \"name\": \"mixed_unknown\",\r\n      \"status\": \"PASS\",\r\n      \"exit\": 0\r\n    },\r\n    {\r\n      \"name\": \"midnight_900\",\r\n      \"status\": \"PASS\",\r\n      \"exit\": 0\r\n    }\r\n  ],\r\n  \"status\": \"PASS\"\r\n}\r\n",
+    "stderr": ""
+  },
+  {
+    "step": "selftest",
+    "command": [
+      "$PYTHON",
+      "-B",
+      "$KIT\\qa\\check.py",
+      "--self-test"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "stdout": "{\"status\": \"PASS\", \"scope\": \"checker_only\", \"positive\": 1, \"negative\": 9}\r\n",
+    "stderr": ""
+  },
+  {
+    "step": "qa_before",
+    "command": [
+      "$PYTHON",
+      "-B",
+      "$KIT\\qa\\check.py",
+      "--run",
+      "$WORK\\exp\\prototype\\qa_adapter.py",
+      "--save",
+      "$WORK\\run\\tests\\old_15.json"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "stdout": "{\"status\": \"PASS\", \"passed\": 15, \"total\": 15, \"failed\": [], \"unexpected\": []}\r\n",
+    "stderr": ""
+  },
+  {
+    "step": "original_replay",
+    "command": [
+      "$PYTHON",
+      "-B",
+      "$WORK\\old_review\\replay.py",
+      "$WORK\\exp",
+      "$WORK\\fixed"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "stdout": "{\r\n  \"plans\": 35,\r\n  \"variants\": 131,\r\n  \"failed\": [],\r\n  \"rows\": [\r\n    {\r\n      \"key\": \"board_complete\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"board_missing\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"branch\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"case10\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"case11\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"case9\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"count10\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"empty_device\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"four_dense\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"four_spread\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"LoRA\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"LoRA_one_named\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"LoRA_staggered\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"midnight_900\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"midnight_real\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"min_10\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"min_20\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"min_same\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"mixed_budget\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"mixed_real\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"mixed_unknown\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"no_deployment_size\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"one_sided\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"partial_slots\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"redundant_outside\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"redundant_same\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"SD\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"sd10\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"transition\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"two_LoRA_jobs\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"type_count\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"type_count_timed\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"type_unknown\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"work\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"work_rate\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"sum_changed\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"sum_changed\",\r\n      \"entry\": \"qa_adapter.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"wrong_scope\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"wrong_scope\",\r\n      \"entry\": \"qa_adapter.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"second_loss\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"second_loss\",\r\n      \"entry\": \"qa_adapter.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"plus_B\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"plus_B\",\r\n      \"entry\": \"qa_adapter.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"unknown_card\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"unknown_card\",\r\n      \"entry\": \"qa_adapter.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"negative_card\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"negative_card\",\r\n      \"entry\": \"qa_adapter.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"empty_slots\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"empty_slots\",\r\n      \"entry\": \"qa_adapter.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"empty_domain\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"empty_domain\",\r\n      \"entry\": \"qa_adapter.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"one_domain_missing\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"one_domain_missing\",\r\n      \"entry\": \"qa_adapter.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"null_idle\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"null_idle\",\r\n      \"entry\": \"qa_adapter.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"unit_B\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"unit_B\",\r\n      \"entry\": \"qa_adapter.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"proxy_Y\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"proxy_Y\",\r\n      \"entry\": \"qa_adapter.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"dc_changed\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"dc_changed\",\r\n      \"entry\": \"qa_adapter.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"dc_no_curve\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"dc_no_curve\",\r\n      \"entry\": \"qa_adapter.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"efficiency_0\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"efficiency_0\",\r\n      \"entry\": \"qa_adapter.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"efficiency_1\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"efficiency_1\",\r\n      \"entry\": \"qa_adapter.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"efficiency_2\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"efficiency_2\",\r\n      \"entry\": \"qa_adapter.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"efficiency_3\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"efficiency_3\",\r\n      \"entry\": \"qa_adapter.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"efficiency_4\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"efficiency_4\",\r\n      \"entry\": \"qa_adapter.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"energy_changed\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"energy_changed\",\r\n      \"entry\": \"qa_adapter.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"energy_shift\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"energy_shift\",\r\n      \"entry\": \"qa_adapter.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"energy_unit\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"energy_unit\",\r\n      \"entry\": \"qa_adapter.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"energy_reset\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"energy_reset\",\r\n      \"entry\": \"qa_adapter.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"energy_reverse\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"energy_reverse\",\r\n      \"entry\": \"qa_adapter.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"energy_group\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"energy_group\",\r\n      \"entry\": \"qa_adapter.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"energy_B_only\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"energy_B_only\",\r\n      \"entry\": \"qa_adapter.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"energy_negative\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"energy_negative\",\r\n      \"entry\": \"qa_adapter.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"energy_proxy\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"energy_proxy\",\r\n      \"entry\": \"qa_adapter.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"capacity_equality\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"capacity_equality\",\r\n      \"entry\": \"qa_adapter.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"whole_job\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"whole_job\",\r\n      \"entry\": \"qa_adapter.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"partial_block\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"partial_block\",\r\n      \"entry\": \"qa_adapter.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"negative_critical\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"negative_critical\",\r\n      \"entry\": \"qa_adapter.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"boolean_count\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"boolean_count\",\r\n      \"entry\": \"qa_adapter.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"budget_changed\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"budget_changed\",\r\n      \"entry\": \"qa_adapter.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"no_headroom\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"no_headroom\",\r\n      \"entry\": \"qa_adapter.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"opposite_signs\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"opposite_signs\",\r\n      \"entry\": \"qa_adapter.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"missing_time\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"missing_time\",\r\n      \"entry\": \"qa_adapter.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"legacy_injection\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"legacy_row_watts\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"duplicate_identical\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"overlap\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"duplicate_slot\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"unknown_slot\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"not_exclusive\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"state_unknown\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"group_metadata_conflict\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"card_split\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"missing_member\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"partial_overlap\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"snapshot\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"no_group\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"not_integer\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"foo\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"unknown_type\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"invalid_power_plan\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"missing_occupancy\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"incomplete_size\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"no_duration_from_work\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"rate_mismatch\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"rate_unit\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"work_plus_time\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"design_high_voltage\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"design_other_machine\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"design_no_match\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"trial_lora\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"trial_name\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"heterogeneous\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"double_count_portfolio\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"portfolio_partial\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"portfolio_mix\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"duplicate_DC\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"component_overlap\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"overloaded_supply\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"unreported_sharing\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"out_of_curve\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"component_missing\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"fake_absence\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"insufficient_inventory\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"curve_above_unity\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"meter_all_inlets\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"meter_all_cards\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"meter_time_aligned\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"meter_exclusive\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"meter_meter_reset_absent\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"meter_physical_meter\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"meter_same_state\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"duplicate_asset\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"declared_domain_conflict\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"covered_single\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"covered_group\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"verified_NG_only\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"unsupported_op\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"duplicate_key\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    },\r\n    {\r\n      \"key\": \"bad_nan\",\r\n      \"entry\": \"run.py\",\r\n      \"code\": 0,\r\n      \"match\": true\r\n    }\r\n  ]\r\n}\r\n",
+    "stderr": ""
+  },
+  {
+    "step": "gate_old",
+    "command": [
+      "$PYTHON",
+      "-B",
+      "$KIT\\tools\\gate.py",
+      "$WORK\\exp",
+      "$WORK\\fixed",
+      "$WORK\\exp\\prototype\\run.py",
+      "$WORK\\run\\tests\\probe_old.json"
+    ],
+    "exit": 1,
+    "expected": 1,
+    "stdout": "{\"tool\": \"revision_gate_1\", \"entry_sha256\": \"352d9ab4e8e84be94072a6ce797f5e691f13433f1853c24ad178f87da10c7d86\", \"status\": \"FAIL\", \"checks\": 107, \"passed\": 70, \"calls\": 107}\r\nR01 {'failed': 4, 'ok': 9}\r\nR02 {'ok': 4, 'failed': 2}\r\nR04 {'ok': 54, 'failed': 23}\r\nR05 {'failed': 7, 'ok': 3}\r\nR06 {'failed': 1}\r\n",
+    "stderr": ""
+  },
+  {
+    "step": "before",
+    "command": [
+      "$PYTHON",
+      "-B",
+      "$WORK\\run\\src\\before.py"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "stdout": "260 + 72 pinned inputs OK\r\n{'asked_K': '2711.1915450016313', 'decoded_K': '2711.1915450016313', 'n': 9, 'm': 1, 'exact_before_output': '18664253649951061/30000000000000', 'returned_limit_W': 622.1417883317021, 'reencoded_minus_exact_W': '1/15000000000000', 'mathematical_nonnegative': True, 'room_W': -6e-13, 'max_hosts': 8, 'possible': False}\r\n166 18 3\r\n",
+    "stderr": ""
+  },
+  {
+    "step": "boundary",
+    "command": [
+      "$PYTHON",
+      "-B",
+      "$WORK\\run\\src\\boundary.py"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "stdout": "R01: 16 inherited devices; 4 reconciliations; loss + U = 213.933591592871803297064057\r\n",
+    "stderr": ""
+  },
+  {
+    "step": "observe",
+    "command": [
+      "$PYTHON",
+      "-B",
+      "$WORK\\run\\src\\observe.py"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "step": "power",
+    "command": [
+      "$PYTHON",
+      "-B",
+      "$WORK\\run\\src\\power.py"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "stdout": "R02 192 conditions, 36 cuts\r\nDelta 1 3019.301460754 9 -193.014607542 \r\nDelta 2 None None None 12V:below_curve\r\nHPE 1 2983.071402095 10 169.2859790495 \r\nHPE 2 None None None 12V:below_curve\r\nDelta_nominal 1 3019.136823264 9 -191.368232648 \r\nDelta_nominal 2 None None None 12V:below_curve\r\nfixed_94 None 3043.820792554 9 -438.207925549 \r\nfixed_96 None 2980.407859376 10 195.9214062330 \r\n",
+    "stderr": ""
+  },
+  {
+    "step": "scales",
+    "command": [
+      "$PYTHON",
+      "-B",
+      "$WORK\\run\\src\\scales.py"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "stdout": "R03 n= 1800 60 300 1200\r\nfront6 R240 q 120 120 51 88.109581313 3036.320119 N10742938 19\r\nfront6 flat_C q 120 120 51 88.109581313 3037.394636 N10742938 19\r\nfront6 flat_G q 120 120 0 88.109581313 2950.038558 N10742938 22\r\nfront6 Delta_150 q 120 120 65 90.134747351 3108.219723 N10742938 19\r\nfront6 HPE_150 q 120 120 55 89.052537554 3071.319010 N10742938 19\r\nfront6 Delta_min q 120 24 8 17.519745218 3014.115720 N10742938 19\r\nfront6 R240 h 30 30 0 88.109581313 2995.011858 N10742939 2\r\nfront6 flat_C h 30 30 0 88.109581313 2994.929572 N10742939 2\r\nfront6 flat_G h 30 30 0 88.109581313 2948.927495 N10742938 5\r\nfront6 Delta_150 h 30 30 18 90.135247696 3065.091594 N10742939 2\r\nfront6 HPE_150 h 30 30 6 89.052768666 3028.568726 N10742939 2\r\nfront6 Delta_min h 30 6 0 17.519848335 2964.823849 N10742938 2\r\nafter1 R240 h 25 25 0 73.680014811 2995.011858 N10742939 2\r\nafter1 R240 q 100 100 46 73.680014811 3036.320119 N10742938 19\r\nall_candidates R240 q 135 135 63 99.387558735 3036.602493 N10742938 25\r\n",
+    "stderr": ""
+  },
+  {
+    "step": "terminal",
+    "command": [
+      "$PYTHON",
+      "-B",
+      "$WORK\\run\\src\\terminal.py"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "stdout": "{'runs': 46, 'completed': 35, 'cancelled': 11, 'job_q': 334, 'job_h': 62, 'host_q': 1013, 'host_h': 120, 'eligible': 0, 'q_covered_node_s': Decimal('906885.267103')}\r\n",
+    "stderr": ""
+  },
+  {
+    "step": "capacity_audit",
+    "command": [
+      "$PYTHON",
+      "-B",
+      "$WORK\\run\\src\\capacity_audit.py"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "stdout": "exact CSV 54 back Counter({'lower': 13, 'return': 13, 'higher': 13, 'zero_if_deficit': 5}) 9\r\n",
+    "stderr": ""
+  },
+  {
+    "step": "impacts",
+    "command": [
+      "$PYTHON",
+      "-B",
+      "$WORK\\run\\src\\impacts.py"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "stdout": "R04 16 risk cells, 9 plans\r\nDelta_150 h 9 0 12 0\r\nDelta_150 q 9 0 55 0\r\nHPE_150 h 10 6 0 285.687262\r\nHPE_150 q 10 55 1 713.190101\r\nR240 h 10 0 0 0\r\nR240 q 10 51 3 363.201191\r\n",
+    "stderr": ""
+  },
+  {
+    "step": "independent",
+    "command": [
+      "$PYTHON",
+      "-B",
+      "$WORK\\run\\src\\independent.py"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "stdout": "{'checks': 29, 'numeric_references': 'PASS', 'same_primary_window_rows': 1800, 'all_window_scenarios': 4920, 'maximum_delta_W': 9.094947017729282e-13, 'summary_rows': 60, 'capacity_conditions': 192, 'inverse_cases': 36, 'H665_rows': 8, 'jobs': 46, 'max_cut_delta_W': 9.094947017729282e-13, 'method': 'separate host sums, bisect brackets, numerical inverse'}\r\n",
+    "stderr": ""
+  },
+  {
+    "step": "page",
+    "command": [
+      "$PYTHON",
+      "-B",
+      "$WORK\\run\\src\\page.py"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "stdout": "profiles 9 supply families 2 bytes 21886\r\n",
+    "stderr": ""
+  },
+  {
+    "step": "page_math",
+    "command": [
+      "$PYTHON",
+      "-B",
+      "$WORK\\run\\src\\page_math.py"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "stdout": "{'result': 'PASS', 'node': 'v24.16.0', 'page': 'b1c9f94ae1b50d7973e95f6a3dbf7156df7dce3a503eb1e3ec681fda349baacb', 'old': 'bfe0c9c4a5b352f3450eb1e4b391c171cded0395e62f162c222a8c5f085a963b', 'same_old_grid': 216, 'additional': 36, 'rejections': 11, 'psu_comparisons': 96, 'method': '实际离线页内嵌算式与原页、十进制手算、供电表独立检查。交互测试另存。'}\r\n",
+    "stderr": ""
+  },
+  {
+    "step": "figures",
+    "command": [
+      "$PYTHON",
+      "-B",
+      "$WORK\\run\\src\\figures.py"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "stdout": "figures 7\r\n",
+    "stderr": ""
+  },
+  {
+    "step": "exam",
+    "command": [
+      "$PYTHON",
+      "-B",
+      "$WORK\\run\\src\\exam.py",
+      "--archive"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "stdout": "0 {\"status\": \"PASS\", \"passed\": 15, \"total\": 15, \"failed\": [], \"unexpected\": []}\r\r\n \r\n0 {\"tool\": \"revision_gate_1\", \"entry_sha256\": \"3bb38274af877b4b9a93dc10b997dd1d385387e2697059e9d166628a7c5b4c4f\", \"status\": \"PASS\", \"checks\": 107, \"passed\": 107, \"calls\": 124}\r\r\nR01 {'ok': 13}\r\r\nR02 {'ok': 6}\r\r\nR04 {'ok': 77}\r\r\nR05 {'ok': 10}\r\r\nR06 {'ok': 1}\r\r\n \r\n0 {\"status\": \"PASS\", \"passed\": 15, \"total\": 15, \"failed\": [], \"unexpected\": []}\r\r\n \r\n",
+    "stderr": ""
+  },
+  {
+    "step": "compare",
+    "command": [
+      "$PYTHON",
+      "-B",
+      "$WORK\\run\\src\\compare.py"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "stdout": "{'plans': 35, 'variants': 131, 'distinct_variants': 94, 'matched_fields': 10667, 'changed_fields': 590, 'unexpected': 0, 'exact_calls': 60, 'status_changes': 3, 'reason_counts': Counter({'R01 | 补充边界和证据元数据': 268, 'R02/R04 | 逐路损耗与回填字段': 200, 'R05 | 单作业历史适用性，空数组代表无该项警示': 50, 'R01 | 缺交流测点或有功量型，收回旧差额或明确拒绝原因': 36, 'R04 | 执行上限、精确余量及物理资格': 33, 'R02 | 保留有曲线的可核小计': 3})}\r\n",
+    "stderr": ""
+  },
+  {
+    "step": "challenge",
+    "command": [
+      "$PYTHON",
+      "-B",
+      "$WORK\\run\\src\\challenge.py"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "stdout": "challenge 101 0 []\r\nenvironment 18\r\n",
+    "stderr": ""
+  },
+  {
+    "step": "examples",
+    "command": [
+      "$PYTHON",
+      "-B",
+      "$WORK\\run\\src\\examples.py"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "stdout": "examples 32 7\r\n",
+    "stderr": ""
+  },
+  {
+    "step": "limits",
+    "command": [
+      "$PYTHON",
+      "-B",
+      "$WORK\\run\\src\\limits.py"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "stdout": "{'anchor_probes': 36, 'full_span': {'runs': 5, 'valid_s': Decimal('123551.786476'), 'tail_usable_s': Decimal('2141.187003'), 'measured_parts_kWh': Decimal('92.868133097338055649950470252777777777777777777777777777777779'), 'run_MAE_W': Decimal('7.1939223145421953033802432964410972013594362219332286811269'), 'run_MAPE_pct': Decimal('0.26646697723189831303571295208717951886727052500502866106550376'), 'under': 1}, 'flat_C_lost': 0, 'flat_C_gained': 0}\r\n",
+    "stderr": ""
+  },
+  {
+    "step": "cent_check",
+    "command": [
+      "$PYTHON",
+      "-B",
+      "$WORK\\run\\src\\cent_check.py"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "stdout": "{'result': 'PASS', 'checked': 36, 'within': 18, 'no_supported_point': 18, 'rounded_above': 12}\r\n",
+    "stderr": ""
+  },
+  {
+    "step": "portable",
+    "command": [
+      "$PYTHON",
+      "-B",
+      "$WORK\\run\\src\\portable.py"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "stdout": "PASS 4 root cases 32 example calls\r\n",
+    "stderr": ""
+  },
+  {
+    "step": "raw",
+    "command": [
+      "$PYTHON",
+      "-B",
+      "$WORK\\run\\src\\raw.py"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "stdout": "{'result': 'PASS', 'hashes': {'raw312': 'dcad6de800fb565d850b163902e2eddae48aabd1ed1c7336f9a1cdaf3012f137', 'index': 'ef274297f7b8f9da5ecb5d6f7992dec1e8cd611cb056150aadc747ae503503f8', 'range302': 'bdcc49067c8dcfb0f932982ac76ad49357e7a18e958f3f4548c8d55867ad43cd', 'step5': 'be929f61d5d09362fcf32ed18b987c43582b1a158242dac0ce1fef86466826ff'}, 'streams': 598, 'raw_rows': 10302889, 'jobs': 46, 'masks': 1312, 'components': 2624, 'max_W': {'raw_minus_exp_G_W': 1.6370904631912708e-11, 'raw_minus_exp_C_W': 1.6200374375330284e-12, 'step5_minus_exp_G_W': 4.4656189857050776e-10, 'step5_minus_exp_C_W': 6.156142262625508e-11}, 'month_h100': Counter({'rows': 23090, 'zero_J': 2529, 'nonempty_J': 2529})}\r\n",
+    "stderr": ""
+  },
+  {
+    "step": "browser",
+    "command": [
+      "node",
+      "$WORK\\run\\src\\web_test.cjs",
+      "ui"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "stdout": "Browser PASS 159.0.4402.78 36\n",
+    "stderr": ""
+  }
+]
