@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline';script-src 'unsafe-inline';img-src data:">
+<title>训练服务器可用功率 · 规划试算</title><style>
+:root{font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:#102e44;background:#edf3f6;line-height:1.58;--teal:#007b70;--red:#ac4228;--ink:#102e44;--gray:#476273}
+*{box-sizing:border-box}body{margin:0;font-size:14px}main{max-width:1260px;margin:auto;padding:25px}
+h1,h2,h3,p{margin:0}h1{font-weight:650;letter-spacing:.025em;font-size:29px}h2{font-size:17px;margin-bottom:14px}h3{font-size:15px}
+header{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:0 0 20px}
+small,.help{color:var(--gray);font-size:13px}header small{letter-spacing:.11em;color:var(--teal);font-size:12px;font-weight:700}
+nav{display:flex;gap:12px}a{color:#185e8f;text-underline-offset:4px}
+.panel{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px}
+article,form{padding:21px 23px;background:white;border-radius:12px;border:1px solid #d9e5e9}form{align-self:start}
+label{display:block;color:#1e3a4d;font-size:13px;font-weight:600;min-width:0}
+input,select{box-sizing:border-box;width:100%;margin:6px 0 12px;padding:9px 10px;border:1px solid #b7cbd2;border-radius:6px;color:var(--ink);background:#fff;font:inherit;font-weight:400}
+input:focus,select:focus{outline:3px solid #b1e7db}hr{border:0;border-top:1px solid #d9e5e9;margin:15px 0}
+button{cursor:pointer;padding:8px 15px;font:inherit;background:white;color:#17537e;border:1px solid #aac2cc;border-radius:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}#view{display:flex;flex-direction:column;gap:16px}
+.hero{background:#113247;color:white;border:none;padding:23px 26px}.hero .help{color:#c0d5df}.hero b{display:block;font-size:37px;font-weight:600;color:#7de2ce;letter-spacing:.015em}
+.hero .top{display:flex;align-items:center;justify-content:space-between;gap:20px}.hero aside{flex-basis:48%;border-left:1px solid #406177;padding-left:20px;font-size:15px;line-height:1.75}
+.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px;border-top:1px solid #406177;padding-top:12px}
+.numbers strong{font-size:18px;display:block}.accent{color:var(--teal);font-weight:600}
+table{width:100%;text-align:right;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-bottom:9px}td,th{padding:8px 6px;border-bottom:1px solid #e0e9ed}th{font-size:13px;font-weight:500;color:var(--gray)}td:first-child,th:first-child{text-align:left}tr.on td{background:#e8f7f4;font-weight:600}td.bad,#warn{color:var(--red)}#warn:empty{display:none}#warn{background:#fff1e8;border-radius:6px;padding:10px;margin-top:10px}
+.band{display:flex;height:13px;border-radius:6px;background:#dfe9ee;overflow:hidden;margin:12px 0 6px}.band span{height:100%;display:block}
+legend{font-size:13px;color:var(--gray);padding:0}footer{margin-top:16px;color:var(--gray);font-size:13px}
+body.error #view{display:none}body.error #message{display:block}#message{display:none;padding:20px;background:white;color:var(--red);align-self:start}summary{cursor:pointer}
+@media(max-width:890px){.panel{grid-template-columns:1fr}form{display:grid;grid-template-columns:1fr 1fr;gap:12px}form h2,form hr,form p,form button{grid-column:1/-1}hr{margin:0}header{flex-wrap:wrap}}
+@media(max-width:580px){main{padding:12px}body{font-size:13px}article,form,.hero{padding:15px}h1{font-size:23px}form{display:block}.hero .top{display:block}.hero aside{border-left:none;padding:8px 0}.hero b{font-size:30px}.numbers{grid-template-columns:1fr 1fr}.numbers strong{font-size:15px}th{font-size:12px}td,th{padding:7px 2px}}
+@media print{body{background:white}main{padding:0}.panel{grid-template-columns:240px 1fr}.hero{background:white;color:#102e44;border:1px solid #bcc}.hero b,.hero .help{color:#103041}nav,button{display:none}article{break-inside:avoid}*{print-color-adjust:exact}}
+</style></head>
+<body><main><header><div><small>算电协同　/　TRAINING STEP 6　/　EXP 1</small>
+<h1>训练服务器还有多少功率余量？</h1><p class="help">离线研究试算　·　仅按相同时间尺度的节点侧平均预算计算</p></div>
+<nav><a href="main.html">阅读主报告</a><a href="../results/budget.csv">核查预算表</a></nav></header>
+<div class="panel">
+<form id="options" onsubmit="return false">
+<h2>部署条件</h2>
+<label>单个完整作业<select id="cfg"></select></label>
+<div class="two"><label>并发作业数<input type="number" id="jobs" min="1" max="1000000" step="1" value="10"></label><label>预算（kW）<input type="number" min="0.001" step="any" id="limit" value="30"></label></div>
+<p class="help">假设同类独立作业同时运行，机型一致、独占且每台四卡全工作。多机任务按整组增减。</p>
+<hr>
+<label>给已知分项预留的上界（W/台）</label>
+<div class="two"><label>全卡 G<input id="g" type="number" min="0" step="any" value="0"></label><label>CPU 代理<input id="c" type="number" min="0" step="any" value="0"></label></div>
+<p class="help">初始为 0，表示先忽略这两项偏差。预留量是假设，不能用历史平均误差代替。</p>
+<hr>
+<label>假设整机分母（W/台）<input id="ref" type="number" min=".001" step="any" value="3000"></label>
+<label>同时在运时长（小时，可空）<input id="time" type="number" min=".0001" step="any" placeholder="不填就只看功率"></label>
+<p class="help">不推断训练工期。分母仅用于下方误差容限，与节点侧预算相互独立。</p>
+<hr><button type="reset">恢复任务书算例</button>
+</form>
+<div id="message" role="alert">请填写正的整数作业数、功率预算和假设分母。误差预留应非负，选填时长须大于 0。</div>
+<div id="view" aria-live="polite">
+<article class="hero"><div class="top"><div><p class="help">允许的同域剩余功率上限</p><b id="cut"></b><p id="base"></p></div>
+<aside id="explain"></aside></div>
+<div class="numbers"><div><span class="help">占用物理机</span><strong id="n"></strong></div><div><span class="help">已知分项合计</span><strong id="known"></strong></div><div><span class="help">每台同向偏 1 W</span><strong id="unit"></strong></div></div></article>
+<article><h2>要增减一个完整作业，门槛如何变化？</h2>
+<table><thead><tr><th>作业数</th><th>物理台数</th><th>已知分项 kW</th><th>每台上限 W</th></tr></thead><tbody id="stair"></tbody></table>
+<div class="band"><span id="used" style="background:#186ba3"></span><span id="held" style="background:#bc6921"></span><span id="rest" style="background:#008477"></span></div>
+<legend>蓝色为已知分项，橙色为同向预留，绿色为剩余空间。超预算时以总需求为条宽。</legend>
+<div id="warn"></div><p id="impact" style="margin-top:10px"></p></article>
+<article><h2>若限制整机总误差，还剩多少瓦？</h2>
+<table><thead><tr><th>敏感性档</th><th>单项容限 W</th><th>扣减后 W</th><th>总量保证条件</th></tr></thead><tbody id="budget"></tbody></table>
+<p class="help">按最不利同向相加。整机总误差中，剩余项允许的偏差与可装台数对应的剩余功率上限是两个量。</p></article>
+<article><h2>证据与使用限制</h2><p id="source"></p>
+<p class="help" style="margin-top:9px">未取得目标机全部进线。整机平均功率、电量和峰值均未知。此页不提供运行剩余功率默认值，不用于瞬时保护设计或参数签发。</p>
+<p style="margin-top:10px"><a href="../results/known_groups.csv">已知分项</a>　<a href="../results/psu.csv">电源假设</a>　<a href="../results/coverage.csv">计量覆盖</a>　<a href="../results/plans.csv">日程算例</a></p></article>
+</div></div>
+<footer>SD 为 Stable Diffusion v2，LoRA 为 Llama-2 70B LoRA。输入只在本页计算。显示值经过舍入，临界点判定按未舍入结果。正式审查以程序原始精度为准。</footer></main>
+<script id="math">
+'use strict'
+const refData={"SD-01":{"title":"1 台扩散 · 4 卡","m":1,"g":2469.6296436525395,"c":241.561901349092},"SD-02":{"title":"2 台扩散 · 8 卡","m":2,"g":2416.0759745186147,"c":241.561901349092},"SD-04":{"title":"4 台扩散 · 16 卡","m":4,"g":2152.796690466136,"c":241.561901349092},"SD-08":{"title":"8 台扩散 · 32 卡","m":8,"g":1990.5805144492056,"c":241.561901349092},"SD-16":{"title":"16 台扩散 · 64 卡","m":16,"g":1822.8462743942284,"c":241.561901349092},"LoRA-02":{"title":"2 台 LoRA · 8 卡","m":2,"g":2366.8383452892785,"c":260.29702855576187},"LoRA-04":{"title":"4 台 LoRA · 16 卡","m":4,"g":2313.565111177568,"c":260.29702855576187},"LoRA-08":{"title":"8 台 LoRA · 32 卡","m":8,"g":2208.4471674336187,"c":260.29702855576187},"LoRA-16":{"title":"16 台 LoRA · 64 卡","m":16,"g":2145.279138081575,"c":260.29702855576187}}
+function calc(id,count,budget,g,c,ref,hours){
+ const a=refData[id],z=g+c
+ if(!a||!Number.isSafeInteger(count)||count<1||count>1e6||![budget,g,c,ref].every(Number.isFinite)||Math.max(g,c,budget,ref)>1e12||g<0||c<0||ref<=0||budget<=0||hours!==null&&(!Number.isFinite(hours)||hours<=0||hours>1e9))return null
+ const hosts=count*a.m,k=a.g+a.c,used=hosts*k/1000,held=hosts*z/1000
+ const cap=budget*1000/hosts-k-z
+ const levels=[count-1,count,count+1].filter(v=>v>0).map(j=>({jobs:j,n:j*a.m,parts:j*a.m*k/1000,cap:budget*1000/(j*a.m)-k-z}))
+ const fractions=[1,3,5].map(p=>({pct:p,one:ref*p/100,left:ref*p/100-z}))
+ const unit=hosts/1000
+ return {hosts,cap,k,unit,used,held,levels,fractions,unitKWh:hours===null?null:unit*hours,knownKWh:hours===null?null:used*hours}
+}
+</script>
+<script>
+const el=s=>document.getElementById(s), fmt=(n,p=2)=>n.toLocaleString('zh-CN',{minimumFractionDigits:p,maximumFractionDigits:p}),set=(k,s)=>el(k).textContent=s
+for(let [id,v] of Object.entries(refData))el('cfg').add(new Option(v.title,id,id==='SD-01',id==='SD-01'))
+function show(){
+ const read=k=>el(k).value.trim()===''?NaN:Number(el(k).value),id=el('cfg').value,rec=refData[id],t=el('time').value.trim()===''?null:read('time')
+ const q=calc(id,read('jobs'),read('limit'),read('g'),read('c'),read('ref'),t)
+ document.body.classList.toggle('error',q===null)
+ if(!q)return
+ set('cut',fmt(q.cap)+' W/台');el('cut').title='未舍入数值 '+q.cap+' W/台';set('n',q.hosts+' 台');set('known',fmt(q.used,4)+' kW');set('unit',fmt(q.unit,3)+' kW')
+ set('base',rec.title+' × '+read('jobs')+' 组')
+ set('explain',q.cap<0?'已知分项与预留量合计超出预算，非负剩余项下不能容纳。':'每台的运行剩余功率不超过未舍入上限才可容纳。当前缺实测，无法直接判定可部署。')
+ el('stair').innerHTML=q.levels.map(v=>'<tr class="'+(v.n===q.hosts?'on':'')+'"><td>'+v.jobs+'</td><td>'+v.n+'</td><td>'+fmt(v.parts,4)+'</td><td class="'+(v.cap<0?'bad':'')+'">'+fmt(v.cap)+'</td></tr>').join('')
+ const total=Math.max(read('limit'),q.used+q.held)
+ for(let [name,v] of [['used',q.used],['held',q.held],['rest',total-q.used-q.held]])el(name).style.width=Math.max(0,v/total*100)+'%'
+ set('warn',q.cap<0?'合计超出 '+fmt(-q.cap*q.hosts/1000,4)+' kW。':'')
+ set('impact',t===null?'未给时长，不输出电量。':'已知分项 '+fmt(q.knownKWh,5)+' kWh。每台偏 1 W 的累计影响为 '+fmt(q.unitKWh,6)+' kWh，整机未知 '+fmt(t*q.hosts,4)+' 节点小时。')
+ el('budget').innerHTML=q.fractions.map(v=>'<tr><td>'+v.pct+'%</td><td>'+fmt(v.one)+'</td><td>'+fmt(v.left)+'</td><td class="'+(v.left<=0?'bad':'')+'">'+(v.left<=0?'无法保证':'绝差 ≤ '+fmt(v.left)+' W')+'</td></tr>').join('')
+ set('source','冻结分项每台 G 为 '+fmt(rec.g,3)+' W，顶层 0+2 代理为 '+fmt(rec.c,3)+' W。只可配套 R_proxy。未指定的内存、供电、散热与网络选件不自动补值。')
+}
+el('options').addEventListener('input',show)
+el('options').addEventListener('reset',()=>setTimeout(show,0))
+show()
+</script></body></html>

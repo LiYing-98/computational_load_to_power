@@ -1,0 +1,17 @@
+﻿model,target,scope,status,inputs,source_ids,independent_groups,coverage,mae_W,bias_W,worst_abs_W,effect,limitations
+A,R_proxy,Kestrel SD-01,BLOCKED,实装配置和有效期、状态、部署及同域历史表,S01|KRAW|FROZEN,0,0/5 runs,,,,按作业内秒权再作业等权，留出后与中位和节点秒权比较,缺同步N和独立历史
+A,R_proxy,Kestrel SD-02,BLOCKED,双机完整部署、状态、同域历史,S01|KRAW,0,0/6 runs,,,,保留双机81窗，均无进线,不能把两个节点均分
+A,R_proxy,Kestrel LoRA-02,BLOCKED,双机完整部署、状态、同域历史,S01|KRAW,0,0/5 runs,,,,保留双机26窗与取消状态,均取消，不能证明正常全程
+A,R_proxy,Kestrel 4/8/16节点,BLOCKED,同部署同状态,S01|KRAW,0,0/30 runs,,,,单列92窗9小时,不能从跨机数估本机卡数斜率
+A,B,Kestrel,BLOCKED,全进线和全卡实测成对的历史条件,S01|KRAW,0,0/334 quarters,,,,有B即可少输CPU且不能再加CPU,无同机N
+A,R,Kestrel,BLOCKED,全输入、全卡、完整双封装,S01|KRAW|PCAP,0,0/1013 host quarters,,,,保留完整封装路径,代理不能与R混合
+A,B_table,S02,diagnostic,机型，业务，报告工况,S02|PA,0,16/16 cells,,,,留同任务两机后按机型分层优于全局，细分业务平均退化,无时间和独立机器支持
+A,R_table,VIN,diagnostic,工作卡数及是否混部,VIN|PA,0,6/6 active cells,,,,同卡数另一状态回算或同卡数成对留出,实装4卡同主机，非独立作业
+A,B_star,Eagle,diagnostic,双钟同支持的事后段均值,BT1|EGL,0,34599/39488 quarters,,,,刻钟和小时曲线简化，长任务单列,自均值不是预测
+B,R_proxy,Kestrel,BLOCKED,设备支路、全DC负载、实际电源效率和分担,KP|XD|XPOWER|FROZEN,0,0/46 sealed inventories,,,,已知分项单列，拒绝补零,不闭合，无逐机清单
+B,R_proxy_trial,4-card SD,scenario,给定DC等效、12/54V路数、样机曲线和负载点,D12|D54|XPOWER|FROZEN,0,4/5 trials calculable,,,,9台全过，10台1种通过，11台均不过,1种越出曲线，非目标设备估计
+B,N_upper,DGX H100,engineering,匹配型号及电压,DGX,0,1 conditional maximum,,,,整机上限仅单侧筛查,与运行分项不能相加
+C,R_proxy,Kestrel,BLOCKED,同一配置裸空闲或驻留基础及独立运行增量,HW|EPAraw|S01,0,0/46 pairs,,,,不能识别独立基础，拒绝拟合增量,认证H未证装卡且无同域运行量
+C,R_table,VIN,diagnostic,报告空闲及活动工况,VIN|PA,0,1 idle and 6 active cells,,,,固定同一基底后由相同捐赠行反算增量等价于A,基底和增量无独立检验
+A_B,G+B vs G+C+R,same measured support,BLOCKED,独立冻结预测、同时合格的实测N与分项,KRAW|FROZEN|PA,0,0 joint holdouts,,,,禁止实测先减后加或同源查表计分,缺同支持独立预测
+A_B,MWh and peak,Kestrel,BLOCKED,时间对齐的成组和逐机完整输入,KRAW|S01,0,0/62 candidate hours,,,,仅情景和事后诊断,无同域同时间真值

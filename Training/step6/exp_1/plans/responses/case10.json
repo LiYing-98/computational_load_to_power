@@ -1,0 +1,348 @@
+{
+  "known_kW": 27.111915450016316,
+  "known_kWh": 6.777978862504079,
+  "full_kW": null,
+  "full_kWh": null,
+  "scenario_kW": null,
+  "scenario_kWh": null,
+  "engineering_kW": null,
+  "engineering_kWh": null,
+  "validated_kW": null,
+  "validated_kWh": null,
+  "status": "partial",
+  "grade": "scenario",
+  "approved": false,
+  "complete_hosts": 0,
+  "unknown_hosts": 10,
+  "hosts": 10,
+  "duration_s": 900.0,
+  "inventory_unit_kW_per_W": 0.01,
+  "inventory_unit_kWh_per_W": 0.0025,
+  "unit_kW_per_W": 0.01,
+  "unit_kWh_per_W": 0.0025,
+  "unknown_node_h": 2.5,
+  "subtotal_kW": 0,
+  "subtotal_kWh": 0,
+  "missing": [
+    "configuration branch (not needed for matched historical components)",
+    "same-boundary remaining power and metering conditions"
+  ],
+  "conditions": [
+    "homogeneous independent copies of one block; no external power input",
+    "actual PSU, DC boundary and remainder unknown; trial outputs kept separate"
+  ],
+  "parameter_ids": [
+    "S01_SD_4_full",
+    "candidate.C1.SD.all",
+    "AC_min_10",
+    "AC_min_20",
+    "AC_min_same",
+    "AC_redundant_same",
+    "AC_redundant_outside"
+  ],
+  "platform": "Kestrel_EPYC9554x2_H100x4",
+  "branches": [
+    {
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "configuration": "K384",
+      "board": "H100 SXM 80GB",
+      "slots": "4",
+      "processor": "2 EPYC9554",
+      "memory": "384GB",
+      "storage": "3.4TB local NVMe",
+      "internal_network": "2 Slingshot11 200Gb/s",
+      "cooling": "DLC or liquid assisted air unresolved",
+      "power_supply": "12V+54V verify feeds",
+      "source_ids": "KC|KP|TOP|XD",
+      "planning_condition": "108 in platform table",
+      "missing": "DIMM and drive count, cooling, ports, card assignment, PSU load, operating residual"
+    },
+    {
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "configuration": "K768",
+      "board": "H100 SXM 80GB",
+      "slots": "4",
+      "processor": "2 EPYC9554",
+      "memory": "768GB",
+      "storage": "3.4TB local NVMe",
+      "internal_network": "2 Slingshot11 200Gb/s",
+      "cooling": "DLC or liquid assisted air unresolved",
+      "power_supply": "12V+54V verify feeds",
+      "source_ids": "KC|KP|TOP|XD",
+      "planning_condition": "24 in platform table",
+      "missing": "DIMM and drive count, cooling, ports, card assignment, PSU load, operating residual"
+    },
+    {
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "configuration": "K1536",
+      "board": "H100 SXM 80GB",
+      "slots": "4",
+      "processor": "2 EPYC9554",
+      "memory": "1.5TB",
+      "storage": "14TB local NVMe",
+      "internal_network": "2 Slingshot11 200Gb/s",
+      "cooling": "DLC or liquid assisted air unresolved",
+      "power_supply": "12V+54V verify feeds",
+      "source_ids": "KC|KP|TOP|XD",
+      "planning_condition": "24 in platform table",
+      "missing": "DIMM and drive count, cooling, ports, card assignment, PSU load, operating residual"
+    }
+  ],
+  "scope": "single homogeneous inventory; simultaneous occupancy",
+  "time_basis": "schedule",
+  "block_count": 10,
+  "representative_block": {
+    "request": {
+      "mode": "S01",
+      "rows": [
+        {
+          "job_nodes": 1,
+          "model": "Stable Diffusion v2",
+          "business": "SD",
+          "state": "active",
+          "exclusive": true,
+          "slots": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "active": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "host": "D0",
+          "job": "one_block",
+          "platform": "Kestrel_EPYC9554x2_H100x4"
+        }
+      ]
+    },
+    "response": {
+      "status": "unknown",
+      "start_s": null,
+      "end_s": null,
+      "complete_hosts": 0,
+      "unknown_hosts": 1,
+      "unknown_node_h": null,
+      "mode": "S01",
+      "ledger": [
+        {
+          "host": "D0",
+          "pool": null,
+          "job": "one_block",
+          "state": "active",
+          "start_s": null,
+          "end_s": null,
+          "duplicates": 0,
+          "slots": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "active": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "other_cards": [],
+          "evidence": "frozen_component_scenario",
+          "conditions": "S01, Kestrel_EPYC9554x2_H100x4, same job, exclusive, all four active, F/B1 + C1 proxy, supported job size",
+          "route": "G+C_proxy+R_proxy",
+          "cpu_domain": "RAPL_top0+2_proxy",
+          "gpu_scope": "installed four if all active",
+          "declared_hosts": 1,
+          "named_hosts": 1,
+          "missing_hosts": 0,
+          "deployment_complete": true,
+          "parameter_ids": [
+            "S01_SD_4_full",
+            "candidate.C1.SD.all",
+            "AC_min_10",
+            "AC_min_20",
+            "AC_min_same",
+            "AC_redundant_same",
+            "AC_redundant_outside"
+          ],
+          "reasons": [
+            "no qualified R_proxy for this domain",
+            "unknown R_proxy"
+          ],
+          "parts_W": {
+            "G": 2469.6296436525395,
+            "C_proxy": 241.561901349092,
+            "R_proxy": null
+          },
+          "missing": [
+            "R_proxy"
+          ],
+          "status": "unknown",
+          "unknown_node_h": null,
+          "full_kW": null,
+          "scenario_kW": null,
+          "known_kW": 2.7111915450016313,
+          "scenario_known_kW": null,
+          "subtotal_kW": 0,
+          "scenario_subtotal_kW": null,
+          "full_kWh": null,
+          "scenario_kWh": null,
+          "known_kWh": null,
+          "scenario_known_kWh": null,
+          "subtotal_kWh": null,
+          "scenario_subtotal_kWh": null
+        }
+      ],
+      "grid": [
+        {
+          "status": "unknown",
+          "start_s": null,
+          "end_s": null,
+          "complete_hosts": 0,
+          "unknown_hosts": 1,
+          "unknown_node_h": null,
+          "kind": "snapshot",
+          "full_kW": null,
+          "scenario_kW": null,
+          "known_kW": 2.7111915450016313,
+          "scenario_known_kW": null,
+          "subtotal_kW": 0.0,
+          "scenario_subtotal_kW": null,
+          "full_kWh": null,
+          "scenario_kWh": null,
+          "known_kWh": null,
+          "scenario_known_kWh": null,
+          "subtotal_kWh": null,
+          "scenario_subtotal_kWh": null
+        }
+      ],
+      "reasons": [
+        "no qualified R_proxy for this domain",
+        "unknown R_proxy"
+      ],
+      "kind": "unknown",
+      "evidence": "frozen_component_scenario",
+      "full_kW": null,
+      "scenario_kW": null,
+      "known_kW": 2.7111915450016313,
+      "scenario_known_kW": null,
+      "subtotal_kW": 0.0,
+      "scenario_subtotal_kW": null,
+      "full_kWh": null,
+      "scenario_kWh": null,
+      "known_kWh": null,
+      "scenario_known_kWh": null,
+      "subtotal_kWh": null,
+      "scenario_subtotal_kWh": null
+    }
+  },
+  "parts_W_per_host": {
+    "G": 2469.6296436525395,
+    "C_proxy": 241.561901349092,
+    "R_proxy": null
+  },
+  "cpu_domain": "RAPL_top0+2_proxy",
+  "trial_cases": [
+    {
+      "id": "min_10",
+      "grade": "scenario",
+      "source_ids": [
+        "D12",
+        "D54",
+        "XPOWER",
+        "FROZEN"
+      ],
+      "limit_R_W": 288.8084549983685,
+      "parameter_id": "AC_min_10",
+      "scenario_kW": 29.251251365945034,
+      "scenario_kWh": 7.3128128414862585,
+      "within_budget": true,
+      "conditions": "substitute supply curves, DC equivalence, no shared IT, concurrent equal mean, no component uncertainty allowance",
+      "R_proxy_trial_W": 213.9335915928718,
+      "room_W": 748.7486340549669,
+      "max_independent_jobs": 10,
+      "missing": []
+    },
+    {
+      "id": "min_20",
+      "grade": "scenario",
+      "source_ids": [
+        "D12",
+        "D54",
+        "XPOWER",
+        "FROZEN"
+      ],
+      "limit_R_W": 288.8084549983685,
+      "parameter_id": "AC_min_20",
+      "scenario_kW": 32.36590451109626,
+      "scenario_kWh": 8.091476127774065,
+      "within_budget": false,
+      "conditions": "substitute supply curves, DC equivalence, no shared IT, concurrent equal mean, no component uncertainty allowance",
+      "R_proxy_trial_W": 525.3989061079948,
+      "room_W": -2365.9045110962625,
+      "max_independent_jobs": 9,
+      "missing": []
+    },
+    {
+      "id": "min_same",
+      "grade": "scenario",
+      "source_ids": [
+        "D12",
+        "D54",
+        "XPOWER",
+        "FROZEN"
+      ],
+      "limit_R_W": 288.8084549983685,
+      "parameter_id": "AC_min_same",
+      "scenario_kW": 32.37001117132087,
+      "scenario_kWh": 8.092502792830217,
+      "within_budget": false,
+      "conditions": "substitute supply curves, DC equivalence, no shared IT, concurrent equal mean, no component uncertainty allowance",
+      "R_proxy_trial_W": 525.8095721304552,
+      "room_W": -2370.011171320867,
+      "max_independent_jobs": 9,
+      "missing": []
+    },
+    {
+      "id": "redundant_same",
+      "grade": "scenario",
+      "source_ids": [
+        "D12",
+        "D54",
+        "XPOWER",
+        "FROZEN"
+      ],
+      "limit_R_W": 288.8084549983685,
+      "parameter_id": "AC_redundant_same",
+      "scenario_kW": 32.610479327759094,
+      "scenario_kWh": 8.152619831939774,
+      "within_budget": false,
+      "conditions": "substitute supply curves, DC equivalence, no shared IT, concurrent equal mean, no component uncertainty allowance",
+      "R_proxy_trial_W": 549.8563877742778,
+      "room_W": -2610.4793277590925,
+      "max_independent_jobs": 9,
+      "missing": []
+    },
+    {
+      "id": "redundant_outside",
+      "grade": "scenario",
+      "source_ids": [
+        "D12",
+        "D54",
+        "XPOWER",
+        "FROZEN"
+      ],
+      "limit_R_W": 288.8084549983685,
+      "parameter_id": "AC_redundant_outside",
+      "scenario_kW": null,
+      "scenario_kWh": null,
+      "within_budget": null,
+      "conditions": "substitute supply curves, DC equivalence, no shared IT, concurrent equal mean, no component uncertainty allowance",
+      "missing": [
+        "out-of-curve D12"
+      ]
+    }
+  ]
+}

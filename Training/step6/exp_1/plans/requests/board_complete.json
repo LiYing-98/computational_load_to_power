@@ -1,0 +1,93 @@
+{
+  "mode": "components",
+  "source": "declared artificial rack test C0",
+  "hosts": 3,
+  "duration_s": 1250,
+  "cards_W": [
+    300,
+    280,
+    40,
+    41
+  ],
+  "C_W": 160,
+  "items": {
+    "memory": {
+      "id": "item_memory",
+      "state": "included",
+      "source": "artificial C0",
+      "dc_W": 36
+    },
+    "fabric": {
+      "id": "item_fabric",
+      "state": "included",
+      "source": "artificial C0",
+      "dc_W": 24
+    },
+    "storage": {
+      "id": "item_storage",
+      "state": "included",
+      "source": "artificial C0",
+      "dc_W": 7
+    },
+    "board": {
+      "id": "item_board",
+      "state": "included",
+      "source": "artificial C0",
+      "dc_W": 33
+    },
+    "cooling": {
+      "id": "item_cooling",
+      "state": "included",
+      "source": "artificial C0",
+      "dc_W": 18
+    }
+  },
+  "declared_complete": true,
+  "rails": [
+    {
+      "id": "cards",
+      "count": 2,
+      "equal_share": true,
+      "load_keys": [
+        "G"
+      ],
+      "curve": [
+        [
+          100,
+          0.9
+        ],
+        [
+          500,
+          0.94
+        ]
+      ],
+      "rating_W": 500,
+      "source": "artificial C0"
+    },
+    {
+      "id": "host",
+      "count": 1,
+      "equal_share": true,
+      "load_keys": [
+        "C",
+        "memory",
+        "fabric",
+        "storage",
+        "board",
+        "cooling"
+      ],
+      "curve": [
+        [
+          50,
+          0.89
+        ],
+        [
+          450,
+          0.95
+        ]
+      ],
+      "rating_W": 450,
+      "source": "artificial C0"
+    }
+  ]
+}

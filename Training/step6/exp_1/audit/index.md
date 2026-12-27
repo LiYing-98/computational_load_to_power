@@ -1,0 +1,72 @@
+# 来源导航
+
+每项只登记一次。旧版检索仍按原访问日期和同源关系，新增证据详见 [登记表](sources.csv) 和 [实取分区回执](jobs.json)。
+
+[原数据许可](NOTICE.md) 按交付包保留，原文件的相对路径应在[原版归属目录](https://github.com/LiYing-98/computational_load_to_power/blob/3594842b6bf56b4bacf3132141eb6897805cb55c/Training/step6/audit)解释。本阶段不发布传感器原件或调度明细。
+
+- [BASE](../audit/history.csv)　指定基线。执行包 history.csv
+- [FROZEN](https://github.com/LiYing-98/computational_load_to_power/blob/3594842b6bf56b4bacf3132141eb6897805cb55c/Training/step6/revision/plans/frozen.json)　Step4 F/B1 + Step5修订 C1。SD/LoRA ledger及两份registry
+- [CASE](../audit/protocol.md)　规划算例。T01、T06
+- [EPA4](https://www.energystar.gov/sites/default/files/2025-04/ENERGY%20STAR%20Version%204.0%20Computer%20Servers%20Final%20Specification.pdf)　ENERGY STAR Computer Servers。Section 2，3.7–3.9.1，历史host_sources
+- [EPAraw](https://github.com/LiYing-98/computational_load_to_power/blob/3594842b6bf56b4bacf3132141eb6897805cb55c/Node/step3/evidence/host_raw/epa.json)　ENERGY STAR 原表快照。pd_id + configuration；原字段见epa_fields
+- [KRAW](https://data.nlr.gov/system/files/302/1773544299-esif.hpc.kestrel.job-anon.zip)　Kestrel Jobs Data 实取分区。202509_0.parquet；字节范围与校验见jobs.json
+- [KCARD](https://data.nlr.gov/system/files/302/1773549083-datacard_0.md)　Kestrel Slurm 数据卡。Data Collection，字段表，timestamp note
+- [SACCT](https://slurm.schedmd.com/sacct.html)　Slurm sacct。ConsumedEnergy 与 ConsumedEnergyRaw
+- [MIR312](https://data.openei.org/submissions/8651)　OEDI Generative AI Workload Power Profiles。同源目录
+- [MIR302](https://data.openei.org/submissions/8643)　OEDI Kestrel Jobs Data。同源目录
+- [ISCA](https://www.mdpi.com/2673-2688/7/7/232)　Scalable and Energy-Efficient AI。测量，Table 1、2及Data Availability
+- [ISCACODE](https://github.com/iscaas/System-Level-H100-Vs-B200-Profiling)　ISCA code availability。原文链接与README接口
+- [X09P](https://pmc.ncbi.nlm.nih.gov/articles/PMC13538459/)　Characterization of high-resolution AI data center training workloads。Data availability，回到Figshare 31654879
+- [CMU](https://doi.org/10.1088/2753-3751/ae2486)　Empirically-calibrated H100 node power models。Data availability 与互连分摊
+- [NEF](https://sed-sam-blog.gitlabpages.inria.fr/goodpractices/poc/tools/2020/12/03/estimating-power-consumption-and-carbon-impact-of-deep-learning-on-nef.html)　Inria Estimating power consumption on Nef。server measure，idle correction
+- [PA](https://github.com/LiYing-98/computational_load_to_power/blob/3594842b6bf56b4bacf3132141eb6897805cb55c/Training/step6/audit/paper_columns.csv)　论文工况摘录与复核。VIN表1–3，Latif I–II
+- [KP](https://arxiv.org/html/2604.07345v1)　NLR GenAI 论文方法与附录。Section 2.2.1，GPU node configuration 与 Appendix A
+- [KC](https://www.nlr.gov/hpc/kestrel-system-configuration)　NLR Kestrel System Configuration。Compute nodes GPU rows 与 interconnect
+- [KPOL](https://natlabrockies.github.io/HPC/Documentation/Systems/Kestrel/Running/)　HPC running on Kestrel。GPU分配与独占选项
+- [K24](https://www.nlr.gov/news/detail/program/2024/kestrel-supercomputer-ready-to-energize-renewable-energy-research)　NLR Kestrel Supercomputer Ready。建成新闻 GPU nodes 段
+- [K23](https://www.nlr.gov/news/detail/program/2023/nrels-new-high-performance-computer-has-a-tremendous-supporting-cast)　NLR Supporting Cast。机房管路与首批机柜
+- [TOP](https://www.top500.org/system/180345/)　TOP500 Kestrel GPU。2025年6月及11月条目
+- [AMD](https://www.amd.com/en/products/processors/server/epyc/4th-generation-9004-and-8004-series/amd-epyc-9554.html)　AMD EPYC 9554。Base Clock、Default TDP、cTDP
+- [XD](https://www.hpe.com/psnow/downloadDoc/HPE%20Cray%20XD665%20QuickSpecs-a50007004enw.pdf?deepLink=&form=false&hf=regular&id=a50007004enw.pdf&isFutureVersion=true&originalObjectName=&prelaunchSection=&preview=false&print=&r=&section=&softrollSection=&ver=11#page=1)　HPE Cray XD665 QuickSpecs。pp.1–4，Power supplies p.9，Step 9 Select Power Cables
+- [XOPT](https://support.hpe.com/hpesc/public/api/document/a50007004enw)　HPE Cray XD665 QuickSpecs 文本。Accelerators，SFF U.3，High speed networking，Power Supplies
+- [XPOWER](https://support.hpe.com/hpesc/public/docDisplay?docId=sd00003513en_us&page=GUID-2249C3E9-9094-441C-AFD9-B4536B58933E.html)　HPE Power supply options。Power supply options
+- [XPSU](https://support.hpe.com/hpesc/public/docDisplay?docId=sd00003513en_us&docLocale=en_US&page=GUID-8CE6DF7E-971E-4777-AF49-5267AF40C299.html)　HPE Power supply specifications。Supported power supply options 与混装限制
+- [XFAN](https://support.hpe.com/hpesc/public/docDisplay?docId=sd00003514en_us&page=GUID-2C0F3A1B-2D8A-4686-86A8-1ACFE26F6C8E.html)　HPE XD665 service guide。System components
+- [HGX](https://developer.nvidia.com/blog/introducing-nvidia-hgx-h100-an-accelerated-server-platform-for-ai-and-high-performance-computing)　NVIDIA Introducing HGX H100。HGX H100 4-GPU 段与8卡对照
+- [NVML](https://docs.nvidia.com/deploy/nvml-api/latest/api/group__nvmlDeviceQueries.html)　NVML Device Queries。nvmlDeviceGetPowerUsage
+- [PCAP](https://docs.kernel.org/power/powercap/powercap.html)　Power Capping Framework。power zones and subzones，energy_uj
+- [SLING](https://www.hpe.com/psnow/downloadDoc/HPE%20Slingshot%20QuickSpecs-a50002546enw.pdf?deepLink=&form=false&hf=regular&id=a50002546enw.pdf&isFutureVersion=true&originalObjectName=&prelaunchSection=&preview=false&print=&r=&section=Product+Documentation&softrollSection=&ver=13#page=5)　HPE Slingshot QuickSpecs。SA210S，选件表
+- [CX](https://docs.nvidia.com/networking/display/nvidia-connectx-7-adapter-cards-user-manual.pdf)　NVIDIA ConnectX-7 User Manual。MCX75510AAS-HEAT Specifications，Electrical and Thermal
+- [SSD](https://sg.micron.com/content/dam/micron/global/public/documents/products/technical-marketing-brief/7450-nvme-ssd-tech-prod-spec.pdf#page=7)　Micron 7450 Technical Product Specification。Table 4 PRO U.3 3840 GB PS0
+- [MDR](https://www.micron.com/sales-support/design-tools/dram-power-calculator)　Micron DRAM power calculators。DRAM tools
+- [D12](https://www.clearesult.com/80plus/sites/80plus/files/manufacturer-certificate/delta-electronics-inc-dyl3000an12a0a-11768.pdf#page=1)　Delta DYL3000AN12A0A。第1页四个负载点，230V 60Hz
+- [D54](https://www.clearesult.com/80plus/sites/80plus/files/manufacturer-certificate/DELTA%20ELECTRONICS%2C%20INC._DPS-3000AB-19%20A_3000W_SO-1787_Report.pdf#page=1)　Delta DPS-3000AB-19 A。第1页四个负载点，230V 60Hz
+- [DGX](https://docs.nvidia.com/dgx/dgxh100-user-guide/introduction-to-dgxh100.html)　NVIDIA Introduction to DGX H100/H200。系统规格及电气表
+- [HPA](https://poweradvisorext.it.hpe.com/?Page=Index)　HPE Power Advisor。Node/step3/evidence/host_advisor/README.md
+- [LPC](https://lenovopress.lenovo.com/lp1611-thinksystem-sr675-v3-server)　SR675 V3 product guide。SXM5 riser与Capacity Planner
+- [Dell](https://www.dell.com/en-us/infohub/articles/enabling-efficient-llm-inferencing-power-capping-strategies-for-poweredge-xe9680)　Dell InfoHub Power Capping XE9680。MLPerf Inference
+- [SM](https://www.supermicro.com/white_paper/white_paper_SMCI_Air_VS_Liquid-Cooled_NVIDIA_GPU_Systems.pdf#page=3)　Supermicro Air-Cooled versus Liquid-Cooled。硬件表 p3，production workload 汇总
+- [S01](https://data.nlr.gov/submissions/312)　LoRA 与扩散训练。training archive 598 logs and metadata — S01_local1
+- [VIN](https://doiserbia.nb.rs/img/doi/1820-0214/2025/1820-02142500023K.pdf#page=11)　空闲、Xception 单跑及混部。Tables 1,2,3 pp.11–12 — VIN_local1
+- [S02](https://arxiv.org/abs/2507.16781v1)　5 QLoRA、3 VLM。Tables I–II pp.6–7 — S02_local1
+- [S04](https://github.com/mlcommons/training_results_v4.0/tree/main/smc/results)　模型训练及微调。Training/step6/revision/sources.csv#S04 — S04_index
+- [S03](https://doi.org/10.1184/R1/29067572.v2)　9+3 训练项。Training/step6/revision/sources.csv#S03 — S03_local1
+- [S07](https://github.com/InternLM/AcmeTrace)　SFT、预训练与其他。Training/step6/revision/sources.csv#S07 — S07_readme
+- [ORFEO](https://zenodo.org/records/19468082)　HPC 混合负载。Training/step6/revision/sources.csv#ORFEO — ORFEO_index
+- [X09](https://doi.org/10.6084/m9.figshare.31654879.v1)　训练采样。Training/step6/revision/sources.csv#X09 — X09_local1
+- [S13](https://arxiv.org/abs/2412.08602)　VQA、ResNet-152。Training/step6/revision/sources.csv#S13 — S13_local1
+- [BT1](https://data.openei.org/submissions/5991)　BUTTER-E 训练。Training/step6/revision/sources.csv#BT1 — BT1_schema
+- [S06](https://github.com/RRZE-HPC/hpc-ai-perf-bench/blob/main/llm/training/README.md)　LLaMA3 继续训练。Training/step6/revision/sources.csv#S06 — S06_archive
+- [HB](https://github.com/RAI-SCC/ResNet)　ResNet50 等。Training/step6/revision/sources.csv#HB — HB_repo
+- [HW](https://data.energystar.gov/api/views/qifb-fcj2.json)　服务器清单与空闲。see EPAraw — HW_local1
+- [KJOB](https://data.nlr.gov/submissions/302)　Kestrel Slurm。see KRAW and KCARD — KJOB_card
+- [EJOB](https://data.nlr.gov/submissions/295)　BT1 对应 Slurm。Training/step6/revision/sources.csv#EJOB — EJOB_nlr
+- [EGL](https://data.nlr.gov/submissions/301)　BT1 同名同窗复查。paired900.csv, eg_n.csv and eg_g.csv — EGL_nlr
+- [IFB](https://huggingface.co/datasets/ibm-research/LLMFineTuningBench)　SFTTrainer 微调。Training/step6/revision/sources.csv#IFB — IFB_card
+- [ZSR](https://zenodo.org/records/21058153)　vLLM 请求重建。Training/step6/revision/sources.csv#ZSR — ZSR_archive
+- [ZBP](https://zenodo.org/records/23585227)　算子、NN1/NN2、推理。Training/step6/revision/sources.csv#ZBP — ZBP_archive
+- [DIST](https://github.com/StellarLuminosity/Energy)　蒸馏及评测。Training/step6/revision/sources.csv#DIST — DIST_logger
+- [ZME](https://zenodo.org/records/22723748)　神经网络训练。Training/step6/revision/sources.csv#ZME — ZME_log
+- [ZBST](https://zenodo.org/records/23313222)　建筑控制强化学习训练。Training/step6/revision/sources.csv#ZBST — ZBST_runs
+- [GH](https://arxiv.org/html/2605.01938v1)　优化器卸载。Training/step6/revision/sources.csv#GH — GH_paper
+- [LISA](https://zenodo.org/records/13685426)　HPC、ML 混合。Training/step6/revision/sources.csv#LISA — LISA_catalog

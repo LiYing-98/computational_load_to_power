@@ -1,0 +1,42 @@
+{
+  "mode": "portfolio",
+  "limit_W": 9000,
+  "purpose": "scenario",
+  "groups": [
+    {
+      "job": "A",
+      "job_nodes": 1,
+      "members": [
+        {
+          "host": "h1",
+          "known_W": 2711.1915450016313,
+          "R_W": 270,
+          "cpu_domain": "RAPL_top0+2_proxy",
+          "R_domain": "RAPL_top0+2_proxy"
+        }
+      ],
+      "source": "frozen SD + explicit what-if 270"
+    },
+    {
+      "job": "B",
+      "job_nodes": 2,
+      "members": [
+        {
+          "host": "h2",
+          "known_W": 2627.1353738450402,
+          "R_W": 310,
+          "cpu_domain": "RAPL_top0+2_proxy",
+          "R_domain": "RAPL_top0+2_proxy"
+        },
+        {
+          "host": "h3",
+          "known_W": 2627.1353738450402,
+          "R_W": 410,
+          "cpu_domain": "RAPL_top0+2_proxy",
+          "R_domain": "RAPL_top0+2_proxy"
+        }
+      ],
+      "source": "frozen LoRA + explicit 310 and 410"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}} · 算电协同</title>
+<style>
+:root{--ink:#183549;--dim:#587082;--sea:#006f66;--pale:#e4f4ef;--line:#dbe5e7;--paper:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:22px}
+body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;margin:0;background:#edf3f5;color:var(--ink);font-size:16px;line-height:1.88;overflow-wrap:anywhere}
+a{color:#0c6085;text-decoration-color:#a4c5d5;text-underline-offset:.24em}
+a:hover{color:var(--sea);text-decoration-color:var(--sea)}
+.layout{display:grid;align-items:start;grid-template-columns:232px minmax(0,980px);gap:26px;max-width:1302px;padding:28px 28px 60px;margin:auto}
+aside{position:sticky;top:22px;max-height:calc(100vh - 48px);overflow:auto}
+.mark{font-size:19px;font-weight:650;letter-spacing:.12em;margin:4px 0;color:#1c4058}
+.eyebrow{font:600 12px/1.7 Arial,sans-serif;letter-spacing:.11em;color:var(--sea)}
+nav{border-top:1px solid #cddade;margin:22px 0;padding-top:12px}
+nav a{display:flex;gap:10px;text-decoration:none;color:#2e4d60;font-size:14px;padding:8px 0}
+nav span{font:12px/2.2 Consolas,monospace;color:var(--sea)}
+.btn{display:inline-block;padding:10px 17px;background:var(--sea);color:white;text-decoration:none;border-radius:7px;font-size:15px}
+.btn:hover{background:#005b56;color:white}.related{font-size:13px;margin:18px 0 0}
+main{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper)}
+header{background:#123246;color:#fff;padding:40px 45px 32px}header .eyebrow{color:#8cdecf}
+header h1{font-size:30px;line-height:1.45;margin:12px 0 23px}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;border-top:1px solid #416073;padding-top:20px}
+.meta span{font-size:13px;color:#d5e2e8}.meta b{display:block;font-weight:600;font-size:27px;line-height:1.45;color:#8ce1d4;font-variant-numeric:tabular-nums}
+article{padding:14px 45px 38px}
+article h2{font-size:23px;line-height:1.55;margin:2.25em 0 .9em;border-top:1px solid var(--line);padding-top:1.25em}
+article h2:first-of-type{border:0;padding-top:0;margin-top:1em}
+h3{margin:1.75em 0 .6em;color:#145772;font-size:18px}strong{font-weight:650}
+p{margin:.8em 0}li{margin:.7em 0}ul,ol{padding-left:1.6em}
+.subtitle{color:var(--dim);font-size:13px}
+#section-0 + p{padding:16px 22px;background:#ebf7f3;border-left:4px solid #288578;border-radius:0 6px 6px 0;margin-top:1em}
+.scroll{overflow-x:auto;margin:1.5em 0;border-top:2px solid #32667a}
+table{width:100%;border-collapse:collapse;margin:auto;font-size:14px;line-height:1.7;font-variant-numeric:tabular-nums;overflow-wrap:normal}
+td,th{border-bottom:1px solid var(--line);padding:10px 9px;vertical-align:top;text-align:left;min-width:84px}
+th{background:#eaf1f4;color:#24495d;font-weight:600}tr:nth-child(even){background:#f8fafb}
+figure{margin:28px auto 24px;text-align:center}figure img{display:block;width:100%;height:auto;cursor:zoom-in;border:1px solid #e5edf1;border-radius:4px}
+figcaption{font-size:13px;margin-top:6px;color:var(--dim)}
+code{background:#edf3f7;border-radius:4px;padding:2px 5px;font:90% Consolas,monospace}footer{padding:16px 45px;font-size:14px;background:#f2f6f7}
+dialog{border:none;background:white;border-radius:9px;width:min(98vw,1700px);padding:10px;text-align:right}dialog::backdrop{background:#102b3fc7}
+dialog img{display:block;width:100%;max-height:84vh;object-fit:contain}button{font:inherit;padding:3px 15px;border-radius:5px;border:1px solid #a8bac4;cursor:pointer;background:#fff;color:var(--ink)}
+@media(max-width:980px){.layout{grid-template-columns:minmax(0,1fr);padding:12px;gap:15px}aside{position:static;max-height:none}nav{display:none}.related{display:none}.btn{float:right;margin-top:-52px}.mark{font-size:16px}header,article,footer{padding:20px 24px}header h1{font-size:25px}}
+@media(max-width:600px){body{font-size:15px}.layout{padding:8px}header,article,footer{padding:18px 15px}header h1{font-size:22px}.meta{grid-template-columns:1fr;gap:10px}.meta b{font-size:22px;display:inline-block;margin-right:12px}.meta span{display:block}article h2{font-size:20px}.scroll{font-size:13px}td,th{min-width:95px}.btn{padding:6px 9px;font-size:13px;margin-top:-44px}.eyebrow{font-size:10px}}
+@media print{@page{size:A4;margin:17mm 14mm}body{background:white;font-size:10.5pt}aside,footer,dialog{display:none!important}.layout{display:block;margin:0;padding:0}main{border:0;overflow:visible}article{padding:0}header{padding:0;color:var(--ink);background:white}header .eyebrow,.meta b,.meta span{color:var(--ink)}.meta{display:flex;justify-content:space-between}.meta b{font-size:16pt}h1,h2,h3,figcaption,thead{break-after:avoid}figure,tr,li{break-inside:avoid}figure img{max-height:225mm;object-fit:contain}table{font-size:8.4pt}td,th{min-width:0;padding:4px 5px;overflow-wrap:anywhere}.scroll{overflow:visible}a{text-decoration:none;color:var(--ink)}article h2{font-size:16pt;margin:1.4em 0 .7em}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside><div class="mark">算电协同</div><div class="eyebrow">TRAINING STEP 6　/　EXP 1</div>
+<nav>{{NAV}}<a href="#extra"><span>附</span>其他时序图</a></nav>
+<a class="btn" href="decision.html">打开预算试算页 ↗</a><div class="related"><a href="../figures/index.csv">图表索引</a>　<a href="../audit/acceptance.csv">分项验收</a><p>正文与图件均可离线阅读。<br>点击图件可放大查看。</p></div></aside>
+<main>
+<header><div class="eyebrow">训练服务器　/　规划容限与证据审查</div><h1>{{TITLE}}</h1>
+<div class="meta"><div><b>288.81 W</b><span>30 kW 供十台的单台余量</span></div><div><b>46 / 46</b><span>父作业及节点集合匹配</span></div><div><b>0 / 334</b><span>已核实完整进线的作业刻钟</span></div></div></header>
+<article>{{MAIN}}<h2 id="extra">附　其他时序图</h2>{{EXTRA}}</article>
+<footer><a href="#section-0">回到结论</a>　·　<a href="main.md">原始报告</a>　·　<a href="../audit/sources.csv">来源登记</a>　·　<a href="../reproducibility/README.md">复现说明</a></footer>
+</main>
+</div>
+<dialog id="large"><button>关闭大图</button><img alt="图件大图"></dialog>
+<script>
+const box=document.getElementById('large');
+for(const image of document.querySelectorAll('figure img')){
+  function zoom(){const target=box.querySelector('img');target.src=image.src;target.alt=image.alt;box.showModal()}
+  image.onclick=zoom;image.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();zoom()}}
+}
+box.onclick=()=>box.close()
+</script></body></html>

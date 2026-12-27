@@ -1,0 +1,16 @@
+﻿id,path,title,source_ids,data,selection,time_basis,units,script,grade
+F01,figures/F01.png,机箱全部输入与部件供电路径,PCAP,results/boundary.csv;results/equipment.csv,物理边界示意，标签取相容分项,同时段,测点及供电归属,src/plots.py,计量设计
+F02,figures/F02.png,同向功率和电量偏差,CASE,results/effects.csv,1000台与单机误差情景,900秒、3600秒、8760小时,W/台、kW、kWh或MWh,src/plots.py,敏感性
+F03,figures/F03.png,30 kW 离散台数阶梯,FROZEN,results/stair.csv;results/critical.csv,单机四卡扩散独立并发，每1W取点,同尺度平均,W/台、台,src/plots.py,容量情景
+F04,figures/F04.png,首个单机扩散,S01,audit/visual_support.csv;results/host_quarter.csv,N10742933，Step1组件数组与Step5通道、掩码、窗,原节奏、刻钟、小时与含尾共同段,小时、W,src/observe.py,既有组件记录
+F05,figures/F05.png,最长共同跨度,S01,audit/visual_support.csv;results/host_quarter.csv,N10742939，Step1组件数组与Step5通道、掩码、窗,原节奏、刻钟、小时与含尾共同段,小时、W,src/observe.py,既有组件记录
+F06,figures/F06.png,双机扩散尾段,S01,audit/visual_support.csv;results/host_quarter.csv,N10742971，按代号首台，掩码为两台共同,原节奏、刻钟、小时与含尾共同段,小时、W,src/observe.py,既有组件记录
+F07,figures/F07.png,Eagle 最早可比,EGL,audit/visual_support.csv;results/eagle_span.csv,18296，Step6来源eg_n和eg_g与修订版paired900,L与Z两解释，原节奏及完整共同刻钟,小时、W,src/observe.py,历史诊断
+F08,figures/F08.png,Eagle 长记录,EGL,audit/visual_support.csv;results/eagle_long.csv,47934，作者终表未纳入，Step6同源,L与Z两解释，原节奏及完整共同刻钟,小时、W,src/observe.py,历史诊断
+F09,figures/F09.png,Eagle 负差例,EGL,audit/visual_support.csv;results/eagle_span.csv,54290，负差原样保留，Step6同源,L与Z两解释，原节奏及完整共同刻钟,小时、W,src/observe.py,历史诊断
+F10,figures/F10.png,不同电源分担和部署结果,D12;D54;XPOWER,audit/psu_points.csv;results/psu.csv;results/feasibility.csv,四个曲线内试算点，超界不外推,同工况平均,W/台及kW,src/supply.py,替代电源情景
+F11,figures/F11.png,八卡平台容量线,S02,results/eight_card.csv,表I的五项语言模型工况，原机型匹配,论文整段均值,W/台及预算,src/supply.py,工况表回算
+F12,figures/F12.png,目标作业及测量支持,S01;KJOB,results/support.csv;results/coverage.csv;results/jobs.csv,五个作业组，前三组为优先16次,整作业、刻钟及小时,次、窗,src/figures.py,调度及组件覆盖
+F13,figures/F13.png,长记录漏峰与支持,EGL,results/eagle_support.csv;results/eagle_shape.csv,author_final与paired_windows均为all，scale_s为900,两种时钟相同完整刻钟,条、W,src/figures.py,压缩诊断
+F14,figures/F14.png,八卡按机器和业务删格,S02,results/paper_summary.csv;results/paper_deletions.csv,hold_task_pair，同一任务两机同时删除,工况均值,W,src/figures.py,同源删格
+F15,figures/F15.png,跨日换机与缺项,FROZEN;CASE,plans/requests/transition.json;plans/responses/transition.json,original逐段台账，两台,2130.25秒，交集秒,秒、kW、kWh、节点小时,src/figures.py,日程试算

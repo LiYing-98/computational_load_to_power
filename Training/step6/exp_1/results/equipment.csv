@@ -1,0 +1,18 @@
+﻿id,device,condition,n_or_options,source_value,input_unit,conversion_to_W_per_node,usable_W,status,source_ids,missing_or_exclusion
+K1,H100 SXM 80GB,三种Kestrel内存分支,4,700,W TDP,4×700为2800热设计,,reference,KP,默认不填额定功耗
+K2,EPYC9554,双路,2,360,W TDP,2×360为720热设计,,reference,AMD,整机负荷取C_proxy且须匹配域
+K3,板内互连,HGX H100 4-GPU参考,卡间直连,NVLink,拓扑,仅计G未含的外置供电,,unresolved,HGX,无独立交换器的参考板不能证明机内无交换
+K4,PCIe交换与扩展,XD665系列,5个PCIe位，系统图列交换部件,未知,W,应逐件相加,,unresolved,XD,需确认为实装，禁止按八卡补NVSwitch
+K5,风扇与泵,XD665,12风扇位，泵归属未定,未知,W,同转速时12p另加机内泵，异速逐件求和,,unresolved,XD,实际风扇数，DLC或液辅风冷，板内水泵
+K6,主板、BMC、局部转换,机箱,1组,未知,W,仅加板端传感器未含部分,,unresolved,XOPT,管理功率与前后级损耗需分开
+K7,DDR5,384GB/768GB/1.5TB,最多24条,未知,W,同一料号同状态按实装数乘,,unresolved,KC,容量不证明条数、负载或控制器域
+K8,SA210S候选,Slingshot11,2个200 Gb/s接口,未知,W,两卡且均未计时2p,,unresolved,SLING,验证卡型及线缆，主机外交换不入
+K9,本地NVMe,3.4TB/14TB,最多8 SFF和2 M.2,未知,W,各盘和控制器分别核对,,unresolved,XOPT,格式化容量不能推实装，不能按10盘上限
+K10,电源,XD665,1+2或2+4分轨,3000,W/只,分路负载除对应效率,,unresolved,XPOWER,不以额定输出加总作N
+A1,MCX75510AAS-HEAT,PCIe5×16无源线参考双卡,2,19.6,W/卡典型,2×19.6,39.2,engineering,CX,非Slingshot网络
+A2,7450 PRO U.3 3.84TB,一块PS0闲置,1,5,W/盘平均RMS,1×5,5,engineering,SSD,仅此盘和状态
+A3,7450 PRO U.3 3.84TB,一块128K顺序读,1,10.5,W/盘平均RMS,1×10.5,10.5,engineering,SSD,不能与同一盘其他状态相加
+A4,7450 PRO U.3 3.84TB,一块128K顺序写,1,12.5,W/盘平均RMS,1×12.5,12.5,engineering,SSD,最大写RMS另见参数表
+A5,DGX H100,200–240V系统上限,6电源4+2,10.2,kW max,×1000上限,10200,engineering,DGX,不将6×3300 W作为运行值
+A6,SR675 V3,EPA 2687113典型配置,24 DIMM,174.2,W,原认证空闲,174.2,historical,EPAraw,选配卡申报未证上机
+A7,UCSC-C245-M8SX,EPA 3624217典型配置,24 DIMM,134.9,W,原认证空闲,134.9,historical,EPAraw,无可核选件，不具备H资格

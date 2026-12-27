@@ -1,0 +1,17 @@
+﻿source_id,group_id,title,version,url_or_path,locator,device,coverage,raw_value,unit,conversion,limitations
+BASE,project,指定基线,3594842b6bf56b4bacf3132141eb6897805cb55c,audit/history.csv,执行包 history.csv,历史成果,固定输入,72,文件,逐件SHA256与Git内容校验,研究审查基线
+FROZEN,Kestrel,Step4 F/B1 + Step5修订 C1,3594842b,Training/step6/revision/plans/frozen.json,SD/LoRA ledger及两份registry,Kestrel,分项口径,详见known_comparison及plans,W/卡与W/台,每机4×单卡份额 + C1,只限相容部署，不含R_proxy
+CASE,synthetic,规划算例,任务书与预案,audit/protocol.md,T01、T06,假设,敏感性,"30000/3000/1,3,5",W/W/%,计算规则见报告,非现场
+EPA4,EPA,ENERGY STAR Computer Servers,v4.0,https://www.energystar.gov/sites/default/files/2025-04/ENERGY%20STAR%20Version%204.0%20Computer%20Servers%20Final%20Specification.pdf,Section 2，3.7–3.9.1，历史host_sources,服务器,主机测试条件,见H_by_protocol_W,W,不与GPU叠加,配置申报，不证实装
+EPAraw,EPA,ENERGY STAR 原表快照,qifb-fcj2,Node/step3/evidence/host_raw/epa.json,pd_id + configuration；原字段见epa_fields,申报主机,原始快照,446,产品记录,341个ID命中969行,见audit/epa.json
+KRAW,Kestrel,Kestrel Jobs Data 实取分区,302 DOI 10.7799/3023270,https://data.nlr.gov/system/files/302/1773544299-esif.hpc.kestrel.job-anon.zip,202509_0.parquet；字节范围与校验见jobs.json,Kestrel,父作业,337977，目标46,行,J÷3600转Wh，非空才对照,无目标能量
+KCARD,Kestrel,Kestrel Slurm 数据卡,NLR 302,https://data.nlr.gov/system/files/302/1773549083-datacard_0.md,Data Collection，字段表，timestamp note,Kestrel,时区和父作业,时区偏移随夏令时,UTC,Denver假设仅诊断,无step和重试完整链
+SACCT,Slurm,Slurm sacct,在线字段说明,https://slurm.schedmd.com/sacct.html,ConsumedEnergy 与 ConsumedEnergyRaw,调度统计,原始能量含义,J,J,相同时段除秒,非独占不能归因，不能证表计边界
+MIR312,Kestrel,OEDI Generative AI Workload Power Profiles,10.7799/3025227,https://data.openei.org/submissions/8651,同源目录,Kestrel,替代入口,无额外电表,无,去重,不扩样
+MIR302,Kestrel,OEDI Kestrel Jobs Data,10.7799/3023270,https://data.openei.org/submissions/8643,同源目录,Kestrel,替代入口,父作业,无,去重,无跨端同步证据
+ISCA,LatifHGX,Scalable and Energy-Efficient AI,10.3390/ai7070232,https://www.mdpi.com/2673-2688/7/7/232,测量，Table 1、2及Data Availability,H100 与 B200,8+8工况,见literature_check,W/GPU，秒,×8仅与S02查重,正文提20s IPMI，表1为GPU，场景加权不能还原逐工况N
+ISCACODE,LatifHGX,ISCA code availability,查阅日,https://github.com/iscaas/System-Level-H100-Vs-B200-Profiling,原文链接与README接口,H100 与 B200,原流检索,empty repository,无,不执行,未取到独立原流
+X09P,Elsayed,Characterization of high-resolution AI data center training workloads,10.1038/s41597-026-07496-6,https://pmc.ncbi.nlm.nih.gov/articles/PMC13538459/,Data availability，回到Figshare 31654879,多配置,数据说明,同X09,无,去重,未补独立进线
+CMU,CMU_compilation,Empirically-calibrated H100 node power models,10.1088/2753-3751/ae2486,https://doi.org/10.1088/2753-3751/ae2486,Data availability 与互连分摊,H100,对应KiltHub v1,29067572,存档号,power和tot_power分列,不能另计S03/S13/S04
+NEF,NEF,Inria Estimating power consumption on Nef,2020-12-03,https://sed-sam-blog.gitlabpages.inria.fr/goodpractices/poc/tools/2020/12/03/estimating-power-consumption-and-carbon-impact-of-deep-learning-on-nef.html,server measure，idle correction,R740 T4 / T640,训练与iDRAC,5秒，R740最小156,s与W,无逐窗合计,训练与GPU估算是否同次未证，最小值非同域基础
+PA,own,论文工况摘录与复核,3594842b,Training/step6/audit/paper_columns.csv,VIN表1–3，Latif I–II,三台,报告均值,7+16,行,N减全卡及可比CPU,仅表值，原始来源见VIN及S02

@@ -1,0 +1,135 @@
+[
+  {
+    "cmd": "common start",
+    "sha256": "3dff275e85487651f1c56dbb24ee073133785fdccedba4968733df3bcdd7d301",
+    "exit": 0,
+    "stdout": "kit 0 {\"status\": \"PASS\", \"scope\": \"checker_only\", \"positive\": 1, \"negative\": 9}\r\r\nKIT_OK 22 digests, 6 tasks, 16 priority runs, 72 historical inputs, 15 synthetic requests\r\r\n \r\nbaseline_local 1 {'EXACT': 70, 'DIFFERENT': 2} \r\nchecker_selftest 0 PASS \r\nbaseline_fixed 0 {'EXACT': 72} \r\nfixed plans 12 protected 918\r\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "decisions",
+    "sha256": "0d955fd08827a4668abead01c6929ab10b00f7f62e53ae0965789bcf14bb946d",
+    "exit": 0,
+    "stdout": "{'known_W': 2711.1915450016313, 'LoRA_per_host_W': 2627.1353738450402, 'B_ratio_pct': [26.793932162945286, 84.03046778924221], 'R_table_pct': [30.762526222298813, 69.10576339480065], 'matched_physical_R': 0}\r\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "plots",
+    "sha256": "91688204522c3ab16c3224b0d2013d18b8c4b756b4d23b29e662864b16c26172",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "cmd": "hosts",
+    "sha256": "ad60c708f9d61d8f83ef4fe17365a0bc8c553f8d3cdb31de7996235fc7caa18b",
+    "exit": 0,
+    "stdout": "36 0\r\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "jobs",
+    "sha256": "235a478dc8bf3bb95fd7dccf59d4325e0f134de9cf0d78d67892216648483d3b",
+    "exit": 0,
+    "stdout": "Counter({'COMPLETED': 35, 'CANCELLED': 11}) 0 {'Denver_start_minus_slurm_s': [4.889987, 41.121019], 'Denver_end_minus_slurm_s': [0.028455, 1.117261], 'UTC_start_minus_slurm_s': [-21595.110013, -21558.878981]}\r\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "observe",
+    "sha256": "6ed586a6e0f5d989c4c0fdf022c1da2777654c6b44d1482b89aeb82153f4d71a",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "cmd": "support",
+    "sha256": "6b9de3a2464870dbcffe915d940650073d06801a4a0a4438294187cedf408f54",
+    "exit": 0,
+    "stdout": "1312 4.4656189857050776e-10\r\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "supply",
+    "sha256": "0e1af8a2286641ad8e5e4b1381edc3c10ee3db3c3db22a6cceb848632c023284",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "cmd": "dynamics",
+    "sha256": "d51471abdc299d0465424d33e162edb0b427ba0420f37bdc4c0113bd9bc974a5",
+    "exit": 0,
+    "stdout": "          scope author_final  records  parents  codes  blocks  completed  timeout       wall_h  max_span_h  nominal_q   L95  Lfull  paired_q  paired_h4  paired_records  paired_parents  paired_blocks  paired_h  max_observed_h  longest_chain_h  multi_q_records  multi_h_records\r\n            all          all    15832      312     45      65        854    14146 11667.978181    28.19573      39488 39441  39324     34599       4938           11743             288             49   8649.75            28.0             28.0             5307              875\r\n      span_ge24          all       10       10      9       2          0        9   271.977673    28.19573       1083  1083   1083      1047        258              10              10              2    261.75            28.0             28.0               10               10\r\ncontinuous_ge24          all        8        8      8       1          0        7   217.859053    28.19573        867   867    867       867        213               8               8              1    216.75            28.0             28.0                8                8\r\n    scope clock  scale_s  records  mean_Bstar_peak_miss_W  mean_Nstar_peak_miss_W\r\n      all     L      900     5307                    7.24                    3.44\r\n      all     Z      900     5307                    1.81                    1.12\r\n      all     L     3600      875                    6.45                    3.25\r\n      all     Z     3600      875                    1.01                    0.76\r\nspan_ge24     L      900       10                   32.43                   28.04\r\nspan_ge24     Z      900       10                   17.79                   16.94\r\nspan_ge24     L     3600       10                   25.63                   21.37\r\nspan_ge24     Z     3600       10                   12.78                   12.78\r\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "contrast",
+    "sha256": "38210e17bf83a3cf5eb899f1fa5d0dab959bfc901e26df3c48fedafda02c88f3",
+    "exit": 0,
+    "stdout": "quantity          split      information  cell_abs_mean_W  mean_abs_pct_reported_N  worst_cell_W  improved  worsened\r\n       B hold_task_pair         business           525.50                     9.44        688.00         8         8\r\n       B hold_task_pair           common           494.52                     8.76        728.29         0         0\r\n       B hold_task_pair          machine           207.73                     3.77       1038.71        14         2\r\n       B hold_task_pair machine_business           241.28                     4.42        969.50        13         3\r\n       B hold_card_pair         business            44.75                     6.47         87.42         4         2\r\n       B hold_card_pair           common            54.94                     8.06        118.10         0         0\r\n       R hold_card_pair         business            22.83                     3.24         41.68         3         3\r\n       R hold_card_pair           common            22.83                     3.28         44.24         0         0\r\n           min      max\r\nscale                  \r\nh      244.988  367.513\r\njoint  283.892  308.256\r\nq      203.398  545.367\r\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "evidence",
+    "sha256": "c0e563a48ebaab2b81c398884706517a08244779deb508063b86f3d89de5ea33",
+    "exit": 0,
+    "stdout": "sources 66 G deviations ['-0.6', '-0.2', '0.0', '-0.4', '-0.6', '0.0', '0.0', '0.2']\r\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "registry",
+    "sha256": "5847f2840a6fbfb05ec283dcf15905747242f18d75b8027f09dbc1f15d5f92ab",
+    "exit": 0,
+    "stdout": "Counter({'unresolved': 21, 'engineering': 14, 'scenario': 12})\r\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "exam",
+    "sha256": "e5542cc5da18c7ded39dd2daa632f395a137dc86ba98a65c1f1a043766c8cd2d",
+    "exit": 0,
+    "stdout": "official_15 0 PASS \r\nofficial_verify 0 PASS \r\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "plans",
+    "sha256": "2bc67b62603a0480cf7c024e693dda68feccbbd8faf5f6852adf18145b0a25ff",
+    "exit": 0,
+    "stdout": "plans 35 legacy 12 trials 20\r\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "challenge",
+    "sha256": "dc4d783694992cac17d4fb52b23148d55c010717b02793cdca444f39bc4f21fc",
+    "exit": 0,
+    "stdout": "131 CLI calls 94 variations 0 failures []\r\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "figures",
+    "sha256": "5c0eba01cd53a81bb623c923a5371ff62bc9a166174d80391bd75025ec7480b2",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "cmd": "verify_raw",
+    "sha256": "8ce0ce684fa0c5b0d6ccf9a0a9f4b33923dfc48b8d972b822d80462d783cdbc6",
+    "exit": 0,
+    "stdout": "{'result': 'PASS', 'streams': 598, 'records': 10302889, 'keys': 46, 'input_digest': 'dcad6de800fb565d850b163902e2eddae48aabd1ed1c7336f9a1cdaf3012f137', 'mean_checks': 2624, 'max_W_error': 4.4701664592139423e-10, 'max_J_error': 5.662441253662109e-07, 'scheduling_time_max_abs_s': 7.105427357601002e-15, 'partition_h100': Counter({'rows': 23090, 'completed': 14530, 'zero': 2529, 'positive': 0, 'completed_raw': 0})}\r\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "crosscheck",
+    "sha256": "6b8ee96064920c0e3bc483dde50fc5aa2e60de0edf837fba9d9211942767f782",
+    "exit": 0,
+    "stdout": "[('budget', 30), ('discrete', 955), ('energy_peak', 91), ('PSU_and_bounds', 42), ('paper_table', 372), ('Eagle', 12364), ('plan_accounting', 35), ('calls', 158), ('boundaries', 47)]\r\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "common finish",
+    "sha256": "3dff275e85487651f1c56dbb24ee073133785fdccedba4968733df3bcdd7d301",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+]
