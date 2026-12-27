@@ -1,0 +1,68 @@
+{
+  "status": "completed_with_blockers",
+  "review": "pending",
+  "R0_R6": "PASS",
+  "T06": "BLOCKED",
+  "publish": false,
+  "freeze": false,
+  "commit": "4ff520dc2678f5a2dce241a8a04adb097919bd44",
+  "regression_rows": 173,
+  "local_document_links": 106,
+  "formal_checks": [
+    {
+      "argv": [
+        "$WORKSPACE\\computational_load_to_power\\step4\\.venv\\Scripts\\python.exe",
+        "-B",
+        "examples/check.py",
+        "$WORKSPACE\\computational_load_to_power\\Training\\step5\\revision\\tests\\actual.json"
+      ],
+      "cwd": "$WORKSPACE\\.runtime\\Training_step5_revision_input\\Training_step5_revision",
+      "exit_code": 0,
+      "stdout": "Adapter export matches all 13 examples. Verify provenance separately.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "$WORKSPACE\\computational_load_to_power\\step4\\.venv\\Scripts\\python.exe",
+        "-B",
+        "fixtures/check_research.py",
+        "$WORKSPACE\\computational_load_to_power\\Training\\step5\\revision\\tests\\research_actual.json"
+      ],
+      "cwd": "$WORKSPACE\\.runtime\\Training_step5_revision_input\\Training_step5_revision",
+      "exit_code": 0,
+      "stdout": "Adapter results match; review provenance separately\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "$WORKSPACE\\computational_load_to_power\\step4\\.venv\\Scripts\\python.exe",
+        "-B",
+        "tools/check.py",
+        "--handoff",
+        "$WORKSPACE\\computational_load_to_power\\Training\\step5\\revision"
+      ],
+      "cwd": "$WORKSPACE\\.runtime\\Training_step5_revision_input\\Training_step5_revision",
+      "exit_code": 0,
+      "stdout": "{\"verified_kit_files\": 28, \"handoff\": \"STRUCTURE_OK\"}\n",
+      "stderr": ""
+    }
+  ],
+  "all_input_digests_and_git_state_unchanged": true,
+  "reference_counts": {
+    "local": 229,
+    "public": 242,
+    "kit": 29
+  },
+  "previous_status": {
+    "head": "fff442288570957431b7394fbb74d5a543d927fd",
+    "branch": "codex/mlenergy-phase6-step8",
+    "status_sha256": "8e50c9987c44c56bc954de586f3aa7ae3ec48885d63319ea868c51d4d7d9e5e2",
+    "status_counts": {
+      " D": 12728,
+      " M": 3,
+      "??": 117363
+    },
+    "excluded": "Training/step5/revision"
+  },
+  "structure_only_is_insufficient": true
+}

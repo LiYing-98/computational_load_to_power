@@ -1,0 +1,40 @@
+﻿case,status,wanted,observed,reason,api_cli_equal,known,missing,total
+no_horizon,PASS,ok,ok,assume_reference_four_card_occupation|archive_mix_21_LoRA_25_SD|job_size_unverified_lower_bound,True,,,
+partial_card,PASS,unknown,unknown,partial_node_unidentified,True,0.0,0.25,
+unknown_offload,PASS,unknown,unknown,offload_setting_unvalidated,True,0.0,0.25,
+unsupported_workers,PASS,unknown,unknown,loader_setting_unvalidated,True,0.0,0.25,
+new_platform,PASS,unknown,unknown,platform_unverified,True,0.0,0.25,
+new_domain,PASS,unknown,unknown,different_measurement_domain,True,0.0,0.25,
+missing_platform,PASS,unknown,unknown,platform_unverified,True,0.0,0.25,
+unknown_model_family,PASS,unknown,unknown,business_unsupported,True,0.0,0.25,
+unknown_state,PASS,unknown,unknown,no_reference_for_unknown,True,0.0,0.25,
+ready_not_idle,PASS,unknown,unknown,no_reference_for_ready,True,0.0,0.25,
+idle_not_zero,PASS,unknown,unknown,no_reference_for_idle,True,0.0,0.25,
+off_not_zero,PASS,unknown,unknown,no_reference_for_off,True,0.0,0.25,
+gaps,PASS,partial,partial,assume_reference_four_card_occupation|archive_mix_21_LoRA_25_SD|job_size_unverified_lower_bound,True,0.020842907850359242,0.16666666666666666,
+duplicate,PASS,ok,ok,archive_mix_21_LoRA_25_SD|job_size_unverified_lower_bound,True,0.06252872355107772,0.0,0.06252872355107772
+pool,PASS,ok,ok,assume_reference_four_card_occupation|archive_mix_21_LoRA_25_SD|independent_pool_multiple_jobs,True,0.6252872355107773,0.0,0.6252872355107773
+bad_pool,PASS,reject,reject,pool independence and count must be explicit,True,,,
+cross_pool,PASS,reject,reject,overlapping aggregate pools,True,,,
+bad_card,PASS,reject,reject,invalid local card IDs,True,,,
+duplicate_card,PASS,reject,reject,invalid local card IDs,True,,,
+mutually_exclusive,PASS,reject,reject,card count conflict,True,,,
+too_few_nodes,PASS,reject,reject,physical task count exceeds declared job_nodes,True,,,
+exclusive_states,PASS,reject,reject,ambiguous allocation or state,True,,,
+unknown_allocation,PASS,reject,reject,ambiguous allocation or state,True,,,
+no_telemetry,PASS,reject,reject,invalid fields in occupancy,True,,,
+invalid_horizon,PASS,reject,reject,nonpositive external horizon,True,,,
+future_anchor,PASS,reject,reject,start_at later than occupancy,True,,,
+no_anchor,PASS,ok,ok,assume_reference_four_card_occupation|no_start_anchor|fallback_from_C3B300|job_size_unverified_lower_bound,True,0.06507425713894047,0.0,0.06507425713894047
+unknown_business,PASS,ok,ok,assume_reference_four_card_occupation|no_business|archive_mix_21_LoRA_25_SD|fallback_from_C1|job_size_unverified_lower_bound,True,0.06252872355107772,0.0,0.06252872355107772
+holdout_size,PASS,ok,ok,assume_reference_four_card_occupation|job_size_unknown|fallback_from_C2N|job_size_unverified_lower_bound,True,0.06039047533727299,0.0,0.06039047533727299
+total_cards,PASS,allocation_required,allocation_required,,True,,,
+bad_count,PASS,reject,reject,positive total and four-card reference required,True,,,
+no_test_override,PASS,reject,reject,test parameters cannot override measured library,True,,,
+no_negative,PASS,reject,reject,invalid power,True,,,
+no_nan,PASS,reject,reject,invalid active count,True,,,
+touching,PASS,ok,ok,assume_reference_four_card_occupation|archive_mix_21_LoRA_25_SD|job_size_unverified_lower_bound,True,0.06252872355107772,0.0,0.06252872355107772
+false_restart,PASS,reject,reject,"one task has conflicting configuration or start (start_at, task=x)",True,,,
+unassigned_plan,PASS,unknown,unknown,no_state_in_interval,True,0.0,0.25,
+idle_row_with_task,PASS,reject,reject,non-running state has task fields,True,,,
+unequal_domains,PASS,partial,partial,assume_reference_four_card_occupation|archive_mix_21_LoRA_25_SD|job_size_unverified_lower_bound,True,0.06252872355107772,0.25,

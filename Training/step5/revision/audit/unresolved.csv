@@ -1,0 +1,14 @@
+﻿id,task,status,question,effect,needed,current_treatment,evidence
+T06,原 Step5,BLOCKED,能否迁移到真实新环境,实际可读、留平台均 0/46，误差未知,第二平台同任务同域实测、测点与资产映射、真实开工、可读日志及独立盲测,R3 仅验程序，禁止平台间参数迁移,reports/platform.md
+U01,T06,BLOCKED,预测时可读性,先结束不足以证明已入库,同一时基下的历史版本及归档可读时间,prior 仅作回顾性分析,audit/platform/clock.csv
+U02,T06,BLOCKED,真实开工与共同起点的关系,首段校验只有条件锚点,调度和进程、首批、读表事件同步,无可靠起点回退常值,examples/summary.csv
+U03,T06,BLOCKED,代号能否识别独立物理设备,无交集未证明陌生机器泛化,资产标识、绑定、独占、角色、功率与频率设置,无代号交集仅作敏感性分析,audit/platform/folds.csv
+U04,T06,BLOCKED,跨平台及跨业务,仅有一个平台,至少再一平台的同任务同精度同负载对照、计量域图及设备校准、独立训练和推理实测,外部平台返回未知，不沿用推理参数,audit/platform/schemes.csv
+U05,T01,BLOCKED,顶层域与物理路数,双顶层代理不能承诺封装全覆盖,逐台域图、计数器、时钟与独立计量,保留顶层 0+2，不叠加子域,registry/applicability.csv
+U06,T05,BLOCKED,部分卡运行,不可按卡数缩放,同机同任务固定其他因素的 1、2、4 卡对照,部分卡整台未知,reports/interface.md
+U07,T05,BLOCKED,卸载和加载效应,无独立效应参数,固定作业与硬件切换实际卸载和加载设置,不外推特定开关,reports/interface.md
+U08,T05,BLOCKED,混部和空闲,没有同机配对的增量,空闲、就绪、单任务及并发运行同域配对,每台机器只计一次，缺参未知,reports/interface.md
+U09,T07,BLOCKED,整机输入,不能据 CPU 代理宣称整机精度,同机全域及外部输入的同步样本,不拟合剩余项或整机,reports/main.md
+U10,T03,BLOCKED,首段与后续偏差的机制,仍有主机等混杂因素,阶段、角色、事件和进程负载记录,保留假设及反例,figures/F02.png
+U11,T01,BLOCKED,5 次单节点扩散元数据缺失,身份与配置受限,原作业配置记录,沿用原样本，未用相邻记录填充,reports/main.md
+U12,T06,BLOCKED,已选策略能否在未见样本上重复,策略经过事后选择,按新日期和新主机整次留出，预先约定指标及容限后独立盲测,不宣称达标、泛化改善或冻结,reports/recheck.md

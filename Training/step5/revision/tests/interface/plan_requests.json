@@ -1,0 +1,586 @@
+{
+  "single_SD": {
+    "plan": {
+      "plan_id": "single_SD",
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "servers": [
+        {
+          "id": "A"
+        }
+      ],
+      "periods": [
+        {
+          "entity": "A",
+          "task": "s",
+          "state": "running",
+          "cards": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "business": "SD",
+          "job_nodes": 1
+        }
+      ],
+      "model": "auto",
+      "step_s": 900,
+      "start": "2026-01-01T23:58:00",
+      "end": "2026-01-02T00:13:00"
+    }
+  },
+  "power_only": {
+    "plan": {
+      "plan_id": "power_only",
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "servers": [
+        {
+          "id": "A"
+        }
+      ],
+      "periods": [
+        {
+          "entity": "A",
+          "task": "u",
+          "state": "running"
+        }
+      ],
+      "model": "auto",
+      "step_s": 900
+    }
+  },
+  "scale_only": {
+    "plan": {
+      "plan_id": "scale_only",
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "servers": [
+        {
+          "id": "occupied",
+          "pool_size": 1000,
+          "independent": true
+        }
+      ],
+      "periods": [
+        {
+          "entity": "occupied",
+          "task": "separate_jobs",
+          "state": "running"
+        }
+      ],
+      "model": "auto",
+      "step_s": 900,
+      "start": "2026-01-01T23:58:00",
+      "end": "2026-01-02T00:58:00"
+    }
+  },
+  "parallel_900": {
+    "plan": {
+      "plan_id": "parallel_900",
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "servers": [
+        {
+          "id": "batch_A",
+          "pool_size": 8,
+          "independent": true
+        },
+        {
+          "id": "batch_B",
+          "pool_size": 4,
+          "independent": true
+        }
+      ],
+      "periods": [
+        {
+          "entity": "batch_A",
+          "task": "a",
+          "state": "running",
+          "active_cards": 4,
+          "business": "LoRA",
+          "job_nodes": 8
+        },
+        {
+          "entity": "batch_B",
+          "task": "b",
+          "state": "running",
+          "business": "SD",
+          "active_cards": 4,
+          "job_nodes": 4
+        }
+      ],
+      "model": "auto",
+      "step_s": 900,
+      "start": "2026-01-01T23:58:00",
+      "end": "2026-01-02T02:03:00"
+    }
+  },
+  "changing_900": {
+    "plan": {
+      "plan_id": "changing_900",
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "servers": [
+        {
+          "id": "A"
+        },
+        {
+          "id": "B"
+        }
+      ],
+      "periods": [
+        {
+          "entity": "A",
+          "task": "in",
+          "state": "running",
+          "business": "LoRA",
+          "start": "2026-01-01T23:58:00",
+          "end": "2026-01-02T00:12:40"
+        },
+        {
+          "entity": "A",
+          "task": "next",
+          "state": "running",
+          "business": "SD",
+          "start": "2026-01-02T00:12:40",
+          "end": "2026-01-02T01:00:30"
+        },
+        {
+          "entity": "B",
+          "task": "b",
+          "state": "running",
+          "business": "SD"
+        }
+      ],
+      "model": "auto",
+      "step_s": 900,
+      "start": "2026-01-01T23:58:00",
+      "end": "2026-01-02T01:00:30"
+    }
+  },
+  "parallel_3600": {
+    "plan": {
+      "plan_id": "parallel_3600",
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "servers": [
+        {
+          "id": "batch_A",
+          "pool_size": 8,
+          "independent": true
+        },
+        {
+          "id": "batch_B",
+          "pool_size": 4,
+          "independent": true
+        }
+      ],
+      "periods": [
+        {
+          "entity": "batch_A",
+          "task": "a",
+          "state": "running",
+          "active_cards": 4,
+          "business": "LoRA",
+          "job_nodes": 8
+        },
+        {
+          "entity": "batch_B",
+          "task": "b",
+          "state": "running",
+          "business": "SD",
+          "active_cards": 4,
+          "job_nodes": 4
+        }
+      ],
+      "model": "auto",
+      "step_s": 3600,
+      "start": "2026-01-01T23:58:00",
+      "end": "2026-01-02T02:03:00"
+    }
+  },
+  "changing_3600": {
+    "plan": {
+      "plan_id": "changing_3600",
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "servers": [
+        {
+          "id": "A"
+        },
+        {
+          "id": "B"
+        }
+      ],
+      "periods": [
+        {
+          "entity": "A",
+          "task": "in",
+          "state": "running",
+          "business": "LoRA",
+          "start": "2026-01-01T23:58:00",
+          "end": "2026-01-02T00:12:40"
+        },
+        {
+          "entity": "A",
+          "task": "next",
+          "state": "running",
+          "business": "SD",
+          "start": "2026-01-02T00:12:40",
+          "end": "2026-01-02T01:00:30"
+        },
+        {
+          "entity": "B",
+          "task": "b",
+          "state": "running",
+          "business": "SD"
+        }
+      ],
+      "model": "auto",
+      "step_s": 3600,
+      "start": "2026-01-01T23:58:00",
+      "end": "2026-01-02T01:00:30"
+    }
+  },
+  "midnight_all": {
+    "plan": {
+      "plan_id": "midnight_all",
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "servers": [
+        {
+          "id": "occupied",
+          "pool_size": 8,
+          "independent": true
+        }
+      ],
+      "periods": [
+        {
+          "entity": "occupied",
+          "task": "a",
+          "state": "running",
+          "active_cards": 4,
+          "job_nodes": 8,
+          "business": "LoRA",
+          "start_at": "2026-01-01T23:58:00"
+        }
+      ],
+      "model": "C3B300",
+      "step_s": 900,
+      "start": "2026-01-01T23:58:00",
+      "end": "2026-01-02T00:13:00"
+    }
+  },
+  "midnight_left": {
+    "plan": {
+      "plan_id": "midnight_left",
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "servers": [
+        {
+          "id": "occupied",
+          "pool_size": 8,
+          "independent": true
+        }
+      ],
+      "periods": [
+        {
+          "entity": "occupied",
+          "task": "a",
+          "state": "running",
+          "active_cards": 4,
+          "job_nodes": 8,
+          "business": "LoRA",
+          "start_at": "2026-01-01T23:58:00"
+        }
+      ],
+      "model": "C3B300",
+      "step_s": 900,
+      "start": "2026-01-01T23:58:00",
+      "end": "2026-01-02T00:00:00"
+    }
+  },
+  "midnight_right": {
+    "plan": {
+      "plan_id": "midnight_right",
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "servers": [
+        {
+          "id": "occupied",
+          "pool_size": 8,
+          "independent": true
+        }
+      ],
+      "periods": [
+        {
+          "entity": "occupied",
+          "task": "a",
+          "state": "running",
+          "active_cards": 4,
+          "job_nodes": 8,
+          "business": "LoRA",
+          "start_at": "2026-01-01T23:58:00"
+        }
+      ],
+      "model": "C3B300",
+      "step_s": 900,
+      "start": "2026-01-02T00:00:00",
+      "end": "2026-01-02T00:13:00"
+    }
+  },
+  "missing_anchor": {
+    "plan": {
+      "plan_id": "missing_anchor",
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "servers": [
+        {
+          "id": "occupied",
+          "pool_size": 8,
+          "independent": true
+        }
+      ],
+      "periods": [
+        {
+          "entity": "occupied",
+          "task": "a",
+          "state": "running",
+          "active_cards": 4,
+          "job_nodes": 8,
+          "business": "LoRA"
+        }
+      ],
+      "model": "C3B300",
+      "step_s": 900,
+      "start": "2026-01-01T23:58:00",
+      "end": "2026-01-02T00:13:00"
+    }
+  },
+  "mixed_known_subtotal": {
+    "plan": {
+      "plan_id": "mixed_known_subtotal",
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "servers": [
+        {
+          "id": "A"
+        },
+        {
+          "id": "B"
+        }
+      ],
+      "periods": [
+        {
+          "entity": "A",
+          "task": "one",
+          "state": "running",
+          "cards": [
+            0,
+            1
+          ]
+        },
+        {
+          "entity": "A",
+          "task": "two",
+          "state": "running",
+          "cards": [
+            2,
+            3
+          ]
+        },
+        {
+          "entity": "B",
+          "task": "three",
+          "state": "running",
+          "business": "SD"
+        }
+      ],
+      "model": "auto",
+      "step_s": 900,
+      "start": "2026-01-01T23:58:00",
+      "end": "2026-01-02T00:13:00"
+    }
+  },
+  "offload_unsupported": {
+    "plan": {
+      "plan_id": "offload_unsupported",
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "servers": [
+        {
+          "id": "A"
+        }
+      ],
+      "periods": [
+        {
+          "entity": "A",
+          "task": "x",
+          "state": "running",
+          "business": "LoRA",
+          "offload": "disabled"
+        }
+      ],
+      "model": "auto",
+      "step_s": 900,
+      "start": "2026-01-01T23:58:00",
+      "end": "2026-01-02T00:13:00"
+    }
+  },
+  "idle_unknown": {
+    "plan": {
+      "plan_id": "idle_unknown",
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "servers": [
+        {
+          "id": "A"
+        }
+      ],
+      "periods": [
+        {
+          "entity": "A",
+          "state": "idle"
+        }
+      ],
+      "model": "auto",
+      "step_s": 900,
+      "start": "2026-01-01T23:58:00",
+      "end": "2026-01-02T00:13:00"
+    }
+  },
+  "overlap_rejected": {
+    "plan": {
+      "plan_id": "overlap_rejected",
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "servers": [
+        {
+          "id": "A"
+        }
+      ],
+      "periods": [
+        {
+          "entity": "A",
+          "task": "x",
+          "state": "running",
+          "cards": [
+            0,
+            1
+          ]
+        },
+        {
+          "entity": "A",
+          "task": "y",
+          "state": "running",
+          "cards": [
+            1,
+            2
+          ]
+        }
+      ],
+      "model": "auto",
+      "step_s": 900,
+      "start": "2026-01-01T23:58:00",
+      "end": "2026-01-02T00:13:00"
+    }
+  },
+  "cards_7_compact": {
+    "plan": {
+      "plan_id": "cards_7_compact",
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "servers": [
+        {
+          "id": "full",
+          "pool_size": 1,
+          "independent": true
+        },
+        {
+          "id": "partial",
+          "pool_size": 1,
+          "independent": true
+        }
+      ],
+      "periods": [
+        {
+          "entity": "full",
+          "task": "full",
+          "state": "running",
+          "active_cards": 4
+        },
+        {
+          "entity": "partial",
+          "task": "partial",
+          "state": "running",
+          "active_cards": 3
+        }
+      ],
+      "model": "auto",
+      "step_s": 900,
+      "start": "2026-01-01T23:58:00",
+      "end": "2026-01-02T00:13:00"
+    }
+  },
+  "cards_7_spread": {
+    "plan": {
+      "plan_id": "cards_7_spread",
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "servers": [
+        {
+          "id": "partial",
+          "pool_size": 7,
+          "independent": true
+        }
+      ],
+      "periods": [
+        {
+          "entity": "partial",
+          "task": "partial",
+          "state": "running",
+          "active_cards": 1
+        }
+      ],
+      "model": "auto",
+      "step_s": 900,
+      "start": "2026-01-01T23:58:00",
+      "end": "2026-01-02T00:13:00"
+    }
+  },
+  "cards_8_compact": {
+    "plan": {
+      "plan_id": "cards_8_compact",
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "servers": [
+        {
+          "id": "full",
+          "pool_size": 2,
+          "independent": true
+        }
+      ],
+      "periods": [
+        {
+          "entity": "full",
+          "task": "full",
+          "state": "running",
+          "active_cards": 4
+        }
+      ],
+      "model": "auto",
+      "step_s": 900,
+      "start": "2026-01-01T23:58:00",
+      "end": "2026-01-02T00:13:00"
+    }
+  },
+  "cards_8_spread": {
+    "plan": {
+      "plan_id": "cards_8_spread",
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "servers": [
+        {
+          "id": "partial",
+          "pool_size": 8,
+          "independent": true
+        }
+      ],
+      "periods": [
+        {
+          "entity": "partial",
+          "task": "partial",
+          "state": "running",
+          "active_cards": 1
+        }
+      ],
+      "model": "auto",
+      "step_s": 900,
+      "start": "2026-01-01T23:58:00",
+      "end": "2026-01-02T00:13:00"
+    }
+  }
+}

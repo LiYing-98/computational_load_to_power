@@ -1,0 +1,942 @@
+{
+  "fixed_commit": "4ff520dc2678f5a2dce241a8a04adb097919bd44",
+  "fixed_sha256": {
+    "src/groups.py": "a9a6d130add05272435929e28a1f25c5764852b8855081258393fb7978efac63",
+    "src/common.py": "46d1cd1c8ee4b416250d962a3aba223da1083c2f3095a9d3e307b546dad87ee3",
+    "audit/groups.csv": "f127cff75dfa24a66ce81104f99f5f5aa6a59dd83c3eb974a7d7deb4dd02b040",
+    "audit/folds.csv": "257a2d9d6f53149a544a477e23169cee5135f64e7cd73c0910a485e11e024f49",
+    "audit/splits.csv": "69c24ba44c94263103ec950609ce2a67edfbdecd4c71ded0d67e081204d47406",
+    "audit/clock_check.csv": "bbe019d797a8151e807786967d3b935461ae76cc4eba955889789ee8e729c09d"
+  },
+  "split_lock": {
+    "groups.csv": "f127cff75dfa24a66ce81104f99f5f5aa6a59dd83c3eb974a7d7deb4dd02b040",
+    "requests.csv": "bdffc13706edb24d75d1aeb0bab73a37e7666824e8b123304550c1b9709b4996",
+    "splits.csv": "69c24ba44c94263103ec950609ce2a67edfbdecd4c71ded0d67e081204d47406",
+    "folds.csv": "257a2d9d6f53149a544a477e23169cee5135f64e7cd73c0910a485e11e024f49",
+    "clock_check.csv": "bbe019d797a8151e807786967d3b935461ae76cc4eba955889789ee8e729c09d"
+  },
+  "revised_file": "src/groups.py",
+  "revised_sha256": "cd6796d9ae249aeb052bd6d9037eaca5bf6875b691ea4cb892d437f29d5aa448",
+  "fixed_import": "src/groups.py and src/common.py, no main",
+  "kit_sha256": {
+    "fixtures/research.json": "a9c835fa41465a5507dc904b4052ae638e96776bfc12bd3ae8f8c68286193d10",
+    "examples/cases.json": "5b119a8c7390cdd1379eec7296695e85a63bb2fa88ee75a0f0bc5f5478d1ac1a"
+  },
+  "synthetic_pairs": 345,
+  "real_pairs": 16928,
+  "duplicate_id_test": {
+    "fixed": "duplicate run",
+    "revised": "duplicate run"
+  },
+  "h01_adaptation": "Only set platform=TEST and domain=synthetic in the test adapter. H01_target is an audit label.",
+  "selector_inputs": {
+    "X01": {
+      "target": {
+        "id": "t",
+        "platform": "A",
+        "domain": "D",
+        "group": "T",
+        "starts": 100
+      },
+      "history": [
+        {
+          "id": "h1",
+          "platform": "A",
+          "domain": "D",
+          "group": "1",
+          "comparable": true,
+          "ends": 90
+        },
+        {
+          "id": "h2",
+          "platform": "B",
+          "domain": "D",
+          "group": "2",
+          "comparable": true,
+          "ends": 90
+        },
+        {
+          "id": "h3",
+          "platform": "B",
+          "domain": "D",
+          "group": "T",
+          "comparable": true,
+          "ends": 90
+        },
+        {
+          "id": "h4",
+          "platform": "B",
+          "domain": "E",
+          "group": "4",
+          "comparable": true,
+          "ends": 90
+        },
+        {
+          "id": "h5",
+          "platform": null,
+          "domain": "D",
+          "group": "5",
+          "comparable": true,
+          "ends": 90
+        },
+        {
+          "id": "h6",
+          "platform": "B",
+          "domain": "D",
+          "group": "6",
+          "comparable": false,
+          "ends": 90
+        },
+        {
+          "id": "h7",
+          "platform": "B",
+          "domain": null,
+          "group": "7",
+          "comparable": true,
+          "ends": 90
+        },
+        {
+          "id": "h8",
+          "platform": "B",
+          "domain": "D",
+          "group": "8",
+          "comparable": null,
+          "ends": 90
+        }
+      ],
+      "schemes": [
+        "platform",
+        "prior",
+        "leave"
+      ]
+    },
+    "X02": {
+      "target": {
+        "id": "t",
+        "platform": "A",
+        "domain": "D",
+        "group": "T",
+        "starts": 100
+      },
+      "history": [
+        {
+          "id": "h1",
+          "platform": "A",
+          "domain": "D",
+          "group": "1",
+          "comparable": true,
+          "ends": 90
+        }
+      ],
+      "schemes": [
+        "platform",
+        "prior",
+        "leave"
+      ]
+    },
+    "X03": {
+      "target": {
+        "id": "t",
+        "platform": null,
+        "domain": "D",
+        "group": "T",
+        "starts": 100
+      },
+      "history": [
+        {
+          "id": "h1",
+          "platform": "A",
+          "domain": "D",
+          "group": "1",
+          "comparable": true,
+          "ends": 90
+        },
+        {
+          "id": "h2",
+          "platform": "B",
+          "domain": "D",
+          "group": "2",
+          "comparable": true,
+          "ends": 90
+        },
+        {
+          "id": "h3",
+          "platform": "B",
+          "domain": "D",
+          "group": "T",
+          "comparable": true,
+          "ends": 90
+        },
+        {
+          "id": "h4",
+          "platform": "B",
+          "domain": "E",
+          "group": "4",
+          "comparable": true,
+          "ends": 90
+        },
+        {
+          "id": "h5",
+          "platform": null,
+          "domain": "D",
+          "group": "5",
+          "comparable": true,
+          "ends": 90
+        },
+        {
+          "id": "h6",
+          "platform": "B",
+          "domain": "D",
+          "group": "6",
+          "comparable": false,
+          "ends": 90
+        },
+        {
+          "id": "h7",
+          "platform": "B",
+          "domain": null,
+          "group": "7",
+          "comparable": true,
+          "ends": 90
+        },
+        {
+          "id": "h8",
+          "platform": "B",
+          "domain": "D",
+          "group": "8",
+          "comparable": null,
+          "ends": 90
+        }
+      ],
+      "schemes": [
+        "platform",
+        "prior",
+        "leave"
+      ]
+    },
+    "X04": {
+      "target": {
+        "id": "t",
+        "platform": "A",
+        "domain": "D",
+        "group": "T",
+        "starts": 100
+      },
+      "history": [
+        {
+          "id": "h8",
+          "platform": "B",
+          "domain": "D",
+          "group": "8",
+          "comparable": null,
+          "ends": 90
+        },
+        {
+          "id": "h7",
+          "platform": "B",
+          "domain": null,
+          "group": "7",
+          "comparable": true,
+          "ends": 90
+        },
+        {
+          "id": "h6",
+          "platform": "B",
+          "domain": "D",
+          "group": "6",
+          "comparable": false,
+          "ends": 90
+        },
+        {
+          "id": "h5",
+          "platform": null,
+          "domain": "D",
+          "group": "5",
+          "comparable": true,
+          "ends": 90
+        },
+        {
+          "id": "h4",
+          "platform": "B",
+          "domain": "E",
+          "group": "4",
+          "comparable": true,
+          "ends": 90
+        },
+        {
+          "id": "h3",
+          "platform": "B",
+          "domain": "D",
+          "group": "T",
+          "comparable": true,
+          "ends": 90
+        },
+        {
+          "id": "h2",
+          "platform": "B",
+          "domain": "D",
+          "group": "2",
+          "comparable": true,
+          "ends": 90
+        },
+        {
+          "id": "h1",
+          "platform": "A",
+          "domain": "D",
+          "group": "1",
+          "comparable": true,
+          "ends": 90
+        }
+      ],
+      "schemes": [
+        "platform",
+        "prior",
+        "leave"
+      ]
+    },
+    "H01": {
+      "target": {
+        "group": "T",
+        "starts": 100,
+        "hosts": [
+          "A"
+        ],
+        "platform": "TEST",
+        "domain": "synthetic"
+      },
+      "history": [
+        {
+          "id": "h1",
+          "group": "g1",
+          "ends": 90,
+          "readable": 95,
+          "hosts": [
+            "C"
+          ],
+          "platform": "TEST",
+          "domain": "synthetic"
+        },
+        {
+          "id": "h2",
+          "group": "g2",
+          "ends": 100,
+          "readable": 100,
+          "hosts": [
+            "B"
+          ],
+          "platform": "TEST",
+          "domain": "synthetic"
+        },
+        {
+          "id": "h3",
+          "group": "T",
+          "ends": 50,
+          "readable": 60,
+          "hosts": [
+            "D"
+          ],
+          "platform": "TEST",
+          "domain": "synthetic"
+        },
+        {
+          "id": "h4",
+          "group": "g4",
+          "ends": 80,
+          "readable": 85,
+          "hosts": [
+            "A",
+            "E"
+          ],
+          "platform": "TEST",
+          "domain": "synthetic"
+        },
+        {
+          "id": "h5",
+          "group": "g5",
+          "ends": 110,
+          "readable": 120,
+          "hosts": [
+            "F"
+          ],
+          "platform": "TEST",
+          "domain": "synthetic"
+        },
+        {
+          "id": "h6",
+          "group": "g6",
+          "ends": 70,
+          "readable": null,
+          "hosts": [
+            "B"
+          ],
+          "platform": "TEST",
+          "domain": "synthetic"
+        },
+        {
+          "id": "h7",
+          "group": "g7",
+          "ends": 60,
+          "readable": 130,
+          "hosts": [
+            "G"
+          ],
+          "platform": "TEST",
+          "domain": "synthetic"
+        }
+      ],
+      "schemes": [
+        "prior",
+        "disjoint",
+        "prior_disjoint",
+        "readable_prior_disjoint"
+      ]
+    },
+    "Y01": {
+      "target": {
+        "id": "T",
+        "group": "g0",
+        "platform": "A",
+        "domain": "D",
+        "hosts": [
+          "m0"
+        ],
+        "n": 1,
+        "starts": 100,
+        "earliest": 95
+      },
+      "history": [
+        {
+          "platform": "B",
+          "group": "g1",
+          "domain": "D",
+          "comparable": true,
+          "hosts": [
+            "m1",
+            "m2"
+          ],
+          "n": 2,
+          "ends": 90,
+          "latest": 92,
+          "readable": 100,
+          "id": "other"
+        },
+        {
+          "platform": "A",
+          "group": "g1",
+          "domain": "D",
+          "comparable": true,
+          "hosts": [
+            "m1",
+            "m2"
+          ],
+          "n": 2,
+          "ends": 90,
+          "latest": 92,
+          "readable": 100,
+          "id": "local"
+        },
+        {
+          "platform": "  ",
+          "group": "g1",
+          "domain": "D",
+          "comparable": true,
+          "hosts": [
+            "m1",
+            "m2"
+          ],
+          "n": 2,
+          "ends": 90,
+          "latest": 92,
+          "readable": 100,
+          "id": "blank_platform"
+        },
+        {
+          "platform": "unknown",
+          "group": "g1",
+          "domain": "D",
+          "comparable": true,
+          "hosts": [
+            "m1",
+            "m2"
+          ],
+          "n": 2,
+          "ends": 90,
+          "latest": 92,
+          "readable": 100,
+          "id": "unknown_platform"
+        },
+        {
+          "platform": "A ",
+          "group": "g1",
+          "domain": "D",
+          "comparable": true,
+          "hosts": [
+            "m1",
+            "m2"
+          ],
+          "n": 2,
+          "ends": 90,
+          "latest": 92,
+          "readable": 100,
+          "id": "space_alias"
+        },
+        {
+          "platform": "B",
+          "group": "g1",
+          "domain": "",
+          "comparable": true,
+          "hosts": [
+            "m1",
+            "m2"
+          ],
+          "n": 2,
+          "ends": 90,
+          "latest": 92,
+          "readable": 100,
+          "id": "blank_domain"
+        },
+        {
+          "platform": "B",
+          "group": null,
+          "domain": "D",
+          "comparable": true,
+          "hosts": [
+            "m1",
+            "m2"
+          ],
+          "n": 2,
+          "ends": 90,
+          "latest": 92,
+          "readable": 100,
+          "id": "missing_group"
+        },
+        {
+          "platform": "B",
+          "group": "g1",
+          "domain": "D",
+          "comparable": 1,
+          "hosts": [
+            "m1",
+            "m2"
+          ],
+          "n": 2,
+          "ends": 90,
+          "latest": 92,
+          "readable": 100,
+          "id": "number_evidence"
+        },
+        {
+          "platform": "B",
+          "group": "g1",
+          "domain": "D",
+          "comparable": "true",
+          "hosts": [
+            "m1",
+            "m2"
+          ],
+          "n": 2,
+          "ends": 90,
+          "latest": 92,
+          "readable": 100,
+          "id": "text_evidence"
+        },
+        {
+          "platform": "B",
+          "group": "g1",
+          "domain": "D",
+          "hosts": [
+            "m1",
+            "m2"
+          ],
+          "n": 2,
+          "ends": 90,
+          "latest": 92,
+          "readable": 100,
+          "id": "missing_evidence"
+        }
+      ],
+      "schemes": [
+        "leave",
+        "prior",
+        "disjoint",
+        "prior_disjoint",
+        "size",
+        "prior_size",
+        "readable",
+        "platform",
+        "readable_prior_disjoint",
+        "strict_edges"
+      ]
+    },
+    "Y02": {
+      "target": {
+        "id": "T",
+        "group": "g0",
+        "platform": "A",
+        "domain": null,
+        "hosts": [
+          "m0"
+        ],
+        "n": 1,
+        "starts": 100,
+        "earliest": 95
+      },
+      "history": [
+        {
+          "platform": "B",
+          "group": "g1",
+          "domain": "D",
+          "comparable": true,
+          "hosts": [
+            "m1",
+            "m2"
+          ],
+          "n": 2,
+          "ends": 90,
+          "latest": 92,
+          "readable": 100,
+          "id": "other"
+        },
+        {
+          "platform": "A",
+          "group": "g1",
+          "domain": "D",
+          "comparable": true,
+          "hosts": [
+            "m1",
+            "m2"
+          ],
+          "n": 2,
+          "ends": 90,
+          "latest": 92,
+          "readable": 100,
+          "id": "local"
+        }
+      ],
+      "schemes": [
+        "platform",
+        "prior"
+      ]
+    },
+    "Y03": {
+      "target": {
+        "id": "T",
+        "group": null,
+        "platform": "A",
+        "domain": "D",
+        "hosts": [
+          "m0"
+        ],
+        "n": 1,
+        "starts": 100,
+        "earliest": 95
+      },
+      "history": [
+        {
+          "platform": "B",
+          "group": "g1",
+          "domain": "D",
+          "comparable": true,
+          "hosts": [
+            "m1",
+            "m2"
+          ],
+          "n": 2,
+          "ends": 90,
+          "latest": 92,
+          "readable": 100,
+          "id": "other"
+        },
+        {
+          "platform": "A",
+          "group": "g1",
+          "domain": "D",
+          "comparable": true,
+          "hosts": [
+            "m1",
+            "m2"
+          ],
+          "n": 2,
+          "ends": 90,
+          "latest": 92,
+          "readable": 100,
+          "id": "local"
+        }
+      ],
+      "schemes": [
+        "platform",
+        "prior"
+      ]
+    },
+    "Y04": {
+      "target": {
+        "id": "T",
+        "group": "g0",
+        "platform": " ",
+        "domain": "D",
+        "hosts": [
+          "m0"
+        ],
+        "n": 1,
+        "starts": 100,
+        "earliest": 95
+      },
+      "history": [
+        {
+          "platform": "B",
+          "group": "g1",
+          "domain": "D",
+          "comparable": true,
+          "hosts": [
+            "m1",
+            "m2"
+          ],
+          "n": 2,
+          "ends": 90,
+          "latest": 92,
+          "readable": 100,
+          "id": "other"
+        },
+        {
+          "platform": "A",
+          "group": "g1",
+          "domain": "D",
+          "comparable": true,
+          "hosts": [
+            "m1",
+            "m2"
+          ],
+          "n": 2,
+          "ends": 90,
+          "latest": 92,
+          "readable": 100,
+          "id": "local"
+        }
+      ],
+      "schemes": [
+        "platform",
+        "prior"
+      ]
+    },
+    "Y05": {
+      "target": {
+        "id": "T",
+        "group": "g0",
+        "platform": "A",
+        "domain": "D",
+        "hosts": [
+          "m0"
+        ],
+        "n": 1,
+        "starts": 100,
+        "earliest": 95
+      },
+      "history": [
+        {
+          "platform": "A",
+          "group": "g1",
+          "domain": "D",
+          "comparable": true,
+          "hosts": [
+            "m1",
+            "m2"
+          ],
+          "n": 2,
+          "ends": 90,
+          "latest": 92,
+          "readable": 100,
+          "id": "before"
+        },
+        {
+          "platform": "A",
+          "group": "g1",
+          "domain": "D",
+          "comparable": true,
+          "hosts": [
+            "m1",
+            "m2"
+          ],
+          "n": 2,
+          "ends": 100,
+          "latest": 100,
+          "readable": 100,
+          "id": "equal"
+        },
+        {
+          "platform": "A",
+          "group": "g1",
+          "domain": "D",
+          "comparable": true,
+          "hosts": [
+            "m1",
+            "m2"
+          ],
+          "n": 2,
+          "ends": 101,
+          "latest": 101,
+          "readable": 101,
+          "id": "future"
+        },
+        {
+          "platform": "A",
+          "group": "g1",
+          "domain": "D",
+          "comparable": true,
+          "hosts": [
+            "m1",
+            "m2"
+          ],
+          "n": 2,
+          "ends": 90,
+          "latest": 92,
+          "readable": 100,
+          "id": "bad_clock",
+          "clock_ok": false
+        },
+        {
+          "platform": "A",
+          "group": "g1",
+          "domain": "D",
+          "comparable": true,
+          "hosts": [
+            "m1",
+            "m2"
+          ],
+          "n": 2,
+          "ends": null,
+          "latest": null,
+          "readable": 100,
+          "id": "no_time"
+        },
+        {
+          "platform": "A",
+          "group": "g1",
+          "domain": "D",
+          "comparable": true,
+          "hosts": [
+            "m0",
+            "m1"
+          ],
+          "n": 2,
+          "ends": 90,
+          "latest": 92,
+          "readable": 100,
+          "id": "shared"
+        },
+        {
+          "platform": "A",
+          "group": "g1",
+          "domain": "D",
+          "comparable": true,
+          "hosts": [],
+          "n": 2,
+          "ends": 90,
+          "latest": 92,
+          "readable": 100,
+          "id": "empty_host"
+        },
+        {
+          "platform": "A",
+          "group": "g1",
+          "domain": "D",
+          "comparable": true,
+          "hosts": [
+            "m1",
+            "m1"
+          ],
+          "n": 2,
+          "ends": 90,
+          "latest": 92,
+          "readable": 100,
+          "id": "repeated_host"
+        },
+        {
+          "platform": "A",
+          "group": "g0",
+          "domain": "D",
+          "comparable": true,
+          "hosts": [
+            "m1",
+            "m2"
+          ],
+          "n": 2,
+          "ends": 90,
+          "latest": 92,
+          "readable": 100,
+          "id": "same_group"
+        },
+        {
+          "platform": "A",
+          "group": "g1",
+          "domain": "D",
+          "comparable": true,
+          "hosts": [
+            "m1"
+          ],
+          "n": 1,
+          "ends": 90,
+          "latest": 92,
+          "readable": 100,
+          "id": "same_size"
+        },
+        {
+          "platform": "A",
+          "group": "g1",
+          "domain": "D",
+          "comparable": true,
+          "hosts": [
+            "m1",
+            "m2"
+          ],
+          "n": 2,
+          "ends": 90,
+          "latest": 92,
+          "readable": null,
+          "id": "no_read"
+        },
+        {
+          "platform": "A",
+          "group": "g1",
+          "domain": "D",
+          "comparable": true,
+          "hosts": [
+            "m1",
+            "m2"
+          ],
+          "n": 2,
+          "ends": 90,
+          "latest": 92,
+          "readable": 101,
+          "id": "late_read"
+        },
+        {
+          "platform": "A",
+          "group": "g1",
+          "domain": "D",
+          "comparable": true,
+          "hosts": [
+            "m1",
+            "m2"
+          ],
+          "n": 2,
+          "ends": 90,
+          "latest": 95,
+          "readable": 100,
+          "id": "edges_touch"
+        }
+      ],
+      "schemes": [
+        "leave",
+        "prior",
+        "disjoint",
+        "prior_disjoint",
+        "size",
+        "prior_size",
+        "readable",
+        "platform",
+        "readable_prior_disjoint",
+        "strict_edges"
+      ]
+    }
+  }
+}

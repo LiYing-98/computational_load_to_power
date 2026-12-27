@@ -1,0 +1,849 @@
+{
+  "no_horizon": {
+    "plan": {
+      "plan_id": "power",
+      "servers": [
+        {
+          "id": "A"
+        }
+      ],
+      "periods": [
+        {
+          "entity": "A",
+          "task": "t",
+          "state": "running"
+        }
+      ],
+      "platform": "Kestrel_EPYC9554x2_H100x4"
+    }
+  },
+  "partial_card": {
+    "plan": {
+      "plan_id": "partial",
+      "servers": [
+        {
+          "id": "A"
+        }
+      ],
+      "periods": [
+        {
+          "entity": "A",
+          "task": "t",
+          "state": "running",
+          "active_cards": 2
+        }
+      ],
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "start": "2026-01-01T00:00:00",
+      "end": "2026-01-01T00:15:00"
+    }
+  },
+  "unknown_offload": {
+    "plan": {
+      "plan_id": "offload",
+      "servers": [
+        {
+          "id": "A"
+        }
+      ],
+      "periods": [
+        {
+          "entity": "A",
+          "task": "t",
+          "state": "running",
+          "offload": "disabled"
+        }
+      ],
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "start": "2026-01-01T00:00:00",
+      "end": "2026-01-01T00:15:00"
+    }
+  },
+  "unsupported_workers": {
+    "plan": {
+      "plan_id": "workers",
+      "servers": [
+        {
+          "id": "A"
+        }
+      ],
+      "periods": [
+        {
+          "entity": "A",
+          "task": "t",
+          "state": "running",
+          "loader_workers": 0
+        }
+      ],
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "start": "2026-01-01T00:00:00",
+      "end": "2026-01-01T00:15:00"
+    }
+  },
+  "new_platform": {
+    "plan": {
+      "plan_id": "other",
+      "servers": [
+        {
+          "id": "A"
+        }
+      ],
+      "periods": [
+        {
+          "entity": "A",
+          "task": "t",
+          "state": "running"
+        }
+      ],
+      "platform": "other",
+      "start": "2026-01-01T00:00:00",
+      "end": "2026-01-01T00:15:00"
+    }
+  },
+  "new_domain": {
+    "plan": {
+      "plan_id": "other_domain",
+      "servers": [
+        {
+          "id": "A"
+        }
+      ],
+      "periods": [
+        {
+          "entity": "A",
+          "task": "t",
+          "state": "running"
+        }
+      ],
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "domain": "whole_package",
+      "start": "2026-01-01T00:00:00",
+      "end": "2026-01-01T00:15:00"
+    }
+  },
+  "missing_platform": {
+    "plan": {
+      "plan_id": "none",
+      "servers": [
+        {
+          "id": "A"
+        }
+      ],
+      "periods": [
+        {
+          "entity": "A",
+          "task": "t",
+          "state": "running"
+        }
+      ],
+      "platform": null,
+      "start": "2026-01-01T00:00:00",
+      "end": "2026-01-01T00:15:00"
+    }
+  },
+  "unknown_model_family": {
+    "plan": {
+      "plan_id": "unknownbiz",
+      "servers": [
+        {
+          "id": "A"
+        }
+      ],
+      "periods": [
+        {
+          "entity": "A",
+          "task": "t",
+          "state": "running",
+          "business": "QLoRA"
+        }
+      ],
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "start": "2026-01-01T00:00:00",
+      "end": "2026-01-01T00:15:00"
+    }
+  },
+  "unknown_state": {
+    "plan": {
+      "plan_id": "unknown",
+      "servers": [
+        {
+          "id": "A"
+        }
+      ],
+      "periods": [
+        {
+          "entity": "A",
+          "state": "unknown"
+        }
+      ],
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "start": "2026-01-01T00:00:00",
+      "end": "2026-01-01T00:15:00"
+    }
+  },
+  "ready_not_idle": {
+    "plan": {
+      "plan_id": "ready",
+      "servers": [
+        {
+          "id": "A"
+        }
+      ],
+      "periods": [
+        {
+          "entity": "A",
+          "state": "ready"
+        }
+      ],
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "start": "2026-01-01T00:00:00",
+      "end": "2026-01-01T00:15:00"
+    }
+  },
+  "idle_not_zero": {
+    "plan": {
+      "plan_id": "idle",
+      "servers": [
+        {
+          "id": "A"
+        }
+      ],
+      "periods": [
+        {
+          "entity": "A",
+          "state": "idle"
+        }
+      ],
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "start": "2026-01-01T00:00:00",
+      "end": "2026-01-01T00:15:00"
+    }
+  },
+  "off_not_zero": {
+    "plan": {
+      "plan_id": "off",
+      "servers": [
+        {
+          "id": "A"
+        }
+      ],
+      "periods": [
+        {
+          "entity": "A",
+          "state": "off"
+        }
+      ],
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "start": "2026-01-01T00:00:00",
+      "end": "2026-01-01T00:15:00"
+    }
+  },
+  "gaps": {
+    "plan": {
+      "plan_id": "gap",
+      "servers": [
+        {
+          "id": "A"
+        }
+      ],
+      "periods": [
+        {
+          "entity": "A",
+          "task": "t",
+          "state": "running",
+          "start": "2026-01-01T00:00:00",
+          "end": "2026-01-01T00:05:00"
+        }
+      ],
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "start": "2026-01-01T00:00:00",
+      "end": "2026-01-01T00:15:00"
+    }
+  },
+  "duplicate": {
+    "plan": {
+      "plan_id": "same",
+      "servers": [
+        {
+          "id": "A"
+        }
+      ],
+      "periods": [
+        {
+          "entity": "A",
+          "task": "t",
+          "state": "running",
+          "cards": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "entity": "A",
+          "task": "t",
+          "state": "running",
+          "cards": [
+            3,
+            2,
+            1,
+            0
+          ]
+        }
+      ],
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "start": "2026-01-01T00:00:00",
+      "end": "2026-01-01T00:15:00"
+    }
+  },
+  "pool": {
+    "plan": {
+      "plan_id": "pool",
+      "servers": [
+        {
+          "id": "A",
+          "pool_size": 10,
+          "independent": true
+        }
+      ],
+      "periods": [
+        {
+          "entity": "A",
+          "task": "t",
+          "state": "running"
+        }
+      ],
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "start": "2026-01-01T00:00:00",
+      "end": "2026-01-01T00:15:00"
+    }
+  },
+  "bad_pool": {
+    "plan": {
+      "plan_id": "pool",
+      "servers": [
+        {
+          "id": "A",
+          "pool_size": 10
+        }
+      ],
+      "periods": [
+        {
+          "entity": "A",
+          "task": "t",
+          "state": "running"
+        }
+      ],
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "start": "2026-01-01T00:00:00",
+      "end": "2026-01-01T00:15:00"
+    }
+  },
+  "cross_pool": {
+    "plan": {
+      "plan_id": "pool",
+      "servers": [
+        {
+          "id": "A",
+          "pool_size": 2,
+          "independent": true
+        }
+      ],
+      "periods": [
+        {
+          "entity": "A",
+          "task": "t",
+          "state": "running",
+          "cards": [
+            0
+          ]
+        },
+        {
+          "entity": "A",
+          "task": "t2",
+          "state": "running",
+          "cards": [
+            1
+          ]
+        }
+      ],
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "start": "2026-01-01T00:00:00",
+      "end": "2026-01-01T00:15:00"
+    }
+  },
+  "bad_card": {
+    "plan": {
+      "plan_id": "bad_cards",
+      "servers": [
+        {
+          "id": "A"
+        }
+      ],
+      "periods": [
+        {
+          "entity": "A",
+          "task": "t",
+          "state": "running",
+          "cards": [
+            4
+          ]
+        }
+      ],
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "start": "2026-01-01T00:00:00",
+      "end": "2026-01-01T00:15:00"
+    }
+  },
+  "duplicate_card": {
+    "plan": {
+      "plan_id": "duplicate_card",
+      "servers": [
+        {
+          "id": "A"
+        }
+      ],
+      "periods": [
+        {
+          "entity": "A",
+          "task": "t",
+          "state": "running",
+          "cards": [
+            0,
+            0
+          ]
+        }
+      ],
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "start": "2026-01-01T00:00:00",
+      "end": "2026-01-01T00:15:00"
+    }
+  },
+  "mutually_exclusive": {
+    "plan": {
+      "plan_id": "bad_cards",
+      "servers": [
+        {
+          "id": "A"
+        }
+      ],
+      "periods": [
+        {
+          "entity": "A",
+          "task": "t",
+          "state": "running",
+          "cards": [
+            0
+          ],
+          "active_cards": 2
+        }
+      ],
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "start": "2026-01-01T00:00:00",
+      "end": "2026-01-01T00:15:00"
+    }
+  },
+  "too_few_nodes": {
+    "plan": {
+      "plan_id": "size",
+      "servers": [
+        {
+          "id": "A"
+        },
+        {
+          "id": "B"
+        }
+      ],
+      "periods": [
+        {
+          "entity": "A",
+          "task": "t",
+          "state": "running",
+          "job_nodes": 1
+        },
+        {
+          "entity": "B",
+          "task": "t",
+          "state": "running",
+          "job_nodes": 1
+        }
+      ],
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "start": "2026-01-01T00:00:00",
+      "end": "2026-01-01T00:15:00"
+    }
+  },
+  "exclusive_states": {
+    "plan": {
+      "plan_id": "states",
+      "servers": [
+        {
+          "id": "A"
+        }
+      ],
+      "periods": [
+        {
+          "entity": "A",
+          "task": "x",
+          "state": "running"
+        },
+        {
+          "entity": "A",
+          "state": "idle"
+        }
+      ],
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "start": "2026-01-01T00:00:00",
+      "end": "2026-01-01T00:15:00"
+    }
+  },
+  "unknown_allocation": {
+    "plan": {
+      "plan_id": "unclear",
+      "servers": [
+        {
+          "id": "A"
+        }
+      ],
+      "periods": [
+        {
+          "entity": "A",
+          "task": "x",
+          "state": "running"
+        },
+        {
+          "entity": "A",
+          "task": "y",
+          "state": "running"
+        }
+      ],
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "start": "2026-01-01T00:00:00",
+      "end": "2026-01-01T00:15:00"
+    }
+  },
+  "no_telemetry": {
+    "plan": {
+      "plan_id": "telemetry",
+      "servers": [
+        {
+          "id": "A"
+        }
+      ],
+      "periods": [
+        {
+          "entity": "A",
+          "task": "t",
+          "state": "running",
+          "GPU_W": 0
+        }
+      ],
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "start": "2026-01-01T00:00:00",
+      "end": "2026-01-01T00:15:00"
+    }
+  },
+  "invalid_horizon": {
+    "plan": {
+      "plan_id": "bad",
+      "servers": [
+        {
+          "id": "A"
+        }
+      ],
+      "periods": [
+        {
+          "entity": "A",
+          "task": "t",
+          "state": "running"
+        }
+      ],
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "start": "2026-01-01T00:00:00",
+      "end": "2026-01-01T00:00:00"
+    }
+  },
+  "future_anchor": {
+    "plan": {
+      "plan_id": "future",
+      "servers": [
+        {
+          "id": "A"
+        }
+      ],
+      "periods": [
+        {
+          "entity": "A",
+          "task": "t",
+          "state": "running",
+          "start_at": "2026-01-01T00:00:01"
+        }
+      ],
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "start": "2026-01-01T00:00:00",
+      "end": "2026-01-01T00:15:00"
+    }
+  },
+  "no_anchor": {
+    "plan": {
+      "plan_id": "noanchor",
+      "servers": [
+        {
+          "id": "A"
+        }
+      ],
+      "periods": [
+        {
+          "entity": "A",
+          "task": "t",
+          "state": "running",
+          "business": "LoRA"
+        }
+      ],
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "model": "C3B300",
+      "start": "2026-01-01T00:00:00",
+      "end": "2026-01-01T00:15:00"
+    }
+  },
+  "unknown_business": {
+    "plan": {
+      "plan_id": "nobiz",
+      "servers": [
+        {
+          "id": "A"
+        }
+      ],
+      "periods": [
+        {
+          "entity": "A",
+          "task": "t",
+          "state": "running"
+        }
+      ],
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "model": "C1",
+      "start": "2026-01-01T00:00:00",
+      "end": "2026-01-01T00:15:00"
+    }
+  },
+  "holdout_size": {
+    "plan": {
+      "plan_id": "unknownsize",
+      "servers": [
+        {
+          "id": "A"
+        }
+      ],
+      "periods": [
+        {
+          "entity": "A",
+          "task": "t",
+          "state": "running",
+          "business": "SD"
+        }
+      ],
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "model": "C2N",
+      "start": "2026-01-01T00:00:00",
+      "end": "2026-01-01T00:15:00"
+    }
+  },
+  "total_cards": {
+    "packing": 7
+  },
+  "bad_count": {
+    "packing": false
+  },
+  "no_test_override": {
+    "plan": {
+      "plan_id": "bad",
+      "servers": [
+        {
+          "id": "A"
+        }
+      ],
+      "periods": [
+        {
+          "entity": "A",
+          "task": "t",
+          "state": "running"
+        }
+      ],
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "start": "2026-01-01T00:00:00",
+      "end": "2026-01-01T00:15:00"
+    },
+    "fixture_parameters": {
+      "running": 0
+    }
+  },
+  "no_negative": {
+    "plan": {
+      "plan_id": "invalid",
+      "servers": [
+        {
+          "id": "A"
+        }
+      ],
+      "periods": [
+        {
+          "entity": "A",
+          "task": "x",
+          "state": "running"
+        }
+      ],
+      "platform": "TEST",
+      "start": "2026-01-01T00:00:00",
+      "end": "2026-01-01T00:15:00"
+    },
+    "fixture_parameters": {
+      "running": -1
+    }
+  },
+  "no_nan": {
+    "plan": {
+      "plan_id": "nonfinite",
+      "servers": [
+        {
+          "id": "A"
+        }
+      ],
+      "periods": [
+        {
+          "entity": "A",
+          "task": "t",
+          "state": "running",
+          "active_cards": "NaN"
+        }
+      ],
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "start": "2026-01-01T00:00:00",
+      "end": "2026-01-01T00:15:00"
+    }
+  },
+  "touching": {
+    "plan": {
+      "plan_id": "touch",
+      "servers": [
+        {
+          "id": "A"
+        }
+      ],
+      "periods": [
+        {
+          "entity": "A",
+          "task": "x",
+          "state": "running",
+          "start": "2026-01-01T00:00:00",
+          "end": "2026-01-01T00:08:20"
+        },
+        {
+          "entity": "A",
+          "task": "y",
+          "state": "running",
+          "start": "2026-01-01T00:08:20",
+          "end": "2026-01-01T00:15:00"
+        }
+      ],
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "start": "2026-01-01T00:00:00",
+      "end": "2026-01-01T00:15:00"
+    }
+  },
+  "false_restart": {
+    "plan": {
+      "plan_id": "touch",
+      "servers": [
+        {
+          "id": "A"
+        }
+      ],
+      "periods": [
+        {
+          "entity": "A",
+          "task": "x",
+          "state": "running",
+          "start": "2026-01-01T00:00:00",
+          "end": "2026-01-01T00:08:20",
+          "start_at": "2026-01-01T00:00:00"
+        },
+        {
+          "entity": "A",
+          "task": "x",
+          "state": "running",
+          "start": "2026-01-01T00:08:20",
+          "end": "2026-01-01T00:15:00",
+          "start_at": "2026-01-01T00:08:20"
+        }
+      ],
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "start": "2026-01-01T00:00:00",
+      "end": "2026-01-01T00:15:00"
+    }
+  },
+  "unassigned_plan": {
+    "plan": {
+      "plan_id": "blank",
+      "servers": [
+        {
+          "id": "A"
+        }
+      ],
+      "periods": [],
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "start": "2026-01-01T00:00:00",
+      "end": "2026-01-01T00:15:00"
+    }
+  },
+  "idle_row_with_task": {
+    "plan": {
+      "plan_id": "idlebad",
+      "servers": [
+        {
+          "id": "A"
+        }
+      ],
+      "periods": [
+        {
+          "entity": "A",
+          "task": "x",
+          "state": "idle"
+        }
+      ],
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "start": "2026-01-01T00:00:00",
+      "end": "2026-01-01T00:15:00"
+    }
+  },
+  "unequal_domains": {
+    "plan": {
+      "plan_id": "mixdomain",
+      "servers": [
+        {
+          "id": "A"
+        },
+        {
+          "id": "B",
+          "domain": "whole_package"
+        }
+      ],
+      "periods": [
+        {
+          "entity": "A",
+          "task": "t",
+          "state": "running"
+        },
+        {
+          "entity": "B",
+          "task": "t",
+          "state": "running"
+        }
+      ],
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "start": "2026-01-01T00:00:00",
+      "end": "2026-01-01T00:15:00"
+    }
+  }
+}

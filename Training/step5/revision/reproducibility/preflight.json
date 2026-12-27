@@ -1,0 +1,61 @@
+[
+  {
+    "step": "kit",
+    "args": [
+      "tools/check.py"
+    ],
+    "returncode": 0,
+    "output": "audit/preflight_kit.json",
+    "stderr": ""
+  },
+  {
+    "step": "local",
+    "args": [
+      "inputs/preflight.py",
+      "$WORKSPACE\\computational_load_to_power"
+    ],
+    "returncode": 1,
+    "output": "audit/preflight_local.json",
+    "stderr": ""
+  },
+  {
+    "step": "fixed",
+    "args": [
+      "inputs/preflight.py",
+      "$WORKSPACE\\computational_load_to_power\\Training\\step5\\.runtime\\publish5\\readback"
+    ],
+    "returncode": 0,
+    "output": "audit/preflight_fixed.json",
+    "stderr": ""
+  },
+  {
+    "step": "example",
+    "args": [
+      "examples/check.py"
+    ],
+    "returncode": 0,
+    "output": "audit/preflight_example.txt",
+    "stderr": ""
+  },
+  {
+    "step": "synthetic",
+    "args": [
+      "fixtures/check_research.py"
+    ],
+    "returncode": 0,
+    "output": "audit/preflight_synthetic.txt",
+    "stderr": ""
+  },
+  {
+    "step": "baseline",
+    "args": [
+      "fixtures/check_scope.py",
+      "--mode",
+      "baseline",
+      "$WORKSPACE\\computational_load_to_power\\Training\\step5\\.runtime\\publish5\\readback\\Training\\step5\\src\\planner.py"
+    ],
+    "returncode": 0,
+    "output": "tests/baseline.jsonl",
+    "stderr": ""
+  }
+]

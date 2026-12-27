@@ -1,0 +1,8 @@
+﻿id,status,finding,evidence,limitation,next_action
+R0,PASS,审查提交的 40 项逐字节一致，原版 27 题复现。本地 229 项、审查版 242 项和包内 29 项未变化,audit/inputs.csv,现场有 2 项缺失及 1 项不同,按审查提交只读副本复核，保留现场版本
+R1,PASS,17 台同作业省略规模未知，低报拒绝，独立池、分段和快照边界通过,tests/interface/transition_conservation.json,未声明规模只能得到同时在场的下界,限定使用，不据此估计弹性训练
+R2,PASS,卸载空值与文本冲突均拒绝。320 次排列中修订响应均等价,tests/interface/order.csv,要求物理机及任务标识可靠,按接口说明核查实际计划的重复记录
+R3,PASS,合成异平台正反例和普通候选隔离通过，368 折成员零变更,audit/platform.csv,原 T06 外部证据仍 BLOCKED,跨平台实测与程序验收分开处理
+R4,PASS,276 条预选，334 窗支持核实。108 组同样本指标及独立复核通过,results/metrics.csv,共同观测起点为条件锚点，同批事后分析,仅 LoRA 有可信开工时显式试算
+R5,PASS,27 题恰 6 项状态变化，19 计划、13 题、39 边界、动态和参数核查通过,tests/regression.csv,代理量仅适用于参考配置和限定业务,审阅参数表及例外，不更换默认常值
+R6,PASS,六张复核表一致，空目录复跑 29 张表 27038 行数值最大差 0，历史核验通过,reproducibility/replay.csv,外部实测仍缺，整体 completed_with_blockers,交科研负责人审查，尚未冻结、推送或进入下一阶段
