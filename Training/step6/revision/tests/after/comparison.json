@@ -1,0 +1,171 @@
+{
+  "status": "PASS",
+  "before_matches_history": true,
+  "before_differences_require_explanation": [],
+  "before_passed": 4,
+  "after_passed": 8,
+  "cases": [
+    {
+      "case": "two_pools_small",
+      "step_s": 3600,
+      "reference_kWh": "2214554.08441630275672",
+      "before_status": "ok",
+      "before_passed": true,
+      "after_status": "ok",
+      "after_passed": true,
+      "after_total_kWh": 2214554.084416303
+    },
+    {
+      "case": "two_pools_small",
+      "step_s": 900,
+      "reference_kWh": "2214554.08441630275672",
+      "before_status": "ok",
+      "before_passed": true,
+      "after_status": "ok",
+      "after_passed": true,
+      "after_total_kWh": 2214554.084416303
+    },
+    {
+      "case": "two_pools_large",
+      "step_s": 3600,
+      "reference_kWh": "11072770.42208151378360",
+      "before_status": "AssertionError",
+      "before_passed": false,
+      "after_status": "ok",
+      "after_passed": true,
+      "after_total_kWh": 11072770.422081513
+    },
+    {
+      "case": "two_pools_large",
+      "step_s": 900,
+      "reference_kWh": "11072770.42208151378360",
+      "before_status": "AssertionError",
+      "before_passed": false,
+      "after_status": "ok",
+      "after_passed": true,
+      "after_total_kWh": 11072770.422081513
+    },
+    {
+      "case": "same_SD_one_pool",
+      "step_s": 3600,
+      "reference_kWh": "8464329.023272183680",
+      "before_status": "ok",
+      "before_passed": true,
+      "after_status": "ok",
+      "after_passed": true,
+      "after_total_kWh": 8464329.023272185
+    },
+    {
+      "case": "same_SD_one_pool",
+      "step_s": 900,
+      "reference_kWh": "8464329.023272183680",
+      "before_status": "ok",
+      "before_passed": true,
+      "after_status": "ok",
+      "after_passed": true,
+      "after_total_kWh": 8464329.023272185
+    },
+    {
+      "case": "same_SD_split",
+      "step_s": 3600,
+      "reference_kWh": "8464329.023272183680",
+      "before_status": "AssertionError",
+      "before_passed": false,
+      "after_status": "ok",
+      "after_passed": true,
+      "after_total_kWh": 8464329.023272183
+    },
+    {
+      "case": "same_SD_split",
+      "step_s": 900,
+      "reference_kWh": "8464329.023272183680",
+      "before_status": "AssertionError",
+      "before_passed": false,
+      "after_status": "ok",
+      "after_passed": true,
+      "after_total_kWh": 8464329.023272183
+    }
+  ],
+  "comparisons": [
+    {
+      "kind": "grid",
+      "left": [
+        "two_pools_small",
+        3600
+      ],
+      "right": [
+        "two_pools_small",
+        900
+      ],
+      "difference_ulp": 0.0,
+      "passed": true
+    },
+    {
+      "kind": "grid",
+      "left": [
+        "two_pools_large",
+        3600
+      ],
+      "right": [
+        "two_pools_large",
+        900
+      ],
+      "difference_ulp": 0.0,
+      "passed": true
+    },
+    {
+      "kind": "grid",
+      "left": [
+        "same_SD_one_pool",
+        3600
+      ],
+      "right": [
+        "same_SD_one_pool",
+        900
+      ],
+      "difference_ulp": 0.0,
+      "passed": true
+    },
+    {
+      "kind": "grid",
+      "left": [
+        "same_SD_split",
+        3600
+      ],
+      "right": [
+        "same_SD_split",
+        900
+      ],
+      "difference_ulp": 0.0,
+      "passed": true
+    },
+    {
+      "kind": "partition",
+      "left": [
+        "same_SD_one_pool",
+        3600
+      ],
+      "right": [
+        "same_SD_split",
+        3600
+      ],
+      "difference_ulp": 1.0,
+      "passed": true
+    },
+    {
+      "kind": "partition",
+      "left": [
+        "same_SD_one_pool",
+        900
+      ],
+      "right": [
+        "same_SD_split",
+        900
+      ],
+      "difference_ulp": 1.0,
+      "passed": true
+    }
+  ],
+  "issues": [],
+  "scope": "Eight synthetic annual CPU cases only"
+}

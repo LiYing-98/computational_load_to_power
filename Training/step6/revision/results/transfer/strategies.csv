@@ -1,0 +1,10 @@
+﻿target,scope,strategy,formula,fields,gate,counterexample,decision,qualified_pairs,shared_W,external_MAE_W,approved
+B,共同 NG，已含 CPU,shared_running,"Y=m(h,s)",同配置、同域和相容运行状态,同机换业务与留机对照均无可复现的额外业务偏差,Blackwell 仅换推理部署，B 相差 53.6 W,保留为待测最简模型,0,,,False
+B,共同 NG，已含 CPU,shared_base,"Y=a(h,s0)+d(h,s,b)",另需独立同域同机基准和业务标识,基准可单独识别，业务修正独立留出有益,F01/F02 空闲 N 无全卡，N09 未证就绪,不可识别,0,,,False
+B,共同 NG，已含 CPU,separate_running,"Y=m(h,s,b)",同域硬件及业务、部署标识,每个业务有足够独立作业和留机支持,Latif 同机换业务可出现大差，现无同步推理对照,分库保留，参数留空,0,,,False
+R,共同 NGC，完整封装,shared_running,"Y=m(h,s)",同配置、同域和相容运行状态,同机换业务与留机对照均无可复现的额外业务偏差,Blackwell 仅换推理部署，B 相差 53.6 W,保留为待测最简模型,0,,,False
+R,共同 NGC，完整封装,shared_base,"Y=a(h,s0)+d(h,s,b)",另需独立同域同机基准和业务标识,基准可单独识别，业务修正独立留出有益,F01/F02 空闲 N 无全卡，N09 未证就绪,不可识别,0,,,False
+R,共同 NGC，完整封装,separate_running,"Y=m(h,s,b)",同域硬件及业务、部署标识,每个业务有足够独立作业和留机支持,Latif 同机换业务可出现大差，现无同步推理对照,分库保留，参数留空,0,,,False
+R_proxy,共同 NGC_proxy，同一代理域,shared_running,"Y=m(h,s)",同配置、同域和相容运行状态,同机换业务与留机对照均无可复现的额外业务偏差,Blackwell 仅换推理部署，B 相差 53.6 W,保留为待测最简模型,0,,,False
+R_proxy,共同 NGC_proxy，同一代理域,shared_base,"Y=a(h,s0)+d(h,s,b)",另需独立同域同机基准和业务标识,基准可单独识别，业务修正独立留出有益,F01/F02 空闲 N 无全卡，N09 未证就绪,不可识别,0,,,False
+R_proxy,共同 NGC_proxy，同一代理域,separate_running,"Y=m(h,s,b)",同域硬件及业务、部署标识,每个业务有足够独立作业和留机支持,Latif 同机换业务可出现大差，现无同步推理对照,分库保留，参数留空,0,,,False

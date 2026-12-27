@@ -1,0 +1,105 @@
+--- Step6/cpu_patch/src/planner.py
++++ revision/cpu_patch/src/planner.py
+@@ -198,18 +198,46 @@
+         ids=[i for z in assigned for i in z['cards']]
+         ensure(len(set(ids))==len(ids),'overlapping local GPU assignment')
+     return assigned
+-def rollup(L,power_only=False):
++US=timedelta(microseconds=1)
++HOUR_US=3_600_000_000
++
++def check_node_time(rows,start,end,counts):
++    """Reconcile the actual segments with the external horizon and inventory."""
++    expected=((end-start)//US)*sum(counts.values())
++    cursor=dict.fromkeys(counts,start)
++    known=unknown=0
++    contiguous=True
++    for row in rows:
++        entity=row['node_or_pool']
++        left,right=moment(row['start']),moment(row['end'])
++        assert entity in counts and count(row['nodes']) and row['nodes']==counts[entity]
++        assert start<=left<right<=end and type(row['complete']) is bool
++        if left!=cursor[entity]:contiguous=False
++        cursor[entity]=right
++        node_us=((right-left)//US)*row['nodes']
++        if row['complete']:known+=node_us
++        else:unknown+=node_us
++    assert known+unknown==expected,('node_us',known,unknown,expected)
++    # A gap and an equal overlap can cancel in the global sum.
++    assert contiguous and all(t==end for t in cursor.values()),'discontinuous node coverage'
++    return known,unknown
++
++def rollup(L,power_only=False,*,time_ref=None):
+     flags=[r['complete'] for r in L];complete=all(flags)
+     status='ok' if complete else 'partial' if any(flags) else 'unknown'
+     if power_only:
+         w=math.fsum(r['power_kW'] for r in L if r['complete'])
+         return dict(status=status,complete=complete,power_kW=w if complete else None,known_kW=w if any(flags) else None,known_kWh=None,
+                     unknown_node_h=None,unknown_nodes=sum(x['nodes'] for x in L if not x['complete']),total_kWh=None)
+-    dur=(max(r['end'] for r in L),min(r['start'] for r in L))
+-    seconds=(moment(dur[0])-moment(dur[1])).total_seconds()
+-    e=math.fsum(r['known_kWh'] for r in L);u=math.fsum(r['unknown_node_h'] for r in L)
++    if time_ref is None:
++        # Standalone rollups have only the local interval and inventory.
++        time_ref=(min(moment(r['start']) for r in L),max(moment(r['end']) for r in L),
++                  {r['node_or_pool']:r['nodes'] for r in L})
++    known_us,unknown_us=check_node_time(L,*time_ref)
++    seconds=(time_ref[1]-time_ref[0]).total_seconds()
++    e=math.fsum(r['known_kWh'] for r in L)
+     return dict(status=status,complete=complete,power_kW=e*3600/seconds if complete else None,known_kW=e*3600/seconds if any(flags) else None,
+-                known_kWh=e,unknown_node_h=u,total_kWh=e if complete else None,known_node_h=math.fsum(r['known_node_h'] for r in L),seconds=seconds)
++                known_kWh=e,unknown_node_h=unknown_us/HOUR_US,total_kWh=e if complete else None,known_node_h=known_us/HOUR_US,seconds=seconds)
+ def check_grid_energy(windows,segment_kWh):
+     """Compare regrouped nonnegative kWh with the direct segment fsum."""
+     grid_kWh=math.fsum(r['known_kWh'] for r in windows)
+@@ -232,14 +260,16 @@
+     else:
+         lib=index_library();split=300
+     if a is not None:
+-        duration=(b-a).total_seconds()
++        duration_us=(b-a)//US
++        step_us=step*1_000_000
++        counts={id:m['count'] for id,m in machines.items()}
+         for m in machines:
+             for z in lines[m]:
+                 if z.get('anchor') is not None and (model.startswith('C3') or fixture_parameters is not None):
+                     t=z['anchor']+timedelta(seconds=split)
+                     if a<t<b:bounds.add(t)
+         bounds.update([a,b])
+-        bounds.update(a+timedelta(seconds=i*step) for i in range(1,math.ceil(duration/step)))
++        bounds.update(a+timedelta(microseconds=i) for i in range(step_us,duration_us,step_us))
+         bounds=sorted(bounds);parts=zip(bounds,bounds[1:])
+     else:parts=[(None,None)]
+     out=[];grid=collections.defaultdict(list)
+@@ -264,21 +294,24 @@
+             complete=h['W'] is not None;kw=h['W']*n/1000 if complete else None
+             e=(kw*seconds/3600 if complete else 0.) if a is not None else None
+             state=('mixed' if len(current)>1 else current[0]['state']) if current else 'unscheduled'
+-            key=int((l-a).total_seconds()//step) if a is not None else 0
++            key=((l-a)//US)//step_us if a is not None else 0
++            node_h=((u-l)//US)*n/HOUR_US if a is not None else None
+             row=dict(plan_id=pid,start=l.isoformat() if l else None,end=u.isoformat() if u else None,node_or_pool=id,state=state,
+                 concurrent_tasks=len([z for z in current if z.get('task')]),tasks='|'.join(sorted(z['task'] for z in current if z.get('task'))),
+-                known_kWh=e,unknown_node_h=((0. if complete else seconds*n/3600) if a is not None else None),complete=complete,
++                known_kWh=e,unknown_node_h=((0. if complete else node_h) if a is not None else None),complete=complete,
+                 total_kWh=e if complete else None,power_kW=kw,method=h['method'],reason=h['reason'],params_id=h['ref'],per_node_W=h['W'],
+                 nodes=n,platform=m['platform'],scope=h['scope'],nominal_domain=m['domain'],support_jobs=h['jobs'],grid_index=key,
+-                known_node_h=(seconds*n/3600 if complete else 0.) if a is not None else None)
++                known_node_h=(node_h if complete else 0.) if a is not None else None)
+             out.append(row);grid[key].append(row)
+-    def zone(L):
+-        return dict(start=min(r['start'] for r in L) if a else None,end=max(r['end'] for r in L) if a else None,**rollup(L,a is None))
+-    windows=[dict(plan_id=pid,grid_index=k,**zone(v)) for k,v in sorted(grid.items())]
++    def zone(L,k=None):
++        if a is None:return dict(start=None,end=None,**rollup(L,True))
++        left=a if k is None else a+timedelta(microseconds=k*step_us)
++        right=b if k is None else a+timedelta(microseconds=min((k+1)*step_us,duration_us))
++        return dict(start=left.isoformat(),end=right.isoformat(),**rollup(L,time_ref=(left,right,counts)))
++    windows=[dict(plan_id=pid,grid_index=k,**zone(v,k)) for k,v in sorted(grid.items())]
+     summary=zone(out)
+     if a is not None:
+         check_grid_energy(windows,summary['known_kWh'])
+-        close(summary['known_node_h']+summary['unknown_node_h'],sum(m['count'] for m in machines.values())*duration/3600,1e-8)
+     return dict(plan_id=pid,step_s=step if a is not None else None,mode='external_schedule' if a else 'power_only',
+                library='test' if fixture_parameters is not None else 'registry/candidates.csv',**summary,windows=windows,balance=out)
+ def call(query):

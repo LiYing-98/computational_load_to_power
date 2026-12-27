@@ -1,0 +1,60 @@
+from visual import *
+def grab(n):return pd.read_csv(O/n,encoding='utf-8-sig')
+def main():
+ ix=rows(O/'audit/initial_figures.csv')
+ def idx(id,y,n,key,sel,s,c,u,l):ix.append(dict(zip(ix[0],[id+'.png',y,n,key,sel,s,c,u,l])))
+ fig,ax=plt.subplots(2,1,figsize=(11.8,6.3),sharex=True,sharey=True)
+ fig.subplots_adjust(left=.092,right=.95,top=.842,bottom=.158,hspace=.34)
+ for a,dt in zip(ax,[900,3600]):
+  t=grab(f'results/eagle/paired{dt}.csv').query('row_id==47934')
+  for k,name,col in [('L','L  当地钟',red),('Z','Z  原标记',blue)]:
+   a.stairs(t[k],np.arange(len(t)+1)*dt/3600,baseline=None,color=col,label=name,linewidth=1.8)
+   m=t[k].idxmax();a.plot((t.i[m]+.5)*dt/3600,t[k][m],marker='o',color=col,ms=6)
+  a.set(xlim=(0,28),xticks=np.arange(0,29,2),ylim=(280,470),ylabel='B*（W）')
+  a.set_title(('112 个共同刻钟' if dt==900 else '28 个完整小时')+f'    /    极差   L {np.ptp(t.L):.1f} W    Z {np.ptp(t.Z):.1f} W',loc='left',fontsize=11)
+ ax[0].legend(ncol=2,loc='upper right',frameon=False);ax[1].set_xlabel('从子段起点算起的小时数')
+ draw(fig,'A06','Eagle 47934   |   均值只差 0.34 W，峰值和极差对时标敏感','条件诊断    ·    295 子段 47934，父作业超时，未入作者最终集。圆点标首峰。两行覆盖相同 28 小时，不含 704.63 秒尾段。')
+ idx('A06','B*','results/eagle/paired900.csv + paired3600.csv','row_id=47934,i','longest','900/3600','112/28','W','conditional both clocks')
+ fig,axes=plt.subplots(1,3,figsize=(12.6,5.5));fig.subplots_adjust(left=.09,right=.97,wspace=.4,bottom=.225,top=.75)
+ t=grab('results/eagle/same_runs.csv')
+ for a,key,title in zip(axes,['MAE_time','mean_peak_bias','sum_abs_kWh'],['逐窗平均绝差  /  W','平均漏峰  /  W','逐窗电量绝差之和  /  kWh']):
+  for j,(k,col) in enumerate([('L',red),('Z',blue)]):
+   v=[abs(t.loc[(t.scope==z)&(t.clock==k),key].iloc[0]) for z in ('multi_h_same_quarters','multi_h')]
+   bars=a.bar(np.arange(2)+.34*(j-.5),v,color=col,width=.31,label=k)
+   a.bar_label(bars,fmt='%.2f',padding=4,fontsize=10)
+  a.set_xticks([0,1],['15 分钟','1 小时']);a.margins(y=.2);a.set_title(title,loc='left',weight='bold',fontsize=11);a.grid(axis='x',visible=False)
+ fig.text(.043,.845,'同一批 875 个多小时子段，9,228 刻钟对应 2,307 小时。两种尺度都用本段自身的均值。',color=grey)
+ axes[0].legend(ncol=2,frameon=False,bbox_to_anchor=(.45,-.12),loc='upper center')
+ draw(fig,'A07','同一时段下，小时平均会掩盖部分波动','条件诊断    ·    L 当地钟，Z 原标记。漏峰取峰值减常值，按子段等权。常值用到未来数据，不能解释为事前精度。')
+ idx('A07','flattening B*','results/eagle/same_runs.csv','scope,clock','only identical multi-hour time','900/3600','875 segments','W,kWh','own mean diagnostic')
+ t=grab('results/papers/levels.csv').query('host!="vinnana"');f=grab('results/papers/folds.csv').query('edition=="LAT" and agg=="mean"')
+ fig,axes=plt.subplots(1,2,figsize=(12.6,6.3),gridspec_kw={'width_ratios':[1.25,1]})
+ fig.subplots_adjust(left=.18,right=.962,bottom=.227,top=.79,wspace=.23)
+ labels=['Mistral 7B','Llama 8B','Mistral Nemo','Gemma 27B','Qwen 32B','X-CLIP','EVL','Vita-CLIP']
+ for j,a in enumerate(axes):
+  a.axhspan(4.5,7.5,color='#F2F5F7',zorder=-2);a.set_ylim(7.6,-.6)
+  a.set_yticks(range(8),labels if j==0 else ['']*8);a.grid(axis='y',visible=False)
+  for h,co,off,shape in [('CML',blue,-.13,'o'),('CMA',red,.13,'s')]:
+   v=t[t.host==h];a.scatter(v.B if j==0 else f[(f.host==h)&(f.method=='other_host')].set_index('key').loc[v.key].err,np.arange(8)+off,color=co,s=46,label=h,marker=shape)
+  a.set_xlabel(['同一任务的两机 B 表值（W）','跨机估算减目标机 B（W）'][j])
+  a.set_title(['报告值    /    N 减去 8 张实装卡','跨机留出    /    两机同时剔除目标模型'][j],loc='left',fontsize=11,weight='bold')
+ axes[1].axvline(0,color=grey,linewidth=1);axes[1].set_xlim(-1250,1250)
+ fig.legend(*axes[0].get_legend_handles_labels(),loc='upper right',ncol=2,frameon=False,bbox_to_anchor=(.966,.925))
+ fig.text(.042,.863,'上五行是大模型微调，下三行是视频任务。右图按目标机着色，参考值取另一机器同类其余任务均值。',color=grey,fontsize=10)
+ draw(fig,'A08','Latif   |   同一任务换机，差额方向在 X-CLIP 反转','文献工况    ·    8 个任务，16 组表值。模型和主机是索引，点与点没有连续时间含义。配置同时变化，不能拆出冷却效应。')
+ idx('A08','Latif B','results/papers/levels.csv + folds.csv','key,host,other_host,mean','all reported','reported averages','16 points per panel','W','no independent detail')
+ fig,ax=plt.subplots(1,2,figsize=(11.8,5.2),gridspec_kw={'width_ratios':[1.18,1]})
+ fig.subplots_adjust(left=.11,right=.97,top=.755,bottom=.22,wspace=.28)
+ t=grab('plans/summary.csv').set_index('plan').loc[['four_dense','four_spread']]
+ for a in ax:a.grid(axis='y',visible=False)
+ a=ax[0];a.barh([1,0],t.working_cards,color=blue,label='工作卡');a.barh([1,0],t.other_cards,left=t.working_cards,color='#B8CEDA',label='其他实装卡')
+ a.set_yticks([1,0],['集中 1 台','分散 4 台']);a.set_xlabel('实装卡总数（张）');a.set_xticks([0,4,8,12,16]);a.set_xlim(0,16.5)
+ for y in [1,0]:a.text(2,y,'4',va='center',ha='center',color='white',weight='bold')
+ a.text(10,0,'12',va='center',ha='center',weight='bold');a.legend(loc='upper right',frameon=False)
+ a=ax[1];a.barh([1,0],t.unit_kWh_per_W*1000,color=teal);a.set(xlim=(0,4.8),yticks=[],xlabel='每台同向偏差 1 W 的电量影响（Wh）')
+ for y,v in zip([1,0],t.unit_kWh_per_W*1000):a.text(v+.1,y,f'{v:.0f} Wh',va='center',weight='bold')
+ fig.text(.042,.827,'每台实装 4 卡，持续 1 小时。机内共享项分别计 1 次和 4 次，未知分别为 1 和 4 节点小时。',color=grey)
+ draw(fig,'A09','同为 4 张工作卡，部署决定需要核算几台服务器','规划情景    ·    两个外部计划。右侧仅为单位敏感性。分散后不满足冻结的单机四卡条件，未借用集中部署的功率。')
+ idx('A09','unit sensitivity','plans/summary.csv','plan','four_dense vs four_spread','3600','1h per plan','cards,Wh','no assumed component power')
+ table('figures/index.csv',ix)
+if __name__=='__main__':main()

@@ -1,0 +1,1395 @@
+{
+  "proxy_mismatch": {
+    "request": {
+      "rows": [
+        {
+          "host": "D",
+          "all_gpu_W": 600,
+          "C_proxy_W": 180,
+          "R_proxy_W": 220,
+          "C_domain": "RAPL_top0+2_proxy",
+          "R_domain": "package",
+          "assumption_id": "demo_proxy"
+        }
+      ]
+    },
+    "response": {
+      "status": "reject",
+      "complete_hosts": null,
+      "unknown_hosts": null,
+      "subtotal_kW": null,
+      "total_kW": null,
+      "total_kWh": null,
+      "ledger": [],
+      "grid": [],
+      "reasons": [
+        "rows[0] host=D: missing or mismatched proxy boundary"
+      ]
+    }
+  },
+  "proxy_unspecified": {
+    "request": {
+      "rows": [
+        {
+          "host": "D",
+          "all_gpu_W": 600,
+          "C_proxy_W": 180,
+          "R_proxy_W": 220,
+          "C_domain": null,
+          "R_domain": null,
+          "assumption_id": "demo_proxy"
+        }
+      ]
+    },
+    "response": {
+      "status": "reject",
+      "complete_hosts": null,
+      "unknown_hosts": null,
+      "subtotal_kW": null,
+      "total_kW": null,
+      "total_kWh": null,
+      "ledger": [],
+      "grid": [],
+      "reasons": [
+        "rows[0] host=D: missing or mismatched proxy boundary"
+      ]
+    }
+  },
+  "add_B": {
+    "request": {
+      "rows": [
+        {
+          "host": "S",
+          "all_gpu_W": 640,
+          "C_W": 150,
+          "R_W": 210,
+          "assumption_id": "demo_full",
+          "B_W": 360
+        }
+      ]
+    },
+    "response": {
+      "status": "reject",
+      "complete_hosts": null,
+      "unknown_hosts": null,
+      "subtotal_kW": null,
+      "total_kW": null,
+      "total_kWh": null,
+      "ledger": [],
+      "grid": [],
+      "reasons": [
+        "rows[0] host=S: mutually exclusive B, R or proxy routes"
+      ]
+    }
+  },
+  "cross_route": {
+    "request": {
+      "rows": [
+        {
+          "host": "S",
+          "all_gpu_W": 640,
+          "C_W": 150,
+          "R_W": 210,
+          "assumption_id": "demo_full",
+          "R_proxy_W": 210
+        }
+      ]
+    },
+    "response": {
+      "status": "reject",
+      "complete_hosts": null,
+      "unknown_hosts": null,
+      "subtotal_kW": null,
+      "total_kW": null,
+      "total_kWh": null,
+      "ledger": [],
+      "grid": [],
+      "reasons": [
+        "rows[0] host=S: mutually exclusive B, R or proxy routes"
+      ]
+    }
+  },
+  "duplicate_conflict": {
+    "request": {
+      "rows": [
+        {
+          "host": "S",
+          "all_gpu_W": 640,
+          "C_W": 150,
+          "R_W": 210,
+          "assumption_id": "demo_full"
+        },
+        {
+          "host": "S",
+          "all_gpu_W": 640,
+          "C_W": 151,
+          "R_W": 210,
+          "assumption_id": "demo_full"
+        }
+      ]
+    },
+    "response": {
+      "status": "reject",
+      "complete_hosts": null,
+      "unknown_hosts": null,
+      "subtotal_kW": null,
+      "total_kW": null,
+      "total_kWh": null,
+      "ledger": [],
+      "grid": [],
+      "reasons": [
+        "conflicting occupation of S at None: C_W"
+      ]
+    }
+  },
+  "types": {
+    "request": {
+      "rows": [
+        {
+          "host": "S",
+          "all_gpu_W": 640,
+          "C_W": 150,
+          "R_W": 210,
+          "assumption_id": "demo_full"
+        },
+        {
+          "host": "S",
+          "all_gpu_W": 640,
+          "C_W": true,
+          "R_W": 210,
+          "assumption_id": "demo_full"
+        }
+      ]
+    },
+    "response": {
+      "status": "reject",
+      "complete_hosts": null,
+      "unknown_hosts": null,
+      "subtotal_kW": null,
+      "total_kW": null,
+      "total_kWh": null,
+      "ledger": [],
+      "grid": [],
+      "reasons": [
+        "rows[1] host=S: finite number required"
+      ]
+    }
+  },
+  "double_GPU": {
+    "request": {
+      "rows": [
+        {
+          "host": "S",
+          "all_gpu_W": 640,
+          "C_W": 150,
+          "R_W": 210,
+          "assumption_id": "demo_full",
+          "slots": [
+            0
+          ],
+          "active": [
+            0
+          ],
+          "gpu_W": [
+            640
+          ]
+        }
+      ]
+    },
+    "response": {
+      "status": "reject",
+      "complete_hosts": null,
+      "unknown_hosts": null,
+      "subtotal_kW": null,
+      "total_kW": null,
+      "total_kWh": null,
+      "ledger": [],
+      "grid": [],
+      "reasons": [
+        "rows[0] host=S: duplicate GPU aggregate"
+      ]
+    }
+  },
+  "mixed_jobs": {
+    "request": {
+      "rows": [
+        {
+          "host": "S",
+          "all_gpu_W": 640,
+          "C_W": 150,
+          "R_W": 210,
+          "assumption_id": "demo_full",
+          "job": "t1"
+        },
+        {
+          "host": "S",
+          "all_gpu_W": 640,
+          "C_W": 150,
+          "R_W": 210,
+          "assumption_id": "demo_full",
+          "job": "t2"
+        }
+      ]
+    },
+    "response": {
+      "status": "reject",
+      "complete_hosts": null,
+      "unknown_hosts": null,
+      "subtotal_kW": null,
+      "total_kW": null,
+      "total_kWh": null,
+      "ledger": [],
+      "grid": [],
+      "reasons": [
+        "conflicting occupation of S at None: job"
+      ]
+    }
+  },
+  "pool_shared": {
+    "request": {
+      "rows": [
+        {
+          "state": "training",
+          "slots": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "active": [
+            0,
+            1
+          ],
+          "gpu_W": [
+            220,
+            220,
+            20,
+            20
+          ],
+          "B_W": 320,
+          "assumption_id": "demo_partial",
+          "pool": "A",
+          "members": [
+            "A1",
+            "A2"
+          ],
+          "independent": false,
+          "homogeneous": true
+        }
+      ]
+    },
+    "response": {
+      "status": "reject",
+      "complete_hosts": null,
+      "unknown_hosts": null,
+      "subtotal_kW": null,
+      "total_kW": null,
+      "total_kWh": null,
+      "ledger": [],
+      "grid": [],
+      "reasons": [
+        "pool needs explicit homogeneous independent members"
+      ]
+    }
+  },
+  "pool_heterogeneous": {
+    "request": {
+      "rows": [
+        {
+          "state": "training",
+          "slots": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "active": [
+            0,
+            1
+          ],
+          "gpu_W": [
+            220,
+            220,
+            20,
+            20
+          ],
+          "B_W": 320,
+          "assumption_id": "demo_partial",
+          "pool": "A",
+          "members": [
+            "A1",
+            "A2"
+          ],
+          "independent": true,
+          "homogeneous": false
+        }
+      ]
+    },
+    "response": {
+      "status": "reject",
+      "complete_hosts": null,
+      "unknown_hosts": null,
+      "subtotal_kW": null,
+      "total_kW": null,
+      "total_kWh": null,
+      "ledger": [],
+      "grid": [],
+      "reasons": [
+        "pool needs explicit homogeneous independent members"
+      ]
+    }
+  },
+  "pool_variation": {
+    "request": {
+      "rows": [
+        {
+          "state": "training",
+          "slots": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "active": [
+            0,
+            1
+          ],
+          "gpu_W": [
+            220,
+            220,
+            20,
+            20
+          ],
+          "B_W": 320,
+          "assumption_id": "demo_partial",
+          "pool": "A",
+          "members": [
+            "A1",
+            "A2"
+          ],
+          "independent": true,
+          "homogeneous": true
+        },
+        {
+          "state": "training",
+          "slots": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "active": [
+            0,
+            1
+          ],
+          "gpu_W": [
+            220,
+            220,
+            20,
+            20
+          ],
+          "B_W": 321,
+          "assumption_id": "demo_partial",
+          "pool": "A",
+          "members": [
+            "A3"
+          ],
+          "independent": true,
+          "homogeneous": true
+        }
+      ]
+    },
+    "response": {
+      "status": "reject",
+      "complete_hosts": null,
+      "unknown_hosts": null,
+      "subtotal_kW": null,
+      "total_kW": null,
+      "total_kWh": null,
+      "ledger": [],
+      "grid": [],
+      "reasons": [
+        "inconsistent homogeneous pool A at None"
+      ]
+    }
+  },
+  "pool_alias": {
+    "request": {
+      "rows": [
+        {
+          "state": "training",
+          "slots": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "active": [
+            0,
+            1
+          ],
+          "gpu_W": [
+            220,
+            220,
+            20,
+            20
+          ],
+          "B_W": 320,
+          "assumption_id": "demo_partial",
+          "pool": "A",
+          "members": [
+            "A1",
+            "A2"
+          ],
+          "independent": true,
+          "homogeneous": true
+        },
+        {
+          "host": "A1",
+          "all_gpu_W": 640,
+          "C_W": 150,
+          "R_W": 210,
+          "assumption_id": "demo_full"
+        }
+      ]
+    },
+    "response": {
+      "status": "reject",
+      "complete_hosts": null,
+      "unknown_hosts": null,
+      "subtotal_kW": null,
+      "total_kW": null,
+      "total_kWh": null,
+      "ledger": [],
+      "grid": [],
+      "reasons": [
+        "physical inventory conflict for A1 at rows[1]"
+      ]
+    }
+  },
+  "unapproved_telemetry": {
+    "request": {
+      "rows": [
+        {
+          "host": "S",
+          "all_gpu_W": 640,
+          "C_W": 150,
+          "R_W": 210,
+          "assumption_id": "demo_full",
+          "temperature": 65
+        }
+      ]
+    },
+    "response": {
+      "status": "reject",
+      "complete_hosts": null,
+      "unknown_hosts": null,
+      "subtotal_kW": null,
+      "total_kW": null,
+      "total_kWh": null,
+      "ledger": [],
+      "grid": [],
+      "reasons": [
+        "rows[0] host=S: unexpected field or power in frozen mode"
+      ]
+    }
+  },
+  "negative_power": {
+    "request": {
+      "rows": [
+        {
+          "host": "S",
+          "all_gpu_W": 640,
+          "C_W": 150,
+          "R_W": -10,
+          "assumption_id": "demo_full"
+        }
+      ]
+    },
+    "response": {
+      "status": "reject",
+      "complete_hosts": null,
+      "unknown_hosts": null,
+      "subtotal_kW": null,
+      "total_kW": null,
+      "total_kWh": null,
+      "ledger": [],
+      "grid": [],
+      "reasons": [
+        "rows[0] host=S: negative planning component"
+      ]
+    }
+  },
+  "duplicate_slots": {
+    "request": {
+      "rows": [
+        {
+          "host": "S",
+          "all_gpu_W": 640,
+          "C_W": 150,
+          "R_W": 210,
+          "assumption_id": "demo_full",
+          "slots": [
+            0,
+            0
+          ],
+          "active": [
+            0
+          ]
+        }
+      ]
+    },
+    "response": {
+      "status": "reject",
+      "complete_hosts": null,
+      "unknown_hosts": null,
+      "subtotal_kW": null,
+      "total_kW": null,
+      "total_kWh": null,
+      "ledger": [],
+      "grid": [],
+      "reasons": [
+        "rows[0] host=S: invalid or duplicated card"
+      ]
+    }
+  },
+  "partial_S01": {
+    "request": {
+      "mode": "S01",
+      "rows": [
+        {
+          "host": "K0",
+          "job": "same_job",
+          "platform": "Kestrel_EPYC9554x2_H100x4",
+          "business": "SD",
+          "model": "Stable Diffusion v2",
+          "state": "active",
+          "exclusive": true,
+          "slots": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "active": [
+            0,
+            1
+          ],
+          "job_nodes": 1
+        }
+      ]
+    },
+    "response": {
+      "status": "unknown",
+      "start_s": null,
+      "end_s": null,
+      "complete_hosts": 0,
+      "unknown_hosts": 1,
+      "known_component_kW": null,
+      "known_component_kWh": null,
+      "subtotal_kW": 0.0,
+      "total_kW": null,
+      "subtotal_kWh": null,
+      "total_kWh": null,
+      "unknown_node_h": null,
+      "mode": "S01",
+      "ledger": [
+        {
+          "host": "K0",
+          "pool": null,
+          "job": "same_job",
+          "state": "active",
+          "start_s": null,
+          "end_s": null,
+          "duplicates": 0,
+          "slots": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "active": [
+            0,
+            1
+          ],
+          "other_cards": [
+            2,
+            3
+          ],
+          "evidence": "frozen_component_scenario",
+          "conditions": "S01, Kestrel_EPYC9554x2_H100x4, same job, exclusive, all four active, F/B1 + C1 proxy, supported job size",
+          "route": "G+C_proxy+R_proxy",
+          "cpu_domain": "RAPL_top0+2_proxy",
+          "gpu_scope": "installed four if all active",
+          "declared_hosts": 1,
+          "named_hosts": 1,
+          "missing_hosts": 0,
+          "deployment_complete": true,
+          "parameter_ids": [],
+          "reasons": [
+            "requires reference platform and exclusive four-card training on every host",
+            "unknown G, C_proxy, R_proxy"
+          ],
+          "parts_W": {
+            "G": null,
+            "C_proxy": null,
+            "R_proxy": null
+          },
+          "missing": [
+            "G",
+            "C_proxy",
+            "R_proxy"
+          ],
+          "status": "unknown",
+          "known_component_kW": null,
+          "subtotal_kW": 0,
+          "total_kW": null,
+          "total_kWh": null,
+          "unknown_node_h": null
+        }
+      ],
+      "grid": [
+        {
+          "status": "unknown",
+          "start_s": null,
+          "end_s": null,
+          "complete_hosts": 0,
+          "unknown_hosts": 1,
+          "known_component_kW": null,
+          "known_component_kWh": null,
+          "subtotal_kW": 0.0,
+          "total_kW": null,
+          "subtotal_kWh": null,
+          "total_kWh": null,
+          "unknown_node_h": null,
+          "kind": "snapshot"
+        }
+      ],
+      "reasons": []
+    }
+  },
+  "mixed_S01": {
+    "request": {
+      "mode": "S01",
+      "rows": [
+        {
+          "host": "K0",
+          "job": "same_job",
+          "platform": "Kestrel_EPYC9554x2_H100x4",
+          "business": "SD",
+          "model": "Stable Diffusion v2",
+          "state": "active",
+          "exclusive": false,
+          "slots": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "active": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "job_nodes": 1
+        }
+      ]
+    },
+    "response": {
+      "status": "unknown",
+      "start_s": null,
+      "end_s": null,
+      "complete_hosts": 0,
+      "unknown_hosts": 1,
+      "known_component_kW": null,
+      "known_component_kWh": null,
+      "subtotal_kW": 0.0,
+      "total_kW": null,
+      "subtotal_kWh": null,
+      "total_kWh": null,
+      "unknown_node_h": null,
+      "mode": "S01",
+      "ledger": [
+        {
+          "host": "K0",
+          "pool": null,
+          "job": "same_job",
+          "state": "active",
+          "start_s": null,
+          "end_s": null,
+          "duplicates": 0,
+          "slots": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "active": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "other_cards": [],
+          "evidence": "frozen_component_scenario",
+          "conditions": "S01, Kestrel_EPYC9554x2_H100x4, same job, exclusive, all four active, F/B1 + C1 proxy, supported job size",
+          "route": "G+C_proxy+R_proxy",
+          "cpu_domain": "RAPL_top0+2_proxy",
+          "gpu_scope": "installed four if all active",
+          "declared_hosts": 1,
+          "named_hosts": 1,
+          "missing_hosts": 0,
+          "deployment_complete": true,
+          "parameter_ids": [],
+          "reasons": [
+            "requires reference platform and exclusive four-card training on every host",
+            "unknown G, C_proxy, R_proxy"
+          ],
+          "parts_W": {
+            "G": null,
+            "C_proxy": null,
+            "R_proxy": null
+          },
+          "missing": [
+            "G",
+            "C_proxy",
+            "R_proxy"
+          ],
+          "status": "unknown",
+          "known_component_kW": null,
+          "subtotal_kW": 0,
+          "total_kW": null,
+          "total_kWh": null,
+          "unknown_node_h": null
+        }
+      ],
+      "grid": [
+        {
+          "status": "unknown",
+          "start_s": null,
+          "end_s": null,
+          "complete_hosts": 0,
+          "unknown_hosts": 1,
+          "known_component_kW": null,
+          "known_component_kWh": null,
+          "subtotal_kW": 0.0,
+          "total_kW": null,
+          "subtotal_kWh": null,
+          "total_kWh": null,
+          "unknown_node_h": null,
+          "kind": "snapshot"
+        }
+      ],
+      "reasons": []
+    }
+  },
+  "platform_S01": {
+    "request": {
+      "mode": "S01",
+      "rows": [
+        {
+          "host": "K0",
+          "job": "same_job",
+          "platform": "other",
+          "business": "SD",
+          "model": "Stable Diffusion v2",
+          "state": "active",
+          "exclusive": true,
+          "slots": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "active": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "job_nodes": 1
+        }
+      ]
+    },
+    "response": {
+      "status": "unknown",
+      "start_s": null,
+      "end_s": null,
+      "complete_hosts": 0,
+      "unknown_hosts": 1,
+      "known_component_kW": null,
+      "known_component_kWh": null,
+      "subtotal_kW": 0.0,
+      "total_kW": null,
+      "subtotal_kWh": null,
+      "total_kWh": null,
+      "unknown_node_h": null,
+      "mode": "S01",
+      "ledger": [
+        {
+          "host": "K0",
+          "pool": null,
+          "job": "same_job",
+          "state": "active",
+          "start_s": null,
+          "end_s": null,
+          "duplicates": 0,
+          "slots": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "active": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "other_cards": [],
+          "evidence": "frozen_component_scenario",
+          "conditions": "S01, Kestrel_EPYC9554x2_H100x4, same job, exclusive, all four active, F/B1 + C1 proxy, supported job size",
+          "route": "G+C_proxy+R_proxy",
+          "cpu_domain": "RAPL_top0+2_proxy",
+          "gpu_scope": "installed four if all active",
+          "declared_hosts": 1,
+          "named_hosts": 1,
+          "missing_hosts": 0,
+          "deployment_complete": true,
+          "parameter_ids": [],
+          "reasons": [
+            "requires reference platform and exclusive four-card training on every host",
+            "unknown G, C_proxy, R_proxy"
+          ],
+          "parts_W": {
+            "G": null,
+            "C_proxy": null,
+            "R_proxy": null
+          },
+          "missing": [
+            "G",
+            "C_proxy",
+            "R_proxy"
+          ],
+          "status": "unknown",
+          "known_component_kW": null,
+          "subtotal_kW": 0,
+          "total_kW": null,
+          "total_kWh": null,
+          "unknown_node_h": null
+        }
+      ],
+      "grid": [
+        {
+          "status": "unknown",
+          "start_s": null,
+          "end_s": null,
+          "complete_hosts": 0,
+          "unknown_hosts": 1,
+          "known_component_kW": null,
+          "known_component_kWh": null,
+          "subtotal_kW": 0.0,
+          "total_kW": null,
+          "subtotal_kWh": null,
+          "total_kWh": null,
+          "unknown_node_h": null,
+          "kind": "snapshot"
+        }
+      ],
+      "reasons": []
+    }
+  },
+  "business_S01": {
+    "request": {
+      "mode": "S01",
+      "rows": [
+        {
+          "host": "K0",
+          "job": "same_job",
+          "platform": "Kestrel_EPYC9554x2_H100x4",
+          "business": "SD",
+          "model": "other",
+          "state": "active",
+          "exclusive": true,
+          "slots": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "active": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "job_nodes": 1
+        }
+      ]
+    },
+    "response": {
+      "status": "unknown",
+      "start_s": null,
+      "end_s": null,
+      "complete_hosts": 0,
+      "unknown_hosts": 1,
+      "known_component_kW": null,
+      "known_component_kWh": null,
+      "subtotal_kW": 0.0,
+      "total_kW": null,
+      "subtotal_kWh": null,
+      "total_kWh": null,
+      "unknown_node_h": null,
+      "mode": "S01",
+      "ledger": [
+        {
+          "host": "K0",
+          "pool": null,
+          "job": "same_job",
+          "state": "active",
+          "start_s": null,
+          "end_s": null,
+          "duplicates": 0,
+          "slots": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "active": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "other_cards": [],
+          "evidence": "frozen_component_scenario",
+          "conditions": "S01, Kestrel_EPYC9554x2_H100x4, same job, exclusive, all four active, F/B1 + C1 proxy, supported job size",
+          "route": "G+C_proxy+R_proxy",
+          "cpu_domain": "RAPL_top0+2_proxy",
+          "gpu_scope": "installed four if all active",
+          "declared_hosts": 1,
+          "named_hosts": 1,
+          "missing_hosts": 0,
+          "deployment_complete": true,
+          "parameter_ids": [],
+          "reasons": [
+            "unsupported task or model",
+            "unknown G, C_proxy, R_proxy"
+          ],
+          "parts_W": {
+            "G": null,
+            "C_proxy": null,
+            "R_proxy": null
+          },
+          "missing": [
+            "G",
+            "C_proxy",
+            "R_proxy"
+          ],
+          "status": "unknown",
+          "known_component_kW": null,
+          "subtotal_kW": 0,
+          "total_kW": null,
+          "total_kWh": null,
+          "unknown_node_h": null
+        }
+      ],
+      "grid": [
+        {
+          "status": "unknown",
+          "start_s": null,
+          "end_s": null,
+          "complete_hosts": 0,
+          "unknown_hosts": 1,
+          "known_component_kW": null,
+          "known_component_kWh": null,
+          "subtotal_kW": 0.0,
+          "total_kW": null,
+          "subtotal_kWh": null,
+          "total_kWh": null,
+          "unknown_node_h": null,
+          "kind": "snapshot"
+        }
+      ],
+      "reasons": []
+    }
+  },
+  "missing_peer": {
+    "request": {
+      "mode": "S01",
+      "rows": [
+        {
+          "host": "K0",
+          "job": "same_job",
+          "platform": "Kestrel_EPYC9554x2_H100x4",
+          "business": "LoRA",
+          "model": "Llama-2 70B LoRA",
+          "state": "active",
+          "exclusive": true,
+          "slots": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "active": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "job_nodes": 2
+        }
+      ]
+    },
+    "response": {
+      "status": "unknown",
+      "start_s": null,
+      "end_s": null,
+      "complete_hosts": 0,
+      "unknown_hosts": 1,
+      "known_component_kW": null,
+      "known_component_kWh": null,
+      "subtotal_kW": 0.0,
+      "total_kW": null,
+      "subtotal_kWh": null,
+      "total_kWh": null,
+      "unknown_node_h": null,
+      "mode": "S01",
+      "ledger": [
+        {
+          "host": "K0",
+          "pool": null,
+          "job": "same_job",
+          "state": "active",
+          "start_s": null,
+          "end_s": null,
+          "duplicates": 0,
+          "slots": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "active": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "other_cards": [],
+          "evidence": "frozen_component_scenario",
+          "conditions": "S01, Kestrel_EPYC9554x2_H100x4, same job, exclusive, all four active, F/B1 + C1 proxy, supported job size",
+          "route": "G+C_proxy+R_proxy",
+          "cpu_domain": "RAPL_top0+2_proxy",
+          "gpu_scope": "installed four if all active",
+          "declared_hosts": 2,
+          "named_hosts": 1,
+          "missing_hosts": 1,
+          "deployment_complete": false,
+          "parameter_ids": [],
+          "reasons": [
+            "requires complete supported job deployment",
+            "unknown G, C_proxy, R_proxy"
+          ],
+          "parts_W": {
+            "G": null,
+            "C_proxy": null,
+            "R_proxy": null
+          },
+          "missing": [
+            "G",
+            "C_proxy",
+            "R_proxy"
+          ],
+          "status": "unknown",
+          "known_component_kW": null,
+          "subtotal_kW": 0,
+          "total_kW": null,
+          "total_kWh": null,
+          "unknown_node_h": null
+        }
+      ],
+      "grid": [
+        {
+          "status": "unknown",
+          "start_s": null,
+          "end_s": null,
+          "complete_hosts": 0,
+          "unknown_hosts": 1,
+          "known_component_kW": null,
+          "known_component_kWh": null,
+          "subtotal_kW": 0.0,
+          "total_kW": null,
+          "subtotal_kWh": null,
+          "total_kWh": null,
+          "unknown_node_h": null,
+          "kind": "snapshot"
+        }
+      ],
+      "reasons": []
+    }
+  },
+  "size_S01": {
+    "request": {
+      "mode": "S01",
+      "rows": [
+        {
+          "host": "K0",
+          "job": "same_job",
+          "platform": "Kestrel_EPYC9554x2_H100x4",
+          "business": "LoRA",
+          "model": "Llama-2 70B LoRA",
+          "state": "active",
+          "exclusive": true,
+          "slots": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "active": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "job_nodes": 1
+        }
+      ]
+    },
+    "response": {
+      "status": "unknown",
+      "start_s": null,
+      "end_s": null,
+      "complete_hosts": 0,
+      "unknown_hosts": 1,
+      "known_component_kW": null,
+      "known_component_kWh": null,
+      "subtotal_kW": 0.0,
+      "total_kW": null,
+      "subtotal_kWh": null,
+      "total_kWh": null,
+      "unknown_node_h": null,
+      "mode": "S01",
+      "ledger": [
+        {
+          "host": "K0",
+          "pool": null,
+          "job": "same_job",
+          "state": "active",
+          "start_s": null,
+          "end_s": null,
+          "duplicates": 0,
+          "slots": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "active": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "other_cards": [],
+          "evidence": "frozen_component_scenario",
+          "conditions": "S01, Kestrel_EPYC9554x2_H100x4, same job, exclusive, all four active, F/B1 + C1 proxy, supported job size",
+          "route": "G+C_proxy+R_proxy",
+          "cpu_domain": "RAPL_top0+2_proxy",
+          "gpu_scope": "installed four if all active",
+          "declared_hosts": 1,
+          "named_hosts": 1,
+          "missing_hosts": 0,
+          "deployment_complete": true,
+          "parameter_ids": [],
+          "reasons": [
+            "requires complete supported job deployment",
+            "missing matched reference",
+            "unknown G, C_proxy, R_proxy"
+          ],
+          "parts_W": {
+            "G": null,
+            "C_proxy": null,
+            "R_proxy": null
+          },
+          "missing": [
+            "G",
+            "C_proxy",
+            "R_proxy"
+          ],
+          "status": "unknown",
+          "known_component_kW": null,
+          "subtotal_kW": 0,
+          "total_kW": null,
+          "total_kWh": null,
+          "unknown_node_h": null
+        }
+      ],
+      "grid": [
+        {
+          "status": "unknown",
+          "start_s": null,
+          "end_s": null,
+          "complete_hosts": 0,
+          "unknown_hosts": 1,
+          "known_component_kW": null,
+          "known_component_kWh": null,
+          "subtotal_kW": 0.0,
+          "total_kW": null,
+          "subtotal_kWh": null,
+          "total_kWh": null,
+          "unknown_node_h": null,
+          "kind": "snapshot"
+        }
+      ],
+      "reasons": []
+    }
+  },
+  "inject_R": {
+    "request": {
+      "mode": "S01",
+      "rows": [
+        {
+          "host": "K0",
+          "job": "same_job",
+          "platform": "Kestrel_EPYC9554x2_H100x4",
+          "business": "SD",
+          "model": "Stable Diffusion v2",
+          "state": "active",
+          "exclusive": true,
+          "slots": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "active": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "job_nodes": 1,
+          "R_proxy_W": 250
+        }
+      ]
+    },
+    "response": {
+      "status": "reject",
+      "complete_hosts": null,
+      "unknown_hosts": null,
+      "subtotal_kW": null,
+      "total_kW": null,
+      "total_kWh": null,
+      "ledger": [],
+      "grid": [],
+      "reasons": [
+        "rows[0] host=K0: unexpected field or power in frozen mode"
+      ]
+    }
+  },
+  "excess_size": {
+    "request": {
+      "mode": "S01",
+      "rows": [
+        {
+          "host": "K0",
+          "job": "same_job",
+          "platform": "Kestrel_EPYC9554x2_H100x4",
+          "business": "SD",
+          "model": "Stable Diffusion v2",
+          "state": "active",
+          "exclusive": true,
+          "slots": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "active": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "job_nodes": 1
+        },
+        {
+          "host": "K2",
+          "job": "same_job",
+          "platform": "Kestrel_EPYC9554x2_H100x4",
+          "business": "SD",
+          "model": "Stable Diffusion v2",
+          "state": "active",
+          "exclusive": true,
+          "slots": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "active": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "job_nodes": 1
+        }
+      ]
+    },
+    "response": {
+      "status": "reject",
+      "complete_hosts": null,
+      "unknown_hosts": null,
+      "subtotal_kW": null,
+      "total_kW": null,
+      "total_kWh": null,
+      "ledger": [],
+      "grid": [],
+      "reasons": [
+        "deployment exceeds declared job size for same_job at None"
+      ]
+    }
+  },
+  "timed_conflict": {
+    "request": {
+      "duration_s": 900,
+      "rows": [
+        {
+          "host": "S",
+          "all_gpu_W": 640,
+          "C_W": 150,
+          "R_W": 210,
+          "assumption_id": "demo_full"
+        },
+        {
+          "host": "S",
+          "all_gpu_W": 640,
+          "C_W": 50,
+          "R_W": 210,
+          "assumption_id": "demo_full",
+          "start_s": 100,
+          "end_s": 120
+        }
+      ]
+    },
+    "response": {
+      "status": "reject",
+      "complete_hosts": null,
+      "unknown_hosts": null,
+      "subtotal_kW": null,
+      "total_kW": null,
+      "total_kWh": null,
+      "ledger": [],
+      "grid": [],
+      "reasons": [
+        "conflicting occupation of S at 100: C_W"
+      ]
+    }
+  }
+}

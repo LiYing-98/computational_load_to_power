@@ -1,0 +1,354 @@
+{
+  "suite": "interfaces",
+  "status": "FAIL",
+  "cases": [
+    {
+      "id": "D01_forward",
+      "status": "FAIL",
+      "issues": [
+        "status:mismatch",
+        "complete_hosts:mismatch",
+        "unknown_hosts:mismatch",
+        "total_kW:mismatch",
+        "ledger:size"
+      ],
+      "observed": {
+        "status": "reject",
+        "complete_hosts": null,
+        "unknown_hosts": null,
+        "total_kW": null,
+        "total_kWh": null
+      }
+    },
+    {
+      "id": "D01_reverse",
+      "status": "FAIL",
+      "issues": [
+        "status:mismatch",
+        "complete_hosts:mismatch",
+        "unknown_hosts:mismatch",
+        "total_kW:mismatch",
+        "ledger:size"
+      ],
+      "observed": {
+        "status": "reject",
+        "complete_hosts": null,
+        "unknown_hosts": null,
+        "total_kW": null,
+        "total_kWh": null
+      }
+    },
+    {
+      "id": "D02_cards",
+      "status": "FAIL",
+      "issues": [
+        "status:mismatch",
+        "complete_hosts:mismatch",
+        "unknown_hosts:mismatch",
+        "total_kW:mismatch",
+        "total_kWh:mismatch",
+        "ledger:size"
+      ],
+      "observed": {
+        "status": "reject",
+        "complete_hosts": null,
+        "unknown_hosts": null,
+        "total_kW": null,
+        "total_kWh": null
+      }
+    },
+    {
+      "id": "D03_true_difference",
+      "status": "PASS",
+      "issues": [],
+      "observed": {
+        "status": "reject",
+        "total_kW": null,
+        "total_kWh": null,
+        "grid": [],
+        "ledger": []
+      }
+    },
+    {
+      "id": "D04_bool_last",
+      "status": "PASS",
+      "issues": [],
+      "observed": {
+        "status": "reject",
+        "total_kW": null,
+        "total_kWh": null,
+        "grid": [],
+        "ledger": []
+      }
+    },
+    {
+      "id": "D05_bool_first",
+      "status": "PASS",
+      "issues": [],
+      "observed": {
+        "status": "reject",
+        "total_kW": null,
+        "total_kWh": null,
+        "grid": [],
+        "ledger": []
+      }
+    },
+    {
+      "id": "D06_text",
+      "status": "PASS",
+      "issues": [],
+      "observed": {
+        "status": "reject",
+        "total_kW": null,
+        "total_kWh": null,
+        "grid": [],
+        "ledger": []
+      }
+    },
+    {
+      "id": "M01_list",
+      "status": "FAIL",
+      "issues": [
+        "exception:AttributeError"
+      ]
+    },
+    {
+      "id": "M02_names",
+      "status": "FAIL",
+      "issues": [
+        "exception:AttributeError"
+      ]
+    },
+    {
+      "id": "M03_null",
+      "status": "PASS",
+      "issues": [],
+      "observed": {
+        "NG_s": null,
+        "NGC_s": null,
+        "B_NG_W": null,
+        "B_NGC_W": null,
+        "R_W": null,
+        "R_proxy_W": null,
+        "status": "reject"
+      }
+    },
+    {
+      "id": "M04_no_readings",
+      "status": "PASS",
+      "issues": [],
+      "observed": {
+        "NG_s": 0.0,
+        "NGC_s": 0.0,
+        "B_NG_W": null,
+        "B_NGC_W": null,
+        "R_W": null,
+        "R_proxy_W": null,
+        "status": "unknown"
+      }
+    },
+    {
+      "id": "M05_valid",
+      "status": "PASS",
+      "issues": [],
+      "observed": {
+        "status": "R",
+        "NG_s": 900.0,
+        "NGC_s": 900.0,
+        "B_NG_W": 400.0,
+        "B_NGC_W": 400.0,
+        "R_W": 250.0,
+        "R_proxy_W": null
+      }
+    },
+    {
+      "id": "S01_missing",
+      "status": "FAIL",
+      "issues": [
+        "ledger[0].declared_hosts:missing",
+        "ledger[0].named_hosts:missing",
+        "ledger[0].missing_hosts:missing",
+        "ledger[0].deployment_complete:missing"
+      ],
+      "observed": {
+        "status": "unknown",
+        "unknown_hosts": 1,
+        "unknown_node_h": 0.25,
+        "known_component_kW": null,
+        "known_component_kWh": null,
+        "total_kW": null,
+        "total_kWh": null,
+        "ledger": [
+          {
+            "host": "K0",
+            "job": "same_job",
+            "duplicates": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "S02_snapshot",
+      "status": "FAIL",
+      "issues": [
+        "ledger[0].declared_hosts:missing",
+        "ledger[0].named_hosts:missing",
+        "ledger[0].missing_hosts:missing",
+        "ledger[0].deployment_complete:missing"
+      ],
+      "observed": {
+        "status": "unknown",
+        "unknown_hosts": 1,
+        "unknown_node_h": null,
+        "known_component_kW": null,
+        "known_component_kWh": null,
+        "total_kW": null,
+        "total_kWh": null,
+        "ledger": [
+          {
+            "host": "K0",
+            "job": "same_job",
+            "duplicates": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "S03_duplicate",
+      "status": "FAIL",
+      "issues": [
+        "ledger[0].declared_hosts:missing",
+        "ledger[0].named_hosts:missing",
+        "ledger[0].missing_hosts:missing",
+        "ledger[0].deployment_complete:missing"
+      ],
+      "observed": {
+        "status": "unknown",
+        "unknown_hosts": 1,
+        "unknown_node_h": 0.25,
+        "known_component_kW": null,
+        "known_component_kWh": null,
+        "total_kW": null,
+        "total_kWh": null,
+        "ledger": [
+          {
+            "host": "K0",
+            "job": "same_job",
+            "duplicates": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "S04_complete_list",
+      "status": "FAIL",
+      "issues": [
+        "ledger[0].declared_hosts:missing",
+        "ledger[0].named_hosts:missing",
+        "ledger[0].missing_hosts:missing",
+        "ledger[0].deployment_complete:missing",
+        "ledger[1].declared_hosts:missing",
+        "ledger[1].named_hosts:missing",
+        "ledger[1].missing_hosts:missing",
+        "ledger[1].deployment_complete:missing"
+      ],
+      "observed": {
+        "status": "unknown",
+        "unknown_hosts": 2,
+        "unknown_node_h": 0.5,
+        "known_component_kW": 5.2542707476900805,
+        "known_component_kWh": 1.3135676869225201,
+        "total_kW": null,
+        "total_kWh": null,
+        "ledger": [
+          {
+            "host": "K0",
+            "job": "same_job",
+            "duplicates": 0
+          },
+          {
+            "host": "K1",
+            "job": "same_job",
+            "duplicates": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "S05_half",
+      "status": "FAIL",
+      "issues": [
+        "ledger[0].declared_hosts:missing",
+        "ledger[0].named_hosts:missing",
+        "ledger[0].missing_hosts:missing",
+        "ledger[0].deployment_complete:missing",
+        "ledger[2].declared_hosts:missing",
+        "ledger[2].named_hosts:missing",
+        "ledger[2].missing_hosts:missing",
+        "ledger[2].deployment_complete:missing",
+        "ledger[3].declared_hosts:missing",
+        "ledger[3].named_hosts:missing",
+        "ledger[3].missing_hosts:missing",
+        "ledger[3].deployment_complete:missing"
+      ],
+      "observed": {
+        "status": "unknown",
+        "unknown_hosts": 2,
+        "unknown_node_h": 0.5,
+        "known_component_kW": 2.6271353738450403,
+        "known_component_kWh": 0.6567838434612601,
+        "total_kW": null,
+        "total_kWh": null,
+        "ledger": [
+          {
+            "host": "K0",
+            "job": "same_job",
+            "duplicates": 0,
+            "start_s": 0.0,
+            "end_s": 450.0
+          },
+          {
+            "host": "K1",
+            "job": null,
+            "start_s": 0.0,
+            "end_s": 450.0,
+            "state": "unreported"
+          },
+          {
+            "host": "K0",
+            "job": "same_job",
+            "duplicates": 0,
+            "start_s": 450.0,
+            "end_s": 900.0
+          },
+          {
+            "host": "K1",
+            "job": "same_job",
+            "duplicates": 0,
+            "start_s": 450.0,
+            "end_s": 900.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "S06_conflict",
+      "status": "PASS",
+      "issues": [],
+      "observed": {
+        "status": "reject",
+        "total_kW": null,
+        "total_kWh": null,
+        "grid": [],
+        "ledger": []
+      }
+    }
+  ],
+  "cases_sha256": "d98992678cffc39d5fa7f8d36bf12d5693b3f170b2ca5f3db742a6ddf5a3b908",
+  "code_sha256": {
+    "meter.py": "6e23b31ba05f7a7dfb9673587b040f47d77618ee896bdae75b40b85fabb909a1",
+    "planner.py": "81a72cacdfb5031964638f4399407bd6477c2f71a52b4e1f2f30ed64ff0c8f91"
+  },
+  "passed": 8,
+  "failed": 10
+}

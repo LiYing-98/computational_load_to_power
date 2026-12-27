@@ -1,0 +1,391 @@
+{
+  "scope": "SYNTHETIC_ONLY",
+  "source": "kit/qa/planning/cases.json",
+  "source_sha256": "65e4d628b06fe4e485e62d05b9ee50cc61a723604a1a104b52ad89f2613be2ec",
+  "units": "single disjoint homogeneous pool, W/host, s, kW, kWh, node h",
+  "boundary": "hypothetical single AC boundary, never S01 or a registered parameter",
+  "cases": {
+    "P01": {
+      "entry": "prototype/scenario.py#calculate",
+      "request": {
+        "installed_GPU_W": 2000,
+        "CPU_W": 250,
+        "hosts": 4,
+        "duration_s": 5400
+      },
+      "response": {
+        "full_kW": null,
+        "full_kWh": null,
+        "known_kW": null,
+        "known_kWh": null,
+        "subtotal_kW": null,
+        "subtotal_kWh": null,
+        "scenario_kW": null,
+        "scenario_kWh": null,
+        "scenario_known_kW": 9.0,
+        "scenario_known_kWh": 13.5,
+        "scenario_subtotal_kW": 0,
+        "scenario_subtotal_kWh": 0,
+        "unknown_hosts": 4,
+        "unknown_node_h": 6.0,
+        "sensitivity_kW": null,
+        "sensitivity_kWh": null,
+        "hosts": 4,
+        "duration_s": 5400,
+        "reasons": [
+          "unknown R"
+        ],
+        "parts_W": {
+          "G": 2000,
+          "C": 250,
+          "R": null
+        },
+        "missing": [
+          "R"
+        ],
+        "scope": "single disjoint homogeneous pool, W per physical host",
+        "route": "G+C+R",
+        "gpu_scope": "all installed cards (declared sum)",
+        "cpu_domain": "package",
+        "parameter_ids": [
+          "explicit_input"
+        ],
+        "evidence": "synthetic_only",
+        "conditions": "declared hypothetical W/host, single AC boundary",
+        "kind": "unknown"
+      }
+    },
+    "P02": {
+      "entry": "prototype/scenario.py#calculate",
+      "request": {
+        "installed_GPU_W": 2000,
+        "CPU_W": 250,
+        "hosts": 4,
+        "duration_s": 5400,
+        "R_W": 160
+      },
+      "response": {
+        "full_kW": null,
+        "full_kWh": null,
+        "known_kW": null,
+        "known_kWh": null,
+        "subtotal_kW": null,
+        "subtotal_kWh": null,
+        "scenario_kW": 9.64,
+        "scenario_kWh": 14.46,
+        "scenario_known_kW": 9.64,
+        "scenario_known_kWh": 14.46,
+        "scenario_subtotal_kW": 9.64,
+        "scenario_subtotal_kWh": 14.46,
+        "unknown_hosts": 0,
+        "unknown_node_h": 0,
+        "sensitivity_kW": null,
+        "sensitivity_kWh": null,
+        "hosts": 4,
+        "duration_s": 5400,
+        "reasons": [],
+        "parts_W": {
+          "G": 2000,
+          "C": 250,
+          "R": 160
+        },
+        "missing": [],
+        "scope": "single disjoint homogeneous pool, W per physical host",
+        "route": "G+C+R",
+        "gpu_scope": "all installed cards (declared sum)",
+        "cpu_domain": "package",
+        "parameter_ids": [
+          "explicit_input"
+        ],
+        "evidence": "synthetic_only",
+        "conditions": "declared hypothetical W/host, single AC boundary",
+        "kind": "scenario"
+      }
+    },
+    "P03": {
+      "entry": "prototype/scenario.py#calculate",
+      "request": {
+        "installed_GPU_W": 2000,
+        "B_W": 410,
+        "hosts": 4,
+        "duration_s": 5400
+      },
+      "response": {
+        "full_kW": null,
+        "full_kWh": null,
+        "known_kW": null,
+        "known_kWh": null,
+        "subtotal_kW": null,
+        "subtotal_kWh": null,
+        "scenario_kW": 9.64,
+        "scenario_kWh": 14.46,
+        "scenario_known_kW": 9.64,
+        "scenario_known_kWh": 14.46,
+        "scenario_subtotal_kW": 9.64,
+        "scenario_subtotal_kWh": 14.46,
+        "unknown_hosts": 0,
+        "unknown_node_h": 0,
+        "sensitivity_kW": null,
+        "sensitivity_kWh": null,
+        "hosts": 4,
+        "duration_s": 5400,
+        "reasons": [],
+        "parts_W": {
+          "G": 2000,
+          "B": 410
+        },
+        "missing": [],
+        "scope": "single disjoint homogeneous pool, W per physical host",
+        "route": "G+B",
+        "gpu_scope": "all installed cards (declared sum)",
+        "cpu_domain": null,
+        "parameter_ids": [
+          "explicit_input"
+        ],
+        "evidence": "synthetic_only",
+        "conditions": "declared hypothetical W/host, single AC boundary",
+        "kind": "scenario"
+      }
+    },
+    "P04": {
+      "entry": "prototype/scenario.py#calculate",
+      "request": {
+        "installed_GPU_W": 2000,
+        "CPU_W": 250,
+        "hosts": 4,
+        "duration_s": 5400,
+        "B_W": 410
+      },
+      "response": {
+        "full_kW": null,
+        "full_kWh": null,
+        "known_kW": null,
+        "known_kWh": null,
+        "subtotal_kW": null,
+        "subtotal_kWh": null,
+        "scenario_kW": null,
+        "scenario_kWh": null,
+        "scenario_known_kW": null,
+        "scenario_known_kWh": null,
+        "scenario_subtotal_kW": null,
+        "scenario_subtotal_kWh": null,
+        "unknown_hosts": null,
+        "unknown_node_h": null,
+        "sensitivity_kW": null,
+        "sensitivity_kWh": null,
+        "kind": "reject",
+        "evidence": "rejected",
+        "reasons": [
+          "mutually exclusive B, R or proxy routes"
+        ]
+      }
+    },
+    "P05": {
+      "entry": "prototype/scenario.py#calculate",
+      "request": {
+        "installed_GPU_W": 2000,
+        "CPU_W": 250,
+        "hosts": 4,
+        "duration_s": null,
+        "R_W": 160
+      },
+      "response": {
+        "full_kW": null,
+        "full_kWh": null,
+        "known_kW": null,
+        "known_kWh": null,
+        "subtotal_kW": null,
+        "subtotal_kWh": null,
+        "scenario_kW": 9.64,
+        "scenario_kWh": null,
+        "scenario_known_kW": 9.64,
+        "scenario_known_kWh": null,
+        "scenario_subtotal_kW": 9.64,
+        "scenario_subtotal_kWh": null,
+        "unknown_hosts": 0,
+        "unknown_node_h": null,
+        "sensitivity_kW": null,
+        "sensitivity_kWh": null,
+        "hosts": 4,
+        "duration_s": null,
+        "reasons": [],
+        "parts_W": {
+          "G": 2000,
+          "C": 250,
+          "R": 160
+        },
+        "missing": [],
+        "scope": "single disjoint homogeneous pool, W per physical host",
+        "route": "G+C+R",
+        "gpu_scope": "all installed cards (declared sum)",
+        "cpu_domain": "package",
+        "parameter_ids": [
+          "explicit_input"
+        ],
+        "evidence": "synthetic_only",
+        "conditions": "declared hypothetical W/host, single AC boundary",
+        "kind": "scenario"
+      }
+    },
+    "P06": {
+      "entry": "prototype/scenario.py#calculate",
+      "request": {
+        "installed_GPU_W": 2000,
+        "CPU_proxy_W": 250,
+        "CPU_domain": "A",
+        "R_proxy_W": 160,
+        "R_domain": "B",
+        "hosts": 4,
+        "duration_s": 5400
+      },
+      "response": {
+        "full_kW": null,
+        "full_kWh": null,
+        "known_kW": null,
+        "known_kWh": null,
+        "subtotal_kW": null,
+        "subtotal_kWh": null,
+        "scenario_kW": null,
+        "scenario_kWh": null,
+        "scenario_known_kW": null,
+        "scenario_known_kWh": null,
+        "scenario_subtotal_kW": null,
+        "scenario_subtotal_kWh": null,
+        "unknown_hosts": null,
+        "unknown_node_h": null,
+        "sensitivity_kW": null,
+        "sensitivity_kWh": null,
+        "kind": "reject",
+        "evidence": "rejected",
+        "reasons": [
+          "missing or mismatched proxy boundary"
+        ]
+      }
+    },
+    "P07": {
+      "entry": "prototype/scenario.py#calculate",
+      "request": {
+        "working_GPU_W": 2000,
+        "other_GPU_W": null,
+        "CPU_W": 250,
+        "R_W": 160,
+        "hosts": 4,
+        "duration_s": 5400
+      },
+      "response": {
+        "full_kW": null,
+        "full_kWh": null,
+        "known_kW": null,
+        "known_kWh": null,
+        "subtotal_kW": null,
+        "subtotal_kWh": null,
+        "scenario_kW": null,
+        "scenario_kWh": null,
+        "scenario_known_kW": 9.64,
+        "scenario_known_kWh": 14.46,
+        "scenario_subtotal_kW": 0,
+        "scenario_subtotal_kWh": 0,
+        "unknown_hosts": 4,
+        "unknown_node_h": 6.0,
+        "sensitivity_kW": null,
+        "sensitivity_kWh": null,
+        "hosts": 4,
+        "duration_s": 5400,
+        "reasons": [
+          "unknown G_other"
+        ],
+        "parts_W": {
+          "C": 250,
+          "R": 160,
+          "G_working": 2000,
+          "G_other": null
+        },
+        "missing": [
+          "G_other"
+        ],
+        "scope": "single disjoint homogeneous pool, W per physical host",
+        "route": "G+C+R",
+        "gpu_scope": "working and all other installed cards, separate totals",
+        "cpu_domain": "package",
+        "parameter_ids": [
+          "explicit_input"
+        ],
+        "evidence": "synthetic_only",
+        "conditions": "declared hypothetical W/host, single AC boundary",
+        "kind": "unknown"
+      }
+    },
+    "P08": {
+      "entry": "prototype/scenario.py#calculate",
+      "request": {
+        "hosts": 1000,
+        "delta_W": 1,
+        "duration_s": 31536000
+      },
+      "response": {
+        "full_kW": null,
+        "full_kWh": null,
+        "known_kW": null,
+        "known_kWh": null,
+        "subtotal_kW": null,
+        "subtotal_kWh": null,
+        "scenario_kW": null,
+        "scenario_kWh": null,
+        "scenario_known_kW": null,
+        "scenario_known_kWh": null,
+        "scenario_subtotal_kW": null,
+        "scenario_subtotal_kWh": null,
+        "unknown_hosts": null,
+        "unknown_node_h": null,
+        "sensitivity_kW": 1.0,
+        "sensitivity_kWh": 8760.0,
+        "hosts": 1000,
+        "duration_s": 31536000,
+        "reasons": [],
+        "parts_W": {},
+        "missing": [],
+        "scope": "single disjoint homogeneous pool, W per physical host",
+        "kind": "sensitivity",
+        "evidence": "unit_conversion",
+        "route": "delta",
+        "delta_W": 1
+      }
+    },
+    "P09": {
+      "entry": "prototype/scenario.py#calculate",
+      "request": {
+        "hosts": 1000,
+        "delta_W": -1,
+        "duration_s": 31536000
+      },
+      "response": {
+        "full_kW": null,
+        "full_kWh": null,
+        "known_kW": null,
+        "known_kWh": null,
+        "subtotal_kW": null,
+        "subtotal_kWh": null,
+        "scenario_kW": null,
+        "scenario_kWh": null,
+        "scenario_known_kW": null,
+        "scenario_known_kWh": null,
+        "scenario_subtotal_kW": null,
+        "scenario_subtotal_kWh": null,
+        "unknown_hosts": null,
+        "unknown_node_h": null,
+        "sensitivity_kW": -1.0,
+        "sensitivity_kWh": -8760.0,
+        "hosts": 1000,
+        "duration_s": 31536000,
+        "reasons": [],
+        "parts_W": {},
+        "missing": [],
+        "scope": "single disjoint homogeneous pool, W per physical host",
+        "kind": "sensitivity",
+        "evidence": "unit_conversion",
+        "route": "delta",
+        "delta_W": -1
+      }
+    }
+  }
+}

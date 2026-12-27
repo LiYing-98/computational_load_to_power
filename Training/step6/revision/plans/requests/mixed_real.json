@@ -1,0 +1,91 @@
+{
+  "mode": "S01",
+  "duration_s": 900,
+  "rows": [
+    {
+      "host": "SD0",
+      "job": "diffusion",
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "business": "SD",
+      "model": "Stable Diffusion v2",
+      "state": "active",
+      "exclusive": true,
+      "slots": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "active": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "job_nodes": 1
+    },
+    {
+      "host": "K0",
+      "job": "same_job",
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "business": "LoRA",
+      "model": "Llama-2 70B LoRA",
+      "state": "active",
+      "exclusive": true,
+      "slots": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "active": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "job_nodes": 2
+    },
+    {
+      "host": "K1",
+      "job": "same_job",
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "business": "LoRA",
+      "model": "Llama-2 70B LoRA",
+      "state": "active",
+      "exclusive": true,
+      "slots": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "active": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "job_nodes": 2
+    },
+    {
+      "host": "PART0",
+      "job": "partial",
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "business": "SD",
+      "model": "Stable Diffusion v2",
+      "state": "active",
+      "exclusive": true,
+      "slots": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "active": [
+        0
+      ],
+      "job_nodes": 1
+    }
+  ]
+}

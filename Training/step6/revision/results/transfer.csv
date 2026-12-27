@@ -1,0 +1,15 @@
+﻿source_pair,origin_key,physical_match,configuration_match,state_match,measurement_match,status,structure_only,reuse_allowed,limits,evidence,transferable_W,approved
+训练 Vinnana / Node3 N03,Koszczal Table 3,同一报告设备,四卡 RTX 5000,原报空闲重复,整机、卡和 CPU 表值相同，交集未知,same_source,True,保留硬件与全卡扣减方法,同一空闲记录，不能作为独立推理观察或 S0,results/transfer/source_links.csv,,False
+训练 Latif / Node5 cooling,Latif_HGX I-II,同两机代号,八卡 HGX H100,训练均值重复,16 行 N、G 和时间逐一相符，缺 C,same_source,True,只按一次训练资料核算,无新增推理样本或机号,results/transfer/source_links.csv,,False
+Latif 训练 / Node3 F01 F02,Latif_HGX,原报同机,同族同机型,空闲与训练,空闲缺同步 G、C,state_mismatch,True,设备和原报空闲说明,N 含全卡与 CPU，不能作剩余基础,results/transfer/latif_hosts.csv,,False
+Latif CML / CMA,Latif_HGX,异机,同八卡平台，CPU、风扇与冷却不同,同训练任务,IPMI 支路未核，缺 C,confounded,True,同任务表值差,不同配置且均为训练，不能归因液冷,results/transfer/latif_pairs.csv,,False
+Node5 BWQ / BWG,Blackwell Table III,同一报告机,实装二卡，分别用二卡和一卡,均为推理，部署不同,原报双封装，IPMI 与共同掩码待核,diagnostic,True,分部署回顾和抵消核算,没有同域训练端，不能外借值,results/transfer/holdouts.csv,,False
+Node3 N09 / BWQ,Blackwell,同源报告设备,同型号双卡,持模未证就绪与在线运行,比例折算缺 G、C,state_mismatch,True,核查驻留定义,持模整机折算不能作 B 或 R,Node/step3/analysis_reference.csv,,False
+训练 S02 / 推理 S02_v2,Latif_HGX / Blackwell,不同机,八卡 H100 与双卡 Blackwell,训练与推理,同名 IPMI 不证同域，前者无 C,false_key,True,仅沿用定义,编号相似不能连接,results/transfer/source_links.csv|results/transfer/deployment.csv,,False
+训练 Kestrel / 推理端,NLR S01 / Node5,未证同机,无完整同配置凭据,执行态定义未对齐,缺独立 N，只有四卡及 CPU 代理,no_label,True,清单和代理域隔离,不可借推理 B 或包级 R 补缺,Training/step6/audit/kestrel.csv|results/transfer/families.csv,,False
+训练 Eagle / 推理端,Eagle 295 / 301,未证同机,无完整同配置凭据,业务与独占范围未闭合,iLO 与双卡时基仍待核,diagnostic,True,共同有效时间算法,双时钟 B* 不转正式 B、R,Training/step6/reports/eagle.md,,False
+ORFEO 训练线索 / Node5,ORFEO,同名机器线索,未核跨业务实装,缺明确训练事件和业务身份,板级口径与传感器对时不足,unclassified,True,保留历史线索,无独立训推对照,results/transfer/families.csv|Training/step6/reports/sources.md,,False
+认证主机 / 实装训练机,EPA / Kestrel,不同记录,CPU 局部相符，卡与辅件未核,SERT 空闲对运行,未核实机全路和装卡差 U,inventory_gap,True,配置字段与分层验证,主机 H 和 U=0 压力值不入 B 或 R,results/transfer/similar_cpu.csv|results/transfer/field_check.csv,,False
+同机训练与推理,same_asset,无合格同机对,须有同一资产和装卡证明,要求真实训练和推理事件各自可识别,同一测点与 CPU 域，运行条件可比较,no_pair,True,仅共用采集和分组方法,同源训练或同机两项推理不能补足另一业务,results/transfer/source_links.csv|results/transfer/families.csv,,False
+同配置不同机的训练与推理,matched_hardware,无合格机对,须逐项确认 CPU、DIMM、卡、存储、互连、散热,要同态可比,需同域同窗或可追溯等价计量,no_pair,True,保留留机设计,零合格组，不能填跨机误差,results/transfer/families.csv|results/transfer/eligibility.csv,,False
+跨平台训练与推理,cross_platform,异机,配置与仪表多项变化,缺可比对照,AC、DC、IPMI 和代理不可替代,no_transfer,True,计量公式和资格判断,零独立平台留出支持,results/transfer/eligibility.csv|results/transfer/families.csv,,False

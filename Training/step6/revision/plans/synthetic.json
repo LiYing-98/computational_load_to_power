@@ -1,0 +1,1398 @@
+{
+  "mixed_unknown": {
+    "entry": "prototype/scenario.py#calculate",
+    "request": {
+      "mode": "synthetic",
+      "rows": [
+        {
+          "host": "S",
+          "all_gpu_W": 640,
+          "C_W": 150,
+          "R_W": 210,
+          "assumption_id": "demo_full"
+        },
+        {
+          "host": "A",
+          "state": "training",
+          "slots": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "active": [
+            0,
+            1
+          ],
+          "gpu_W": [
+            220,
+            220,
+            20,
+            20
+          ],
+          "B_W": null,
+          "assumption_id": "demo_partial"
+        }
+      ],
+      "duration_s": 1250
+    },
+    "response": {
+      "status": "partial",
+      "start_s": 0.0,
+      "end_s": 1250.0,
+      "complete_hosts": 1,
+      "unknown_hosts": 1,
+      "unknown_node_h": 0.3472222222222222,
+      "mode": "synthetic",
+      "ledger": [
+        {
+          "host": "A",
+          "pool": null,
+          "job": null,
+          "state": "training",
+          "start_s": 0.0,
+          "end_s": 900.0,
+          "duplicates": 0,
+          "slots": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "active": [
+            0,
+            1
+          ],
+          "other_cards": [
+            2,
+            3
+          ],
+          "route": "G+B",
+          "gpu_scope": "per installed slot including nonworking cards",
+          "cpu_domain": null,
+          "parameter_ids": [
+            "demo_partial"
+          ],
+          "evidence": "synthetic_only",
+          "conditions": "declared hypothetical W/host, single AC boundary",
+          "reasons": [
+            "unknown B"
+          ],
+          "parts_W": {
+            "G0": 220,
+            "G1": 220,
+            "G2": 20,
+            "G3": 20,
+            "B": null
+          },
+          "missing": [
+            "B"
+          ],
+          "status": "unknown",
+          "unknown_node_h": 0.25,
+          "full_kW": null,
+          "scenario_kW": null,
+          "known_kW": null,
+          "scenario_known_kW": 0.48,
+          "subtotal_kW": null,
+          "scenario_subtotal_kW": 0,
+          "full_kWh": null,
+          "scenario_kWh": null,
+          "known_kWh": null,
+          "scenario_known_kWh": 0.12,
+          "subtotal_kWh": null,
+          "scenario_subtotal_kWh": 0.0
+        },
+        {
+          "host": "S",
+          "pool": null,
+          "job": null,
+          "state": "declared",
+          "start_s": 0.0,
+          "end_s": 900.0,
+          "duplicates": 0,
+          "slots": null,
+          "active": null,
+          "other_cards": null,
+          "route": "G+C+R",
+          "gpu_scope": "all installed cards (declared sum)",
+          "cpu_domain": "package",
+          "parameter_ids": [
+            "demo_full"
+          ],
+          "evidence": "synthetic_only",
+          "conditions": "declared hypothetical W/host, single AC boundary",
+          "reasons": [],
+          "parts_W": {
+            "G": 640,
+            "C": 150,
+            "R": 210
+          },
+          "missing": [],
+          "status": "ok",
+          "unknown_node_h": 0,
+          "full_kW": null,
+          "scenario_kW": 1.0,
+          "known_kW": null,
+          "scenario_known_kW": 1.0,
+          "subtotal_kW": null,
+          "scenario_subtotal_kW": 1.0,
+          "full_kWh": null,
+          "scenario_kWh": 0.25,
+          "known_kWh": null,
+          "scenario_known_kWh": 0.25,
+          "subtotal_kWh": null,
+          "scenario_subtotal_kWh": 0.25
+        },
+        {
+          "host": "A",
+          "pool": null,
+          "job": null,
+          "state": "training",
+          "start_s": 900.0,
+          "end_s": 1250.0,
+          "duplicates": 0,
+          "slots": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "active": [
+            0,
+            1
+          ],
+          "other_cards": [
+            2,
+            3
+          ],
+          "route": "G+B",
+          "gpu_scope": "per installed slot including nonworking cards",
+          "cpu_domain": null,
+          "parameter_ids": [
+            "demo_partial"
+          ],
+          "evidence": "synthetic_only",
+          "conditions": "declared hypothetical W/host, single AC boundary",
+          "reasons": [
+            "unknown B"
+          ],
+          "parts_W": {
+            "G0": 220,
+            "G1": 220,
+            "G2": 20,
+            "G3": 20,
+            "B": null
+          },
+          "missing": [
+            "B"
+          ],
+          "status": "unknown",
+          "unknown_node_h": 0.09722222222222222,
+          "full_kW": null,
+          "scenario_kW": null,
+          "known_kW": null,
+          "scenario_known_kW": 0.48,
+          "subtotal_kW": null,
+          "scenario_subtotal_kW": 0,
+          "full_kWh": null,
+          "scenario_kWh": null,
+          "known_kWh": null,
+          "scenario_known_kWh": 0.04666666666666667,
+          "subtotal_kWh": null,
+          "scenario_subtotal_kWh": 0.0
+        },
+        {
+          "host": "S",
+          "pool": null,
+          "job": null,
+          "state": "declared",
+          "start_s": 900.0,
+          "end_s": 1250.0,
+          "duplicates": 0,
+          "slots": null,
+          "active": null,
+          "other_cards": null,
+          "route": "G+C+R",
+          "gpu_scope": "all installed cards (declared sum)",
+          "cpu_domain": "package",
+          "parameter_ids": [
+            "demo_full"
+          ],
+          "evidence": "synthetic_only",
+          "conditions": "declared hypothetical W/host, single AC boundary",
+          "reasons": [],
+          "parts_W": {
+            "G": 640,
+            "C": 150,
+            "R": 210
+          },
+          "missing": [],
+          "status": "ok",
+          "unknown_node_h": 0,
+          "full_kW": null,
+          "scenario_kW": 1.0,
+          "known_kW": null,
+          "scenario_known_kW": 1.0,
+          "subtotal_kW": null,
+          "scenario_subtotal_kW": 1.0,
+          "full_kWh": null,
+          "scenario_kWh": 0.09722222222222222,
+          "known_kWh": null,
+          "scenario_known_kWh": 0.09722222222222222,
+          "subtotal_kWh": null,
+          "scenario_subtotal_kWh": 0.09722222222222222
+        }
+      ],
+      "grid": [
+        {
+          "status": "partial",
+          "start_s": 0.0,
+          "end_s": 900.0,
+          "complete_hosts": 1,
+          "unknown_hosts": 1,
+          "unknown_node_h": 0.25,
+          "kind": "full",
+          "full_kW": null,
+          "scenario_kW": null,
+          "known_kW": null,
+          "scenario_known_kW": 1.48,
+          "subtotal_kW": null,
+          "scenario_subtotal_kW": 1.0,
+          "full_kWh": null,
+          "scenario_kWh": null,
+          "known_kWh": null,
+          "scenario_known_kWh": 0.37,
+          "subtotal_kWh": null,
+          "scenario_subtotal_kWh": 0.25
+        },
+        {
+          "status": "partial",
+          "start_s": 900.0,
+          "end_s": 1250.0,
+          "complete_hosts": 1,
+          "unknown_hosts": 1,
+          "unknown_node_h": 0.09722222222222222,
+          "kind": "tail",
+          "full_kW": null,
+          "scenario_kW": null,
+          "known_kW": null,
+          "scenario_known_kW": 1.48,
+          "subtotal_kW": null,
+          "scenario_subtotal_kW": 1.0,
+          "full_kWh": null,
+          "scenario_kWh": null,
+          "known_kWh": null,
+          "scenario_known_kWh": 0.1438888888888889,
+          "subtotal_kWh": null,
+          "scenario_subtotal_kWh": 0.09722222222222222
+        }
+      ],
+      "reasons": [
+        "unknown B"
+      ],
+      "kind": "partial",
+      "evidence": "synthetic_only",
+      "full_kW": null,
+      "scenario_kW": null,
+      "known_kW": null,
+      "scenario_known_kW": 1.48,
+      "subtotal_kW": null,
+      "scenario_subtotal_kW": 1.0,
+      "full_kWh": null,
+      "scenario_kWh": null,
+      "known_kWh": null,
+      "scenario_known_kWh": 0.5138888888888888,
+      "subtotal_kWh": null,
+      "scenario_subtotal_kWh": 0.3472222222222222
+    }
+  },
+  "midnight_900": {
+    "entry": "prototype/scenario.py#calculate",
+    "request": {
+      "mode": "synthetic",
+      "rows": [
+        {
+          "state": "training",
+          "slots": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "active": [
+            0,
+            1
+          ],
+          "gpu_W": [
+            220,
+            220,
+            20,
+            20
+          ],
+          "B_W": 320,
+          "assumption_id": "demo_partial",
+          "pool": "A",
+          "members": [
+            "A1",
+            "A2"
+          ],
+          "independent": true,
+          "homogeneous": true
+        },
+        {
+          "host": "D",
+          "all_gpu_W": 600,
+          "C_proxy_W": 180,
+          "R_proxy_W": 220,
+          "C_domain": "RAPL_top0+2_proxy",
+          "R_domain": "RAPL_top0+2_proxy",
+          "assumption_id": "demo_proxy",
+          "start_s": 86360,
+          "end_s": 87370.25
+        },
+        {
+          "host": "D",
+          "all_gpu_W": 900,
+          "C_proxy_W": 180,
+          "R_proxy_W": 220,
+          "C_domain": "RAPL_top0+2_proxy",
+          "R_domain": "RAPL_top0+2_proxy",
+          "assumption_id": "demo_proxy_late",
+          "start_s": 87370.25,
+          "end_s": 90031.5
+        }
+      ],
+      "duration_s": 3671.5,
+      "origin_s": 86360,
+      "grid_s": 900
+    },
+    "response": {
+      "status": "ok",
+      "start_s": 86360.0,
+      "end_s": 90031.5,
+      "complete_hosts": 3,
+      "unknown_hosts": 0,
+      "unknown_node_h": 0.0,
+      "mode": "synthetic",
+      "ledger": [
+        {
+          "host": "A1",
+          "pool": "A",
+          "job": null,
+          "state": "training",
+          "start_s": 86360.0,
+          "end_s": 87260.0,
+          "duplicates": 0,
+          "slots": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "active": [
+            0,
+            1
+          ],
+          "other_cards": [
+            2,
+            3
+          ],
+          "route": "G+B",
+          "gpu_scope": "per installed slot including nonworking cards",
+          "cpu_domain": null,
+          "parameter_ids": [
+            "demo_partial"
+          ],
+          "evidence": "synthetic_only",
+          "conditions": "declared hypothetical W/host, single AC boundary",
+          "reasons": [],
+          "parts_W": {
+            "G0": 220,
+            "G1": 220,
+            "G2": 20,
+            "G3": 20,
+            "B": 320
+          },
+          "missing": [],
+          "status": "ok",
+          "unknown_node_h": 0,
+          "full_kW": null,
+          "scenario_kW": 0.8,
+          "known_kW": null,
+          "scenario_known_kW": 0.8,
+          "subtotal_kW": null,
+          "scenario_subtotal_kW": 0.8,
+          "full_kWh": null,
+          "scenario_kWh": 0.2,
+          "known_kWh": null,
+          "scenario_known_kWh": 0.2,
+          "subtotal_kWh": null,
+          "scenario_subtotal_kWh": 0.2
+        },
+        {
+          "host": "A2",
+          "pool": "A",
+          "job": null,
+          "state": "training",
+          "start_s": 86360.0,
+          "end_s": 87260.0,
+          "duplicates": 0,
+          "slots": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "active": [
+            0,
+            1
+          ],
+          "other_cards": [
+            2,
+            3
+          ],
+          "route": "G+B",
+          "gpu_scope": "per installed slot including nonworking cards",
+          "cpu_domain": null,
+          "parameter_ids": [
+            "demo_partial"
+          ],
+          "evidence": "synthetic_only",
+          "conditions": "declared hypothetical W/host, single AC boundary",
+          "reasons": [],
+          "parts_W": {
+            "G0": 220,
+            "G1": 220,
+            "G2": 20,
+            "G3": 20,
+            "B": 320
+          },
+          "missing": [],
+          "status": "ok",
+          "unknown_node_h": 0,
+          "full_kW": null,
+          "scenario_kW": 0.8,
+          "known_kW": null,
+          "scenario_known_kW": 0.8,
+          "subtotal_kW": null,
+          "scenario_subtotal_kW": 0.8,
+          "full_kWh": null,
+          "scenario_kWh": 0.2,
+          "known_kWh": null,
+          "scenario_known_kWh": 0.2,
+          "subtotal_kWh": null,
+          "scenario_subtotal_kWh": 0.2
+        },
+        {
+          "host": "D",
+          "pool": null,
+          "job": null,
+          "state": "declared",
+          "start_s": 86360.0,
+          "end_s": 87260.0,
+          "duplicates": 0,
+          "slots": null,
+          "active": null,
+          "other_cards": null,
+          "route": "G+C_proxy+R_proxy",
+          "gpu_scope": "all installed cards (declared sum)",
+          "cpu_domain": "RAPL_top0+2_proxy",
+          "parameter_ids": [
+            "demo_proxy"
+          ],
+          "evidence": "synthetic_only",
+          "conditions": "declared hypothetical W/host, single AC boundary",
+          "reasons": [],
+          "parts_W": {
+            "G": 600,
+            "C_proxy": 180,
+            "R_proxy": 220
+          },
+          "missing": [],
+          "status": "ok",
+          "unknown_node_h": 0,
+          "full_kW": null,
+          "scenario_kW": 1.0,
+          "known_kW": null,
+          "scenario_known_kW": 1.0,
+          "subtotal_kW": null,
+          "scenario_subtotal_kW": 1.0,
+          "full_kWh": null,
+          "scenario_kWh": 0.25,
+          "known_kWh": null,
+          "scenario_known_kWh": 0.25,
+          "subtotal_kWh": null,
+          "scenario_subtotal_kWh": 0.25
+        },
+        {
+          "host": "A1",
+          "pool": "A",
+          "job": null,
+          "state": "training",
+          "start_s": 87260.0,
+          "end_s": 87370.25,
+          "duplicates": 0,
+          "slots": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "active": [
+            0,
+            1
+          ],
+          "other_cards": [
+            2,
+            3
+          ],
+          "route": "G+B",
+          "gpu_scope": "per installed slot including nonworking cards",
+          "cpu_domain": null,
+          "parameter_ids": [
+            "demo_partial"
+          ],
+          "evidence": "synthetic_only",
+          "conditions": "declared hypothetical W/host, single AC boundary",
+          "reasons": [],
+          "parts_W": {
+            "G0": 220,
+            "G1": 220,
+            "G2": 20,
+            "G3": 20,
+            "B": 320
+          },
+          "missing": [],
+          "status": "ok",
+          "unknown_node_h": 0,
+          "full_kW": null,
+          "scenario_kW": 0.8,
+          "known_kW": null,
+          "scenario_known_kW": 0.8,
+          "subtotal_kW": null,
+          "scenario_subtotal_kW": 0.8,
+          "full_kWh": null,
+          "scenario_kWh": 0.0245,
+          "known_kWh": null,
+          "scenario_known_kWh": 0.0245,
+          "subtotal_kWh": null,
+          "scenario_subtotal_kWh": 0.0245
+        },
+        {
+          "host": "A2",
+          "pool": "A",
+          "job": null,
+          "state": "training",
+          "start_s": 87260.0,
+          "end_s": 87370.25,
+          "duplicates": 0,
+          "slots": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "active": [
+            0,
+            1
+          ],
+          "other_cards": [
+            2,
+            3
+          ],
+          "route": "G+B",
+          "gpu_scope": "per installed slot including nonworking cards",
+          "cpu_domain": null,
+          "parameter_ids": [
+            "demo_partial"
+          ],
+          "evidence": "synthetic_only",
+          "conditions": "declared hypothetical W/host, single AC boundary",
+          "reasons": [],
+          "parts_W": {
+            "G0": 220,
+            "G1": 220,
+            "G2": 20,
+            "G3": 20,
+            "B": 320
+          },
+          "missing": [],
+          "status": "ok",
+          "unknown_node_h": 0,
+          "full_kW": null,
+          "scenario_kW": 0.8,
+          "known_kW": null,
+          "scenario_known_kW": 0.8,
+          "subtotal_kW": null,
+          "scenario_subtotal_kW": 0.8,
+          "full_kWh": null,
+          "scenario_kWh": 0.0245,
+          "known_kWh": null,
+          "scenario_known_kWh": 0.0245,
+          "subtotal_kWh": null,
+          "scenario_subtotal_kWh": 0.0245
+        },
+        {
+          "host": "D",
+          "pool": null,
+          "job": null,
+          "state": "declared",
+          "start_s": 87260.0,
+          "end_s": 87370.25,
+          "duplicates": 0,
+          "slots": null,
+          "active": null,
+          "other_cards": null,
+          "route": "G+C_proxy+R_proxy",
+          "gpu_scope": "all installed cards (declared sum)",
+          "cpu_domain": "RAPL_top0+2_proxy",
+          "parameter_ids": [
+            "demo_proxy"
+          ],
+          "evidence": "synthetic_only",
+          "conditions": "declared hypothetical W/host, single AC boundary",
+          "reasons": [],
+          "parts_W": {
+            "G": 600,
+            "C_proxy": 180,
+            "R_proxy": 220
+          },
+          "missing": [],
+          "status": "ok",
+          "unknown_node_h": 0,
+          "full_kW": null,
+          "scenario_kW": 1.0,
+          "known_kW": null,
+          "scenario_known_kW": 1.0,
+          "subtotal_kW": null,
+          "scenario_subtotal_kW": 1.0,
+          "full_kWh": null,
+          "scenario_kWh": 0.030625,
+          "known_kWh": null,
+          "scenario_known_kWh": 0.030625,
+          "subtotal_kWh": null,
+          "scenario_subtotal_kWh": 0.030625
+        },
+        {
+          "host": "A1",
+          "pool": "A",
+          "job": null,
+          "state": "training",
+          "start_s": 87370.25,
+          "end_s": 88160.0,
+          "duplicates": 0,
+          "slots": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "active": [
+            0,
+            1
+          ],
+          "other_cards": [
+            2,
+            3
+          ],
+          "route": "G+B",
+          "gpu_scope": "per installed slot including nonworking cards",
+          "cpu_domain": null,
+          "parameter_ids": [
+            "demo_partial"
+          ],
+          "evidence": "synthetic_only",
+          "conditions": "declared hypothetical W/host, single AC boundary",
+          "reasons": [],
+          "parts_W": {
+            "G0": 220,
+            "G1": 220,
+            "G2": 20,
+            "G3": 20,
+            "B": 320
+          },
+          "missing": [],
+          "status": "ok",
+          "unknown_node_h": 0,
+          "full_kW": null,
+          "scenario_kW": 0.8,
+          "known_kW": null,
+          "scenario_known_kW": 0.8,
+          "subtotal_kW": null,
+          "scenario_subtotal_kW": 0.8,
+          "full_kWh": null,
+          "scenario_kWh": 0.1755,
+          "known_kWh": null,
+          "scenario_known_kWh": 0.1755,
+          "subtotal_kWh": null,
+          "scenario_subtotal_kWh": 0.1755
+        },
+        {
+          "host": "A2",
+          "pool": "A",
+          "job": null,
+          "state": "training",
+          "start_s": 87370.25,
+          "end_s": 88160.0,
+          "duplicates": 0,
+          "slots": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "active": [
+            0,
+            1
+          ],
+          "other_cards": [
+            2,
+            3
+          ],
+          "route": "G+B",
+          "gpu_scope": "per installed slot including nonworking cards",
+          "cpu_domain": null,
+          "parameter_ids": [
+            "demo_partial"
+          ],
+          "evidence": "synthetic_only",
+          "conditions": "declared hypothetical W/host, single AC boundary",
+          "reasons": [],
+          "parts_W": {
+            "G0": 220,
+            "G1": 220,
+            "G2": 20,
+            "G3": 20,
+            "B": 320
+          },
+          "missing": [],
+          "status": "ok",
+          "unknown_node_h": 0,
+          "full_kW": null,
+          "scenario_kW": 0.8,
+          "known_kW": null,
+          "scenario_known_kW": 0.8,
+          "subtotal_kW": null,
+          "scenario_subtotal_kW": 0.8,
+          "full_kWh": null,
+          "scenario_kWh": 0.1755,
+          "known_kWh": null,
+          "scenario_known_kWh": 0.1755,
+          "subtotal_kWh": null,
+          "scenario_subtotal_kWh": 0.1755
+        },
+        {
+          "host": "D",
+          "pool": null,
+          "job": null,
+          "state": "declared",
+          "start_s": 87370.25,
+          "end_s": 88160.0,
+          "duplicates": 0,
+          "slots": null,
+          "active": null,
+          "other_cards": null,
+          "route": "G+C_proxy+R_proxy",
+          "gpu_scope": "all installed cards (declared sum)",
+          "cpu_domain": "RAPL_top0+2_proxy",
+          "parameter_ids": [
+            "demo_proxy_late"
+          ],
+          "evidence": "synthetic_only",
+          "conditions": "declared hypothetical W/host, single AC boundary",
+          "reasons": [],
+          "parts_W": {
+            "G": 900,
+            "C_proxy": 180,
+            "R_proxy": 220
+          },
+          "missing": [],
+          "status": "ok",
+          "unknown_node_h": 0,
+          "full_kW": null,
+          "scenario_kW": 1.3,
+          "known_kW": null,
+          "scenario_known_kW": 1.3,
+          "subtotal_kW": null,
+          "scenario_subtotal_kW": 1.3,
+          "full_kWh": null,
+          "scenario_kWh": 0.2851875,
+          "known_kWh": null,
+          "scenario_known_kWh": 0.2851875,
+          "subtotal_kWh": null,
+          "scenario_subtotal_kWh": 0.2851875
+        },
+        {
+          "host": "A1",
+          "pool": "A",
+          "job": null,
+          "state": "training",
+          "start_s": 88160.0,
+          "end_s": 89060.0,
+          "duplicates": 0,
+          "slots": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "active": [
+            0,
+            1
+          ],
+          "other_cards": [
+            2,
+            3
+          ],
+          "route": "G+B",
+          "gpu_scope": "per installed slot including nonworking cards",
+          "cpu_domain": null,
+          "parameter_ids": [
+            "demo_partial"
+          ],
+          "evidence": "synthetic_only",
+          "conditions": "declared hypothetical W/host, single AC boundary",
+          "reasons": [],
+          "parts_W": {
+            "G0": 220,
+            "G1": 220,
+            "G2": 20,
+            "G3": 20,
+            "B": 320
+          },
+          "missing": [],
+          "status": "ok",
+          "unknown_node_h": 0,
+          "full_kW": null,
+          "scenario_kW": 0.8,
+          "known_kW": null,
+          "scenario_known_kW": 0.8,
+          "subtotal_kW": null,
+          "scenario_subtotal_kW": 0.8,
+          "full_kWh": null,
+          "scenario_kWh": 0.2,
+          "known_kWh": null,
+          "scenario_known_kWh": 0.2,
+          "subtotal_kWh": null,
+          "scenario_subtotal_kWh": 0.2
+        },
+        {
+          "host": "A2",
+          "pool": "A",
+          "job": null,
+          "state": "training",
+          "start_s": 88160.0,
+          "end_s": 89060.0,
+          "duplicates": 0,
+          "slots": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "active": [
+            0,
+            1
+          ],
+          "other_cards": [
+            2,
+            3
+          ],
+          "route": "G+B",
+          "gpu_scope": "per installed slot including nonworking cards",
+          "cpu_domain": null,
+          "parameter_ids": [
+            "demo_partial"
+          ],
+          "evidence": "synthetic_only",
+          "conditions": "declared hypothetical W/host, single AC boundary",
+          "reasons": [],
+          "parts_W": {
+            "G0": 220,
+            "G1": 220,
+            "G2": 20,
+            "G3": 20,
+            "B": 320
+          },
+          "missing": [],
+          "status": "ok",
+          "unknown_node_h": 0,
+          "full_kW": null,
+          "scenario_kW": 0.8,
+          "known_kW": null,
+          "scenario_known_kW": 0.8,
+          "subtotal_kW": null,
+          "scenario_subtotal_kW": 0.8,
+          "full_kWh": null,
+          "scenario_kWh": 0.2,
+          "known_kWh": null,
+          "scenario_known_kWh": 0.2,
+          "subtotal_kWh": null,
+          "scenario_subtotal_kWh": 0.2
+        },
+        {
+          "host": "D",
+          "pool": null,
+          "job": null,
+          "state": "declared",
+          "start_s": 88160.0,
+          "end_s": 89060.0,
+          "duplicates": 0,
+          "slots": null,
+          "active": null,
+          "other_cards": null,
+          "route": "G+C_proxy+R_proxy",
+          "gpu_scope": "all installed cards (declared sum)",
+          "cpu_domain": "RAPL_top0+2_proxy",
+          "parameter_ids": [
+            "demo_proxy_late"
+          ],
+          "evidence": "synthetic_only",
+          "conditions": "declared hypothetical W/host, single AC boundary",
+          "reasons": [],
+          "parts_W": {
+            "G": 900,
+            "C_proxy": 180,
+            "R_proxy": 220
+          },
+          "missing": [],
+          "status": "ok",
+          "unknown_node_h": 0,
+          "full_kW": null,
+          "scenario_kW": 1.3,
+          "known_kW": null,
+          "scenario_known_kW": 1.3,
+          "subtotal_kW": null,
+          "scenario_subtotal_kW": 1.3,
+          "full_kWh": null,
+          "scenario_kWh": 0.325,
+          "known_kWh": null,
+          "scenario_known_kWh": 0.325,
+          "subtotal_kWh": null,
+          "scenario_subtotal_kWh": 0.325
+        },
+        {
+          "host": "A1",
+          "pool": "A",
+          "job": null,
+          "state": "training",
+          "start_s": 89060.0,
+          "end_s": 89960.0,
+          "duplicates": 0,
+          "slots": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "active": [
+            0,
+            1
+          ],
+          "other_cards": [
+            2,
+            3
+          ],
+          "route": "G+B",
+          "gpu_scope": "per installed slot including nonworking cards",
+          "cpu_domain": null,
+          "parameter_ids": [
+            "demo_partial"
+          ],
+          "evidence": "synthetic_only",
+          "conditions": "declared hypothetical W/host, single AC boundary",
+          "reasons": [],
+          "parts_W": {
+            "G0": 220,
+            "G1": 220,
+            "G2": 20,
+            "G3": 20,
+            "B": 320
+          },
+          "missing": [],
+          "status": "ok",
+          "unknown_node_h": 0,
+          "full_kW": null,
+          "scenario_kW": 0.8,
+          "known_kW": null,
+          "scenario_known_kW": 0.8,
+          "subtotal_kW": null,
+          "scenario_subtotal_kW": 0.8,
+          "full_kWh": null,
+          "scenario_kWh": 0.2,
+          "known_kWh": null,
+          "scenario_known_kWh": 0.2,
+          "subtotal_kWh": null,
+          "scenario_subtotal_kWh": 0.2
+        },
+        {
+          "host": "A2",
+          "pool": "A",
+          "job": null,
+          "state": "training",
+          "start_s": 89060.0,
+          "end_s": 89960.0,
+          "duplicates": 0,
+          "slots": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "active": [
+            0,
+            1
+          ],
+          "other_cards": [
+            2,
+            3
+          ],
+          "route": "G+B",
+          "gpu_scope": "per installed slot including nonworking cards",
+          "cpu_domain": null,
+          "parameter_ids": [
+            "demo_partial"
+          ],
+          "evidence": "synthetic_only",
+          "conditions": "declared hypothetical W/host, single AC boundary",
+          "reasons": [],
+          "parts_W": {
+            "G0": 220,
+            "G1": 220,
+            "G2": 20,
+            "G3": 20,
+            "B": 320
+          },
+          "missing": [],
+          "status": "ok",
+          "unknown_node_h": 0,
+          "full_kW": null,
+          "scenario_kW": 0.8,
+          "known_kW": null,
+          "scenario_known_kW": 0.8,
+          "subtotal_kW": null,
+          "scenario_subtotal_kW": 0.8,
+          "full_kWh": null,
+          "scenario_kWh": 0.2,
+          "known_kWh": null,
+          "scenario_known_kWh": 0.2,
+          "subtotal_kWh": null,
+          "scenario_subtotal_kWh": 0.2
+        },
+        {
+          "host": "D",
+          "pool": null,
+          "job": null,
+          "state": "declared",
+          "start_s": 89060.0,
+          "end_s": 89960.0,
+          "duplicates": 0,
+          "slots": null,
+          "active": null,
+          "other_cards": null,
+          "route": "G+C_proxy+R_proxy",
+          "gpu_scope": "all installed cards (declared sum)",
+          "cpu_domain": "RAPL_top0+2_proxy",
+          "parameter_ids": [
+            "demo_proxy_late"
+          ],
+          "evidence": "synthetic_only",
+          "conditions": "declared hypothetical W/host, single AC boundary",
+          "reasons": [],
+          "parts_W": {
+            "G": 900,
+            "C_proxy": 180,
+            "R_proxy": 220
+          },
+          "missing": [],
+          "status": "ok",
+          "unknown_node_h": 0,
+          "full_kW": null,
+          "scenario_kW": 1.3,
+          "known_kW": null,
+          "scenario_known_kW": 1.3,
+          "subtotal_kW": null,
+          "scenario_subtotal_kW": 1.3,
+          "full_kWh": null,
+          "scenario_kWh": 0.325,
+          "known_kWh": null,
+          "scenario_known_kWh": 0.325,
+          "subtotal_kWh": null,
+          "scenario_subtotal_kWh": 0.325
+        },
+        {
+          "host": "A1",
+          "pool": "A",
+          "job": null,
+          "state": "training",
+          "start_s": 89960.0,
+          "end_s": 90031.5,
+          "duplicates": 0,
+          "slots": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "active": [
+            0,
+            1
+          ],
+          "other_cards": [
+            2,
+            3
+          ],
+          "route": "G+B",
+          "gpu_scope": "per installed slot including nonworking cards",
+          "cpu_domain": null,
+          "parameter_ids": [
+            "demo_partial"
+          ],
+          "evidence": "synthetic_only",
+          "conditions": "declared hypothetical W/host, single AC boundary",
+          "reasons": [],
+          "parts_W": {
+            "G0": 220,
+            "G1": 220,
+            "G2": 20,
+            "G3": 20,
+            "B": 320
+          },
+          "missing": [],
+          "status": "ok",
+          "unknown_node_h": 0,
+          "full_kW": null,
+          "scenario_kW": 0.8,
+          "known_kW": null,
+          "scenario_known_kW": 0.8,
+          "subtotal_kW": null,
+          "scenario_subtotal_kW": 0.8,
+          "full_kWh": null,
+          "scenario_kWh": 0.01588888888888889,
+          "known_kWh": null,
+          "scenario_known_kWh": 0.01588888888888889,
+          "subtotal_kWh": null,
+          "scenario_subtotal_kWh": 0.01588888888888889
+        },
+        {
+          "host": "A2",
+          "pool": "A",
+          "job": null,
+          "state": "training",
+          "start_s": 89960.0,
+          "end_s": 90031.5,
+          "duplicates": 0,
+          "slots": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "active": [
+            0,
+            1
+          ],
+          "other_cards": [
+            2,
+            3
+          ],
+          "route": "G+B",
+          "gpu_scope": "per installed slot including nonworking cards",
+          "cpu_domain": null,
+          "parameter_ids": [
+            "demo_partial"
+          ],
+          "evidence": "synthetic_only",
+          "conditions": "declared hypothetical W/host, single AC boundary",
+          "reasons": [],
+          "parts_W": {
+            "G0": 220,
+            "G1": 220,
+            "G2": 20,
+            "G3": 20,
+            "B": 320
+          },
+          "missing": [],
+          "status": "ok",
+          "unknown_node_h": 0,
+          "full_kW": null,
+          "scenario_kW": 0.8,
+          "known_kW": null,
+          "scenario_known_kW": 0.8,
+          "subtotal_kW": null,
+          "scenario_subtotal_kW": 0.8,
+          "full_kWh": null,
+          "scenario_kWh": 0.01588888888888889,
+          "known_kWh": null,
+          "scenario_known_kWh": 0.01588888888888889,
+          "subtotal_kWh": null,
+          "scenario_subtotal_kWh": 0.01588888888888889
+        },
+        {
+          "host": "D",
+          "pool": null,
+          "job": null,
+          "state": "declared",
+          "start_s": 89960.0,
+          "end_s": 90031.5,
+          "duplicates": 0,
+          "slots": null,
+          "active": null,
+          "other_cards": null,
+          "route": "G+C_proxy+R_proxy",
+          "gpu_scope": "all installed cards (declared sum)",
+          "cpu_domain": "RAPL_top0+2_proxy",
+          "parameter_ids": [
+            "demo_proxy_late"
+          ],
+          "evidence": "synthetic_only",
+          "conditions": "declared hypothetical W/host, single AC boundary",
+          "reasons": [],
+          "parts_W": {
+            "G": 900,
+            "C_proxy": 180,
+            "R_proxy": 220
+          },
+          "missing": [],
+          "status": "ok",
+          "unknown_node_h": 0,
+          "full_kW": null,
+          "scenario_kW": 1.3,
+          "known_kW": null,
+          "scenario_known_kW": 1.3,
+          "subtotal_kW": null,
+          "scenario_subtotal_kW": 1.3,
+          "full_kWh": null,
+          "scenario_kWh": 0.025819444444444443,
+          "known_kWh": null,
+          "scenario_known_kWh": 0.025819444444444443,
+          "subtotal_kWh": null,
+          "scenario_subtotal_kWh": 0.025819444444444443
+        }
+      ],
+      "grid": [
+        {
+          "status": "ok",
+          "start_s": 86360.0,
+          "end_s": 87260.0,
+          "complete_hosts": 3,
+          "unknown_hosts": 0,
+          "unknown_node_h": 0.0,
+          "kind": "full",
+          "full_kW": null,
+          "scenario_kW": 2.6,
+          "known_kW": null,
+          "scenario_known_kW": 2.6,
+          "subtotal_kW": null,
+          "scenario_subtotal_kW": 2.6,
+          "full_kWh": null,
+          "scenario_kWh": 0.65,
+          "known_kWh": null,
+          "scenario_known_kWh": 0.65,
+          "subtotal_kWh": null,
+          "scenario_subtotal_kWh": 0.65
+        },
+        {
+          "status": "ok",
+          "start_s": 87260.0,
+          "end_s": 88160.0,
+          "complete_hosts": 3,
+          "unknown_hosts": 0,
+          "unknown_node_h": 0.0,
+          "kind": "full",
+          "full_kW": null,
+          "scenario_kW": 2.86325,
+          "known_kW": null,
+          "scenario_known_kW": 2.86325,
+          "subtotal_kW": null,
+          "scenario_subtotal_kW": 2.86325,
+          "full_kWh": null,
+          "scenario_kWh": 0.7158125,
+          "known_kWh": null,
+          "scenario_known_kWh": 0.7158125,
+          "subtotal_kWh": null,
+          "scenario_subtotal_kWh": 0.7158125
+        },
+        {
+          "status": "ok",
+          "start_s": 88160.0,
+          "end_s": 89060.0,
+          "complete_hosts": 3,
+          "unknown_hosts": 0,
+          "unknown_node_h": 0.0,
+          "kind": "full",
+          "full_kW": null,
+          "scenario_kW": 2.9,
+          "known_kW": null,
+          "scenario_known_kW": 2.9,
+          "subtotal_kW": null,
+          "scenario_subtotal_kW": 2.9,
+          "full_kWh": null,
+          "scenario_kWh": 0.725,
+          "known_kWh": null,
+          "scenario_known_kWh": 0.725,
+          "subtotal_kWh": null,
+          "scenario_subtotal_kWh": 0.725
+        },
+        {
+          "status": "ok",
+          "start_s": 89060.0,
+          "end_s": 89960.0,
+          "complete_hosts": 3,
+          "unknown_hosts": 0,
+          "unknown_node_h": 0.0,
+          "kind": "full",
+          "full_kW": null,
+          "scenario_kW": 2.9,
+          "known_kW": null,
+          "scenario_known_kW": 2.9,
+          "subtotal_kW": null,
+          "scenario_subtotal_kW": 2.9,
+          "full_kWh": null,
+          "scenario_kWh": 0.725,
+          "known_kWh": null,
+          "scenario_known_kWh": 0.725,
+          "subtotal_kWh": null,
+          "scenario_subtotal_kWh": 0.725
+        },
+        {
+          "status": "ok",
+          "start_s": 89960.0,
+          "end_s": 90031.5,
+          "complete_hosts": 3,
+          "unknown_hosts": 0,
+          "unknown_node_h": 0.0,
+          "kind": "tail",
+          "full_kW": null,
+          "scenario_kW": 2.9,
+          "known_kW": null,
+          "scenario_known_kW": 2.9,
+          "subtotal_kW": null,
+          "scenario_subtotal_kW": 2.9,
+          "full_kWh": null,
+          "scenario_kWh": 0.05759722222222222,
+          "known_kWh": null,
+          "scenario_known_kWh": 0.05759722222222222,
+          "subtotal_kWh": null,
+          "scenario_subtotal_kWh": 0.05759722222222222
+        }
+      ],
+      "reasons": [],
+      "kind": "scenario",
+      "evidence": "synthetic_only",
+      "full_kW": null,
+      "scenario_kW": 2.8174519950973718,
+      "known_kW": null,
+      "scenario_known_kW": 2.8174519950973718,
+      "subtotal_kW": null,
+      "scenario_subtotal_kW": 2.8174519950973718,
+      "full_kWh": null,
+      "scenario_kWh": 2.873409722222222,
+      "known_kWh": null,
+      "scenario_known_kWh": 2.873409722222222,
+      "subtotal_kWh": null,
+      "scenario_subtotal_kWh": 2.873409722222222
+    }
+  }
+}

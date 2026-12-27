@@ -1,0 +1,841 @@
+{
+  "entry": "prototype/scenario.py",
+  "cli": {
+    "SD": {
+      "exit": 0,
+      "equal": true
+    },
+    "LoRA": {
+      "exit": 0,
+      "equal": true
+    },
+    "LoRA_one_named": {
+      "exit": 0,
+      "equal": true
+    },
+    "LoRA_staggered": {
+      "exit": 0,
+      "equal": true
+    },
+    "four_dense": {
+      "exit": 0,
+      "equal": true
+    },
+    "four_spread": {
+      "exit": 0,
+      "equal": true
+    },
+    "mixed_real": {
+      "exit": 0,
+      "equal": true
+    },
+    "midnight_real": {
+      "exit": 0,
+      "equal": true
+    },
+    "mixed_unknown": {
+      "exit": 0,
+      "equal": true
+    },
+    "midnight_900": {
+      "exit": 0,
+      "equal": true
+    },
+    "type_count": {
+      "exit": 0,
+      "equal": true
+    },
+    "type_count_timed": {
+      "exit": 0,
+      "equal": true
+    }
+  },
+  "references": {
+    "SD": {
+      "components": [
+        "S01_SD_4_full",
+        "candidate.C1.SD.all"
+      ],
+      "gpu_W_per_card": "617.4074109131349",
+      "cpu_proxy_W_per_host": "241.561901349092",
+      "hosts": 1,
+      "reference_kW": 2.7111915450016317,
+      "reference_kWh": 0.6777978862504079
+    },
+    "LoRA": {
+      "components": [
+        "S01_LoRA_8_full",
+        "candidate.C1.LoRA.all"
+      ],
+      "gpu_W_per_card": "591.7095863223196",
+      "cpu_proxy_W_per_host": "260.29702855576187",
+      "hosts": 2,
+      "reference_kW": 5.2542707476900805,
+      "reference_kWh": 1.3135676869225201
+    },
+    "midnight_900": {
+      "reference_scenario_kWh": 2.873409722222222,
+      "watts": [
+        2600,
+        2900
+      ],
+      "seconds": [
+        1010.25,
+        2661.25
+      ]
+    }
+  },
+  "registries": {
+    "GPU": "a5fdedf0753bd77d68b1f62e68d875126e1c3bbde15b9e23ad2339d408ee8110",
+    "CPU": "3f2a223526c0c0b0733edd9356a922a61a1af1781021d94a89e27e3ba2fa5814"
+  },
+  "extra": {
+    "pool_versus_host": {
+      "entry": "prototype/scenario.py#calculate",
+      "request": {
+        "rows": [
+          {
+            "pool": "P",
+            "members": [
+              "A"
+            ],
+            "independent": true,
+            "homogeneous": true,
+            "all_gpu_W": 600,
+            "B_W": 400
+          },
+          {
+            "host": "A",
+            "all_gpu_W": 600,
+            "B_W": 400
+          }
+        ]
+      },
+      "response": {
+        "full_kW": null,
+        "full_kWh": null,
+        "known_kW": null,
+        "known_kWh": null,
+        "subtotal_kW": null,
+        "subtotal_kWh": null,
+        "scenario_kW": null,
+        "scenario_kWh": null,
+        "scenario_known_kW": null,
+        "scenario_known_kWh": null,
+        "scenario_subtotal_kW": null,
+        "scenario_subtotal_kWh": null,
+        "unknown_hosts": null,
+        "unknown_node_h": null,
+        "sensitivity_kW": null,
+        "sensitivity_kWh": null,
+        "kind": "reject",
+        "evidence": "rejected",
+        "reasons": [
+          "conflicting occupation of A at None: pool"
+        ],
+        "ledger": [],
+        "grid": []
+      }
+    },
+    "pools_overlap": {
+      "entry": "prototype/scenario.py#calculate",
+      "request": {
+        "rows": [
+          {
+            "pool": "P",
+            "members": [
+              "A"
+            ],
+            "independent": true,
+            "homogeneous": true,
+            "all_gpu_W": 600,
+            "B_W": 400
+          },
+          {
+            "pool": "P2",
+            "members": [
+              "A"
+            ],
+            "independent": true,
+            "homogeneous": true,
+            "all_gpu_W": 600,
+            "B_W": 400
+          }
+        ]
+      },
+      "response": {
+        "full_kW": null,
+        "full_kWh": null,
+        "known_kW": null,
+        "known_kWh": null,
+        "subtotal_kW": null,
+        "subtotal_kWh": null,
+        "scenario_kW": null,
+        "scenario_kWh": null,
+        "scenario_known_kW": null,
+        "scenario_known_kWh": null,
+        "scenario_subtotal_kW": null,
+        "scenario_subtotal_kWh": null,
+        "unknown_hosts": null,
+        "unknown_node_h": null,
+        "sensitivity_kW": null,
+        "sensitivity_kWh": null,
+        "kind": "reject",
+        "evidence": "rejected",
+        "reasons": [
+          "conflicting occupation of A at None: pool"
+        ],
+        "ledger": [],
+        "grid": []
+      }
+    },
+    "bool_card": {
+      "entry": "prototype/scenario.py#calculate",
+      "request": {
+        "rows": [
+          {
+            "host": "A",
+            "slots": [
+              0
+            ],
+            "active": [
+              0
+            ],
+            "gpu_W": [
+              1
+            ],
+            "B_W": 400
+          },
+          {
+            "host": "A",
+            "slots": [
+              0
+            ],
+            "active": [
+              0
+            ],
+            "gpu_W": [
+              true
+            ],
+            "B_W": 400
+          }
+        ]
+      },
+      "response": {
+        "full_kW": null,
+        "full_kWh": null,
+        "known_kW": null,
+        "known_kWh": null,
+        "subtotal_kW": null,
+        "subtotal_kWh": null,
+        "scenario_kW": null,
+        "scenario_kWh": null,
+        "scenario_known_kW": null,
+        "scenario_known_kWh": null,
+        "scenario_subtotal_kW": null,
+        "scenario_subtotal_kWh": null,
+        "unknown_hosts": null,
+        "unknown_node_h": null,
+        "sensitivity_kW": null,
+        "sensitivity_kWh": null,
+        "kind": "reject",
+        "evidence": "rejected",
+        "reasons": [
+          "rows[1] host=A: finite number required"
+        ],
+        "ledger": [],
+        "grid": []
+      }
+    },
+    "one_ulp": {
+      "entry": "prototype/scenario.py#calculate",
+      "request": {
+        "rows": [
+          {
+            "host": "A",
+            "all_gpu_W": 600,
+            "B_W": 400
+          },
+          {
+            "host": "A",
+            "all_gpu_W": 600,
+            "B_W": 400.00000000000006
+          }
+        ]
+      },
+      "response": {
+        "full_kW": null,
+        "full_kWh": null,
+        "known_kW": null,
+        "known_kWh": null,
+        "subtotal_kW": null,
+        "subtotal_kWh": null,
+        "scenario_kW": null,
+        "scenario_kWh": null,
+        "scenario_known_kW": null,
+        "scenario_known_kWh": null,
+        "scenario_subtotal_kW": null,
+        "scenario_subtotal_kWh": null,
+        "unknown_hosts": null,
+        "unknown_node_h": null,
+        "sensitivity_kW": null,
+        "sensitivity_kWh": null,
+        "kind": "reject",
+        "evidence": "rejected",
+        "reasons": [
+          "conflicting occupation of A at None: B_W"
+        ],
+        "ledger": [],
+        "grid": []
+      }
+    },
+    "inject_top": {
+      "entry": "prototype/scenario.py#calculate",
+      "request": {
+        "mode": "S01",
+        "duration_s": 900,
+        "rows": [
+          {
+            "host": "K0",
+            "job": "same_job",
+            "platform": "Kestrel_EPYC9554x2_H100x4",
+            "business": "SD",
+            "model": "Stable Diffusion v2",
+            "state": "active",
+            "exclusive": true,
+            "slots": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "active": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "job_nodes": 1
+          }
+        ],
+        "R_W": 170
+      },
+      "response": {
+        "full_kW": null,
+        "full_kWh": null,
+        "known_kW": null,
+        "known_kWh": null,
+        "subtotal_kW": null,
+        "subtotal_kWh": null,
+        "scenario_kW": null,
+        "scenario_kWh": null,
+        "scenario_known_kW": null,
+        "scenario_known_kWh": null,
+        "scenario_subtotal_kW": null,
+        "scenario_subtotal_kWh": null,
+        "unknown_hosts": null,
+        "unknown_node_h": null,
+        "sensitivity_kW": null,
+        "sensitivity_kWh": null,
+        "kind": "reject",
+        "evidence": "rejected",
+        "reasons": [
+          "unknown request field"
+        ],
+        "ledger": [],
+        "grid": []
+      }
+    },
+    "inject_row": {
+      "entry": "prototype/scenario.py#calculate",
+      "request": {
+        "mode": "S01",
+        "duration_s": 900,
+        "rows": [
+          {
+            "host": "K0",
+            "job": "same_job",
+            "platform": "Kestrel_EPYC9554x2_H100x4",
+            "business": "SD",
+            "model": "Stable Diffusion v2",
+            "state": "active",
+            "exclusive": true,
+            "slots": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "active": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "job_nodes": 1,
+            "R_proxy_W": 170
+          }
+        ]
+      },
+      "response": {
+        "full_kW": null,
+        "full_kWh": null,
+        "known_kW": null,
+        "known_kWh": null,
+        "subtotal_kW": null,
+        "subtotal_kWh": null,
+        "scenario_kW": null,
+        "scenario_kWh": null,
+        "scenario_known_kW": null,
+        "scenario_known_kWh": null,
+        "scenario_subtotal_kW": null,
+        "scenario_subtotal_kWh": null,
+        "unknown_hosts": null,
+        "unknown_node_h": null,
+        "sensitivity_kW": null,
+        "sensitivity_kWh": null,
+        "kind": "reject",
+        "evidence": "rejected",
+        "reasons": [
+          "rows[0] host=K0: unexpected field or power in frozen mode"
+        ],
+        "ledger": [],
+        "grid": []
+      }
+    },
+    "inject_exposure": {
+      "entry": "prototype/scenario.py#calculate",
+      "request": {
+        "mode": "S01",
+        "duration_s": 900,
+        "rows": [
+          {
+            "host": "K0",
+            "job": "same_job",
+            "platform": "Kestrel_EPYC9554x2_H100x4",
+            "business": "SD",
+            "model": "Stable Diffusion v2",
+            "state": "active",
+            "exclusive": true,
+            "slots": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "active": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "job_nodes": 1
+          }
+        ],
+        "delta_W": 1
+      },
+      "response": {
+        "full_kW": null,
+        "full_kWh": null,
+        "known_kW": null,
+        "known_kWh": null,
+        "subtotal_kW": null,
+        "subtotal_kWh": null,
+        "scenario_kW": null,
+        "scenario_kWh": null,
+        "scenario_known_kW": null,
+        "scenario_known_kWh": null,
+        "scenario_subtotal_kW": null,
+        "scenario_subtotal_kWh": null,
+        "unknown_hosts": null,
+        "unknown_node_h": null,
+        "sensitivity_kW": null,
+        "sensitivity_kWh": null,
+        "kind": "reject",
+        "evidence": "rejected",
+        "reasons": [
+          "unknown request field"
+        ],
+        "ledger": [],
+        "grid": []
+      }
+    },
+    "inject_scenario": {
+      "entry": "prototype/scenario.py#calculate",
+      "request": {
+        "mode": "S01",
+        "installed_GPU_W": 600,
+        "B_W": 400,
+        "hosts": 1
+      },
+      "response": {
+        "full_kW": null,
+        "full_kWh": null,
+        "known_kW": null,
+        "known_kWh": null,
+        "subtotal_kW": null,
+        "subtotal_kWh": null,
+        "scenario_kW": null,
+        "scenario_kWh": null,
+        "scenario_known_kW": null,
+        "scenario_known_kWh": null,
+        "scenario_subtotal_kW": null,
+        "scenario_subtotal_kWh": null,
+        "unknown_hosts": null,
+        "unknown_node_h": null,
+        "sensitivity_kW": null,
+        "sensitivity_kWh": null,
+        "kind": "reject",
+        "evidence": "rejected",
+        "reasons": [
+          "unknown request field"
+        ],
+        "ledger": [],
+        "grid": []
+      }
+    },
+    "pool_numeric_equivalence": {
+      "entry": "prototype/scenario.py#calculate",
+      "request": {
+        "rows": [
+          {
+            "pool": "P",
+            "members": [
+              "A"
+            ],
+            "independent": true,
+            "homogeneous": true,
+            "all_gpu_W": 600,
+            "B_W": 400
+          },
+          {
+            "pool": "P",
+            "members": [
+              "B"
+            ],
+            "independent": true,
+            "homogeneous": true,
+            "all_gpu_W": 600,
+            "B_W": 400.0
+          }
+        ]
+      },
+      "response": {
+        "status": "ok",
+        "start_s": null,
+        "end_s": null,
+        "complete_hosts": 2,
+        "unknown_hosts": 0,
+        "unknown_node_h": null,
+        "mode": "synthetic",
+        "ledger": [
+          {
+            "host": "A",
+            "pool": "P",
+            "job": null,
+            "state": "declared",
+            "start_s": null,
+            "end_s": null,
+            "duplicates": 0,
+            "slots": null,
+            "active": null,
+            "other_cards": null,
+            "route": "G+B",
+            "gpu_scope": "all installed cards (declared sum)",
+            "cpu_domain": null,
+            "parameter_ids": [
+              "explicit_input"
+            ],
+            "evidence": "synthetic_only",
+            "conditions": "declared hypothetical W/host, single AC boundary",
+            "reasons": [],
+            "parts_W": {
+              "G": 600,
+              "B": 400
+            },
+            "missing": [],
+            "status": "ok",
+            "unknown_node_h": null,
+            "full_kW": null,
+            "scenario_kW": 1.0,
+            "known_kW": null,
+            "scenario_known_kW": 1.0,
+            "subtotal_kW": null,
+            "scenario_subtotal_kW": 1.0,
+            "full_kWh": null,
+            "scenario_kWh": null,
+            "known_kWh": null,
+            "scenario_known_kWh": null,
+            "subtotal_kWh": null,
+            "scenario_subtotal_kWh": null
+          },
+          {
+            "host": "B",
+            "pool": "P",
+            "job": null,
+            "state": "declared",
+            "start_s": null,
+            "end_s": null,
+            "duplicates": 0,
+            "slots": null,
+            "active": null,
+            "other_cards": null,
+            "route": "G+B",
+            "gpu_scope": "all installed cards (declared sum)",
+            "cpu_domain": null,
+            "parameter_ids": [
+              "explicit_input"
+            ],
+            "evidence": "synthetic_only",
+            "conditions": "declared hypothetical W/host, single AC boundary",
+            "reasons": [],
+            "parts_W": {
+              "G": 600,
+              "B": 400.0
+            },
+            "missing": [],
+            "status": "ok",
+            "unknown_node_h": null,
+            "full_kW": null,
+            "scenario_kW": 1.0,
+            "known_kW": null,
+            "scenario_known_kW": 1.0,
+            "subtotal_kW": null,
+            "scenario_subtotal_kW": 1.0,
+            "full_kWh": null,
+            "scenario_kWh": null,
+            "known_kWh": null,
+            "scenario_known_kWh": null,
+            "subtotal_kWh": null,
+            "scenario_subtotal_kWh": null
+          }
+        ],
+        "grid": [
+          {
+            "status": "ok",
+            "start_s": null,
+            "end_s": null,
+            "complete_hosts": 2,
+            "unknown_hosts": 0,
+            "unknown_node_h": null,
+            "kind": "snapshot",
+            "full_kW": null,
+            "scenario_kW": 2.0,
+            "known_kW": null,
+            "scenario_known_kW": 2.0,
+            "subtotal_kW": null,
+            "scenario_subtotal_kW": 2.0,
+            "full_kWh": null,
+            "scenario_kWh": null,
+            "known_kWh": null,
+            "scenario_known_kWh": null,
+            "subtotal_kWh": null,
+            "scenario_subtotal_kWh": null
+          }
+        ],
+        "reasons": [],
+        "kind": "scenario",
+        "evidence": "synthetic_only",
+        "full_kW": null,
+        "scenario_kW": 2.0,
+        "known_kW": null,
+        "scenario_known_kW": 2.0,
+        "subtotal_kW": null,
+        "scenario_subtotal_kW": 2.0,
+        "full_kWh": null,
+        "scenario_kWh": null,
+        "known_kWh": null,
+        "scenario_known_kWh": null,
+        "subtotal_kWh": null,
+        "scenario_subtotal_kWh": null
+      }
+    },
+    "unix_subsecond": {
+      "entry": "prototype/src/planner.py#plan",
+      "request": {
+        "rows": [
+          {
+            "host": "A",
+            "all_gpu_W": 600,
+            "B_W": 400
+          }
+        ],
+        "duration_s": 1.23456789,
+        "origin_s": 1780000000
+      },
+      "response": {
+        "status": "ok",
+        "start_s": 1780000000.0,
+        "end_s": 1780000001.2345679,
+        "start_exact_s": "1780000000",
+        "end_exact_s": "1780000001.23456789",
+        "complete_hosts": 1,
+        "unknown_hosts": 0,
+        "known_component_kW": 1.0,
+        "known_component_kWh": 0.000342935525,
+        "subtotal_kW": 1.0,
+        "total_kW": 1.0,
+        "subtotal_kWh": 0.000342935525,
+        "total_kWh": 0.000342935525,
+        "unknown_node_h": 0.0,
+        "mode": "synthetic",
+        "ledger": [
+          {
+            "host": "A",
+            "pool": null,
+            "job": null,
+            "state": "declared",
+            "start_s": 1780000000.0,
+            "end_s": 1780000001.2345679,
+            "start_exact_s": "1780000000",
+            "end_exact_s": "1780000001.23456789",
+            "duplicates": 0,
+            "slots": null,
+            "active": null,
+            "other_cards": null,
+            "route": "G+B",
+            "gpu_scope": "all installed cards (declared sum)",
+            "cpu_domain": null,
+            "parameter_ids": [
+              "explicit_input"
+            ],
+            "evidence": "synthetic_only",
+            "conditions": "declared hypothetical W/host, single AC boundary",
+            "reasons": [],
+            "parts_W": {
+              "G": 600,
+              "B": 400
+            },
+            "missing": [],
+            "status": "ok",
+            "known_component_kW": 1.0,
+            "subtotal_kW": 1.0,
+            "total_kW": 1.0,
+            "total_kWh": 0.000342935525,
+            "unknown_node_h": 0
+          }
+        ],
+        "grid": [
+          {
+            "status": "ok",
+            "start_s": 1780000000.0,
+            "end_s": 1780000001.2345679,
+            "start_exact_s": "1780000000",
+            "end_exact_s": "1780000001.23456789",
+            "complete_hosts": 1,
+            "unknown_hosts": 0,
+            "known_component_kW": 1.0,
+            "known_component_kWh": 0.000342935525,
+            "subtotal_kW": 1.0,
+            "total_kW": 1.0,
+            "subtotal_kWh": 0.000342935525,
+            "total_kWh": 0.000342935525,
+            "unknown_node_h": 0.0,
+            "kind": "tail"
+          }
+        ],
+        "reasons": []
+      },
+      "reference_kW": 1,
+      "reference_kWh": 0.000342935525
+    },
+    "unix_100ns": {
+      "entry": "prototype/src/planner.py#plan",
+      "request": {
+        "rows": [
+          {
+            "host": "A",
+            "all_gpu_W": 600,
+            "B_W": 400
+          }
+        ],
+        "duration_s": 1e-07,
+        "origin_s": 1780000000
+      },
+      "response": {
+        "status": "ok",
+        "start_s": 1780000000.0,
+        "end_s": 1780000000.0,
+        "start_exact_s": "1780000000",
+        "end_exact_s": "1780000000.0000001",
+        "complete_hosts": 1,
+        "unknown_hosts": 0,
+        "known_component_kW": 1.0,
+        "known_component_kWh": 2.7777777777777777e-11,
+        "subtotal_kW": 1.0,
+        "total_kW": 1.0,
+        "subtotal_kWh": 2.7777777777777777e-11,
+        "total_kWh": 2.7777777777777777e-11,
+        "unknown_node_h": 0.0,
+        "mode": "synthetic",
+        "ledger": [
+          {
+            "host": "A",
+            "pool": null,
+            "job": null,
+            "state": "declared",
+            "start_s": 1780000000.0,
+            "end_s": 1780000000.0,
+            "start_exact_s": "1780000000",
+            "end_exact_s": "1780000000.0000001",
+            "duplicates": 0,
+            "slots": null,
+            "active": null,
+            "other_cards": null,
+            "route": "G+B",
+            "gpu_scope": "all installed cards (declared sum)",
+            "cpu_domain": null,
+            "parameter_ids": [
+              "explicit_input"
+            ],
+            "evidence": "synthetic_only",
+            "conditions": "declared hypothetical W/host, single AC boundary",
+            "reasons": [],
+            "parts_W": {
+              "G": 600,
+              "B": 400
+            },
+            "missing": [],
+            "status": "ok",
+            "known_component_kW": 1.0,
+            "subtotal_kW": 1.0,
+            "total_kW": 1.0,
+            "total_kWh": 2.7777777777777777e-11,
+            "unknown_node_h": 0
+          }
+        ],
+        "grid": [
+          {
+            "status": "ok",
+            "start_s": 1780000000.0,
+            "end_s": 1780000000.0,
+            "start_exact_s": "1780000000",
+            "end_exact_s": "1780000000.0000001",
+            "complete_hosts": 1,
+            "unknown_hosts": 0,
+            "known_component_kW": 1.0,
+            "known_component_kWh": 2.7777777777777777e-11,
+            "subtotal_kW": 1.0,
+            "total_kW": 1.0,
+            "subtotal_kWh": 2.7777777777777777e-11,
+            "total_kWh": 2.7777777777777777e-11,
+            "unknown_node_h": 0.0,
+            "kind": "tail"
+          }
+        ],
+        "reasons": []
+      },
+      "reference_kW": 1,
+      "reference_kWh": 2.7777777777777777e-11
+    },
+    "empty_mapping": {
+      "type": "collections.UserDict",
+      "status": "unknown"
+    },
+    "internal_error": {
+      "propagated": "AttributeError",
+      "trigger": "injected channel reader defect"
+    }
+  },
+  "status": "PASS"
+}

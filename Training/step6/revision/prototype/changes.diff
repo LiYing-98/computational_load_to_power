@@ -1,0 +1,419 @@
+--- /dev/null
++++ revision/prototype/scenario.py
+@@ -0,0 +1,137 @@
++"""Offline planning scenarios. A count-only pool, signed sensitivity or explicit assumptions.
++
++Named schedules use the revised physical-host planner. Its frozen S01 path receives
++the caller's original request and cannot accept extra assumptions or measured power.
++"""
++from __future__ import annotations
++
++from decimal import Decimal
++import json
++from pathlib import Path
++import sys
++
++SRC = Path(__file__).resolve().parent / 'src'
++sys.path.insert(0, str(SRC))
++import planner
++from meter import ZERO, number, require
++
++
++TOTALS = ('full_kW', 'full_kWh', 'known_kW', 'known_kWh', 'subtotal_kW', 'subtotal_kWh',
++          'scenario_kW', 'scenario_kWh', 'scenario_known_kW', 'scenario_known_kWh',
++          'scenario_subtotal_kW', 'scenario_subtotal_kWh', 'unknown_hosts', 'unknown_node_h',
++          'sensitivity_kW', 'sensitivity_kWh')
++
++
++def _named(data):
++    """Separate synthetic columns from the physical component columns at every level."""
++    out = planner.plan(data)
++    if out['status'] == 'reject':
++        return dict(dict.fromkeys(TOTALS), kind='reject', evidence='rejected',
++                    reasons=out['reasons'], ledger=[], grid=[])
++    synthetic = out['mode'] == 'synthetic'
++    out['kind'] = 'scenario' if synthetic and out['status'] == 'ok' else out['status']
++    out['evidence'] = 'synthetic_only' if synthetic else 'frozen_component_scenario'
++    for row in [out, *out['ledger'], *out['grid']]:
++        for unit in ('kW', 'kWh'):
++            for old, real, assumed in (
++                    ('total', 'full', 'scenario'),
++                    ('known_component', 'known', 'scenario_known'),
++                    ('subtotal', 'subtotal', 'scenario_subtotal')):
++                value = row.pop(f'{old}_{unit}', None)
++                row[f'{real}_{unit}'] = None if synthetic else value
++                row[f'{assumed}_{unit}'] = value if synthetic else None
++        if row.get('start_s') is not None and 'parts_W' in row:
++            # Detail records cover one constant atom, so time weighting is exact.
++            dt = (Decimal(row['end_exact_s']) - Decimal(row['start_exact_s'])
++                  if 'end_exact_s' in row else number(row['end_s']) - number(row['start_s']))
++            for field in ('known', 'scenario_known', 'subtotal', 'scenario_subtotal'):
++                kw = row[f'{field}_kW']
++                if kw is not None:
++                    row[f'{field}_kWh'] = float(number(kw) * dt / 3600)
++    out['reasons'] = sorted({reason for d in out['ledger'] for reason in d['reasons']})
++    return out
++
++
++def _pool(data):
++    """Single non-overlapping homogeneous pool. All supplied watts are per physical host."""
++    n = data.get('hosts')
++    require(type(n) is int and n > 0, 'hosts must be a positive integer')
++    dt = data.get('duration_s')
++    hours = number(dt) / 3600 if dt is not None else None
++    require(hours is None or hours > 0, 'duration_s must be positive or null')
++    base = {'hosts', 'duration_s'}
++    result = dict.fromkeys(TOTALS)
++    result.update(hosts=n, duration_s=dt, reasons=[], parts_W={}, missing=[],
++                  scope='single disjoint homogeneous pool, W per physical host')
++
++    def scaled(w):
++        return float(w * n / 1000), None if hours is None else float(w * n * hours / 1000)
++
++    if 'delta_W' in data:
++        require(set(data) <= base | {'delta_W'}, 'sensitivity takes no component estimates')
++        p, e = scaled(number(data['delta_W']))
++        return dict(result, kind='sensitivity', evidence='unit_conversion', route='delta',
++                    delta_W=data['delta_W'], sensitivity_kW=p, sensitivity_kWh=e)
++
++    if data.get('mode') == 'minimal':
++        require(set(data) <= base | {'mode', 'platform'}, 'minimal takes only machine type and occupancy')
++        require(type(data.get('platform')) is str and data['platform'].strip(), 'missing platform')
++        return dict(result, kind='unknown', evidence='occupancy_only', platform=data['platform'],
++                    route='inventory', unknown_hosts=n,
++                    subtotal_kW=0, subtotal_kWh=None if hours is None else 0,
++                    unknown_node_h=None if hours is None else float(hours*n),
++                    missing=['state', 'deployment', 'business', 'installed slots', 'node power'],
++                    reasons=['platform and occupied count alone cannot select components'])
++
++    # Compact synthetic schema. No connection to the S01 registry or any defaults.
++    fields = {'installed_GPU_W': 'all_gpu_W', 'CPU_W': 'C_W', 'CPU_proxy_W': 'C_proxy_W',
++              'CPU_domain': 'C_domain', 'B_W': 'B_W', 'R_W': 'R_W',
++              'R_proxy_W': 'R_proxy_W', 'R_domain': 'R_domain'}
++    split = {'working_GPU_W', 'other_GPU_W'}
++    require(set(data) <= base | fields.keys() | split, 'unexpected field in synthetic pool')
++    require(bool(set(data) & split) != ('installed_GPU_W' in data),
++            'supply one GPU scope, installed total or working and other')
++    parts, meta = planner._hypothesis({dest: data[src] for src, dest in fields.items() if src in data})
++    if split & data.keys():
++        del parts['G']
++        for key, field in (('G_working', 'working_GPU_W'), ('G_other', 'other_GPU_W')):
++            value = data.get(field)
++            require(value is None or number(value) >= 0, 'invalid GPU subtotal')
++            parts[key] = value
++        meta['gpu_scope'] = 'working and all other installed cards, separate totals'
++    known = [number(w) for w in parts.values() if w is not None]
++    missing = [k for k, w in parts.items() if w is None]
++    result.update(meta, parts_W=parts, missing=missing, kind='unknown' if missing else 'scenario',
++                  unknown_hosts=n if missing else 0,
++                  unknown_node_h=None if hours is None else float(hours*n) if missing else 0)
++    if known:
++        w = sum(known, ZERO)
++        result['scenario_known_kW'], result['scenario_known_kWh'] = scaled(w)
++    if missing:
++        result['reasons'].append('unknown ' + ', '.join(missing))
++    else:
++        result['scenario_kW'], result['scenario_kWh'] = scaled(w)
++    result['scenario_subtotal_kW'] = 0 if missing else result['scenario_kW']
++    if hours is not None:
++        result['scenario_subtotal_kWh'] = 0 if missing else result['scenario_kWh']
++    return result
++
++
++def calculate(request):
++    """One request at a time. No case IDs, expected values, or cross-request state."""
++    if isinstance(request, dict) and ('rows' in request or request.get('mode') == 'S01'):
++        return _named(request)
++    try:
++        require(type(request) is dict, 'object required')
++        return _pool(request)
++    except (ValueError, OverflowError) as exc:
++        return dict(dict.fromkeys(TOTALS), kind='reject', evidence='rejected', reasons=[str(exc)])
++
++
++if __name__ == '__main__':
++    if len(sys.argv) != 2:
++        raise SystemExit('python -B prototype/scenario.py <request.json or ->')
++    raw = sys.stdin.buffer.read() if sys.argv[1] == '-' else Path(sys.argv[1]).read_bytes()
++    response = calculate(json.loads(raw))
++    print(json.dumps(response, ensure_ascii=True, allow_nan=False, indent=2))
++    sys.exit(int(response['kind'] == 'reject'))
+--- Step6/src/base.py
++++ revision/prototype/src/base.py
+@@ -1,79 +1,27 @@
++"""Read-only helpers for the standalone prototype. Official QA stages historical base.py."""
+ from pathlib import Path
+-import os,sys,hashlib,subprocess,json,collections,csv,datetime,shutil
+-B=Path(__file__).resolve().parents[1];R=B.parents[1];W=R.parent;T=B.parent;S=T/'step5'
+-K=Path(os.environ.get('STEP6_KIT',W/'.runtime/Training_step6_8466af16/Training_step6')).resolve()
+-O=Path(os.environ.get('STEP6_OUT',B)).resolve()
+-FIX='605f91c64864c5bab2d82453288bbe9a5a49ea44'
+-RB=S/'revision/.runtime/publish/readback';A=RB/'Training/step5/revision'
+-F=B/'.runtime/fixed'
+-assert __debug__ and (O==B or O.is_relative_to(B/'.runtime'))
+-def rows(p):
+- with Path(p).open(encoding='utf-8-sig',newline='') as f:return list(csv.DictReader(f))
+-def load(p):return json.loads(Path(p).read_text(encoding='utf-8-sig'))
+-def sha(x):return hashlib.sha256(x if isinstance(x,bytes) else Path(x).read_bytes()).hexdigest()
+-def save(p,x):
+- p=O/p;p.parent.mkdir(parents=True,exist_ok=True)
+- p.write_bytes((json.dumps(x,indent=2,ensure_ascii=False,allow_nan=False)+'\n').encode())
+-def table(n,data,cols=None):
+- data=list(data);p=O/n;p.parent.mkdir(parents=True,exist_ok=True)
+- if not cols:cols=list(data[0]) if data else (K/'templates'/n).read_text(encoding='utf-8-sig').strip().splitlines()[0].split(',')
+- with p.open('w',encoding='utf-8-sig',newline='') as f:
+-  w=csv.DictWriter(f,fieldnames=cols);w.writeheader();w.writerows(data)
+-def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+-def git(d,*cmd):return subprocess.check_output(['git','--no-optional-locks','-C',str(d),*cmd],env=dict(os.environ,GIT_NO_LAZY_FETCH='1'))
+-def snap():
+- state=git(R,'status','-uall','--porcelain=v1','-z','--','.',':(exclude)Training/step6')
+- return dict(head=git(R,'rev-parse','HEAD').decode().strip(),branch=git(R,'branch','--show-current').decode().strip(),status=sha(state),counts=collections.Counter(x[:2].decode() for x in state.split(b'\0') if x),excluded='Training/step6')
+-def hist():
+- assert git(RB,'rev-parse','HEAD').decode().strip()==FIX
+- hashes={}
+- for m in (S/'reproducibility/files.csv',S/'revision/reproducibility/files.csv',A/'PUBLIC_MANIFEST.csv'):
+-  root=m.parents[1] if m.name=='files.csv' else m.parent
+-  for f in [m]+[root/r['path'] for r in rows(m)]:hashes[f.relative_to(R).as_posix()]=sha(f)
+- for a in rows(K/'inputs/files.csv'):
+-  p=R/a['path'];hashes[a['path']]=sha(p) if p.exists() else None
+- return hashes
+-def check():
+- snap0=snap();H=hist()
+- save('audit/begin.json',dict(utc=now(),state=snap0,protected=H,kit={p.relative_to(K).as_posix():sha(p) for p in sorted(K.rglob('*')) if p.is_file()},protocol=sha(B/'audit/protocol.md'),zip_sha256='8466af165c297cf68f26d0237d4d2082154d9521fe40b45aff2da895826c4aa6'))
+- print(snap0,len(H),flush=True)
+- prep=[]
+- def run(key,args,allow=(0,)):
+-  cmd=[sys.executable,'-B',*map(str,args)]
+-  x=subprocess.run(cmd,cwd=K,capture_output=True)
+-  prep.append(dict(label=key,command=cmd,exit=x.returncode,stdout=x.stdout.decode(),stderr=x.stderr.decode()))
+-  save('reproducibility/preflight.json',prep);assert x.returncode in allow,prep[-1]
+-  if 'inputs/preflight.py' in args:
+-   s=json.loads(x.stdout);print(key,s['counts'],flush=True);return s['files']
+-  print(x.stdout.decode()[:150],flush=True)
+- run('kit',['tools/check.py'])
+- local=run('local',['inputs/preflight.py',R],(0,1))
+- lookup={'Node/step3':'Node/step3/.runtime/rev1/publish/release','Training/step2':'Training/step2/revision/.runtime/release_revision/readback','Training/step3':'Training/step3/revision/.runtime/release_revision/readback','Training/step4':'Training/step4/revision_2/.runtime/publish2/readback','Training/step5':'Training/step5/revision/.runtime/publish/readback'}
+- out=[]
+- for a in local:
+-  n=a['path'];p=R/n
+-  if a['status']!='PUBLIC':p=R/lookup['/'.join(n.split('/')[:2])]/n
+-  b=p.read_bytes();assert sha(b)==a['baseline_sha256'],n
+-  dest=F/n
+-  if not dest.exists():
+-   dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(b)
+-  assert sha(dest)==sha(b)
+-  out.append(dict(path=n,source_ref=FIX,baseline_sha256=a['baseline_sha256'],local_sha256=a['local_sha256'],status=a['status'],used_ref=p.relative_to(R).as_posix(),used_sha256=sha(dest),end_sha256='',differences='' if p==R/n else 'local variant or absent',decision='fixed bytes'))
+- run('selected',['inputs/preflight.py',F])
+- run('fixture self test',['fixtures/check.py','--self-test'])
+- run('annual self test',['annual/compare.py','--self-test'])
+- run('legacy self test',['annual/legacy/examples/check.py'])
+- table('audit/initial.csv',out)
+- (O/'audit/NLR_NOTICE.md').write_bytes((F/'Training/step5/audit/NLR_NOTICE.md').read_bytes())
+-def finish():
+- ini=load(O/'audit/begin.json')
+- assert ini['protected']==hist() and ini['protocol']==sha(B/'audit/protocol.md')
+- assert ini['kit']=={p.relative_to(K).as_posix():sha(p) for p in sorted(K.rglob('*')) if p.is_file()}
+- st=snap();assert st==ini['state'],st
+- out=rows(O/'audit/initial.csv')
+- for a in out:
+-  a['end_sha256']=sha(F/a['path']);assert a['end_sha256']==a['used_sha256']==sha(R/a['used_ref'])
+- table('audit/inputs.csv',out)
+- save('audit/end.json',dict(utc=now(),state=st,protected=len(ini['protected']),same=True,inputs=len(out)))
+- print('unchanged',len(ini['protected']),len(out))
+-if __name__=='__main__':{'start':check,'finish':finish}[sys.argv[1]]()
++import csv
++import hashlib
++import json
++import os
++
++
++ROOT = Path(__file__).resolve().parents[1]
++F = Path(os.environ.get("REVR_FIXED", ROOT.parent / ".runtime/fixed")).resolve()
++T = F / "Training"
++if "REVR_FIXED" not in os.environ and not (T / "step4").is_dir():
++    # The original isolated QA layout puts the two reference tables on separate roots.
++    F, T = ROOT / ".runtime/fixed", ROOT.parent
++
++
++def rows(path):
++    with path.open(encoding="utf-8-sig", newline="") as f:
++        return list(csv.DictReader(f))
++
++
++def load(path):
++    return json.loads(Path(path).read_bytes())
++
++
++def sha(path):
++    return hashlib.sha256(path.read_bytes()).hexdigest()
+--- Step6/src/meter.py
++++ revision/prototype/src/meter.py
+@@ -6,6 +6,7 @@
+ from __future__ import annotations
+ 
+ from collections import defaultdict
++from collections.abc import Mapping
+ from decimal import Decimal
+ from hashlib import sha256
+ import json
+@@ -47,6 +48,7 @@
+             t += dt
+         return t,built
+     streams = data['channels']
++    require(isinstance(streams, Mapping), 'channels must be a mapping')
+     require(set(streams)<=set(names), 'unknown or nested measurement channel')
+     traces = {k:[(number(a),number(b),p) for a,b,p in streams.get(k,[])] for k in names}
+     return number(data['duration_s']),traces
+--- Step6/src/planner.py
++++ revision/prototype/src/planner.py
+@@ -1,6 +1,7 @@
+ """Step6 offline planning prototype. Synthetic inputs and frozen components never mix."""
+ from __future__ import annotations
+ from collections import defaultdict
++from decimal import Decimal
+ from functools import lru_cache
+ import json
+ import sys
+@@ -57,6 +58,8 @@
+     meta=dict(evidence='frozen_component_scenario',conditions='S01, '+PLATFORM+
+               ', same job, exclusive, all four active, F/B1 + C1 proxy, supported job size',
+               route='G+C_proxy+R_proxy',cpu_domain=PROXY,gpu_scope='installed four if all active',
++              declared_hosts=n,named_hosts=len(group),missing_hosts=n-len(group),
++              deployment_complete=len(group)==n,
+               parameter_ids=[],reasons=reasons)
+     parts={'G':None,'C_proxy':None,'R_proxy':None}
+     if not reasons:
+@@ -149,12 +152,26 @@
+             r['gpu_W']=[w for _,w in sorted(zip(r['slots'],r['gpu_W'],strict=True))]
+         r['slots']=sorted(r['slots'])
+         r['active']=sorted(r['active'])
++    if mode=='synthetic':
++        # Validate every input, including duplicates, before using numeric equality.
++        # In particular, Python's comparison alone would accept True in place of 1.
++        _hypothesis(r)
+     if 'start_s' in r or 'end_s' in r:
+         a,b=number(r.pop('start_s')),number(r.pop('end_s'))
+         require(lo is not None and lo<=a<b<=hi,'outside horizon or mixed clock')
+     else:
+         a,b=lo,hi
+     return a,b,r
++
++
++def _clock(a,b):
++    """Keep precise timestamps when a float would discard a real sub-second span."""
++    if a is None:
++        return dict(start_s=None,end_s=None)
++    fields=dict(start_s=float(a),end_s=float(b))
++    if number(fields['start_s'])!=a or number(fields['end_s'])!=b:
++        fields.update(start_exact_s=str(a),end_exact_s=str(b))
++    return fields
+ 
+ 
+ def _detail(row,group,mode,a,b,duplicates):
+@@ -166,7 +183,7 @@
+     if missing:
+         info['reasons'].append('unknown '+', '.join(missing))
+     return dict(host=row['host'],pool=row.get('pool'),job=row.get('job'),state=row.get('state','declared'),
+-                start_s=float(a) if a is not None else None,end_s=float(b) if b is not None else None,
++                **_clock(a,b),
+                 duplicates=duplicates,slots=row.get('slots'),active=row.get('active'),
+                 other_cards=sorted(set(row['slots'])-set(row['active'])) if 'slots' in row else None,
+                 **info,parts_W=parts,missing=missing,status='unknown' if missing else 'ok',
+@@ -178,7 +195,7 @@
+ 
+ def _unreported(host,slots,a,b):
+     """A host listed anywhere belongs to the requested inventory for the full horizon."""
+-    return dict(host=host,pool=None,job=None,state='unreported',start_s=float(a),end_s=float(b),
++    return dict(host=host,pool=None,job=None,state='unreported',**_clock(a,b),
+                 duplicates=0,slots=slots,active=None,other_cards=None,route='unknown',
+                 gpu_scope='unverified',cpu_domain=None,parameter_ids=[],evidence='unknown',
+                 conditions='no occupancy row',reasons=['unreported host span'],
+@@ -195,7 +212,7 @@
+     hosts=set()
+     missing_time=ZERO
+     for d in detail:
+-        seconds=number(d['end_s'])-number(d['start_s']) if timed else 1
++        seconds=d['_duration'] if timed else 1
+         host=d['host']
+         hosts.add(host)
+         if d['missing']:
+@@ -210,7 +227,7 @@
+     def kw(values):
+         return float(sum(values,ZERO)/(dt if timed else 1)/1000)
+     status='ok' if not unknown else ('partial' if complete else 'unknown')
+-    return dict(status=status,start_s=float(a) if timed else None,end_s=float(b) if timed else None,
++    return dict(status=status,**_clock(a,b),
+                 complete_hosts=len(hosts-unknown),unknown_hosts=len(unknown),
+                 known_component_kW=kw(known) if known else None,
+                 known_component_kWh=float(sum(known,ZERO)/J) if timed and known else None,
+@@ -242,15 +259,18 @@
+     edges=set(grid)
+     properties={}
+     assets={}
+-    for spec in data['rows']:
++    for i,spec in enumerate(data['rows']):
+         require(type(spec) is dict and ('pool' not in spec or 'members' in spec),'missing pool members')
+         for entity in _expand(spec,mode):
+-            a,b,r=_normalize(entity,mode,lo,hi)
++            try:
++                a,b,r=_normalize(entity,mode,lo,hi)
++            except (KeyError,ValueError) as exc:
++                raise ValueError(f'rows[{i}] host={entity["host"]}: {exc}') from exc
+             if mode=='S01':
+                 key=tuple(r[k] for k in ('platform','business','model','job_nodes'))
+-                require(properties.setdefault(r['job'],key)==key,'inconsistent job')
++                require(properties.setdefault(r['job'],key)==key,f'inconsistent job {r["job"]} at rows[{i}]')
+             key=(r.get('platform'),r.get('slots'))
+-            require(assets.setdefault(r['host'],key)==key,'physical inventory conflict')
++            require(assets.setdefault(r['host'],key)==key,f'physical inventory conflict for {r["host"]} at rows[{i}]')
+             records.append((a,b,r))
+             edges.update([a,b])
+     edges=sorted(edges) if timed else grid
+@@ -266,23 +286,31 @@
+         jobs=defaultdict(list)
+         pools={}
+         for h,recs in sorted(by_host.items()):
+-            require(len({json.dumps(r,sort_keys=True,allow_nan=False) for r in recs})==1,
+-                    f'conflicting occupation of {h} at {a}')
++            # Card order and types were normalized above. Compare values without
++            # rounding, text serialization, or conversion to lower precision.
++            for other in recs[1:]:
++                if recs[0]!=other:
++                    differences=sorted(k for k in recs[0].keys() | other.keys()
++                                       if k not in recs[0] or k not in other or recs[0][k]!=other[k])
++                    raise ValueError(f'conflicting occupation of {h} at {a}: {", ".join(differences)}')
+             pool=recs[0].get('pool')
+             if pool:
+-                body=json.dumps({k:v for k,v in recs[0].items() if k!='host'},sort_keys=True)
+-                require(pools.setdefault(pool,body)==body,'inconsistent homogeneous pool')
++                body={k:v for k,v in recs[0].items() if k!='host'}
++                require(pools.setdefault(pool,body)==body,f'inconsistent homogeneous pool {pool} at {a}')
+             jobs[recs[0].get('job')].append(recs[0])
++        # Exactly one record per named host in each job for this atomic span.
++        # Keep duration decimal until both grid and horizon have been integrated.
++        dt=b-a if timed else None
+         for h in sorted(assets):
+             if h not in by_host:
+-                batch.append(_unreported(h,assets[h][1],a,b))
++                batch.append(dict(_unreported(h,assets[h][1],a,b),_duration=dt))
+                 continue
+             recs=by_host[h]
+             r=recs[0]
+             group=jobs[r.get('job')]
+             if mode=='S01':
+-                require(len(group)<=r['job_nodes'],'deployment exceeds declared job size')
+-            batch.append(_detail(r,group,mode,a,b,len(recs)-1))
++                require(len(group)<=r['job_nodes'],f'deployment exceeds declared job size for {r["job"]} at {a}')
++            batch.append(dict(_detail(r,group,mode,a,b,len(recs)-1),_duration=dt))
+         if b==grid[cursor+1]:
+             bins.append(dict(_aggregate(batch,grid[cursor],b),kind=(
+                 'snapshot' if not timed else 'full' if b-grid[cursor]==width else 'tail')))
+@@ -290,6 +318,8 @@
+             ledger.extend(batch)
+             batch=[]
+     result=_aggregate(ledger,lo,hi)
++    for d in ledger:
++        del d['_duration']
+     if timed:
+         for val in ('subtotal_kWh','total_kWh','known_component_kWh','unknown_node_h'):
+             if result[val] is not None:
