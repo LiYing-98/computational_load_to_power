@@ -1,0 +1,30 @@
+case,expected,status,valid_s,observed_max_C,deficit_kWth,reason,passed
+overlap,rejected,rejected,0,,,IT duplicate or overlapping windows,true
+duplicate,rejected,rejected,0,,,IT duplicate or overlapping windows,true
+mixed_site,rejected,rejected,0,,,IT mixed site or series,true
+wrong_series,rejected,rejected,0,,,weather mixed site or series,true
+missing_IT_interval,incomplete,incomplete,900.0,24,0,missing IT interval at t=900s,true
+missing_weather_interval,incomplete,incomplete,900.0,24,0,missing weather interval at t=900s,true
+missing_weather_value,incomplete,incomplete,900.0,24,0,missing weather values at t=900s,true
+incomplete_status_with_power,invalid,invalid,900.0,24,0,incomplete status with IT value at t=900s,true
+unknown_status,invalid,invalid,900.0,24,0,unknown upstream status at t=900s,true
+shared_conflict,invalid,invalid,900.0,24,0,shared status contradicts shared power at t=900s,true
+status_rejected,invalid,invalid,900.0,24,0,rejected upstream window at t=900s,true
+different_boundary,invalid,invalid,900.0,24,0,IT boundary at t=900s,true
+energy_conflict,invalid,invalid,900.0,24,0,it_kWh inconsistent with power at t=900s,true
+component_conflict,invalid,invalid,900.0,24,0,IT component mismatch at t=900s,true
+missing_IT,incomplete,incomplete,900.0,24,0,incomplete IT: partial at t=900s,true
+no_shared,incomplete,incomplete,900.0,24,0,incomplete IT: not_connected at t=900s,true
+true_zero,ok,ok,2700.0,24.112425917098808,378.74326449452514,,true
+blank_total,incomplete,incomplete,900.0,24,0,missing IT reading or energy at t=900s,true
+NaN,invalid,invalid,900.0,24,0,it_kW: not finite or not representable at t=900s,true
+prior_cooling,invalid,invalid,900.0,24,0,prior downstream value or conflicting units: cooling_kW at t=900s,true
+outdoor_domain,invalid,invalid,900.0,24,0,outdoor temperature outside COP domain at 900s,true
+zero_lift,rejected,rejected,0,,,nonpositive temperature lift,true
+insufficient,capacity_limited,ok,300.0,24.11639553883102,117.03499999999997,,true
+shutdown,forced_jump,ok,310.0,24.62185352433211,517.035,,true
+band_and_recovery,band_recovered,ok,2280.0,26.543927197177688,417.03499999999997,,true
+outside_COP_domain,invalid,invalid,355.0,30.046124474238102,517.035,end outside COP domain at 355s,true
+ramp_vs_cap,ramp_cap_conflict,ramp_cap_conflict,1200.0,,,ramp_cap_conflict,true
+late_truncation,unrecovered,unrecovered,170.0,,,unrecovered,true
+within_band,feasible,feasible,1500.0,,,,true

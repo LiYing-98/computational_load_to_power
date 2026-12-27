@@ -1,0 +1,22 @@
+{
+  "description": "DX_DAY_V1 v1.0.1 单区传统风冷，合成情景，无通信延迟",
+  "formal": false,
+  "fixed": {
+    "control_s": 5,
+    "integration_s": [5, 2.5, 1.25, 0.625],
+    "grace_s": [0, 2, 5, 10],
+    "read_cuts_s": [50400, 50401, 50402, 50405, 50410, 51300],
+    "limits": "same-period A mean times (1 - reduce_fraction)",
+    "law": "linear thermal ramp then hold, J integral, start-of-substep load and COP"
+  },
+  "scenarios": {
+    "cases": [
+      {"event_start_s": 50400, "C_pre_min": [5, 10, 15, 30, 45, 60]},
+      {"event_start_s": 47700, "C_pre_min": [60]}
+    ],
+    "law": "discrete original control, no early release",
+    "reporting_s": [900, 3600, 86400]
+  },
+  "temperature_tolerance_K": 0.000001,
+  "power_tolerance_kW": 0.000001
+}

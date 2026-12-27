@@ -1,0 +1,33 @@
+python -B -X utf8 review/portable.py --name portable_01
+isolated study.py --out simulation
+day and hourly balances complete
+geometry, COP, step, inertia and transfer complete
+fixed 5 temperature and energy checks complete
+fixed 2.5 temperature and energy checks complete
+fixed 1.25 temperature and energy checks complete
+fixed 0.625 temperature and energy checks complete
+shifted 13 cases complete
+grid 5 C0 91 in 48.0 s
+grid 5 C1 91 in 94.4 s
+grid 5 C2 91 in 139.0 s
+resolution 2.5 done
+resolution 1.25 done
+resolution 0.625 done
+grid 2.5 C0 91 in 58.0 s
+grid 2.5 C1 91 in 114.3 s
+grid 2.5 C2 91 in 166.2 s
+Study exports complete. Run the independent audits separately.
+isolated independent.py --exports simulation --out recheck.json
+main 273 6825 independent comparisons
+refined 273 6825 independent comparisons
+stress 1 25 independent comparisons
+Independent 5 and 2.5 s complete daily traces verified
+Independent 13 shifted cases verified
+Independent fixed control 5.0 s verified
+Independent fixed control 2.5 s verified
+Independent fixed control 1.25 s verified
+Independent fixed control 0.625 s verified
+isolated verify.py --exports simulation
+Local exports verified 100
+Isolated computation, independent audit, and exact comparison passed 100
+exit=0 elapsed_s=595.6660798

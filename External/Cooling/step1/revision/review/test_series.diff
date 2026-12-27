@@ -1,0 +1,23 @@
+--- v1.0.0/tests/test_series.py
++++ v1.0.1/tests/test_series.py
+@@ -218,8 +218,18 @@
+         p=Policy("B",100,100,200,reduce_fraction=.1,direction="down")
+         with self.assertRaises(ValueError):
+             integrate(prepare(self.series,self.cfg),p,self.baseline)
+-        with self.assertRaises(ValueError):
+-            replay(self.baseline,Policy("B",100,100.5,200,reduce_fraction=.1,direction="down"))
++        # A valid fractional command now gets its own split. Separate origins and
++        # out-of-range edges still fail. The original rejection remains archived in v1.0.0.
++        before = tuple(self.baseline.points)
++        r,z = replay(self.baseline,Policy("B",100,100.5,200,reduce_fraction=.1,direction="down"))
++        active = [t for t,row in r.pairs() if row.cap_kW is not None]
++        self.assertEqual((active[0].left,active[-1].right),(100500000,200000000))
++        self.assertAlmostEqual(math.fsum(t.sec for t in active),99.5)
++        self.assertTrue(z["feasible"])
++        self.assertEqual(tuple(self.baseline.points),before)
++        self.assertNotIn(100500000,self.baseline.grid.edges)
++        with self.assertRaises(ValueError):
++            replay(self.baseline,Policy("B",100,100.5,1200.5,reduce_fraction=.1,direction="down"))
+ 
+     def test_thermal_failure_in_preparation(self):
+         policy=Policy("C",0,900,960,pre_target_C=20.2,reduce_fraction=.05,direction="down")

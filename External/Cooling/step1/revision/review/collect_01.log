@@ -1,0 +1,16 @@
+python -B -X utf8 review/collect.py --summary review/acceptance.json --cases review/case_comparison.csv
+Traceback (most recent call last):
+  File "<REV>\review\collect.py", line 113, in <module>
+    info,cases=build()
+               ^^^^^^^
+  File "<REV>\review\collect.py", line 39, in build
+    case_rows=comparison(review)
+              ^^^^^^^^^^^^^^^^^^
+  File "<REV>\review\collect.py", line 31, in comparison
+    before_details=encode(p),after_details=encode(one[k])))
+                   ^^^^^^^^^
+  File "<REV>\review\collect.py", line 28, in encode
+    return json.dumps(d[detail],ensure_ascii=False,separators=(",",":"),allow_nan=False)
+                      ~^^^^^^^^
+KeyError: 'observed'
+exit=1 elapsed_s=0.3274052

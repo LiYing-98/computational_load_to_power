@@ -1,0 +1,376 @@
+{
+  "version": "1.0.1",
+  "id": "INTERIOR_ZONE_X",
+  "formal": false,
+  "clock": {
+    "site": "planning_site",
+    "series": "day",
+    "start": "2026-01-01T00:00:00+08:00",
+    "duration_s": 86400,
+    "evidence": "synthetic_scenario"
+  },
+  "origin": "独立迁移情景，沿用同一合成天气与冻结 IT",
+  "notes": "中间层、额定 105/28、可用 710 kW，附加显热关闭。C2 仅用于测试参数替换，设备及材料均为假设。",
+  "input_files": {
+    "IT": {
+      "name": "it_day.csv",
+      "sha256": "44fe66434515901afb4091e6131a2050d5326fcd5a54da38eb9599f2c1b4ffa5",
+      "overridden": false
+    },
+    "weather": {
+      "name": "weather.csv",
+      "sha256": "5d88ffa46a06c21ceca37653fdf97874dc4f15bbc8974d3660f981aeb2b5bc75",
+      "overridden": false
+    }
+  },
+  "config": {
+    "id": "INTERIOR_ZONE_X",
+    "evidence": "synthetic_scenario",
+    "formal": false,
+    "reference": "paired_day_only",
+    "it": "data/it_day.csv",
+    "weather": "data/weather.csv",
+    "schedule": "examples/modes.json",
+    "room": {
+      "length_m": 36,
+      "width_m": 24,
+      "height_m": 4.8,
+      "wall_exposed_m2": 235,
+      "roof_exposed_m2": 0,
+      "wall_U_W_m2K": 0.5,
+      "roof_U_W_m2K": 0.5,
+      "solar_area_m2": 0,
+      "solar_effective_fraction": 0.02,
+      "ach_per_h": 0.12,
+      "light_W_m2": 2.5,
+      "other_sensible_kW": 0,
+      "it_heat_fraction": 1.0,
+      "air_volume_m3": 3600,
+      "rho_kg_m3": 1.2,
+      "cp_kJ_kgK": 1.005,
+      "geometry_note": "中间层部分外墙，扣除实体及隔断占用，邻区按 25℃",
+      "adjacent": [
+        {
+          "id": "corridor",
+          "U_W_m2K": 1.25,
+          "area_m2": 240,
+          "T_C": 25
+        }
+      ]
+    },
+    "mass": {
+      "mode": "C2",
+      "k_C": null,
+      "components": [
+        {
+          "id": "servers",
+          "mass_kg": 4000,
+          "cp_kJ_kgK": 0.5,
+          "alpha": 0.6
+        },
+        {
+          "id": "cabinets",
+          "mass_kg": 1500,
+          "cp_kJ_kgK": 0.5,
+          "alpha": 0.4
+        },
+        {
+          "id": "envelope",
+          "mass_kg": 120000,
+          "cp_kJ_kgK": 0.84,
+          "alpha": 0.15
+        }
+      ]
+    },
+    "plant": {
+      "kind": "equivalent_air_cooled_DX_net_sensible_inclusive",
+      "n_enabled": 7,
+      "q_rated_per_unit_kW": 105,
+      "p_rated_per_unit_kW": 28,
+      "t_in_rated_C": 25,
+      "t_out_rated_C": 35,
+      "evap_gap_K": 11,
+      "cond_gap_K": 11,
+      "room_domain_C": [
+        20,
+        30
+      ],
+      "outside_domain_C": [
+        15,
+        45
+      ],
+      "available_cooling_kW": 710,
+      "auxiliary_included": true,
+      "part_load_factor": 1.0
+    },
+    "control": {
+      "initial_C": 24,
+      "normal_target_C": 24,
+      "scenario_band_C": [
+        22,
+        26
+      ],
+      "restore_tau_s": 180,
+      "ramp_kWth_s": 30,
+      "q_initial": "balanced",
+      "dt_s": 5,
+      "refine_dt_s": 2.5,
+      "recovery_tol_K": 0.1,
+      "recovery_tol_kWe": 1,
+      "hold_s": 300
+    }
+  },
+  "schedule": {
+    "clock": "seconds_since_start",
+    "pre_s": [
+      46800,
+      50400
+    ],
+    "event_s": [
+      50400,
+      51300
+    ],
+    "modes": {
+      "A": {},
+      "B": {
+        "reduce_fraction": 0.1
+      },
+      "C": {
+        "pre_target_C": 22.5,
+        "reduce_fraction": 0.1
+      },
+      "D": {
+        "event_target_C": 25.5
+      }
+    },
+    "scan": {
+      "reduce_fractions": [
+        0.05,
+        0.1,
+        0.2,
+        0.3,
+        0.5
+      ],
+      "duration_min": [
+        1,
+        2,
+        5,
+        10,
+        15,
+        30,
+        60
+      ],
+      "kind": [
+        "B",
+        "C"
+      ],
+      "start_s": 50400,
+      "include_recovery": true,
+      "upward_test": "pre_cooling",
+      "pre_target_grid_C": [
+        23.5,
+        23.0,
+        22.5
+      ],
+      "mass_sensitivity": [
+        "C0",
+        "C1",
+        "C2"
+      ]
+    }
+  },
+  "geometry": {
+    "floor_m2": 864,
+    "wall_gross_m2": 576.0,
+    "geometric_m3": 4147.2,
+    "wall_exposed_m2": 235,
+    "roof_exposed_m2": 0,
+    "air_volume_m3": 3600
+  },
+  "metrics": [
+    {
+      "mode": "A",
+      "pre_delta_kWh": 0.0,
+      "event_reduction_kWh": -0.0,
+      "recovery_delta_kWh": 0.0,
+      "day_delta_kWh": 0.0,
+      "min_shed_kW": 0.0,
+      "avg_shed_kW": -0.0,
+      "rebound_kW": 0,
+      "recovery_s": 0.0,
+      "T_min_C": 24,
+      "T_max_C": 24,
+      "E_cool_kWh": 3226.0573724367136,
+      "E_pair_kWh": 16377.197291293282,
+      "status": "ok",
+      "peak_shed_kW": 0.0,
+      "event_start_C": 24.0,
+      "event_end_C": 24.0,
+      "event_rise_K": 0.0,
+      "event_peak_C": 24.0,
+      "closure_kWh": 0.0,
+      "observed_s": 86400.0,
+      "first_cap_miss_s": null,
+      "first_out_of_band_s": null,
+      "first_capacity_limit_s": null,
+      "first_ramp_limit_s": null,
+      "first_cap_active_s": null,
+      "peak_step_cool_kW": 163.1761547345258,
+      "peak_step_s": 47700.0,
+      "rebound_t_s": null,
+      "recovery_confirmed_s": 300.0,
+      "data_complete": true,
+      "baseline_valid": true,
+      "baseline_failure_s": null,
+      "temperature_ok": true,
+      "physical_complete": true,
+      "no_forced_jump": true,
+      "first_limit": "",
+      "failure_s": null,
+      "period_s": 86400.0,
+      "request_met": true,
+      "recovered": true,
+      "feasible": true,
+      "qualified_shed_kW": null,
+      "stop_reason": ""
+    },
+    {
+      "mode": "B",
+      "pre_delta_kWh": 0.0,
+      "event_reduction_kWh": 3.977463983204039,
+      "recovery_delta_kWh": 2.2286346507013306,
+      "day_delta_kWh": -1.7488293325031918,
+      "min_shed_kW": 15.909855932816129,
+      "avg_shed_kW": 15.909855932816155,
+      "rebound_kW": 33.261386815756055,
+      "recovery_s": 695.0,
+      "T_min_C": 24,
+      "T_max_C": 25.68603997443367,
+      "E_cool_kWh": 3224.3085431042105,
+      "E_pair_kWh": 16375.448461960777,
+      "status": "ok",
+      "peak_shed_kW": 15.909855932816185,
+      "event_start_C": 24.0,
+      "event_end_C": 25.68603997443367,
+      "event_rise_K": 1.686039974433669,
+      "event_peak_C": 25.68603997443367,
+      "closure_kWh": -4.836131495267182e-13,
+      "observed_s": 86400.0,
+      "first_cap_miss_s": null,
+      "first_out_of_band_s": null,
+      "first_capacity_limit_s": 51010.0,
+      "first_ramp_limit_s": 50820.0,
+      "first_cap_active_s": 50400.0,
+      "peak_step_cool_kW": 192.71488371759673,
+      "peak_step_s": 51360.0,
+      "rebound_t_s": 51360.0,
+      "recovery_confirmed_s": 995.0,
+      "data_complete": true,
+      "baseline_valid": true,
+      "baseline_failure_s": null,
+      "temperature_ok": true,
+      "physical_complete": true,
+      "no_forced_jump": true,
+      "first_limit": "",
+      "failure_s": null,
+      "period_s": 86400.0,
+      "request_met": true,
+      "recovered": true,
+      "feasible": true,
+      "qualified_shed_kW": 15.909855932816129,
+      "stop_reason": ""
+    },
+    {
+      "mode": "C",
+      "pre_delta_kWh": 10.449827944425508,
+      "event_reduction_kWh": 4.543672777390609,
+      "recovery_delta_kWh": 1.5513730374533556,
+      "day_delta_kWh": 7.457528204487971,
+      "min_shed_kW": 15.909855932816129,
+      "avg_shed_kW": 18.174691109562435,
+      "rebound_kW": 29.674362381749148,
+      "recovery_s": 615.0,
+      "T_min_C": 22.500000002477414,
+      "T_max_C": 25.151081224908992,
+      "E_cool_kWh": 3233.5149006412016,
+      "E_pair_kWh": 16384.65481949777,
+      "status": "ok",
+      "peak_shed_kW": 42.69139692655695,
+      "event_start_C": 22.500000002477414,
+      "event_end_C": 25.151081224908992,
+      "event_rise_K": 2.6510812224315785,
+      "event_peak_C": 25.151081224908992,
+      "closure_kWh": -2.8332891588433995e-13,
+      "observed_s": 86400.0,
+      "first_cap_miss_s": null,
+      "first_out_of_band_s": null,
+      "first_capacity_limit_s": 46800.0,
+      "first_ramp_limit_s": 50400.0,
+      "first_cap_active_s": 50575.0,
+      "peak_step_cool_kW": 200.51049415279974,
+      "peak_step_s": 46865.0,
+      "rebound_t_s": 51305.0,
+      "recovery_confirmed_s": 915.0,
+      "data_complete": true,
+      "baseline_valid": true,
+      "baseline_failure_s": null,
+      "temperature_ok": true,
+      "physical_complete": true,
+      "no_forced_jump": true,
+      "first_limit": "",
+      "failure_s": null,
+      "period_s": 86400.0,
+      "request_met": true,
+      "recovered": true,
+      "feasible": true,
+      "qualified_shed_kW": 15.909855932816129,
+      "stop_reason": ""
+    },
+    {
+      "mode": "D",
+      "pre_delta_kWh": 0.0,
+      "event_reduction_kWh": 4.012077167264945,
+      "recovery_delta_kWh": 1.9911763517465066,
+      "day_delta_kWh": -2.0209008155188712,
+      "min_shed_kW": 8.327250948945277,
+      "avg_shed_kW": 16.04830866905978,
+      "rebound_kW": 33.39544786485425,
+      "recovery_s": 665.0,
+      "T_min_C": 24,
+      "T_max_C": 25.49052639229495,
+      "E_cool_kWh": 3224.036471621195,
+      "E_pair_kWh": 16375.17639047776,
+      "status": "ok",
+      "peak_shed_kW": 48.460850741880336,
+      "event_start_C": 24.0,
+      "event_end_C": 25.49052639229495,
+      "event_rise_K": 1.4905263922949494,
+      "event_peak_C": 25.49052639229495,
+      "closure_kWh": -4.334310688136611e-13,
+      "observed_s": 86400.0,
+      "first_cap_miss_s": null,
+      "first_out_of_band_s": null,
+      "first_capacity_limit_s": 51300.0,
+      "first_ramp_limit_s": 50400.0,
+      "first_cap_active_s": null,
+      "peak_step_cool_kW": 192.84894476669493,
+      "peak_step_s": 51330.0,
+      "rebound_t_s": 51330.0,
+      "recovery_confirmed_s": 965.0,
+      "data_complete": true,
+      "baseline_valid": true,
+      "baseline_failure_s": null,
+      "temperature_ok": true,
+      "physical_complete": true,
+      "no_forced_jump": true,
+      "first_limit": "",
+      "failure_s": null,
+      "period_s": 86400.0,
+      "request_met": true,
+      "recovered": true,
+      "feasible": true,
+      "qualified_shed_kW": 8.327250948945277,
+      "stop_reason": ""
+    }
+  ]
+}

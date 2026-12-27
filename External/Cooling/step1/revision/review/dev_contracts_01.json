@@ -1,0 +1,585 @@
+{
+  "check": "contracts",
+  "before": false,
+  "passed": true,
+  "total": 53,
+  "passed_count": 53,
+  "cases": [
+    {
+      "case": "align.disabled",
+      "expected": "complete at 800/800 kWth",
+      "passed": true,
+      "observed": {
+        "complete": true,
+        "status": "ok",
+        "reason": "",
+        "valid_s": 1800.0,
+        "E_pair_kWh": 315.92255114822996,
+        "E_cool_kWh": 51.54373662338741,
+        "capacities_kWth": [
+          800,
+          800
+        ]
+      }
+    },
+    {
+      "case": "align.constant",
+      "expected": "complete at 530/530 kWth",
+      "passed": true,
+      "observed": {
+        "complete": true,
+        "status": "ok",
+        "reason": "",
+        "valid_s": 1800.0,
+        "E_pair_kWh": 314.8445529852835,
+        "E_cool_kWh": 50.46573846044091,
+        "capacities_kWth": [
+          530.0,
+          530.0
+        ]
+      }
+    },
+    {
+      "case": "align.varying",
+      "expected": "complete at 530/615 kWth",
+      "passed": true,
+      "observed": {
+        "complete": true,
+        "status": "ok",
+        "reason": "",
+        "valid_s": 1800.0,
+        "E_pair_kWh": 315.75395708695197,
+        "E_cool_kWh": 51.37514256210936,
+        "capacities_kWth": [
+          530.0,
+          615.0
+        ]
+      }
+    },
+    {
+      "case": "align.zero",
+      "expected": "complete at 530/0 kWth",
+      "passed": true,
+      "observed": {
+        "complete": true,
+        "status": "ok",
+        "reason": "",
+        "valid_s": 905.0,
+        "E_pair_kWh": 158.37467340549077,
+        "E_cool_kWh": 25.450880547167113,
+        "capacities_kWth": [
+          530.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "case": "align.missing_first",
+      "expected": "reject or stop at 0 s",
+      "passed": true,
+      "observed": {
+        "complete": false,
+        "status": "incomplete",
+        "reason": "missing available_kW in enabled column at t=0s",
+        "valid_s": 0.0,
+        "E_pair_kWh": null,
+        "E_cool_kWh": null,
+        "capacities_kWth": []
+      }
+    },
+    {
+      "case": "align.missing_second",
+      "expected": "reject or stop at 900 s",
+      "passed": true,
+      "observed": {
+        "complete": false,
+        "status": "incomplete",
+        "reason": "missing available_kW in enabled column at t=900s",
+        "valid_s": 900.0,
+        "E_pair_kWh": null,
+        "E_cool_kWh": null,
+        "capacities_kWth": [
+          530.0
+        ]
+      }
+    },
+    {
+      "case": "align.blank",
+      "expected": "reject or stop at 900 s",
+      "passed": true,
+      "observed": {
+        "complete": false,
+        "status": "incomplete",
+        "reason": "missing available_kW in enabled column at t=900s",
+        "valid_s": 900.0,
+        "E_pair_kWh": null,
+        "E_cool_kWh": null,
+        "capacities_kWth": [
+          530.0
+        ]
+      }
+    },
+    {
+      "case": "align.null",
+      "expected": "reject or stop at 900 s",
+      "passed": true,
+      "observed": {
+        "complete": false,
+        "status": "incomplete",
+        "reason": "missing available_kW in enabled column at t=900s",
+        "valid_s": 900.0,
+        "E_pair_kWh": null,
+        "E_cool_kWh": null,
+        "capacities_kWth": [
+          530.0
+        ]
+      }
+    },
+    {
+      "case": "align.negative",
+      "expected": "reject or stop at 900 s",
+      "passed": true,
+      "observed": {
+        "complete": false,
+        "status": "invalid",
+        "reason": "negative available_kW at t=900s",
+        "valid_s": 900.0,
+        "E_pair_kWh": null,
+        "E_cool_kWh": null,
+        "capacities_kWth": [
+          530.0
+        ]
+      }
+    },
+    {
+      "case": "align.boolean",
+      "expected": "reject or stop at 900 s",
+      "passed": true,
+      "observed": {
+        "complete": false,
+        "status": "invalid",
+        "reason": "available_kW: missing or invalid number at t=900s",
+        "valid_s": 900.0,
+        "E_pair_kWh": null,
+        "E_cool_kWh": null,
+        "capacities_kWth": [
+          530.0
+        ]
+      }
+    },
+    {
+      "case": "align.nonfinite",
+      "expected": "reject or stop at 900 s",
+      "passed": true,
+      "observed": {
+        "complete": false,
+        "status": "invalid",
+        "reason": "available_kW: not finite or not representable at t=900s",
+        "valid_s": 900.0,
+        "E_pair_kWh": null,
+        "E_cool_kWh": null,
+        "capacities_kWth": [
+          530.0
+        ]
+      }
+    },
+    {
+      "case": "align.above_nameplate",
+      "expected": "reject or stop at 900 s",
+      "passed": true,
+      "observed": {
+        "rejected": "available_kW: above 800"
+      }
+    },
+    {
+      "case": "declared_total.disabled",
+      "expected": "complete at 800/800 kWth",
+      "passed": true,
+      "observed": {
+        "complete": true,
+        "status": "ok",
+        "reason": "",
+        "valid_s": 1800.0,
+        "E_pair_kWh": 314.629375,
+        "E_cool_kWh": 64.629375,
+        "capacities_kWth": [
+          800,
+          800
+        ]
+      }
+    },
+    {
+      "case": "declared_total.constant",
+      "expected": "complete at 530/530 kWth",
+      "passed": true,
+      "observed": {
+        "complete": true,
+        "status": "ok",
+        "reason": "",
+        "valid_s": 1800.0,
+        "E_pair_kWh": 314.629375,
+        "E_cool_kWh": 64.629375,
+        "capacities_kWth": [
+          530.0,
+          530.0
+        ]
+      }
+    },
+    {
+      "case": "declared_total.varying",
+      "expected": "complete at 530/615 kWth",
+      "passed": true,
+      "observed": {
+        "complete": true,
+        "status": "ok",
+        "reason": "",
+        "valid_s": 1800.0,
+        "E_pair_kWh": 314.629375,
+        "E_cool_kWh": 64.629375,
+        "capacities_kWth": [
+          530.0,
+          615.0
+        ]
+      }
+    },
+    {
+      "case": "declared_total.zero",
+      "expected": "complete at 530/0 kWth",
+      "passed": true,
+      "observed": {
+        "complete": true,
+        "status": "ok",
+        "reason": "",
+        "valid_s": 905.0,
+        "E_pair_kWh": 158.00913194444445,
+        "E_cool_kWh": 32.3146875,
+        "capacities_kWth": [
+          530.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "case": "declared_total.missing_first",
+      "expected": "reject or stop at 0 s",
+      "passed": true,
+      "observed": {
+        "rejected": "available_kW at t=0s: missing or invalid number"
+      }
+    },
+    {
+      "case": "declared_total.missing_second",
+      "expected": "reject or stop at 900 s",
+      "passed": true,
+      "observed": {
+        "rejected": "available_kW at t=900s: missing or invalid number"
+      }
+    },
+    {
+      "case": "declared_total.blank",
+      "expected": "reject or stop at 900 s",
+      "passed": true,
+      "observed": {
+        "rejected": "available_kW at t=900s: invalid length or format"
+      }
+    },
+    {
+      "case": "declared_total.null",
+      "expected": "reject or stop at 900 s",
+      "passed": true,
+      "observed": {
+        "rejected": "available_kW at t=900s: missing or invalid number"
+      }
+    },
+    {
+      "case": "declared_total.negative",
+      "expected": "reject or stop at 900 s",
+      "passed": true,
+      "observed": {
+        "rejected": "negative available_kW at t=900s"
+      }
+    },
+    {
+      "case": "declared_total.boolean",
+      "expected": "reject or stop at 900 s",
+      "passed": true,
+      "observed": {
+        "rejected": "available_kW at t=900s: missing or invalid number"
+      }
+    },
+    {
+      "case": "declared_total.nonfinite",
+      "expected": "reject or stop at 900 s",
+      "passed": true,
+      "observed": {
+        "rejected": "available_kW at t=900s: not finite or not representable"
+      }
+    },
+    {
+      "case": "declared_total.above_nameplate",
+      "expected": "reject or stop at 900 s",
+      "passed": true,
+      "observed": {
+        "rejected": "available_kW: above 800"
+      }
+    },
+    {
+      "case": "primary.valid",
+      "expected": "valid B/C/D",
+      "passed": true,
+      "observed": {
+        "accepted": true,
+        "modes": [
+          "B",
+          "C",
+          "D"
+        ]
+      }
+    },
+    {
+      "case": "primary.B_empty",
+      "expected": "reject",
+      "passed": true,
+      "observed": {
+        "rejected": "B: expected ['reduce_fraction']"
+      }
+    },
+    {
+      "case": "primary.B_null",
+      "expected": "reject",
+      "passed": true,
+      "observed": {
+        "rejected": "B.reduce_fraction: expected a finite number"
+      }
+    },
+    {
+      "case": "primary.B_bool",
+      "expected": "reject",
+      "passed": true,
+      "observed": {
+        "rejected": "B.reduce_fraction: expected a finite number"
+      }
+    },
+    {
+      "case": "primary.B_conflict",
+      "expected": "reject",
+      "passed": true,
+      "observed": {
+        "rejected": "B: expected ['reduce_fraction']"
+      }
+    },
+    {
+      "case": "primary.C_no_reduction",
+      "expected": "reject",
+      "passed": true,
+      "observed": {
+        "rejected": "C: expected ['pre_target_C', 'reduce_fraction']"
+      }
+    },
+    {
+      "case": "primary.C_no_pre",
+      "expected": "reject",
+      "passed": true,
+      "observed": {
+        "rejected": "C: expected ['pre_target_C', 'reduce_fraction']"
+      }
+    },
+    {
+      "case": "primary.C_bad_target",
+      "expected": "reject",
+      "passed": true,
+      "observed": {
+        "rejected": "set_C: above 30"
+      }
+    },
+    {
+      "case": "primary.D_empty",
+      "expected": "reject",
+      "passed": true,
+      "observed": {
+        "rejected": "D: expected ['event_target_C']"
+      }
+    },
+    {
+      "case": "primary.D_null",
+      "expected": "reject",
+      "passed": true,
+      "observed": {
+        "rejected": "D.event_target_C: expected a finite number"
+      }
+    },
+    {
+      "case": "primary.D_nonfinite",
+      "expected": "reject",
+      "passed": true,
+      "observed": {
+        "rejected": "D.event_target_C: expected a finite number"
+      }
+    },
+    {
+      "case": "candidate.B_valid",
+      "expected": "valid",
+      "passed": true,
+      "observed": {
+        "accepted": true,
+        "modes": [
+          "B"
+        ]
+      }
+    },
+    {
+      "case": "candidate.B_null",
+      "expected": "reject",
+      "passed": true,
+      "observed": {
+        "rejected": "reduce_fraction: expected a finite number"
+      }
+    },
+    {
+      "case": "candidate.B_bool",
+      "expected": "reject",
+      "passed": true,
+      "observed": {
+        "rejected": "reduce_fraction: expected a finite number"
+      }
+    },
+    {
+      "case": "candidate.B_range",
+      "expected": "reject",
+      "passed": true,
+      "observed": {
+        "rejected": "reduce_fraction: above 1"
+      }
+    },
+    {
+      "case": "candidate.B_nonfinite",
+      "expected": "reject",
+      "passed": true,
+      "observed": {
+        "rejected": "reduce_fraction: expected a finite number"
+      }
+    },
+    {
+      "case": "candidate.C_valid",
+      "expected": "valid",
+      "passed": true,
+      "observed": {
+        "accepted": true,
+        "modes": [
+          "C"
+        ]
+      }
+    },
+    {
+      "case": "candidate.C_null",
+      "expected": "reject",
+      "passed": true,
+      "observed": {
+        "rejected": "reduce_fraction: expected a finite number"
+      }
+    },
+    {
+      "case": "candidate.C_bool",
+      "expected": "reject",
+      "passed": true,
+      "observed": {
+        "rejected": "reduce_fraction: expected a finite number"
+      }
+    },
+    {
+      "case": "candidate.C_range",
+      "expected": "reject",
+      "passed": true,
+      "observed": {
+        "rejected": "reduce_fraction: above 1"
+      }
+    },
+    {
+      "case": "candidate.C_nonfinite",
+      "expected": "reject",
+      "passed": true,
+      "observed": {
+        "rejected": "reduce_fraction: expected a finite number"
+      }
+    },
+    {
+      "case": "candidate.PRE_valid",
+      "expected": "valid",
+      "passed": true,
+      "observed": {
+        "accepted": true,
+        "modes": [
+          "PRE"
+        ]
+      }
+    },
+    {
+      "case": "candidate.PRE_null",
+      "expected": "reject",
+      "passed": true,
+      "observed": {
+        "rejected": "PRE.target: expected a finite number"
+      }
+    },
+    {
+      "case": "candidate.PRE_bool",
+      "expected": "reject",
+      "passed": true,
+      "observed": {
+        "rejected": "PRE.target: expected a finite number"
+      }
+    },
+    {
+      "case": "candidate.PRE_range",
+      "expected": "reject",
+      "passed": true,
+      "observed": {
+        "rejected": "set_C: above 30"
+      }
+    },
+    {
+      "case": "candidate.PRE_nonfinite",
+      "expected": "reject",
+      "passed": true,
+      "observed": {
+        "rejected": "PRE.target: expected a finite number"
+      }
+    },
+    {
+      "case": "candidate.C_missing_pre",
+      "expected": "reject",
+      "passed": true,
+      "observed": {
+        "rejected": "C.pre_target_C: expected a finite number"
+      }
+    },
+    {
+      "case": "baseline.normal",
+      "expected": "valid / ok / feasible",
+      "passed": true,
+      "observed": {
+        "A_max_C": 24,
+        "C_max_C": 24,
+        "status": "ok",
+        "baseline_valid": true,
+        "feasible": true,
+        "reason": "",
+        "first_limit": ""
+      }
+    },
+    {
+      "case": "baseline.overheat",
+      "expected": "invalid baseline / non-ok / infeasible",
+      "passed": true,
+      "observed": {
+        "A_max_C": 26.162909781460094,
+        "C_max_C": 24.704612000932926,
+        "status": "baseline_invalid",
+        "baseline_valid": false,
+        "feasible": false,
+        "reason": "baseline_invalid",
+        "first_limit": "baseline_invalid"
+      }
+    }
+  ]
+}

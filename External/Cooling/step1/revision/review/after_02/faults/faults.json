@@ -1,0 +1,2911 @@
+{
+  "passed": true,
+  "config": "examples/day.json",
+  "cases": [
+    {
+      "name": "overlap",
+      "expected": "rejected",
+      "inputs": {
+        "it": [
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "0",
+            "start": "2026-01-01T00:00:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "1",
+            "start": "2026-01-01T00:14:59+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "2",
+            "start": "2026-01-01T00:30:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          }
+        ],
+        "weather": [
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:00:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.464466",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:15:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.240801",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:30:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.033233",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          }
+        ],
+        "clock": {
+          "site": "planning_site",
+          "series": "day",
+          "start": "2026-01-01T00:00:00+08:00",
+          "duration_s": 2700,
+          "evidence": "synthetic_scenario"
+        }
+      },
+      "result": {
+        "status": "rejected",
+        "reason": "IT duplicate or overlapping windows",
+        "valid_s": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "duplicate",
+      "expected": "rejected",
+      "inputs": {
+        "it": [
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "0",
+            "start": "2026-01-01T00:00:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "1",
+            "start": "2026-01-01T00:00:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "2",
+            "start": "2026-01-01T00:30:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          }
+        ],
+        "weather": [
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:00:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.464466",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:15:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.240801",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:30:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.033233",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          }
+        ],
+        "clock": {
+          "site": "planning_site",
+          "series": "day",
+          "start": "2026-01-01T00:00:00+08:00",
+          "duration_s": 2700,
+          "evidence": "synthetic_scenario"
+        }
+      },
+      "result": {
+        "status": "rejected",
+        "reason": "IT duplicate or overlapping windows",
+        "valid_s": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "mixed_site",
+      "expected": "rejected",
+      "inputs": {
+        "it": [
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "0",
+            "start": "2026-01-01T00:00:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          },
+          {
+            "site": "second",
+            "series": "day",
+            "slot": "1",
+            "start": "2026-01-01T00:15:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "2",
+            "start": "2026-01-01T00:30:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          }
+        ],
+        "weather": [
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:00:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.464466",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:15:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.240801",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:30:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.033233",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          }
+        ],
+        "clock": {
+          "site": "planning_site",
+          "series": "day",
+          "start": "2026-01-01T00:00:00+08:00",
+          "duration_s": 2700,
+          "evidence": "synthetic_scenario"
+        }
+      },
+      "result": {
+        "status": "rejected",
+        "reason": "IT mixed site or series",
+        "valid_s": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "wrong_series",
+      "expected": "rejected",
+      "inputs": {
+        "it": [
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "0",
+            "start": "2026-01-01T00:00:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "1",
+            "start": "2026-01-01T00:15:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "2",
+            "start": "2026-01-01T00:30:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          }
+        ],
+        "weather": [
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:00:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.464466",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          },
+          {
+            "site": "planning_site",
+            "series": "other",
+            "start": "2026-01-01T00:15:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.240801",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:30:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.033233",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          }
+        ],
+        "clock": {
+          "site": "planning_site",
+          "series": "day",
+          "start": "2026-01-01T00:00:00+08:00",
+          "duration_s": 2700,
+          "evidence": "synthetic_scenario"
+        }
+      },
+      "result": {
+        "status": "rejected",
+        "reason": "weather mixed site or series",
+        "valid_s": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "missing_IT_interval",
+      "expected": "incomplete",
+      "inputs": {
+        "it": [
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "0",
+            "start": "2026-01-01T00:00:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "2",
+            "start": "2026-01-01T00:30:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          }
+        ],
+        "weather": [
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:00:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.464466",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:15:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.240801",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:30:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.033233",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          }
+        ],
+        "clock": {
+          "site": "planning_site",
+          "series": "day",
+          "start": "2026-01-01T00:00:00+08:00",
+          "duration_s": 2700,
+          "evidence": "synthetic_scenario"
+        }
+      },
+      "result": {
+        "mode": "A",
+        "status": "incomplete",
+        "reason": "missing IT interval at t=900s",
+        "formal": false,
+        "complete": false,
+        "data_complete": false,
+        "first_stop_s": 900.0,
+        "valid_s": 900.0,
+        "period_s": 2700.0,
+        "known_cool_kWh": 25.89191316576615,
+        "known_pair_kWh": 158.0813204281874,
+        "E_cool_kWh": null,
+        "E_pair_kWh": null,
+        "mean_cool_kW": null,
+        "peak_step_cool_kW": null,
+        "peak_step_s": null,
+        "observed_min_C": 24,
+        "observed_max_C": 24,
+        "first_out_of_band_s": null,
+        "first_capacity_limit_s": null,
+        "first_ramp_limit_s": null,
+        "first_cap_active_s": null,
+        "first_cap_miss_s": null,
+        "first_jump_s": null,
+        "first_domain_exit_s": null,
+        "max_heat_deficit_kW": 0,
+        "heat_deficit_kWhth": 0.0
+      },
+      "passed": true
+    },
+    {
+      "name": "missing_weather_interval",
+      "expected": "incomplete",
+      "inputs": {
+        "it": [
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "0",
+            "start": "2026-01-01T00:00:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "1",
+            "start": "2026-01-01T00:15:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "2",
+            "start": "2026-01-01T00:30:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          }
+        ],
+        "weather": [
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:00:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.464466",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:30:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.033233",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          }
+        ],
+        "clock": {
+          "site": "planning_site",
+          "series": "day",
+          "start": "2026-01-01T00:00:00+08:00",
+          "duration_s": 2700,
+          "evidence": "synthetic_scenario"
+        }
+      },
+      "result": {
+        "mode": "A",
+        "status": "incomplete",
+        "reason": "missing weather interval at t=900s",
+        "formal": false,
+        "complete": false,
+        "data_complete": false,
+        "first_stop_s": 900.0,
+        "valid_s": 900.0,
+        "period_s": 2700.0,
+        "known_cool_kWh": 25.89191316576615,
+        "known_pair_kWh": 158.0813204281874,
+        "E_cool_kWh": null,
+        "E_pair_kWh": null,
+        "mean_cool_kW": null,
+        "peak_step_cool_kW": null,
+        "peak_step_s": null,
+        "observed_min_C": 24,
+        "observed_max_C": 24,
+        "first_out_of_band_s": null,
+        "first_capacity_limit_s": null,
+        "first_ramp_limit_s": null,
+        "first_cap_active_s": null,
+        "first_cap_miss_s": null,
+        "first_jump_s": null,
+        "first_domain_exit_s": null,
+        "max_heat_deficit_kW": 0,
+        "heat_deficit_kWhth": 0.0
+      },
+      "passed": true
+    },
+    {
+      "name": "missing_weather_value",
+      "expected": "incomplete",
+      "inputs": {
+        "it": [
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "0",
+            "start": "2026-01-01T00:00:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "1",
+            "start": "2026-01-01T00:15:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "2",
+            "start": "2026-01-01T00:30:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          }
+        ],
+        "weather": [
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:00:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.464466",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:15:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:30:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.033233",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          }
+        ],
+        "clock": {
+          "site": "planning_site",
+          "series": "day",
+          "start": "2026-01-01T00:00:00+08:00",
+          "duration_s": 2700,
+          "evidence": "synthetic_scenario"
+        }
+      },
+      "result": {
+        "mode": "A",
+        "status": "incomplete",
+        "reason": "missing weather values at t=900s",
+        "formal": false,
+        "complete": false,
+        "data_complete": false,
+        "first_stop_s": 900.0,
+        "valid_s": 900.0,
+        "period_s": 2700.0,
+        "known_cool_kWh": 25.89191316576615,
+        "known_pair_kWh": 158.0813204281874,
+        "E_cool_kWh": null,
+        "E_pair_kWh": null,
+        "mean_cool_kW": null,
+        "peak_step_cool_kW": null,
+        "peak_step_s": null,
+        "observed_min_C": 24,
+        "observed_max_C": 24,
+        "first_out_of_band_s": null,
+        "first_capacity_limit_s": null,
+        "first_ramp_limit_s": null,
+        "first_cap_active_s": null,
+        "first_cap_miss_s": null,
+        "first_jump_s": null,
+        "first_domain_exit_s": null,
+        "max_heat_deficit_kW": 0,
+        "heat_deficit_kWhth": 0.0
+      },
+      "passed": true
+    },
+    {
+      "name": "incomplete_status_with_power",
+      "expected": "invalid",
+      "inputs": {
+        "it": [
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "0",
+            "start": "2026-01-01T00:00:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "1",
+            "start": "2026-01-01T00:15:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "partial",
+            "external_formal": "false"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "2",
+            "start": "2026-01-01T00:30:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          }
+        ],
+        "weather": [
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:00:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.464466",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:15:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.240801",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:30:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.033233",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          }
+        ],
+        "clock": {
+          "site": "planning_site",
+          "series": "day",
+          "start": "2026-01-01T00:00:00+08:00",
+          "duration_s": 2700,
+          "evidence": "synthetic_scenario"
+        }
+      },
+      "result": {
+        "mode": "A",
+        "status": "invalid",
+        "reason": "incomplete status with IT value at t=900s",
+        "formal": false,
+        "complete": false,
+        "data_complete": false,
+        "first_stop_s": 900.0,
+        "valid_s": 900.0,
+        "period_s": 2700.0,
+        "known_cool_kWh": 25.89191316576615,
+        "known_pair_kWh": 158.0813204281874,
+        "E_cool_kWh": null,
+        "E_pair_kWh": null,
+        "mean_cool_kW": null,
+        "peak_step_cool_kW": null,
+        "peak_step_s": null,
+        "observed_min_C": 24,
+        "observed_max_C": 24,
+        "first_out_of_band_s": null,
+        "first_capacity_limit_s": null,
+        "first_ramp_limit_s": null,
+        "first_cap_active_s": null,
+        "first_cap_miss_s": null,
+        "first_jump_s": null,
+        "first_domain_exit_s": null,
+        "max_heat_deficit_kW": 0,
+        "heat_deficit_kWhth": 0.0
+      },
+      "passed": true
+    },
+    {
+      "name": "unknown_status",
+      "expected": "invalid",
+      "inputs": {
+        "it": [
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "0",
+            "start": "2026-01-01T00:00:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "1",
+            "start": "2026-01-01T00:15:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "estimated",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "2",
+            "start": "2026-01-01T00:30:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          }
+        ],
+        "weather": [
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:00:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.464466",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:15:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.240801",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:30:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.033233",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          }
+        ],
+        "clock": {
+          "site": "planning_site",
+          "series": "day",
+          "start": "2026-01-01T00:00:00+08:00",
+          "duration_s": 2700,
+          "evidence": "synthetic_scenario"
+        }
+      },
+      "result": {
+        "mode": "A",
+        "status": "invalid",
+        "reason": "unknown upstream status at t=900s",
+        "formal": false,
+        "complete": false,
+        "data_complete": false,
+        "first_stop_s": 900.0,
+        "valid_s": 900.0,
+        "period_s": 2700.0,
+        "known_cool_kWh": 25.89191316576615,
+        "known_pair_kWh": 158.0813204281874,
+        "E_cool_kWh": null,
+        "E_pair_kWh": null,
+        "mean_cool_kW": null,
+        "peak_step_cool_kW": null,
+        "peak_step_s": null,
+        "observed_min_C": 24,
+        "observed_max_C": 24,
+        "first_out_of_band_s": null,
+        "first_capacity_limit_s": null,
+        "first_ramp_limit_s": null,
+        "first_cap_active_s": null,
+        "first_cap_miss_s": null,
+        "first_jump_s": null,
+        "first_domain_exit_s": null,
+        "max_heat_deficit_kW": 0,
+        "heat_deficit_kWhth": 0.0
+      },
+      "passed": true
+    },
+    {
+      "name": "shared_conflict",
+      "expected": "invalid",
+      "inputs": {
+        "it": [
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "0",
+            "start": "2026-01-01T00:00:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "1",
+            "start": "2026-01-01T00:15:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "partial",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "2",
+            "start": "2026-01-01T00:30:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          }
+        ],
+        "weather": [
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:00:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.464466",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:15:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.240801",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:30:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.033233",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          }
+        ],
+        "clock": {
+          "site": "planning_site",
+          "series": "day",
+          "start": "2026-01-01T00:00:00+08:00",
+          "duration_s": 2700,
+          "evidence": "synthetic_scenario"
+        }
+      },
+      "result": {
+        "mode": "A",
+        "status": "invalid",
+        "reason": "shared status contradicts shared power at t=900s",
+        "formal": false,
+        "complete": false,
+        "data_complete": false,
+        "first_stop_s": 900.0,
+        "valid_s": 900.0,
+        "period_s": 2700.0,
+        "known_cool_kWh": 25.89191316576615,
+        "known_pair_kWh": 158.0813204281874,
+        "E_cool_kWh": null,
+        "E_pair_kWh": null,
+        "mean_cool_kW": null,
+        "peak_step_cool_kW": null,
+        "peak_step_s": null,
+        "observed_min_C": 24,
+        "observed_max_C": 24,
+        "first_out_of_band_s": null,
+        "first_capacity_limit_s": null,
+        "first_ramp_limit_s": null,
+        "first_cap_active_s": null,
+        "first_cap_miss_s": null,
+        "first_jump_s": null,
+        "first_domain_exit_s": null,
+        "max_heat_deficit_kW": 0,
+        "heat_deficit_kWhth": 0.0
+      },
+      "passed": true
+    },
+    {
+      "name": "status_rejected",
+      "expected": "invalid",
+      "inputs": {
+        "it": [
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "0",
+            "start": "2026-01-01T00:00:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "1",
+            "start": "2026-01-01T00:15:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "rejected",
+            "external_formal": "false"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "2",
+            "start": "2026-01-01T00:30:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          }
+        ],
+        "weather": [
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:00:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.464466",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:15:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.240801",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:30:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.033233",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          }
+        ],
+        "clock": {
+          "site": "planning_site",
+          "series": "day",
+          "start": "2026-01-01T00:00:00+08:00",
+          "duration_s": 2700,
+          "evidence": "synthetic_scenario"
+        }
+      },
+      "result": {
+        "mode": "A",
+        "status": "invalid",
+        "reason": "rejected upstream window at t=900s",
+        "formal": false,
+        "complete": false,
+        "data_complete": false,
+        "first_stop_s": 900.0,
+        "valid_s": 900.0,
+        "period_s": 2700.0,
+        "known_cool_kWh": 25.89191316576615,
+        "known_pair_kWh": 158.0813204281874,
+        "E_cool_kWh": null,
+        "E_pair_kWh": null,
+        "mean_cool_kW": null,
+        "peak_step_cool_kW": null,
+        "peak_step_s": null,
+        "observed_min_C": 24,
+        "observed_max_C": 24,
+        "first_out_of_band_s": null,
+        "first_capacity_limit_s": null,
+        "first_ramp_limit_s": null,
+        "first_cap_active_s": null,
+        "first_cap_miss_s": null,
+        "first_jump_s": null,
+        "first_domain_exit_s": null,
+        "max_heat_deficit_kW": 0,
+        "heat_deficit_kWhth": 0.0
+      },
+      "passed": true
+    },
+    {
+      "name": "different_boundary",
+      "expected": "invalid",
+      "inputs": {
+        "it": [
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "0",
+            "start": "2026-01-01T00:00:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "1",
+            "start": "2026-01-01T00:15:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "DC",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "2",
+            "start": "2026-01-01T00:30:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          }
+        ],
+        "weather": [
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:00:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.464466",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:15:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.240801",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:30:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.033233",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          }
+        ],
+        "clock": {
+          "site": "planning_site",
+          "series": "day",
+          "start": "2026-01-01T00:00:00+08:00",
+          "duration_s": 2700,
+          "evidence": "synthetic_scenario"
+        }
+      },
+      "result": {
+        "mode": "A",
+        "status": "invalid",
+        "reason": "IT boundary at t=900s",
+        "formal": false,
+        "complete": false,
+        "data_complete": false,
+        "first_stop_s": 900.0,
+        "valid_s": 900.0,
+        "period_s": 2700.0,
+        "known_cool_kWh": 25.89191316576615,
+        "known_pair_kWh": 158.0813204281874,
+        "E_cool_kWh": null,
+        "E_pair_kWh": null,
+        "mean_cool_kW": null,
+        "peak_step_cool_kW": null,
+        "peak_step_s": null,
+        "observed_min_C": 24,
+        "observed_max_C": 24,
+        "first_out_of_band_s": null,
+        "first_capacity_limit_s": null,
+        "first_ramp_limit_s": null,
+        "first_cap_active_s": null,
+        "first_cap_miss_s": null,
+        "first_jump_s": null,
+        "first_domain_exit_s": null,
+        "max_heat_deficit_kW": 0,
+        "heat_deficit_kWhth": 0.0
+      },
+      "passed": true
+    },
+    {
+      "name": "energy_conflict",
+      "expected": "invalid",
+      "inputs": {
+        "it": [
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "0",
+            "start": "2026-01-01T00:00:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "1",
+            "start": "2026-01-01T00:15:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "0",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "2",
+            "start": "2026-01-01T00:30:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          }
+        ],
+        "weather": [
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:00:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.464466",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:15:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.240801",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:30:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.033233",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          }
+        ],
+        "clock": {
+          "site": "planning_site",
+          "series": "day",
+          "start": "2026-01-01T00:00:00+08:00",
+          "duration_s": 2700,
+          "evidence": "synthetic_scenario"
+        }
+      },
+      "result": {
+        "mode": "A",
+        "status": "invalid",
+        "reason": "it_kWh inconsistent with power at t=900s",
+        "formal": false,
+        "complete": false,
+        "data_complete": false,
+        "first_stop_s": 900.0,
+        "valid_s": 900.0,
+        "period_s": 2700.0,
+        "known_cool_kWh": 25.89191316576615,
+        "known_pair_kWh": 158.0813204281874,
+        "E_cool_kWh": null,
+        "E_pair_kWh": null,
+        "mean_cool_kW": null,
+        "peak_step_cool_kW": null,
+        "peak_step_s": null,
+        "observed_min_C": 24,
+        "observed_max_C": 24,
+        "first_out_of_band_s": null,
+        "first_capacity_limit_s": null,
+        "first_ramp_limit_s": null,
+        "first_cap_active_s": null,
+        "first_cap_miss_s": null,
+        "first_jump_s": null,
+        "first_domain_exit_s": null,
+        "max_heat_deficit_kW": 0,
+        "heat_deficit_kWhth": 0.0
+      },
+      "passed": true
+    },
+    {
+      "name": "component_conflict",
+      "expected": "invalid",
+      "inputs": {
+        "it": [
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "0",
+            "start": "2026-01-01T00:00:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "1",
+            "start": "2026-01-01T00:15:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "0",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "2",
+            "start": "2026-01-01T00:30:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          }
+        ],
+        "weather": [
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:00:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.464466",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:15:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.240801",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:30:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.033233",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          }
+        ],
+        "clock": {
+          "site": "planning_site",
+          "series": "day",
+          "start": "2026-01-01T00:00:00+08:00",
+          "duration_s": 2700,
+          "evidence": "synthetic_scenario"
+        }
+      },
+      "result": {
+        "mode": "A",
+        "status": "invalid",
+        "reason": "IT component mismatch at t=900s",
+        "formal": false,
+        "complete": false,
+        "data_complete": false,
+        "first_stop_s": 900.0,
+        "valid_s": 900.0,
+        "period_s": 2700.0,
+        "known_cool_kWh": 25.89191316576615,
+        "known_pair_kWh": 158.0813204281874,
+        "E_cool_kWh": null,
+        "E_pair_kWh": null,
+        "mean_cool_kW": null,
+        "peak_step_cool_kW": null,
+        "peak_step_s": null,
+        "observed_min_C": 24,
+        "observed_max_C": 24,
+        "first_out_of_band_s": null,
+        "first_capacity_limit_s": null,
+        "first_ramp_limit_s": null,
+        "first_cap_active_s": null,
+        "first_cap_miss_s": null,
+        "first_jump_s": null,
+        "first_domain_exit_s": null,
+        "max_heat_deficit_kW": 0,
+        "heat_deficit_kWhth": 0.0
+      },
+      "passed": true
+    },
+    {
+      "name": "missing_IT",
+      "expected": "incomplete",
+      "inputs": {
+        "it": [
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "0",
+            "start": "2026-01-01T00:00:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "1",
+            "start": "2026-01-01T00:15:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "",
+            "shared_kW": "11.43464",
+            "it_kW": "",
+            "it_kWh": "",
+            "shared_status": "scenario",
+            "combined_it_status": "partial",
+            "external_formal": "false",
+            "ref_kW": "510",
+            "known_shared_kW": "11.43"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "2",
+            "start": "2026-01-01T00:30:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          }
+        ],
+        "weather": [
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:00:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.464466",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:15:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.240801",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:30:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.033233",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          }
+        ],
+        "clock": {
+          "site": "planning_site",
+          "series": "day",
+          "start": "2026-01-01T00:00:00+08:00",
+          "duration_s": 2700,
+          "evidence": "synthetic_scenario"
+        }
+      },
+      "result": {
+        "mode": "A",
+        "status": "incomplete",
+        "reason": "incomplete IT: partial at t=900s",
+        "formal": false,
+        "complete": false,
+        "data_complete": false,
+        "first_stop_s": 900.0,
+        "valid_s": 900.0,
+        "period_s": 2700.0,
+        "known_cool_kWh": 25.89191316576615,
+        "known_pair_kWh": 158.0813204281874,
+        "E_cool_kWh": null,
+        "E_pair_kWh": null,
+        "mean_cool_kW": null,
+        "peak_step_cool_kW": null,
+        "peak_step_s": null,
+        "observed_min_C": 24,
+        "observed_max_C": 24,
+        "first_out_of_band_s": null,
+        "first_capacity_limit_s": null,
+        "first_ramp_limit_s": null,
+        "first_cap_active_s": null,
+        "first_cap_miss_s": null,
+        "first_jump_s": null,
+        "first_domain_exit_s": null,
+        "max_heat_deficit_kW": 0,
+        "heat_deficit_kWhth": 0.0
+      },
+      "passed": true
+    },
+    {
+      "name": "no_shared",
+      "expected": "incomplete",
+      "inputs": {
+        "it": [
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "0",
+            "start": "2026-01-01T00:00:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "1",
+            "start": "2026-01-01T00:15:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "",
+            "it_kW": "",
+            "it_kWh": "",
+            "shared_status": "not_connected",
+            "combined_it_status": "not_connected",
+            "external_formal": "false"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "2",
+            "start": "2026-01-01T00:30:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          }
+        ],
+        "weather": [
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:00:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.464466",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:15:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.240801",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:30:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.033233",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          }
+        ],
+        "clock": {
+          "site": "planning_site",
+          "series": "day",
+          "start": "2026-01-01T00:00:00+08:00",
+          "duration_s": 2700,
+          "evidence": "synthetic_scenario"
+        }
+      },
+      "result": {
+        "mode": "A",
+        "status": "incomplete",
+        "reason": "incomplete IT: not_connected at t=900s",
+        "formal": false,
+        "complete": false,
+        "data_complete": false,
+        "first_stop_s": 900.0,
+        "valid_s": 900.0,
+        "period_s": 2700.0,
+        "known_cool_kWh": 25.89191316576615,
+        "known_pair_kWh": 158.0813204281874,
+        "E_cool_kWh": null,
+        "E_pair_kWh": null,
+        "mean_cool_kW": null,
+        "peak_step_cool_kW": null,
+        "peak_step_s": null,
+        "observed_min_C": 24,
+        "observed_max_C": 24,
+        "first_out_of_band_s": null,
+        "first_capacity_limit_s": null,
+        "first_ramp_limit_s": null,
+        "first_cap_active_s": null,
+        "first_cap_miss_s": null,
+        "first_jump_s": null,
+        "first_domain_exit_s": null,
+        "max_heat_deficit_kW": 0,
+        "heat_deficit_kWhth": 0.0
+      },
+      "passed": true
+    },
+    {
+      "name": "true_zero",
+      "expected": "ok",
+      "inputs": {
+        "it": [
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "0",
+            "start": "2026-01-01T00:00:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "1",
+            "start": "2026-01-01T00:15:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "0",
+            "shared_kW": "0",
+            "it_kW": "0",
+            "it_kWh": "0",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "2",
+            "start": "2026-01-01T00:30:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          }
+        ],
+        "weather": [
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:00:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.464466",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:15:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.240801",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:30:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.033233",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          }
+        ],
+        "clock": {
+          "site": "planning_site",
+          "series": "day",
+          "start": "2026-01-01T00:00:00+08:00",
+          "duration_s": 2700,
+          "evidence": "synthetic_scenario"
+        }
+      },
+      "result": {
+        "mode": "A",
+        "status": "ok",
+        "reason": "",
+        "formal": false,
+        "complete": true,
+        "data_complete": true,
+        "first_stop_s": null,
+        "valid_s": 2700.0,
+        "period_s": 2700.0,
+        "known_cool_kWh": 51.669787362543204,
+        "known_pair_kWh": 316.0486018873858,
+        "E_cool_kWh": 51.669787362543204,
+        "E_pair_kWh": 316.0486018873858,
+        "mean_cool_kW": 68.89304981672427,
+        "peak_step_cool_kW": 104.7488304791706,
+        "peak_step_s": 1815.0,
+        "observed_min_C": 23.886090538174358,
+        "observed_max_C": 24.112425917098808,
+        "first_out_of_band_s": null,
+        "first_capacity_limit_s": null,
+        "first_ramp_limit_s": 900.0,
+        "first_cap_active_s": null,
+        "first_cap_miss_s": null,
+        "first_jump_s": null,
+        "first_domain_exit_s": null,
+        "max_heat_deficit_kW": 378.74326449452514,
+        "heat_deficit_kWhth": 1.8955587984922544
+      },
+      "passed": true
+    },
+    {
+      "name": "blank_total",
+      "expected": "incomplete",
+      "inputs": {
+        "it": [
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "0",
+            "start": "2026-01-01T00:00:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "1",
+            "start": "2026-01-01T00:15:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "",
+            "it_kWh": "",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "2",
+            "start": "2026-01-01T00:30:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          }
+        ],
+        "weather": [
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:00:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.464466",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:15:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.240801",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:30:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.033233",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          }
+        ],
+        "clock": {
+          "site": "planning_site",
+          "series": "day",
+          "start": "2026-01-01T00:00:00+08:00",
+          "duration_s": 2700,
+          "evidence": "synthetic_scenario"
+        }
+      },
+      "result": {
+        "mode": "A",
+        "status": "incomplete",
+        "reason": "missing IT reading or energy at t=900s",
+        "formal": false,
+        "complete": false,
+        "data_complete": false,
+        "first_stop_s": 900.0,
+        "valid_s": 900.0,
+        "period_s": 2700.0,
+        "known_cool_kWh": 25.89191316576615,
+        "known_pair_kWh": 158.0813204281874,
+        "E_cool_kWh": null,
+        "E_pair_kWh": null,
+        "mean_cool_kW": null,
+        "peak_step_cool_kW": null,
+        "peak_step_s": null,
+        "observed_min_C": 24,
+        "observed_max_C": 24,
+        "first_out_of_band_s": null,
+        "first_capacity_limit_s": null,
+        "first_ramp_limit_s": null,
+        "first_cap_active_s": null,
+        "first_cap_miss_s": null,
+        "first_jump_s": null,
+        "first_domain_exit_s": null,
+        "max_heat_deficit_kW": 0,
+        "heat_deficit_kWhth": 0.0
+      },
+      "passed": true
+    },
+    {
+      "name": "NaN",
+      "expected": "invalid",
+      "inputs": {
+        "it": [
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "0",
+            "start": "2026-01-01T00:00:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "1",
+            "start": "2026-01-01T00:15:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "NaN",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "2",
+            "start": "2026-01-01T00:30:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          }
+        ],
+        "weather": [
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:00:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.464466",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:15:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.240801",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:30:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.033233",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          }
+        ],
+        "clock": {
+          "site": "planning_site",
+          "series": "day",
+          "start": "2026-01-01T00:00:00+08:00",
+          "duration_s": 2700,
+          "evidence": "synthetic_scenario"
+        }
+      },
+      "result": {
+        "mode": "A",
+        "status": "invalid",
+        "reason": "it_kW: not finite or not representable at t=900s",
+        "formal": false,
+        "complete": false,
+        "data_complete": false,
+        "first_stop_s": 900.0,
+        "valid_s": 900.0,
+        "period_s": 2700.0,
+        "known_cool_kWh": 25.89191316576615,
+        "known_pair_kWh": 158.0813204281874,
+        "E_cool_kWh": null,
+        "E_pair_kWh": null,
+        "mean_cool_kW": null,
+        "peak_step_cool_kW": null,
+        "peak_step_s": null,
+        "observed_min_C": 24,
+        "observed_max_C": 24,
+        "first_out_of_band_s": null,
+        "first_capacity_limit_s": null,
+        "first_ramp_limit_s": null,
+        "first_cap_active_s": null,
+        "first_cap_miss_s": null,
+        "first_jump_s": null,
+        "first_domain_exit_s": null,
+        "max_heat_deficit_kW": 0,
+        "heat_deficit_kWhth": 0.0
+      },
+      "passed": true
+    },
+    {
+      "name": "prior_cooling",
+      "expected": "invalid",
+      "inputs": {
+        "it": [
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "0",
+            "start": "2026-01-01T00:00:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "1",
+            "start": "2026-01-01T00:15:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false",
+            "cooling_kW": "0"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "2",
+            "start": "2026-01-01T00:30:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          }
+        ],
+        "weather": [
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:00:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.464466",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:15:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.240801",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:30:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.033233",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          }
+        ],
+        "clock": {
+          "site": "planning_site",
+          "series": "day",
+          "start": "2026-01-01T00:00:00+08:00",
+          "duration_s": 2700,
+          "evidence": "synthetic_scenario"
+        }
+      },
+      "result": {
+        "mode": "A",
+        "status": "invalid",
+        "reason": "prior downstream value or conflicting units: cooling_kW at t=900s",
+        "formal": false,
+        "complete": false,
+        "data_complete": false,
+        "first_stop_s": 900.0,
+        "valid_s": 900.0,
+        "period_s": 2700.0,
+        "known_cool_kWh": 25.89191316576615,
+        "known_pair_kWh": 158.0813204281874,
+        "E_cool_kWh": null,
+        "E_pair_kWh": null,
+        "mean_cool_kW": null,
+        "peak_step_cool_kW": null,
+        "peak_step_s": null,
+        "observed_min_C": 24,
+        "observed_max_C": 24,
+        "first_out_of_band_s": null,
+        "first_capacity_limit_s": null,
+        "first_ramp_limit_s": null,
+        "first_cap_active_s": null,
+        "first_cap_miss_s": null,
+        "first_jump_s": null,
+        "first_domain_exit_s": null,
+        "max_heat_deficit_kW": 0,
+        "heat_deficit_kWhth": 0.0
+      },
+      "passed": true
+    },
+    {
+      "name": "outdoor_domain",
+      "expected": "invalid",
+      "inputs": {
+        "it": [
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "0",
+            "start": "2026-01-01T00:00:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "1",
+            "start": "2026-01-01T00:15:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "slot": "2",
+            "start": "2026-01-01T00:30:00+08:00",
+            "duration_s": "900",
+            "spatial_level": "site",
+            "boundary": "AC_input",
+            "server_kW": "517.3229890496852",
+            "shared_kW": "11.43464",
+            "it_kW": "528.7576290496852",
+            "it_kWh": "132.1894072624213",
+            "shared_status": "scenario",
+            "combined_it_status": "scenario",
+            "external_formal": "false"
+          }
+        ],
+        "weather": [
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:00:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.464466",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:15:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "50",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          },
+          {
+            "site": "planning_site",
+            "series": "day",
+            "start": "2026-01-01T00:30:00+08:00",
+            "duration_s": "900",
+            "T_out_C": "27.033233",
+            "solar_W_m2": "0.000000",
+            "evidence": "synthetic_scenario"
+          }
+        ],
+        "clock": {
+          "site": "planning_site",
+          "series": "day",
+          "start": "2026-01-01T00:00:00+08:00",
+          "duration_s": 2700,
+          "evidence": "synthetic_scenario"
+        }
+      },
+      "result": {
+        "mode": "A",
+        "status": "invalid",
+        "reason": "outdoor temperature outside COP domain at 900s",
+        "formal": false,
+        "complete": false,
+        "data_complete": true,
+        "first_stop_s": 900.0,
+        "valid_s": 900.0,
+        "period_s": 2700.0,
+        "known_cool_kWh": 25.89191316576615,
+        "known_pair_kWh": 158.0813204281874,
+        "E_cool_kWh": null,
+        "E_pair_kWh": null,
+        "mean_cool_kW": null,
+        "peak_step_cool_kW": null,
+        "peak_step_s": null,
+        "observed_min_C": 24,
+        "observed_max_C": 24,
+        "first_out_of_band_s": null,
+        "first_capacity_limit_s": null,
+        "first_ramp_limit_s": null,
+        "first_cap_active_s": null,
+        "first_cap_miss_s": null,
+        "first_jump_s": null,
+        "first_domain_exit_s": null,
+        "max_heat_deficit_kW": 0,
+        "heat_deficit_kWhth": 0.0
+      },
+      "passed": true
+    },
+    {
+      "name": "zero_lift",
+      "expected": "rejected",
+      "inputs": {
+        "Tin_C": 28,
+        "Tout_C": 18,
+        "Tin_r_C": 24,
+        "Tout_r_C": 35,
+        "dTe_K": 5,
+        "dTc_K": 5,
+        "Qr_kW": 100,
+        "Pr_kW": 25
+      },
+      "result": {
+        "status": "rejected",
+        "reason": "nonpositive temperature lift",
+        "valid_s": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "insufficient",
+      "expected": "capacity_limited",
+      "inputs": {
+        "steps": [
+          {
+            "start_s": 0,
+            "duration_s": 30,
+            "available_kW": 400,
+            "it_kW": 500,
+            "T_out_C": 35,
+            "solar_W_m2": 0,
+            "evidence": "synthetic_scenario"
+          },
+          {
+            "start_s": 30,
+            "duration_s": 270,
+            "available_kW": 800,
+            "it_kW": 500,
+            "T_out_C": 35,
+            "solar_W_m2": 0,
+            "evidence": "synthetic_scenario"
+          }
+        ]
+      },
+      "result": {
+        "mode": "A",
+        "status": "ok",
+        "reason": "",
+        "formal": false,
+        "complete": true,
+        "data_complete": true,
+        "first_stop_s": null,
+        "valid_s": 300.0,
+        "period_s": 300.0,
+        "known_cool_kWh": 10.69516086042755,
+        "known_pair_kWh": 52.36182752709422,
+        "E_cool_kWh": 10.69516086042755,
+        "E_pair_kWh": 52.36182752709422,
+        "mean_cool_kW": 128.3419303251306,
+        "peak_step_cool_kW": 133.57082540244448,
+        "peak_step_s": 30.0,
+        "observed_min_C": 24,
+        "observed_max_C": 24.11639553883102,
+        "first_out_of_band_s": null,
+        "first_capacity_limit_s": 0.0,
+        "first_ramp_limit_s": null,
+        "first_cap_active_s": null,
+        "first_cap_miss_s": null,
+        "first_jump_s": null,
+        "first_domain_exit_s": null,
+        "max_heat_deficit_kW": 117.03499999999997,
+        "heat_deficit_kWhth": 0.9748126377097872,
+        "last_C": 24.02542586218229
+      },
+      "passed": true
+    },
+    {
+      "name": "shutdown",
+      "expected": "forced_jump",
+      "inputs": {
+        "steps": [
+          {
+            "start_s": 0,
+            "duration_s": 10,
+            "available_kW": 800,
+            "it_kW": 500,
+            "T_out_C": 35,
+            "solar_W_m2": 0,
+            "evidence": "synthetic_scenario"
+          },
+          {
+            "start_s": 10,
+            "duration_s": 30,
+            "available_kW": 0,
+            "it_kW": 500,
+            "T_out_C": 35,
+            "solar_W_m2": 0,
+            "evidence": "synthetic_scenario"
+          },
+          {
+            "start_s": 40,
+            "duration_s": 270,
+            "available_kW": 800,
+            "it_kW": 500,
+            "T_out_C": 35,
+            "solar_W_m2": 0,
+            "evidence": "synthetic_scenario"
+          }
+        ]
+      },
+      "result": {
+        "mode": "A",
+        "status": "ok",
+        "reason": "",
+        "formal": false,
+        "complete": true,
+        "data_complete": true,
+        "first_stop_s": null,
+        "valid_s": 310.0,
+        "period_s": 310.0,
+        "known_cool_kWh": 10.68797757631158,
+        "known_pair_kWh": 53.74353313186714,
+        "E_cool_kWh": 10.68797757631158,
+        "E_pair_kWh": 53.74353313186714,
+        "mean_cool_kW": 124.11844927329577,
+        "peak_step_cool_kW": 151.36765007709872,
+        "peak_step_s": 60.0,
+        "observed_min_C": 24,
+        "observed_max_C": 24.62185352433211,
+        "first_out_of_band_s": null,
+        "first_capacity_limit_s": 10.0,
+        "first_ramp_limit_s": 40.0,
+        "first_cap_active_s": null,
+        "first_cap_miss_s": null,
+        "first_jump_s": 10.0,
+        "first_domain_exit_s": null,
+        "max_heat_deficit_kW": 517.035,
+        "heat_deficit_kWhth": 5.208023266281418,
+        "last_C": 24.148648727333498
+      },
+      "passed": true
+    },
+    {
+      "name": "band_and_recovery",
+      "expected": "band_recovered",
+      "inputs": {
+        "steps": [
+          {
+            "start_s": 0,
+            "duration_s": 180,
+            "available_kW": 100,
+            "it_kW": 500,
+            "T_out_C": 35,
+            "solar_W_m2": 0,
+            "evidence": "synthetic_scenario"
+          },
+          {
+            "start_s": 180,
+            "duration_s": 2100,
+            "available_kW": 800,
+            "it_kW": 500,
+            "T_out_C": 35,
+            "solar_W_m2": 0,
+            "evidence": "synthetic_scenario"
+          }
+        ]
+      },
+      "result": {
+        "mode": "A",
+        "status": "ok",
+        "reason": "",
+        "formal": false,
+        "complete": true,
+        "data_complete": true,
+        "first_stop_s": null,
+        "valid_s": 2280.0,
+        "period_s": 2280.0,
+        "known_cool_kWh": 80.88408850837625,
+        "known_pair_kWh": 397.55075517504287,
+        "E_cool_kWh": 80.88408850837625,
+        "E_pair_kWh": 397.55075517504287,
+        "mean_cool_kW": 127.71171869743617,
+        "peak_step_cool_kW": 188.55761270432663,
+        "peak_step_s": 285.0,
+        "observed_min_C": 24,
+        "observed_max_C": 26.543927197177688,
+        "first_out_of_band_s": 145.0,
+        "first_capacity_limit_s": 0.0,
+        "first_ramp_limit_s": 180.0,
+        "first_cap_active_s": null,
+        "first_cap_miss_s": null,
+        "first_jump_s": null,
+        "first_domain_exit_s": null,
+        "max_heat_deficit_kW": 417.03499999999997,
+        "heat_deficit_kWhth": 21.305390276363163,
+        "last_C": 24.000022360691577
+      },
+      "passed": true
+    },
+    {
+      "name": "outside_COP_domain",
+      "expected": "invalid",
+      "inputs": {
+        "steps": [
+          {
+            "start_s": 0,
+            "duration_s": 600,
+            "available_kW": 0,
+            "it_kW": 500,
+            "T_out_C": 35,
+            "solar_W_m2": 0,
+            "evidence": "synthetic_scenario"
+          },
+          {
+            "start_s": 600,
+            "duration_s": 1200,
+            "available_kW": 800,
+            "it_kW": 500,
+            "T_out_C": 35,
+            "solar_W_m2": 0,
+            "evidence": "synthetic_scenario"
+          }
+        ]
+      },
+      "result": {
+        "mode": "A",
+        "status": "invalid",
+        "reason": "end outside COP domain at 355s",
+        "formal": false,
+        "complete": false,
+        "data_complete": true,
+        "first_stop_s": 355.0,
+        "valid_s": 355.0,
+        "period_s": 1800.0,
+        "known_cool_kWh": 0.0,
+        "known_pair_kWh": 49.30555555555556,
+        "E_cool_kWh": null,
+        "E_pair_kWh": null,
+        "mean_cool_kW": null,
+        "peak_step_cool_kW": null,
+        "peak_step_s": null,
+        "observed_min_C": 24,
+        "observed_max_C": 30.046124474238102,
+        "first_out_of_band_s": 120.0,
+        "first_capacity_limit_s": 0.0,
+        "first_ramp_limit_s": null,
+        "first_cap_active_s": null,
+        "first_cap_miss_s": null,
+        "first_jump_s": null,
+        "first_domain_exit_s": 355.0,
+        "max_heat_deficit_kW": 517.035,
+        "heat_deficit_kWhth": 50.636292471744035,
+        "last_C": 30.046124474238102
+      },
+      "passed": true
+    },
+    {
+      "name": "ramp_vs_cap",
+      "expected": "ramp_cap_conflict",
+      "inputs": {
+        "steps": [
+          {
+            "start_s": 0,
+            "duration_s": 1200,
+            "it_kW": 500,
+            "T_out_C": 35,
+            "solar_W_m2": 0,
+            "evidence": "synthetic_scenario"
+          }
+        ],
+        "policy": {
+          "mode": "B",
+          "pre_start_s": 60,
+          "event_start_s": 60,
+          "event_end_s": 120,
+          "pre_target_C": null,
+          "event_target_C": null,
+          "reduce_fraction": 0.5,
+          "cap_kW": null,
+          "direction": "down"
+        }
+      },
+      "result": {
+        "strategy": "B",
+        "mass_mode": "C1",
+        "direction": "down",
+        "request": 0.5,
+        "duration_min": 1.0,
+        "delivered_min_kW": null,
+        "delivered_mean_kW": null,
+        "duration_bound_s": 0.0,
+        "bound_type": "constraint",
+        "first_limit": "ramp_cap_conflict",
+        "peak_T_C": 24.024875621890548,
+        "min_T_C": 24,
+        "recovered": true,
+        "recovery_s": 0.0,
+        "rebound_kW": 0.924543121263298,
+        "cycle_delta_kWh": -0.0060654471429835155,
+        "feasible": false,
+        "reason": "ramp_cap_conflict",
+        "release_s": 65.0,
+        "failure_s": 60.0,
+        "complete": true,
+        "valid_s": 1200.0,
+        "pre_delta_kWh": 0.0,
+        "actual_event_delta_kWh": -0.052083333333333336,
+        "recovery_delta_kWh": 0.04601788619034982,
+        "post_drop_kW": 0.10870277362795377,
+        "cap_miss_peak_kW": 27.129374999999996,
+        "observed_after_release_s": 1135.0,
+        "event_step_count": 1,
+        "data_complete": true,
+        "period_s": 1200.0,
+        "baseline_valid": true,
+        "temperature_ok": true,
+        "no_forced_jump": true,
+        "request_met": false,
+        "qualified_min_kW": null,
+        "stop_reason": "",
+        "status": "ramp_cap_conflict"
+      },
+      "passed": true
+    },
+    {
+      "name": "late_truncation",
+      "expected": "unrecovered",
+      "inputs": {
+        "steps": [
+          {
+            "start_s": 0,
+            "duration_s": 170,
+            "it_kW": 500,
+            "T_out_C": 35,
+            "solar_W_m2": 0,
+            "evidence": "synthetic_scenario"
+          }
+        ],
+        "policy": {
+          "mode": "B",
+          "pre_start_s": 60,
+          "event_start_s": 60,
+          "event_end_s": 120,
+          "pre_target_C": null,
+          "event_target_C": null,
+          "reduce_fraction": 0.05,
+          "cap_kW": null,
+          "direction": "down"
+        }
+      },
+      "result": {
+        "strategy": "B",
+        "mass_mode": "C1",
+        "direction": "down",
+        "request": 0.05,
+        "duration_min": 1.0,
+        "delivered_min_kW": 6.4629375000000095,
+        "delivered_mean_kW": 6.4629375000000095,
+        "duration_bound_s": 60.0,
+        "bound_type": "right_censored",
+        "first_limit": "",
+        "peak_T_C": 24.050618796619066,
+        "min_T_C": 24,
+        "recovered": false,
+        "recovery_s": null,
+        "rebound_kW": 1.8798883043190528,
+        "cycle_delta_kWh": null,
+        "feasible": false,
+        "reason": "unrecovered",
+        "release_s": 120.0,
+        "failure_s": null,
+        "complete": true,
+        "valid_s": 170.0,
+        "pre_delta_kWh": 0.0,
+        "actual_event_delta_kWh": -0.10771562500000016,
+        "recovery_delta_kWh": 0.023081077287613008,
+        "post_drop_kW": 0,
+        "cap_miss_peak_kW": 0,
+        "observed_after_release_s": 50.0,
+        "event_step_count": 12,
+        "data_complete": true,
+        "period_s": 170.0,
+        "baseline_valid": true,
+        "temperature_ok": true,
+        "no_forced_jump": true,
+        "request_met": true,
+        "qualified_min_kW": null,
+        "stop_reason": "",
+        "status": "unrecovered"
+      },
+      "passed": true
+    },
+    {
+      "name": "within_band",
+      "expected": "feasible",
+      "inputs": {
+        "steps": [
+          {
+            "start_s": 0,
+            "duration_s": 1500,
+            "it_kW": 500,
+            "T_out_C": 35,
+            "solar_W_m2": 0,
+            "evidence": "synthetic_scenario"
+          }
+        ],
+        "policy": {
+          "mode": "B",
+          "pre_start_s": 60,
+          "event_start_s": 60,
+          "event_end_s": 120,
+          "pre_target_C": null,
+          "event_target_C": null,
+          "reduce_fraction": 0.05,
+          "cap_kW": null,
+          "direction": "down"
+        }
+      },
+      "result": {
+        "strategy": "B",
+        "mass_mode": "C1",
+        "direction": "down",
+        "request": 0.05,
+        "duration_min": 1.0,
+        "delivered_min_kW": 6.4629375000000095,
+        "delivered_mean_kW": 6.4629375000000095,
+        "duration_bound_s": 60.0,
+        "bound_type": "right_censored",
+        "first_limit": "",
+        "peak_T_C": 24.050618796619066,
+        "min_T_C": 24,
+        "recovered": true,
+        "recovery_s": 115.0,
+        "rebound_kW": 1.8798883043190528,
+        "cycle_delta_kWh": -0.013672973758755683,
+        "feasible": true,
+        "reason": "",
+        "release_s": 120.0,
+        "failure_s": null,
+        "complete": true,
+        "valid_s": 1500.0,
+        "pre_delta_kWh": 0.0,
+        "actual_event_delta_kWh": -0.10771562500000016,
+        "recovery_delta_kWh": 0.09404265124124449,
+        "post_drop_kW": 0,
+        "cap_miss_peak_kW": 0,
+        "observed_after_release_s": 1380.0,
+        "event_step_count": 12,
+        "data_complete": true,
+        "period_s": 1500.0,
+        "baseline_valid": true,
+        "temperature_ok": true,
+        "no_forced_jump": true,
+        "request_met": true,
+        "qualified_min_kW": 6.4629375000000095,
+        "stop_reason": "",
+        "status": "feasible"
+      },
+      "passed": true
+    }
+  ]
+}

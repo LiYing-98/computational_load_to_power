@@ -1,0 +1,9 @@
+python -B -X utf8 supplement.py --out .runtime/dev_replay01 fixed --mode C --dt 1.25
+Traceback (most recent call last):
+  File "<REV>\supplement.py", line 277, in <module>
+    response_study(fresh(args.out),sequence,config,plan,params,only=(args.dt,args.mode))
+  File "<REV>\supplement.py", line 82, in response_study
+    front.append(dict(**key,**p.trace()))
+                 ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: dict() got multiple values for keyword argument 'dt_s'
+exit=1 elapsed_s=5.2686449

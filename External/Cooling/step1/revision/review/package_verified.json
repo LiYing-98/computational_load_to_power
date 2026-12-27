@@ -1,0 +1,63 @@
+{
+  "passed": true,
+  "formal": false,
+  "path": "External_Cooling_step1_v1.0.1_独立科研复审包.zip",
+  "bytes": 109635579,
+  "sha256": "458b442579c18ddcc0ec600aa84a30a216cbf44ede5c9c105357402558198213",
+  "member_count": 381,
+  "include_manifest": true,
+  "manifest_sha256": "8ccb4dc9387ab85fd3c3dab21af5a30603b61e733e1598b93737da23b81fd4e4",
+  "member_digest_matches": 381,
+  "zip_crc_valid": true,
+  "commands": [
+    {
+      "command": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "verify.py"
+      ],
+      "exit": 0,
+      "log": "Delivery manifest: 380 files verified\nBatch 01 100 files, automated and independent receipts consistent\nBatch 02 100 files, automated and independent receipts consistent\nConsistency checks passed. Research review pending. No field validation.\n"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "exit": 0,
+      "log": "...................................................\n----------------------------------------------------------------------\nRan 51 tests in 4.557s\n\nOK\n"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "review/check_report.py",
+        "--out",
+        "rechecked.json"
+      ],
+      "exit": 0,
+      "log": "{'passed': True, 'by_chapter': {1: 10, 4: 6, 5: 4, 6: 16, 10: 32, 11: 42, 13: 55}, 'numeric_cells': 165, 'power_verdicts': 10, 'counterfactual_statuses': 2, 'method': 'rounding to displayed precision, times to the second'}\n"
+    }
+  ],
+  "local_links_checked": 127,
+  "privacy_path_findings": 0,
+  "review_pending": true,
+  "excluded": [
+    "outer archive",
+    "archive readback receipt",
+    ".runtime",
+    "cache",
+    "external evaluation kit"
+  ]
+}

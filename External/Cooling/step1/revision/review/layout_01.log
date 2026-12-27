@@ -1,0 +1,20 @@
+python -B -X utf8 make_pdf.py --out .runtime/proof_01.pdf
+01   text 11.18 pt   bottom 630.3 pt   研究结论与使用边界
+Traceback (most recent call last):
+  File "<REV>\make_pdf.py", line 307, in <module>
+    build(a.out,a.font_dir)
+  File "<REV>\make_pdf.py", line 294, in build
+    page(c,int(n),title,section.strip(),scenes)
+  File "<REV>\make_pdf.py", line 222, in page
+    bottom=layout(None,section,scenes,s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<REV>\make_pdf.py", line 188, in layout
+    t=table_draw(c,t,b,s)+spread
+      ^^^^^^^^^^^^^^^^^^^
+  File "<REV>\make_pdf.py", line 154, in table_draw
+    wraps=[split(z,font,size,w-2*pad+.03) for z,w in zip(row,widths)]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<REV>\make_pdf.py", line 109, in split
+    raise ValueError("line wider than measure: "+str(lines))
+ValueError: line wider than measure: ['[v1.0.0 公开提交](https://', 'github.com/LiYing-98/computational_load_to_power/tree/e31b9323876eff1595077601350995dcbd33c86b/External/Cooling/step', '1)，摘要清单含 196 项']
+exit=1 elapsed_s=0.8486266
