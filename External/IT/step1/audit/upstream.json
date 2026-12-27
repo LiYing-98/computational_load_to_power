@@ -1,0 +1,81 @@
+{
+  "status": "PASS",
+  "cluster_snapshot": "45aa89f4d9b39fa46b67d375d905f86f101cb536",
+  "kit_windows": 96,
+  "cluster_max_abs_error_kW": {
+    "day": 0.0,
+    "ref": 0.0
+  },
+  "site_rows_all_series": 204,
+  "rack_group_rows_excluded": 972,
+  "external_reference_byte_identical_rows": 384,
+  "program": {
+    "exports/day.csv": {
+      "rows": 96,
+      "mode": "grid_snapshot",
+      "source_version": "45aa89f4d9b39fa46b67d375d905f86f101cb536",
+      "max_abs_error_vs_kit": {
+        "server_kW": 1.1368683772161603e-13,
+        "ref_kW": 1.1368683772161603e-13
+      },
+      "server_kWh": 12876.708558856568
+    },
+    "v0_2/exports/day.csv": {
+      "rows": 96,
+      "mode": "grid_snapshot",
+      "source_version": "45aa89f4d9b39fa46b67d375d905f86f101cb536",
+      "max_abs_error_vs_kit": {
+        "server_kW": 1.1368683772161603e-13,
+        "ref_kW": 1.1368683772161603e-13
+      },
+      "server_kWh": 12876.708558856568
+    },
+    "v0_2/exports/model.csv": {
+      "rows": 96,
+      "mode": "artifact",
+      "source_version": "v0.2-083f089665f960a4",
+      "max_abs_error_vs_kit": {
+        "server_kW": 1.1368683772161603e-13,
+        "ref_kW": 1.1368683772161603e-13
+      },
+      "server_kWh": 12876.708558856568
+    }
+  },
+  "files": {
+    "cluster/step1/results/series.csv": {
+      "sha256": "c352c9c63be6fc86ea89ba91200a84969d5de0c4b4404068b75e36b4d79b898f",
+      "git_blob": "0f930a38be202cfd4dc7ba401469f57f42677f42"
+    },
+    "cluster/step1/results/facility_input.csv": {
+      "sha256": "aef1b33225c2877a1def636748ad3eceb6d5a1eecbb1e57faa1cc777d920ef7c",
+      "git_blob": "a441b2ac23ac922f3c44faab2158ec264a8354a0"
+    },
+    "cluster/step1/results/external.csv": {
+      "sha256": "f664544a817584af72fa6e8feb655c19958f46305e44c564db9bb1174647f756",
+      "git_blob": "e1c7937edd9157155ccbb9bd5b11f625e8392245"
+    },
+    "kit/data/server_day.csv": {
+      "sha256": "f212035e61554f3ed28b1ee85c14aba1ad43aeaae0df379d21d4a55c3ca7f91d",
+      "git_blob": "133089def102b35b50623a14e6bf19d813dd97c3"
+    },
+    "prediction_code/step1/exports/day.csv": {
+      "sha256": "228a315ff542724f68ec36b3e33818e911b1bdcee729d89412b1ffb4c5289f54",
+      "git_blob": "09ca7416d0c6b4d76d982d251955d94c75a27dd3"
+    },
+    "prediction_code/step1/v0_2/exports/day.csv": {
+      "sha256": "228a315ff542724f68ec36b3e33818e911b1bdcee729d89412b1ffb4c5289f54",
+      "git_blob": "09ca7416d0c6b4d76d982d251955d94c75a27dd3"
+    },
+    "prediction_code/step1/v0_2/exports/model.csv": {
+      "sha256": "8869990b80cea504b92bc5fd73d0d003599c73d6a53406bdecc8f98be46ccbd8",
+      "git_blob": "80066de67f087a366933a4e7cff1f347713e6d16"
+    }
+  },
+  "mapping": [
+    "cluster 使用 site 层的 scope_id 作为 site，仅用 day 的 server_kW，ref 只对账。",
+    "两版程序的 day.csv 均为历史点表。V0.2 的 model.csv 使用内嵌模型。",
+    "上述程序导出为站点服务器交流输入，按本例补 planning_site、day、site 三项身份。",
+    "历史 external.csv 中 shared_W 为 W，仅供对照。不得作为服务器曲线输入。",
+    "机内风扇、电源损耗、内存和网卡已包含。只验证文件和口径，未重跑上游。"
+  ]
+}
