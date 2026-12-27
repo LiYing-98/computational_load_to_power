@@ -1,0 +1,11 @@
+﻿hypothesis,target,matched_conditions,contrast,independent_groups,estimate,unit,spread,confound,counterexample,verdict,evidence
+平台差异,B均值,同任务8卡,CMA-CML大模型,1篇2机5任务,1010.4,W,923至1083,CPU和散热并变,X-CLIP反向,不同平台不共用常值,results/means/paired.csv
+业务内离散,B均值,同机同类留一,视觉语言同机MAE,1篇2机3任务,531.8333,W,最差969.5,任务与并行和输入并变,大模型66.95,不认为同平台一定接近,results/means/check.csv
+基础占比,报告剩余均值,Vinnana同机空闲和Xception,空闲除运行,1机3档,78.09至88.18,%,空闲217.471 W,封装和状态不齐,混部改变,仅量级,results/means/vin.csv
+活跃卡,报告剩余均值,4实装单机,4卡减1卡,1机,31.860,W,三档246.615至278.475,批量并行时长与卡位,漏闲卡变为-8.253,方向敏感不拟合,results/published.csv
+混部,报告剩余均值,同活跃卡数,混部减单独,1机,3.506/6.739/19.989,W,非恒定,8/16/32进程同步变,非统一增量,不按任务加基线,results/means/vin.csv
+配置差,B*,两张V100可见,TMP_DISK两档中位数,35和10个代号,334.50/364.90,W,时标未核,代号任务及其它配置,无换盘干预,不能给存储系数,results/diagnostic/exclusions.csv
+持续变化,B*,两个时钟同窗,多窗运行极差P95,5307段非独立,55.64/11.69,W,六小时两假设,传感器时间语义,时标改变波动,不提周期,results/diagnostic/clock_dynamics.csv
+真实动态,R及代理,缺NGC,全机运行与就绪,0,,W,,无同窗封装,只有G与代理,稳定性未知,audit/coverage.csv
+共享迁移,B和R,训推缺同平台同域配对,共享常值/共享基础分业务/完全分业务,0,,W,,占用和端口不齐,无独立验证,仅继承核算结构,audit/coverage.csv
+节点规模,R和B,无同域不同装箱实测,单作业并行与独立池,0,,W,,通信及共享未分开,同卡数可不同机数,按部署给情景,plans/summary.csv

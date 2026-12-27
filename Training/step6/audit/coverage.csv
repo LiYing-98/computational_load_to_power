@@ -1,0 +1,137 @@
+﻿family,source_id,stage,target,boundary,state,runs,distinct_hosts,full_windows,effective_node_h,removed,reason,evidence,host_codes,parent_jobs,records,record_unit,window_basis
+Kestrel,S01,00_identity,screen,无，设施曲线为模拟,observed,,,,,,46 作业、299 机次、62 代号，OEDI8651及镜像同源,audit/sources/files.csv#S01,,,9,material,
+Koszczal,VIN,00_identity,screen,WT310E，支路待查,observed,,,,,,一机7工况，附加进程随档变化,audit/sources/files.csv#VIN,,,2,material,
+LatifHGX,S02,00_identity,screen,IPMI 全路未证,observed,,,,,,两机16均值，白皮书、录用稿不加样本,audit/sources/files.csv#S02,,,3,material,
+MLPerfSMC,S04,00_identity,screen,AC、DC 标注分支,observed,,,,,,AC/DC 共享计时，复用 S03 SMC，另见 audit/mlperf_tree.csv 和 audit/mlperf_logs.csv,audit/sources/files.csv#S04,,,7,material,
+CMU_compilation,S03,00_identity,screen,power，tot_power 可能含互连,observed,,,,,,SMC回连S04，BNL回连S13，Dell辅助序列单列,audit/sources/files.csv#S03,,,9,material,
+AcmeTrace,S07,00_identity,screen,Seren IPMI，PSU_IN_SUM,observed,,,,,,作业表有 node_num、gpu_num 无物理键,audit/sources/files.csv#S07,,,8,material,
+ORFEO,ORFEO,00_identity,screen,IPMI 支路待核,observed,,,,,,Slurm 只作分配线索，lm_api_usage 不能证明训练,audit/sources/files.csv#ORFEO,,,15,material,
+Elsayed,X09,00_identity,screen,无，System Agent 不是整机,observed,,,,,,95 文件，72 去重，硬件未追认,audit/sources/files.csv#X09,,,4,material,
+BNL,S13,00_identity,screen,PDU/DCIM，六出口加总未核,observed,,,,,,仅 S03 BNL 的3组，不与 S02 推定独立,audit/sources/files.csv#S13,,,2,material,
+Eagle,BT1,00_identity,screen,hpcmon，实核 iLO,observed,,,,,,与 EJOB 和 EGL 按父作业主机时间对齐,audit/sources/files.csv#BT1,,,12,material,
+RRZE,S06,00_identity,screen,未见训练 N 原流,observed,,,,,,源码与Zenodo同族，240个训练目录文件,audit/sources/files.csv#S06,,,6,material,
+Huber,HB,00_identity,screen,未见对应独立服务器输入,observed,,,,,,作者代码、论文同源,audit/sources/files.csv#HB,,,6,material,
+configuration,HW,00_identity,screen,配置或 SERT 空闲,observed,,,,,,Kestrel 平台说明与 S01 不重计,audit/sources/files.csv#HW,,,5,material,
+Kestrel,KJOB,00_identity,screen,ConsumedEnergyRaw 派生 Wh,observed,,,,,,覆盖 S01 日历，未另作独立样本,audit/sources/files.csv#KJOB,,,3,material,
+Eagle,EJOB,00_identity,screen,iLO 作业 Wh，N 时序用 BT1,observed,,,,,,与 BT1 同作业，EGL 重读,audit/sources/files.csv#EJOB,,,9,material,
+Eagle,EGL,00_identity,screen,iLO 瞬时，进线覆盖未知,observed,,,,,,六机301及全机288与BT1/EJOB重复遥测,audit/sources/files.csv#EGL,,,14,material,
+IBM_ado,IFB,00_identity,screen,缺,observed,,,,,,HF数据卡和CSV同源,audit/sources/files.csv#IFB,,,3,material,
+Sidiropoulos,ZSR,00_identity,screen,未证,observed,,,,,,重建模型训练不是测量业务,audit/sources/files.csv#ZSR,,,1,material,
+Shi,ZBP,00_identity,screen,未列,observed,,,,,,旧 Z1 的同系列，不加样本,audit/sources/files.csv#ZBP,,,1,material,
+StellarLuminosity,DIST,00_identity,screen,无独立 N 方法,observed,,,,,,阶段能耗工具非数据集,audit/sources/files.csv#DIST,,,2,material,
+SAFES,ZME,00_identity,screen,缺,observed,,,,,,单个CSV,audit/sources/files.csv#ZME,,,2,material,
+BuildingRL,ZBST,00_identity,screen,建筑用电非服务器 N,observed,,,,,,派生统计同源,audit/sources/files.csv#ZBST,,,2,material,
+Grace,GH,00_identity,screen,模组非整机,observed,,,,,,继承 Step5 GH,audit/sources/files.csv#GH,,,1,material,
+SURF,LISA,00_identity,screen,未核,observed,,,,,,两版同族，timestamp_seconds 勘误,audit/sources/files.csv#LISA,,,4,material,
+Kestrel,S01,10_G4_proxy,screen,无，设施曲线为模拟,observed,46,,1013,284.8533153372222,,四卡与代理。同窗有效小时计整段，不是 NG,Training/step5/results/windows.csv,62,,299,node-job,G4+C_proxy
+Koszczal,VIN,10_means,screen,WT310E，支路待查,observed,,,,,,不扩成重复试验,results/published.csv,1,,7,published conditions,
+LatifHGX,S02,10_means,screen,IPMI 全路未证,observed,,,,,,五组微调及三组 VLM 双机,results/published.csv,2,,16,published conditions,
+MLPerfSMC,S04,10_files,screen,ac,observed,148,,,,,已去五个重复尝试,Training/step1/node/smc_nodes.csv,,,1427,node curves,
+MLPerfSMC,S04,11_unique,screen,ac,observed,148,,,140.976,536,去同尝试重复轨迹,Training/step1/node/smc_nodes.csv,,,891,node curves,
+MLPerfSMC,S04,12_span95,screen,ac,observed,121,,,131.6298936111111,123,按整个计时段95%门，不是刻钟,Training/step1/node/smc_nodes.csv,,,768,node curves,
+MLPerfSMC,S04,10_files,screen,dc,observed,148,,,,,已去五个重复尝试,Training/step1/node/smc_nodes.csv,,,1427,node curves,
+MLPerfSMC,S04,11_unique,screen,dc,observed,148,,,140.95500416666667,536,去同尝试重复轨迹,Training/step1/node/smc_nodes.csv,,,891,node curves,
+MLPerfSMC,S04,12_span95,screen,dc,observed,121,,,131.50167222222223,127,按整个计时段95%门，不是刻钟,Training/step1/node/smc_nodes.csv,,,764,node curves,
+CMU_compilation,S03,10_compiled,screen,BNL,observed,3,,,,,按原始团队归并；非独立于 S04、S13,Training/step1/node/kilt.csv,,,611,rows,
+CMU_compilation,S03,10_compiled,screen,Dell,observed,1,,,,,按原始团队归并；非独立于 S04、S13,Training/step1/node/kilt.csv,,,2880,rows,
+CMU_compilation,S03,10_compiled,screen,SMC,observed,8,,,,,按原始团队归并；非独立于 S04、S13,Training/step1/node/kilt.csv,,,117371,rows,
+BNL,S13,10_report,screen,PDU/DCIM，六出口加总未核,observed,3,,,,,同源 S03 BNL，未另叠加,Training/step1/node/kilt.csv,1,,611,processed rows,
+AcmeTrace,S07,10_raw,screen,seren,observed,818327,,,,,全任务，按集群,audit/sources/acme.csv,,,818327,scheduler rows,
+AcmeTrace,S07,11_candidate,screen,seren,observed,40274,,,,778053,Pretrain、SFT 完成且时距为正，未匹配机卡,audit/sources/acme.csv,,,,scheduler rows,
+AcmeTrace,S07,10_raw,screen,kalos,observed,62413,,,,,全任务，按集群,audit/sources/acme.csv,,,62413,scheduler rows,
+AcmeTrace,S07,11_candidate,screen,kalos,observed,189,,,,62224,Pretrain、SFT 完成且时距为正，未匹配机卡,audit/sources/acme.csv,,,,scheduler rows,
+ORFEO,ORFEO,10_historical,screen,NG,observed,,,658,164.39408583333335,14,历史测点交集。未辨训练，不使用作预测,Node/step5/revision/orfeo/mask/stress_windows.csv.gz,7,,672,historical windows,historical sensor only
+ORFEO,ORFEO,10_historical,screen,NGC,observed,,,55,13.742261567777778,1,历史测点交集。未辨训练，不使用作预测,Node/step5/revision/orfeo/mask/stress_windows.csv.gz,7,,56,historical windows,historical sensor only
+ORFEO,ORFEO,11_schedule,screen,IPMI 支路待核,observed,341,,,,,实际有效起止并触及3月2日七个候选代号，缺程序身份,audit/sources/field_checks.json,4,,98744,all Slurm rows,
+Elsayed,X09,10_csv,screen,无，System Agent 不是整机,observed,,,,,,文件不等于独立作业,audit/sources/x09.csv,,,95,CSV,
+Elsayed,X09,11_unique,screen,无，System Agent 不是整机,observed,,,,,23,按运行内容去重复,audit/sources/x09.csv,,,72,CSV,
+Elsayed,X09,12_fields,screen,excluded,observed,,,,,,硬件与有效字段分流,Training/step5/audit/external/x09.csv,,,4,CSV,
+Elsayed,X09,12_fields,screen,missing_cpu,observed,,,,,,硬件与有效字段分流,Training/step5/audit/external/x09.csv,,,32,CSV,
+Elsayed,X09,12_fields,screen,separate_only,observed,,,36,9.50622416666667,,硬件与有效字段分流,Training/step5/audit/external/x09.csv,,,36,CSV,CPU+GPU only
+Eagle,BT1,10_run,screen,hpcmon，实核 iLO,observed,64988,,,,,原始运行元数据，不含能耗筛查,audit/sources/jobs.csv + .runtime/sources/bt_join.csv,1737,3235,230743425,sum_run_seconds_not_valid_seconds,
+Eagle,BT1,11_gpu,screen,hpcmon，实核 iLO,observed,15869,,,,49119,is_gpu=1且可见两卡,audit/sources/jobs.csv + .runtime/sources/bt_join.csv,46,315,42195080,sum_run_seconds_not_valid_seconds,
+Eagle,BT1,12_parent,screen,hpcmon，实核 iLO,observed,15868,,,,1,候选映射，尚未认定绝对时钟,audit/sources/jobs.csv + .runtime/sources/bt_join.csv,45,314,42194055,sum_run_seconds_not_valid_seconds,
+Eagle,BT1,13_contained,screen,hpcmon，实核 iLO,observed,15839,,,,29,子段完整落在有时区的父作业内,audit/sources/jobs.csv + .runtime/sources/bt_join.csv,45,312,42053610,sum_run_seconds_not_valid_seconds,
+Eagle,BT1,14_disjoint,screen,hpcmon，实核 iLO,observed,15832,,,,7,排除与其他已知运行重叠者,audit/sources/jobs.csv + .runtime/sources/bt_join.csv,45,312,42004721,sum_run_seconds_not_valid_seconds,
+Eagle,BT1,15_sensitivity,screen,hpcmon，实核 iLO,observed,14503,,,,1329,独立子集，作者输出筛选仅作敏感性,audit/sources/jobs.csv + .runtime/sources/bt_join.csv,45,312,40068758,sum_run_seconds_not_valid_seconds,
+Eagle,EJOB,10_parent,screen,iLO 作业 Wh，N 时序用 BT1,observed,,,,,,Slurm作业，不与子运行相加,audit/sources/jobs.csv,46,315,315,parent,
+Eagle,EJOB,11_paired,screen,iLO 作业 Wh，N 时序用 BT1,observed,,,,,1,同名候选，未经绝对校时,audit/sources/jobs.csv,45,314,314,parent,
+Eagle,EGL,10_ilo,screen,iLO 瞬时，进线覆盖未知,observed,,,,,,三天抽核，按当地时间解释，同源复查,audit/sources/ilo.csv,45,,112932,matching N readings,
+configuration,HW,10_file,screen,配置或 SERT 空闲,observed,,,,,,无训练更新或同机空闲配对,audit/sources/files.csv#HW,,,446,EPA records,
+RRZE,S06,10_file,screen,未见训练 N 原流,observed,,,,,,powercap_training_4x.sh 只属脚本,audit/sources/files.csv#S06,,,240,training directory files,
+IBM_ado,IFB,10_file,screen,缺,observed,,,,,,样本590行均值有值201行，无逐机 N,audit/sources/files.csv#IFB,,,590,prefix rows,
+SURF,LISA,10_file,screen,未核,observed,,,,,,作业表无训练事件，6.9 GB 联表未取,audit/sources/files.csv#LISA,,,1596963,scheduler records,
+BuildingRL,ZBST,10_file,screen,建筑用电非服务器 N,observed,,,,,,进程分摊及累计能耗，无独立 N,audit/sources/files.csv#ZBST,,,1538,rl_jobs rows,
+SAFES,ZME,10_file,screen,缺,observed,,,,,,无逐窗、独立输入,audit/sources/files.csv#ZME,,,4661,rows,
+Kestrel,S01,20_NG,B,无，设施曲线为模拟,rejected,0,0,0,0,,同作业无独立 N,audit/sources.csv#S01,0,0,0,accepted,formal 900s
+Kestrel,S01,30_NGC,R,无，设施曲线为模拟,rejected,0,0,0,0,,无合格 NG，RAPL 0+2 顶层代理,audit/sources.csv#S01,0,0,0,accepted,formal 900s
+Kestrel,S01,31_NGproxy,R_proxy,无，设施曲线为模拟,rejected,0,0,0,0,,无合格 NG，RAPL 0+2 顶层代理,audit/sources.csv#S01,0,0,0,accepted,formal 900s
+Koszczal,VIN,20_NG,B,WT310E，支路待查,rejected,0,0,0,0,,无逐次原流和共同掩码,audit/sources.csv#VIN,0,0,0,accepted,formal 900s
+Koszczal,VIN,30_NGC,R,WT310E，支路待查,rejected,0,0,0,0,,无合格 NG，perf/RAPL，封装范围待核,audit/sources.csv#VIN,0,0,0,accepted,formal 900s
+Koszczal,VIN,31_NGproxy,R_proxy,WT310E，支路待查,rejected,0,0,0,0,,无合格 NG，perf/RAPL，封装范围待核,audit/sources.csv#VIN,0,0,0,accepted,formal 900s
+LatifHGX,S02,20_NG,B,IPMI 全路未证,rejected,0,0,0,0,,CPU 缺失，双机散热与配置混杂,audit/sources.csv#S02,0,0,0,accepted,formal 900s
+LatifHGX,S02,30_NGC,R,IPMI 全路未证,rejected,0,0,0,0,,无合格 NG，无,audit/sources.csv#S02,0,0,0,accepted,formal 900s
+LatifHGX,S02,31_NGproxy,R_proxy,IPMI 全路未证,rejected,0,0,0,0,,无合格 NG，无,audit/sources.csv#S02,0,0,0,accepted,formal 900s
+MLPerfSMC,S04,20_NG,B,AC、DC 标注分支,rejected,0,0,0,0,,仅 power_reading，物理表与序号未经证实,audit/sources.csv#S04,0,0,0,accepted,formal 900s
+MLPerfSMC,S04,30_NGC,R,AC、DC 标注分支,rejected,0,0,0,0,,无合格 NG，缺,audit/sources.csv#S04,0,0,0,accepted,formal 900s
+MLPerfSMC,S04,31_NGproxy,R_proxy,AC、DC 标注分支,rejected,0,0,0,0,,无合格 NG，缺,audit/sources.csv#S04,0,0,0,accepted,formal 900s
+CMU_compilation,S03,20_NG,B,power，tot_power 可能含互连,rejected,0,0,0,0,,不能分解或再计验证规模,audit/sources.csv#S03,0,0,0,accepted,formal 900s
+CMU_compilation,S03,30_NGC,R,power，tot_power 可能含互连,rejected,0,0,0,0,,无合格 NG，未列,audit/sources.csv#S03,0,0,0,accepted,formal 900s
+CMU_compilation,S03,31_NGproxy,R_proxy,power，tot_power 可能含互连,rejected,0,0,0,0,,无合格 NG，未列,audit/sources.csv#S03,0,0,0,accepted,formal 900s
+AcmeTrace,S07,20_NG,B,Seren IPMI，PSU_IN_SUM,rejected,0,0,0,0,,无作业到机卡映射，传感表无 job_id,audit/sources.csv#S07,0,0,0,accepted,formal 900s
+AcmeTrace,S07,30_NGC,R,Seren IPMI，PSU_IN_SUM,rejected,0,0,0,0,,无合格 NG，CPU_Power 无插槽域,audit/sources.csv#S07,0,0,0,accepted,formal 900s
+AcmeTrace,S07,31_NGproxy,R_proxy,Seren IPMI，PSU_IN_SUM,rejected,0,0,0,0,,无合格 NG，CPU_Power 无插槽域,audit/sources.csv#S07,0,0,0,accepted,formal 900s
+ORFEO,ORFEO,20_NG,B,IPMI 支路待核,rejected,0,0,0,0,,无更新事件，gres_used 全空,audit/sources.csv#ORFEO,0,0,0,accepted,formal 900s
+ORFEO,ORFEO,30_NGC,R,IPMI 支路待核,rejected,0,0,0,0,,无合格 NG，部分 IPMI 传感器，Sum 不再加,audit/sources.csv#ORFEO,0,0,0,accepted,formal 900s
+ORFEO,ORFEO,31_NGproxy,R_proxy,IPMI 支路待核,rejected,0,0,0,0,,无合格 NG，部分 IPMI 传感器，Sum 不再加,audit/sources.csv#ORFEO,0,0,0,accepted,formal 900s
+Elsayed,X09,20_NG,B,无，System Agent 不是整机,rejected,0,0,0,0,,八卡 CPU 全空，单卡无节点,audit/sources.csv#X09,0,0,0,accepted,formal 900s
+Elsayed,X09,30_NGC,R,无，System Agent 不是整机,rejected,0,0,0,0,,无合格 NG，CPU Package Power [W] 或空 cpu_power_W,audit/sources.csv#X09,0,0,0,accepted,formal 900s
+Elsayed,X09,31_NGproxy,R_proxy,无，System Agent 不是整机,rejected,0,0,0,0,,无合格 NG，CPU Package Power [W] 或空 cpu_power_W,audit/sources.csv#X09,0,0,0,accepted,formal 900s
+BNL,S13,20_NG,B,PDU/DCIM，六出口加总未核,rejected,0,0,0,0,,无同步 G，不能以中位数作平均,audit/sources.csv#S13,0,0,0,accepted,formal 900s
+BNL,S13,30_NGC,R,PDU/DCIM，六出口加总未核,rejected,0,0,0,0,,无合格 NG，缺,audit/sources.csv#S13,0,0,0,accepted,formal 900s
+BNL,S13,31_NGproxy,R_proxy,PDU/DCIM，六出口加总未核,rejected,0,0,0,0,,无合格 NG，缺,audit/sources.csv#S13,0,0,0,accepted,formal 900s
+Eagle,BT1,20_NG,B,hpcmon，实核 iLO,rejected,0,0,0,0,,缺传感器刷新、平均时间及同步界,audit/sources.csv#BT1,0,0,0,accepted,formal 900s
+Eagle,BT1,30_NGC,R,hpcmon，实核 iLO,rejected,0,0,0,0,,无合格 NG，设备标记，非功率,audit/sources.csv#BT1,0,0,0,accepted,formal 900s
+Eagle,BT1,31_NGproxy,R_proxy,hpcmon，实核 iLO,rejected,0,0,0,0,,无合格 NG，设备标记，非功率,audit/sources.csv#BT1,0,0,0,accepted,formal 900s
+RRZE,S06,20_NG,B,未见训练 N 原流,rejected,0,0,0,0,,powercap_training_4x.sh 只属脚本,audit/sources.csv#S06,0,0,0,accepted,formal 900s
+RRZE,S06,30_NGC,R,未见训练 N 原流,rejected,0,0,0,0,,无合格 NG，未获,audit/sources.csv#S06,0,0,0,accepted,formal 900s
+RRZE,S06,31_NGproxy,R_proxy,未见训练 N 原流,rejected,0,0,0,0,,无合格 NG，未获,audit/sources.csv#S06,0,0,0,accepted,formal 900s
+Huber,HB,20_NG,B,未见对应独立服务器输入,rejected,0,0,0,0,,未取同机三路原流，线程默认值不证实际设置,audit/sources.csv#HB,0,0,0,accepted,formal 900s
+Huber,HB,30_NGC,R,未见对应独立服务器输入,rejected,0,0,0,0,,无合格 NG，perun 每插槽图,audit/sources.csv#HB,0,0,0,accepted,formal 900s
+Huber,HB,31_NGproxy,R_proxy,未见对应独立服务器输入,rejected,0,0,0,0,,无合格 NG，perun 每插槽图,audit/sources.csv#HB,0,0,0,accepted,formal 900s
+configuration,HW,20_NG,B,配置或 SERT 空闲,rejected,0,0,0,0,,无训练更新或同机空闲配对,audit/sources.csv#HW,0,0,0,accepted,formal 900s
+configuration,HW,30_NGC,R,配置或 SERT 空闲,rejected,0,0,0,0,,无合格 NG，未配套,audit/sources.csv#HW,0,0,0,accepted,formal 900s
+configuration,HW,31_NGproxy,R_proxy,配置或 SERT 空闲,rejected,0,0,0,0,,无合格 NG，未配套,audit/sources.csv#HW,0,0,0,accepted,formal 900s
+Kestrel,KJOB,20_NG,B,ConsumedEnergyRaw 派生 Wh,rejected,0,0,0,0,,没有可回接到 312 的逐机 N 原流,audit/sources.csv#KJOB,0,0,0,accepted,formal 900s
+Kestrel,KJOB,30_NGC,R,ConsumedEnergyRaw 派生 Wh,rejected,0,0,0,0,,无合格 NG，CPU TDP 估计,audit/sources.csv#KJOB,0,0,0,accepted,formal 900s
+Kestrel,KJOB,31_NGproxy,R_proxy,ConsumedEnergyRaw 派生 Wh,rejected,0,0,0,0,,无合格 NG，CPU TDP 估计,audit/sources.csv#KJOB,0,0,0,accepted,formal 900s
+Eagle,EJOB,20_NG,B,iLO 作业 Wh，N 时序用 BT1,rejected,0,0,0,0,,无传感器同步证书、绝对资产及独占证明,audit/sources.csv#EJOB,0,0,0,accepted,formal 900s
+Eagle,EJOB,30_NGC,R,iLO 作业 Wh，N 时序用 BT1,rejected,0,0,0,0,,无合格 NG，CPU_TDP 估值,audit/sources.csv#EJOB,0,0,0,accepted,formal 900s
+Eagle,EJOB,31_NGproxy,R_proxy,iLO 作业 Wh，N 时序用 BT1,rejected,0,0,0,0,,无合格 NG，CPU_TDP 估值,audit/sources.csv#EJOB,0,0,0,accepted,formal 900s
+Eagle,EGL,20_NG,B,iLO 瞬时，进线覆盖未知,rejected,0,0,0,0,,无独立仪表校准，非新作业,audit/sources.csv#EGL,0,0,0,accepted,formal 900s
+Eagle,EGL,30_NGC,R,iLO 瞬时，进线覆盖未知,rejected,0,0,0,0,,无合格 NG，仅温度利用率等,audit/sources.csv#EGL,0,0,0,accepted,formal 900s
+Eagle,EGL,31_NGproxy,R_proxy,iLO 瞬时，进线覆盖未知,rejected,0,0,0,0,,无合格 NG，仅温度利用率等,audit/sources.csv#EGL,0,0,0,accepted,formal 900s
+IBM_ado,IFB,20_NG,B,缺,rejected,0,0,0,0,,样本590行均值有值201行，无逐机 N,audit/sources.csv#IFB,0,0,0,accepted,formal 900s
+IBM_ado,IFB,30_NGC,R,缺,rejected,0,0,0,0,,无合格 NG，cpu_compute_utilization,audit/sources.csv#IFB,0,0,0,accepted,formal 900s
+IBM_ado,IFB,31_NGproxy,R_proxy,缺,rejected,0,0,0,0,,无合格 NG，cpu_compute_utilization,audit/sources.csv#IFB,0,0,0,accepted,formal 900s
+Sidiropoulos,ZSR,20_NG,B,未证,rejected,0,0,0,0,,被测为服务请求,audit/sources.csv#ZSR,0,0,0,accepted,formal 900s
+Sidiropoulos,ZSR,30_NGC,R,未证,rejected,0,0,0,0,,无合格 NG，未证,audit/sources.csv#ZSR,0,0,0,accepted,formal 900s
+Sidiropoulos,ZSR,31_NGproxy,R_proxy,未证,rejected,0,0,0,0,,无合格 NG，未证,audit/sources.csv#ZSR,0,0,0,accepted,formal 900s
+Shi,ZBP,20_NG,B,未列,rejected,0,0,0,0,,原测点仅板功率,audit/sources.csv#ZBP,0,0,0,accepted,formal 900s
+Shi,ZBP,30_NGC,R,未列,rejected,0,0,0,0,,无合格 NG，未列,audit/sources.csv#ZBP,0,0,0,accepted,formal 900s
+Shi,ZBP,31_NGproxy,R_proxy,未列,rejected,0,0,0,0,,无合格 NG，未列,audit/sources.csv#ZBP,0,0,0,accepted,formal 900s
+StellarLuminosity,DIST,20_NG,B,无独立 N 方法,rejected,0,0,0,0,,无可配对节点标签,audit/sources.csv#DIST,0,0,0,accepted,formal 900s
+StellarLuminosity,DIST,30_NGC,R,无独立 N 方法,rejected,0,0,0,0,,无合格 NG，CodeCarbon / RAPL,audit/sources.csv#DIST,0,0,0,accepted,formal 900s
+StellarLuminosity,DIST,31_NGproxy,R_proxy,无独立 N 方法,rejected,0,0,0,0,,无合格 NG，CodeCarbon / RAPL,audit/sources.csv#DIST,0,0,0,accepted,formal 900s
+SAFES,ZME,20_NG,B,缺,rejected,0,0,0,0,,无逐窗、独立输入,audit/sources.csv#ZME,0,0,0,accepted,formal 900s
+SAFES,ZME,30_NGC,R,缺,rejected,0,0,0,0,,无合格 NG，未列,audit/sources.csv#ZME,0,0,0,accepted,formal 900s
+SAFES,ZME,31_NGproxy,R_proxy,缺,rejected,0,0,0,0,,无合格 NG，未列,audit/sources.csv#ZME,0,0,0,accepted,formal 900s
+BuildingRL,ZBST,20_NG,B,建筑用电非服务器 N,rejected,0,0,0,0,,进程分摊及累计能耗，无独立 N,audit/sources.csv#ZBST,0,0,0,accepted,formal 900s
+BuildingRL,ZBST,30_NGC,R,建筑用电非服务器 N,rejected,0,0,0,0,,无合格 NG，train_pkg_J、train_share,audit/sources.csv#ZBST,0,0,0,accepted,formal 900s
+BuildingRL,ZBST,31_NGproxy,R_proxy,建筑用电非服务器 N,rejected,0,0,0,0,,无合格 NG，train_pkg_J、train_share,audit/sources.csv#ZBST,0,0,0,accepted,formal 900s
+Grace,GH,20_NG,B,模组非整机,rejected,0,0,0,0,,模组不能当 N,audit/sources.csv#GH,0,0,0,accepted,formal 900s
+Grace,GH,30_NGC,R,模组非整机,rejected,0,0,0,0,,无合格 NG，hwmon 嵌套域,audit/sources.csv#GH,0,0,0,accepted,formal 900s
+Grace,GH,31_NGproxy,R_proxy,模组非整机,rejected,0,0,0,0,,无合格 NG，hwmon 嵌套域,audit/sources.csv#GH,0,0,0,accepted,formal 900s
+SURF,LISA,20_NG,B,未核,rejected,0,0,0,0,,作业表无训练事件，6.9 GB 联表未取,audit/sources.csv#LISA,0,0,0,accepted,formal 900s
+SURF,LISA,30_NGC,R,未核,rejected,0,0,0,0,,无合格 NG，监控说明,audit/sources.csv#LISA,0,0,0,accepted,formal 900s
+SURF,LISA,31_NGproxy,R_proxy,未核,rejected,0,0,0,0,,无合格 NG，监控说明,audit/sources.csv#LISA,0,0,0,accepted,formal 900s

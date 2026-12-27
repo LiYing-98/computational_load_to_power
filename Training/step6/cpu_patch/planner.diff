@@ -1,0 +1,25 @@
+--- a/src/planner.py
++++ b/src/planner.py
+@@ -210,6 +210,13 @@
+     e=math.fsum(r['known_kWh'] for r in L);u=math.fsum(r['unknown_node_h'] for r in L)
+     return dict(status=status,complete=complete,power_kW=e*3600/seconds if complete else None,known_kW=e*3600/seconds if any(flags) else None,
+                 known_kWh=e,unknown_node_h=u,total_kWh=e if complete else None,known_node_h=math.fsum(r['known_node_h'] for r in L),seconds=seconds)
++def check_grid_energy(windows,segment_kWh):
++    """Compare regrouped nonnegative kWh with the direct segment fsum."""
++    grid_kWh=math.fsum(r['known_kWh'] for r in windows)
++    assert math.isfinite(grid_kWh) and math.isfinite(segment_kWh)
++    # One ULP for rounding window subtotals, one for both final sums.
++    tolerance=max(1e-9,2*math.ulp(max(grid_kWh,segment_kWh)))
++    close(grid_kWh,segment_kWh,tolerance)
+ def plan_cpu(plan,*,fixture_parameters=None):
+     """Accept an external schedule, return elementary node balances and grid aggregates.
+     Without a horizon this is a power-only query. One clock offset per call. All intervals [start,end).
+@@ -270,7 +277,7 @@
+     windows=[dict(plan_id=pid,grid_index=k,**zone(v)) for k,v in sorted(grid.items())]
+     summary=zone(out)
+     if a is not None:
+-        close(math.fsum(r['known_kWh'] for r in windows),summary['known_kWh'],1e-9)
++        check_grid_energy(windows,summary['known_kWh'])
+         close(summary['known_node_h']+summary['unknown_node_h'],sum(m['count'] for m in machines.values())*duration/3600,1e-8)
+     return dict(plan_id=pid,step_s=step if a is not None else None,mode='external_schedule' if a else 'power_only',
+                library='test' if fixture_parameters is not None else 'registry/candidates.csv',**summary,windows=windows,balance=out)

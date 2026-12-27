@@ -1,0 +1,242 @@
+{
+  "variables": {
+    "$PY": "sys.executable",
+    "$K": "STEP6_KIT",
+    "$A": "Training/step5/revision/.runtime/publish/readback/Training/step5/revision",
+    "$O": "STEP6_OUT or Training/step6"
+  },
+  "cleared": [
+    "STEP5_OUT",
+    "REV_OUT",
+    "REV_BASE",
+    "STEP5_KIT",
+    "PYTHONPATH"
+  ],
+  "env": {
+    "PYTHONUTF8": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "calls": [
+    {
+      "label": "self_test",
+      "cwd": "$K",
+      "command": [
+        "$PY",
+        "-B",
+        "annual/compare.py",
+        "--self-test"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "stdout_bytes": 59,
+      "stdout_sha256": "3f2c7d7ec00b90f8332adad3add301f5780929578281b6701815853a3ec12f95",
+      "STEP5_KIT": null,
+      "stdout_file": "tests/annual/self_test.json"
+    },
+    {
+      "label": "inspect",
+      "cwd": "$K",
+      "command": [
+        "$PY",
+        "-B",
+        "annual/replay.py",
+        "$A",
+        "--inspect"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "stdout_bytes": 212,
+      "stdout_sha256": "00aa5c8f0f69f29f0fc99e3ce4e97e0f6f824bf9e81dc5a6fce4643a07950f10",
+      "STEP5_KIT": null,
+      "stdout_file": "tests/annual/inspect.json"
+    },
+    {
+      "label": "before",
+      "cwd": "$K",
+      "command": [
+        "$PY",
+        "-B",
+        "annual/check_annual.py",
+        "$A"
+      ],
+      "exit": 1,
+      "stderr": "",
+      "stdout_bytes": 5422,
+      "stdout_sha256": "04ad21863a218fda4d7a26faa791df2fdaad5b00dc2be290afeb51cdacee0430",
+      "STEP5_KIT": null,
+      "stdout_file": "tests/annual/before.json"
+    },
+    {
+      "label": "partial_before",
+      "cwd": "$K",
+      "command": [
+        "$PY",
+        "-B",
+        "annual/check_partial.py",
+        "$A"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "stdout_bytes": 616,
+      "stdout_sha256": "5fc9b9c619e9207d184cc32487011f7ff013390abdee7513d083f8e5bacce115",
+      "STEP5_KIT": null,
+      "stdout_file": "tests/annual/partial_before.json"
+    },
+    {
+      "label": "cli_before",
+      "cwd": "$K",
+      "command": [
+        "$PY",
+        "-B",
+        "-X",
+        "utf8",
+        "$A\\src\\planner.py",
+        "-"
+      ],
+      "exit": 1,
+      "stderr": "Traceback (most recent call last):\r\n  File \"$A\\src\\planner.py\", line 299, in <module>\r\n    if __name__=='__main__':sys.exit(cli())\r\n                                     ^^^^^\r\n  File \"$A\\src\\planner.py\", line 293, in cli\r\n    output=[call(q) for q in data] if isinstance(data,list) else call(data)\r\n                                                                 ^^^^^^^^^^\r\n  File \"$A\\src\\planner.py\", line 283, in call\r\n    return plan_cpu(query.get('plan'),fixture_parameters=query.get('fixture_parameters'))\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"$A\\src\\planner.py\", line 273, in plan_cpu\r\n    close(math.fsum(r['known_kWh'] for r in windows),summary['known_kWh'],1e-9)\r\n  File \"$A\\src\\common.py\", line 62, in close\r\n    def close(a,b,eps=1.e-6):assert abs(float(a)-float(b))<=eps,(a,b,eps)\r\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: (11072770.422081515, 11072770.422081513, 1e-09)\r\n",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "STEP5_KIT": null,
+      "stdin_sha256": "80fc1015968cbfa50c3f219abfc38d87e05ca33bb6df6775a908fd21e2c4c53e",
+      "stdin": "tests/annual/cli_request.json"
+    },
+    {
+      "label": "after",
+      "cwd": "$K",
+      "command": [
+        "$PY",
+        "-B",
+        "annual/check_annual.py",
+        "$O\\cpu_patch"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "stdout_bytes": 3113,
+      "stdout_sha256": "4733127d2d07f1d72fc6265dff3183fb414967156017142a6f9535b3f4677e32",
+      "STEP5_KIT": null,
+      "stdout_file": "tests/annual/after.json"
+    },
+    {
+      "label": "partial_after",
+      "cwd": "$K",
+      "command": [
+        "$PY",
+        "-B",
+        "annual/check_partial.py",
+        "$O\\cpu_patch"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "stdout_bytes": 616,
+      "stdout_sha256": "5fc9b9c619e9207d184cc32487011f7ff013390abdee7513d083f8e5bacce115",
+      "STEP5_KIT": null,
+      "stdout_file": "tests/annual/partial_after.json"
+    },
+    {
+      "label": "compare",
+      "cwd": "$K",
+      "command": [
+        "$PY",
+        "-B",
+        "annual/compare.py",
+        "$O\\tests\\annual\\before.json",
+        "$O\\tests\\annual\\after.json"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "stdout_bytes": 3957,
+      "stdout_sha256": "4961f3c623d1e478e359f8825641a55585f3b69b0024a5b88fafb78eb4e729a4",
+      "STEP5_KIT": null,
+      "stdout_file": "tests/annual/compare.json"
+    },
+    {
+      "label": "replay",
+      "cwd": "$K",
+      "command": [
+        "$PY",
+        "-B",
+        "annual/replay.py",
+        "$A",
+        "--patch",
+        "$O\\cpu_patch"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "stdout_bytes": 107400,
+      "stdout_sha256": "70f7138365e3a12daa99140aee17b4dd96a99e478c8b73df1bc0a642ceff29e5",
+      "STEP5_KIT": null,
+      "stdout_file": "tests/annual/replay.json"
+    },
+    {
+      "label": "old_self_test",
+      "cwd": "$K",
+      "command": [
+        "$PY",
+        "-B",
+        "annual/legacy/examples/check.py"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "stdout_bytes": 36,
+      "stdout_sha256": "e54bc5f26c5961fe1483158f3f164ec705977c6e5bbea77768b5e74f5ca253e0",
+      "STEP5_KIT": null,
+      "stdout": "Example self-check only: 13 passed\r\n"
+    },
+    {
+      "label": "contracts",
+      "cwd": "$K",
+      "command": [
+        "$PY",
+        "-B",
+        "-X",
+        "utf8",
+        "$O\\cpu_patch\\tests\\contracts.py"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "stdout_bytes": 100,
+      "stdout_sha256": "7a353f4f1f9337a447ecc6374a5e52275e2a774bca10b3ff81aa5148f8386b83",
+      "STEP5_KIT": "$K/annual/legacy",
+      "stdout": "Synthetic adapter 13 cases 11 planner calls CLI and API identical\r\nAdditional API and CLI tests 39\r\n"
+    },
+    {
+      "label": "old_check",
+      "cwd": "$K",
+      "command": [
+        "$PY",
+        "-B",
+        "-X",
+        "utf8",
+        "annual/legacy/examples/check.py",
+        "$O\\cpu_patch\\tests\\actual.json"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "stdout_bytes": 71,
+      "stdout_sha256": "46fb3088e1315dbd990c6ce45f236bc1481ddbf74f62bcdd6a2686745b103a36",
+      "STEP5_KIT": "$K/annual/legacy",
+      "stdout": "Adapter export matches all 13 examples. Verify provenance separately.\r\n"
+    },
+    {
+      "label": "cli_after",
+      "cwd": "$K",
+      "command": [
+        "$PY",
+        "-B",
+        "-X",
+        "utf8",
+        "$O\\cpu_patch\\src\\planner.py",
+        "-"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "stdout_bytes": 18787376,
+      "stdout_sha256": "62894dc7f5837010589175a22fafe50a6295340e89b6e6e8e12145c3e41d731b",
+      "STEP5_KIT": null,
+      "stdin_sha256": "80fc1015968cbfa50c3f219abfc38d87e05ca33bb6df6775a908fd21e2c4c53e",
+      "stdin": "tests/annual/cli_request.json",
+      "stdout_file": "tests/annual/cli_after.json.gz"
+    }
+  ]
+}

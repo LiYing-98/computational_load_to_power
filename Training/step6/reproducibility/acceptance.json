@@ -1,0 +1,49 @@
+{
+  "status": "completed_with_blockers",
+  "checks": [
+    {
+      "command": [
+        "$WORKSPACE\\算电协同\\computational_load_to_power\\step4\\.venv\\Scripts\\python.exe",
+        "-B",
+        "fixtures/check.py",
+        "$WORKSPACE\\算电协同\\computational_load_to_power\\Training\\step6\\tests\\answers.json"
+      ],
+      "cwd": "$WORKSPACE\\算电协同\\.runtime\\Training_step6_8466af16\\Training_step6",
+      "exit": 0,
+      "stdout": "{\"status\": \"SYNTHETIC_MATCH\", \"synthetic_cases\": 14, \"differences\": 0, \"details\": []}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "$WORKSPACE\\算电协同\\computational_load_to_power\\step4\\.venv\\Scripts\\python.exe",
+        "-B",
+        "tools/check.py",
+        "--handoff",
+        "$WORKSPACE\\算电协同\\computational_load_to_power\\Training\\step6"
+      ],
+      "cwd": "$WORKSPACE\\算电协同\\.runtime\\Training_step6_8466af16\\Training_step6",
+      "exit": 0,
+      "stdout": "KIT_OK 44 files and 7 tasks\nSTRUCTURE_OK. Check independent logs and scientific claims separately.\n",
+      "stderr": ""
+    }
+  ],
+  "tasks": {
+    "T01": "PASS",
+    "T02": "PASS",
+    "T03": "PASS",
+    "T04": "BLOCKED",
+    "T05": "BLOCKED",
+    "T06": "BLOCKED",
+    "T07": "PASS"
+  },
+  "replay_files": 152,
+  "replay_csv": 81,
+  "same_protected": 522,
+  "same_extra": 2116,
+  "same_kit": 45,
+  "relative_links": 203,
+  "formal_windows": 0,
+  "issued_new_parameters": 0,
+  "review": "pending",
+  "utc": "2026-12-27T05:35:51.618986+00:00"
+}

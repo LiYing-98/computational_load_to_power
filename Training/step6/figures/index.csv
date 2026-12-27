@@ -1,0 +1,12 @@
+﻿figure,file,target,source_table,subset_keys,scale,unit,selection_rule,limitations
+F01,figures/F01.png,eligibility,audit/kestrel.csv | results/published.csv | audit/sources/jobs.csv,all,domain,availability,主要可复核来源,不合并分母
+F02,figures/F02.png,R_mean_gap,results/published.csv,VIN all,condition,W,全部含反例,无时序
+F03,figures/F03.png,B_mean_gap,results/published.csv,S02 all,paired,W,两机全部工况,非单独冷却效应
+F04,figures/F04.png,B*,audit/exposure_keys.csv | results/diagnostic/runs.csv | src/exposure.py,row_id=18296 | r104u37 | 2022-09-23T01:03:23.723195Z / 2022-09-23T02:33:55.082682Z,"native,first900",W,最早,假设性差额
+F05,figures/F05.png,B*,audit/exposure_keys.csv | results/diagnostic/runs.csv | src/exposure.py,row_id=55830 | r104u35 | 2022-11-02T22:04:14.935561Z / 2022-11-02T22:31:16.001634Z,"native,first900",W,时长中位,假设性差额
+F06,figures/F06.png,B*,audit/exposure_keys.csv | results/diagnostic/runs.csv | src/exposure.py,row_id=47934 | r103u07 | 2022-10-31T15:08:43.605756Z / 2022-11-01T19:20:28.235466Z,"native,first900",W,最长,假设性差额
+F07,figures/F07.png,B*,audit/exposure_keys.csv | results/diagnostic/runs.csv | src/exposure.py,row_id=47996 | r103u05 | 2022-10-28T19:19:50.443770Z / 2022-10-28T19:34:15.872081Z,"native,first900",W,有效占比最低,假设性差额
+F08,figures/F08.png,B*,results/diagnostic/q900.csv | results/diagnostic/q3600.csv | src/exposure.py,row_id=47934 | r103u07 | 2022-10-31T15:08:43.605756Z / 2022-11-01T19:20:28.235466Z,60/900/3600,W,最长,无校准
+F09,figures/F09.png,B*,results/diagnostic/negative.csv | results/diagnostic/q900.csv,row_id=54290 and all negative full,900,"W, count",事后最低完整窗,异步与边界未分离
+F10,figures/F10.png,B_mean_gap,results/means/check.csv,"mean,both,LLM/VLM",mean,W,全部同类均值对照,事后对照
+F11,figures/F11.png,B*,audit/events_summary.csv | results/diagnostic/alternative.csv,end isolated 900 | both100,900,W,独立事件与双假设内段,事后探索，非实测标签
