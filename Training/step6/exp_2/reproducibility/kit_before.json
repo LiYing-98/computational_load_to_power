@@ -1,0 +1,17 @@
+[
+  {
+    "command": "tools/check.py",
+    "exit": 0,
+    "text": "KIT_OK 30 indexed files | 665 historical files | 14 controls | 9 profiles | 6 tasks\r\n"
+  },
+  {
+    "command": "qa/check.py --self-test",
+    "exit": 0,
+    "text": "{\"status\": \"PASS\", \"scope\": \"checker_only\", \"positive\": 32, \"negative\": 21}\r\n"
+  },
+  {
+    "command": "tools/check.py --repo REPO --save LOG\\before.json",
+    "exit": 2,
+    "text": "KIT_OK 30 indexed files | 665 historical files | 14 controls | 9 profiles | 6 tasks\r\nPINS {'EXACT': 663, 'DIFFERENT': 2} changed since before 0\r\nREVIEW: identify version differences. Do not overwrite prior files.\r\n"
+  }
+]

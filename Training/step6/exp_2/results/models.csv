@@ -1,0 +1,37 @@
+﻿configuration,model,target,grade,scope,split,n_train,n_eval,mae_W,bias_W,peak_under_W,decision,evidence,formula,common_support,n_jobs,labels,valid_target_node_h,eligible_jobs,unsupported_jobs,rejection_pct,part_mae_W,part_bias_W,part_sd_W,mape_N_pct,energy_bias_kWh,max_under_W,missed_windows,false_alarms,max_job_error,unapproved
+LoRA-02,M0,N_AC_inlet,UNSET,NO_COMPLETED_RUN,同源组全阻断，按作业、时序、资产、批次、平台核验,0,0,,,,保留公式，含损耗配套常量未定,results/labels.csv,G+Cp+Rp 或 G+C+R,0,5,0,0,0,5,100,,,,,,,,,,true
+LoRA-02,M3,N_AC_inlet,UNSET,NO_COMPLETED_RUN,同源组全阻断，按作业、时序、资产、批次、平台核验,0,0,,,,补到同机全路 N 和 G 时先建标，禁止加 C,results/labels.csv,G+B,0,5,0,0,0,5,100,,,,,,,,,,true
+LoRA-02,M2,N_AC_inlet,C,NO_COMPLETED_RUN,同源组全阻断，按作业、时序、资产、批次、平台核验,0,0,,,,逐只插值，仅在用户显式给定其余项、桥接、支路与供电时输出条件量,results/bundles.csv,sum D_j/eta_j,0,5,0,0,0,5,100,,,,,,,,,,true
+LoRA-02,M1,N_AC_inlet,UNSET,NO_COMPLETED_RUN,同源组全阻断，按作业、时序、资产、批次、平台核验,0,0,,,,无 N、独立重复与负荷支持，不拟合，扣G会引入机械相关,audit/split.csv,G+Cp+a+bG,0,5,0,0,0,5,100,,,,,,,,,,true
+LoRA-04,M0,N_AC_inlet,UNSET,observed_fragments_only,同源组全阻断，按作业、时序、资产、批次、平台核验,0,0,,,,保留公式，含损耗配套常量未定,results/labels.csv,G+Cp+Rp 或 G+C+R,0,5,0,0,0,5,100,,,,,,,,,,true
+LoRA-04,M3,N_AC_inlet,UNSET,observed_fragments_only,同源组全阻断，按作业、时序、资产、批次、平台核验,0,0,,,,补到同机全路 N 和 G 时先建标，禁止加 C,results/labels.csv,G+B,0,5,0,0,0,5,100,,,,,,,,,,true
+LoRA-04,M2,N_AC_inlet,C,observed_fragments_only,同源组全阻断，按作业、时序、资产、批次、平台核验,0,0,,,,逐只插值，仅在用户显式给定其余项、桥接、支路与供电时输出条件量,results/bundles.csv,sum D_j/eta_j,0,5,0,0,0,5,100,,,,,,,,,,true
+LoRA-04,M1,N_AC_inlet,UNSET,observed_fragments_only,同源组全阻断，按作业、时序、资产、批次、平台核验,0,0,,,,无 N、独立重复与负荷支持，不拟合，扣G会引入机械相关,audit/split.csv,G+Cp+a+bG,0,5,0,0,0,5,100,,,,,,,,,,true
+LoRA-08,M0,N_AC_inlet,UNSET,NO_COMPLETED_RUN,同源组全阻断，按作业、时序、资产、批次、平台核验,0,0,,,,保留公式，含损耗配套常量未定,results/labels.csv,G+Cp+Rp 或 G+C+R,0,6,0,0,0,6,100,,,,,,,,,,true
+LoRA-08,M3,N_AC_inlet,UNSET,NO_COMPLETED_RUN,同源组全阻断，按作业、时序、资产、批次、平台核验,0,0,,,,补到同机全路 N 和 G 时先建标，禁止加 C,results/labels.csv,G+B,0,6,0,0,0,6,100,,,,,,,,,,true
+LoRA-08,M2,N_AC_inlet,C,NO_COMPLETED_RUN,同源组全阻断，按作业、时序、资产、批次、平台核验,0,0,,,,逐只插值，仅在用户显式给定其余项、桥接、支路与供电时输出条件量,results/bundles.csv,sum D_j/eta_j,0,6,0,0,0,6,100,,,,,,,,,,true
+LoRA-08,M1,N_AC_inlet,UNSET,NO_COMPLETED_RUN,同源组全阻断，按作业、时序、资产、批次、平台核验,0,0,,,,无 N、独立重复与负荷支持，不拟合，扣G会引入机械相关,audit/split.csv,G+Cp+a+bG,0,6,0,0,0,6,100,,,,,,,,,,true
+LoRA-16,M0,N_AC_inlet,UNSET,observed_fragments_only,同源组全阻断，按作业、时序、资产、批次、平台核验,0,0,,,,保留公式，含损耗配套常量未定,results/labels.csv,G+Cp+Rp 或 G+C+R,0,5,0,0,0,5,100,,,,,,,,,,true
+LoRA-16,M3,N_AC_inlet,UNSET,observed_fragments_only,同源组全阻断，按作业、时序、资产、批次、平台核验,0,0,,,,补到同机全路 N 和 G 时先建标，禁止加 C,results/labels.csv,G+B,0,5,0,0,0,5,100,,,,,,,,,,true
+LoRA-16,M2,N_AC_inlet,C,observed_fragments_only,同源组全阻断，按作业、时序、资产、批次、平台核验,0,0,,,,逐只插值，仅在用户显式给定其余项、桥接、支路与供电时输出条件量,results/bundles.csv,sum D_j/eta_j,0,5,0,0,0,5,100,,,,,,,,,,true
+LoRA-16,M1,N_AC_inlet,UNSET,observed_fragments_only,同源组全阻断，按作业、时序、资产、批次、平台核验,0,0,,,,无 N、独立重复与负荷支持，不拟合，扣G会引入机械相关,audit/split.csv,G+Cp+a+bG,0,5,0,0,0,5,100,,,,,,,,,,true
+SD-01,M0,N_AC_inlet,UNSET,observed_fragments_only,同源组全阻断，按作业、时序、资产、批次、平台核验,0,0,,,,保留公式，含损耗配套常量未定,results/labels.csv,G+Cp+Rp 或 G+C+R,0,5,0,0,0,5,100,,,,,,,,,,true
+SD-01,M3,N_AC_inlet,UNSET,observed_fragments_only,同源组全阻断，按作业、时序、资产、批次、平台核验,0,0,,,,补到同机全路 N 和 G 时先建标，禁止加 C,results/labels.csv,G+B,0,5,0,0,0,5,100,,,,,,,,,,true
+SD-01,M2,N_AC_inlet,C,observed_fragments_only,同源组全阻断，按作业、时序、资产、批次、平台核验,0,0,,,,逐只插值，仅在用户显式给定其余项、桥接、支路与供电时输出条件量,results/bundles.csv,sum D_j/eta_j,0,5,0,0,0,5,100,,,,,,,,,,true
+SD-01,M1,N_AC_inlet,UNSET,observed_fragments_only,同源组全阻断，按作业、时序、资产、批次、平台核验,0,0,,,,无 N、独立重复与负荷支持，不拟合，扣G会引入机械相关,audit/split.csv,G+Cp+a+bG,0,5,0,0,0,5,100,,,,,,,,,,true
+SD-02,M0,N_AC_inlet,UNSET,observed_fragments_only,同源组全阻断，按作业、时序、资产、批次、平台核验,0,0,,,,保留公式，含损耗配套常量未定,results/labels.csv,G+Cp+Rp 或 G+C+R,0,6,0,0,0,6,100,,,,,,,,,,true
+SD-02,M3,N_AC_inlet,UNSET,observed_fragments_only,同源组全阻断，按作业、时序、资产、批次、平台核验,0,0,,,,补到同机全路 N 和 G 时先建标，禁止加 C,results/labels.csv,G+B,0,6,0,0,0,6,100,,,,,,,,,,true
+SD-02,M2,N_AC_inlet,C,observed_fragments_only,同源组全阻断，按作业、时序、资产、批次、平台核验,0,0,,,,逐只插值，仅在用户显式给定其余项、桥接、支路与供电时输出条件量,results/bundles.csv,sum D_j/eta_j,0,6,0,0,0,6,100,,,,,,,,,,true
+SD-02,M1,N_AC_inlet,UNSET,observed_fragments_only,同源组全阻断，按作业、时序、资产、批次、平台核验,0,0,,,,无 N、独立重复与负荷支持，不拟合，扣G会引入机械相关,audit/split.csv,G+Cp+a+bG,0,6,0,0,0,6,100,,,,,,,,,,true
+SD-04,M0,N_AC_inlet,UNSET,observed_fragments_only,同源组全阻断，按作业、时序、资产、批次、平台核验,0,0,,,,保留公式，含损耗配套常量未定,results/labels.csv,G+Cp+Rp 或 G+C+R,0,5,0,0,0,5,100,,,,,,,,,,true
+SD-04,M3,N_AC_inlet,UNSET,observed_fragments_only,同源组全阻断，按作业、时序、资产、批次、平台核验,0,0,,,,补到同机全路 N 和 G 时先建标，禁止加 C,results/labels.csv,G+B,0,5,0,0,0,5,100,,,,,,,,,,true
+SD-04,M2,N_AC_inlet,C,observed_fragments_only,同源组全阻断，按作业、时序、资产、批次、平台核验,0,0,,,,逐只插值，仅在用户显式给定其余项、桥接、支路与供电时输出条件量,results/bundles.csv,sum D_j/eta_j,0,5,0,0,0,5,100,,,,,,,,,,true
+SD-04,M1,N_AC_inlet,UNSET,observed_fragments_only,同源组全阻断，按作业、时序、资产、批次、平台核验,0,0,,,,无 N、独立重复与负荷支持，不拟合，扣G会引入机械相关,audit/split.csv,G+Cp+a+bG,0,5,0,0,0,5,100,,,,,,,,,,true
+SD-08,M0,N_AC_inlet,UNSET,observed_fragments_only,同源组全阻断，按作业、时序、资产、批次、平台核验,0,0,,,,保留公式，含损耗配套常量未定,results/labels.csv,G+Cp+Rp 或 G+C+R,0,5,0,0,0,5,100,,,,,,,,,,true
+SD-08,M3,N_AC_inlet,UNSET,observed_fragments_only,同源组全阻断，按作业、时序、资产、批次、平台核验,0,0,,,,补到同机全路 N 和 G 时先建标，禁止加 C,results/labels.csv,G+B,0,5,0,0,0,5,100,,,,,,,,,,true
+SD-08,M2,N_AC_inlet,C,observed_fragments_only,同源组全阻断，按作业、时序、资产、批次、平台核验,0,0,,,,逐只插值，仅在用户显式给定其余项、桥接、支路与供电时输出条件量,results/bundles.csv,sum D_j/eta_j,0,5,0,0,0,5,100,,,,,,,,,,true
+SD-08,M1,N_AC_inlet,UNSET,observed_fragments_only,同源组全阻断，按作业、时序、资产、批次、平台核验,0,0,,,,无 N、独立重复与负荷支持，不拟合，扣G会引入机械相关,audit/split.csv,G+Cp+a+bG,0,5,0,0,0,5,100,,,,,,,,,,true
+SD-16,M0,N_AC_inlet,UNSET,observed_fragments_only,同源组全阻断，按作业、时序、资产、批次、平台核验,0,0,,,,保留公式，含损耗配套常量未定,results/labels.csv,G+Cp+Rp 或 G+C+R,0,4,0,0,0,4,100,,,,,,,,,,true
+SD-16,M3,N_AC_inlet,UNSET,observed_fragments_only,同源组全阻断，按作业、时序、资产、批次、平台核验,0,0,,,,补到同机全路 N 和 G 时先建标，禁止加 C,results/labels.csv,G+B,0,4,0,0,0,4,100,,,,,,,,,,true
+SD-16,M2,N_AC_inlet,C,observed_fragments_only,同源组全阻断，按作业、时序、资产、批次、平台核验,0,0,,,,逐只插值，仅在用户显式给定其余项、桥接、支路与供电时输出条件量,results/bundles.csv,sum D_j/eta_j,0,4,0,0,0,4,100,,,,,,,,,,true
+SD-16,M1,N_AC_inlet,UNSET,observed_fragments_only,同源组全阻断，按作业、时序、资产、批次、平台核验,0,0,,,,无 N、独立重复与负荷支持，不拟合，扣G会引入机械相关,audit/split.csv,G+Cp+a+bG,0,4,0,0,0,4,100,,,,,,,,,,true

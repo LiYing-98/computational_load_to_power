@@ -1,0 +1,33 @@
+﻿check,outcome,scope
+cent,PASS,HPE X=40.03/40.04，前六小时刻钟翻转
+minute_phase,PASS,同一条件扩大至全部完整刻钟不再满足
+signed_bridge,PASS,U0+40+0 与 U0+45−5 及直接给81一致
+loss,PASS,未计辅助交流5 W只加一次
+decimal,PASS,恰好30kW与超出每台1e−18 W
+reserve,PASS,预留改变容量不改变运行电量
+constant,PASS,冻结点合并代理只加一次
+migration,PASS,换机不多计，库存未分配另报
+double,PASS,完全重复行不重计
+mixed,PASS,混排只改时点，能量守恒，分机与整批不同
+missing,PASS,缺机只计已有完整映射的时段
+midnight,PASS,跨日未定驻留不补零
+outside,PASS,曲线外拒绝整机估计
+calendar,PASS,年度与实际占用，偏差可为负
+nonapproval,PASS,情景或声明不批准
+decl_mismatch,PASS,需匹配代理域
+decl_PDU,PASS,必须同机同窗、全部进线交流有功与全部实装卡
+decl_window,PASS,必须同机同窗、全部进线交流有功与全部实装卡
+decl_incomplete,PASS,必须同机同窗、全部进线交流有功与全部实装卡
+wrong_proxy,PASS,只能匹配顶层0+2代理的含损耗差额
+double_cpu,PASS,字段冲突或未知 C_W
+double_eta,PASS,字段冲突或未知 eta
+negative_X,PASS,数值符号不适用
+collision,PASS,同一物理机记录重叠或冲突，先校清归属
+duplicate_slot,PASS,卡槽重复或越界
+bad_time,PASS,开始或结束越界
+duplicate_key,PASS,JSON 字段重复
+nan,PASS,不接受非有限量
+bad_working,PASS,工作卡和作业规模不符
+wrong_memory,PASS,必须给出与设备组合一致的内存分支
+not_equal,PASS,只比较230 V、1+2或2+4均分
+nominal,PASS,只比较230 V、1+2或2+4均分

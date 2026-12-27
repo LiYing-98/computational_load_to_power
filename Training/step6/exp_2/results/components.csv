@@ -1,0 +1,76 @@
+﻿branch,item,count,status,power_domain,per_item_W,subtotal_W,coverage,source_id,assumption,missing,alternative,grade,level,approved
+K384,H100 SXM 80GB,4,already_counted,NVML board G,,,含板上 HBM 和已在板内的变换,KP|G4,四张实装，同一作业,上游布线与板外供电另桥接,common,UNSET,归属或方案,false
+K384,EPYC 9554,2,already_counted,RAPL_top0+2_proxy,,,仅计双顶层代理一次,KP|C5,在运四卡，完整作业规模匹配,不是完整封装或12 V输入，差量另核,common,UNSET,归属或方案,false
+K384,DDR5,,unknown,DIMM input,,,384 GB 名义分支,KP|XD|M128|D96|MDR,禁止容量直接乘瓦数,读取模块号、条数、负载、电源管理和与Cp重叠,common,UNSET,归属或方案,false
+K384,Board/BMC,1,unknown,board DC,,,仅计未入板卡/盘等的基础功能、管理和控制器,XD,无同机负载率，不能套用全机空闲,板级电流、辅助供电、控制器范围,common,UNSET,归属或方案,false
+K384,NIC,2,unknown,adapter DC,,,两个200 Gb/s接口，外部交换和机外光电源不计,KC|KP|NIC,不凭接口认定实装型号,板型、线缆光模块、流量与供电路径,common,UNSET,归属或方案,false
+K384,NVMe,,unknown,drive DC,,,3.4 TB local,KP|XD|SSD,不按标称容量反推盘数,厚度、启动盘、工作状态、背板和阵列卡另核,common,UNSET,归属或方案,false
+K384,NVLink,,already_counted,on board,,,四卡 HGX 直连参考，卡内功耗不重加,KP|HGX,不套八卡交换结构,核板外供电,common,UNSET,归属或方案,false
+K384,PCIe,,unknown,external to GPU board,,,独立供电的交换、重定时器及扩展,HGX|XD,参考拓扑不证明实装,交换芯片是否存在、料号及负载,common,UNSET,归属或方案,false
+K384,Fans,,unknown,chassis DC,,,XD665 示意12个风扇位置,XD|FAN,不把额定或其他风扇乘12计入,DLC或液辅、启用数、转速、温度和占空比,common,UNSET,归属或方案,false
+K384,Pump,,unknown,chassis DC,,,仅按本机取电的泵,XD|DLC,DLC冷却回路不等于机内泵,泵位置、实际输入与归属,common,UNSET,归属或方案,false
+K384,CDU and fabric,,outside,rack/facility,,,机外泵、CDU、共享网络、UPS和变压器,DLC|KP,按电源归属,不在服务器全部进线内,common,UNSET,归属或方案,false
+K384,Bridge,,unknown,signed 12 V equivalent,,,Cp漏项减交叠，加未计VRM、线损及口径校正,BR|FINE,情景显式给 Δ，54 V 仅在假定 G 可直接等效时计算,有符号，待测，不另将损耗计入交流差额,common,UNSET,归属或方案,false
+K384,PSU12/54,,unknown,230 VAC,,,12 V 和54 V 各路转换损耗，分轨均担候选,E1R|D12|D54|H665,1+2 或 2+4 仅为候选，未投支路假定无额外耗电,实装电压、均流、投运数、备用与辅助输入,common,UNSET,归属或方案,false
+K384,SA210S R4K46A,2,included,card input proxy,18,36,同型号时双卡，非实装确认,NIC|XD|KC,typical为目录典型，max只作设计上限压力,未给测试线缆、负载及表计域,typical,B,部件限定,false
+K384,SA210S R4K46A,2,included,card input proxy,35,70,同型号时双卡，非实装确认,NIC|XD|KC,typical为目录典型，max只作设计上限压力,未给测试线缆、负载及表计域,max,B,部件限定,false
+K384,S38,1,included,SSD input PS0 RMS,5,5,7450 PRO U.3 3840,SSD|XD,一台只选一个盘组和一种工况,HPE OEM固件一致性、实装、RMS向等效有功和盘前损耗均未证,S38_idle,B,部件限定,false
+K384,S38,1,included,SSD input PS0 RMS,10.5,10.5,7450 PRO U.3 3840,SSD|XD,一台只选一个盘组和一种工况,HPE OEM固件一致性、实装、RMS向等效有功和盘前损耗均未证,S38_seq_read,B,部件限定,false
+K384,S38,1,included,SSD input PS0 RMS,12.5,12.5,7450 PRO U.3 3840,SSD|XD,一台只选一个盘组和一种工况,HPE OEM固件一致性、实装、RMS向等效有功和盘前损耗均未证,S38_seq_write,B,部件限定,false
+K384,S38,1,included,SSD input PS0 RMS,8.1,8.1,7450 PRO U.3 3840,SSD|XD,一台只选一个盘组和一种工况,HPE OEM固件一致性、实装、RMS向等效有功和盘前损耗均未证,S38_random_read,B,部件限定,false
+K384,S38,1,included,SSD input PS0 RMS,10.3,10.3,7450 PRO U.3 3840,SSD|XD,一台只选一个盘组和一种工况,HPE OEM固件一致性、实装、RMS向等效有功和盘前损耗均未证,S38_random_write,B,部件限定,false
+K768,H100 SXM 80GB,4,already_counted,NVML board G,,,含板上 HBM 和已在板内的变换,KP|G4,四张实装，同一作业,上游布线与板外供电另桥接,common,UNSET,归属或方案,false
+K768,EPYC 9554,2,already_counted,RAPL_top0+2_proxy,,,仅计双顶层代理一次,KP|C5,在运四卡，完整作业规模匹配,不是完整封装或12 V输入，差量另核,common,UNSET,归属或方案,false
+K768,DDR5,,unknown,DIMM input,,,768 GB 名义分支,KP|XD|M128|D96|MDR,禁止容量直接乘瓦数,读取模块号、条数、负载、电源管理和与Cp重叠,common,UNSET,归属或方案,false
+K768,Board/BMC,1,unknown,board DC,,,仅计未入板卡/盘等的基础功能、管理和控制器,XD,无同机负载率，不能套用全机空闲,板级电流、辅助供电、控制器范围,common,UNSET,归属或方案,false
+K768,NIC,2,unknown,adapter DC,,,两个200 Gb/s接口，外部交换和机外光电源不计,KC|KP|NIC,不凭接口认定实装型号,板型、线缆光模块、流量与供电路径,common,UNSET,归属或方案,false
+K768,NVMe,,unknown,drive DC,,,3.4 TB local,KP|XD|SSD,不按标称容量反推盘数,厚度、启动盘、工作状态、背板和阵列卡另核,common,UNSET,归属或方案,false
+K768,NVLink,,already_counted,on board,,,四卡 HGX 直连参考，卡内功耗不重加,KP|HGX,不套八卡交换结构,核板外供电,common,UNSET,归属或方案,false
+K768,PCIe,,unknown,external to GPU board,,,独立供电的交换、重定时器及扩展,HGX|XD,参考拓扑不证明实装,交换芯片是否存在、料号及负载,common,UNSET,归属或方案,false
+K768,Fans,,unknown,chassis DC,,,XD665 示意12个风扇位置,XD|FAN,不把额定或其他风扇乘12计入,DLC或液辅、启用数、转速、温度和占空比,common,UNSET,归属或方案,false
+K768,Pump,,unknown,chassis DC,,,仅按本机取电的泵,XD|DLC,DLC冷却回路不等于机内泵,泵位置、实际输入与归属,common,UNSET,归属或方案,false
+K768,CDU and fabric,,outside,rack/facility,,,机外泵、CDU、共享网络、UPS和变压器,DLC|KP,按电源归属,不在服务器全部进线内,common,UNSET,归属或方案,false
+K768,Bridge,,unknown,signed 12 V equivalent,,,Cp漏项减交叠，加未计VRM、线损及口径校正,BR|FINE,情景显式给 Δ，54 V 仅在假定 G 可直接等效时计算,有符号，待测，不另将损耗计入交流差额,common,UNSET,归属或方案,false
+K768,PSU12/54,,unknown,230 VAC,,,12 V 和54 V 各路转换损耗，分轨均担候选,E1R|D12|D54|H665,1+2 或 2+4 仅为候选，未投支路假定无额外耗电,实装电压、均流、投运数、备用与辅助输入,common,UNSET,归属或方案,false
+K768,SA210S R4K46A,2,included,card input proxy,18,36,同型号时双卡，非实装确认,NIC|XD|KC,typical为目录典型，max只作设计上限压力,未给测试线缆、负载及表计域,typical,B,部件限定,false
+K768,SA210S R4K46A,2,included,card input proxy,35,70,同型号时双卡，非实装确认,NIC|XD|KC,typical为目录典型，max只作设计上限压力,未给测试线缆、负载及表计域,max,B,部件限定,false
+K768,S38,1,included,SSD input PS0 RMS,5,5,7450 PRO U.3 3840,SSD|XD,一台只选一个盘组和一种工况,HPE OEM固件一致性、实装、RMS向等效有功和盘前损耗均未证,S38_idle,B,部件限定,false
+K768,S38,1,included,SSD input PS0 RMS,10.5,10.5,7450 PRO U.3 3840,SSD|XD,一台只选一个盘组和一种工况,HPE OEM固件一致性、实装、RMS向等效有功和盘前损耗均未证,S38_seq_read,B,部件限定,false
+K768,S38,1,included,SSD input PS0 RMS,12.5,12.5,7450 PRO U.3 3840,SSD|XD,一台只选一个盘组和一种工况,HPE OEM固件一致性、实装、RMS向等效有功和盘前损耗均未证,S38_seq_write,B,部件限定,false
+K768,S38,1,included,SSD input PS0 RMS,8.1,8.1,7450 PRO U.3 3840,SSD|XD,一台只选一个盘组和一种工况,HPE OEM固件一致性、实装、RMS向等效有功和盘前损耗均未证,S38_random_read,B,部件限定,false
+K768,S38,1,included,SSD input PS0 RMS,10.3,10.3,7450 PRO U.3 3840,SSD|XD,一台只选一个盘组和一种工况,HPE OEM固件一致性、实装、RMS向等效有功和盘前损耗均未证,S38_random_write,B,部件限定,false
+K1536,H100 SXM 80GB,4,already_counted,NVML board G,,,含板上 HBM 和已在板内的变换,KP|G4,四张实装，同一作业,上游布线与板外供电另桥接,common,UNSET,归属或方案,false
+K1536,EPYC 9554,2,already_counted,RAPL_top0+2_proxy,,,仅计双顶层代理一次,KP|C5,在运四卡，完整作业规模匹配,不是完整封装或12 V输入，差量另核,common,UNSET,归属或方案,false
+K1536,DDR5,,unknown,DIMM input,,,1536 GB 名义分支,KP|XD|M128|D96|MDR,禁止容量直接乘瓦数,读取模块号、条数、负载、电源管理和与Cp重叠,common,UNSET,归属或方案,false
+K1536,Board/BMC,1,unknown,board DC,,,仅计未入板卡/盘等的基础功能、管理和控制器,XD,无同机负载率，不能套用全机空闲,板级电流、辅助供电、控制器范围,common,UNSET,归属或方案,false
+K1536,NIC,2,unknown,adapter DC,,,两个200 Gb/s接口，外部交换和机外光电源不计,KC|KP|NIC,不凭接口认定实装型号,板型、线缆光模块、流量与供电路径,common,UNSET,归属或方案,false
+K1536,NVMe,,unknown,drive DC,,,14 TB local,KP|XD|SSD,不按标称容量反推盘数,厚度、启动盘、工作状态、背板和阵列卡另核,common,UNSET,归属或方案,false
+K1536,NVLink,,already_counted,on board,,,四卡 HGX 直连参考，卡内功耗不重加,KP|HGX,不套八卡交换结构,核板外供电,common,UNSET,归属或方案,false
+K1536,PCIe,,unknown,external to GPU board,,,独立供电的交换、重定时器及扩展,HGX|XD,参考拓扑不证明实装,交换芯片是否存在、料号及负载,common,UNSET,归属或方案,false
+K1536,Fans,,unknown,chassis DC,,,XD665 示意12个风扇位置,XD|FAN,不把额定或其他风扇乘12计入,DLC或液辅、启用数、转速、温度和占空比,common,UNSET,归属或方案,false
+K1536,Pump,,unknown,chassis DC,,,仅按本机取电的泵,XD|DLC,DLC冷却回路不等于机内泵,泵位置、实际输入与归属,common,UNSET,归属或方案,false
+K1536,CDU and fabric,,outside,rack/facility,,,机外泵、CDU、共享网络、UPS和变压器,DLC|KP,按电源归属,不在服务器全部进线内,common,UNSET,归属或方案,false
+K1536,Bridge,,unknown,signed 12 V equivalent,,,Cp漏项减交叠，加未计VRM、线损及口径校正,BR|FINE,情景显式给 Δ，54 V 仅在假定 G 可直接等效时计算,有符号，待测，不另将损耗计入交流差额,common,UNSET,归属或方案,false
+K1536,PSU12/54,,unknown,230 VAC,,,12 V 和54 V 各路转换损耗，分轨均担候选,E1R|D12|D54|H665,1+2 或 2+4 仅为候选，未投支路假定无额外耗电,实装电压、均流、投运数、备用与辅助输入,common,UNSET,归属或方案,false
+K1536,SA210S R4K46A,2,included,card input proxy,18,36,同型号时双卡，非实装确认,NIC|XD|KC,typical为目录典型，max只作设计上限压力,未给测试线缆、负载及表计域,typical,B,部件限定,false
+K1536,SA210S R4K46A,2,included,card input proxy,35,70,同型号时双卡，非实装确认,NIC|XD|KC,typical为目录典型，max只作设计上限压力,未给测试线缆、负载及表计域,max,B,部件限定,false
+K1536,S15a,1,included,SSD input PS0 RMS,5,5,7450 PRO U.3 15360 7mm,SSD|XD,一台只选一个盘组和一种工况,HPE OEM固件一致性、实装、RMS向等效有功和盘前损耗均未证,S15a_idle,B,部件限定,false
+K1536,S15a,1,included,SSD input PS0 RMS,12.1,12.1,7450 PRO U.3 15360 7mm,SSD|XD,一台只选一个盘组和一种工况,HPE OEM固件一致性、实装、RMS向等效有功和盘前损耗均未证,S15a_seq_read,B,部件限定,false
+K1536,S15a,1,included,SSD input PS0 RMS,15,15,7450 PRO U.3 15360 7mm,SSD|XD,一台只选一个盘组和一种工况,HPE OEM固件一致性、实装、RMS向等效有功和盘前损耗均未证,S15a_seq_write,B,部件限定,false
+K1536,S15a,1,included,SSD input PS0 RMS,12.1,12.1,7450 PRO U.3 15360 7mm,SSD|XD,一台只选一个盘组和一种工况,HPE OEM固件一致性、实装、RMS向等效有功和盘前损耗均未证,S15a_random_read,B,部件限定,false
+K1536,S15a,1,included,SSD input PS0 RMS,12.1,12.1,7450 PRO U.3 15360 7mm,SSD|XD,一台只选一个盘组和一种工况,HPE OEM固件一致性、实装、RMS向等效有功和盘前损耗均未证,S15a_random_write,B,部件限定,false
+K1536,S15b,1,included,SSD input PS0 RMS,5,5,7450 PRO U.3 15360 15mm,SSD|XD,一台只选一个盘组和一种工况,HPE OEM固件一致性、实装、RMS向等效有功和盘前损耗均未证,S15b_idle,B,部件限定,false
+K1536,S15b,1,included,SSD input PS0 RMS,12.1,12.1,7450 PRO U.3 15360 15mm,SSD|XD,一台只选一个盘组和一种工况,HPE OEM固件一致性、实装、RMS向等效有功和盘前损耗均未证,S15b_seq_read,B,部件限定,false
+K1536,S15b,1,included,SSD input PS0 RMS,16.6,16.6,7450 PRO U.3 15360 15mm,SSD|XD,一台只选一个盘组和一种工况,HPE OEM固件一致性、实装、RMS向等效有功和盘前损耗均未证,S15b_seq_write,B,部件限定,false
+K1536,S15b,1,included,SSD input PS0 RMS,12.1,12.1,7450 PRO U.3 15360 15mm,SSD|XD,一台只选一个盘组和一种工况,HPE OEM固件一致性、实装、RMS向等效有功和盘前损耗均未证,S15b_random_read,B,部件限定,false
+K1536,S15b,1,included,SSD input PS0 RMS,12.1,12.1,7450 PRO U.3 15360 15mm,SSD|XD,一台只选一个盘组和一种工况,HPE OEM固件一致性、实装、RMS向等效有功和盘前损耗均未证,S15b_random_write,B,部件限定,false
+K1536,S76,2,included,SSD input PS0 RMS,5,10,7450 PRO U.3 7680,SSD|XD,一台只选一个盘组和一种工况,HPE OEM固件一致性、实装、RMS向等效有功和盘前损耗均未证,S76_idle,B,部件限定,false
+K1536,S76,2,included,SSD input PS0 RMS,12.1,24.2,7450 PRO U.3 7680,SSD|XD,一台只选一个盘组和一种工况,HPE OEM固件一致性、实装、RMS向等效有功和盘前损耗均未证,S76_seq_read,B,部件限定,false
+K1536,S76,2,included,SSD input PS0 RMS,15,30,7450 PRO U.3 7680,SSD|XD,一台只选一个盘组和一种工况,HPE OEM固件一致性、实装、RMS向等效有功和盘前损耗均未证,S76_seq_write,B,部件限定,false
+K1536,S76,2,included,SSD input PS0 RMS,12.1,24.2,7450 PRO U.3 7680,SSD|XD,一台只选一个盘组和一种工况,HPE OEM固件一致性、实装、RMS向等效有功和盘前损耗均未证,S76_random_read,B,部件限定,false
+K1536,S76,2,included,SSD input PS0 RMS,12.1,24.2,7450 PRO U.3 7680,SSD|XD,一台只选一个盘组和一种工况,HPE OEM固件一致性、实装、RMS向等效有功和盘前损耗均未证,S76_random_write,B,部件限定,false
+K1536,S38,4,included,SSD input PS0 RMS,5,20,7450 PRO U.3 3840,SSD|XD,一台只选一个盘组和一种工况,HPE OEM固件一致性、实装、RMS向等效有功和盘前损耗均未证,S38_idle,B,部件限定,false
+K1536,S38,4,included,SSD input PS0 RMS,10.5,42,7450 PRO U.3 3840,SSD|XD,一台只选一个盘组和一种工况,HPE OEM固件一致性、实装、RMS向等效有功和盘前损耗均未证,S38_seq_read,B,部件限定,false
+K1536,S38,4,included,SSD input PS0 RMS,12.5,50,7450 PRO U.3 3840,SSD|XD,一台只选一个盘组和一种工况,HPE OEM固件一致性、实装、RMS向等效有功和盘前损耗均未证,S38_seq_write,B,部件限定,false
+K1536,S38,4,included,SSD input PS0 RMS,8.1,32.4,7450 PRO U.3 3840,SSD|XD,一台只选一个盘组和一种工况,HPE OEM固件一致性、实装、RMS向等效有功和盘前损耗均未证,S38_random_read,B,部件限定,false
+K1536,S38,4,included,SSD input PS0 RMS,10.3,41.2,7450 PRO U.3 3840,SSD|XD,一台只选一个盘组和一种工况,HPE OEM固件一致性、实装、RMS向等效有功和盘前损耗均未证,S38_random_write,B,部件限定,false
