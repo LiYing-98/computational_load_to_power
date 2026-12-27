@@ -1,0 +1,128 @@
+{
+  "python": "3.12.16",
+  "kit_sha256": "690d24c04a3b25caf5e3ec921fbb6c208629564a952ab129963883b5e73d5613",
+  "steps": [
+    {
+      "name": "preflight",
+      "command": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "$KIT\\checks\\check.py"
+      ],
+      "returncode": 0,
+      "output": "KIT OK: hashes, 96 windows, 384 archived references, 714 test cases and comparator guard.\nPREFLIGHT ONLY. No local model tested.\n"
+    },
+    {
+      "name": "single",
+      "command": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "$MODULE\\external.py"
+      ],
+      "returncode": 0,
+      "output": "{\n  \"network_kW\": 8.50984,\n  \"storage_kW\": 2.648,\n  \"rack_it_kW\": 0.2768,\n  \"known_shared_kW\": 11.43464,\n  \"shared_kW\": 11.43464,\n  \"it_kW\": 528.7576290496852,\n  \"shared_kWh\": 2.85866,\n  \"it_kWh\": 132.1894072624213,\n  \"status\": \"scenario\",\n  \"reason\": \"\",\n  \"trace\": {\n    \"method\": \"profile\",\n    \"sources\": [\n      \"demo32 | 100 台，32 台/组，站点向上取整 4 组\",\n      \"network/@demo32/network/0 | N1 | dell_z9864f_atis | 8 × (1063.73 + 0) W\",\n      \"storage/@demo32/storage/0 | S1 | ibm_fs5300_12 | 4 × (662.0 + 0) W\",\n      \"rack_it/@demo32/rack_it/0 | R1 | aten_kg0016_220 | 8 × (34.6 + 0) W\"\n    ],\n    \"items\": [\n      {\n        \"group\": \"network\",\n        \"id\": \"@demo32/network/0\",\n        \"count\": 8,\n        \"device\": \"dell_z9864f_atis\",\n        \"unit_W\": 1063.73,\n        \"extra_optics_W\": 0,\n        \"kW\": 8.50984,\n        \"source\": \"N1\",\n        \"template\": true\n      },\n      {\n        \"group\": \"storage\",\n        \"id\": \"@demo32/storage/0\",\n        \"count\": 4,\n        \"device\": \"ibm_fs5300_12\",\n        \"unit_W\": 662.0,\n        \"extra_optics_W\": 0,\n        \"kW\": 2.648,\n        \"source\": \"S1\",\n        \"template\": true\n      },\n      {\n        \"group\": \"rack_it\",\n        \"id\": \"@demo32/rack_it/0\",\n        \"count\": 8,\n        \"device\": \"aten_kg0016_220\",\n        \"unit_W\": 34.6,\n        \"extra_optics_W\": 0,\n        \"kW\": 0.2768,\n        \"source\": \"R1\",\n        \"template\": true\n      }\n    ],\n    \"version\": \"1.0.1\",\n    \"profile\": {\n      \"id\": \"demo32\",\n      \"basis\": \"人为给定三类设备的等效数量。只用于试算和检验，不代表真实部署、兼容组合或通用配比。\",\n      \"hosts\": 100,\n      \"hosts_per_block\": 32,\n      \"blocks\": 4\n    }\n  },\n  \"formal\": false\n}\n"
+    },
+    {
+      "name": "study",
+      "command": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "$MODULE\\study.py",
+        "--out",
+        "$OUT\\results"
+      ],
+      "returncode": 0,
+      "output": "PASS: seven scenarios, editable inventory, V0.2 model/gap, storage step, missing/duplicate, network loads.\n"
+    },
+    {
+      "name": "forecast_csv",
+      "command": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "$MODULE\\batch.py",
+        "--input",
+        "$KIT\\data\\server_day.csv",
+        "--profile",
+        "demo32",
+        "--out",
+        "$OUT\\results\\export.csv"
+      ],
+      "returncode": 0,
+      "output": "{\"output\": \"$OUT\\\\results\\\\export.csv\", \"counts\": {\"scenario\": 96}, \"missing_s\": 0.0, \"it\": {\"valid_s\": 86400.0, \"known_kWh\": 13151.139918856567, \"complete\": true, \"period_kWh\": 13151.139918856567, \"mean_kW\": 547.9641632856903, \"peak_window_kW\": 577.2766026926269, \"peak_starts\": [\"2026-01-01T12:45:00+08:00\", \"2026-01-01T13:00:00+08:00\", \"2026-01-01T13:15:00+08:00\"]}}\n"
+    },
+    {
+      "name": "model",
+      "command": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "$KIT\\checks\\check.py",
+        "--module",
+        "$MODULE\\external.py",
+        "--out",
+        "$OUT\\audit\\checks"
+      ],
+      "returncode": 0,
+      "output": "KIT OK: hashes, 96 windows, 384 archived references, 714 test cases and comparator guard.\nMODEL CHECK: 714/714 passed; 0 failed. Output: $OUT\\audit\\checks\n"
+    },
+    {
+      "name": "export",
+      "command": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "$KIT\\checks\\check.py",
+        "--export",
+        "$OUT\\results\\export.csv"
+      ],
+      "returncode": 0,
+      "output": "KIT OK: hashes, 96 windows, 384 archived references, 714 test cases and comparator guard.\nEXPORT OK: 96 windows and daily energy, demo32.\n"
+    },
+    {
+      "name": "unittest",
+      "command": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "returncode": 0,
+      "output": "test_broken_numeric_in_a_single_window (test_batch.BatchTests.test_broken_numeric_in_a_single_window) ... ok\ntest_conflicting_coverage_never_scored (test_batch.BatchTests.test_conflicting_coverage_never_scored) ... ok\ntest_explicit_selection_and_skip_racks (test_batch.BatchTests.test_explicit_selection_and_skip_racks) ... ok\ntest_gap_at_either_end (test_batch.BatchTests.test_gap_at_either_end) ... ok\ntest_identifiers_and_double_counting (test_batch.BatchTests.test_identifiers_and_double_counting) ... ok\ntest_independent_clock_and_weighted_average (test_batch.BatchTests.test_independent_clock_and_weighted_average) ... ok\ntest_output_may_not_replace_input_or_previous_result (test_batch.BatchTests.test_output_may_not_replace_input_or_previous_result) ... ok\ntest_separate_valid_time (test_batch.BatchTests.test_separate_valid_time) ... ok\ntest_v02_requires_metadata_and_preserves_facility_gaps (test_batch.BatchTests.test_v02_requires_metadata_and_preserves_facility_gaps) ... ok\ntest_whole_plan_switch_and_invalid_row (test_batch.BatchTests.test_whole_plan_switch_and_invalid_row) ... ok\ntest_conflict_before_missing (test_external.ExternalTests.test_conflict_before_missing) ... ok\ntest_inventory_integer_milliwatts (test_external.ExternalTests.test_inventory_integer_milliwatts) ... ok\ntest_missing_inside_inventory (test_external.ExternalTests.test_missing_inside_inventory) ... ok\ntest_nonfinite_and_boolean (test_external.ExternalTests.test_nonfinite_and_boolean) ... ok\ntest_optics_only_when_explicitly_excluded (test_external.ExternalTests.test_optics_only_when_explicitly_excluded) ... ok\ntest_profile_override_and_call_isolation (test_external.ExternalTests.test_profile_override_and_call_isolation) ... ok\ntest_template_cannot_infer_power_from_zero_installed_servers (test_external.ExternalTests.test_template_cannot_infer_power_from_zero_installed_servers) ... ok\ntest_time_and_preexisting_readings (test_external.ExternalTests.test_time_and_preexisting_readings) ... ok\ntest_unknown_profile_and_unsupported_unit (test_external.ExternalTests.test_unknown_profile_and_unsupported_unit) ... ok\ntest_zero_missing_and_no_plan (test_external.ExternalTests.test_zero_missing_and_no_plan) ... ok\ntest_isolated_runtime_and_parameters (test_portable.PortableTests.test_isolated_runtime_and_parameters) ... ok\ntest_absolute_tolerance_at_large_scale (test_revision.RevisionTests.test_absolute_tolerance_at_large_scale) ... ok\ntest_csv_decimal_boundary_before_float_rounding (test_revision.RevisionTests.test_csv_decimal_boundary_before_float_rounding) ... ok\ntest_csv_text_and_independent_valid_windows (test_revision.RevisionTests.test_csv_text_and_independent_valid_windows) ... ok\ntest_csv_unknown_optics_keep_server_only (test_revision.RevisionTests.test_csv_unknown_optics_keep_server_only) ... ok\ntest_each_status_must_allow_the_reading (test_revision.RevisionTests.test_each_status_must_allow_the_reading) ... ok\ntest_energy_at_both_limits_and_beyond (test_revision.RevisionTests.test_energy_at_both_limits_and_beyond) ... ok\ntest_energy_without_power (test_revision.RevisionTests.test_energy_without_power) ... ok\ntest_incomplete_inventory_and_explicit_zero (test_revision.RevisionTests.test_incomplete_inventory_and_explicit_zero) ... ok\ntest_invalid_rows_take_priority_over_missing_optics (test_revision.RevisionTests.test_invalid_rows_take_priority_over_missing_optics) ... ok\ntest_mixed_network_known_body_once (test_revision.RevisionTests.test_mixed_network_known_body_once) ... ok\n\n----------------------------------------------------------------------\nRan 31 tests in 1.690s\n\nOK\n"
+    },
+    {
+      "name": "figure",
+      "command": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "$MODULE\\tools\\figure.py",
+        "$OUT\\results"
+      ],
+      "returncode": 0,
+      "output": ""
+    }
+  ],
+  "status": "PASS",
+  "passed_calls": 714,
+  "boundary_cases": 42,
+  "scenarios_crosschecked": 7,
+  "cli_matches_demo": true,
+  "used_local_repo": false
+}

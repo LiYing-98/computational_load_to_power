@@ -3,9 +3,13 @@ import csv
 import json
 import math
 from datetime import datetime, timedelta, timezone
+from decimal import Decimal, InvalidOperation
+from fractions import Fraction
 from pathlib import Path
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
+ENERGY_TOL_KWH = Fraction("0.000001")
+SERVER_STATES = {"status": ("scenario", "upstream"), "server_status": ("scenario",)}
 DATA = Path(__file__).resolve().parent / "data"
 GROUPS = ("network", "storage", "rack_it")
 FIELDS = tuple(k + "_kW" for k in GROUPS) + (
@@ -61,7 +65,23 @@ def interval(w):
     return t, end
 
 
-def _validate_window(w):
+def _exact_reading(w, key, csv_row):
+    """对账用原始十进制值。CSV 先经常规类型校验，避免 float 舍掉容差外的尾数。"""
+    value = w[key]
+    if csv_row is None or key not in csv_row:
+        return Fraction(str(value))
+    text = str(csv_row[key]).strip()
+    try:
+        number = Decimal(text)
+    except InvalidOperation:
+        raise ValueError(f"{key} 不是有效十进制数") from None
+    require("_" not in text and number.is_finite() and number >= 0 and
+            float(number) == value and (value != 0 or number == 0),
+            f"{key} 原始数值非法或超出可表示范围")
+    return Fraction(number) if number else Fraction(0)
+
+
+def _validate_window(w, csv_row):
     require(isinstance(w, dict), "window 应为对象")
     for key in ("site", "series"):
         _text(w.get(key), key)
@@ -81,14 +101,23 @@ def _validate_window(w):
         require(w.get(key) is None, f"上游 {key} 已给值或单位冲突，勿重复计算")
     if w.get("hosts") is not None:
         _num(w["hosts"], "hosts", True)
-    for key in ("server_kW", "ref_kW"):
+    for key in ("server_kW", "server_kWh", "ref_kW"):
         if w.get(key) is not None:
             _num(w[key], key)
+    energy = None if w.get("server_kWh") is None else _exact_reading(w, "server_kWh", csv_row)
     if w.get("server_kW") is not None:
+        for key, allowed in SERVER_STATES.items():
+            if key in w:
+                require(_text(w[key], key).casefold() in allowed,
+                        f"{key} 与有值的 server_kW 冲突或状态未登记")
         require(w.get("scope_coverage", "complete") == "complete" and
-                _num(w.get("time_coverage", 1), "time_coverage") == 1 and
-                all(w.get(k) not in ("partial", "rejected", "not_connected", "missing")
-                    for k in ("status", "server_status")), "服务器读数与上游覆盖声明冲突")
+                _num(w.get("time_coverage", 1), "time_coverage") == 1,
+                "服务器读数与上游覆盖声明冲突")
+        if energy is not None:
+            power = _exact_reading(w, "server_kW", csv_row)
+            seconds = _exact_reading(w, "duration_s", csv_row)
+            require(abs(energy - power * seconds / 3600) <= ENERGY_TOL_KWH,
+                    "server_kWh 与 server_kW 按 duration_s 积分的偏差超过 0.000001 kWh")
 
 
 def _catalog():
@@ -142,13 +171,15 @@ def _item(row, group, ids, lookup, trace, gaps, generated):
     if n is not None:
         _num(n, f"{tag}.count", True)
     require(not ("unit_W" in row and "device" in row), f"{tag} 型号与单台瓦数互斥")
-    extra = row.get("extra_optics_W", 0)
+    excluded = row.get("optics_excluded")
+    extra = row.get("extra_optics_W") if excluded is True else 0
     if "extra_optics_W" in row or "optics_excluded" in row:
         require(group == "network" and "device" not in row and
-                type(row.get("optics_excluded")) is bool, f"{tag} 光模块边界不合法")
+                type(excluded) is bool, f"{tag} 光模块边界不合法")
         if "extra_optics_W" in row:
-            require(row["optics_excluded"] is True, f"{tag} 未声明排除光模块")
-            _num(extra, f"{tag}.extra_optics_W")
+            require(excluded is True, f"{tag} 未声明排除光模块")
+            if extra is not None:
+                _num(extra, f"{tag}.extra_optics_W")
     unit, device, source = row.get("unit_W"), row.get("device"), "用户清单"
     if "device" in row:
         if device is not None:
@@ -165,16 +196,29 @@ def _item(row, group, ids, lookup, trace, gaps, generated):
         gaps.append(f"{tag} 模板缺少正装机台数" if generated else f"{tag} 缺投运数量")
     if unit is None:
         gaps.append(f"{tag} {source} 缺单台瓦数")
-    power = None if n is None or unit is None else _num(n * (unit + extra) / 1000, tag)
+    missing_optics = extra is None and n is not None and n > 0
+    if missing_optics:
+        gaps.append(f"{tag} 机身不含光模块，缺每台 extra_optics_W")
+    # 分开返回可计入小计的已知功率和整组功率，未知增量不能补为零。
+    known = None
+    if n is not None and unit is not None:
+        known = _num(n * (unit if extra is None else unit + extra) / 1000, tag)
+    power = None if missing_optics else known
+    addition = "光模块未知" if extra is None else extra
     trace["sources"].append(f"{group}/{tag} | {source} | {device or '自填'} | "
-                            f"{n} × ({unit} + {extra}) W")
-    trace["items"].append(dict(group=group, id=tag, count=n, device=device, unit_W=unit,
-                               extra_optics_W=extra, kW=power, source=source, template=generated))
-    return power
+                            f"{n} × ({unit} + {addition}) W")
+    item = dict(group=group, id=tag, count=n, device=device, unit_W=unit,
+                extra_optics_W=extra, kW=power, source=source, template=generated)
+    if excluded is not None:
+        item["optics_excluded"] = excluded
+    if missing_optics:
+        item["known_kW"] = known
+    trace["items"].append(item)
+    return known, power
 
 
-def _calculate(w, plan):
-    _validate_window(w)
+def _calculate(w, plan, csv_row):
+    _validate_window(w, csv_row)
     _keys(plan, {"total_kW", "groups", "profile"}, "plan")
     out = dict.fromkeys(FIELDS)
     trace = dict(method="none", sources=[], items=[], version=VERSION)
@@ -202,8 +246,9 @@ def _calculate(w, plan):
                 require(spec, f"{group} 设备清单不能为空，确认无设备请填 0")
                 if catalog is None and any(isinstance(r, dict) and "device" in r for r in spec):
                     catalog = _catalog()
-                values = [_item(r, group, ids, catalog, trace, gaps, generated) for r in spec]
-                known.extend(x for x in values if x is not None)
+                items = [_item(r, group, ids, catalog, trace, gaps, generated) for r in spec]
+                known.extend(subtotal for subtotal, _ in items if subtotal is not None)
+                values = [power for _, power in items]
                 if None in values:
                     continue
                 value = math.fsum(values)
@@ -229,10 +274,10 @@ def _calculate(w, plan):
                 trace=trace, formal=False)
 
 
-def estimate(window, plan):
+def estimate(window, plan, *, _csv_row=None):
     """单个站点、一个时间窗。无方案传 {}。每次读取所选参数，避免跨项目缓存。"""
     try:
-        return _calculate(window, plan)
+        return _calculate(window, plan, _csv_row)
     except (ValueError, TypeError, KeyError, OverflowError, OSError, csv.Error) as exc:
         return dict(dict.fromkeys(FIELDS), formal=False, status="rejected",
                     reason=str(exc) or type(exc).__name__, trace={})

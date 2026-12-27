@@ -55,7 +55,7 @@ def read_site(path, site=None, series=None):
             require(raw.get("scope", "服务器集群功率") == "服务器集群功率" and
                     raw["boundary"] == "AC_input", f"第 {line} 行计量边界错误")
             w = {k:raw[k] for k in ("start", "spatial_level", "boundary", "site", "series")}
-            for k in ("slot", "duration_s", "hosts", "server_kW", "ref_kW"):
+            for k in ("slot", "duration_s", "hosts", "server_kW", "server_kWh", "ref_kW"):
                 w[k] = _number(raw.get(k), k in ("slot", "hosts"))
             for k in ("status", "server_status", "scope_coverage", "timezone", "scope_id"):
                 if k in raw:
@@ -124,7 +124,7 @@ def calculate(rows, plan, *, changes=(), start=None, seconds=86400):
     starts, timeline = _timeline(rows, start, seconds)
     results, records = [], []
     for (w, raw), current in zip(rows, _plans(starts, plan, changes)):
-        r = estimate(w, current)
+        r = estimate(w, current, _csv_row=raw)
         trace = r["trace"]
         status = r["status"]
         row = {**raw, **{k:r[k] for k in FIELDS}}
@@ -136,7 +136,7 @@ def calculate(rows, plan, *, changes=(), start=None, seconds=86400):
                                              separators=(",", ":")))
         results.append(row)
         server = w["server_kW"]
-        if status == "rejected" and estimate(w, {})["status"] == "rejected":
+        if status == "rejected" and estimate(w, {}, _csv_row=raw)["status"] == "rejected":
             server = None
         records.append((w, dict(server=server, shared=r["shared_kW"], it=r["it_kW"])))
     summary = dict(version=VERSION, formal=False, site=rows[0][0]["site"], series=rows[0][0]["series"],

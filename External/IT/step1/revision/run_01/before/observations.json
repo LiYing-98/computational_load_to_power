@@ -1,0 +1,2051 @@
+[
+  {
+    "id": "S01",
+    "label": "无状态列的历史输入",
+    "passed": true,
+    "error": "",
+    "actual": {
+      "network_kW": null,
+      "storage_kW": null,
+      "rack_it_kW": null,
+      "known_shared_kW": 4,
+      "shared_kW": 4,
+      "it_kW": 104,
+      "shared_kWh": 1.0,
+      "it_kWh": 26.0,
+      "status": "scenario",
+      "reason": "",
+      "trace": {
+        "method": "total",
+        "sources": [
+          "用户全部机外合计 4 kW"
+        ],
+        "items": [],
+        "version": "1.0.0"
+      },
+      "formal": false
+    }
+  },
+  {
+    "id": "S02",
+    "label": "兼容旧 status 与服务器状态",
+    "passed": true,
+    "error": "",
+    "actual": {
+      "network_kW": null,
+      "storage_kW": null,
+      "rack_it_kW": null,
+      "known_shared_kW": 4,
+      "shared_kW": 4,
+      "it_kW": 104,
+      "shared_kWh": 1.0,
+      "it_kWh": 26.0,
+      "status": "scenario",
+      "reason": "",
+      "trace": {
+        "method": "total",
+        "sources": [
+          "用户全部机外合计 4 kW"
+        ],
+        "items": [],
+        "version": "1.0.0"
+      },
+      "formal": false
+    }
+  },
+  {
+    "id": "S03",
+    "label": "合法状态忽略大小写和两侧空白",
+    "passed": true,
+    "error": "",
+    "actual": {
+      "network_kW": null,
+      "storage_kW": null,
+      "rack_it_kW": null,
+      "known_shared_kW": 4,
+      "shared_kW": 4,
+      "it_kW": 104,
+      "shared_kWh": 1.0,
+      "it_kWh": 26.0,
+      "status": "scenario",
+      "reason": "",
+      "trace": {
+        "method": "total",
+        "sources": [
+          "用户全部机外合计 4 kW"
+        ],
+        "items": [],
+        "version": "1.0.0"
+      },
+      "formal": false
+    }
+  },
+  {
+    "id": "S04",
+    "label": "真实零值仍有效",
+    "passed": true,
+    "error": "",
+    "actual": {
+      "network_kW": null,
+      "storage_kW": null,
+      "rack_it_kW": null,
+      "known_shared_kW": 4,
+      "shared_kW": 4,
+      "it_kW": 4,
+      "shared_kWh": 1.0,
+      "it_kWh": 1.0,
+      "status": "scenario",
+      "reason": "",
+      "trace": {
+        "method": "total",
+        "sources": [
+          "用户全部机外合计 4 kW"
+        ],
+        "items": [],
+        "version": "1.0.0"
+      },
+      "formal": false
+    }
+  },
+  {
+    "id": "S05",
+    "label": "尾空格加伪零",
+    "passed": false,
+    "error": "ValueError: status: actual='scenario', expected='rejected'",
+    "actual": {
+      "network_kW": null,
+      "storage_kW": null,
+      "rack_it_kW": null,
+      "known_shared_kW": 4,
+      "shared_kW": 4,
+      "it_kW": 4,
+      "shared_kWh": 1.0,
+      "it_kWh": 1.0,
+      "status": "scenario",
+      "reason": "",
+      "trace": {
+        "method": "total",
+        "sources": [
+          "用户全部机外合计 4 kW"
+        ],
+        "items": [],
+        "version": "1.0.0"
+      },
+      "formal": false
+    }
+  },
+  {
+    "id": "S06",
+    "label": "大写服务器缺项加数值",
+    "passed": false,
+    "error": "ValueError: status: actual='scenario', expected='rejected'",
+    "actual": {
+      "network_kW": null,
+      "storage_kW": null,
+      "rack_it_kW": null,
+      "known_shared_kW": 4,
+      "shared_kW": 4,
+      "it_kW": 104,
+      "shared_kWh": 1.0,
+      "it_kWh": 26.0,
+      "status": "scenario",
+      "reason": "",
+      "trace": {
+        "method": "total",
+        "sources": [
+          "用户全部机外合计 4 kW"
+        ],
+        "items": [],
+        "version": "1.0.0"
+      },
+      "formal": false
+    }
+  },
+  {
+    "id": "S07",
+    "label": "两状态独立检查",
+    "passed": false,
+    "error": "ValueError: status: actual='scenario', expected='rejected'",
+    "actual": {
+      "network_kW": null,
+      "storage_kW": null,
+      "rack_it_kW": null,
+      "known_shared_kW": 4,
+      "shared_kW": 4,
+      "it_kW": 104,
+      "shared_kWh": 1.0,
+      "it_kWh": 26.0,
+      "status": "scenario",
+      "reason": "",
+      "trace": {
+        "method": "total",
+        "sources": [
+          "用户全部机外合计 4 kW"
+        ],
+        "items": [],
+        "version": "1.0.0"
+      },
+      "formal": false
+    }
+  },
+  {
+    "id": "S08",
+    "label": "合法服务器状态不能掩盖拒绝",
+    "passed": false,
+    "error": "ValueError: status: actual='scenario', expected='rejected'",
+    "actual": {
+      "network_kW": null,
+      "storage_kW": null,
+      "rack_it_kW": null,
+      "known_shared_kW": 4,
+      "shared_kW": 4,
+      "it_kW": 104,
+      "shared_kWh": 1.0,
+      "it_kWh": 26.0,
+      "status": "scenario",
+      "reason": "",
+      "trace": {
+        "method": "total",
+        "sources": [
+          "用户全部机外合计 4 kW"
+        ],
+        "items": [],
+        "version": "1.0.0"
+      },
+      "formal": false
+    }
+  },
+  {
+    "id": "S09",
+    "label": "未接入与功率矛盾",
+    "passed": false,
+    "error": "ValueError: status: actual='scenario', expected='rejected'",
+    "actual": {
+      "network_kW": null,
+      "storage_kW": null,
+      "rack_it_kW": null,
+      "known_shared_kW": 4,
+      "shared_kW": 4,
+      "it_kW": 4,
+      "shared_kWh": 1.0,
+      "it_kWh": 1.0,
+      "status": "scenario",
+      "reason": "",
+      "trace": {
+        "method": "total",
+        "sources": [
+          "用户全部机外合计 4 kW"
+        ],
+        "items": [],
+        "version": "1.0.0"
+      },
+      "formal": false
+    }
+  },
+  {
+    "id": "S10",
+    "label": "未登记状态不可自动放行",
+    "passed": false,
+    "error": "ValueError: status: actual='scenario', expected='rejected'",
+    "actual": {
+      "network_kW": null,
+      "storage_kW": null,
+      "rack_it_kW": null,
+      "known_shared_kW": 4,
+      "shared_kW": 4,
+      "it_kW": 104,
+      "shared_kWh": 1.0,
+      "it_kWh": 26.0,
+      "status": "scenario",
+      "reason": "",
+      "trace": {
+        "method": "total",
+        "sources": [
+          "用户全部机外合计 4 kW"
+        ],
+        "items": [],
+        "version": "1.0.0"
+      },
+      "formal": false
+    }
+  },
+  {
+    "id": "S11",
+    "label": "显式空白状态与有值功率",
+    "passed": false,
+    "error": "ValueError: status: actual='scenario', expected='rejected'",
+    "actual": {
+      "network_kW": null,
+      "storage_kW": null,
+      "rack_it_kW": null,
+      "known_shared_kW": 4,
+      "shared_kW": 4,
+      "it_kW": 104,
+      "shared_kWh": 1.0,
+      "it_kWh": 26.0,
+      "status": "scenario",
+      "reason": "",
+      "trace": {
+        "method": "total",
+        "sources": [
+          "用户全部机外合计 4 kW"
+        ],
+        "items": [],
+        "version": "1.0.0"
+      },
+      "formal": false
+    }
+  },
+  {
+    "id": "S12",
+    "label": "缺失窗可保留机外",
+    "passed": true,
+    "error": "",
+    "actual": {
+      "network_kW": null,
+      "storage_kW": null,
+      "rack_it_kW": null,
+      "known_shared_kW": 4,
+      "shared_kW": 4,
+      "it_kW": null,
+      "shared_kWh": 1.0,
+      "it_kWh": null,
+      "status": "partial",
+      "reason": "缺服务器交流输入 server_kW",
+      "trace": {
+        "method": "total",
+        "sources": [
+          "用户全部机外合计 4 kW"
+        ],
+        "items": [],
+        "version": "1.0.0"
+      },
+      "formal": false
+    }
+  },
+  {
+    "id": "O01",
+    "label": "明确排除，附加值漏填",
+    "passed": false,
+    "error": "ValueError: status: actual='scenario', expected='partial'",
+    "actual": {
+      "network_kW": 4.0,
+      "storage_kW": 0,
+      "rack_it_kW": 0,
+      "known_shared_kW": 4.0,
+      "shared_kW": 4.0,
+      "it_kW": 104.0,
+      "shared_kWh": 1.0,
+      "it_kWh": 26.0,
+      "status": "scenario",
+      "reason": "",
+      "trace": {
+        "method": "groups",
+        "sources": [
+          "network/sw | 用户清单 | 自填 | 8 × (500 + 0) W",
+          "storage | 用户类别合计 0 kW",
+          "rack_it | 用户类别合计 0 kW"
+        ],
+        "items": [
+          {
+            "group": "network",
+            "id": "sw",
+            "count": 8,
+            "device": null,
+            "unit_W": 500,
+            "extra_optics_W": 0,
+            "kW": 4.0,
+            "source": "用户清单",
+            "template": false
+          }
+        ],
+        "version": "1.0.0"
+      },
+      "formal": false
+    }
+  },
+  {
+    "id": "O02",
+    "label": "明确排除，附加值 null，另有存储",
+    "passed": false,
+    "error": "ValueError: status: actual='rejected', expected='partial'",
+    "actual": {
+      "network_kW": null,
+      "storage_kW": null,
+      "rack_it_kW": null,
+      "known_shared_kW": null,
+      "shared_kW": null,
+      "it_kW": null,
+      "shared_kWh": null,
+      "it_kWh": null,
+      "formal": false,
+      "status": "rejected",
+      "reason": "sw.extra_optics_W 需非负有限数值",
+      "trace": {}
+    }
+  },
+  {
+    "id": "O03",
+    "label": "明确排除，确认额外值为零",
+    "passed": false,
+    "error": "ValueError: missing optics_excluded",
+    "actual": {
+      "network_kW": 4.0,
+      "storage_kW": 0,
+      "rack_it_kW": 0,
+      "known_shared_kW": 4.0,
+      "shared_kW": 4.0,
+      "it_kW": 104.0,
+      "shared_kWh": 1.0,
+      "it_kWh": 26.0,
+      "status": "scenario",
+      "reason": "",
+      "trace": {
+        "method": "groups",
+        "sources": [
+          "network/sw | 用户清单 | 自填 | 8 × (500 + 0) W",
+          "storage | 用户类别合计 0 kW",
+          "rack_it | 用户类别合计 0 kW"
+        ],
+        "items": [
+          {
+            "group": "network",
+            "id": "sw",
+            "count": 8,
+            "device": null,
+            "unit_W": 500,
+            "extra_optics_W": 0,
+            "kW": 4.0,
+            "source": "用户清单",
+            "template": false
+          }
+        ],
+        "version": "1.0.0"
+      },
+      "formal": false
+    }
+  },
+  {
+    "id": "O04",
+    "label": "明确排除，每台另计 50 W",
+    "passed": false,
+    "error": "ValueError: missing optics_excluded",
+    "actual": {
+      "network_kW": 4.4,
+      "storage_kW": 0,
+      "rack_it_kW": 0,
+      "known_shared_kW": 4.4,
+      "shared_kW": 4.4,
+      "it_kW": 104.4,
+      "shared_kWh": 1.1,
+      "it_kWh": 26.1,
+      "status": "scenario",
+      "reason": "",
+      "trace": {
+        "method": "groups",
+        "sources": [
+          "network/sw | 用户清单 | 自填 | 8 × (500 + 50) W",
+          "storage | 用户类别合计 0 kW",
+          "rack_it | 用户类别合计 0 kW"
+        ],
+        "items": [
+          {
+            "group": "network",
+            "id": "sw",
+            "count": 8,
+            "device": null,
+            "unit_W": 500,
+            "extra_optics_W": 50,
+            "kW": 4.4,
+            "source": "用户清单",
+            "template": false
+          }
+        ],
+        "version": "1.0.0"
+      },
+      "formal": false
+    }
+  },
+  {
+    "id": "O05",
+    "label": "已包含，保留声明",
+    "passed": false,
+    "error": "ValueError: missing optics_excluded",
+    "actual": {
+      "network_kW": 4.0,
+      "storage_kW": 0,
+      "rack_it_kW": 0,
+      "known_shared_kW": 4.0,
+      "shared_kW": 4.0,
+      "it_kW": 104.0,
+      "shared_kWh": 1.0,
+      "it_kWh": 26.0,
+      "status": "scenario",
+      "reason": "",
+      "trace": {
+        "method": "groups",
+        "sources": [
+          "network/sw | 用户清单 | 自填 | 8 × (500 + 0) W",
+          "storage | 用户类别合计 0 kW",
+          "rack_it | 用户类别合计 0 kW"
+        ],
+        "items": [
+          {
+            "group": "network",
+            "id": "sw",
+            "count": 8,
+            "device": null,
+            "unit_W": 500,
+            "extra_optics_W": 0,
+            "kW": 4.0,
+            "source": "用户清单",
+            "template": false
+          }
+        ],
+        "version": "1.0.0"
+      },
+      "formal": false
+    }
+  },
+  {
+    "id": "O06",
+    "label": "历史自填行无光模块字段",
+    "passed": true,
+    "error": "",
+    "actual": {
+      "network_kW": 4.0,
+      "storage_kW": 0,
+      "rack_it_kW": 0,
+      "known_shared_kW": 4.0,
+      "shared_kW": 4.0,
+      "it_kW": 104.0,
+      "shared_kWh": 1.0,
+      "it_kWh": 26.0,
+      "status": "scenario",
+      "reason": "",
+      "trace": {
+        "method": "groups",
+        "sources": [
+          "network/sw | 用户清单 | 自填 | 8 × (500 + 0) W",
+          "storage | 用户类别合计 0 kW",
+          "rack_it | 用户类别合计 0 kW"
+        ],
+        "items": [
+          {
+            "group": "network",
+            "id": "sw",
+            "count": 8,
+            "device": null,
+            "unit_W": 500,
+            "extra_optics_W": 0,
+            "kW": 4.0,
+            "source": "用户清单",
+            "template": false
+          }
+        ],
+        "version": "1.0.0"
+      },
+      "formal": false
+    }
+  },
+  {
+    "id": "O07",
+    "label": "整机包含时禁止再加",
+    "passed": true,
+    "error": "",
+    "actual": {
+      "network_kW": null,
+      "storage_kW": null,
+      "rack_it_kW": null,
+      "known_shared_kW": null,
+      "shared_kW": null,
+      "it_kW": null,
+      "shared_kWh": null,
+      "it_kWh": null,
+      "formal": false,
+      "status": "rejected",
+      "reason": "sw 未声明排除光模块",
+      "trace": {}
+    }
+  },
+  {
+    "id": "O08",
+    "label": "不接受负增量",
+    "passed": true,
+    "error": "",
+    "actual": {
+      "network_kW": null,
+      "storage_kW": null,
+      "rack_it_kW": null,
+      "known_shared_kW": null,
+      "shared_kW": null,
+      "it_kW": null,
+      "shared_kWh": null,
+      "it_kWh": null,
+      "formal": false,
+      "status": "rejected",
+      "reason": "sw.extra_optics_W 需非负有限数值",
+      "trace": {}
+    }
+  },
+  {
+    "id": "O09",
+    "label": "投运数量为零无额外负荷",
+    "passed": true,
+    "error": "",
+    "actual": {
+      "network_kW": 0.0,
+      "storage_kW": 0,
+      "rack_it_kW": 0,
+      "known_shared_kW": 0.0,
+      "shared_kW": 0.0,
+      "it_kW": 100.0,
+      "shared_kWh": 0.0,
+      "it_kWh": 25.0,
+      "status": "scenario",
+      "reason": "",
+      "trace": {
+        "method": "groups",
+        "sources": [
+          "network/sw | 用户清单 | 自填 | 0 × (500 + 0) W",
+          "storage | 用户类别合计 0 kW",
+          "rack_it | 用户类别合计 0 kW"
+        ],
+        "items": [
+          {
+            "group": "network",
+            "id": "sw",
+            "count": 0,
+            "device": null,
+            "unit_W": 500,
+            "extra_optics_W": 0,
+            "kW": 0.0,
+            "source": "用户清单",
+            "template": false
+          }
+        ],
+        "version": "1.0.0"
+      },
+      "formal": false
+    }
+  },
+  {
+    "id": "O10",
+    "label": "未知数量不拼出机身功率",
+    "passed": true,
+    "error": "",
+    "actual": {
+      "network_kW": null,
+      "storage_kW": 0,
+      "rack_it_kW": 0,
+      "known_shared_kW": 0.0,
+      "shared_kW": null,
+      "it_kW": null,
+      "shared_kWh": null,
+      "it_kWh": null,
+      "status": "partial",
+      "reason": "sw 缺投运数量",
+      "trace": {
+        "method": "groups",
+        "sources": [
+          "network/sw | 用户清单 | 自填 | None × (500 + 0) W",
+          "storage | 用户类别合计 0 kW",
+          "rack_it | 用户类别合计 0 kW"
+        ],
+        "items": [
+          {
+            "group": "network",
+            "id": "sw",
+            "count": null,
+            "device": null,
+            "unit_W": 500,
+            "extra_optics_W": 0,
+            "kW": null,
+            "source": "用户清单",
+            "template": false
+          }
+        ],
+        "version": "1.0.0"
+      },
+      "formal": false
+    }
+  },
+  {
+    "id": "O11",
+    "label": "布尔量不能当瓦数",
+    "passed": true,
+    "error": "",
+    "actual": {
+      "network_kW": null,
+      "storage_kW": null,
+      "rack_it_kW": null,
+      "known_shared_kW": null,
+      "shared_kW": null,
+      "it_kW": null,
+      "shared_kWh": null,
+      "it_kWh": null,
+      "formal": false,
+      "status": "rejected",
+      "reason": "sw.extra_optics_W 需非负有限数值",
+      "trace": {}
+    }
+  },
+  {
+    "id": "O12",
+    "label": "部分已知网络和已知存储各计一次",
+    "passed": false,
+    "error": "ValueError: status: actual='scenario', expected='partial'",
+    "actual": {
+      "network_kW": 4.6,
+      "storage_kW": 1,
+      "rack_it_kW": 0,
+      "known_shared_kW": 5.6,
+      "shared_kW": 5.6,
+      "it_kW": 105.6,
+      "shared_kWh": 1.4,
+      "it_kWh": 26.4,
+      "status": "scenario",
+      "reason": "",
+      "trace": {
+        "method": "groups",
+        "sources": [
+          "network/sw | 用户清单 | 自填 | 8 × (500 + 0) W",
+          "network/other | 用户清单 | 自填 | 3 × (200 + 0) W",
+          "storage | 用户类别合计 1 kW",
+          "rack_it | 用户类别合计 0 kW"
+        ],
+        "items": [
+          {
+            "group": "network",
+            "id": "sw",
+            "count": 8,
+            "device": null,
+            "unit_W": 500,
+            "extra_optics_W": 0,
+            "kW": 4.0,
+            "source": "用户清单",
+            "template": false
+          },
+          {
+            "group": "network",
+            "id": "other",
+            "count": 3,
+            "device": null,
+            "unit_W": 200,
+            "extra_optics_W": 0,
+            "kW": 0.6,
+            "source": "用户清单",
+            "template": false
+          }
+        ],
+        "version": "1.0.0"
+      },
+      "formal": false
+    }
+  },
+  {
+    "id": "E01",
+    "label": "同窗精确值",
+    "passed": true,
+    "error": "",
+    "actual": {
+      "network_kW": null,
+      "storage_kW": null,
+      "rack_it_kW": null,
+      "known_shared_kW": 4,
+      "shared_kW": 4,
+      "it_kW": 104,
+      "shared_kWh": 1.0,
+      "it_kWh": 26.0,
+      "status": "scenario",
+      "reason": "",
+      "trace": {
+        "method": "total",
+        "sources": [
+          "用户全部机外合计 4 kW"
+        ],
+        "items": [],
+        "version": "1.0.0"
+      },
+      "formal": false
+    }
+  },
+  {
+    "id": "E02",
+    "label": "允许小幅舍入",
+    "passed": true,
+    "error": "",
+    "actual": {
+      "network_kW": null,
+      "storage_kW": null,
+      "rack_it_kW": null,
+      "known_shared_kW": 4,
+      "shared_kW": 4,
+      "it_kW": 104,
+      "shared_kWh": 1.0,
+      "it_kWh": 26.0,
+      "status": "scenario",
+      "reason": "",
+      "trace": {
+        "method": "total",
+        "sources": [
+          "用户全部机外合计 4 kW"
+        ],
+        "items": [],
+        "version": "1.0.0"
+      },
+      "formal": false
+    }
+  },
+  {
+    "id": "E03",
+    "label": "正偏差超限",
+    "passed": false,
+    "error": "ValueError: status: actual='scenario', expected='rejected'",
+    "actual": {
+      "network_kW": null,
+      "storage_kW": null,
+      "rack_it_kW": null,
+      "known_shared_kW": 4,
+      "shared_kW": 4,
+      "it_kW": 104,
+      "shared_kWh": 1.0,
+      "it_kWh": 26.0,
+      "status": "scenario",
+      "reason": "",
+      "trace": {
+        "method": "total",
+        "sources": [
+          "用户全部机外合计 4 kW"
+        ],
+        "items": [],
+        "version": "1.0.0"
+      },
+      "formal": false
+    }
+  },
+  {
+    "id": "E04",
+    "label": "负偏差超限",
+    "passed": false,
+    "error": "ValueError: status: actual='scenario', expected='rejected'",
+    "actual": {
+      "network_kW": null,
+      "storage_kW": null,
+      "rack_it_kW": null,
+      "known_shared_kW": 4,
+      "shared_kW": 4,
+      "it_kW": 104,
+      "shared_kWh": 1.0,
+      "it_kWh": 26.0,
+      "status": "scenario",
+      "reason": "",
+      "trace": {
+        "method": "total",
+        "sources": [
+          "用户全部机外合计 4 kW"
+        ],
+        "items": [],
+        "version": "1.0.0"
+      },
+      "formal": false
+    }
+  },
+  {
+    "id": "E05",
+    "label": "误填零",
+    "passed": false,
+    "error": "ValueError: status: actual='scenario', expected='rejected'",
+    "actual": {
+      "network_kW": null,
+      "storage_kW": null,
+      "rack_it_kW": null,
+      "known_shared_kW": 4,
+      "shared_kW": 4,
+      "it_kW": 104,
+      "shared_kWh": 1.0,
+      "it_kWh": 26.0,
+      "status": "scenario",
+      "reason": "",
+      "trace": {
+        "method": "total",
+        "sources": [
+          "用户全部机外合计 4 kW"
+        ],
+        "items": [],
+        "version": "1.0.0"
+      },
+      "formal": false
+    }
+  },
+  {
+    "id": "E06",
+    "label": "缺失电量列值",
+    "passed": true,
+    "error": "",
+    "actual": {
+      "network_kW": null,
+      "storage_kW": null,
+      "rack_it_kW": null,
+      "known_shared_kW": 4,
+      "shared_kW": 4,
+      "it_kW": 104,
+      "shared_kWh": 1.0,
+      "it_kWh": 26.0,
+      "status": "scenario",
+      "reason": "",
+      "trace": {
+        "method": "total",
+        "sources": [
+          "用户全部机外合计 4 kW"
+        ],
+        "items": [],
+        "version": "1.0.0"
+      },
+      "formal": false
+    }
+  },
+  {
+    "id": "E07",
+    "label": "负电量",
+    "passed": false,
+    "error": "ValueError: status: actual='scenario', expected='rejected'",
+    "actual": {
+      "network_kW": null,
+      "storage_kW": null,
+      "rack_it_kW": null,
+      "known_shared_kW": 4,
+      "shared_kW": 4,
+      "it_kW": 104,
+      "shared_kWh": 1.0,
+      "it_kWh": 26.0,
+      "status": "scenario",
+      "reason": "",
+      "trace": {
+        "method": "total",
+        "sources": [
+          "用户全部机外合计 4 kW"
+        ],
+        "items": [],
+        "version": "1.0.0"
+      },
+      "formal": false
+    }
+  },
+  {
+    "id": "E08",
+    "label": "布尔量",
+    "passed": false,
+    "error": "ValueError: status: actual='scenario', expected='rejected'",
+    "actual": {
+      "network_kW": null,
+      "storage_kW": null,
+      "rack_it_kW": null,
+      "known_shared_kW": 4,
+      "shared_kW": 4,
+      "it_kW": 104,
+      "shared_kWh": 1.0,
+      "it_kWh": 26.0,
+      "status": "scenario",
+      "reason": "",
+      "trace": {
+        "method": "total",
+        "sources": [
+          "用户全部机外合计 4 kW"
+        ],
+        "items": [],
+        "version": "1.0.0"
+      },
+      "formal": false
+    }
+  },
+  {
+    "id": "E09",
+    "label": "非法文本",
+    "passed": false,
+    "error": "ValueError: status: actual='scenario', expected='rejected'",
+    "actual": {
+      "network_kW": null,
+      "storage_kW": null,
+      "rack_it_kW": null,
+      "known_shared_kW": 4,
+      "shared_kW": 4,
+      "it_kW": 104,
+      "shared_kWh": 1.0,
+      "it_kWh": 26.0,
+      "status": "scenario",
+      "reason": "",
+      "trace": {
+        "method": "total",
+        "sources": [
+          "用户全部机外合计 4 kW"
+        ],
+        "items": [],
+        "version": "1.0.0"
+      },
+      "formal": false
+    }
+  },
+  {
+    "id": "E10",
+    "label": "实际窗长为 600 秒",
+    "passed": true,
+    "error": "",
+    "actual": {
+      "network_kW": null,
+      "storage_kW": null,
+      "rack_it_kW": null,
+      "known_shared_kW": 4,
+      "shared_kW": 4,
+      "it_kW": 64,
+      "shared_kWh": 0.6666666666666666,
+      "it_kWh": 10.666666666666666,
+      "status": "scenario",
+      "reason": "",
+      "trace": {
+        "method": "total",
+        "sources": [
+          "用户全部机外合计 4 kW"
+        ],
+        "items": [],
+        "version": "1.0.0"
+      },
+      "formal": false
+    }
+  },
+  {
+    "id": "E11",
+    "label": "600 秒窗误按 900 秒给电量",
+    "passed": false,
+    "error": "ValueError: status: actual='scenario', expected='rejected'",
+    "actual": {
+      "network_kW": null,
+      "storage_kW": null,
+      "rack_it_kW": null,
+      "known_shared_kW": 4,
+      "shared_kW": 4,
+      "it_kW": 64,
+      "shared_kWh": 0.6666666666666666,
+      "it_kWh": 10.666666666666666,
+      "status": "scenario",
+      "reason": "",
+      "trace": {
+        "method": "total",
+        "sources": [
+          "用户全部机外合计 4 kW"
+        ],
+        "items": [],
+        "version": "1.0.0"
+      },
+      "formal": false
+    }
+  },
+  {
+    "id": "E12",
+    "label": "仅有电量不反推功率",
+    "passed": true,
+    "error": "",
+    "actual": {
+      "network_kW": null,
+      "storage_kW": null,
+      "rack_it_kW": null,
+      "known_shared_kW": 4,
+      "shared_kW": 4,
+      "it_kW": null,
+      "shared_kWh": 1.0,
+      "it_kWh": null,
+      "status": "partial",
+      "reason": "缺服务器交流输入 server_kW",
+      "trace": {
+        "method": "total",
+        "sources": [
+          "用户全部机外合计 4 kW"
+        ],
+        "items": [],
+        "version": "1.0.0"
+      },
+      "formal": false
+    }
+  },
+  {
+    "id": "E13",
+    "label": "零功率与正电量冲突",
+    "passed": false,
+    "error": "ValueError: status: actual='scenario', expected='rejected'",
+    "actual": {
+      "network_kW": null,
+      "storage_kW": null,
+      "rack_it_kW": null,
+      "known_shared_kW": 4,
+      "shared_kW": 4,
+      "it_kW": 4,
+      "shared_kWh": 1.0,
+      "it_kWh": 1.0,
+      "status": "scenario",
+      "reason": "",
+      "trace": {
+        "method": "total",
+        "sources": [
+          "用户全部机外合计 4 kW"
+        ],
+        "items": [],
+        "version": "1.0.0"
+      },
+      "formal": false
+    }
+  },
+  {
+    "id": "E14",
+    "label": "超过容差的冲突优先于机外未接入",
+    "passed": false,
+    "error": "ValueError: status: actual='not_connected', expected='rejected'",
+    "actual": {
+      "network_kW": null,
+      "storage_kW": null,
+      "rack_it_kW": null,
+      "known_shared_kW": null,
+      "shared_kW": null,
+      "it_kW": null,
+      "shared_kWh": null,
+      "it_kWh": null,
+      "status": "not_connected",
+      "reason": "未指定机外方案",
+      "trace": {
+        "method": "none",
+        "sources": [],
+        "items": [],
+        "version": "1.0.0"
+      },
+      "formal": false
+    }
+  },
+  {
+    "id": "E15",
+    "label": "大功率时也只用绝对容差",
+    "passed": false,
+    "error": "ValueError: status: actual='scenario', expected='rejected'",
+    "actual": {
+      "network_kW": null,
+      "storage_kW": null,
+      "rack_it_kW": null,
+      "known_shared_kW": 4,
+      "shared_kW": 4,
+      "it_kW": 100004,
+      "shared_kWh": 1.0,
+      "it_kWh": 25001.0,
+      "status": "scenario",
+      "reason": "",
+      "trace": {
+        "method": "total",
+        "sources": [
+          "用户全部机外合计 4 kW"
+        ],
+        "items": [],
+        "version": "1.0.0"
+      },
+      "formal": false
+    }
+  },
+  {
+    "id": "B01",
+    "label": "24 个缺项窗误填零，状态含尾空格",
+    "passed": false,
+    "error": "ValueError: wrong CLI exit code",
+    "actual": {
+      "exit_code": 0,
+      "counts": {
+        "scenario": 96
+      },
+      "it": {
+        "valid_s": 86400.0,
+        "known_kWh": 9801.601932934987,
+        "complete": true,
+        "period_kWh": 9801.601932934987,
+        "mean_kW": 408.40008053895787,
+        "peak_window_kW": 561.6181533805428
+      },
+      "shared_complete": true,
+      "sample": {
+        "slot": "40",
+        "start": "2026-01-01T10:00:00+08:00",
+        "duration_s": "900",
+        "hosts": "100",
+        "cards": "800",
+        "run_cards": "620",
+        "rho_A": "0.99",
+        "rho_B": "0.75",
+        "rho_C": "0.75",
+        "rho_D": "0.9",
+        "svc_A_kW": "",
+        "svc_B_kW": "97.09751335508426",
+        "svc_C_kW": "38.385764088517185",
+        "svc_D_kW": "84.79453029137863",
+        "run_kW": "",
+        "idle_kW": "28",
+        "C_kW": "28.15",
+        "R_kW": "25.35",
+        "B_kW": "53.5",
+        "server_kW": "0",
+        "server_kWh": "0",
+        "ref_kW": "555.9861120226676",
+        "shared_kW": "11.43464",
+        "it_kW": "11.43464",
+        "cooling_kW": "",
+        "supply_loss_kW": "",
+        "other_aux_kW": "",
+        "center_kW": "",
+        "status": "partial ",
+        "missing_reason": "A · 离线点表未收录此比例",
+        "mode": "grid_snapshot",
+        "scope": "服务器集群功率",
+        "boundary": "AC_input",
+        "formal": "false",
+        "source_version": "45aa89f4d9b39fa46b67d375d905f86f101cb536",
+        "spatial_level": "site",
+        "site": "planning_site",
+        "series": "gap",
+        "network_kW": "8.50984",
+        "storage_kW": "2.648",
+        "rack_it_kW": "0.2768",
+        "known_shared_kW": "11.43464",
+        "shared_kWh": "2.85866",
+        "it_kWh": "2.85866",
+        "external_status": "scenario",
+        "external_reason": "",
+        "external_formal": "false",
+        "shared_status": "scenario",
+        "combined_it_status": "scenario",
+        "external_method": "profile",
+        "external_sources": "demo32 | 100 台，32 台/组，站点向上取整 4 组 | network/@demo32/network/0 | N1 | dell_z9864f_atis | 8 × (1063.73 + 0) W | storage/@demo32/storage/0 | S1 | ibm_fs5300_12 | 4 × (662.0 + 0) W | rack_it/@demo32/rack_it/0 | R1 | aten_kg0016_220 | 8 × (34.6 + 0) W",
+        "external_trace": "{\"method\":\"profile\",\"sources\":[\"demo32 | 100 台，32 台/组，站点向上取整 4 组\",\"network/@demo32/network/0 | N1 | dell_z9864f_atis | 8 × (1063.73 + 0) W\",\"storage/@demo32/storage/0 | S1 | ibm_fs5300_12 | 4 × (662.0 + 0) W\",\"rack_it/@demo32/rack_it/0 | R1 | aten_kg0016_220 | 8 × (34.6 + 0) W\"],\"items\":[{\"group\":\"network\",\"id\":\"@demo32/network/0\",\"count\":8,\"device\":\"dell_z9864f_atis\",\"unit_W\":1063.73,\"extra_optics_W\":0,\"kW\":8.50984,\"source\":\"N1\",\"template\":true},{\"group\":\"storage\",\"id\":\"@demo32/storage/0\",\"count\":4,\"device\":\"ibm_fs5300_12\",\"unit_W\":662.0,\"extra_optics_W\":0,\"kW\":2.648,\"source\":\"S1\",\"template\":true},{\"group\":\"rack_it\",\"id\":\"@demo32/rack_it/0\",\"count\":8,\"device\":\"aten_kg0016_220\",\"unit_W\":34.6,\"extra_optics_W\":0,\"kW\":0.2768,\"source\":\"R1\",\"template\":true}],\"version\":\"1.0.0\",\"profile\":{\"id\":\"demo32\",\"basis\":\"人为给定三类设备的等效数量。只用于试算和检验，不代表真实部署、兼容组合或通用配比。\",\"hosts\":100,\"hosts_per_block\":32,\"blocks\":4}}"
+      }
+    }
+  },
+  {
+    "id": "B02",
+    "label": "24 个缺项窗误填零，状态大写",
+    "passed": false,
+    "error": "ValueError: wrong CLI exit code",
+    "actual": {
+      "exit_code": 0,
+      "counts": {
+        "scenario": 96
+      },
+      "it": {
+        "valid_s": 86400.0,
+        "known_kWh": 9801.601932934987,
+        "complete": true,
+        "period_kWh": 9801.601932934987,
+        "mean_kW": 408.40008053895787,
+        "peak_window_kW": 561.6181533805428
+      },
+      "shared_complete": true,
+      "sample": {
+        "slot": "40",
+        "start": "2026-01-01T10:00:00+08:00",
+        "duration_s": "900",
+        "hosts": "100",
+        "cards": "800",
+        "run_cards": "620",
+        "rho_A": "0.99",
+        "rho_B": "0.75",
+        "rho_C": "0.75",
+        "rho_D": "0.9",
+        "svc_A_kW": "",
+        "svc_B_kW": "97.09751335508426",
+        "svc_C_kW": "38.385764088517185",
+        "svc_D_kW": "84.79453029137863",
+        "run_kW": "",
+        "idle_kW": "28",
+        "C_kW": "28.15",
+        "R_kW": "25.35",
+        "B_kW": "53.5",
+        "server_kW": "0",
+        "server_kWh": "0",
+        "ref_kW": "555.9861120226676",
+        "shared_kW": "11.43464",
+        "it_kW": "11.43464",
+        "cooling_kW": "",
+        "supply_loss_kW": "",
+        "other_aux_kW": "",
+        "center_kW": "",
+        "status": "PARTIAL",
+        "missing_reason": "A · 离线点表未收录此比例",
+        "mode": "grid_snapshot",
+        "scope": "服务器集群功率",
+        "boundary": "AC_input",
+        "formal": "false",
+        "source_version": "45aa89f4d9b39fa46b67d375d905f86f101cb536",
+        "spatial_level": "site",
+        "site": "planning_site",
+        "series": "gap",
+        "network_kW": "8.50984",
+        "storage_kW": "2.648",
+        "rack_it_kW": "0.2768",
+        "known_shared_kW": "11.43464",
+        "shared_kWh": "2.85866",
+        "it_kWh": "2.85866",
+        "external_status": "scenario",
+        "external_reason": "",
+        "external_formal": "false",
+        "shared_status": "scenario",
+        "combined_it_status": "scenario",
+        "external_method": "profile",
+        "external_sources": "demo32 | 100 台，32 台/组，站点向上取整 4 组 | network/@demo32/network/0 | N1 | dell_z9864f_atis | 8 × (1063.73 + 0) W | storage/@demo32/storage/0 | S1 | ibm_fs5300_12 | 4 × (662.0 + 0) W | rack_it/@demo32/rack_it/0 | R1 | aten_kg0016_220 | 8 × (34.6 + 0) W",
+        "external_trace": "{\"method\":\"profile\",\"sources\":[\"demo32 | 100 台，32 台/组，站点向上取整 4 组\",\"network/@demo32/network/0 | N1 | dell_z9864f_atis | 8 × (1063.73 + 0) W\",\"storage/@demo32/storage/0 | S1 | ibm_fs5300_12 | 4 × (662.0 + 0) W\",\"rack_it/@demo32/rack_it/0 | R1 | aten_kg0016_220 | 8 × (34.6 + 0) W\"],\"items\":[{\"group\":\"network\",\"id\":\"@demo32/network/0\",\"count\":8,\"device\":\"dell_z9864f_atis\",\"unit_W\":1063.73,\"extra_optics_W\":0,\"kW\":8.50984,\"source\":\"N1\",\"template\":true},{\"group\":\"storage\",\"id\":\"@demo32/storage/0\",\"count\":4,\"device\":\"ibm_fs5300_12\",\"unit_W\":662.0,\"extra_optics_W\":0,\"kW\":2.648,\"source\":\"S1\",\"template\":true},{\"group\":\"rack_it\",\"id\":\"@demo32/rack_it/0\",\"count\":8,\"device\":\"aten_kg0016_220\",\"unit_W\":34.6,\"extra_optics_W\":0,\"kW\":0.2768,\"source\":\"R1\",\"template\":true}],\"version\":\"1.0.0\",\"profile\":{\"id\":\"demo32\",\"basis\":\"人为给定三类设备的等效数量。只用于试算和检验，不代表真实部署、兼容组合或通用配比。\",\"hosts\":100,\"hosts_per_block\":32,\"blocks\":4}}"
+      }
+    }
+  },
+  {
+    "id": "B03",
+    "label": "标准 partial 与零冲突",
+    "passed": true,
+    "error": "",
+    "actual": {
+      "exit_code": 1,
+      "counts": {
+        "scenario": 72,
+        "rejected": 24
+      },
+      "it": {
+        "valid_s": 64800.0,
+        "known_kWh": 9732.994092934989,
+        "complete": false,
+        "period_kWh": null,
+        "mean_kW": null,
+        "peak_window_kW": null
+      },
+      "shared_complete": false,
+      "sample": {
+        "slot": "40",
+        "start": "2026-01-01T10:00:00+08:00",
+        "duration_s": "900",
+        "hosts": "100",
+        "cards": "800",
+        "run_cards": "620",
+        "rho_A": "0.99",
+        "rho_B": "0.75",
+        "rho_C": "0.75",
+        "rho_D": "0.9",
+        "svc_A_kW": "",
+        "svc_B_kW": "97.09751335508426",
+        "svc_C_kW": "38.385764088517185",
+        "svc_D_kW": "84.79453029137863",
+        "run_kW": "",
+        "idle_kW": "28",
+        "C_kW": "28.15",
+        "R_kW": "25.35",
+        "B_kW": "53.5",
+        "server_kW": "0",
+        "server_kWh": "0",
+        "ref_kW": "555.9861120226676",
+        "shared_kW": "",
+        "it_kW": "",
+        "cooling_kW": "",
+        "supply_loss_kW": "",
+        "other_aux_kW": "",
+        "center_kW": "",
+        "status": "partial",
+        "missing_reason": "A · 离线点表未收录此比例",
+        "mode": "grid_snapshot",
+        "scope": "服务器集群功率",
+        "boundary": "AC_input",
+        "formal": "false",
+        "source_version": "45aa89f4d9b39fa46b67d375d905f86f101cb536",
+        "spatial_level": "site",
+        "site": "planning_site",
+        "series": "gap",
+        "network_kW": "",
+        "storage_kW": "",
+        "rack_it_kW": "",
+        "known_shared_kW": "",
+        "shared_kWh": "",
+        "it_kWh": "",
+        "external_status": "rejected",
+        "external_reason": "服务器读数与上游覆盖声明冲突",
+        "external_formal": "false",
+        "shared_status": "rejected",
+        "combined_it_status": "rejected",
+        "external_method": "",
+        "external_sources": "",
+        "external_trace": "{}"
+      }
+    }
+  },
+  {
+    "id": "B04",
+    "label": "首窗服务器电量写零",
+    "passed": false,
+    "error": "ValueError: wrong CLI exit code",
+    "actual": {
+      "exit_code": 0,
+      "counts": {
+        "scenario": 96
+      },
+      "it": {
+        "valid_s": 86400.0,
+        "known_kWh": 13151.139918856567,
+        "complete": true,
+        "period_kWh": 13151.139918856567,
+        "mean_kW": 547.9641632856903,
+        "peak_window_kW": 577.2766026926269
+      },
+      "shared_complete": true,
+      "sample": {
+        "slot": "0",
+        "start": "2026-01-01T00:00:00+08:00",
+        "duration_s": "900",
+        "hosts": "100",
+        "cards": "800",
+        "run_cards": "620",
+        "rho_A": "0.25",
+        "rho_B": "0.5",
+        "rho_C": "0.1",
+        "rho_D": "0.25",
+        "svc_A_kW": "237.51569952005056",
+        "svc_B_kW": "91.64782672064652",
+        "svc_C_kW": "34.13726983322287",
+        "svc_D_kW": "72.52219297576532",
+        "run_kW": "435.82298904968525",
+        "idle_kW": "28",
+        "C_kW": "28.15",
+        "R_kW": "25.35",
+        "B_kW": "53.5",
+        "server_kW": "517.3229890496852",
+        "server_kWh": "0",
+        "ref_kW": "555.9861120226676",
+        "shared_kW": "11.43464",
+        "it_kW": "528.7576290496852",
+        "cooling_kW": "",
+        "supply_loss_kW": "",
+        "other_aux_kW": "",
+        "center_kW": "",
+        "status": "scenario",
+        "missing_reason": "",
+        "mode": "artifact",
+        "scope": "服务器集群功率",
+        "boundary": "AC_input",
+        "formal": "false",
+        "source_version": "v0.2-083f089665f960a4",
+        "spatial_level": "site",
+        "site": "planning_site",
+        "series": "day",
+        "network_kW": "8.50984",
+        "storage_kW": "2.648",
+        "rack_it_kW": "0.2768",
+        "known_shared_kW": "11.43464",
+        "shared_kWh": "2.85866",
+        "it_kWh": "132.1894072624213",
+        "external_status": "scenario",
+        "external_reason": "",
+        "external_formal": "false",
+        "shared_status": "scenario",
+        "combined_it_status": "scenario",
+        "external_method": "profile",
+        "external_sources": "demo32 | 100 台，32 台/组，站点向上取整 4 组 | network/@demo32/network/0 | N1 | dell_z9864f_atis | 8 × (1063.73 + 0) W | storage/@demo32/storage/0 | S1 | ibm_fs5300_12 | 4 × (662.0 + 0) W | rack_it/@demo32/rack_it/0 | R1 | aten_kg0016_220 | 8 × (34.6 + 0) W",
+        "external_trace": "{\"method\":\"profile\",\"sources\":[\"demo32 | 100 台，32 台/组，站点向上取整 4 组\",\"network/@demo32/network/0 | N1 | dell_z9864f_atis | 8 × (1063.73 + 0) W\",\"storage/@demo32/storage/0 | S1 | ibm_fs5300_12 | 4 × (662.0 + 0) W\",\"rack_it/@demo32/rack_it/0 | R1 | aten_kg0016_220 | 8 × (34.6 + 0) W\"],\"items\":[{\"group\":\"network\",\"id\":\"@demo32/network/0\",\"count\":8,\"device\":\"dell_z9864f_atis\",\"unit_W\":1063.73,\"extra_optics_W\":0,\"kW\":8.50984,\"source\":\"N1\",\"template\":true},{\"group\":\"storage\",\"id\":\"@demo32/storage/0\",\"count\":4,\"device\":\"ibm_fs5300_12\",\"unit_W\":662.0,\"extra_optics_W\":0,\"kW\":2.648,\"source\":\"S1\",\"template\":true},{\"group\":\"rack_it\",\"id\":\"@demo32/rack_it/0\",\"count\":8,\"device\":\"aten_kg0016_220\",\"unit_W\":34.6,\"extra_optics_W\":0,\"kW\":0.2768,\"source\":\"R1\",\"template\":true}],\"version\":\"1.0.0\",\"profile\":{\"id\":\"demo32\",\"basis\":\"人为给定三类设备的等效数量。只用于试算和检验，不代表真实部署、兼容组合或通用配比。\",\"hosts\":100,\"hosts_per_block\":32,\"blocks\":4}}"
+      }
+    }
+  },
+  {
+    "id": "B05",
+    "label": "首窗服务器电量非法文本",
+    "passed": false,
+    "error": "ValueError: wrong CLI exit code",
+    "actual": {
+      "exit_code": 0,
+      "counts": {
+        "scenario": 96
+      },
+      "it": {
+        "valid_s": 86400.0,
+        "known_kWh": 13151.139918856567,
+        "complete": true,
+        "period_kWh": 13151.139918856567,
+        "mean_kW": 547.9641632856903,
+        "peak_window_kW": 577.2766026926269
+      },
+      "shared_complete": true,
+      "sample": {
+        "slot": "0",
+        "start": "2026-01-01T00:00:00+08:00",
+        "duration_s": "900",
+        "hosts": "100",
+        "cards": "800",
+        "run_cards": "620",
+        "rho_A": "0.25",
+        "rho_B": "0.5",
+        "rho_C": "0.1",
+        "rho_D": "0.25",
+        "svc_A_kW": "237.51569952005056",
+        "svc_B_kW": "91.64782672064652",
+        "svc_C_kW": "34.13726983322287",
+        "svc_D_kW": "72.52219297576532",
+        "run_kW": "435.82298904968525",
+        "idle_kW": "28",
+        "C_kW": "28.15",
+        "R_kW": "25.35",
+        "B_kW": "53.5",
+        "server_kW": "517.3229890496852",
+        "server_kWh": "NaN",
+        "ref_kW": "555.9861120226676",
+        "shared_kW": "11.43464",
+        "it_kW": "528.7576290496852",
+        "cooling_kW": "",
+        "supply_loss_kW": "",
+        "other_aux_kW": "",
+        "center_kW": "",
+        "status": "scenario",
+        "missing_reason": "",
+        "mode": "artifact",
+        "scope": "服务器集群功率",
+        "boundary": "AC_input",
+        "formal": "false",
+        "source_version": "v0.2-083f089665f960a4",
+        "spatial_level": "site",
+        "site": "planning_site",
+        "series": "day",
+        "network_kW": "8.50984",
+        "storage_kW": "2.648",
+        "rack_it_kW": "0.2768",
+        "known_shared_kW": "11.43464",
+        "shared_kWh": "2.85866",
+        "it_kWh": "132.1894072624213",
+        "external_status": "scenario",
+        "external_reason": "",
+        "external_formal": "false",
+        "shared_status": "scenario",
+        "combined_it_status": "scenario",
+        "external_method": "profile",
+        "external_sources": "demo32 | 100 台，32 台/组，站点向上取整 4 组 | network/@demo32/network/0 | N1 | dell_z9864f_atis | 8 × (1063.73 + 0) W | storage/@demo32/storage/0 | S1 | ibm_fs5300_12 | 4 × (662.0 + 0) W | rack_it/@demo32/rack_it/0 | R1 | aten_kg0016_220 | 8 × (34.6 + 0) W",
+        "external_trace": "{\"method\":\"profile\",\"sources\":[\"demo32 | 100 台，32 台/组，站点向上取整 4 组\",\"network/@demo32/network/0 | N1 | dell_z9864f_atis | 8 × (1063.73 + 0) W\",\"storage/@demo32/storage/0 | S1 | ibm_fs5300_12 | 4 × (662.0 + 0) W\",\"rack_it/@demo32/rack_it/0 | R1 | aten_kg0016_220 | 8 × (34.6 + 0) W\"],\"items\":[{\"group\":\"network\",\"id\":\"@demo32/network/0\",\"count\":8,\"device\":\"dell_z9864f_atis\",\"unit_W\":1063.73,\"extra_optics_W\":0,\"kW\":8.50984,\"source\":\"N1\",\"template\":true},{\"group\":\"storage\",\"id\":\"@demo32/storage/0\",\"count\":4,\"device\":\"ibm_fs5300_12\",\"unit_W\":662.0,\"extra_optics_W\":0,\"kW\":2.648,\"source\":\"S1\",\"template\":true},{\"group\":\"rack_it\",\"id\":\"@demo32/rack_it/0\",\"count\":8,\"device\":\"aten_kg0016_220\",\"unit_W\":34.6,\"extra_optics_W\":0,\"kW\":0.2768,\"source\":\"R1\",\"template\":true}],\"version\":\"1.0.0\",\"profile\":{\"id\":\"demo32\",\"basis\":\"人为给定三类设备的等效数量。只用于试算和检验，不代表真实部署、兼容组合或通用配比。\",\"hosts\":100,\"hosts_per_block\":32,\"blocks\":4}}"
+      }
+    }
+  },
+  {
+    "id": "B06",
+    "label": "首窗电量空白允许按功率积分",
+    "passed": true,
+    "error": "",
+    "actual": {
+      "exit_code": 0,
+      "counts": {
+        "scenario": 96
+      },
+      "it": {
+        "valid_s": 86400.0,
+        "known_kWh": 13151.139918856567,
+        "complete": true,
+        "period_kWh": 13151.139918856567,
+        "mean_kW": 547.9641632856903,
+        "peak_window_kW": 577.2766026926269
+      },
+      "shared_complete": true,
+      "sample": {
+        "slot": "0",
+        "start": "2026-01-01T00:00:00+08:00",
+        "duration_s": "900",
+        "hosts": "100",
+        "cards": "800",
+        "run_cards": "620",
+        "rho_A": "0.25",
+        "rho_B": "0.5",
+        "rho_C": "0.1",
+        "rho_D": "0.25",
+        "svc_A_kW": "237.51569952005056",
+        "svc_B_kW": "91.64782672064652",
+        "svc_C_kW": "34.13726983322287",
+        "svc_D_kW": "72.52219297576532",
+        "run_kW": "435.82298904968525",
+        "idle_kW": "28",
+        "C_kW": "28.15",
+        "R_kW": "25.35",
+        "B_kW": "53.5",
+        "server_kW": "517.3229890496852",
+        "server_kWh": "",
+        "ref_kW": "555.9861120226676",
+        "shared_kW": "11.43464",
+        "it_kW": "528.7576290496852",
+        "cooling_kW": "",
+        "supply_loss_kW": "",
+        "other_aux_kW": "",
+        "center_kW": "",
+        "status": "scenario",
+        "missing_reason": "",
+        "mode": "artifact",
+        "scope": "服务器集群功率",
+        "boundary": "AC_input",
+        "formal": "false",
+        "source_version": "v0.2-083f089665f960a4",
+        "spatial_level": "site",
+        "site": "planning_site",
+        "series": "day",
+        "network_kW": "8.50984",
+        "storage_kW": "2.648",
+        "rack_it_kW": "0.2768",
+        "known_shared_kW": "11.43464",
+        "shared_kWh": "2.85866",
+        "it_kWh": "132.1894072624213",
+        "external_status": "scenario",
+        "external_reason": "",
+        "external_formal": "false",
+        "shared_status": "scenario",
+        "combined_it_status": "scenario",
+        "external_method": "profile",
+        "external_sources": "demo32 | 100 台，32 台/组，站点向上取整 4 组 | network/@demo32/network/0 | N1 | dell_z9864f_atis | 8 × (1063.73 + 0) W | storage/@demo32/storage/0 | S1 | ibm_fs5300_12 | 4 × (662.0 + 0) W | rack_it/@demo32/rack_it/0 | R1 | aten_kg0016_220 | 8 × (34.6 + 0) W",
+        "external_trace": "{\"method\":\"profile\",\"sources\":[\"demo32 | 100 台，32 台/组，站点向上取整 4 组\",\"network/@demo32/network/0 | N1 | dell_z9864f_atis | 8 × (1063.73 + 0) W\",\"storage/@demo32/storage/0 | S1 | ibm_fs5300_12 | 4 × (662.0 + 0) W\",\"rack_it/@demo32/rack_it/0 | R1 | aten_kg0016_220 | 8 × (34.6 + 0) W\"],\"items\":[{\"group\":\"network\",\"id\":\"@demo32/network/0\",\"count\":8,\"device\":\"dell_z9864f_atis\",\"unit_W\":1063.73,\"extra_optics_W\":0,\"kW\":8.50984,\"source\":\"N1\",\"template\":true},{\"group\":\"storage\",\"id\":\"@demo32/storage/0\",\"count\":4,\"device\":\"ibm_fs5300_12\",\"unit_W\":662.0,\"extra_optics_W\":0,\"kW\":2.648,\"source\":\"S1\",\"template\":true},{\"group\":\"rack_it\",\"id\":\"@demo32/rack_it/0\",\"count\":8,\"device\":\"aten_kg0016_220\",\"unit_W\":34.6,\"extra_optics_W\":0,\"kW\":0.2768,\"source\":\"R1\",\"template\":true}],\"version\":\"1.0.0\",\"profile\":{\"id\":\"demo32\",\"basis\":\"人为给定三类设备的等效数量。只用于试算和检验，不代表真实部署、兼容组合或通用配比。\",\"hosts\":100,\"hosts_per_block\":32,\"blocks\":4}}"
+      }
+    }
+  },
+  {
+    "id": "B07",
+    "label": "合法状态保留原文",
+    "passed": true,
+    "error": "",
+    "actual": {
+      "exit_code": 0,
+      "counts": {
+        "scenario": 96
+      },
+      "it": {
+        "valid_s": 86400.0,
+        "known_kWh": 13151.139918856567,
+        "complete": true,
+        "period_kWh": 13151.139918856567,
+        "mean_kW": 547.9641632856903,
+        "peak_window_kW": 577.2766026926269
+      },
+      "shared_complete": true,
+      "sample": {
+        "slot": "0",
+        "start": "2026-01-01T00:00:00+08:00",
+        "duration_s": "900",
+        "hosts": "100",
+        "cards": "800",
+        "run_cards": "620",
+        "rho_A": "0.25",
+        "rho_B": "0.5",
+        "rho_C": "0.1",
+        "rho_D": "0.25",
+        "svc_A_kW": "237.51569952005056",
+        "svc_B_kW": "91.64782672064652",
+        "svc_C_kW": "34.13726983322287",
+        "svc_D_kW": "72.52219297576532",
+        "run_kW": "435.82298904968525",
+        "idle_kW": "28",
+        "C_kW": "28.15",
+        "R_kW": "25.35",
+        "B_kW": "53.5",
+        "server_kW": "517.3229890496852",
+        "server_kWh": "129.3307472624213",
+        "ref_kW": "555.9861120226676",
+        "shared_kW": "11.43464",
+        "it_kW": "528.7576290496852",
+        "cooling_kW": "",
+        "supply_loss_kW": "",
+        "other_aux_kW": "",
+        "center_kW": "",
+        "status": " SCENARIO ",
+        "missing_reason": "",
+        "mode": "artifact",
+        "scope": "服务器集群功率",
+        "boundary": "AC_input",
+        "formal": "false",
+        "source_version": "v0.2-083f089665f960a4",
+        "spatial_level": "site",
+        "site": "planning_site",
+        "series": "day",
+        "network_kW": "8.50984",
+        "storage_kW": "2.648",
+        "rack_it_kW": "0.2768",
+        "known_shared_kW": "11.43464",
+        "shared_kWh": "2.85866",
+        "it_kWh": "132.1894072624213",
+        "external_status": "scenario",
+        "external_reason": "",
+        "external_formal": "false",
+        "shared_status": "scenario",
+        "combined_it_status": "scenario",
+        "external_method": "profile",
+        "external_sources": "demo32 | 100 台，32 台/组，站点向上取整 4 组 | network/@demo32/network/0 | N1 | dell_z9864f_atis | 8 × (1063.73 + 0) W | storage/@demo32/storage/0 | S1 | ibm_fs5300_12 | 4 × (662.0 + 0) W | rack_it/@demo32/rack_it/0 | R1 | aten_kg0016_220 | 8 × (34.6 + 0) W",
+        "external_trace": "{\"method\":\"profile\",\"sources\":[\"demo32 | 100 台，32 台/组，站点向上取整 4 组\",\"network/@demo32/network/0 | N1 | dell_z9864f_atis | 8 × (1063.73 + 0) W\",\"storage/@demo32/storage/0 | S1 | ibm_fs5300_12 | 4 × (662.0 + 0) W\",\"rack_it/@demo32/rack_it/0 | R1 | aten_kg0016_220 | 8 × (34.6 + 0) W\"],\"items\":[{\"group\":\"network\",\"id\":\"@demo32/network/0\",\"count\":8,\"device\":\"dell_z9864f_atis\",\"unit_W\":1063.73,\"extra_optics_W\":0,\"kW\":8.50984,\"source\":\"N1\",\"template\":true},{\"group\":\"storage\",\"id\":\"@demo32/storage/0\",\"count\":4,\"device\":\"ibm_fs5300_12\",\"unit_W\":662.0,\"extra_optics_W\":0,\"kW\":2.648,\"source\":\"S1\",\"template\":true},{\"group\":\"rack_it\",\"id\":\"@demo32/rack_it/0\",\"count\":8,\"device\":\"aten_kg0016_220\",\"unit_W\":34.6,\"extra_optics_W\":0,\"kW\":0.2768,\"source\":\"R1\",\"template\":true}],\"version\":\"1.0.0\",\"profile\":{\"id\":\"demo32\",\"basis\":\"人为给定三类设备的等效数量。只用于试算和检验，不代表真实部署、兼容组合或通用配比。\",\"hosts\":100,\"hosts_per_block\":32,\"blocks\":4}}"
+      }
+    }
+  },
+  {
+    "id": "B08",
+    "label": "首窗附加的服务器状态矛盾",
+    "passed": false,
+    "error": "ValueError: wrong CLI exit code",
+    "actual": {
+      "exit_code": 0,
+      "counts": {
+        "scenario": 96
+      },
+      "it": {
+        "valid_s": 86400.0,
+        "known_kWh": 13151.139918856567,
+        "complete": true,
+        "period_kWh": 13151.139918856567,
+        "mean_kW": 547.9641632856903,
+        "peak_window_kW": 577.2766026926269
+      },
+      "shared_complete": true,
+      "sample": {
+        "slot": "0",
+        "start": "2026-01-01T00:00:00+08:00",
+        "duration_s": "900",
+        "hosts": "100",
+        "cards": "800",
+        "run_cards": "620",
+        "rho_A": "0.25",
+        "rho_B": "0.5",
+        "rho_C": "0.1",
+        "rho_D": "0.25",
+        "svc_A_kW": "237.51569952005056",
+        "svc_B_kW": "91.64782672064652",
+        "svc_C_kW": "34.13726983322287",
+        "svc_D_kW": "72.52219297576532",
+        "run_kW": "435.82298904968525",
+        "idle_kW": "28",
+        "C_kW": "28.15",
+        "R_kW": "25.35",
+        "B_kW": "53.5",
+        "server_kW": "517.3229890496852",
+        "server_kWh": "129.3307472624213",
+        "ref_kW": "555.9861120226676",
+        "shared_kW": "11.43464",
+        "it_kW": "528.7576290496852",
+        "cooling_kW": "",
+        "supply_loss_kW": "",
+        "other_aux_kW": "",
+        "center_kW": "",
+        "status": "scenario",
+        "missing_reason": "",
+        "mode": "artifact",
+        "scope": "服务器集群功率",
+        "boundary": "AC_input",
+        "formal": "false",
+        "source_version": "v0.2-083f089665f960a4",
+        "server_status": " PARTIAL ",
+        "spatial_level": "site",
+        "site": "planning_site",
+        "series": "day",
+        "network_kW": "8.50984",
+        "storage_kW": "2.648",
+        "rack_it_kW": "0.2768",
+        "known_shared_kW": "11.43464",
+        "shared_kWh": "2.85866",
+        "it_kWh": "132.1894072624213",
+        "external_status": "scenario",
+        "external_reason": "",
+        "external_formal": "false",
+        "shared_status": "scenario",
+        "combined_it_status": "scenario",
+        "external_method": "profile",
+        "external_sources": "demo32 | 100 台，32 台/组，站点向上取整 4 组 | network/@demo32/network/0 | N1 | dell_z9864f_atis | 8 × (1063.73 + 0) W | storage/@demo32/storage/0 | S1 | ibm_fs5300_12 | 4 × (662.0 + 0) W | rack_it/@demo32/rack_it/0 | R1 | aten_kg0016_220 | 8 × (34.6 + 0) W",
+        "external_trace": "{\"method\":\"profile\",\"sources\":[\"demo32 | 100 台，32 台/组，站点向上取整 4 组\",\"network/@demo32/network/0 | N1 | dell_z9864f_atis | 8 × (1063.73 + 0) W\",\"storage/@demo32/storage/0 | S1 | ibm_fs5300_12 | 4 × (662.0 + 0) W\",\"rack_it/@demo32/rack_it/0 | R1 | aten_kg0016_220 | 8 × (34.6 + 0) W\"],\"items\":[{\"group\":\"network\",\"id\":\"@demo32/network/0\",\"count\":8,\"device\":\"dell_z9864f_atis\",\"unit_W\":1063.73,\"extra_optics_W\":0,\"kW\":8.50984,\"source\":\"N1\",\"template\":true},{\"group\":\"storage\",\"id\":\"@demo32/storage/0\",\"count\":4,\"device\":\"ibm_fs5300_12\",\"unit_W\":662.0,\"extra_optics_W\":0,\"kW\":2.648,\"source\":\"S1\",\"template\":true},{\"group\":\"rack_it\",\"id\":\"@demo32/rack_it/0\",\"count\":8,\"device\":\"aten_kg0016_220\",\"unit_W\":34.6,\"extra_optics_W\":0,\"kW\":0.2768,\"source\":\"R1\",\"template\":true}],\"version\":\"1.0.0\",\"profile\":{\"id\":\"demo32\",\"basis\":\"人为给定三类设备的等效数量。只用于试算和检验，不代表真实部署、兼容组合或通用配比。\",\"hosts\":100,\"hosts_per_block\":32,\"blocks\":4}}"
+      }
+    }
+  },
+  {
+    "id": "B09",
+    "label": "上游状态未知",
+    "passed": false,
+    "error": "ValueError: wrong CLI exit code",
+    "actual": {
+      "exit_code": 0,
+      "counts": {
+        "scenario": 96
+      },
+      "it": {
+        "valid_s": 86400.0,
+        "known_kWh": 13151.139918856567,
+        "complete": true,
+        "period_kWh": 13151.139918856567,
+        "mean_kW": 547.9641632856903,
+        "peak_window_kW": 577.2766026926269
+      },
+      "shared_complete": true,
+      "sample": {
+        "slot": "0",
+        "start": "2026-01-01T00:00:00+08:00",
+        "duration_s": "900",
+        "hosts": "100",
+        "cards": "800",
+        "run_cards": "620",
+        "rho_A": "0.25",
+        "rho_B": "0.5",
+        "rho_C": "0.1",
+        "rho_D": "0.25",
+        "svc_A_kW": "237.51569952005056",
+        "svc_B_kW": "91.64782672064652",
+        "svc_C_kW": "34.13726983322287",
+        "svc_D_kW": "72.52219297576532",
+        "run_kW": "435.82298904968525",
+        "idle_kW": "28",
+        "C_kW": "28.15",
+        "R_kW": "25.35",
+        "B_kW": "53.5",
+        "server_kW": "517.3229890496852",
+        "server_kWh": "129.3307472624213",
+        "ref_kW": "555.9861120226676",
+        "shared_kW": "11.43464",
+        "it_kW": "528.7576290496852",
+        "cooling_kW": "",
+        "supply_loss_kW": "",
+        "other_aux_kW": "",
+        "center_kW": "",
+        "status": "bogus_state",
+        "missing_reason": "",
+        "mode": "artifact",
+        "scope": "服务器集群功率",
+        "boundary": "AC_input",
+        "formal": "false",
+        "source_version": "v0.2-083f089665f960a4",
+        "spatial_level": "site",
+        "site": "planning_site",
+        "series": "day",
+        "network_kW": "8.50984",
+        "storage_kW": "2.648",
+        "rack_it_kW": "0.2768",
+        "known_shared_kW": "11.43464",
+        "shared_kWh": "2.85866",
+        "it_kWh": "132.1894072624213",
+        "external_status": "scenario",
+        "external_reason": "",
+        "external_formal": "false",
+        "shared_status": "scenario",
+        "combined_it_status": "scenario",
+        "external_method": "profile",
+        "external_sources": "demo32 | 100 台，32 台/组，站点向上取整 4 组 | network/@demo32/network/0 | N1 | dell_z9864f_atis | 8 × (1063.73 + 0) W | storage/@demo32/storage/0 | S1 | ibm_fs5300_12 | 4 × (662.0 + 0) W | rack_it/@demo32/rack_it/0 | R1 | aten_kg0016_220 | 8 × (34.6 + 0) W",
+        "external_trace": "{\"method\":\"profile\",\"sources\":[\"demo32 | 100 台，32 台/组，站点向上取整 4 组\",\"network/@demo32/network/0 | N1 | dell_z9864f_atis | 8 × (1063.73 + 0) W\",\"storage/@demo32/storage/0 | S1 | ibm_fs5300_12 | 4 × (662.0 + 0) W\",\"rack_it/@demo32/rack_it/0 | R1 | aten_kg0016_220 | 8 × (34.6 + 0) W\"],\"items\":[{\"group\":\"network\",\"id\":\"@demo32/network/0\",\"count\":8,\"device\":\"dell_z9864f_atis\",\"unit_W\":1063.73,\"extra_optics_W\":0,\"kW\":8.50984,\"source\":\"N1\",\"template\":true},{\"group\":\"storage\",\"id\":\"@demo32/storage/0\",\"count\":4,\"device\":\"ibm_fs5300_12\",\"unit_W\":662.0,\"extra_optics_W\":0,\"kW\":2.648,\"source\":\"S1\",\"template\":true},{\"group\":\"rack_it\",\"id\":\"@demo32/rack_it/0\",\"count\":8,\"device\":\"aten_kg0016_220\",\"unit_W\":34.6,\"extra_optics_W\":0,\"kW\":0.2768,\"source\":\"R1\",\"template\":true}],\"version\":\"1.0.0\",\"profile\":{\"id\":\"demo32\",\"basis\":\"人为给定三类设备的等效数量。只用于试算和检验，不代表真实部署、兼容组合或通用配比。\",\"hosts\":100,\"hosts_per_block\":32,\"blocks\":4}}"
+      }
+    }
+  },
+  {
+    "id": "B10",
+    "label": "机身已知，模块未知",
+    "passed": false,
+    "error": "ValueError: status 0",
+    "actual": {
+      "exit_code": 0,
+      "counts": {
+        "scenario": 96
+      },
+      "it": {
+        "valid_s": 86400.0,
+        "known_kWh": 12972.708558856568,
+        "complete": true,
+        "period_kWh": 12972.708558856568,
+        "mean_kW": 540.5295232856903,
+        "peak_window_kW": 569.8419626926269
+      },
+      "shared_complete": true,
+      "sample": {
+        "slot": "0",
+        "start": "2026-01-01T00:00:00+08:00",
+        "duration_s": "900",
+        "hosts": "100",
+        "cards": "800",
+        "run_cards": "620",
+        "rho_A": "0.25",
+        "rho_B": "0.5",
+        "rho_C": "0.1",
+        "rho_D": "0.25",
+        "svc_A_kW": "237.51569952005056",
+        "svc_B_kW": "91.64782672064652",
+        "svc_C_kW": "34.13726983322287",
+        "svc_D_kW": "72.52219297576532",
+        "run_kW": "435.82298904968525",
+        "idle_kW": "28",
+        "C_kW": "28.15",
+        "R_kW": "25.35",
+        "B_kW": "53.5",
+        "server_kW": "517.3229890496852",
+        "server_kWh": "129.3307472624213",
+        "ref_kW": "555.9861120226676",
+        "shared_kW": "4.0",
+        "it_kW": "521.3229890496852",
+        "cooling_kW": "",
+        "supply_loss_kW": "",
+        "other_aux_kW": "",
+        "center_kW": "",
+        "status": "scenario",
+        "missing_reason": "",
+        "mode": "artifact",
+        "scope": "服务器集群功率",
+        "boundary": "AC_input",
+        "formal": "false",
+        "source_version": "v0.2-083f089665f960a4",
+        "spatial_level": "site",
+        "site": "planning_site",
+        "series": "day",
+        "network_kW": "4.0",
+        "storage_kW": "0",
+        "rack_it_kW": "0",
+        "known_shared_kW": "4.0",
+        "shared_kWh": "1.0",
+        "it_kWh": "130.3307472624213",
+        "external_status": "scenario",
+        "external_reason": "",
+        "external_formal": "false",
+        "shared_status": "scenario",
+        "combined_it_status": "scenario",
+        "external_method": "groups",
+        "external_sources": "network/sw | 用户清单 | 自填 | 8 × (500 + 0) W | storage | 用户类别合计 0 kW | rack_it | 用户类别合计 0 kW",
+        "external_trace": "{\"method\":\"groups\",\"sources\":[\"network/sw | 用户清单 | 自填 | 8 × (500 + 0) W\",\"storage | 用户类别合计 0 kW\",\"rack_it | 用户类别合计 0 kW\"],\"items\":[{\"group\":\"network\",\"id\":\"sw\",\"count\":8,\"device\":null,\"unit_W\":500,\"extra_optics_W\":0,\"kW\":4.0,\"source\":\"用户清单\",\"template\":false}],\"version\":\"1.0.0\"}"
+      }
+    }
+  },
+  {
+    "id": "B11",
+    "label": "光模块显式零",
+    "passed": false,
+    "error": "ValueError: missing optics_excluded",
+    "actual": {
+      "exit_code": 0,
+      "counts": {
+        "scenario": 96
+      },
+      "it": {
+        "valid_s": 86400.0,
+        "known_kWh": 12972.708558856568,
+        "complete": true,
+        "period_kWh": 12972.708558856568,
+        "mean_kW": 540.5295232856903,
+        "peak_window_kW": 569.8419626926269
+      },
+      "shared_complete": true,
+      "sample": {
+        "slot": "0",
+        "start": "2026-01-01T00:00:00+08:00",
+        "duration_s": "900",
+        "hosts": "100",
+        "cards": "800",
+        "run_cards": "620",
+        "rho_A": "0.25",
+        "rho_B": "0.5",
+        "rho_C": "0.1",
+        "rho_D": "0.25",
+        "svc_A_kW": "237.51569952005056",
+        "svc_B_kW": "91.64782672064652",
+        "svc_C_kW": "34.13726983322287",
+        "svc_D_kW": "72.52219297576532",
+        "run_kW": "435.82298904968525",
+        "idle_kW": "28",
+        "C_kW": "28.15",
+        "R_kW": "25.35",
+        "B_kW": "53.5",
+        "server_kW": "517.3229890496852",
+        "server_kWh": "129.3307472624213",
+        "ref_kW": "555.9861120226676",
+        "shared_kW": "4.0",
+        "it_kW": "521.3229890496852",
+        "cooling_kW": "",
+        "supply_loss_kW": "",
+        "other_aux_kW": "",
+        "center_kW": "",
+        "status": "scenario",
+        "missing_reason": "",
+        "mode": "artifact",
+        "scope": "服务器集群功率",
+        "boundary": "AC_input",
+        "formal": "false",
+        "source_version": "v0.2-083f089665f960a4",
+        "spatial_level": "site",
+        "site": "planning_site",
+        "series": "day",
+        "network_kW": "4.0",
+        "storage_kW": "0",
+        "rack_it_kW": "0",
+        "known_shared_kW": "4.0",
+        "shared_kWh": "1.0",
+        "it_kWh": "130.3307472624213",
+        "external_status": "scenario",
+        "external_reason": "",
+        "external_formal": "false",
+        "shared_status": "scenario",
+        "combined_it_status": "scenario",
+        "external_method": "groups",
+        "external_sources": "network/sw | 用户清单 | 自填 | 8 × (500 + 0) W | storage | 用户类别合计 0 kW | rack_it | 用户类别合计 0 kW",
+        "external_trace": "{\"method\":\"groups\",\"sources\":[\"network/sw | 用户清单 | 自填 | 8 × (500 + 0) W\",\"storage | 用户类别合计 0 kW\",\"rack_it | 用户类别合计 0 kW\"],\"items\":[{\"group\":\"network\",\"id\":\"sw\",\"count\":8,\"device\":null,\"unit_W\":500,\"extra_optics_W\":0,\"kW\":4.0,\"source\":\"用户清单\",\"template\":false}],\"version\":\"1.0.0\"}"
+      }
+    }
+  },
+  {
+    "id": "B12",
+    "label": "已核实每台模块 50 W",
+    "passed": false,
+    "error": "ValueError: missing optics_excluded",
+    "actual": {
+      "exit_code": 0,
+      "counts": {
+        "scenario": 96
+      },
+      "it": {
+        "valid_s": 86400.0,
+        "known_kWh": 12982.308558856566,
+        "complete": true,
+        "period_kWh": 12982.308558856566,
+        "mean_kW": 540.9295232856903,
+        "peak_window_kW": 570.2419626926269
+      },
+      "shared_complete": true,
+      "sample": {
+        "slot": "0",
+        "start": "2026-01-01T00:00:00+08:00",
+        "duration_s": "900",
+        "hosts": "100",
+        "cards": "800",
+        "run_cards": "620",
+        "rho_A": "0.25",
+        "rho_B": "0.5",
+        "rho_C": "0.1",
+        "rho_D": "0.25",
+        "svc_A_kW": "237.51569952005056",
+        "svc_B_kW": "91.64782672064652",
+        "svc_C_kW": "34.13726983322287",
+        "svc_D_kW": "72.52219297576532",
+        "run_kW": "435.82298904968525",
+        "idle_kW": "28",
+        "C_kW": "28.15",
+        "R_kW": "25.35",
+        "B_kW": "53.5",
+        "server_kW": "517.3229890496852",
+        "server_kWh": "129.3307472624213",
+        "ref_kW": "555.9861120226676",
+        "shared_kW": "4.4",
+        "it_kW": "521.7229890496852",
+        "cooling_kW": "",
+        "supply_loss_kW": "",
+        "other_aux_kW": "",
+        "center_kW": "",
+        "status": "scenario",
+        "missing_reason": "",
+        "mode": "artifact",
+        "scope": "服务器集群功率",
+        "boundary": "AC_input",
+        "formal": "false",
+        "source_version": "v0.2-083f089665f960a4",
+        "spatial_level": "site",
+        "site": "planning_site",
+        "series": "day",
+        "network_kW": "4.4",
+        "storage_kW": "0",
+        "rack_it_kW": "0",
+        "known_shared_kW": "4.4",
+        "shared_kWh": "1.1",
+        "it_kWh": "130.4307472624213",
+        "external_status": "scenario",
+        "external_reason": "",
+        "external_formal": "false",
+        "shared_status": "scenario",
+        "combined_it_status": "scenario",
+        "external_method": "groups",
+        "external_sources": "network/sw | 用户清单 | 自填 | 8 × (500 + 50) W | storage | 用户类别合计 0 kW | rack_it | 用户类别合计 0 kW",
+        "external_trace": "{\"method\":\"groups\",\"sources\":[\"network/sw | 用户清单 | 自填 | 8 × (500 + 50) W\",\"storage | 用户类别合计 0 kW\",\"rack_it | 用户类别合计 0 kW\"],\"items\":[{\"group\":\"network\",\"id\":\"sw\",\"count\":8,\"device\":null,\"unit_W\":500,\"extra_optics_W\":50,\"kW\":4.4,\"source\":\"用户清单\",\"template\":false}],\"version\":\"1.0.0\"}"
+      }
+    }
+  }
+]
