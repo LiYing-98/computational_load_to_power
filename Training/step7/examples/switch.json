@@ -1,0 +1,79 @@
+{
+  "op": "series",
+  "platform": "Kestrel_EPYC9554x2_H100x4",
+  "inventory": [
+    "h"
+  ],
+  "jobs": [
+    {
+      "job": "B",
+      "configuration": "SD-01",
+      "start_s": 86400,
+      "end_s": 87300,
+      "gpu_mode": "F",
+      "cpu_mode": "C1",
+      "scenario": {
+        "model": "M2",
+        "basis": "盘组试算",
+        "cpu_domain": "RAPL_top0+2_proxy",
+        "bundle_id": "K1536.S38.seq_read.typical",
+        "X_W": 35,
+        "bridge_W": 0,
+        "eta": 0.96
+      },
+      "hardware": "K1536"
+    },
+    {
+      "job": "A",
+      "configuration": "SD-01",
+      "start_s": 85500,
+      "end_s": 86400,
+      "gpu_mode": "F",
+      "cpu_mode": "C1",
+      "scenario": {
+        "model": "M2",
+        "basis": "盘组试算",
+        "cpu_domain": "RAPL_top0+2_proxy",
+        "bundle_id": "K1536.S38.idle.typical",
+        "X_W": 35,
+        "bridge_W": 0,
+        "eta": 0.96
+      },
+      "hardware": "K1536"
+    }
+  ],
+  "deployments": [
+    {
+      "job": "B",
+      "host": "h",
+      "start_s": 86400,
+      "end_s": 87300,
+      "state": "active",
+      "active": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "exclusive": true
+    },
+    {
+      "job": "A",
+      "host": "h",
+      "start_s": 85500,
+      "end_s": 86400,
+      "state": "active",
+      "active": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "exclusive": true
+    }
+  ],
+  "midnight_date": "2027-12-31",
+  "utc_offset_min": 480,
+  "start_s": 85500,
+  "end_s": 87300
+}

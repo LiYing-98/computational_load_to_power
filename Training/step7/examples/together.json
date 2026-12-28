@@ -1,0 +1,74 @@
+{
+  "op": "series",
+  "platform": "Kestrel_EPYC9554x2_H100x4",
+  "inventory": [
+    "A",
+    "B"
+  ],
+  "jobs": [
+    {
+      "job": "A",
+      "configuration": "SD-01",
+      "start_s": 0,
+      "end_s": 900,
+      "gpu_mode": "F",
+      "cpu_mode": "C1",
+      "scenario": {
+        "model": "M0",
+        "basis": "边界测试，非实测，含损耗",
+        "cpu_domain": "RAPL_top0+2_proxy",
+        "Rp_W": 100
+      }
+    },
+    {
+      "job": "B",
+      "configuration": "SD-01",
+      "start_s": 0,
+      "end_s": 900,
+      "gpu_mode": "F",
+      "cpu_mode": "C1",
+      "scenario": {
+        "model": "M0",
+        "basis": "边界测试，非实测，含损耗",
+        "cpu_domain": "RAPL_top0+2_proxy",
+        "Rp_W": 100
+      }
+    }
+  ],
+  "deployments": [
+    {
+      "job": "A",
+      "host": "A",
+      "start_s": 0,
+      "end_s": 900,
+      "state": "active",
+      "active": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "exclusive": true
+    },
+    {
+      "job": "B",
+      "host": "B",
+      "start_s": 0,
+      "end_s": 900,
+      "state": "active",
+      "active": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "exclusive": true
+    }
+  ],
+  "midnight_date": "2027-12-31",
+  "utc_offset_min": 480,
+  "start_s": 0,
+  "end_s": 1800,
+  "budget_W": 4500,
+  "per_host_limit_W": 3000
+}

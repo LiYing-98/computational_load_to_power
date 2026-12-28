@@ -1,0 +1,52 @@
+{
+  "op": "series",
+  "platform": "Kestrel_EPYC9554x2_H100x4",
+  "inventory": [
+    "h"
+  ],
+  "jobs": [
+    {
+      "job": "A",
+      "configuration": "SD-01",
+      "start_s": 899.5,
+      "end_s": 1800.75,
+      "gpu_mode": "F",
+      "cpu_mode": "C1",
+      "scenario": {
+        "model": "M2",
+        "basis": "刻意低于曲线下界",
+        "cpu_domain": "RAPL_top0+2_proxy",
+        "U_W": 0,
+        "bridge_W": 0,
+        "family": "Delta",
+        "count12": 2,
+        "count54": 4,
+        "voltage_V": 230,
+        "equal_split": true,
+        "other_ac_W": 0
+      }
+    }
+  ],
+  "deployments": [
+    {
+      "job": "A",
+      "host": "h",
+      "start_s": 899.5,
+      "end_s": 1800.75,
+      "state": "active",
+      "active": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "exclusive": true
+    }
+  ],
+  "midnight_date": "2027-12-31",
+  "utc_offset_min": 480,
+  "start_s": 899.5,
+  "end_s": 1800.75,
+  "budget_W": 3000,
+  "per_host_limit_W": 2800
+}
