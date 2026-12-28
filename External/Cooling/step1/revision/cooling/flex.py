@@ -3,7 +3,7 @@ from collections import defaultdict
 from dataclasses import replace
 from math import fsum
 
-from .engine import comparisons, compatible, EPS_P, Policy, integrate, prepare, summarize, within
+from .engine import comparisons, compatible, EPS_P, Policy, integrate, physical_limit, prepare, summarize, within
 from .inputs import SECOND, micro
 from .physics import number, require
 
@@ -42,20 +42,23 @@ def primary_policies(schedule):
     return ans
 
 
-def _invalid_at(run):
+def _invalid_event(run):
     for t, row in run.pairs():
-        if not within(row, run.grid.model) or row.forced_jump:
-            return t.left
-    return None if run.complete else run.end_us
+        why = physical_limit(row, run.grid.model)
+        if why:
+            return t.left, why
+    return (None, "") if run.complete else (run.end_us, run.reason or "incomplete")
+
+
+def _earliest(*events):
+    # Stable order resolves exact ties. Never combine a time with a later stop message.
+    return min((e for e in events if e[0] is not None), key=lambda e:e[0], default=(None,""))
 
 
 def _diagnosis(base, run):
-    failed = _invalid_at(base)
-    unsafe = _invalid_at(run)
-    causes = [(failed, "baseline_invalid"), (unsafe, "temperature_band_or_jump" if run.complete else
-              (run.reason or "incomplete")), (run.failure_us,run.first_limit)]
-    first, cause = min(((t,reason) for t,reason in causes if t is not None),
-                       key=lambda x:x[0], default=(None,""))
+    failed, _ = _invalid_event(base)
+    first, cause = _earliest((failed, "baseline_invalid"), _invalid_event(run),
+                             (run.failure_us, run.first_limit))
     return dict(data_complete=run.grid.series.status=="ok", baseline_valid=failed is None,
                 baseline_failure_s=None if failed is None else failed/SECOND,
                 temperature_ok=all(within(row,run.grid.model) for row in run.points) if run.points else None,
@@ -111,7 +114,8 @@ def metrics(base, run, event_policy):
                 first_cap_active_s=s["first_cap_active_s"], peak_step_cool_kW=s["peak_step_cool_kW"],
                 peak_step_s=s["peak_step_s"], rebound_t_s=None, recovery_confirmed_s=None)
     data.update(_diagnosis(base,run), period_s=s["period_s"], request_met=None, recovered=False,
-                feasible=False, qualified_shed_kW=None, stop_reason=run.reason or base.reason)
+                feasible=False, qualified_shed_kW=None, stop_reason=run.reason or base.reason,
+                stop_s=None if complete else min(run.end_us,base.end_us)/SECOND)
     if not complete:
         return data
     end = run.grid.series.period_us
@@ -189,23 +193,21 @@ def assess(base, run):
     sign = 1 if p.direction == "up" else -1
     values, pre, event, post = [], [], [], []
     hot = cold = None
-    compliant = True
     deficit = 0
     baseline_ok = base.complete
     band_ok, jump, missed = True, False, False
-    first_bad, base_bad = None, None
+    first_bad, base_bad = (None, ""), None
     for t, ref, row in comparisons(base, run):
         if hot is None:
             hot = cold = row.T0_C
         hot, cold = max(hot, row.T1_C), min(cold, row.T1_C)
         if not within(ref, model) or ref.forced_jump:
-            baseline_ok = compliant = False
+            baseline_ok = False
             if base_bad is None:
                 base_bad = t.left
         if not within(row, model) or row.forced_jump:
-            if first_bad is None:
-                first_bad = t.left
-            compliant = False
+            if first_bad[0] is None:
+                first_bad = (t.left, physical_limit(row, model))
             band_ok = band_ok and within(row,model)
             jump = jump or row.forced_jump
         delta = row.P_cool_kW - ref.P_cool_kW
@@ -227,25 +229,20 @@ def assess(base, run):
     cycle = _delta(base, run, 0, run.grid.series.period_us) if rec["recovered"] else None
     if cycle is not None:
         require(abs(cycle-(pre_e+energy+post_e)) <= 1e-6, "flex energy decomposition failed")
-    if run.end_us < base.end_us or not base.complete:
-        base_bad = _invalid_at(base)
+    if base_bad is not None or run.end_us < base.end_us or not base.complete:
+        # Baseline evidence is dated on its own native steps, never on policy cuts.
+        base_bad, _ = _invalid_event(base)
         baseline_ok = base_bad is None
+    stop, why = _earliest((base_bad, "baseline_invalid"), first_bad, (stop, why),
+                          (None if run.complete else run.end_us, run.reason or "incomplete"))
+    if stop is not None and stop < c:
+        full, bound, delivered = False, max(0, stop-b), None
+    if not why and not rec["recovered"]:
+        stop, why = run.grid.series.period_us, "unrecovered"
     reason = why
-    if not baseline_ok:
-        reason = reason or "baseline_invalid"
-    if not complete:
-        reason = reason or run.reason or base.reason or "incomplete"
-    if not compliant:
-        reason = reason or "out_of_band_or_forced_jump"
-    if not rec["recovered"]:
-        reason = reason or "unrecovered"
     if full:
         require(delivered is not None and delivered > EPS_P, "misclassified delivery")
     request = p.event_target_C if p.direction == "up" else p.reduce_fraction
-    first = min((x for x in (stop,base_bad,first_bad) if x is not None),default=None)
-    if first is not None and (stop is None or first < stop):
-        stop = first
-        why = "baseline_invalid" if first == base_bad else "out_of_band_or_forced_jump"
     raw_ok = (not missed and bool(values) and min(values)>EPS_P and run.release_us>=c
               and run.end_us>=c)
     if not baseline_ok:
@@ -264,7 +261,8 @@ def assess(base, run):
                 data_complete=run.grid.series.status=="ok", period_s=run.grid.series.period_us/SECOND,
                 baseline_valid=baseline_ok, temperature_ok=band_ok if run.points else None,
                 no_forced_jump=not jump, request_met=raw_ok if run.end_us>=c or missed else None,
-                qualified_min_kW=delivered if not reason else None, stop_reason=run.reason or base.reason)
+                qualified_min_kW=delivered if not reason else None, stop_reason=run.reason or base.reason,
+                stop_s=None if complete else min(run.end_us,base.end_us)/SECOND)
 
 
 def replay(base, policy):

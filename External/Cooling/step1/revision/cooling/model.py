@@ -201,7 +201,7 @@ class Model:
             q = max(0, min(f.available_kW, self.flows(self.initial, f)[-1]))
         return State(self.initial, q)
 
-    def tick(self, state, f, target, cap, h):
+    def tick(self, state, f, target, cap, h, *, ramp_seconds=None):
         """One explicit time step, called on validated inputs by step() and simulate()."""
         number(h, "internal dt_s", positive=True, high=self.max_dt)
         t, previous = state
@@ -210,7 +210,11 @@ class Model:
         load = flows[-1]
         req = load + self.C * (t - target) / self.tau
         require(isfinite(req), "nonfinite thermal request")
-        q, p, forced, ramp, cap_active = _dispatch(req, f.available_kW, eff, previous, self.ramp, h, cap)
+        # A new action may spend only unused slew time from the original control step.
+        if ramp_seconds is not None:
+            number(ramp_seconds, "remaining ramp time", low=0, high=h)
+        q, p, forced, ramp, cap_active = _dispatch(req, f.available_kW, eff, previous, self.ramp,
+                                                       h if ramp_seconds is None else ramp_seconds, cap)
         end = _end(t, load, q, h, self.C)
         lo, hi = self.band
         in_band = lo <= t <= hi and lo <= end <= hi
@@ -219,6 +223,21 @@ class Model:
                       in_band, ideal, max(0, load - q), req > f.available_kW + 1e-9, ramp, cap_active,
                       cap is not None and p > cap + 1e-6, forced, domain[0] <= end <= domain[1],
                       self.C * (end - t) - (load - q) * h)
+
+
+    def limit_held(self, held, state, f, cap, h, budget):
+        """A pure cap clips a held decision. No new temperature sample for COP or load."""
+        q, p, _, _, active = _dispatch(held.Q_cool_kW, f.available_kW, held.cop,
+                                      state.Q_prev_kW, self.ramp, budget, cap)
+        t = state.T_C
+        end = _end(t, held.Q_load_kW, q, h, self.C)
+        lo, hi = self.band
+        low, high = self.curve.room_domain
+        return held._replace(T0_C=t, T1_C=end, Q_cool_kW=q, P_cool_kW=p, P_pair_kW=f.it_kW+p,
+                             Q_short_kW=max(0., held.Q_load_kW-q), cap_kW=cap, cap_active=active,
+                             cap_missed=p>cap+1e-6, in_band=lo<=min(t,end) and max(t,end)<=hi,
+                             end_in_domain=low<=end<=high,
+                             residual_kJ=self.C*(end-t)-(held.Q_load_kW-q)*h)
 
 
 def compile_model(config):

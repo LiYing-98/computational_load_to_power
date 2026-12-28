@@ -132,11 +132,12 @@ def _private(grid, policy, a, b, c):
     # Keep the original update clock. Split only at this trajectory's changes of action.
     normal = grid.model.target
     prep = policy.pre_target_C if policy.pre_target_C is not None else normal
-    event = policy.event_target_C if policy.event_target_C is not None else normal
-    limited = policy.cap_kW is not None or policy.reduce_fraction is not None
-    edges = {at for at,active in ((a,prep != normal),(b,limited or event != prep),
-                                  (c,limited or event != normal))
-             if active and at not in grid.edges and at < grid.series.end_us}
+    # An unchanged setpoint is still a real delivery window. It must be measured
+    # at its exact edges, but must not refresh feedback, COP or ramp allowance.
+    active = any(x is not None for x in (policy.cap_kW, policy.reduce_fraction,
+                                        policy.event_target_C, policy.direction))
+    edges = {at for at,needed in ((a,prep != normal),(b,active or prep != normal),(c,active))
+             if needed and at not in grid.edges and at < grid.series.end_us}
     if not edges:
         return grid
     ticks, indices = [], []
@@ -203,15 +204,23 @@ def within(point, model):
             and max(point.T0_C, point.T1_C) <= b + EPS_T)
 
 
-def _limit(policy, point, ref, event, model):
-    if not ref.end_in_domain or not within(ref, model):
-        return "baseline_invalid"
+def physical_limit(point, model):
+    """First cause for a single retained interval, in deterministic priority order."""
     if not point.end_in_domain:
         return "COP_domain"
     if not within(point, model):
         return "temperature_band"
     if point.forced_jump:
         return "capacity_jump"
+    return ""
+
+
+def _limit(policy, point, ref, event, model):
+    if ref.forced_jump or not within(ref, model):
+        return "baseline_invalid"
+    physical = physical_limit(point, model)
+    if physical:
+        return physical
     if event:
         if point.cap_missed:
             return "ramp_cap_conflict"
@@ -221,6 +230,38 @@ def _limit(policy, point, ref, event, model):
         if policy.direction == "up" and -delivered <= EPS_P:
             return "no_sustained_uplift"
     return ""
+
+
+def _switch(model, native, tick, state, target, cap, hold, remaining):
+    """Dispatch on the original horizon. Future command times never enter the decision.
+
+    hold stores the uncut prediction to the native right edge. Below a slack
+    limit the original heat flows, COP and state interpolant remain in force.
+    remaining measures seconds of unspent variation at the specified ramp.
+    """
+    first = tick.left == native.left
+    if first:
+        remaining = native.sec
+    else:
+        _, last = hold
+    horizon = (native.right - tick.left) / SECOND
+    budget = min(horizon, remaining)
+    if first or target != last.set_C or last.cap_active:
+        # Regular dispatch, new target, or release of a binding cap.
+        decision = model.tick(state, tick.forcing, target, cap, horizon, ramp_seconds=budget)
+    elif cap is not None and cap < last.P_cool_kW:
+        decision = model.limit_held(last, state, tick.forcing, cap, horizon, budget)
+    else:
+        decision = None
+        hold = (hold[0], last._replace(cap_kW=cap, cap_active=False, cap_missed=False))
+    if decision is not None:
+        if model.ramp:
+            used = abs(decision.Q_cool_kW-state.Q_prev_kW)/model.ramp
+            remaining = max(0., remaining-used)
+        hold = (Tick(tick.left, native.right, horizon, tick.span, tick.forcing), decision)
+    # Only the realised intersection is advanced, checked and charged.
+    row = _piece(*hold, tick.left, tick.right, model)[1]
+    return row, hold, remaining
 
 
 def integrate(grid, policy=Policy(), reference=None, *, release_on_failure=False):
@@ -239,7 +280,7 @@ def integrate(grid, policy=Policy(), reference=None, *, release_on_failure=False
     event_target = normal if policy.event_target_C is None else policy.event_target_C
     prep_target = normal if policy.pre_target_C is None else policy.pre_target_C
     run = Run(grid, policy, [], series.status, series.reason, c)
-    state = None
+    state = hold = remaining = None
     for i, tick in enumerate(grid.ticks):
         t = tick.left
         j = grid.positions[i] if grid.positions else i
@@ -260,7 +301,12 @@ def integrate(grid, policy=Policy(), reference=None, *, release_on_failure=False
         try:
             if state is None:
                 state = model.initial_state(tick.forcing)
-            row = model.tick(state, tick.forcing, target, cap, tick.sec)
+            native = grid.parent.ticks[j] if grid.positions else tick
+            if tick is native:
+                row = model.tick(state, tick.forcing, target, cap, tick.sec)
+            else:
+                row, hold, remaining = _switch(model, native, tick, state, target, cap,
+                                               hold, remaining)
         except ValueError as exc:
             run.status, run.reason = "invalid", f"{exc} at {t/SECOND:g}s"
             break
@@ -295,11 +341,13 @@ def paired(series, config, policies, *, output_periods_s=(900, 3600), extra_cuts
 
 def trace(run):
     previous = None
-    for tick, row in run.pairs():
+    for i, (tick, row) in enumerate(run.pairs()):
         f = tick.forcing
         if previous is None:
             previous = run.grid.model.initial_state(f).Q_prev_kW
-        rate = (row.Q_cool_kW-previous)/tick.sec
+        # The decision uses the remaining native horizon, not the reporting piece.
+        right = run.grid.parent.ticks[run.grid.positions[i]].right if run.grid.positions else tick.right
+        rate = (row.Q_cool_kW-previous)/((right-tick.left)/SECOND)
         ramp = run.grid.model.ramp
         previous = row.Q_cool_kW
         yield dict(mode=run.policy.mode, t_s=tick.left / SECOND, dt_s=tick.sec,

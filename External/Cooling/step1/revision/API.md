@@ -1,4 +1,4 @@
-# External Cooling Step 1 v1.0.1 调用说明
+# External Cooling Step 1 v1.0.2 调用说明
 
 适用范围为站点交流输入、单区传统风冷与合成情景。数据接口保持 `formal=false`。所有相对命令以当前 `revision/` 为根，使用独立的 Python 3.12 进程即可。不要把父目录的旧 `cooling` 与此处同名包放进同一解释器。适配器检测到已加载的异版会明确报错。普通模型、输出与独立复算只使用标准库。
 
@@ -105,6 +105,15 @@ print(list(windows(strict, 13.7, include_cuts=True))[-1])
 | candidate / evaluate_flex / replay | 单键构造、严格多键摘要、严格单键轨迹与摘要。首次失败步留存，在步末撤令 |
 | envelope | 只从标记可行的键形成按时长、比例或功率分组的离散包络，不外推 |
 
+### v1.0.2 的边界与失效字段
+
+整数微秒钟保留真实输入变点和动作时刻。每个原生步由内部计算步长和外部恒定输入区间共同确定。步初按原生步全长决策。动作边界按真实区间交集推进温度和能量，不改写已发生的流量。额外报表切点不更新控制器。无作用指令也有自己的交付窗口，不能因没有目标变化而漏计。
+
+- **步内限额**　仅新增电上限时沿用当前保持的负荷、请求与 COP，按实际限额和剩余爬坡额度限幅。未触发的限额和不变的 PRE 目标沿用原预测。真实设定值改变或有效限额解除时，读取切点温度与上一实际冷量，面向当前原生步末重新决策。新决策可用的爬坡时长取剩余原生时长和未用额度折算时长两者中的小值。无强制降容时，单步各次冷量变化绝对值之和最多为速率乘原生步长。
+- **主策略**　`metrics` 记录完整施令过程，直至计划结束或物理停算。**严格扫描**　`replay` 与 `evaluate_flex` 保留首个失败段，在该段末撤令。撤令时刻见 `release_s`。失败段不计入持续下界。基准失效、缺失输入、未确认恢复等情形均不返回合格容量。未设方向的自定义电上限只表达控制约束。
+- **首限**　`first_limit` 与 `failure_s` 来自同一事件。先比较时间，基准失效按 A 自己的原生步定时。同一步依次看基准无效、效率域、温带、强制降容、爬坡与上限冲突、持续交付。没有更早故障且期末仍未确认恢复时，记 `unrecovered` 和期末时刻。时间指首个失效步的起点或无数据时的首个缺口，不能据此推断阈值穿越的精确时刻。
+- **停止**　两个摘要增加 `stop_s`，提前停算时与 `stop_reason` 配套。正常覆盖完毕即为空。`summarize` 保留 `first_stop_s`、`first_out_of_band_s` 与 `first_domain_exit_s`，后两项报告实际不合格端点。已知前缀与完整周期电量严格分列。恢复时长按各自撤令后首次连续合规区间的起点计。
+
 标准 A 正常运行。B 需要 reduce_fraction，C 还需要 pre_target_C 和非空准备区间，D 需要 event_target_C，PRE 单独指定增载目标。标准扫描由 `cooling.flex.scan_policies` 构造，目标温度在配置域内校验。自定义例 `Policy("limited",0,65.3,95.8,cap_kW=120)` 使用绝对制冷电上限，不与相对比例混用。严格柔性评价还须声明上调或下调方向。
 
 `summarize` 的 status 指计算覆盖状态。`metrics` 另报 data_complete、physical_complete、baseline_valid、temperature_ok、no_forced_jump、request_met、recovered、feasible、first_limit 和 failure_s。只有合格时才取 qualified_shed_kW 或严格结果的 qualified_min_kW。未确认恢复时仍可保留已观察的 delivered_min_kW 作为诊断。duration_bound_s 是完整合格段的长度。right_censored 表示成功覆盖申请时长。recovery_s 为解除到首个合格区间起点的等待，recovery_confirmed_s 再加 300 秒。
@@ -138,7 +147,7 @@ print(next(r.windows(11, include_cuts=True)))
 | capacity_limited | 原热请求超过当步可用量，保留旧语义 |
 | at_capacity | 实际移热达到当步可用量，停机时也可成立 |
 | ramp_limited | 施加电上限前，热侧爬坡使实际可取值偏离容量内的请求 |
-| actual_ramp_kWth_s / at_ramp | 真实冷量差除以经过秒数，及是否达到爬坡速率边界 |
+| actual_ramp_kWth_s / at_ramp | 实际冷量差除以从决策点至原生步末的时长，及该等效速率是否达到边界。由未来切点拆短的观测段不重定分母 |
 | forced_jump | 容量突降使最低可达冷量仍高于可用量。优先执行物理上限 |
 | cap_commanded / cap_active / cap_missed | 有电上限指令、该上限确实降低热侧输出、实际电功率仍超上限 |
 | Q_short_kW / heat_deficit | max(显热负荷−实际移热,0) 与正缺口标记，含主动蓄热过程 |

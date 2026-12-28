@@ -1,0 +1,892 @@
+--- a/API.md
++++ b/API.md
+@@ -1,4 +1,4 @@
+-# External Cooling Step 1 v1.0.1 调用说明
++# External Cooling Step 1 v1.0.2 调用说明
+ 
+ 适用范围为站点交流输入、单区传统风冷与合成情景。数据接口保持 `formal=false`。所有相对命令以当前 `revision/` 为根，使用独立的 Python 3.12 进程即可。不要把父目录的旧 `cooling` 与此处同名包放进同一解释器。适配器检测到已加载的异版会明确报错。普通模型、输出与独立复算只使用标准库。
+ 
+@@ -105,6 +105,15 @@
+ | candidate / evaluate_flex / replay | 单键构造、严格多键摘要、严格单键轨迹与摘要。首次失败步留存，在步末撤令 |
+ | envelope | 只从标记可行的键形成按时长、比例或功率分组的离散包络，不外推 |
+ 
++### v1.0.2 的边界与失效字段
++
++整数微秒钟保留真实输入变点和动作时刻。每个原生步由内部计算步长和外部恒定输入区间共同确定。步初按原生步全长决策。动作边界按真实区间交集推进温度和能量，不改写已发生的流量。额外报表切点不更新控制器。无作用指令也有自己的交付窗口，不能因没有目标变化而漏计。
++
++- **步内限额**　仅新增电上限时沿用当前保持的负荷、请求与 COP，按实际限额和剩余爬坡额度限幅。未触发的限额和不变的 PRE 目标沿用原预测。真实设定值改变或有效限额解除时，读取切点温度与上一实际冷量，面向当前原生步末重新决策。新决策可用的爬坡时长取剩余原生时长和未用额度折算时长两者中的小值。无强制降容时，单步各次冷量变化绝对值之和最多为速率乘原生步长。
++- **主策略**　`metrics` 记录完整施令过程，直至计划结束或物理停算。**严格扫描**　`replay` 与 `evaluate_flex` 保留首个失败段，在该段末撤令。撤令时刻见 `release_s`。失败段不计入持续下界。基准失效、缺失输入、未确认恢复等情形均不返回合格容量。未设方向的自定义电上限只表达控制约束。
++- **首限**　`first_limit` 与 `failure_s` 来自同一事件。先比较时间，基准失效按 A 自己的原生步定时。同一步依次看基准无效、效率域、温带、强制降容、爬坡与上限冲突、持续交付。没有更早故障且期末仍未确认恢复时，记 `unrecovered` 和期末时刻。时间指首个失效步的起点或无数据时的首个缺口，不能据此推断阈值穿越的精确时刻。
++- **停止**　两个摘要增加 `stop_s`，提前停算时与 `stop_reason` 配套。正常覆盖完毕即为空。`summarize` 保留 `first_stop_s`、`first_out_of_band_s` 与 `first_domain_exit_s`，后两项报告实际不合格端点。已知前缀与完整周期电量严格分列。恢复时长按各自撤令后首次连续合规区间的起点计。
++
+ 标准 A 正常运行。B 需要 reduce_fraction，C 还需要 pre_target_C 和非空准备区间，D 需要 event_target_C，PRE 单独指定增载目标。标准扫描由 `cooling.flex.scan_policies` 构造，目标温度在配置域内校验。自定义例 `Policy("limited",0,65.3,95.8,cap_kW=120)` 使用绝对制冷电上限，不与相对比例混用。严格柔性评价还须声明上调或下调方向。
+ 
+ `summarize` 的 status 指计算覆盖状态。`metrics` 另报 data_complete、physical_complete、baseline_valid、temperature_ok、no_forced_jump、request_met、recovered、feasible、first_limit 和 failure_s。只有合格时才取 qualified_shed_kW 或严格结果的 qualified_min_kW。未确认恢复时仍可保留已观察的 delivered_min_kW 作为诊断。duration_bound_s 是完整合格段的长度。right_censored 表示成功覆盖申请时长。recovery_s 为解除到首个合格区间起点的等待，recovery_confirmed_s 再加 300 秒。
+@@ -138,7 +147,7 @@
+ | capacity_limited | 原热请求超过当步可用量，保留旧语义 |
+ | at_capacity | 实际移热达到当步可用量，停机时也可成立 |
+ | ramp_limited | 施加电上限前，热侧爬坡使实际可取值偏离容量内的请求 |
+-| actual_ramp_kWth_s / at_ramp | 真实冷量差除以经过秒数，及是否达到爬坡速率边界 |
++| actual_ramp_kWth_s / at_ramp | 实际冷量差除以从决策点至原生步末的时长，及该等效速率是否达到边界。由未来切点拆短的观测段不重定分母 |
+ | forced_jump | 容量突降使最低可达冷量仍高于可用量。优先执行物理上限 |
+ | cap_commanded / cap_active / cap_missed | 有电上限指令、该上限确实降低热侧输出、实际电功率仍超上限 |
+ | Q_short_kW / heat_deficit | max(显热负荷−实际移热,0) 与正缺口标记，含主动蓄热过程 |
+--- a/README.md
++++ b/README.md
+@@ -1,69 +1,25 @@
+-# 单区传统风冷功率预测与柔性调节 · Step 1 v1.0.1
++# 单区传统风冷功率预测与柔性调节 · Step 1 v1.0.2
+ 
+-**本地专项修订已完成，待独立科研复审。** 本目录是独立模型根目录。[复审索引](review/README.md) · [研究报告 PDF](output/pdf/External_Cooling_step1_v1.0.1_专项修订研究报告.pdf) · [报告 Markdown](report.md) · [接口文档](API.md) · [验收汇总](review/acceptance.json)
++**二次专项修正，待独立科研复审。** [本次复审索引](review/v102/README.md) · [专项报告](review/v102/report.md) · [验收汇总](review/v102/acceptance.json) · [调用说明](API.md)
+ 
+-保留原 5 秒和 2.5 秒离散控制回归，修复输出切分、无关策略、长窗、变容量缺项和无效配对基准问题。固定控制周期试验单列。全部输出均为合成规划情景，未验证现场精度或签约容量。原模型、IT 和其他上游均保留原状。没有提交、上传或冻结。
++本轮修正真实指令切分引起的提前响应、虚假柔性容量和首个失效记录错配。保留原始制冷模型、冻结 IT 及历次批次。模型仍为单区显热、传统风冷、合成规划情景，`formal=false`。IT 与制冷的交流输入小计不含供配电和其他设施负荷，现场精度和可靠容量待验证。
+ 
+-## 1　从复审包开始
++## 当前版本如何核查
+ 
+-解压后进入包含 `cooling/` 与 `adapter.py` 的目录。普通计算无外网、上游工程、原始任务包或第三方依赖。已用 CPython 3.12.16 完成两次正式运行及一次独立目录复现。命令中的 python 可替换为当前解释器路径。复算文件请用未占用名称，程序不会覆盖原输出。
++从本目录使用 Python 3.12 独立进程。验证和计算只需标准库。保留原始字节与换行，Git LFS 管理的旧复审包须为真实 ZIP。以下首条命令只读检查本轮交付。重复实验使用新目录名，勿覆盖已有批次。
+ 
+ ```shell
+-python -B -X utf8 verify.py
++python -B -X utf8 verify_v102.py --version 1.0.2 --batches 03 04
++python -B -X utf8 -m unittest discover -s tests -v
+ python -B -X utf8 examples/call.py
+-python -B -X utf8 -m unittest discover -s tests -v
+-python -B -X utf8 failures.py --out review/faults_new
+-python -B -X utf8 independent.py --exports results/run_01 --out review/recomputed_new.json
+ ```
+ 
+-`verify.py` 检查交付清单、导出内容、代码及回执绑定。`independent.py` 使用独立方程从输入重建，不导入正式求解器。对照成果在[主批次](results/run_01/)和[重复批次](results/run_02/)，详见[逐文件比对](review/repeat.json)。审核既有摘要时应保留原始换行和字节。
++- [第 3 批计算](results/run_03/)与[第 4 批计算](results/run_04/)分别关联[验收 03](review/v102_after_03/summary.json)、[验收 04](review/v102_after_04/summary.json)。[逐文件复现](review/v102_repeat_03_04.json)和[跨版本对照](review/v102/cross/summary.json)分开判断。
++- [逐段核对](review/v102/edge_01/summary.json)按实际时间交集复算热、电与交付。[执行命令](review/v102/reproduce.md)包含完整双跑、外部检查器调用、上游路径与恢复步骤。
++- 对单区模拟可直接调用 `cooling.paired`、`metrics` 和 `replay`。主策略和严格扫描各自使用实际施令轨迹，固定周期响应试验另列。
+ 
+-## 2　一键重跑或单键回放
++## 历史成果
+ 
+-```shell
+-python -B -X utf8 study.py --out results/run_new
+-python -B -X utf8 independent.py --exports results/run_new --out review/independent_new.json
+-python -B -X utf8 verify.py --exports results/run_new --compare results/run_01
+-python -B -X utf8 run.py --template demo --baseline --out results/baseline_new
+-python -B -X utf8 run.py --case configs/interior.json --out results/interior_new
+-python -B -X utf8 run.py --template demo --replay C1 C 0.10 15 --refine --out results/strict_new
+-python -B -X utf8 supplement.py --out results/fixed_new fixed --mode C --dt 0.625
+-python -B -X utf8 supplement.py --out results/shift_new shifted --start 50400 --mode C --pre 15
+-```
+-
+-最后三条分别回放 2.5 秒严格网格、5 秒固定控制下 0.625 秒积分、14:00 事件提前 15 分钟预冷。strict 的退出码表示轨迹计算完成，是否履约看 `result.json` 的 `feasible`。系统版本或压缩库变化可能影响原始字节，跨环境应结合独立数值复算判断。
+-
+-## 3　底表导航
+-
+-| 研究问题 | 数据与脚本 |
+-|---|---|
+-| 输入与计量 | [采用参数](data/parameters.md)、[实际配置](results/run_01/effective.json)、[时标设定](results/run_01/timing.json)、[IT 接口回执](review/link_01/connection.json) |
+-| 每个调度步、15 分钟、小时、日 | [原逐步轨迹](results/run_01/trace.csv)、[窗均值](results/run_01/windows.csv)、[小时](results/run_01/hourly.csv)、[主摘要](results/run_01/metrics.csv)、[守恒](results/run_01/conservation.csv) |
+-| 严格响应与网格变化 | [5 秒 273 键](results/run_01/flex.csv)、[2.5 秒 273 键](results/run_01/refined/flex.csv)、[对照](results/run_01/grid_resolution.csv)、[主策略切换](results/run_01/switching.csv) |
+-| 请求与观测隔离 | [时钟对照](results/run_01/diagnostics/discrete_clocks.csv)、[额外观测](results/run_01/diagnostics/cut_observations.csv)、[基准降容](results/run_01/diagnostics/baseline.json) |
+-| 三种履约 | [8 键判定](results/run_01/response.csv)、[数值比较](results/run_01/response_convergence.csv)、[固定周期底表](results/run_01/fixed/)、[连续性](results/run_01/fixed/continuity.csv) |
+-| 预冷与全日峰值 | [13 键摘要](results/run_01/scenarios.csv)、[分窗热电量](results/run_01/shifted/balances.csv)、[回放文件](results/run_01/shifted/) |
+-| 原稳态与惯性试验 | [几何](results/run_01/geometry.csv)、[效率](results/run_01/cop_sweep.csv)、[热容](results/run_01/heat_capacity.csv)、[阶跃](results/run_01/step_summary.csv)、[迁移](results/run_01/transfer.json) |
+-| 复算与验收 | [测试映射](review/testing.md)、[完整复算回执](review/independent_01.json)、[隔离运行](review/portable_01.json)、[原件保护](review/protection.json) |
+-
+-压缩表为 gzip 内的 UTF-8 CSV。fixed 下文件名前缀由策略及积分秒数组成，0p625 代表 0.625 秒。cycles 为逐控制周期，steps 为逐积分步。shifted 文件名由事件起始秒、策略、预冷分钟组成。各批次 completed.json 收录输入及所有导出摘要，清单自身另由验收回执绑定。
+-
+-## 4　图表、联调和进一步核对
+-
+-```shell
+-python -B -X utf8 figures.py --exports results/run_01 --out figures_new
+-python -B -X utf8 review/check_report.py --out review/report_numbers_new.json
+-python -B -X utf8 make_pdf.py --out output/pdf/report_new.pdf
+-python -B -X utf8 review/compare_runs.py --out review/repeat_new.json
+-python -B -X utf8 review/portable.py --name portable_new
+-```
+-
+-[六幅 SVG](figures/)由正式数据和修前实测回执产生。仅重制 PDF 需要 ReportLab 及微软雅黑常规、粗体字体，可用 `--font-dir` 指向含 msyh.ttc 和 msyhbd.ttc 的字体目录。原报告可直接阅读。`review/portable.py` 隔离复制计算所需文件，不使用旧结果求解，随后对照主批次。`review/lineage.py` 在有父目录 v1.0.0 时才可重跑历史导出比对。
+-
+-实际联调需要原冻结 IT 目录，在同仓库运行 `python -B -X utf8 connect.py --out review/link_new`，也可传 `--it-root "<IT>"`。随包保留联调输出和摘要，未复制上游模型。执行包检查器由委托方单独保管。若持有独立执行包，在其根目录运行下列命令，STEP 始终指旧版 step1，REV 为其 revision 子目录。既有修前基准取自 [before_01](review/before_01/)，不覆盖。
+-
+-```shell
+-python -B -X utf8 check_revision.py --phase after --step "<STEP>" --prior "<REV>/review/before_01" --exports "<REV>/results/run_01" --out "<REV>/review/after_new"
+-```
+-
+-两轮验收、联调、独立复算及命令退出码均保存在 [review](review/)。[SHA256 文件清单](review/SHA256SUMS.txt)覆盖交付树，不含清单自身、临时目录、外层 ZIP 和压缩包核验回执。
++- [v1.0.1 原复审索引](review/README.md) · [原报告](report.md) · [原报告 PDF](output/pdf/External_Cooling_step1_v1.0.1_专项修订研究报告.pdf) · [第 1 批](results/run_01/) · [第 2 批](results/run_02/) · [原验收](review/acceptance.json)
++- [v1.0.0 原目录](../)与[冻结 IT](../../../IT/step1/)保持只读。上游版本仍为 v1.0.1。
++- 原 `verify.py`、`review/SHA256SUMS.txt` 和旧报告均按原版语义保留。要验证旧清单或复跑旧程序，先按[恢复说明](review/v102/reproduce.md)在空白目录还原旧树。直接在修改后的源码树运行旧清单会报告不同版本间的预期差异。
+--- a/cooling/__init__.py
++++ b/cooling/__init__.py
+@@ -5,6 +5,6 @@
+ from .engine import Policy, simulate, paired, prepare, integrate, summarize, windows, observations
+ from .flex import evaluate_flex, replay, envelope, metrics, candidate
+ 
+-__version__ = "1.0.1"
++__version__ = "1.0.2"
+ 
+ from .continuous import fixed_pair, fixed_run, response_metrics
+--- a/cooling/engine.py
++++ b/cooling/engine.py
+@@ -132,11 +132,12 @@
+     # Keep the original update clock. Split only at this trajectory's changes of action.
+     normal = grid.model.target
+     prep = policy.pre_target_C if policy.pre_target_C is not None else normal
+-    event = policy.event_target_C if policy.event_target_C is not None else normal
+-    limited = policy.cap_kW is not None or policy.reduce_fraction is not None
+-    edges = {at for at,active in ((a,prep != normal),(b,limited or event != prep),
+-                                  (c,limited or event != normal))
+-             if active and at not in grid.edges and at < grid.series.end_us}
++    # An unchanged setpoint is still a real delivery window. It must be measured
++    # at its exact edges, but must not refresh feedback, COP or ramp allowance.
++    active = any(x is not None for x in (policy.cap_kW, policy.reduce_fraction,
++                                        policy.event_target_C, policy.direction))
++    edges = {at for at,needed in ((a,prep != normal),(b,active or prep != normal),(c,active))
++             if needed and at not in grid.edges and at < grid.series.end_us}
+     if not edges:
+         return grid
+     ticks, indices = [], []
+@@ -203,15 +204,23 @@
+             and max(point.T0_C, point.T1_C) <= b + EPS_T)
+ 
+ 
+-def _limit(policy, point, ref, event, model):
+-    if not ref.end_in_domain or not within(ref, model):
+-        return "baseline_invalid"
++def physical_limit(point, model):
++    """First cause for a single retained interval, in deterministic priority order."""
+     if not point.end_in_domain:
+         return "COP_domain"
+     if not within(point, model):
+         return "temperature_band"
+     if point.forced_jump:
+         return "capacity_jump"
++    return ""
++
++
++def _limit(policy, point, ref, event, model):
++    if ref.forced_jump or not within(ref, model):
++        return "baseline_invalid"
++    physical = physical_limit(point, model)
++    if physical:
++        return physical
+     if event:
+         if point.cap_missed:
+             return "ramp_cap_conflict"
+@@ -221,6 +230,38 @@
+         if policy.direction == "up" and -delivered <= EPS_P:
+             return "no_sustained_uplift"
+     return ""
++
++
++def _switch(model, native, tick, state, target, cap, hold, remaining):
++    """Dispatch on the original horizon. Future command times never enter the decision.
++
++    hold stores the uncut prediction to the native right edge. Below a slack
++    limit the original heat flows, COP and state interpolant remain in force.
++    remaining measures seconds of unspent variation at the specified ramp.
++    """
++    first = tick.left == native.left
++    if first:
++        remaining = native.sec
++    else:
++        _, last = hold
++    horizon = (native.right - tick.left) / SECOND
++    budget = min(horizon, remaining)
++    if first or target != last.set_C or last.cap_active:
++        # Regular dispatch, new target, or release of a binding cap.
++        decision = model.tick(state, tick.forcing, target, cap, horizon, ramp_seconds=budget)
++    elif cap is not None and cap < last.P_cool_kW:
++        decision = model.limit_held(last, state, tick.forcing, cap, horizon, budget)
++    else:
++        decision = None
++        hold = (hold[0], last._replace(cap_kW=cap, cap_active=False, cap_missed=False))
++    if decision is not None:
++        if model.ramp:
++            used = abs(decision.Q_cool_kW-state.Q_prev_kW)/model.ramp
++            remaining = max(0., remaining-used)
++        hold = (Tick(tick.left, native.right, horizon, tick.span, tick.forcing), decision)
++    # Only the realised intersection is advanced, checked and charged.
++    row = _piece(*hold, tick.left, tick.right, model)[1]
++    return row, hold, remaining
+ 
+ 
+ def integrate(grid, policy=Policy(), reference=None, *, release_on_failure=False):
+@@ -239,7 +280,7 @@
+     event_target = normal if policy.event_target_C is None else policy.event_target_C
+     prep_target = normal if policy.pre_target_C is None else policy.pre_target_C
+     run = Run(grid, policy, [], series.status, series.reason, c)
+-    state = None
++    state = hold = remaining = None
+     for i, tick in enumerate(grid.ticks):
+         t = tick.left
+         j = grid.positions[i] if grid.positions else i
+@@ -260,7 +301,12 @@
+         try:
+             if state is None:
+                 state = model.initial_state(tick.forcing)
+-            row = model.tick(state, tick.forcing, target, cap, tick.sec)
++            native = grid.parent.ticks[j] if grid.positions else tick
++            if tick is native:
++                row = model.tick(state, tick.forcing, target, cap, tick.sec)
++            else:
++                row, hold, remaining = _switch(model, native, tick, state, target, cap,
++                                               hold, remaining)
+         except ValueError as exc:
+             run.status, run.reason = "invalid", f"{exc} at {t/SECOND:g}s"
+             break
+@@ -295,11 +341,13 @@
+ 
+ def trace(run):
+     previous = None
+-    for tick, row in run.pairs():
++    for i, (tick, row) in enumerate(run.pairs()):
+         f = tick.forcing
+         if previous is None:
+             previous = run.grid.model.initial_state(f).Q_prev_kW
+-        rate = (row.Q_cool_kW-previous)/tick.sec
++        # The decision uses the remaining native horizon, not the reporting piece.
++        right = run.grid.parent.ticks[run.grid.positions[i]].right if run.grid.positions else tick.right
++        rate = (row.Q_cool_kW-previous)/((right-tick.left)/SECOND)
+         ramp = run.grid.model.ramp
+         previous = row.Q_cool_kW
+         yield dict(mode=run.policy.mode, t_s=tick.left / SECOND, dt_s=tick.sec,
+--- a/cooling/flex.py
++++ b/cooling/flex.py
+@@ -3,7 +3,7 @@
+ from dataclasses import replace
+ from math import fsum
+ 
+-from .engine import comparisons, compatible, EPS_P, Policy, integrate, prepare, summarize, within
++from .engine import comparisons, compatible, EPS_P, Policy, integrate, physical_limit, prepare, summarize, within
+ from .inputs import SECOND, micro
+ from .physics import number, require
+ 
+@@ -42,20 +42,23 @@
+     return ans
+ 
+ 
+-def _invalid_at(run):
++def _invalid_event(run):
+     for t, row in run.pairs():
+-        if not within(row, run.grid.model) or row.forced_jump:
+-            return t.left
+-    return None if run.complete else run.end_us
++        why = physical_limit(row, run.grid.model)
++        if why:
++            return t.left, why
++    return (None, "") if run.complete else (run.end_us, run.reason or "incomplete")
++
++
++def _earliest(*events):
++    # Stable order resolves exact ties. Never combine a time with a later stop message.
++    return min((e for e in events if e[0] is not None), key=lambda e:e[0], default=(None,""))
+ 
+ 
+ def _diagnosis(base, run):
+-    failed = _invalid_at(base)
+-    unsafe = _invalid_at(run)
+-    causes = [(failed, "baseline_invalid"), (unsafe, "temperature_band_or_jump" if run.complete else
+-              (run.reason or "incomplete")), (run.failure_us,run.first_limit)]
+-    first, cause = min(((t,reason) for t,reason in causes if t is not None),
+-                       key=lambda x:x[0], default=(None,""))
++    failed, _ = _invalid_event(base)
++    first, cause = _earliest((failed, "baseline_invalid"), _invalid_event(run),
++                             (run.failure_us, run.first_limit))
+     return dict(data_complete=run.grid.series.status=="ok", baseline_valid=failed is None,
+                 baseline_failure_s=None if failed is None else failed/SECOND,
+                 temperature_ok=all(within(row,run.grid.model) for row in run.points) if run.points else None,
+@@ -111,7 +114,8 @@
+                 first_cap_active_s=s["first_cap_active_s"], peak_step_cool_kW=s["peak_step_cool_kW"],
+                 peak_step_s=s["peak_step_s"], rebound_t_s=None, recovery_confirmed_s=None)
+     data.update(_diagnosis(base,run), period_s=s["period_s"], request_met=None, recovered=False,
+-                feasible=False, qualified_shed_kW=None, stop_reason=run.reason or base.reason)
++                feasible=False, qualified_shed_kW=None, stop_reason=run.reason or base.reason,
++                stop_s=None if complete else min(run.end_us,base.end_us)/SECOND)
+     if not complete:
+         return data
+     end = run.grid.series.period_us
+@@ -189,23 +193,21 @@
+     sign = 1 if p.direction == "up" else -1
+     values, pre, event, post = [], [], [], []
+     hot = cold = None
+-    compliant = True
+     deficit = 0
+     baseline_ok = base.complete
+     band_ok, jump, missed = True, False, False
+-    first_bad, base_bad = None, None
++    first_bad, base_bad = (None, ""), None
+     for t, ref, row in comparisons(base, run):
+         if hot is None:
+             hot = cold = row.T0_C
+         hot, cold = max(hot, row.T1_C), min(cold, row.T1_C)
+         if not within(ref, model) or ref.forced_jump:
+-            baseline_ok = compliant = False
++            baseline_ok = False
+             if base_bad is None:
+                 base_bad = t.left
+         if not within(row, model) or row.forced_jump:
+-            if first_bad is None:
+-                first_bad = t.left
+-            compliant = False
++            if first_bad[0] is None:
++                first_bad = (t.left, physical_limit(row, model))
+             band_ok = band_ok and within(row,model)
+             jump = jump or row.forced_jump
+         delta = row.P_cool_kW - ref.P_cool_kW
+@@ -227,25 +229,20 @@
+     cycle = _delta(base, run, 0, run.grid.series.period_us) if rec["recovered"] else None
+     if cycle is not None:
+         require(abs(cycle-(pre_e+energy+post_e)) <= 1e-6, "flex energy decomposition failed")
+-    if run.end_us < base.end_us or not base.complete:
+-        base_bad = _invalid_at(base)
++    if base_bad is not None or run.end_us < base.end_us or not base.complete:
++        # Baseline evidence is dated on its own native steps, never on policy cuts.
++        base_bad, _ = _invalid_event(base)
+         baseline_ok = base_bad is None
++    stop, why = _earliest((base_bad, "baseline_invalid"), first_bad, (stop, why),
++                          (None if run.complete else run.end_us, run.reason or "incomplete"))
++    if stop is not None and stop < c:
++        full, bound, delivered = False, max(0, stop-b), None
++    if not why and not rec["recovered"]:
++        stop, why = run.grid.series.period_us, "unrecovered"
+     reason = why
+-    if not baseline_ok:
+-        reason = reason or "baseline_invalid"
+-    if not complete:
+-        reason = reason or run.reason or base.reason or "incomplete"
+-    if not compliant:
+-        reason = reason or "out_of_band_or_forced_jump"
+-    if not rec["recovered"]:
+-        reason = reason or "unrecovered"
+     if full:
+         require(delivered is not None and delivered > EPS_P, "misclassified delivery")
+     request = p.event_target_C if p.direction == "up" else p.reduce_fraction
+-    first = min((x for x in (stop,base_bad,first_bad) if x is not None),default=None)
+-    if first is not None and (stop is None or first < stop):
+-        stop = first
+-        why = "baseline_invalid" if first == base_bad else "out_of_band_or_forced_jump"
+     raw_ok = (not missed and bool(values) and min(values)>EPS_P and run.release_us>=c
+               and run.end_us>=c)
+     if not baseline_ok:
+@@ -264,7 +261,8 @@
+                 data_complete=run.grid.series.status=="ok", period_s=run.grid.series.period_us/SECOND,
+                 baseline_valid=baseline_ok, temperature_ok=band_ok if run.points else None,
+                 no_forced_jump=not jump, request_met=raw_ok if run.end_us>=c or missed else None,
+-                qualified_min_kW=delivered if not reason else None, stop_reason=run.reason or base.reason)
++                qualified_min_kW=delivered if not reason else None, stop_reason=run.reason or base.reason,
++                stop_s=None if complete else min(run.end_us,base.end_us)/SECOND)
+ 
+ 
+ def replay(base, policy):
+--- a/cooling/model.py
++++ b/cooling/model.py
+@@ -201,7 +201,7 @@
+             q = max(0, min(f.available_kW, self.flows(self.initial, f)[-1]))
+         return State(self.initial, q)
+ 
+-    def tick(self, state, f, target, cap, h):
++    def tick(self, state, f, target, cap, h, *, ramp_seconds=None):
+         """One explicit time step, called on validated inputs by step() and simulate()."""
+         number(h, "internal dt_s", positive=True, high=self.max_dt)
+         t, previous = state
+@@ -210,7 +210,11 @@
+         load = flows[-1]
+         req = load + self.C * (t - target) / self.tau
+         require(isfinite(req), "nonfinite thermal request")
+-        q, p, forced, ramp, cap_active = _dispatch(req, f.available_kW, eff, previous, self.ramp, h, cap)
++        # A new action may spend only unused slew time from the original control step.
++        if ramp_seconds is not None:
++            number(ramp_seconds, "remaining ramp time", low=0, high=h)
++        q, p, forced, ramp, cap_active = _dispatch(req, f.available_kW, eff, previous, self.ramp,
++                                                       h if ramp_seconds is None else ramp_seconds, cap)
+         end = _end(t, load, q, h, self.C)
+         lo, hi = self.band
+         in_band = lo <= t <= hi and lo <= end <= hi
+@@ -219,6 +223,21 @@
+                       in_band, ideal, max(0, load - q), req > f.available_kW + 1e-9, ramp, cap_active,
+                       cap is not None and p > cap + 1e-6, forced, domain[0] <= end <= domain[1],
+                       self.C * (end - t) - (load - q) * h)
++
++
++    def limit_held(self, held, state, f, cap, h, budget):
++        """A pure cap clips a held decision. No new temperature sample for COP or load."""
++        q, p, _, _, active = _dispatch(held.Q_cool_kW, f.available_kW, held.cop,
++                                      state.Q_prev_kW, self.ramp, budget, cap)
++        t = state.T_C
++        end = _end(t, held.Q_load_kW, q, h, self.C)
++        lo, hi = self.band
++        low, high = self.curve.room_domain
++        return held._replace(T0_C=t, T1_C=end, Q_cool_kW=q, P_cool_kW=p, P_pair_kW=f.it_kW+p,
++                             Q_short_kW=max(0., held.Q_load_kW-q), cap_kW=cap, cap_active=active,
++                             cap_missed=p>cap+1e-6, in_band=lo<=min(t,end) and max(t,end)<=hi,
++                             end_in_domain=low<=end<=high,
++                             residual_kJ=self.C*(end-t)-(held.Q_load_kW-q)*h)
+ 
+ 
+ def compile_model(config):
+--- /dev/null
++++ b/tests/test_real_edges.py
+@@ -0,0 +1,273 @@
++"""Public API regression for real commands (no reference data or solver-derived targets)."""
++from copy import deepcopy
++from dataclasses import replace
++from math import fsum
++import unittest
++
++from cooling import (Policy, declared_total, paired, simulate, replay, metrics, observations,
++                     evaluate_flex, summarize, windows)
++from cooling.batch import load_case
++from cooling.engine import trace
++
++
++def series(*steps):
++    t, rows = 0, []
++    for dt, power in steps:
++        rows.append(dict(start_s=t, duration_s=dt, it_kW=power, T_out_C=35, solar_W_m2=0,
++                         available_kW=800, evidence="synthetic_scenario"))
++        t += dt
++    return declared_total(rows, site="test", series="switch", start="2026-01-01T00:00:00+08:00",
++                          duration_s=t, boundary="site_IT_AC_input", complete=True,
++                          evidence="synthetic_scenario")
++
++
++def b(start, length, request=.1):
++    return Policy("B", start, start, start+length, reduce_fraction=request, direction="down")
++
++
++class Boundaries(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        cls.demo, cls.cfg, _, _ = load_case(template="demo")
++        cls.step = series((60, 500), (3600, 700))
++        cls.base = simulate(cls.step, cls.cfg)
++
++    def same(self, left, right, until):
++        # Independent merge on integer microseconds, not the model comparison helpers.
++        limit = round(until*1e6)
++        i = j = end = 0
++        tot = [0., 0., 0., 0.]
++        while end < limit:
++            a, x = left.grid.ticks[i], left.points[i]
++            b, y = right.grid.ticks[j], right.points[j]
++            self.assertEqual(max(a.left,b.left), end)
++            stop = min(a.right,b.right,limit)
++            self.assertGreater(stop, end)
++            for key in ("Q_cool_kW","P_cool_kW","Q_load_kW"):
++                self.assertAlmostEqual(getattr(x,key), getattr(y,key),delta=1e-6)
++            for at in (end,stop):
++                def temp(t,p):
++                    return p.T0_C+(p.T1_C-p.T0_C)*(at-t.left)/(t.right-t.left)
++                self.assertAlmostEqual(temp(a,x),temp(b,y),delta=1e-6)
++            for k, row in enumerate((x, y)):
++                tot[k] += row.Q_cool_kW*(stop-end)/3.6e9
++                tot[2+k] += row.P_cool_kW*(stop-end)/3.6e9
++            self.assertAlmostEqual(tot[0],tot[1],delta=1e-6)
++            self.assertAlmostEqual(tot[2],tot[3],delta=1e-6)
++            end = stop
++            i += end == a.right
++            j += end == b.right
++
++    def onsets(self, source, when):
++        for at in when:
++            with self.subTest(start=at):
++                p = b(at,900)
++                runs = paired(source,self.cfg,[p])
++                a, x = runs["A"],runs["B"]
++                self.same(a,x,at)
++                m = metrics(a,x,p)
++                self.assertAlmostEqual(m["closure_kWh"],0,delta=1e-6)
++                z = evaluate_flex(a,[p])[0]
++                self.assertEqual(z["feasible"],m["feasible"])
++                self.assertEqual(z["first_limit"],m["first_limit"])
++                self.assertEqual(z["failure_s"],m["failure_s"])
++                if at % 5 == 0:
++                    self.assertTrue(z["feasible"])
++
++    def test_demo_start(self):
++        self.onsets(self.demo,(50400,50400.1,50401))
++
++    def test_step_onset(self):
++        self.onsets(self.step,(60,61,65))
++
++    def test_different_ends_and_active_control(self):
++        x, short = replay(self.base,b(60,3,.05))
++        y, long = replay(self.base,b(60,5,.05))
++        self.same(x,y,63)
++        for row in (short,long):
++            self.assertTrue(row["feasible"])
++            # (500 + 1.185*11 + 4 + 30*5) / 4, times 5 percent.
++            self.assertAlmostEqual(row["qualified_min_kW"],8.3379375,delta=1e-6)
++        self.assertEqual(short["release_s"],63)
++
++    def test_zero(self):
++        for dt in (3,5,7.25):
++            with self.subTest(seconds=dt):
++                run, z = replay(self.base,b(60,dt,0))
++                self.same(self.base,run,3660)
++                self.assertEqual(z["first_limit"],"no_sustained_shed")
++                self.assertIsNone(z["qualified_min_kW"])
++                self.assertEqual(z["duration_bound_s"],0)
++
++    def test_identical_pre(self):
++        for dt in (3,60):
++            with self.subTest(seconds=dt):
++                p = Policy("PRE",61,61,61+dt,event_target_C=24,direction="up")
++                run,z = replay(self.base,p)
++                self.same(self.base,run,3660)
++                self.assertEqual(z["first_limit"],"no_sustained_uplift")
++                self.assertEqual(z["failure_s"],61)
++                self.assertEqual(z["release_s"],min(61+dt,65))
++                self.assertEqual(z["duration_bound_s"],0)
++                self.assertIsNone(z["qualified_min_kW"])
++                self.assertEqual(z["actual_event_delta_kWh"],0)
++
++    def test_nonbinding_cap(self):
++        for start,dt in ((60,3),(61.2,2.5),(66.01,16.333333)):
++            with self.subTest(start=start):
++                p = Policy("high",start,start,start+dt,cap_kW=1e3)
++                main = simulate(self.step,self.cfg,p)
++                self.same(self.base,main,3660)
++                self.assertFalse(any(x.cap_active or x.cap_missed for x in main.points))
++                self.assertAlmostEqual(fsum(t.sec for t,x in main.pairs() if x.cap_kW is not None),dt,places=6)
++
++    def test_one_window(self):
++        for start in (61.2,121.2):
++            with self.subTest(start=start):
++                p = b(start,2.5)
++                x = paired(self.step,self.cfg,[p])["B"]
++                y = paired(self.step,self.cfg,[b(start,12.5)])["B"]
++                self.same(self.base,x,start)
++                self.same(x,y,start+2.5)
++                self.assertEqual([(t.left,t.right) for t,z in x.pairs() if z.cap_kW is not None],
++                                 [(round(start*1e6),round((start+2.5)*1e6))])
++                for v,w in zip(x.points,x.points[1:]):
++                    self.assertAlmostEqual(v.T1_C,w.T0_C,delta=1e-9)
++                self.assertLess(max(abs(q.C_kJ_K*(q.T1_C-q.T0_C)-(q.Q_load_kW-q.Q_cool_kW)*t.sec)
++                                    for t,q in x.pairs()),1e-6)
++
++    def test_budget_and_ramp_diagnostic(self):
++        for start,ratio in ((61.2,.1),(121.2,1),(121.2,.1)):
++            with self.subTest(start=start,ratio=ratio):
++                x = paired(self.step,self.cfg,[b(start,2.5,ratio)])["B"]
++                prev, spent = 517.035, {}
++                for t,q in x.pairs():
++                    n = t.left//5000000
++                    spent[n] = spent.get(n,0)+abs(q.Q_cool_kW-prev)
++                    prev = q.Q_cool_kW
++                self.assertLessEqual(max(spent.values()),150+1e-6)
++                self.assertLessEqual(max(abs(t["actual_ramp_kWth_s"]) for t in trace(x)),30+1e-6)
++                z = next(q for t,q in x.pairs() if q.cap_kW is not None)
++                if start == 61.2:
++                    self.assertTrue(z.cap_missed)
++                    self.assertAlmostEqual(z.Q_cool_kW,667.035,delta=1e-6)
++                elif ratio == .1:
++                    self.assertTrue(z.cap_active)
++                    self.assertFalse(z.cap_missed)
++
++    def test_precooled_common_history(self):
++        p = Policy("C",30.5,61.2,63.7,pre_target_C=22.5,reduce_fraction=.05,direction="down")
++        x = paired(self.step,self.cfg,[p])["C"]
++        y = paired(self.step,self.cfg,[replace(p,event_start_s=68,event_end_s=75)])["C"]
++        self.same(x,y,61.2)
++        self.assertNotAlmostEqual(next(observations(x,[61.2]))["T_C"],
++                                  next(observations(self.base,[61.2]))["T_C"],delta=1e-6)
++
++    def test_batch_key_order(self):
++        pool = [b(60,3,0),b(60,5,.05),b(61.2,2.5),
++                Policy("PRE",61,61,64,event_target_C=24,direction="up"),
++                Policy("high",61.2,61.2,63.7,cap_kW=1000,direction="down")]
++        one = {p:replay(self.base,p)[1] for p in pool}
++        for order in (pool,pool[::-1],pool[2:]+pool[:2]):
++            rows = evaluate_flex(self.base,order)
++            self.assertEqual(dict(zip(order,rows,strict=True)),one)
++        self.assertEqual([k["feasible"] for k in one.values()],[False,True,False,False,False])
++        with self.assertRaises(ValueError):
++            evaluate_flex(self.base,[replace(pool[0],reduce_fraction=-.01)])
++
++    def test_failure_history(self):
++        cfg = deepcopy(self.cfg)
++        cfg["control"]["ramp_kWth_s"] = None
++        p = b(500,500,1)
++        runs = paired(series((3940,500)),cfg,[p])
++        a, x = runs["A"],runs["B"]
++        first = next(t for t,q in x.pairs() if q.T1_C>26+1e-6)
++        self.assertEqual((first.left,first.right),(615000000,620000000))
++        m = metrics(a,x,p)
++        self.assertEqual((m["first_limit"],m["failure_s"]),("temperature_band",615))
++        self.assertEqual(m["stop_s"],855)
++        self.assertIn("COP",m["stop_reason"])
++        self.assertIsNone(m["qualified_shed_kW"])
++        self.assertIsNone(m["day_delta_kWh"])
++        y,z = replay(a,p)
++        self.assertEqual((z["first_limit"],z["failure_s"]),("temperature_band",615))
++        self.assertEqual((z["duration_bound_s"],z["release_s"]),(115,620))
++        self.assertFalse(z["feasible"])
++        self.assertIsNone(z["qualified_min_kW"])
++        self.assertTrue(y.complete)
++        self.assertEqual(summarize(y)["first_stop_s"],None)
++
++    def test_same_step_priority(self):
++        cfg = deepcopy(self.cfg)
++        cfg["control"]["scenario_band_C"] = [22,24.001]
++        p = b(100,10,1)
++        runs = paired(series((500,500)),cfg,[p])
++        a,x = runs["A"],runs["B"]
++        q = x.points[20]
++        self.assertTrue(q.cap_missed and not q.in_band)
++        for z in (metrics(a,x,p),replay(a,p)[1]):
++            self.assertEqual((z["first_limit"],z["failure_s"]),("temperature_band",100))
++
++    def test_invalid_reference_precedes_signal(self):
++        cfg = deepcopy(self.cfg)
++        cfg["control"]["initial_C"] = 26.1
++        p = b(0,5,.1)
++        runs = paired(series((900,500)),cfg,[p])
++        for z in (metrics(runs["A"],runs["B"],p),replay(runs["A"],p)[1]):
++            self.assertFalse(z["baseline_valid"])
++            self.assertFalse(z["feasible"])
++            self.assertEqual((z["first_limit"],z["failure_s"]),("baseline_invalid",0))
++
++    def test_observations_do_not_issue_commands(self):
++        p = b(61.2,2.5)
++        x = paired(self.step,self.cfg,[p])["B"]
++        y = paired(self.step,self.cfg,[p],extra_cuts_s=[60.4,61.25,62,63.2,63.8])["B"]
++        self.assertEqual(x.points,y.points)
++        self.assertAlmostEqual(fsum(w["E_cool_kWh"] for w in windows(y,11.3,include_cuts=True)),
++                               summarize(y)["E_cool_kWh"],delta=1e-6)
++
++    def test_small_cap_cannot_manufacture_shed(self):
++        # 60-65 s: IT step used all 150 kWth; no ramp credit is left.
++        for ratio in (1e-5,1e-9):
++            with self.subTest(ratio=ratio):
++                x,z = replay(self.base,b(61.2,2.5,ratio))
++                self.same(self.base,x,3660)
++                self.assertFalse(z["feasible"])
++                self.assertIsNone(z["qualified_min_kW"])
++                self.assertEqual(z["duration_bound_s"],0)
++                self.assertEqual(z["first_limit"],"ramp_cap_conflict" if ratio==1e-5 else "no_sustained_shed")
++
++    def test_cap_changes_only_the_commanded_flow(self):
++        # 65-70 s: credit is available. A binding cap alone cannot refresh feedback or COP.
++        x,z = replay(self.base,b(66.2,2.5,1e-6))
++        a = self.base.points[13]
++        q = next(q for t,q in x.pairs() if t.left==66200000)
++        self.assertEqual((q.cop,q.Q_load_kW,q.Q_req_kW),(a.cop,a.Q_load_kW,a.Q_req_kW))
++        self.assertTrue(q.cap_active and not q.cap_missed)
++        self.assertAlmostEqual(z["qualified_min_kW"],a.P_cool_kW*1e-6,delta=1e-9)
++
++    def test_baseline_native_time(self):
++        cfg = deepcopy(self.cfg)
++        cfg["control"]["scenario_band_C"] = [22,24.005]
++        p = b(61.2,2.5)
++        a,x = paired(self.step,cfg,[p]).values()
++        for z in (metrics(a,x,p),replay(a,p)[1]):
++            self.assertEqual((z["first_limit"],z["failure_s"]),("baseline_invalid",60))
++            self.assertFalse(z["feasible"])
++
++    def test_baseline_before_request(self):
++        cfg = deepcopy(self.cfg)
++        cfg["control"]["initial_C"] = 26.1
++        a = simulate(series((1200,500)),cfg)
++        _, z = replay(a,b(600,10,.05))
++        self.assertIsNone(z["qualified_min_kW"])
++        self.assertEqual((z["first_limit"],z["failure_s"]),("baseline_invalid",0))
++        self.assertEqual((z["duration_bound_s"],z["bound_type"]),(0,"constraint"))
++
++    def test_unconfirmed_without_prior_failure(self):
++        p = b(60,5,.05)
++        a,x = paired(series((65,500)),self.cfg,[p]).values()
++        for z in (metrics(a,x,p),replay(a,p)[1]):
++            self.assertEqual((z["first_limit"],z["failure_s"]),("unrecovered",65))
++            self.assertFalse(z["feasible"] or z["recovered"])
++            self.assertIsNone(z["stop_s"])
+--- /dev/null
++++ b/verify_v102.py
+@@ -0,0 +1,185 @@
++"""Offline delivery audit for Cooling 1.0.2. No solver calls or outside inputs."""
++import argparse
++import csv
++import hashlib
++import json
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parent
++REVIEW = ROOT / "review"
++V = REVIEW / "v102"
++
++
++def require(ok, message):
++    if not ok:
++        raise ValueError(message)
++
++
++def doc(path):
++    return json.loads(path.read_text(encoding="utf-8-sig"))
++
++
++def digest(path):
++    with path.open("rb") as data:
++        return hashlib.file_digest(data, "sha256").hexdigest()
++
++
++def inventory(path):
++    return {p.relative_to(path).as_posix(): digest(p) for p in path.rglob("*")
++            if p.is_file() and "__pycache__" not in p.parts}
++
++
++def check_map(folder, hashes):
++    for name, expected in hashes.items():
++        p = (folder / name).resolve()
++        require(folder in p.parents and p.is_file() and digest(p) == expected, "changed: " + name)
++
++
++def check_manifest(ids):
++    hashes = {}
++    for row in (V / "SHA256SUMS.txt").read_text(encoding="utf-8").splitlines():
++        h, name = row.split("  ", 1)
++        require(name not in hashes, "duplicate file: " + name)
++        hashes[name] = h
++    check_map(ROOT, hashes)
++    must = {"review/v102/report.md", "review/v102/README.md", "review/v102/acceptance.json",
++            "review/v102/protection.json", "review/v102/cross/summary.json",
++            "review/v102/edge_01/summary.json", "review/v102/edge_01/segments.csv.gz",
++            "review/v102_before/snapshot.json", "review/v102_preserved/files.json",
++            "verify_v102.py", "review/v102_repeat_" + "_".join(ids) + ".json"}
++    for i in ids:
++        must.update({"results/run_"+i+"/completed.json", "review/v102_after_"+i+"/summary.json"})
++    actual = {p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*")
++              if p.is_file() and not {".runtime","__pycache__",".git",".pytest_cache"} &
++              set(p.relative_to(ROOT).parts) and p.suffix not in (".pyo",".pyc")}
++    selected = {k for k in actual if (k.startswith(("review/v102", "cooling/","tests/","data/",
++                "examples/","configs/")) or ("/" not in k and k.endswith((".py",".md")))
++                or any(k.startswith("results/run_"+i+"/") for i in ids))}
++    # Later numbered runs can coexist. The sealed list, source map and prior inventory
++    # establish the accepted scope. No self-hash or private runtime material.
++    require(must <= hashes.keys() and "review/v102/SHA256SUMS.txt" not in hashes,
++            "delivery manifest incomplete")
++    required = {k for k in selected if k.startswith(("review/v102/","review/v102_preserved/",
++                "review/v102_before/","cooling/","tests/","data/","examples/","configs/"))
++                or "/" not in k or any(k.startswith(("results/run_"+i+"/","review/v102_after_"+i+"/"))
++                                         for i in ids)}
++    require(required - {"review/v102/SHA256SUMS.txt"} <= hashes.keys(), "unlisted current exports")
++    require(all(not k.startswith(".runtime/") for k in hashes), "private runtime artifact")
++    require(doc(V/"acceptance.json")["acceptance"] == "PASS" and doc(V/"protection.json")["passed"]
++            and doc(V/"acceptance.json")["batches"] == ["run_"+i for i in ids], "review status")
++    print("Delivery manifest:", len(hashes), "entries verified")
++
++
++def preflight():
++    pre = REVIEW/"v102_before"
++    a, snap = doc(pre/"summary.json"), doc(pre/"snapshot.json")
++    require(a["phase"]=="before" and a["diagnosis_ran"] and a["matches_published_diagnosis"]
++            and a["edge_passed"]==17 and a["edge_total"]==28 and a["v101_manifest_ok"]
++            and a["upstream_present"] and digest(pre/"snapshot.json")==a["snapshot_sha256"],
++            "before receipt")
++    preserved = REVIEW/"v102_preserved"
++    originals = doc(preserved/"files.json")
++    check_map(preserved, originals)
++    for k, h in snap["revision"].items():
++        p = ROOT/k
++        require(p.is_file() and (digest(p)==h or originals.get(k)==h and k in
++                {"README.md","API.md","cooling/__init__.py","cooling/model.py",
++                 "cooling/engine.py","cooling/flex.py"}), "missing original: "+k)
++    src = doc(V/"source.json")
++    check_map(ROOT,src)
++    require({"cooling/engine.py","cooling/flex.py","cooling/model.py","verify_v102.py",
++             "tests/test_real_edges.py","independent.py","recompute.py","study.py"} <= src.keys(),
++            "source coverage")
++    e = doc(V/"edge_01/summary.json")
++    require(e["passed"] and e["version"]=="1.0.2" and e["script_sha256"]==digest(V/"edge_audit.py")
++            and e["segments"]>0 and e["prefix_checks"]>=73 and e["max_closure_kWh"]<=1e-6
++            and max(e["prefix_maxima"].values())<=1e-6 and e["max_heat_residual_kJ"]<=1e-6
++            and e["max_parent_ramp_excess_kWth"]<=1e-6, "edge evidence")
++    check_map(ROOT/"cooling",e["modules"])
++    check_map(V/"edge_01",e["evidence"])
++    print("Preflight: preserved baseline, current sources, inputs and segment audit verified")
++    return a, snap, src
++
++
++def batch(i, version, prior, snap, src):
++    folder, out = ROOT/"results"/("run_"+i), REVIEW/("v102_after_"+i)
++    raw = out/"original_kit"
++    m = doc(folder/"completed.json")
++    hashes = inventory(folder)
++    require(m["version"]==version and m["formal"] is False and m["field_accuracy_verified"] is False
++            and m["trace_steps"]==69120 and m["feasible"]==141 and m["refined_feasible"]==118
++            and m["sha256"]=={k:v for k,v in hashes.items() if k!="completed.json"}, "batch coverage")
++    require(not any(k.startswith("results/"+folder.name+"/") for k in snap["revision"]), "old batch")
++    require(len(m["inputs_sha256"])==12 and all(src.get(k)==v for k,v in m["inputs_sha256"].items()),
++            "input mismatch")
++    a = doc(out/"summary.json")
++    require(a["phase"]=="after" and a["batch"]==folder.name and a["prior"]=="v102_before"
++            and a["kit"]==prior["kit"] and a["model_version"]==version and a["unit_tests"]>=70
++            and all(a[k] for k in ("automatic_checks_passed","original_kit_ok","independent_ok",
++                                    "bindings_ok","it_ok","edges_ok","scope_ok"))
++            and not a["changed_protected"] and not a["changed_upstream"], "after receipt: "+i)
++    checks = doc(out/"retest.json")["checks"]
++    require(len(checks)==28 and all(checks.values())
++            and checks.keys()==doc(REVIEW/"v102_before/retest.json")["checks"].keys(), "edge keys")
++    sub = doc(raw/"summary.json")
++    require(sub["revision_checks_passed"] and sub["prior_checks_ok"] and sub["export_hashes"]==hashes
++            and sub["model_manifest_sha256"]==digest(raw/"model_files.json")
++            and doc(raw/"model_files.json")==src and not sub["original_changed"]
++            and not sub["model_changed_during_test"] and all(x["passed"] for x in sub["runs"].values()),
++            "source or export binding: "+i)
++    for name, count in (("clocks",26),("contracts",53),("grids",546),("response",8),("scenarios",13)):
++        test = doc(raw/(name+".json"))
++        require(test["passed"] and test["total"]==test["passed_count"]==count, name)
++    faults = doc(raw/"faults/faults.json")
++    day, probe = doc(raw/"legacy/day.json"), doc(raw/"legacy/probe.json")
++    require(faults["passed"] and len(faults["cases"])==29 and day["passed"] and day["trace_rows"]==69120
++            and day["window_rows"]==384 and probe["total"]==probe["passed"]==50, "legacy coverage")
++    ind = doc(out/"independent.json")
++    require(ind["passed"] and ind["audit_sha256"]==src["independent.py"]
++            and ind["manifest"]["audit_module_sha256"]==src["recompute.py"]
++            and ind["manifest"]["complete_manifest_sha256"]==hashes["completed.json"]
++            and ind["main"]["keys"]==ind["refined"]["keys"]==273, "independent reconstruction")
++    link = doc(out/"link/connection.json")
++    frozen = doc(REVIEW/"upstream.json")["upstream_local_sha256"]
++    require(link["passed"] and link["frozen_version"]=="1.0.1", "IT binding")
++    for name,n in (("demo",96),("v02_model_it",96),("v02_gap_it",40)):
++        s = link["sources"][name]
++        f = out/"link"/(name+"_cooling.csv")
++        require(s["calculated_windows"]==n and s["input_sha256"]==frozen[name+".csv"]
++                and digest(f)==s["output_sha256"], "IT input/output: "+name)
++        with f.open(encoding="utf-8-sig",newline="") as stream:
++            rows = list(csv.DictReader(stream))
++        require(len(rows)==96 and all(bool(row["cooling_kW"])==(j<n) for j,row in enumerate(rows)),
++                "IT gap coverage")
++    gap = s["summary"]
++    require(gap["first_stop_s"]==36000 and gap["E_cool_kWh"] is gap["E_pair_kWh"] is None
++            and abs(gap["known_cool_kWh"]-1063.1839744176282)<=1e-6, "incomplete totals")
++    print(folder.name,len(hashes),"files, checks, independent reconstruction and IT verified")
++    return hashes
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--version", required=True, choices=["1.0.2"])
++    parser.add_argument("--batches", nargs=2, required=True, metavar=("LEFT","RIGHT"))
++    modes = parser.add_mutually_exclusive_group()
++    modes.add_argument("--preflight", action="store_true")
++    modes.add_argument("--receipts-only", action="store_true")
++    args = parser.parse_args()
++    ids = args.batches
++    require(ids[0]!=ids[1] and all(i.isascii() and i.isdigit() and int(i)>2 for i in ids), "new IDs required")
++    prior, snap, src = preflight()
++    if args.preflight:
++        return
++    left,right = [batch(i,args.version,prior,snap,src) for i in ids]
++    repeat = doc(REVIEW/("v102_repeat_"+"_".join(ids)+".json"))
++    require(repeat["passed"] and not repeat["differences"] and left==right
++            and [repeat["left"],repeat["right"]]==["run_"+i for i in ids]
++            and {k:h["sha256"] for k,h in repeat["identical_files"].items()}==left, "repeat coverage")
++    if not args.receipts_only:
++        check_manifest(ids)
++    print("Two independent batches matched. Technical checks only. Research review pending.")
++
++
++if __name__=="__main__":
++    main()

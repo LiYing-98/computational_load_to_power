@@ -1,0 +1,219 @@
+{
+  "acceptance": "PASS",
+  "status": "技术复验通过，待独立科研复审",
+  "version": "1.0.2",
+  "base": "1.0.1",
+  "reviewed_commit": "55a85faa0bc43603301614341753ac96e7c61047",
+  "formal": false,
+  "field_accuracy_verified": false,
+  "firm_capacity_verified": false,
+  "freeze_authorized": false,
+  "manual_review_required": true,
+  "published": false,
+  "python": "3.12.16",
+  "batches": [
+    "run_03",
+    "run_04"
+  ],
+  "before": {
+    "original_v100": {
+      "clocks": 13,
+      "contracts": 37
+    },
+    "targeted_v101": 17,
+    "failed_keys": [
+      "demo @ 50400.1 | previous flows and initial T",
+      "demo @ 50400.1 | energy closure",
+      "demo @ 50400.1 | no exception",
+      "synthetic_start @ 61 | previous flows and initial T",
+      "synthetic_start @ 61 | energy closure",
+      "synthetic_start @ 61 | no exception",
+      "zero request for 3 s",
+      "same 5% instruction through t=63, unequal planned end",
+      "PRE unchanged 0",
+      "PRE unchanged 1",
+      "first failure vs final stop"
+    ]
+  },
+  "per_batch": [
+    {
+      "run": "run_03",
+      "passed": true,
+      "completed_sha256": "b8798419bc0140291fa09a37484aa4ae33062e9af49dcd4f138714551b3e0659",
+      "receipt_sha256": "cfc5aeb3f66a9e28be0c22580e94ec7baa648644473e3d1204f536e7756e035e",
+      "unit_tests": 70,
+      "existing_tests": 51,
+      "new_tests": 19,
+      "fault_cases": 29,
+      "components": 50,
+      "trace_steps": 69120,
+      "window_rows": 384,
+      "strategies": 4,
+      "A_day": {
+        "E_it_kWh": 13151.139918856567,
+        "E_cool_kWh": 2992.58077588356,
+        "E_pair_kWh": 16143.720694740126
+      },
+      "edges": 28,
+      "clocks": 26,
+      "contracts": 53,
+      "grids": 546,
+      "response": 8,
+      "scenarios": 13,
+      "grid_counts": {
+        "5s feasible": 141,
+        "5s temperature_band": 27,
+        "5s ramp_cap_conflict": 105,
+        "2.5s feasible": 118,
+        "2.5s temperature_band": 8,
+        "2.5s ramp_cap_conflict": 147
+      },
+      "independent": {
+        "passed": true,
+        "sha256": "375212f4cf649bd55abfc517472ef33a1eb5ee87f81d044ff0388bf6a2bfe671",
+        "daily_rows": {
+          "5": 69120,
+          "2.5": 138240
+        },
+        "grid_field_counts": [
+          6825,
+          6825
+        ],
+        "shifted_steps": 224640,
+        "fixed_steps": 777600,
+        "fixed_cycles": 207360
+      },
+      "it": {
+        "version": "1.0.1",
+        "sha256": "46462a8c7393dbc7b1b77bada96192e1500e29eb8ddf04f88c3258ea13bf16f9",
+        "valid_windows": [
+          96,
+          96,
+          40
+        ],
+        "rows_each": 96,
+        "gap_first_stop_s": 36000.0,
+        "gap_known_cool_kWh": 1063.1839744176282,
+        "gap_full_cool_kWh": null,
+        "gap_full_pair_kWh": null
+      }
+    },
+    {
+      "run": "run_04",
+      "passed": true,
+      "completed_sha256": "b8798419bc0140291fa09a37484aa4ae33062e9af49dcd4f138714551b3e0659",
+      "receipt_sha256": "3f57f85b74af8463abe4890036b683dfb11a2b57540e09f177baa37a2e508440",
+      "unit_tests": 70,
+      "existing_tests": 51,
+      "new_tests": 19,
+      "fault_cases": 29,
+      "components": 50,
+      "trace_steps": 69120,
+      "window_rows": 384,
+      "strategies": 4,
+      "A_day": {
+        "E_it_kWh": 13151.139918856567,
+        "E_cool_kWh": 2992.58077588356,
+        "E_pair_kWh": 16143.720694740126
+      },
+      "edges": 28,
+      "clocks": 26,
+      "contracts": 53,
+      "grids": 546,
+      "response": 8,
+      "scenarios": 13,
+      "grid_counts": {
+        "5s feasible": 141,
+        "5s temperature_band": 27,
+        "5s ramp_cap_conflict": 105,
+        "2.5s feasible": 118,
+        "2.5s temperature_band": 8,
+        "2.5s ramp_cap_conflict": 147
+      },
+      "independent": {
+        "passed": true,
+        "sha256": "375212f4cf649bd55abfc517472ef33a1eb5ee87f81d044ff0388bf6a2bfe671",
+        "daily_rows": {
+          "5": 69120,
+          "2.5": 138240
+        },
+        "grid_field_counts": [
+          6825,
+          6825
+        ],
+        "shifted_steps": 224640,
+        "fixed_steps": 777600,
+        "fixed_cycles": 207360
+      },
+      "it": {
+        "version": "1.0.1",
+        "sha256": "46462a8c7393dbc7b1b77bada96192e1500e29eb8ddf04f88c3258ea13bf16f9",
+        "valid_windows": [
+          96,
+          96,
+          40
+        ],
+        "rows_each": 96,
+        "gap_first_stop_s": 36000.0,
+        "gap_known_cool_kWh": 1063.1839744176282,
+        "gap_full_cool_kWh": null,
+        "gap_full_pair_kWh": null
+      }
+    }
+  ],
+  "independent_edges": {
+    "version": "1.0.2",
+    "formal": false,
+    "passed": true,
+    "absolute_tolerance": 1e-06,
+    "cases": 21,
+    "trajectories": 41,
+    "segments": 128845,
+    "protective_cases": 3,
+    "batch_permutations": 3,
+    "batch_keys": 6,
+    "prefix_checks": 73,
+    "prefix_intervals": 100866,
+    "prefix_maxima": {
+      "P_kW": 0.0,
+      "Q_kWth": 0.0,
+      "load_kWth": 0.0,
+      "T0_K": 0.0,
+      "T1_K": 0.0,
+      "cumulative_kWh": 0.0,
+      "cumulative_kWhth": 0.0
+    },
+    "max_closure_kWh": 4.627409566637652e-13,
+    "max_heat_residual_kJ": 1.0447820386616513e-10,
+    "max_heat_closure_kJ": 3.1780795950453467e-07,
+    "max_parent_ramp_excess_kWth": 0,
+    "script_sha256": "8c63a9bc4178be9f9798964541cc79a751cccdc0093ece3955c0b586e794271b"
+  },
+  "same_environment": {
+    "byte_identical": true,
+    "files": 100,
+    "total_bytes": 85355417,
+    "receipt_sha256": "34ecabce880bc2cc91f3b6457f97b51f57fa5e1a4d32b1588202af20c331e3c3"
+  },
+  "cross_version": {
+    "files": 100,
+    "byte_identical": 87,
+    "differences_explained": true,
+    "changed_diagnostic_values": [
+      "actual_ramp_kWth_s",
+      "ramp_limited"
+    ],
+    "previously_shared_grid_checks_unchanged": 546,
+    "changed_physical_output": false
+  },
+  "negative_binding_checks": 8,
+  "source_manifest_sha256": "f9fc389622b06d885bfffee606ebefb381e83c5cfc7993541404cdabfaa01e3f",
+  "protection_sha256": "ea476ec0c487c5335333f6e4346d9f6a1765d7dcb2441b5da6fbf6d57f029905",
+  "previous_reconstruction_verified": true,
+  "unmet_required_checks": [],
+  "limitations": [
+    "合成情景，现场未验证",
+    "固定控制周期按积分端点考核温度",
+    "非标准控制周期按整窗确认恢复"
+  ]
+}

@@ -1,0 +1,95 @@
+
+test_baseline_before_request (test_real_edges.Boundaries.test_baseline_before_request) ... FAIL
+test_baseline_native_time (test_real_edges.Boundaries.test_baseline_native_time) ... FAIL
+test_batch_key_order (test_real_edges.Boundaries.test_batch_key_order) ... ok
+test_budget_and_ramp_diagnostic (test_real_edges.Boundaries.test_budget_and_ramp_diagnostic) ... ok
+test_cap_changes_only_the_commanded_flow (test_real_edges.Boundaries.test_cap_changes_only_the_commanded_flow) ... FAIL
+test_demo_start (test_real_edges.Boundaries.test_demo_start) ... ok
+test_different_ends_and_active_control (test_real_edges.Boundaries.test_different_ends_and_active_control) ... ok
+test_failure_history (test_real_edges.Boundaries.test_failure_history) ... ok
+test_identical_pre (test_real_edges.Boundaries.test_identical_pre) ... ok
+test_invalid_reference_precedes_signal (test_real_edges.Boundaries.test_invalid_reference_precedes_signal) ... ok
+test_nonbinding_cap (test_real_edges.Boundaries.test_nonbinding_cap) ... ok
+test_observations_do_not_issue_commands (test_real_edges.Boundaries.test_observations_do_not_issue_commands) ... ok
+test_one_window (test_real_edges.Boundaries.test_one_window) ... ok
+test_precooled_common_history (test_real_edges.Boundaries.test_precooled_common_history) ... ok
+test_same_step_priority (test_real_edges.Boundaries.test_same_step_priority) ... ok
+test_small_cap_cannot_manufacture_shed (test_real_edges.Boundaries.test_small_cap_cannot_manufacture_shed) ... 
+  test_small_cap_cannot_manufacture_shed (test_real_edges.Boundaries.test_small_cap_cannot_manufacture_shed) (ratio=1e-05) ... FAIL
+  test_small_cap_cannot_manufacture_shed (test_real_edges.Boundaries.test_small_cap_cannot_manufacture_shed) (ratio=1e-09) ... FAIL
+test_step_onset (test_real_edges.Boundaries.test_step_onset) ... ok
+test_zero (test_real_edges.Boundaries.test_zero) ... ok
+
+======================================================================
+FAIL: test_baseline_before_request (test_real_edges.Boundaries.test_baseline_before_request)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REV>\tests\test_real_edges.py", line 265, in test_baseline_before_request
+    self.assertEqual((z["duration_bound_s"],z["bound_type"]),(0,"constraint"))
+AssertionError: Tuples differ: (10.0, 'right_censored') != (0, 'constraint')
+
+First differing element 0:
+10.0
+0
+
+- (10.0, 'right_censored')
++ (0, 'constraint')
+
+======================================================================
+FAIL: test_baseline_native_time (test_real_edges.Boundaries.test_baseline_native_time)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REV>\tests\test_real_edges.py", line 255, in test_baseline_native_time
+    self.assertEqual((z["first_limit"],z["failure_s"]),("baseline_invalid",60))
+AssertionError: Tuples differ: ('baseline_invalid', 61.2) != ('baseline_invalid', 60)
+
+First differing element 1:
+61.2
+60
+
+- ('baseline_invalid', 61.2)
+?                       ^^^
+
++ ('baseline_invalid', 60)
+?                       ^
+
+
+======================================================================
+FAIL: test_cap_changes_only_the_commanded_flow (test_real_edges.Boundaries.test_cap_changes_only_the_commanded_flow)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REV>\tests\test_real_edges.py", line 245, in test_cap_changes_only_the_commanded_flow
+    self.assertEqual((q.cop,q.Q_load_kW,q.Q_req_kW),(a.cop,a.Q_load_kW,a.Q_req_kW))
+AssertionError: Tuples differ: (4.001114193743338, 717.0252396351576, 718.4048692647872) != (4.00112167343311, 717.0251741293532, 718.4140630182419)
+
+First differing element 0:
+4.001114193743338
+4.00112167343311
+
+- (4.001114193743338, 717.0252396351576, 718.4048692647872)
++ (4.00112167343311, 717.0251741293532, 718.4140630182419)
+
+======================================================================
+FAIL: test_small_cap_cannot_manufacture_shed (test_real_edges.Boundaries.test_small_cap_cannot_manufacture_shed) (ratio=1e-05)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REV>\tests\test_real_edges.py", line 234, in test_small_cap_cannot_manufacture_shed
+    self.same(self.base,x,3660)
+  File "<REV>\tests\test_real_edges.py", line 47, in same
+    self.assertAlmostEqual(getattr(x,key), getattr(y,key),delta=1e-6)
+AssertionError: 166.75875 != 166.74752996670105 within 1e-06 delta (0.01122003329894028 difference)
+
+======================================================================
+FAIL: test_small_cap_cannot_manufacture_shed (test_real_edges.Boundaries.test_small_cap_cannot_manufacture_shed) (ratio=1e-09)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REV>\tests\test_real_edges.py", line 234, in test_small_cap_cannot_manufacture_shed
+    self.same(self.base,x,3660)
+  File "<REV>\tests\test_real_edges.py", line 47, in same
+    self.assertAlmostEqual(getattr(x,key), getattr(y,key),delta=1e-6)
+AssertionError: 166.75875 != 166.74752996670105 within 1e-06 delta (0.01122003329894028 difference)
+
+----------------------------------------------------------------------
+Ran 18 tests in 2.259s
+
+FAILED (failures=5)
