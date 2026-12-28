@@ -1,0 +1,25 @@
+test_T03_idle_missing_source (test_training.TrainingTest.test_T03_idle_missing_source) ... ok
+test_T03_idle_not_off (test_training.TrainingTest.test_T03_idle_not_off) ... ok
+test_T03_idle_with_source (test_training.TrainingTest.test_T03_idle_with_source) ... ok
+test_T03_missing_off (test_training.TrainingTest.test_T03_missing_off) ... ok
+test_T04_adjacent_jobs (test_training.TrainingTest.test_T04_adjacent_jobs) ... ok
+test_T04_missing_host (test_training.TrainingTest.test_T04_missing_host) ... ok
+test_T04_missing_slot (test_training.TrainingTest.test_T04_missing_slot) ... ok
+test_T04_non_grid (test_training.TrainingTest.test_T04_non_grid) ... ok
+test_T04_overlap (test_training.TrainingTest.test_T04_overlap) ... ok
+test_T04_upstream_reject (test_training.TrainingTest.test_T04_upstream_reject) ... ok
+T03.c IDLE_POWER_OR_SOURCE_MISSING idle_kW None
+T03.d 只有明确断电可计零
+T03.b {'active': 32.0, 'off': 152.0, 'idle': 8.0, 'unknown': 0.0} idle_kWh 2.3999999999999773
+T03.a {'active': 32.0, 'off': 152.0, 'idle': 0.0, 'unknown': 8.0} 57600 MISSING_INVENTORY_STATE
+T04 adjacent {'active': 32.0, 'off': 160.0, 'idle': 0.0, 'unknown': 0.0} 19.87288292619423 19.87288292619423
+T04 MISSING_HOST partial 79200 10.29544855893332 ACTIVE_HOST_NOT_COVERED|MISSING_HOST|PARTIAL_JOB_SUPPORT|MISSING_PEERS
+T04 UNSUPPORTED_STATE partial 79200 10.29544855893332 UNSUPPORTED_GROUP|UNSUPPORTED_STATE|PARTIAL_JOB_SUPPORT
+T04 non-grid 当前热过程接口仅接收刻钟边界，禁止以刻钟均值替代窗内事件
+T04 overlap 训练部署同机时间重叠或重复 ('T01', 36)
+T04 reject 0 HARDWARE_CONFLICT host=T01 hardware S1=K384 S2=K768 0
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.680s
+
+OK

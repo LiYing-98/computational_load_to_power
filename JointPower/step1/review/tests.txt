@@ -1,0 +1,53 @@
+test_T05_duplicate_and_conflicting_sources (test_facility.FacilityTests.test_T05_duplicate_and_conflicting_sources) ... ok
+test_T05_site_boundary (test_facility.FacilityTests.test_T05_site_boundary) ... {"test": "T05", "hosts": 32, "expected_blocks": 1, "actual_blocks": 1, "shared_kW": 2.85866, "it_kW": 202.85866, "mixed_source_site_windows": 96, "rack_only_rejected": true}
+{"test": "T05", "hosts": 33, "expected_blocks": 2, "actual_blocks": 2, "shared_kW": 5.71732, "it_kW": 205.71732, "mixed_source_site_windows": 96, "rack_only_rejected": true}
+ok
+test_T07_auxiliary_known_unknown_and_outside (test_facility.FacilityTests.test_T07_auxiliary_known_unknown_and_outside) ... {"test": "T07", "known_zero_fixed_outside_kW": [null, 265.7791494316793, 269.8607820847405, 270.8811902480058], "expected_delta_kW": 1.0204081632653061, "min_delta_kW": 1.0204081632653015, "max_delta_kW": 1.0204081632653583, "unchanged_cooling_windows": 96}
+ok
+test_T08_supply_branch (test_facility.FacilityTests.test_T08_supply_branch) ... {"test": "T08", "center_kW": 1200.0, "supply_loss_kW": 54.00000000000005, "center_kWh": 300.0, "expected": [1200, 54, 300]}
+ok
+test_T10_thermal_continuity (test_facility.FacilityTests.test_T10_thermal_continuity) ... {"test": "T10", "expected_C": [24.001569, 24.00001], "actual_C": [24.001569415196812, 24.00000985225624], "split_kWh": 65.09226126436255, "continuous_kWh": 65.09226126436255, "next_state": {"T_C": 24.00000985225624, "Q_prev_kW": 517.0366853945112}, "false_restart_C": 24.001569415196812}
+ok
+test_T01_instance_and_aggregation (test_inference.InferenceTests.test_T01_instance_and_aggregation) ... ok
+test_T02_duplicate_cross_site_or_series (test_inference.InferenceTests.test_T02_duplicate_cross_site_or_series) ... ok
+test_T02_unsupported_and_preserved (test_inference.InferenceTests.test_T02_unsupported_and_preserved) ... ok
+test_cross_pool_and_site_identity (test_inference.InferenceTests.test_cross_pool_and_site_identity) ... ok
+test_inventory_and_component_overlap (test_inference.InferenceTests.test_inventory_and_component_overlap) ... ok
+test_nonmonotone_response_above_reference (test_inference.InferenceTests.test_nonmonotone_response_above_reference) ... ok
+test_unknown_deployment_and_missing_service (test_inference.InferenceTests.test_unknown_deployment_and_missing_service) ... ok
+test_T01_recompute (test_joint.Joint.test_T01_recompute) ... ok
+test_T06_broken_state (test_joint.Joint.test_T06_broken_state) ... ok
+test_T09_events_and_time (test_joint.Joint.test_T09_events_and_time) ... ok
+test_annual_only (test_joint.Joint.test_annual_only) ... ok
+test_case_identity (test_joint.Joint.test_case_identity) ... ok
+test_missing_state_reaches_meter (test_joint.Joint.test_missing_state_reaches_meter) ... ok
+test_T03_idle_missing_source (test_training.TrainingTest.test_T03_idle_missing_source) ... ok
+test_T03_idle_not_off (test_training.TrainingTest.test_T03_idle_not_off) ... ok
+test_T03_idle_with_source (test_training.TrainingTest.test_T03_idle_with_source) ... ok
+test_T03_missing_off (test_training.TrainingTest.test_T03_missing_off) ... ok
+test_T04_adjacent_jobs (test_training.TrainingTest.test_T04_adjacent_jobs) ... ok
+test_T04_missing_host (test_training.TrainingTest.test_T04_missing_host) ... ok
+test_T04_missing_slot (test_training.TrainingTest.test_T04_missing_slot) ... ok
+test_T04_non_grid (test_training.TrainingTest.test_T04_non_grid) ... ok
+test_T04_overlap (test_training.TrainingTest.test_T04_overlap) ... ok
+test_T04_upstream_reject (test_training.TrainingTest.test_T04_upstream_reject) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 27.482s
+
+OK
+T01 仅 A 的 80 个实例首窗改变，预期 6.878505068340 kW，实际 6.878505068340 kW
+T02 预期与实际均缺 900 s，保留 B/C/D、未运行卡 28.0 kW、CPU 28.15 kW 与 R 25.35 kW
+T01 首窗改参后服务器、制冷、入口增量 kW 6.878505068340246 1.3269504427544092 8.594562714919562
+T06 前40窗已知制冷 kWh 1063.1839744176282 入口覆盖 36000 s。恢复 IT 后不续接热状态
+T09 两种事件顺序 300 s × 12 kW = 1 kWh，刻钟均值 4 kW。9e-9 并列，11e-9 非并列
+T03.c IDLE_POWER_OR_SOURCE_MISSING idle_kW None
+T03.d 只有明确断电可计零
+T03.b {'active': 32.0, 'off': 152.0, 'idle': 8.0, 'unknown': 0.0} idle_kWh 2.3999999999999773
+T03.a {'active': 32.0, 'off': 152.0, 'idle': 0.0, 'unknown': 8.0} 57600 MISSING_INVENTORY_STATE
+T04 adjacent {'active': 32.0, 'off': 160.0, 'idle': 0.0, 'unknown': 0.0} 19.87288292619423 19.87288292619423
+T04 MISSING_HOST partial 79200 10.29544855893332 ACTIVE_HOST_NOT_COVERED|MISSING_HOST|PARTIAL_JOB_SUPPORT|MISSING_PEERS
+T04 UNSUPPORTED_STATE partial 79200 10.29544855893332 UNSUPPORTED_GROUP|UNSUPPORTED_STATE|PARTIAL_JOB_SUPPORT
+T04 non-grid 当前热过程接口仅接收刻钟边界，禁止以刻钟均值替代窗内事件
+T04 overlap 训练部署同机时间重叠或重复 ('T01', 36)
+T04 reject 0 HARDWARE_CONFLICT host=T01 hardware S1=K384 S2=K768 0

@@ -1,0 +1,84 @@
+{
+  "ok": true,
+  "sha256": "ca6b0dcfa26724fa228d29ddf7220a933e20a030adec59818cdbb36957c05d57",
+  "package": "JointPower_step1_独立复审包.zip",
+  "bytes": 4043554,
+  "member_count": 781,
+  "checked": 780,
+  "commands": [
+    {
+      "cmd": [
+        "review/verify_files.py"
+      ],
+      "code": 0,
+      "stdout": "{\"ok\": true, \"listed\": 780, \"scope\": \"Package SHA-256. Fresh output directories ignored.\"}\n",
+      "stderr": ""
+    },
+    {
+      "cmd": [
+        "review/check_chain.py",
+        "--first",
+        "results/run_01",
+        "--repeat",
+        "results/run_02",
+        "--out",
+        "review/recheck.json"
+      ],
+      "code": 0,
+      "stdout": "{\"ok\": true, \"counts\": {\"checks\": 1061813, \"file_checks\": 1029, \"infer_group_calls\": 14976, \"thermal_joins\": 1330, \"reported_5s_steps\": 241920, \"inventory_rows\": 9216, \"train_active_host_quarters\": 1536}, \"max_numeric_residual\": 5.820766091346741e-11}\n",
+      "stderr": ""
+    },
+    {
+      "cmd": [
+        "reproduce.py",
+        "--root",
+        "upstream",
+        "--out",
+        "replay_01"
+      ],
+      "code": 0,
+      "stdout": "selfcheck 0 0.25 s\nexample 0 1.95 s\ntests 0 24.52 s\nrun_01 0 11.38 s\nrun_02 0 12.2 s\nacceptance 0 0.28 s\n",
+      "stderr": ""
+    },
+    {
+      "cmd": [
+        "review/check_chain.py",
+        "--first",
+        "replay_01/results/run_01",
+        "--repeat",
+        "replay_01/results/run_02",
+        "--out",
+        "review/new_check.json"
+      ],
+      "code": 0,
+      "stdout": "{\"ok\": true, \"counts\": {\"checks\": 1061705, \"file_checks\": 1029, \"infer_group_calls\": 14976, \"thermal_joins\": 1330, \"reported_5s_steps\": 241920, \"inventory_rows\": 9216, \"train_active_host_quarters\": 1536}, \"max_numeric_residual\": 5.820766091346741e-11}\n",
+      "stderr": ""
+    },
+    {
+      "cmd": [
+        "review/verify_files.py"
+      ],
+      "code": 0,
+      "stdout": "{\"ok\": true, \"listed\": 780, \"scope\": \"Package SHA-256. Fresh output directories ignored.\"}\n",
+      "stderr": ""
+    }
+  ],
+  "identical_csv": {
+    "results/run_01/coverage.csv": "8c28b3efa8717a7c728af90e178061145b2c8346b6b9fa64773a0e6c72f6c607",
+    "results/run_01/daily.csv": "53a8e0c55c3d8ca0c3fad82614099bf8c2eb5a50a37aeb8c6421ab30ca22ef18",
+    "results/run_01/deltas.csv": "a312d01c6d3c5034bd14f0cc00e87968c8367c1b126b692c220334fc278a9e37",
+    "results/run_01/differences.csv": "244e200add4e103bddc90d53d95c0010ee9d0486e88a282bbafcb9cc6896ceca",
+    "results/run_01/evidence.csv": "6012de232bda7fe30265c7a4edc8e39cb1cfea5ee07b2c228bae0891f6280c5f",
+    "results/run_01/peaks.csv": "53e62237d4bf5c703d05a7ba3260bdda860f5762255c11d60486dabbac7a21ed",
+    "results/run_01/pue.csv": "296f3a05234660e9d897f56ee40925856cb217c7f9dd427248b9f41987c86497",
+    "results/run_01/windows.csv": "ebe671014c47a4483d638a605fff27ce446d77443827e7a271232bc59d5479fc",
+    "results/run_02/coverage.csv": "8c28b3efa8717a7c728af90e178061145b2c8346b6b9fa64773a0e6c72f6c607",
+    "results/run_02/daily.csv": "53a8e0c55c3d8ca0c3fad82614099bf8c2eb5a50a37aeb8c6421ab30ca22ef18",
+    "results/run_02/deltas.csv": "a312d01c6d3c5034bd14f0cc00e87968c8367c1b126b692c220334fc278a9e37",
+    "results/run_02/differences.csv": "244e200add4e103bddc90d53d95c0010ee9d0486e88a282bbafcb9cc6896ceca",
+    "results/run_02/evidence.csv": "6012de232bda7fe30265c7a4edc8e39cb1cfea5ee07b2c228bae0891f6280c5f",
+    "results/run_02/peaks.csv": "53e62237d4bf5c703d05a7ba3260bdda860f5762255c11d60486dabbac7a21ed",
+    "results/run_02/pue.csv": "296f3a05234660e9d897f56ee40925856cb217c7f9dd427248b9f41987c86497",
+    "results/run_02/windows.csv": "ebe671014c47a4483d638a605fff27ce446d77443827e7a271232bc59d5479fc"
+  }
+}

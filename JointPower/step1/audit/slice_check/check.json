@@ -1,0 +1,123 @@
+{
+  "ok": true,
+  "runtime": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "files": 47,
+  "source_reference": "audit/upstream_before.csv",
+  "sources_unchanged": true,
+  "tests": 28,
+  "commands": [
+    {
+      "command": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "-S",
+        "example.py",
+        "--root",
+        "<ROOT>\\JointPower\\step1\\audit\\slice_check\\isolated\\upstream",
+        "--data",
+        "<ROOT>\\JointPower\\step1\\audit\\slice_check\\isolated\\data",
+        "--out",
+        "../example"
+      ],
+      "cwd": "<ROOT>\\JointPower\\step1\\audit\\slice_check\\isolated",
+      "exit_code": 0,
+      "elapsed_s": 1.5,
+      "log": "example.txt",
+      "sha256": "b4e517209e9c176ee29b4a8f063ebbeca5c4c834e1c04bc771403414dda62c42"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "-S",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "cwd": "<ROOT>\\JointPower\\step1\\audit\\slice_check\\isolated",
+      "exit_code": 0,
+      "elapsed_s": 27.469000000040978,
+      "log": "tests.txt",
+      "sha256": "611da29e093fff6a942ac8ec5900affe6575c70241d59d91c1fcfcc0764e6d01"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "-S",
+        "study.py",
+        "--root",
+        "<ROOT>\\JointPower\\step1\\audit\\slice_check\\isolated\\upstream",
+        "--data",
+        "<ROOT>\\JointPower\\step1\\audit\\slice_check\\isolated\\data",
+        "--out",
+        "../run"
+      ],
+      "cwd": "<ROOT>\\JointPower\\step1\\audit\\slice_check\\isolated",
+      "exit_code": 0,
+      "elapsed_s": 14.328000000095926,
+      "log": "run.txt",
+      "sha256": "1716c3c51fbdb56aefa7d072d7e513cd0a01ec51caee591d90d947b3d3af9e58"
+    }
+  ],
+  "tables": [
+    {
+      "file": "coverage.csv",
+      "original_sha256": "8c28b3efa8717a7c728af90e178061145b2c8346b6b9fa64773a0e6c72f6c607",
+      "recomputed_sha256": "8c28b3efa8717a7c728af90e178061145b2c8346b6b9fa64773a0e6c72f6c607",
+      "byte_identical": true
+    },
+    {
+      "file": "daily.csv",
+      "original_sha256": "53a8e0c55c3d8ca0c3fad82614099bf8c2eb5a50a37aeb8c6421ab30ca22ef18",
+      "recomputed_sha256": "53a8e0c55c3d8ca0c3fad82614099bf8c2eb5a50a37aeb8c6421ab30ca22ef18",
+      "byte_identical": true
+    },
+    {
+      "file": "deltas.csv",
+      "original_sha256": "a312d01c6d3c5034bd14f0cc00e87968c8367c1b126b692c220334fc278a9e37",
+      "recomputed_sha256": "a312d01c6d3c5034bd14f0cc00e87968c8367c1b126b692c220334fc278a9e37",
+      "byte_identical": true
+    },
+    {
+      "file": "differences.csv",
+      "original_sha256": "244e200add4e103bddc90d53d95c0010ee9d0486e88a282bbafcb9cc6896ceca",
+      "recomputed_sha256": "244e200add4e103bddc90d53d95c0010ee9d0486e88a282bbafcb9cc6896ceca",
+      "byte_identical": true
+    },
+    {
+      "file": "evidence.csv",
+      "original_sha256": "6012de232bda7fe30265c7a4edc8e39cb1cfea5ee07b2c228bae0891f6280c5f",
+      "recomputed_sha256": "6012de232bda7fe30265c7a4edc8e39cb1cfea5ee07b2c228bae0891f6280c5f",
+      "byte_identical": true
+    },
+    {
+      "file": "peaks.csv",
+      "original_sha256": "53e62237d4bf5c703d05a7ba3260bdda860f5762255c11d60486dabbac7a21ed",
+      "recomputed_sha256": "53e62237d4bf5c703d05a7ba3260bdda860f5762255c11d60486dabbac7a21ed",
+      "byte_identical": true
+    },
+    {
+      "file": "pue.csv",
+      "original_sha256": "296f3a05234660e9d897f56ee40925856cb217c7f9dd427248b9f41987c86497",
+      "recomputed_sha256": "296f3a05234660e9d897f56ee40925856cb217c7f9dd427248b9f41987c86497",
+      "byte_identical": true
+    },
+    {
+      "file": "windows.csv",
+      "original_sha256": "ebe671014c47a4483d638a605fff27ce446d77443827e7a271232bc59d5479fc",
+      "recomputed_sha256": "ebe671014c47a4483d638a605fff27ce446d77443827e7a271232bc59d5479fc",
+      "byte_identical": true
+    }
+  ],
+  "identical_tables": 8
+}
