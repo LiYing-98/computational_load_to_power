@@ -1,0 +1,69 @@
+{
+  "entry_sha256": "2803c68b4302478554dad2f1bf3b42ef6df763c1126c2a430c524b14e22666a7",
+  "annual_requested": true,
+  "commands": [
+    {
+      "test": "prior39",
+      "exit_code": 0,
+      "command": [
+        "check.py",
+        "--entry",
+        "run.py",
+        "--out",
+        "external"
+      ]
+    },
+    {
+      "test": "legacy62",
+      "exit_code": 0,
+      "command": [
+        "engine_legacy.py",
+        "--entry",
+        "run.py",
+        "--training",
+        "Training",
+        "--out",
+        "legacy"
+      ]
+    },
+    {
+      "test": "extra23",
+      "exit_code": 0,
+      "command": [
+        "scenarios.py",
+        "--training",
+        "Training",
+        "--out",
+        "extra"
+      ]
+    },
+    {
+      "test": "plans21",
+      "exit_code": 0,
+      "command": [
+        "cal_run.py",
+        "--entry",
+        "run.py",
+        "--examples",
+        "calendar",
+        "--out",
+        "plans"
+      ]
+    },
+    {
+      "test": "annual_reference",
+      "exit_code": 0,
+      "command": [
+        "cal_reference.py",
+        "--fixed",
+        "Training",
+        "--examples",
+        "calendar",
+        "--runs",
+        "plans",
+        "--out",
+        "annual"
+      ]
+    }
+  ]
+}

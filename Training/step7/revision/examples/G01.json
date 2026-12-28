@@ -1,0 +1,60 @@
+{
+  "op": "series",
+  "platform": "Kestrel_EPYC9554x2_H100x4",
+  "midnight_date": "2027-01-01",
+  "utc_offset_min": 480,
+  "start_s": 0,
+  "end_s": 900,
+  "budget_W": 5700,
+  "per_host_limit_W": 2850,
+  "inventory": [
+    "A0",
+    "A1"
+  ],
+  "jobs": [
+    {
+      "job": "A",
+      "configuration": "SD-02",
+      "start_s": 0,
+      "end_s": 900,
+      "gpu_mode": "F",
+      "age_s": 0,
+      "scenario": {
+        "model": "M0",
+        "basis": "Arithmetic test only",
+        "cpu_domain": "RAPL_top0+2_proxy",
+        "Rp_W": 200
+      }
+    }
+  ],
+  "deployments": [
+    {
+      "job": "A",
+      "host": "A0",
+      "start_s": 0,
+      "end_s": 900,
+      "state": "active",
+      "active": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "exclusive": true
+    },
+    {
+      "job": "A",
+      "host": "A1",
+      "start_s": 0,
+      "end_s": 900,
+      "state": "active",
+      "active": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "exclusive": true
+    }
+  ]
+}

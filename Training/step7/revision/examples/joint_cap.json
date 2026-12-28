@@ -1,0 +1,71 @@
+{
+  "op": "series",
+  "midnight_date": "2027-12-31",
+  "utc_offset_min": 480,
+  "platform": "Kestrel_EPYC9554x2_H100x4",
+  "start_s": 0,
+  "end_s": 900,
+  "inventory": [
+    "h1",
+    "h2"
+  ],
+  "jobs": [
+    {
+      "job": "A",
+      "start_s": 0,
+      "end_s": 900,
+      "configuration": "SD-01",
+      "scenario": {
+        "model": "M0",
+        "basis": "仅用于独立算术核对",
+        "cpu_domain": "RAPL_top0+2_proxy",
+        "Rp_W": 100
+      },
+      "gpu_limit": {
+        "mode": "cap",
+        "configured_W": 600,
+        "basis": {
+          "configured_W": "合成情景，平均每卡 600 W，仅用于验证条件判断"
+        }
+      }
+    },
+    {
+      "job": "B",
+      "start_s": 0,
+      "end_s": 900,
+      "configuration": "SD-01"
+    }
+  ],
+  "deployments": [
+    {
+      "job": "A",
+      "start_s": 0,
+      "end_s": 900,
+      "host": "h1",
+      "state": "active",
+      "exclusive": true,
+      "active": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "job": "B",
+      "start_s": 0,
+      "end_s": 900,
+      "host": "h2",
+      "state": "active",
+      "exclusive": true,
+      "active": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "budget_W": 2800,
+  "per_host_limit_W": 2800
+}

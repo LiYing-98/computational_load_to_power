@@ -1,0 +1,370 @@
+{
+  "execution": "python -B prototype/run.py - --out <out>/<case> --case-id <case>",
+  "python": "3.12.14",
+  "inputs": "examples/calendar/*.json",
+  "files_sha256": {
+    "prototype/core.py": "9a9c295d292d5ced55b08877bdd46644bd67b1f964e0c74928255c54d9e09616",
+    "prototype/flow.py": "d038d9db60a5c3132bf511c23dfc59d654f1e38910609b04bcc3728fbc94113d",
+    "prototype/gpu_limits.py": "d73ee0503c401c3738f3956be046caf1ada317df7dffd0cdd3b4203ce7328170",
+    "prototype/ledger.py": "94947ebae637ae274b1d94169e3fcb6d2c0c0d02c54a928d06561349c3db0f3f",
+    "prototype/legacy.py": "af59c493cce76e8b484e312dc878e6ab528108651dcc27c01da9eff39aff386f",
+    "prototype/plan.py": "435070a1f942ad09327716f06fbe97a3442f78675becc877424a6e5aef7adf59",
+    "prototype/run.py": "b0f7136da677bbb20d1a656a3b30a72b01c8f7e6815d4750478babda29f5fcd9",
+    "prototype/schedule.py": "8eadf55df1c692bbff9c4032aed2eb101a4c594a4a9c982f96b156452a412948",
+    "parameters/frozen.csv": "7fbf73ebcc23c34343789d9f6ed9cc3d8e9bd0ee147ffb487d9a3591e630154c",
+    "parameters/lora.csv": "a65d976cb834fdfce582214c39c58f2acda36bc662b4fe36da633409a48103fd",
+    "parameters/profiles.csv": "995f88136e36aa457b185cad7289aa065a43ff4cdec675b2efd59b188bc45e31",
+    "parameters/rails.csv": "8ef4e862f7c6f80c849d3ef0de29695a33fbbcd2aba93a38cf3bd048f754e191",
+    "parameters/registry.csv": "a6861a08c97523e18f31d7955f55f3699c1aba060c4288473521c573aac699d3",
+    "parameters/scale_windows.csv": "af6fb9db8b5ea0b39f312f110667837728336a385c304e8a9b123d6288594fda",
+    "parameters/templates.csv": "c78abfc50fcd87f2339397780332717145f14d6d61d44646e17648cd91c5a969",
+    "parameters/version.json": "069ec0e175bcad05a184d9315a54f0478562ab3c41148e09b314c31ed3618cb0"
+  },
+  "cases": {
+    "constant_2027": {
+      "request_sha256": "0699b320264fb313bf704cefc1ae9e825ab338ebc2fe878d9fce3ef341d2b564",
+      "reply_sha256": "1e1158d67376ac6dfd31f0d9a29d2001e3550ecdf5d0e1e655ee37e70b721dd0",
+      "exports_sha256": {
+        "day.csv": "52753e52e28c88a4541d8c11996fd1c4b913b955d423e4acb6b472a6a7624591",
+        "event.csv": "b32e0119f2f1ab7a8f076dd664b543c6e7fffe49d1344435d9a041b8a72a80b6",
+        "gpu_limits.csv": "6a64a7fc345c7a07c27052db39c17f2a606965a2340a4c17bb07872274c4df5e",
+        "hosts.csv": "aff1eb1b5e7e896f4aaae7e94965ca34f664611dbcb83e451241904acc42048c",
+        "hour.csv": "2bfe09d9db6a7ab187554304f9e93f0353c8b661a84d852c621c37fdc798d455",
+        "hour_tail.csv": "8e4a2d1a4a685b5b9c968a2293f369b4ea632083a316ea5b8e0d5aad229ff8ad",
+        "month.csv": "bc0cc977d479081b1f7310b322b841d6744b6a9f5733bf596eac5b9d9ee7c937",
+        "q15.csv": "43af77acbe3951b7622b488a22bdcf4031c8bd01986711545a90aaa72ea2bec5",
+        "q15_tail.csv": "8e4a2d1a4a685b5b9c968a2293f369b4ea632083a316ea5b8e0d5aad229ff8ad",
+        "rolling.csv": "897bdba0f7f52185931a82e79ce14dce43273b998f84b1e221cc48174e30d1b8",
+        "year.csv": "1f185c19866b40cfe6947957c8344549c42a902bf86d4f674898dfdc7db2a4f5"
+      }
+    },
+    "constant_2028": {
+      "request_sha256": "2bd3298ee551fe02915e733e62351cbd2ee633d1d45713edc73ea42df0831515",
+      "reply_sha256": "bfe562190a754b03fcf7868b3fc0e016271ea4e2907a4f10e4d02f3b120282a8",
+      "exports_sha256": {
+        "day.csv": "bdac666d2a00b1f5f2851693bdf9047af92084f7adaa9da775ed8c2d9ef130ec",
+        "event.csv": "a9288f31ba1d6ba3f1918ef8ae795b9c565605192e1adc2f4eaaec7754dee4df",
+        "gpu_limits.csv": "fe2e662e003e4cc03423133def26b08dae846ec39d1e0791d4f5286c43fc2b5b",
+        "hosts.csv": "d9adf99356fb5a07fda35dd2c90c15a988579ddaad9be4248aa617f37cda0ecb",
+        "hour.csv": "e5cc607164caffa0a76f2c25dfe25eb2ee3079be4590c0d876004b2f000810e3",
+        "hour_tail.csv": "8e4a2d1a4a685b5b9c968a2293f369b4ea632083a316ea5b8e0d5aad229ff8ad",
+        "month.csv": "a9ba2674735718a92990ca20bffce26bca22e366f03119f18fbe8825427b2acc",
+        "q15.csv": "815733734ccae5de2ee276f96748a1286ef478b9684a11487bc1a5ed2eb3fe69",
+        "q15_tail.csv": "8e4a2d1a4a685b5b9c968a2293f369b4ea632083a316ea5b8e0d5aad229ff8ad",
+        "rolling.csv": "fc6889785d7bfe65caff2c5163886aaea5dcf188b8d662f99e09da9706d4094c",
+        "year.csv": "41c6234d27d12137a12cb72bcc4fda1047611cc417fa720d6c24bee48ebed886"
+      }
+    },
+    "layout_LoRA_32cards_1jobs": {
+      "request_sha256": "399aae1e95329dcb7cdda71ecc9eb9e5d71aa2b81ecb2251086188e123bc9332",
+      "reply_sha256": "bea36b2a393bbef3f08420933a2328f5cb66bb332bee11d71a9884f5ec7c7d04",
+      "exports_sha256": {
+        "day.csv": "24c785e89e5a8a4679d469668730d00f019546cbaca05c78811f8b9c5609c6b9",
+        "event.csv": "1b0fc4c285aaeea9877f7297e0cafbaa09f7569aedc1d721f603f41935323026",
+        "gpu_limits.csv": "4003813b4ba72f328973f51392d16cf34081209eb73cab5b246a86ac2d6afed9",
+        "hosts.csv": "f3787d9255713125d82d27888208a44700078340a1cd531f072566768636e6a5",
+        "hour.csv": "8e4a2d1a4a685b5b9c968a2293f369b4ea632083a316ea5b8e0d5aad229ff8ad",
+        "hour_tail.csv": "5584eb2371f6bb50882d63a4929ad80b99b7f3e53f740a9894440ac8aa84d368",
+        "month.csv": "03cc47ba99318f2968c3fd1c1ccc3cde130e31639db9986f7c77cbc26bcf389d",
+        "q15.csv": "7e780419766ab16379edd9c0393468ae892e7567b7381f97ca79a6324b4078b0",
+        "q15_tail.csv": "8e4a2d1a4a685b5b9c968a2293f369b4ea632083a316ea5b8e0d5aad229ff8ad",
+        "rolling.csv": "8e4a2d1a4a685b5b9c968a2293f369b4ea632083a316ea5b8e0d5aad229ff8ad",
+        "year.csv": "8b1f8da4569bbb60df86e316477089a695a49d38bd80e4807c33b283c81142f4"
+      }
+    },
+    "layout_LoRA_32cards_2jobs": {
+      "request_sha256": "415d2a31a8731ff889c01a992db191e686be7299a49c70a5446d2eb1f0dc80d3",
+      "reply_sha256": "208ca48254dbd0cc9704169112992626836313e19f87733dffb5691c511543d0",
+      "exports_sha256": {
+        "day.csv": "fd34df06bf2f234d5146ef04a569d8d4a52b7362e13d94955130505cbdbd3b53",
+        "event.csv": "a957e2e2c0332edf5646a5788e7f701c9f7be07ab1da40d5489cb777431dc4d1",
+        "gpu_limits.csv": "0c28ac634b1868336833874ef657cf288aa1bbee76cdd2d2488cd15b7a2167e0",
+        "hosts.csv": "2594c74bc140388749307854ba56458076f1cd9774104f5258f3202be8744d3f",
+        "hour.csv": "8e4a2d1a4a685b5b9c968a2293f369b4ea632083a316ea5b8e0d5aad229ff8ad",
+        "hour_tail.csv": "4f37cfbd8ebcf396c256e4215be4c103789cee51c669a96a48c78e719d702dab",
+        "month.csv": "795bb52841421069ef39e5217e4d597327ba487a6c5b929484e2a47314c48042",
+        "q15.csv": "35990b13dfea023060c44d3c313c0cdd050026d6605af6e1844d77ad297ff056",
+        "q15_tail.csv": "8e4a2d1a4a685b5b9c968a2293f369b4ea632083a316ea5b8e0d5aad229ff8ad",
+        "rolling.csv": "8e4a2d1a4a685b5b9c968a2293f369b4ea632083a316ea5b8e0d5aad229ff8ad",
+        "year.csv": "04ecfbdb79f09ece19e1a009569098199edf45189605884f2007b5b681f20f05"
+      }
+    },
+    "layout_SD_32cards_1jobs": {
+      "request_sha256": "9c26236b9d9dc81147570b2a6018573bb3951054a7338bf7d5ed9717221681a1",
+      "reply_sha256": "7608197e48f411dc9b27653763de0fe1b02a7670c956f29bb7b7fc135b9965b6",
+      "exports_sha256": {
+        "day.csv": "f4fc346b57d4fc7018e96ff2f1f723eac57a14e05d794c834dd46c45b0eac422",
+        "event.csv": "fc6e0c8d9c65611278630b5a9341926f549cfebdf65c9d1362952f6072614014",
+        "gpu_limits.csv": "db2f99707a4c1d51d871d04f6089261a6dbf9f742d71887992faa521d72fafd8",
+        "hosts.csv": "2d9c93a7d4c828aea8d0d8e374355e2cf91ddd91a7d30124b8020bd6b5eb4f60",
+        "hour.csv": "8e4a2d1a4a685b5b9c968a2293f369b4ea632083a316ea5b8e0d5aad229ff8ad",
+        "hour_tail.csv": "077c2118886958ad67b751edb11ff254c646981435927840123cf1939166cf3d",
+        "month.csv": "a26732715fa12a3db1679e9f35f83b88819dc351309fd0657bcf41c7ece88f56",
+        "q15.csv": "b09059886eb227b69eca479ef82fa5fb748ab6e3f761e362fd0da89366ec4451",
+        "q15_tail.csv": "8e4a2d1a4a685b5b9c968a2293f369b4ea632083a316ea5b8e0d5aad229ff8ad",
+        "rolling.csv": "8e4a2d1a4a685b5b9c968a2293f369b4ea632083a316ea5b8e0d5aad229ff8ad",
+        "year.csv": "a6ddf6819ac74fc89561ffc8b59587355947fdbca05560bcee4ac6c0bd6915ef"
+      }
+    },
+    "layout_SD_32cards_2jobs": {
+      "request_sha256": "c5754f43e3f58878008b36e987fe01506a5c62210ea5a2d45a94c9f7538c176e",
+      "reply_sha256": "f06bdfc7280a9ee36ea5262d8525123a4a704fa98a55e17f102de23aca6e7ed0",
+      "exports_sha256": {
+        "day.csv": "41ce07037bc0f2cbf61c0fb49e259a2d48fc50cd4420f595d847bfc2b6101993",
+        "event.csv": "6097d66adf8a44dba3ad673a0ff8e9ded0a55f6172f59bb8b3a7c16b4fe7202c",
+        "gpu_limits.csv": "44cd5ce171770b3d50a7b603fd0c9cc49e4fd5b06b3b7e920b0d77693ad8994c",
+        "hosts.csv": "bb609507c051cc334ba27dd0681ef93a403478f2f52cb6eaf65fb8747a7e1771",
+        "hour.csv": "8e4a2d1a4a685b5b9c968a2293f369b4ea632083a316ea5b8e0d5aad229ff8ad",
+        "hour_tail.csv": "f07a3287431fb70e73d9d904efbb07a0307bac1239d74d140da331907ee43268",
+        "month.csv": "63f659e69874bc776df5ad4ee58371b5a74ee1a61f7c6e89299b08a8d827f073",
+        "q15.csv": "b7c1c18cffe271ce28d0cf947c6ef03d63240289a4e944693946622b205830da",
+        "q15_tail.csv": "8e4a2d1a4a685b5b9c968a2293f369b4ea632083a316ea5b8e0d5aad229ff8ad",
+        "rolling.csv": "8e4a2d1a4a685b5b9c968a2293f369b4ea632083a316ea5b8e0d5aad229ff8ad",
+        "year.csv": "f51c7d10fd27072b19cc71edf62d576af8ac8ecab8808a1440fc966eb4fb08f9"
+      }
+    },
+    "layout_SD_8cards_1jobs": {
+      "request_sha256": "16891a4df49d2c18f6db7e966dff2e6cf6f79e52313bbaecbe565f9ee6b2bac5",
+      "reply_sha256": "3eed325fec9bed4c65d736e60f88b40ec842d34108d0c415719505665e11e00b",
+      "exports_sha256": {
+        "day.csv": "aea4e9c4a301fa0735a4a52f98e59fd960b5250fc358f9bd076abe553d0dc5ba",
+        "event.csv": "572205cbcea43fed7d1896ab517f1eb742527202aa244b3f967fa2b0d26015e6",
+        "gpu_limits.csv": "85951458a62017660e8f2cadb55d89bbc8935cb8fe6b0e8fd90cb52293c0abfc",
+        "hosts.csv": "206883e244dc5a532f62ed187fb13db547c3f5c0807e09709ae297d41c2416a1",
+        "hour.csv": "8e4a2d1a4a685b5b9c968a2293f369b4ea632083a316ea5b8e0d5aad229ff8ad",
+        "hour_tail.csv": "428cc76061347c2085de99dc8bbba235af15dd0defe2a23f295d4ff2ddb05e99",
+        "month.csv": "601f502f59c79f8d5e117ad07a013bf4e30f9b21181192cfb66486992902f2c6",
+        "q15.csv": "8d04e11ac6f1b6f7b450388c252a11d36e4790274d1e5ae147a9baa2af017755",
+        "q15_tail.csv": "8e4a2d1a4a685b5b9c968a2293f369b4ea632083a316ea5b8e0d5aad229ff8ad",
+        "rolling.csv": "8e4a2d1a4a685b5b9c968a2293f369b4ea632083a316ea5b8e0d5aad229ff8ad",
+        "year.csv": "920822b974e162406aadf72b09e3ce44fd11a54b6fedad48ea91904269cdf3f1"
+      }
+    },
+    "layout_SD_8cards_2jobs": {
+      "request_sha256": "0710a68951be5d37b63a903ef545df2e9d0c25ace2bde4493e0ffb4c36826edd",
+      "reply_sha256": "44b34c157a25d48e27ea08db85303e564d8153df382c869f97d10aac8961f04a",
+      "exports_sha256": {
+        "day.csv": "ee8a896bea408d75232f5d35343ca5e3dc4f7a29f77481ec03f2326d3319a5b6",
+        "event.csv": "28a4db2dc41301cad77ad95314f65811dbb53178e08147b74e55187e374787a0",
+        "gpu_limits.csv": "89a90b7eb66d917ed5082c2c357b0fe713162ae06cfbe9b477ecf17a01ab5ff5",
+        "hosts.csv": "8302b878437885a135b9972b43f1be6aabe82d18d131460f2ce6a51918cb9e01",
+        "hour.csv": "8e4a2d1a4a685b5b9c968a2293f369b4ea632083a316ea5b8e0d5aad229ff8ad",
+        "hour_tail.csv": "253a6ad3ae953c965ea71ae13a8f143bcd9e4919e5092f8ab27825b7a56a4ce2",
+        "month.csv": "74afdcffeaf584f187ce6f05153c04004324c73a7bae4a9e2c2e8fdb37ec6b0c",
+        "q15.csv": "dca93976e5e1cdc68ba68727895da313f0e1ee32c66f09b250c7d7166cc2a22c",
+        "q15_tail.csv": "8e4a2d1a4a685b5b9c968a2293f369b4ea632083a316ea5b8e0d5aad229ff8ad",
+        "rolling.csv": "8e4a2d1a4a685b5b9c968a2293f369b4ea632083a316ea5b8e0d5aad229ff8ad",
+        "year.csv": "72a37724e6f63459fa70609dd63ee98e9f55cc46c33b1cbc01993cbd33d0371e"
+      }
+    },
+    "mixed": {
+      "request_sha256": "9ed81bea37c691ef1f4efe950e4b3d33f727a2c1deef4413cdf3cb8790e5625e",
+      "reply_sha256": "ec65b3e56760070ec868f0601c1d81ad1b7c7c9e21ae864a98df66ed877f7955",
+      "exports_sha256": {
+        "day.csv": "bea02cf93670888a6f1da540b1edc8a19fe26a4de55a8c75cbb7da8932a2fab2",
+        "event.csv": "fb9de6faf8d0776d6217286d0ab20b59e946f3af6f6e8d494468d89dc6a29ed1",
+        "gpu_limits.csv": "46acbb308daa5579ba2e94d2d86139a49ed7aae23c0d38e4979d0eb787d76480",
+        "hosts.csv": "70874966f6f8295d48d70fe6579eaaa734c29ed45aca7f908e6ec7c2557fe6ca",
+        "hour.csv": "3f6c17f5deb8af012b0a6b137bb5fe471e3f0b6adb22a77ece5bb7c73bb884bc",
+        "hour_tail.csv": "8e4a2d1a4a685b5b9c968a2293f369b4ea632083a316ea5b8e0d5aad229ff8ad",
+        "month.csv": "9d1c04c238d066ef80c65f852eaba090ab3c48a92ed36e8c240db5c3a0000a6f",
+        "q15.csv": "70ab3049d670806b166004804872907fb9e721cb8aee442ca916bae979581bd1",
+        "q15_tail.csv": "8e4a2d1a4a685b5b9c968a2293f369b4ea632083a316ea5b8e0d5aad229ff8ad",
+        "rolling.csv": "ff0648e2e03846d34195bf079a5ea9a77edd16f8a68a1db69d8787870331f92e",
+        "year.csv": "4cf36c097ad477fee86dc26a0da63918c5465ff2c666e9a48ece52bf95ea1d99"
+      }
+    },
+    "mixed_2028": {
+      "request_sha256": "8401670a99a6d2198e03c979002de998207474f6da603f521fe9697e02643fbe",
+      "reply_sha256": "8c47b1d47aceb4d86145af2b9791f9b33d311abc3bc43d699e7fe174600f0134",
+      "exports_sha256": {
+        "day.csv": "ba9879eb4716b2f9659aa4c8d90803ab62a8395bf05bf9075a92a945c47be533",
+        "event.csv": "c87428464d01a2fd2d961f51cec0df888285656ba2ee0b9c63b33a4b8d70a93e",
+        "gpu_limits.csv": "b9a1265a8554d8666d8c6ee1daf1a21b64b53f2cb3250c7218f15fa13b6c0f3f",
+        "hosts.csv": "a191ba8d8e8518550ecbe550c1c922b512fd0a1d798dbf93241e8ae077260466",
+        "hour.csv": "6c3904757ced3b362151df92e57fb6abde109f79a16153ebe0d45cf9f713a101",
+        "hour_tail.csv": "8e4a2d1a4a685b5b9c968a2293f369b4ea632083a316ea5b8e0d5aad229ff8ad",
+        "month.csv": "e67127dcfda9046586c74842316b38a47e0562bfd86aad427b943f51797e1661",
+        "q15.csv": "26d5c7916c3982faa98c2fa17adc4d0afac5ffe8e2f7c11faa719933c6734855",
+        "q15_tail.csv": "8e4a2d1a4a685b5b9c968a2293f369b4ea632083a316ea5b8e0d5aad229ff8ad",
+        "rolling.csv": "7e883fdb97d65760ab4522989e9922a8dc6b917b09b04c81d553b53ecd18ee14",
+        "year.csv": "afb36be71bf4c93415b6b0dfbfeb44ae17b90c025c89c70a708717e69dde9d68"
+      }
+    },
+    "mixed_conflict": {
+      "request_sha256": "e08dd67ffb76d9cbadd4b2026c9e2bb4313adef7fc1525493ea6489305828624",
+      "reply_sha256": "b3fa322a0c973af20958bc4926bf5b49c9c6011defe6d73b3d0632d9661d8486",
+      "exports_sha256": {}
+    },
+    "mixed_duplicate": {
+      "request_sha256": "cb84660f0b582f46b413f90da4dd83544799a7d2bfa45bcb0897a06e8730d777",
+      "reply_sha256": "95c3d31c1df90923fc8eaec7215f7a53a16be094f25909b4cc739311ff7704ce",
+      "exports_sha256": {
+        "day.csv": "6d4875ae021118ec078af05b3d7e865a2d2cb70b0831fb873c3f1fd7a67bd902",
+        "event.csv": "9f09f335f94d3e7e1ce6a77878fac42ecb902eb57714f2c7c3d8c7a3cd18a783",
+        "gpu_limits.csv": "24fc50bc4e1dfbd0d8b61c0b358efef811c04ee52609e7db2cdce2e2b69e0435",
+        "hosts.csv": "0ee001e96dccf75652c7eb8b9a749924fcfc11ce22a55695f9fa14fe88ba130a",
+        "hour.csv": "e13e51c5a551a8439f42d7a37f4c0d85a52a5118cd9676bad487f7055128fe1e",
+        "hour_tail.csv": "8e4a2d1a4a685b5b9c968a2293f369b4ea632083a316ea5b8e0d5aad229ff8ad",
+        "month.csv": "9789e65fd045316df2c98bc6727d99cdf8651864ce8d0d5181cdc7e51d1edbb6",
+        "q15.csv": "6a2da6a7ec3bb8858a4bf74f3f10e5cb766173baf89e7d66d750709cdb98eccb",
+        "q15_tail.csv": "8e4a2d1a4a685b5b9c968a2293f369b4ea632083a316ea5b8e0d5aad229ff8ad",
+        "rolling.csv": "0531871e2551f17cf85c8be1bc0fa2f4e29d3e3c8cf416e02f3eac402f1b7af7",
+        "year.csv": "8b0251a9ab770e79eb9603075c9ae810cf7a62d9c1f9cd0a9e715e7bd6e33a33"
+      }
+    },
+    "mixed_missing": {
+      "request_sha256": "2d062f00450d27f4fa6a825279896f987d32b6dfd0525373d7aafa04a7241a76",
+      "reply_sha256": "c5d2e856da9fea06e500d906a174e41dba42c78d289b50de5c5202df65ea882e",
+      "exports_sha256": {
+        "day.csv": "a25c8b57fcafcc20e8689e3cfa86b58ede732e2ad98aafbda4055eeacf9fbbc6",
+        "event.csv": "1d9a097153fbd68ce21508a5720f0965018bc7764202b53b533b831443aff504",
+        "gpu_limits.csv": "eb719d4e5f22fd6bb535c1be8a6eb4327c7c300e9702e5703a2963662575e6d3",
+        "hosts.csv": "67dd0b02e73f1cb969955d7e6436cc157fa57ffb878c886fd93551754263c724",
+        "hour.csv": "9d1b6beb61f8e26ce08c2e429072e53c41016a71c40f3c97f1be4c46f52a4876",
+        "hour_tail.csv": "8e4a2d1a4a685b5b9c968a2293f369b4ea632083a316ea5b8e0d5aad229ff8ad",
+        "month.csv": "60d6906e773d36e6e193c09a8b18c27cdf4ceff350459a929af929b60340495a",
+        "q15.csv": "9381169cc7f36e35351335c18e1bf56285c232e211dc35724944c230e24eb76a",
+        "q15_tail.csv": "8e4a2d1a4a685b5b9c968a2293f369b4ea632083a316ea5b8e0d5aad229ff8ad",
+        "rolling.csv": "153ee4c9ead9fe699ef93f8e8bcd08d665feb6ac2a41dc7052c6a5515f05397b",
+        "year.csv": "29fb68b8b2cb3d6a9374cbf9cc22953e08287a44aece45735392c4e2a298c08b"
+      }
+    },
+    "mixed_partial": {
+      "request_sha256": "1a2d0394641b833e7fcee90975b887b5d84abdd5d6b492d0557d8fdafa638be3",
+      "reply_sha256": "f526105f54d7c871970a9a668f90db470658b7c4b12fb3784ee1154e005b89cc",
+      "exports_sha256": {
+        "day.csv": "3f481eed3785ea95a2246540aee8f734134563f1e2a98ec39094d92aec9a438c",
+        "event.csv": "498d5efc0bcdbe1c3cdafd177d89875395e0fe5ff246fb78c98d84d94c4a47e8",
+        "gpu_limits.csv": "8ccd7e596e3905e9336c7d4ab9bb95bf21f915a8b14e6a520d9f289977eb7c45",
+        "hosts.csv": "7db435a35d8624c8e1f10b09bd6194ddcb3af590898c90f71434757dbae8bde9",
+        "hour.csv": "74e255af43584e12c9f7db67a80a18399ba50f302734e5bdd1803d674602f418",
+        "hour_tail.csv": "8e4a2d1a4a685b5b9c968a2293f369b4ea632083a316ea5b8e0d5aad229ff8ad",
+        "month.csv": "0e21bbe5d494b0d1a6d6db8cfad0a2384b1165f24d8a1dab8bd9f09af76f8a8e",
+        "q15.csv": "0c480d54e23d7aaf248ba00935e4fd944f0f1d8c6583c1a07946276db7868a88",
+        "q15_tail.csv": "8e4a2d1a4a685b5b9c968a2293f369b4ea632083a316ea5b8e0d5aad229ff8ad",
+        "rolling.csv": "80781dddd10de2accede27db5952a4ba84450fe3039fe582b7e881aff8f8b85a",
+        "year.csv": "6e63e1e55dd89f8e080ed4d117521a88480b2cd364b7a4b3e99196f0d7c71baa"
+      }
+    },
+    "newyear_base": {
+      "request_sha256": "eb7b3cc74ba40e9a544a513ba5c4c28e83cb6d8b1a2286a23bc372b6becd7edc",
+      "reply_sha256": "118686f77e4b03b12a227d5b4b02b13b12098ff41f7f69425ea1beb1b9435f29",
+      "exports_sha256": {
+        "day.csv": "77db612b5160b55671859e8295730c115c692adbcf8cb40d981a41a7602364d6",
+        "event.csv": "3328b9d2cccc5fa68dcfdae047ae77957116165260ce1511b6d89f6d0b6163a3",
+        "gpu_limits.csv": "b15e8c5dd244f48dfaf430ac882c797e74a169c67e3f6e412a17724be890b000",
+        "hosts.csv": "b6a0a0a40cc2ef0ec7ca03a720a53925d514b68e216cb3a57f62ba05670246d0",
+        "hour.csv": "8e4a2d1a4a685b5b9c968a2293f369b4ea632083a316ea5b8e0d5aad229ff8ad",
+        "hour_tail.csv": "0c355d51a489e3335f489474a60261113e8bc9a7ad55b40c0941e71a2190e89a",
+        "month.csv": "43b0eb7ba73dfb6d63df6e96c3309386393fbfd4484a9d45045caba865fff4c1",
+        "q15.csv": "4b68a203f361049d4df5b338aa70941c5712f3e478f18b03f8856f1c71b313c4",
+        "q15_tail.csv": "74b9c617848f1c9ca9ef31591d5c64bc2550e1ffa7d5e20e79de377264c53396",
+        "rolling.csv": "8e4a2d1a4a685b5b9c968a2293f369b4ea632083a316ea5b8e0d5aad229ff8ad",
+        "year.csv": "8193528390b9bbf2520ee30bf5b09005f17356ef372efad1bc857b8dbff223eb"
+      }
+    },
+    "newyear_gap": {
+      "request_sha256": "c2eab36d8874423744b2317fa0f3c7913a37638c2ce25763d426b81a75c88890",
+      "reply_sha256": "6fef8555116a0dc7b0db147d69bd74b01c170400022c50c8c988cdc7bb9c956e",
+      "exports_sha256": {
+        "day.csv": "29dd20a35dfb09cabff0edba2336d3f95769c9026ef1ea113b20fb15b0ef160d",
+        "event.csv": "6959be0fe28ac9461699dd99179beef50bcc9ad5b32d3d6a5c174eef0d197fa5",
+        "gpu_limits.csv": "5510e88d8382d1a7d9a338a0dbca5fd22051c3ba6af625569ac63ecef3c6daca",
+        "hosts.csv": "517eb6c61f76492bcd335127a3789295d6c292aea7852a34da715953e1f13787",
+        "hour.csv": "8e4a2d1a4a685b5b9c968a2293f369b4ea632083a316ea5b8e0d5aad229ff8ad",
+        "hour_tail.csv": "4eb60a05231b52116a15c600055a1b44d1af20deb475fbed76a881a17869fa1f",
+        "month.csv": "acf53e47845aef16740e3cbfc80876ae9f38f7eaaaa95ac23f00637e36371419",
+        "q15.csv": "0bf5ac277349d61087b6fa21b5b8599954c16af020d413121373cb2449584d30",
+        "q15_tail.csv": "e15c8dd3f978c78751735446df91e133cbd279183f0152ac98ffa8f186f32afc",
+        "rolling.csv": "8e4a2d1a4a685b5b9c968a2293f369b4ea632083a316ea5b8e0d5aad229ff8ad",
+        "year.csv": "0e15dd09f408130426e32c79633a7038439466bbb9c7b25818e29ce85b55dae5"
+      }
+    },
+    "newyear_move": {
+      "request_sha256": "242e9f22f5f8c68416aafaee7d39c4e9564b7fd2926ed94d901072c9dd1a8607",
+      "reply_sha256": "140f27e5378c8f6647d237c177fc87e0460477a4a3df29370bbc80d62dab12bb",
+      "exports_sha256": {
+        "day.csv": "1a693dfcec378e79aeb5c59c203e624d1fdf820e37cfa91aec4fdfae1d8294a2",
+        "event.csv": "c8fa4956fbae1476e26d267edae0888e50c0ff77251010d01a93817ae0858a3d",
+        "gpu_limits.csv": "c4fae4df14f23f2d8ef464b946a6a0cfd3afea89a4a2010315fd061365f4af0c",
+        "hosts.csv": "4dcb7014395e692b287619106056a0c3431718b358a82dbacdae4d48aab61652",
+        "hour.csv": "8e4a2d1a4a685b5b9c968a2293f369b4ea632083a316ea5b8e0d5aad229ff8ad",
+        "hour_tail.csv": "486715b32f80474ba6fd1d1fc2bb3ef1a567ce8dd4804e122667b1000ada8f2a",
+        "month.csv": "76e502a46268dc2d3e1f6495f103b201d288a31b5404bfec95cf90939c3d73e3",
+        "q15.csv": "a549d4442c39dab1db83a7d6e1babb6d0c625fc604ad392b2ca16fec6affa58e",
+        "q15_tail.csv": "7fe94f60e00927c4f13b28f3d440b04e5de364ea11c68e6b7049fb50da9a91e5",
+        "rolling.csv": "8e4a2d1a4a685b5b9c968a2293f369b4ea632083a316ea5b8e0d5aad229ff8ad",
+        "year.csv": "41ccade2a1ad342d9dae8a9f83bb448850bf2d9a4987bf547f75ae1aebe2228e"
+      }
+    },
+    "newyear_reversed": {
+      "request_sha256": "c7b44e3f7a1546ab343e7266d9bde2a8af871df03f32b6dcc10dc2b0fbc67ad0",
+      "reply_sha256": "140f27e5378c8f6647d237c177fc87e0460477a4a3df29370bbc80d62dab12bb",
+      "exports_sha256": {
+        "day.csv": "3fb330196d00d181fcf1397eed83627ec6c4bc74165224375b14d9188381f910",
+        "event.csv": "dd911743ea377f5a55edd1bbbfa54df4b74bbb2569d64cd91ff87c4819dfedcc",
+        "gpu_limits.csv": "79efd12d9b10d0d278890da4a632905a5329798f5d6c6a9b2d3982fdde3d5b60",
+        "hosts.csv": "6f92a72b3a2607e345be18e5f64b8e288a290e44c11dcdd3c15db5ceb695b046",
+        "hour.csv": "8e4a2d1a4a685b5b9c968a2293f369b4ea632083a316ea5b8e0d5aad229ff8ad",
+        "hour_tail.csv": "204034eca04313f70d4a6501d862b50a88b1d30ffd05bf4c15fee862b9b2851e",
+        "month.csv": "8d1658c70495574602ff03a9ed1d78443442ab129bef7692ee11201ad71ad113",
+        "q15.csv": "c79629d3f2b315612011cea58b7cb960ee7a713067bb16d176ab91cd75160571",
+        "q15_tail.csv": "8138b549ef0d07993d7b17cc2d2c77ffbca989efaa892cac1671f442068f798f",
+        "rolling.csv": "8e4a2d1a4a685b5b9c968a2293f369b4ea632083a316ea5b8e0d5aad229ff8ad",
+        "year.csv": "1558d5d3865aff515370e62cfcfa8c3ea8b3a1fda2ba789aee5d72be6a4b3832"
+      }
+    },
+    "shift_0": {
+      "request_sha256": "fd5e39422f0ddf1e4d945da8c26e3e3fc42bd4366f7d62a045b94637414cccaa",
+      "reply_sha256": "23fa1323aa9ab1c3cfb04ee4496b62a8f3470ab183b4d51a272950f005b2587c",
+      "exports_sha256": {
+        "day.csv": "f3617b007951ab4f36e44936afe8c9439618d09133f07c2adb9934a04c0c0ffb",
+        "event.csv": "5772732a908d77161e9302202fbcfffafc16380057548f32efb9c0941507937b",
+        "gpu_limits.csv": "626d4946d16271a710ab7c94397fcc8652dd27c6ce976622305d209067f1df9e",
+        "hosts.csv": "de184471140b8aa8ec7837f9e6691f7694e0aa61715efa6eec9b47dbc75b8473",
+        "hour.csv": "1361eafa288f9c6bf9742b07cc1b61ed8c68097c7809fbf96d92e43efe3530a8",
+        "hour_tail.csv": "8e4a2d1a4a685b5b9c968a2293f369b4ea632083a316ea5b8e0d5aad229ff8ad",
+        "month.csv": "82a9642ca92b020440d873217e2406068ce51fa8ebbd54ba56eacac5b67261e3",
+        "q15.csv": "5816cedce61a65cb46abcc0f91e02fba80c3f86bc3055c5710894aa5a840f6eb",
+        "q15_tail.csv": "8e4a2d1a4a685b5b9c968a2293f369b4ea632083a316ea5b8e0d5aad229ff8ad",
+        "rolling.csv": "4c14f0ee551b0554ddc7736712d2fdb0db1bcbded3ac039bd51ca52cdfa7f65a",
+        "year.csv": "ed23dfea3287d378d47378b77cfd5e481e11f33cd1847388331fdb86cb3d2a4b"
+      }
+    },
+    "shift_1800": {
+      "request_sha256": "464a1c635f734017ccdaf91d25b561a6d973da16fcce59b4ab1ac7aa23997e61",
+      "reply_sha256": "ff22579b5f326d673e66724a12c2bafd15118c1d98200caeb8f290a9b883b6c5",
+      "exports_sha256": {
+        "day.csv": "09087299e4de2be65026784edefa66844ef109fc9053fd71b4461926b538e147",
+        "event.csv": "6f334a17b9f7fb6b6bafd0e901cad6d44e7dd354c35add4b6f70e4bdc955893c",
+        "gpu_limits.csv": "8173629b5c677078eb2fe9e1a9d311128971d72cbba7dab705f4f44372d40f6a",
+        "hosts.csv": "4427aeeb290681de1e03939c0187ec14fd5fee98743fc3a9d408b21f63b47dfd",
+        "hour.csv": "ca247fd13db825ee8def548465a70f0b23fe4cb7cb641aecffe18c8beb0003c8",
+        "hour_tail.csv": "8e4a2d1a4a685b5b9c968a2293f369b4ea632083a316ea5b8e0d5aad229ff8ad",
+        "month.csv": "5cae0b1aeb1ddade25a6ae871bb60383cf1b9908d6260232e11532c352f63ef1",
+        "q15.csv": "995f61fbac5ce1c96afc1aedcfdb2d08b6fc12dd2af79de4a3b6a76248574edb",
+        "q15_tail.csv": "8e4a2d1a4a685b5b9c968a2293f369b4ea632083a316ea5b8e0d5aad229ff8ad",
+        "rolling.csv": "f279b0932a6f2fcaff239ef8e6987a5c0a6bde35b742b8507a538cb5bb91f616",
+        "year.csv": "c930f6fe628df4a0815e84edfed278f27214fd076b946c1ea97badb6c75460ca"
+      }
+    },
+    "shift_3900": {
+      "request_sha256": "6112ead317d85e7bb27bb076a8cc8a4a3162bf24ccc5494a49e065da20bafce8",
+      "reply_sha256": "b9eab23b042117ed63549661000ddc6225ef26a08913ac26fc0104ddf6870127",
+      "exports_sha256": {
+        "day.csv": "e06c7ff9645a7cb9e088456fe2b741e211ebadc7bd411affe3892687540cd07b",
+        "event.csv": "c03c611c2e33a749fccc56cda5d4f73f6379ba075a34db967f899db065a3c96e",
+        "gpu_limits.csv": "66db58838e791f84503bd717460113bcc88cce7163c61e3d38e3d1d33cbb1926",
+        "hosts.csv": "c8a0c70afb72ff2675eca2f291967eac2cd43ab67c959a0e296615d8641c909b",
+        "hour.csv": "bdc67b76e3398bb9dc52c8a01ee094109168cb5a04cf8cadc2d5493a89eda9c5",
+        "hour_tail.csv": "8e4a2d1a4a685b5b9c968a2293f369b4ea632083a316ea5b8e0d5aad229ff8ad",
+        "month.csv": "b037b4935c5d98a6ca160b506a64213b8acc6555d4dc5785d3086b8a2d417d75",
+        "q15.csv": "e6c963e614f13786fd76ddda94d54c60b8a861ce67822a94ee5db60fded80dcc",
+        "q15_tail.csv": "8e4a2d1a4a685b5b9c968a2293f369b4ea632083a316ea5b8e0d5aad229ff8ad",
+        "rolling.csv": "fcc6ccb49580ab1e747ba86756584bdebd5b4385af9c438ddad1e0e675fac634",
+        "year.csv": "458d98f58d9a7f7a6f9d4761985e721172d31f051a49e1aff5760556fd0697a4"
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+﻿task,scope,status,criterion,observed,evidence_path,limitation,next_action
+R01,冻结范围与功率口径,通过,原版与上游全数核验，九档逐层核算,272+97 件一致，375 个监视路径无变化，9 档有 5 档正常完成联合回放,audit/start.json|audit/finish.json|audit/workspace.json|results/configuration.csv|results/power_units.csv,原工作树已有七处上游差异。仅同构四卡整机独占,保留既有证据等级，审查适用档位
+R02,预算下界与已知超限,通过,先复现失败，再按同窗下界修复，保留未知总量,原版 7/17，修订版 17/17。独立反算 74 窗,tests/official/old_alert_result.json|tests/official/alert_diff.csv|tests/official/alert_recheck.csv|reports/interface.md,下界未超不能证明缺项计划可行,审议分尺度三态告警及下游空值约定
+R03,单卡功率检查与限功情景,通过,逐卡筛查，来源优先级和分段处理，重算供电和预算,1196 条中 425 条短时最大值较高。25/25 和补测 35/35。交叉例由超限转未知,results/card_summary.csv|results/cap_blocks.csv|results/cap_scenarios.csv|tests/official/gpu_results.csv|tests/boundary.csv,逐卡实际生效限值及等工作量调功效果未知,保留原预测，显式情景单列
+R04,尾段及同时间尺度复算,通过,同窗微秒积分、计尾、逐次删除及同一批时段,完成 19 次 103 格，取消 3 次 15 格另列。SD 逐作业净差绝对和计尾后由平台最小变常值最小,reports/history.md|results/hist_jobs.csv|results/hist_delete.csv|results/hist_hours.csv|audit/paired_cross.csv,记录终点事后可知，小时样本偏双机,保留完整刻钟主分析，计尾列敏感性
+R05,峰时偏差与时钟敏感性,通过,观测峰窗、启动年龄、历史可读性、任意连续九百秒独立复核,分块低估 8/11，启动低估 8/8。Rp 220 W 时自然刻钟 11.327 kW，连续窗 11.521 kW。连同 R04 合计 30 项均匹配,results/hist_peaks.csv|results/hist_availability.csv|results/shift_peaks.csv|audit/landmarks.csv|audit/key_check.csv,延迟与供电差额是人工假设。连续窗仅限算例,由规划方明确窗口，暂不统一裕度
+R06,回归图件与交付,通过,回归、年度、独立重建、九图重绘与清单核验,39、62、23 题全过。21 份日程，18 项年度对账。原版 121 项相符，修订 93 件和 22 份回执一致,reports/redraw.md|tests/official/cal_independent.json|tests/official/cal_status.csv|audit/rebuild.csv|audit/receipt_repeat.csv|reports/reproduce.md,本轮 Windows 实跑。未验证跨系统图像、现场精度或生产接入,提交科研审查，未冻结或启动后续阶段
