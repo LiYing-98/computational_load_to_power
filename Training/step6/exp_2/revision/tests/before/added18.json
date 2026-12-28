@@ -1,0 +1,2823 @@
+{
+  "status": "FAIL",
+  "checks": 18,
+  "passed": 4,
+  "failed_ids": [
+    "R01",
+    "R02",
+    "R04",
+    "R05",
+    "R06",
+    "R07",
+    "R08",
+    "R09",
+    "R10",
+    "R11",
+    "R12",
+    "R14",
+    "R15",
+    "R16"
+  ],
+  "entry_sha256": "af59c493cce76e8b484e312dc878e6ab528108651dcc27c01da9eff39aff386f",
+  "cases_sha256": "ba9be41846f04dcf463f07587de92b1bb388239a8838b3ad56507e9395bbc736",
+  "results": [
+    {
+      "id": "R01",
+      "purpose": "单个 LoRA 四卡无匹配",
+      "request": {
+        "op": "plan",
+        "gpu_type": "H100",
+        "workload": "Llama-2 70B LoRA",
+        "jobs": 1,
+        "working_cards": 4
+      },
+      "expect": {
+        "rule": "candidate",
+        "profiles": []
+      },
+      "exit_code": 0,
+      "stdout_sha256": "138b9440609b2f150082f09b4bf198a7548015df7b0c17ca6522bdc769c3f9ef",
+      "response": {
+        "status": "partial",
+        "reason": "工作卡数不能唯一确定部署、任务或每卡功率",
+        "missing": [
+          "configuration",
+          "job count",
+          "实装与逐机占用",
+          "外给日程或吞吐与完工证据"
+        ],
+        "grade": "UNSET",
+        "candidate_profiles": [
+          {
+            "configuration": "SD-01",
+            "hosts_per_job": 1,
+            "requires": "指定平台、同一作业逐台四卡在运独占",
+            "card_level_if_matched_W": 617.4074109131349,
+            "power_is_plan": false,
+            "whole_jobs_if_fully_packed": 1
+          }
+        ],
+        "card_W": null,
+        "hosts": null,
+        "working_cards": 4,
+        "workload_amount": null,
+        "workload_unit": null,
+        "layout_examples": [
+          "单台四卡，若满足SD-01全条件可查表",
+          "四台各一卡，缺闲卡、共享和部分卡模型"
+        ],
+        "kind": "profile",
+        "measured_W": null,
+        "validated_W": null,
+        "validated_kWh": null,
+        "approved_parameter": null,
+        "normal_completion": null,
+        "synthetic": false,
+        "approved": false,
+        "verified": false
+      },
+      "status": "FAIL",
+      "errors": [
+        "wrong candidate set or duplicates"
+      ]
+    },
+    {
+      "id": "R02",
+      "purpose": "单个 LoRA 八卡只留双机",
+      "request": {
+        "op": "plan",
+        "gpu_type": "H100",
+        "workload": "Llama-2 70B LoRA",
+        "jobs": 1,
+        "working_cards": 8
+      },
+      "expect": {
+        "rule": "candidate",
+        "profiles": [
+          "LoRA-02"
+        ]
+      },
+      "exit_code": 0,
+      "stdout_sha256": "979f8895aef3bd4eb1f55e5218f44fc8276e330439118297f985dc68e7e8e85a",
+      "response": {
+        "status": "partial",
+        "reason": "工作卡数不能唯一确定部署、任务或每卡功率",
+        "missing": [
+          "configuration",
+          "job count",
+          "实装与逐机占用",
+          "外给日程或吞吐与完工证据"
+        ],
+        "grade": "UNSET",
+        "candidate_profiles": [
+          {
+            "configuration": "LoRA-02",
+            "hosts_per_job": 2,
+            "requires": "指定平台、同一作业逐台四卡在运独占",
+            "card_level_if_matched_W": 591.7095863223196,
+            "power_is_plan": false,
+            "whole_jobs_if_fully_packed": 1
+          },
+          {
+            "configuration": "SD-01",
+            "hosts_per_job": 1,
+            "requires": "指定平台、同一作业逐台四卡在运独占",
+            "card_level_if_matched_W": 617.4074109131349,
+            "power_is_plan": false,
+            "whole_jobs_if_fully_packed": 2
+          },
+          {
+            "configuration": "SD-02",
+            "hosts_per_job": 2,
+            "requires": "指定平台、同一作业逐台四卡在运独占",
+            "card_level_if_matched_W": 604.0189936296537,
+            "power_is_plan": false,
+            "whole_jobs_if_fully_packed": 1
+          }
+        ],
+        "card_W": null,
+        "hosts": null,
+        "working_cards": 8,
+        "workload_amount": null,
+        "workload_unit": null,
+        "layout_examples": [],
+        "kind": "profile",
+        "measured_W": null,
+        "validated_W": null,
+        "validated_kWh": null,
+        "approved_parameter": null,
+        "normal_completion": null,
+        "synthetic": false,
+        "approved": false,
+        "verified": false
+      },
+      "status": "FAIL",
+      "errors": [
+        "wrong candidate set or duplicates"
+      ]
+    },
+    {
+      "id": "R03",
+      "purpose": "只有型号与八卡，不锁定唯一部署",
+      "request": {
+        "op": "plan",
+        "gpu_type": "H100",
+        "working_cards": 8
+      },
+      "expect": {
+        "rule": "candidate",
+        "profiles": [
+          "SD-01",
+          "SD-02",
+          "LoRA-02"
+        ]
+      },
+      "exit_code": 0,
+      "stdout_sha256": "979f8895aef3bd4eb1f55e5218f44fc8276e330439118297f985dc68e7e8e85a",
+      "response": {
+        "status": "partial",
+        "reason": "工作卡数不能唯一确定部署、任务或每卡功率",
+        "missing": [
+          "configuration",
+          "job count",
+          "实装与逐机占用",
+          "外给日程或吞吐与完工证据"
+        ],
+        "grade": "UNSET",
+        "candidate_profiles": [
+          {
+            "configuration": "LoRA-02",
+            "hosts_per_job": 2,
+            "requires": "指定平台、同一作业逐台四卡在运独占",
+            "card_level_if_matched_W": 591.7095863223196,
+            "power_is_plan": false,
+            "whole_jobs_if_fully_packed": 1
+          },
+          {
+            "configuration": "SD-01",
+            "hosts_per_job": 1,
+            "requires": "指定平台、同一作业逐台四卡在运独占",
+            "card_level_if_matched_W": 617.4074109131349,
+            "power_is_plan": false,
+            "whole_jobs_if_fully_packed": 2
+          },
+          {
+            "configuration": "SD-02",
+            "hosts_per_job": 2,
+            "requires": "指定平台、同一作业逐台四卡在运独占",
+            "card_level_if_matched_W": 604.0189936296537,
+            "power_is_plan": false,
+            "whole_jobs_if_fully_packed": 1
+          }
+        ],
+        "card_W": null,
+        "hosts": null,
+        "working_cards": 8,
+        "workload_amount": null,
+        "workload_unit": null,
+        "layout_examples": [],
+        "kind": "profile",
+        "measured_W": null,
+        "validated_W": null,
+        "validated_kWh": null,
+        "approved_parameter": null,
+        "normal_completion": null,
+        "synthetic": false,
+        "approved": false,
+        "verified": false
+      },
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "R04",
+      "purpose": "八卡扩散，两作业",
+      "request": {
+        "op": "plan",
+        "gpu_type": "H100",
+        "working_cards": 8,
+        "workload": "Stable Diffusion v2",
+        "jobs": 2
+      },
+      "expect": {
+        "rule": "candidate",
+        "profiles": [
+          "SD-01"
+        ]
+      },
+      "exit_code": 0,
+      "stdout_sha256": "979f8895aef3bd4eb1f55e5218f44fc8276e330439118297f985dc68e7e8e85a",
+      "response": {
+        "status": "partial",
+        "reason": "工作卡数不能唯一确定部署、任务或每卡功率",
+        "missing": [
+          "configuration",
+          "job count",
+          "实装与逐机占用",
+          "外给日程或吞吐与完工证据"
+        ],
+        "grade": "UNSET",
+        "candidate_profiles": [
+          {
+            "configuration": "LoRA-02",
+            "hosts_per_job": 2,
+            "requires": "指定平台、同一作业逐台四卡在运独占",
+            "card_level_if_matched_W": 591.7095863223196,
+            "power_is_plan": false,
+            "whole_jobs_if_fully_packed": 1
+          },
+          {
+            "configuration": "SD-01",
+            "hosts_per_job": 1,
+            "requires": "指定平台、同一作业逐台四卡在运独占",
+            "card_level_if_matched_W": 617.4074109131349,
+            "power_is_plan": false,
+            "whole_jobs_if_fully_packed": 2
+          },
+          {
+            "configuration": "SD-02",
+            "hosts_per_job": 2,
+            "requires": "指定平台、同一作业逐台四卡在运独占",
+            "card_level_if_matched_W": 604.0189936296537,
+            "power_is_plan": false,
+            "whole_jobs_if_fully_packed": 1
+          }
+        ],
+        "card_W": null,
+        "hosts": null,
+        "working_cards": 8,
+        "workload_amount": null,
+        "workload_unit": null,
+        "layout_examples": [],
+        "kind": "profile",
+        "measured_W": null,
+        "validated_W": null,
+        "validated_kWh": null,
+        "approved_parameter": null,
+        "normal_completion": null,
+        "synthetic": false,
+        "approved": false,
+        "verified": false
+      },
+      "status": "FAIL",
+      "errors": [
+        "wrong candidate set or duplicates"
+      ]
+    },
+    {
+      "id": "R05",
+      "purpose": "八卡扩散，一作业",
+      "request": {
+        "op": "plan",
+        "gpu_type": "H100",
+        "working_cards": 8,
+        "workload": "Stable Diffusion v2",
+        "jobs": 1
+      },
+      "expect": {
+        "rule": "candidate",
+        "profiles": [
+          "SD-02"
+        ]
+      },
+      "exit_code": 0,
+      "stdout_sha256": "979f8895aef3bd4eb1f55e5218f44fc8276e330439118297f985dc68e7e8e85a",
+      "response": {
+        "status": "partial",
+        "reason": "工作卡数不能唯一确定部署、任务或每卡功率",
+        "missing": [
+          "configuration",
+          "job count",
+          "实装与逐机占用",
+          "外给日程或吞吐与完工证据"
+        ],
+        "grade": "UNSET",
+        "candidate_profiles": [
+          {
+            "configuration": "LoRA-02",
+            "hosts_per_job": 2,
+            "requires": "指定平台、同一作业逐台四卡在运独占",
+            "card_level_if_matched_W": 591.7095863223196,
+            "power_is_plan": false,
+            "whole_jobs_if_fully_packed": 1
+          },
+          {
+            "configuration": "SD-01",
+            "hosts_per_job": 1,
+            "requires": "指定平台、同一作业逐台四卡在运独占",
+            "card_level_if_matched_W": 617.4074109131349,
+            "power_is_plan": false,
+            "whole_jobs_if_fully_packed": 2
+          },
+          {
+            "configuration": "SD-02",
+            "hosts_per_job": 2,
+            "requires": "指定平台、同一作业逐台四卡在运独占",
+            "card_level_if_matched_W": 604.0189936296537,
+            "power_is_plan": false,
+            "whole_jobs_if_fully_packed": 1
+          }
+        ],
+        "card_W": null,
+        "hosts": null,
+        "working_cards": 8,
+        "workload_amount": null,
+        "workload_unit": null,
+        "layout_examples": [],
+        "kind": "profile",
+        "measured_W": null,
+        "validated_W": null,
+        "validated_kWh": null,
+        "approved_parameter": null,
+        "normal_completion": null,
+        "synthetic": false,
+        "approved": false,
+        "verified": false
+      },
+      "status": "FAIL",
+      "errors": [
+        "wrong candidate set or duplicates"
+      ]
+    },
+    {
+      "id": "R06",
+      "purpose": "逐机部分卡不匹配",
+      "request": {
+        "op": "plan",
+        "gpu_type": "H100",
+        "working_cards": 8,
+        "active_per_host": 2,
+        "installed_per_host": 4
+      },
+      "expect": {
+        "rule": "candidate",
+        "profiles": []
+      },
+      "exit_code": 0,
+      "stdout_sha256": "979f8895aef3bd4eb1f55e5218f44fc8276e330439118297f985dc68e7e8e85a",
+      "response": {
+        "status": "partial",
+        "reason": "工作卡数不能唯一确定部署、任务或每卡功率",
+        "missing": [
+          "configuration",
+          "job count",
+          "实装与逐机占用",
+          "外给日程或吞吐与完工证据"
+        ],
+        "grade": "UNSET",
+        "candidate_profiles": [
+          {
+            "configuration": "LoRA-02",
+            "hosts_per_job": 2,
+            "requires": "指定平台、同一作业逐台四卡在运独占",
+            "card_level_if_matched_W": 591.7095863223196,
+            "power_is_plan": false,
+            "whole_jobs_if_fully_packed": 1
+          },
+          {
+            "configuration": "SD-01",
+            "hosts_per_job": 1,
+            "requires": "指定平台、同一作业逐台四卡在运独占",
+            "card_level_if_matched_W": 617.4074109131349,
+            "power_is_plan": false,
+            "whole_jobs_if_fully_packed": 2
+          },
+          {
+            "configuration": "SD-02",
+            "hosts_per_job": 2,
+            "requires": "指定平台、同一作业逐台四卡在运独占",
+            "card_level_if_matched_W": 604.0189936296537,
+            "power_is_plan": false,
+            "whole_jobs_if_fully_packed": 1
+          }
+        ],
+        "card_W": null,
+        "hosts": null,
+        "working_cards": 8,
+        "workload_amount": null,
+        "workload_unit": null,
+        "layout_examples": [],
+        "kind": "profile",
+        "measured_W": null,
+        "validated_W": null,
+        "validated_kWh": null,
+        "approved_parameter": null,
+        "normal_completion": null,
+        "synthetic": false,
+        "approved": false,
+        "verified": false
+      },
+      "status": "FAIL",
+      "errors": [
+        "wrong candidate set or duplicates"
+      ]
+    },
+    {
+      "id": "R07",
+      "purpose": "共享部署不匹配",
+      "request": {
+        "op": "plan",
+        "gpu_type": "H100",
+        "working_cards": 8,
+        "exclusive": false
+      },
+      "expect": {
+        "rule": "candidate",
+        "profiles": []
+      },
+      "exit_code": 0,
+      "stdout_sha256": "979f8895aef3bd4eb1f55e5218f44fc8276e330439118297f985dc68e7e8e85a",
+      "response": {
+        "status": "partial",
+        "reason": "工作卡数不能唯一确定部署、任务或每卡功率",
+        "missing": [
+          "configuration",
+          "job count",
+          "实装与逐机占用",
+          "外给日程或吞吐与完工证据"
+        ],
+        "grade": "UNSET",
+        "candidate_profiles": [
+          {
+            "configuration": "LoRA-02",
+            "hosts_per_job": 2,
+            "requires": "指定平台、同一作业逐台四卡在运独占",
+            "card_level_if_matched_W": 591.7095863223196,
+            "power_is_plan": false,
+            "whole_jobs_if_fully_packed": 1
+          },
+          {
+            "configuration": "SD-01",
+            "hosts_per_job": 1,
+            "requires": "指定平台、同一作业逐台四卡在运独占",
+            "card_level_if_matched_W": 617.4074109131349,
+            "power_is_plan": false,
+            "whole_jobs_if_fully_packed": 2
+          },
+          {
+            "configuration": "SD-02",
+            "hosts_per_job": 2,
+            "requires": "指定平台、同一作业逐台四卡在运独占",
+            "card_level_if_matched_W": 604.0189936296537,
+            "power_is_plan": false,
+            "whole_jobs_if_fully_packed": 1
+          }
+        ],
+        "card_W": null,
+        "hosts": null,
+        "working_cards": 8,
+        "workload_amount": null,
+        "workload_unit": null,
+        "layout_examples": [],
+        "kind": "profile",
+        "measured_W": null,
+        "validated_W": null,
+        "validated_kWh": null,
+        "approved_parameter": null,
+        "normal_completion": null,
+        "synthetic": false,
+        "approved": false,
+        "verified": false
+      },
+      "status": "FAIL",
+      "errors": [
+        "wrong candidate set or duplicates"
+      ]
+    },
+    {
+      "id": "R08",
+      "purpose": "非在运不匹配",
+      "request": {
+        "op": "plan",
+        "gpu_type": "H100",
+        "working_cards": 8,
+        "state": "resident"
+      },
+      "expect": {
+        "rule": "candidate",
+        "profiles": []
+      },
+      "exit_code": 0,
+      "stdout_sha256": "979f8895aef3bd4eb1f55e5218f44fc8276e330439118297f985dc68e7e8e85a",
+      "response": {
+        "status": "partial",
+        "reason": "工作卡数不能唯一确定部署、任务或每卡功率",
+        "missing": [
+          "configuration",
+          "job count",
+          "实装与逐机占用",
+          "外给日程或吞吐与完工证据"
+        ],
+        "grade": "UNSET",
+        "candidate_profiles": [
+          {
+            "configuration": "LoRA-02",
+            "hosts_per_job": 2,
+            "requires": "指定平台、同一作业逐台四卡在运独占",
+            "card_level_if_matched_W": 591.7095863223196,
+            "power_is_plan": false,
+            "whole_jobs_if_fully_packed": 1
+          },
+          {
+            "configuration": "SD-01",
+            "hosts_per_job": 1,
+            "requires": "指定平台、同一作业逐台四卡在运独占",
+            "card_level_if_matched_W": 617.4074109131349,
+            "power_is_plan": false,
+            "whole_jobs_if_fully_packed": 2
+          },
+          {
+            "configuration": "SD-02",
+            "hosts_per_job": 2,
+            "requires": "指定平台、同一作业逐台四卡在运独占",
+            "card_level_if_matched_W": 604.0189936296537,
+            "power_is_plan": false,
+            "whole_jobs_if_fully_packed": 1
+          }
+        ],
+        "card_W": null,
+        "hosts": null,
+        "working_cards": 8,
+        "workload_amount": null,
+        "workload_unit": null,
+        "layout_examples": [],
+        "kind": "profile",
+        "measured_W": null,
+        "validated_W": null,
+        "validated_kWh": null,
+        "approved_parameter": null,
+        "normal_completion": null,
+        "synthetic": false,
+        "approved": false,
+        "verified": false
+      },
+      "status": "FAIL",
+      "errors": [
+        "wrong candidate set or duplicates"
+      ]
+    },
+    {
+      "id": "R09",
+      "purpose": "LoRA-02 缺作业数，保留单机信息和取消警示",
+      "request": {
+        "op": "plan",
+        "configuration": "LoRA-02",
+        "working_cards": 8
+      },
+      "expect": {
+        "rule": "missing",
+        "hosts_per_job": 2,
+        "known_W": 2627.1353738450402,
+        "cancelled_only": true
+      },
+      "exit_code": 0,
+      "stdout_sha256": "d8218cf482044ecc346ab08210650c96993f1ad9565c8b6d769ec318230e77a6",
+      "response": {
+        "status": "partial",
+        "reason": "需明确作业数与逐机分配，未据卡数推机数",
+        "missing": [
+          "jobs",
+          "mapping"
+        ],
+        "grade": "UNSET",
+        "kind": "profile",
+        "measured_W": null,
+        "validated_W": null,
+        "validated_kWh": null,
+        "approved_parameter": null,
+        "normal_completion": null,
+        "synthetic": false,
+        "approved": false,
+        "verified": false
+      },
+      "status": "FAIL",
+      "errors": [
+        "wrong or missing per-host K",
+        "wrong or missing hosts_per_job",
+        "wrong cancellation warning"
+      ]
+    },
+    {
+      "id": "R10",
+      "purpose": "LoRA-08 缺作业数，保留单机信息和取消警示",
+      "request": {
+        "op": "plan",
+        "configuration": "LoRA-08",
+        "working_cards": 32
+      },
+      "expect": {
+        "rule": "missing",
+        "hosts_per_job": 8,
+        "known_W": 2468.744195989381,
+        "cancelled_only": true
+      },
+      "exit_code": 0,
+      "stdout_sha256": "d8218cf482044ecc346ab08210650c96993f1ad9565c8b6d769ec318230e77a6",
+      "response": {
+        "status": "partial",
+        "reason": "需明确作业数与逐机分配，未据卡数推机数",
+        "missing": [
+          "jobs",
+          "mapping"
+        ],
+        "grade": "UNSET",
+        "kind": "profile",
+        "measured_W": null,
+        "validated_W": null,
+        "validated_kWh": null,
+        "approved_parameter": null,
+        "normal_completion": null,
+        "synthetic": false,
+        "approved": false,
+        "verified": false
+      },
+      "status": "FAIL",
+      "errors": [
+        "wrong or missing per-host K",
+        "wrong or missing hosts_per_job",
+        "wrong cancellation warning"
+      ]
+    },
+    {
+      "id": "R11",
+      "purpose": "SD-01 缺作业数，对照无取消警示",
+      "request": {
+        "op": "plan",
+        "configuration": "SD-01",
+        "working_cards": 8,
+        "duration_s": 900
+      },
+      "expect": {
+        "rule": "missing",
+        "hosts_per_job": 1,
+        "known_W": 2711.1915450016313,
+        "cancelled_only": false
+      },
+      "exit_code": 0,
+      "stdout_sha256": "d8218cf482044ecc346ab08210650c96993f1ad9565c8b6d769ec318230e77a6",
+      "response": {
+        "status": "partial",
+        "reason": "需明确作业数与逐机分配，未据卡数推机数",
+        "missing": [
+          "jobs",
+          "mapping"
+        ],
+        "grade": "UNSET",
+        "kind": "profile",
+        "measured_W": null,
+        "validated_W": null,
+        "validated_kWh": null,
+        "approved_parameter": null,
+        "normal_completion": null,
+        "synthetic": false,
+        "approved": false,
+        "verified": false
+      },
+      "status": "FAIL",
+      "errors": [
+        "wrong or missing per-host K",
+        "wrong or missing hosts_per_job"
+      ]
+    },
+    {
+      "id": "R12",
+      "purpose": "M3 输入 B=100 W 的代理差额诊断",
+      "request": {
+        "op": "plan",
+        "configuration": "SD-01",
+        "jobs": 11,
+        "budget_W": 30000,
+        "scenario": {
+          "model": "M3",
+          "basis": "QA",
+          "B_W": 100
+        }
+      },
+      "expect": {
+        "rule": "M3",
+        "Rp_cond_W": -141.561901349092,
+        "warn": true
+      },
+      "exit_code": 0,
+      "stdout_sha256": "79267101e130c283c71154a21db0c81dea9311ad1e4c7cd750490efd47995ebf",
+      "response": {
+        "status": "scenario",
+        "configuration": "SD-01",
+        "workload": "Stable Diffusion v2",
+        "platform": "Kestrel_EPYC9554x2_H100x4",
+        "hardware": null,
+        "scale": "冻结F/B1与C1在运均值，时长只取外给占用",
+        "hardware_candidates": [
+          "K384",
+          "K768",
+          "K1536"
+        ],
+        "grade": "C",
+        "known_grade": "既有模型的限定分项",
+        "hosts_per_job": 1,
+        "hosts": 11,
+        "jobs": 11,
+        "history_warnings": [
+          "observed_fragments_only",
+          "冻结均值不保证任何刻钟"
+        ],
+        "jobs_finished_history": 5,
+        "jobs_cancelled_history": 0,
+        "active_cards_per_host": 4,
+        "installed_cards_per_host": 4,
+        "card_share_W": 617.4074109131349,
+        "G_W": 2469.6296436525395,
+        "Cp_W": 241.561901349092,
+        "cpu_domain": "RAPL_top0+2_proxy",
+        "known_W": 2711.1915450016313,
+        "known_batch_kW": 29.823106995017948,
+        "known_kWh": null,
+        "external_duration_s": null,
+        "parameter_ids": [
+          "S01_SD_4_full",
+          "candidate.C1.SD.all"
+        ],
+        "known_source": "G4|C5|E1|E1R",
+        "assumption": {
+          "model": "M3",
+          "basis": "QA",
+          "B_W": 100
+        },
+        "scenario": {
+          "model": "M3",
+          "basis": "QA",
+          "grade": "C",
+          "approved": false,
+          "scenario_only": true,
+          "scope": "给定假设，未验证",
+          "psu_loss_included": true,
+          "cpu_added": false,
+          "source": "user_B",
+          "missing": "B的实测来源和独立验证",
+          "node_W": 2569.6296436525395,
+          "B_cond_W": 100,
+          "Rp_cond_W": -141.561901349092,
+          "status": "scenario"
+        },
+        "scenario_batch_kW": 28.265926080177934,
+        "scenario_kWh": null,
+        "missing": [
+          "同步交流输入、部署独占、实际资产、同域留出",
+          "调用者未给占用时长"
+        ],
+        "planning_assumption": "档位即声明完整占用，四卡同一作业在运独占。电量只覆盖所给占用",
+        "frozen_limits": {
+          "scale": "冻结均值，等额分配",
+          "grade": "C",
+          "equal_limit_net_W": 2727.2727272727275,
+          "B_theory_W": 257.6430836201878,
+          "B_fill_W": 257.64,
+          "Rp_theory_W": 16.081182271095773,
+          "Rp_fill_W": 16.08,
+          "meaning": "本尺度的预算约束，非消耗、默认值或安全裕度"
+        },
+        "capacity": {
+          "node_W": 2569.6296436525395,
+          "total_W": 28265.926080177935,
+          "energy_kWh": null,
+          "within": true,
+          "max_jobs": 11,
+          "max_hosts": 11,
+          "margin_W": 1734.0739198220656,
+          "budgeted_W": 28265.926080177935,
+          "budget_W": 30000,
+          "reserve_W": 0,
+          "grade": "C",
+          "scale": "冻结均值同质同步，不保证短窗",
+          "same_host_quota_ok": true
+        },
+        "kind": "profile",
+        "measured_W": null,
+        "validated_W": null,
+        "validated_kWh": null,
+        "approved_parameter": null,
+        "normal_completion": null,
+        "synthetic": false,
+        "approved": false,
+        "verified": false
+      },
+      "status": "FAIL",
+      "errors": [
+        "wrong B_BELOW_CPU_PROXY warning"
+      ]
+    },
+    {
+      "id": "R13",
+      "purpose": "M3 输入 B=500 W 的代理差额诊断",
+      "request": {
+        "op": "plan",
+        "configuration": "SD-01",
+        "jobs": 11,
+        "budget_W": 30000,
+        "scenario": {
+          "model": "M3",
+          "basis": "QA",
+          "B_W": 500
+        }
+      },
+      "expect": {
+        "rule": "M3",
+        "Rp_cond_W": 258.438098650908,
+        "warn": false
+      },
+      "exit_code": 0,
+      "stdout_sha256": "7433593bee8c2ca46a7048a8f79ad0d186973ca336b069ef38d3514f4892a58a",
+      "response": {
+        "status": "scenario",
+        "configuration": "SD-01",
+        "workload": "Stable Diffusion v2",
+        "platform": "Kestrel_EPYC9554x2_H100x4",
+        "hardware": null,
+        "scale": "冻结F/B1与C1在运均值，时长只取外给占用",
+        "hardware_candidates": [
+          "K384",
+          "K768",
+          "K1536"
+        ],
+        "grade": "C",
+        "known_grade": "既有模型的限定分项",
+        "hosts_per_job": 1,
+        "hosts": 11,
+        "jobs": 11,
+        "history_warnings": [
+          "observed_fragments_only",
+          "冻结均值不保证任何刻钟"
+        ],
+        "jobs_finished_history": 5,
+        "jobs_cancelled_history": 0,
+        "active_cards_per_host": 4,
+        "installed_cards_per_host": 4,
+        "card_share_W": 617.4074109131349,
+        "G_W": 2469.6296436525395,
+        "Cp_W": 241.561901349092,
+        "cpu_domain": "RAPL_top0+2_proxy",
+        "known_W": 2711.1915450016313,
+        "known_batch_kW": 29.823106995017948,
+        "known_kWh": null,
+        "external_duration_s": null,
+        "parameter_ids": [
+          "S01_SD_4_full",
+          "candidate.C1.SD.all"
+        ],
+        "known_source": "G4|C5|E1|E1R",
+        "assumption": {
+          "model": "M3",
+          "basis": "QA",
+          "B_W": 500
+        },
+        "scenario": {
+          "model": "M3",
+          "basis": "QA",
+          "grade": "C",
+          "approved": false,
+          "scenario_only": true,
+          "scope": "给定假设，未验证",
+          "psu_loss_included": true,
+          "cpu_added": false,
+          "source": "user_B",
+          "missing": "B的实测来源和独立验证",
+          "node_W": 2969.6296436525395,
+          "B_cond_W": 500,
+          "Rp_cond_W": 258.438098650908,
+          "status": "scenario"
+        },
+        "scenario_batch_kW": 32.66592608017793,
+        "scenario_kWh": null,
+        "missing": [
+          "同步交流输入、部署独占、实际资产、同域留出",
+          "调用者未给占用时长"
+        ],
+        "planning_assumption": "档位即声明完整占用，四卡同一作业在运独占。电量只覆盖所给占用",
+        "frozen_limits": {
+          "scale": "冻结均值，等额分配",
+          "grade": "C",
+          "equal_limit_net_W": 2727.2727272727275,
+          "B_theory_W": 257.6430836201878,
+          "B_fill_W": 257.64,
+          "Rp_theory_W": 16.081182271095773,
+          "Rp_fill_W": 16.08,
+          "meaning": "本尺度的预算约束，非消耗、默认值或安全裕度"
+        },
+        "capacity": {
+          "node_W": 2969.6296436525395,
+          "total_W": 32665.926080177935,
+          "energy_kWh": null,
+          "within": false,
+          "max_jobs": 10,
+          "max_hosts": 10,
+          "margin_W": -2665.9260801779346,
+          "budgeted_W": 32665.926080177935,
+          "budget_W": 30000,
+          "reserve_W": 0,
+          "grade": "C",
+          "scale": "冻结均值同质同步，不保证短窗",
+          "same_host_quota_ok": false
+        },
+        "kind": "profile",
+        "measured_W": null,
+        "validated_W": null,
+        "validated_kWh": null,
+        "approved_parameter": null,
+        "normal_completion": null,
+        "synthetic": false,
+        "approved": false,
+        "verified": false
+      },
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "R14",
+      "purpose": "同机连用，内存、盘组同时变化",
+      "request": {
+        "op": "plan",
+        "kind": "schedule",
+        "platform": "Kestrel_EPYC9554x2_H100x4",
+        "midnight_date": "2026-01-01",
+        "utc_offset_min": 480,
+        "start_s": 0,
+        "end_s": 1800,
+        "inventory": [
+          "s"
+        ],
+        "jobs": [
+          {
+            "job": "A",
+            "start_s": 0,
+            "end_s": 900,
+            "configuration": "SD-01",
+            "hardware": "K384",
+            "scenario": {
+              "model": "M2",
+              "basis": "QA",
+              "cpu_domain": "RAPL_top0+2_proxy",
+              "bundle_id": "K384.S38.idle.typical",
+              "X_W": 40,
+              "bridge_W": 0,
+              "family": "HPE",
+              "count12": 1,
+              "count54": 2,
+              "other_ac_W": 0,
+              "equal_split": true,
+              "voltage_V": 230
+            }
+          },
+          {
+            "job": "B",
+            "start_s": 900,
+            "end_s": 1800,
+            "configuration": "SD-01",
+            "hardware": "K1536",
+            "scenario": {
+              "model": "M2",
+              "basis": "QA",
+              "cpu_domain": "RAPL_top0+2_proxy",
+              "bundle_id": "K1536.S15a.seq_write.typical",
+              "X_W": 40,
+              "bridge_W": 0,
+              "family": "HPE",
+              "count12": 1,
+              "count54": 2,
+              "other_ac_W": 0,
+              "equal_split": true,
+              "voltage_V": 230
+            }
+          }
+        ],
+        "deployments": [
+          {
+            "job": "A",
+            "start_s": 0,
+            "end_s": 900,
+            "host": "s",
+            "state": "active",
+            "exclusive": true,
+            "active": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "job": "B",
+            "start_s": 900,
+            "end_s": 1800,
+            "host": "s",
+            "state": "active",
+            "exclusive": true,
+            "active": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        ],
+        "budget_W": 3000
+      },
+      "expect": {
+        "rule": "conflict"
+      },
+      "exit_code": 0,
+      "stdout_sha256": "fcb4fbb2367586a74bbc490126db59872359377c45f079a64cbe46fdf66d39cd",
+      "response": {
+        "status": "scenario",
+        "grade": "C",
+        "scope": "只含声明的在运作业。未分配库存、未映射、部分卡和驻留均不补零。覆盖不代表训练正常完工",
+        "midnight_date": "2026-01-01",
+        "utc_offset_min": 480,
+        "start_s": 0,
+        "end_s": 1800,
+        "grid_s": 86400,
+        "inventory_node_s": 1800,
+        "expected_node_s": 1800,
+        "recorded_node_s": 1800,
+        "missing_node_s": 0,
+        "unsupported_node_s": 0,
+        "outside_jobs_node_s": 0,
+        "unassigned_inventory_node_s": 0,
+        "known_node_s": 1800,
+        "scenario_node_s": 1800,
+        "unknown_known_node_s": 0,
+        "unknown_scenario_node_s": 0,
+        "unknown_inventory_node_s": 0,
+        "partial_job_support_node_s": 0,
+        "duplicate_rows_ignored": 0,
+        "known_covered_kWh": 1.3555957725008156,
+        "known_avg_covered_over_horizon_kW": 2.7111915450016313,
+        "known_plan_kWh": 1.3555957725008156,
+        "scenario_covered_kWh": 1.458432650529821,
+        "scenario_plan_kWh": 1.458432650529821,
+        "scenario_inventory_kWh": 1.458432650529821,
+        "peak_complete_slices_W": 2922.0584731537806,
+        "scenario_plan_peak_W": 2922.0584731537806,
+        "within_batch": true,
+        "within_per_host": null,
+        "budget_W": 3000,
+        "reserve_W": 0,
+        "per_host_limit_W": null,
+        "all_mapped_jobs": 2,
+        "full_active_jobs": 2,
+        "complete_scenario_jobs": 2,
+        "jobs": [
+          {
+            "job": "A",
+            "configuration": "SD-01",
+            "hosts_per_job": 1,
+            "expected_node_s": 900,
+            "missing_node_s": 0,
+            "unsupported_node_s": 0,
+            "unresolved_scenario_node_s": 0,
+            "mapped_s": 900,
+            "full_active_s": 900,
+            "warning": [
+              "observed_fragments_only",
+              "冻结均值不保证任何刻钟"
+            ],
+            "condition": {
+              "model": "M2",
+              "basis": "QA",
+              "grade": "C",
+              "approved": false,
+              "scenario_only": true,
+              "scope": "给定假设，未验证",
+              "psu_loss_included": true,
+              "parameter_id": "SD-01_K384.S38.idle.typical",
+              "source": "NIC|SSD|XD|KC|BR",
+              "U0_W": 41,
+              "X_W": 40,
+              "specification_stress": false,
+              "equipment": "K384.S38.idle.typical",
+              "missing": "实装、等效桥接、X、均流和支路均未证",
+              "bridge_W": 0,
+              "U_before_bridge_W": 81,
+              "U_effective_W": 81,
+              "cpu_added": true,
+              "node_W": 2911.672128965504,
+              "dc_each12_W": 322.561901349092,
+              "dc_each54_W": 1234.8148218262697,
+              "ac12_W": 342.22397118743896,
+              "ac54_W": 2569.448157778065,
+              "loss_W": 119.48058396387212,
+              "B_cond_W": 442.0424853129641,
+              "Rp_cond_W": 200.48058396387214,
+              "family": "HPE",
+              "count12": 1,
+              "count54": 2,
+              "supply": "rails",
+              "other_ac_W": 0,
+              "routing": "G等效到54 V，Cp+U+Δ等效到12 V，额外备用交流另加一次",
+              "curve_source": "H665",
+              "status": "scenario"
+            },
+            "hardware": "K384",
+            "known_unit_W": 2711.1915450016313,
+            "all_mapped": true,
+            "full_active_coverage": true
+          },
+          {
+            "job": "B",
+            "configuration": "SD-01",
+            "hosts_per_job": 1,
+            "expected_node_s": 900,
+            "missing_node_s": 0,
+            "unsupported_node_s": 0,
+            "unresolved_scenario_node_s": 0,
+            "mapped_s": 900,
+            "full_active_s": 900,
+            "warning": [
+              "observed_fragments_only",
+              "冻结均值不保证任何刻钟"
+            ],
+            "condition": {
+              "model": "M2",
+              "basis": "QA",
+              "grade": "C",
+              "approved": false,
+              "scenario_only": true,
+              "scope": "给定假设，未验证",
+              "psu_loss_included": true,
+              "parameter_id": "SD-01_K1536.S15a.seq_write.typical",
+              "source": "NIC|SSD|XD|KC|BR",
+              "U0_W": 51,
+              "X_W": 40,
+              "specification_stress": false,
+              "equipment": "K1536.S15a.seq_write.typical",
+              "missing": "实装、等效桥接、X、均流和支路均未证",
+              "bridge_W": 0,
+              "U_before_bridge_W": 91,
+              "U_effective_W": 91,
+              "cpu_added": true,
+              "node_W": 2922.0584731537806,
+              "dc_each12_W": 332.561901349092,
+              "dc_each54_W": 1234.8148218262697,
+              "ac12_W": 352.6103153757159,
+              "ac54_W": 2569.448157778065,
+              "loss_W": 119.86692815214906,
+              "B_cond_W": 452.42882950124107,
+              "Rp_cond_W": 210.86692815214906,
+              "family": "HPE",
+              "count12": 1,
+              "count54": 2,
+              "supply": "rails",
+              "other_ac_W": 0,
+              "routing": "G等效到54 V，Cp+U+Δ等效到12 V，额外备用交流另加一次",
+              "curve_source": "H665",
+              "status": "scenario"
+            },
+            "hardware": "K1536",
+            "known_unit_W": 2711.1915450016313,
+            "all_mapped": true,
+            "full_active_coverage": true
+          }
+        ],
+        "moves": [],
+        "days": [
+          {
+            "date": "2026-01-01",
+            "expected_node_s": 1800,
+            "missing_node_s": 0,
+            "unsupported_node_s": 0,
+            "outside_jobs_node_s": 0,
+            "known_node_s": 1800,
+            "scenario_node_s": 1800,
+            "known_covered_kWh": 1.3555957725008156,
+            "scenario_covered_kWh": 1.458432650529821
+          }
+        ],
+        "slices": [
+          {
+            "date": "2026-01-01",
+            "start_s": 0,
+            "end_s": 900,
+            "expected_hosts": 1,
+            "physical": [
+              {
+                "job": "A",
+                "host": "s",
+                "state": "active",
+                "active_slots": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "exclusive": true,
+                "installed": 4,
+                "idle_slots": [],
+                "supports_unit": true,
+                "counted_as_full": true,
+                "known_W": 2711.1915450016313,
+                "known_kWh": 0.6777978862504078,
+                "scenario_W": 2911.672128965504,
+                "scenario_kWh": 0.7279180322413759
+              }
+            ],
+            "missing": [],
+            "full_active_jobs": [
+              "A"
+            ],
+            "known_subtotal_W": 2711.1915450016313,
+            "scenario_subtotal_W": 2911.672128965504,
+            "conditional_jobs": [
+              {
+                "job": "A",
+                "hosts": 1,
+                "unit_W": 2911.672128965504
+              }
+            ],
+            "planned_scope_W": 2911.672128965504,
+            "margin_W": 88.32787103449638,
+            "within_batch": true,
+            "within_per_host": null
+          },
+          {
+            "date": "2026-01-01",
+            "start_s": 900,
+            "end_s": 1800,
+            "expected_hosts": 1,
+            "physical": [
+              {
+                "job": "B",
+                "host": "s",
+                "state": "active",
+                "active_slots": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "exclusive": true,
+                "installed": 4,
+                "idle_slots": [],
+                "supports_unit": true,
+                "counted_as_full": true,
+                "known_W": 2711.1915450016313,
+                "known_kWh": 0.6777978862504078,
+                "scenario_W": 2922.0584731537806,
+                "scenario_kWh": 0.7305146182884451
+              }
+            ],
+            "missing": [],
+            "full_active_jobs": [
+              "B"
+            ],
+            "known_subtotal_W": 2711.1915450016313,
+            "scenario_subtotal_W": 2922.0584731537806,
+            "conditional_jobs": [
+              {
+                "job": "B",
+                "hosts": 1,
+                "unit_W": 2922.0584731537806
+              }
+            ],
+            "planned_scope_W": 2922.0584731537806,
+            "margin_W": 77.94152684621943,
+            "within_batch": true,
+            "within_per_host": null
+          }
+        ],
+        "kind": "schedule",
+        "measured_W": null,
+        "validated_W": null,
+        "validated_kWh": null,
+        "approved_parameter": null,
+        "normal_completion": null,
+        "synthetic": false,
+        "approved": false,
+        "verified": false
+      },
+      "status": "FAIL",
+      "errors": [
+        "expected specific rejection or HARDWARE_CONFLICT",
+        "scenario_plan_kWh must be absent or null",
+        "scenario_plan_peak_W must be absent or null",
+        "scenario_inventory_kWh must be absent or null",
+        "conflict treated as feasible"
+      ]
+    },
+    {
+      "id": "R15",
+      "purpose": "同机同盘仅改内存分支",
+      "request": {
+        "op": "plan",
+        "kind": "schedule",
+        "platform": "Kestrel_EPYC9554x2_H100x4",
+        "midnight_date": "2026-01-01",
+        "utc_offset_min": 480,
+        "start_s": 0,
+        "end_s": 1800,
+        "inventory": [
+          "s"
+        ],
+        "jobs": [
+          {
+            "job": "A",
+            "start_s": 0,
+            "end_s": 900,
+            "configuration": "SD-01",
+            "hardware": "K384",
+            "scenario": {
+              "model": "M2",
+              "basis": "QA",
+              "cpu_domain": "RAPL_top0+2_proxy",
+              "bundle_id": "K384.S38.idle.typical",
+              "X_W": 40,
+              "bridge_W": 0,
+              "family": "HPE",
+              "count12": 1,
+              "count54": 2,
+              "other_ac_W": 0,
+              "equal_split": true,
+              "voltage_V": 230
+            }
+          },
+          {
+            "job": "B",
+            "start_s": 900,
+            "end_s": 1800,
+            "configuration": "SD-01",
+            "hardware": "K768",
+            "scenario": {
+              "model": "M2",
+              "basis": "QA",
+              "cpu_domain": "RAPL_top0+2_proxy",
+              "bundle_id": "K768.S38.seq_write.typical",
+              "X_W": 40,
+              "bridge_W": 0,
+              "family": "HPE",
+              "count12": 1,
+              "count54": 2,
+              "other_ac_W": 0,
+              "equal_split": true,
+              "voltage_V": 230
+            }
+          }
+        ],
+        "deployments": [
+          {
+            "job": "A",
+            "start_s": 0,
+            "end_s": 900,
+            "host": "s",
+            "state": "active",
+            "exclusive": true,
+            "active": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "job": "B",
+            "start_s": 900,
+            "end_s": 1800,
+            "host": "s",
+            "state": "active",
+            "exclusive": true,
+            "active": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        ],
+        "budget_W": 3000
+      },
+      "expect": {
+        "rule": "conflict"
+      },
+      "exit_code": 0,
+      "stdout_sha256": "7a6e913c42637065ce4e37f36fc80f37161b182da7c410283fc261d365192881",
+      "response": {
+        "status": "scenario",
+        "grade": "C",
+        "scope": "只含声明的在运作业。未分配库存、未映射、部分卡和驻留均不补零。覆盖不代表训练正常完工",
+        "midnight_date": "2026-01-01",
+        "utc_offset_min": 480,
+        "start_s": 0,
+        "end_s": 1800,
+        "grid_s": 86400,
+        "inventory_node_s": 1800,
+        "expected_node_s": 1800,
+        "recorded_node_s": 1800,
+        "missing_node_s": 0,
+        "unsupported_node_s": 0,
+        "outside_jobs_node_s": 0,
+        "unassigned_inventory_node_s": 0,
+        "known_node_s": 1800,
+        "scenario_node_s": 1800,
+        "unknown_known_node_s": 0,
+        "unknown_scenario_node_s": 0,
+        "unknown_inventory_node_s": 0,
+        "partial_job_support_node_s": 0,
+        "duplicate_rows_ignored": 0,
+        "known_covered_kWh": 1.3555957725008156,
+        "known_avg_covered_over_horizon_kW": 2.7111915450016313,
+        "known_plan_kWh": 1.3555957725008156,
+        "scenario_covered_kWh": 1.4577838120721436,
+        "scenario_plan_kWh": 1.4577838120721436,
+        "scenario_inventory_kWh": 1.4577838120721436,
+        "peak_complete_slices_W": 2919.4631193230707,
+        "scenario_plan_peak_W": 2919.4631193230707,
+        "within_batch": true,
+        "within_per_host": null,
+        "budget_W": 3000,
+        "reserve_W": 0,
+        "per_host_limit_W": null,
+        "all_mapped_jobs": 2,
+        "full_active_jobs": 2,
+        "complete_scenario_jobs": 2,
+        "jobs": [
+          {
+            "job": "A",
+            "configuration": "SD-01",
+            "hosts_per_job": 1,
+            "expected_node_s": 900,
+            "missing_node_s": 0,
+            "unsupported_node_s": 0,
+            "unresolved_scenario_node_s": 0,
+            "mapped_s": 900,
+            "full_active_s": 900,
+            "warning": [
+              "observed_fragments_only",
+              "冻结均值不保证任何刻钟"
+            ],
+            "condition": {
+              "model": "M2",
+              "basis": "QA",
+              "grade": "C",
+              "approved": false,
+              "scenario_only": true,
+              "scope": "给定假设，未验证",
+              "psu_loss_included": true,
+              "parameter_id": "SD-01_K384.S38.idle.typical",
+              "source": "NIC|SSD|XD|KC|BR",
+              "U0_W": 41,
+              "X_W": 40,
+              "specification_stress": false,
+              "equipment": "K384.S38.idle.typical",
+              "missing": "实装、等效桥接、X、均流和支路均未证",
+              "bridge_W": 0,
+              "U_before_bridge_W": 81,
+              "U_effective_W": 81,
+              "cpu_added": true,
+              "node_W": 2911.672128965504,
+              "dc_each12_W": 322.561901349092,
+              "dc_each54_W": 1234.8148218262697,
+              "ac12_W": 342.22397118743896,
+              "ac54_W": 2569.448157778065,
+              "loss_W": 119.48058396387212,
+              "B_cond_W": 442.0424853129641,
+              "Rp_cond_W": 200.48058396387214,
+              "family": "HPE",
+              "count12": 1,
+              "count54": 2,
+              "supply": "rails",
+              "other_ac_W": 0,
+              "routing": "G等效到54 V，Cp+U+Δ等效到12 V，额外备用交流另加一次",
+              "curve_source": "H665",
+              "status": "scenario"
+            },
+            "hardware": "K384",
+            "known_unit_W": 2711.1915450016313,
+            "all_mapped": true,
+            "full_active_coverage": true
+          },
+          {
+            "job": "B",
+            "configuration": "SD-01",
+            "hosts_per_job": 1,
+            "expected_node_s": 900,
+            "missing_node_s": 0,
+            "unsupported_node_s": 0,
+            "unresolved_scenario_node_s": 0,
+            "mapped_s": 900,
+            "full_active_s": 900,
+            "warning": [
+              "observed_fragments_only",
+              "冻结均值不保证任何刻钟"
+            ],
+            "condition": {
+              "model": "M2",
+              "basis": "QA",
+              "grade": "C",
+              "approved": false,
+              "scenario_only": true,
+              "scope": "给定假设，未验证",
+              "psu_loss_included": true,
+              "parameter_id": "SD-01_K768.S38.seq_write.typical",
+              "source": "NIC|SSD|XD|KC|BR",
+              "U0_W": 48.5,
+              "X_W": 40,
+              "specification_stress": false,
+              "equipment": "K768.S38.seq_write.typical",
+              "missing": "实装、等效桥接、X、均流和支路均未证",
+              "bridge_W": 0,
+              "U_before_bridge_W": 88.5,
+              "U_effective_W": 88.5,
+              "cpu_added": true,
+              "node_W": 2919.4631193230707,
+              "dc_each12_W": 330.061901349092,
+              "dc_each54_W": 1234.8148218262697,
+              "ac12_W": 350.01496154500626,
+              "ac54_W": 2569.448157778065,
+              "loss_W": 119.77157432143943,
+              "B_cond_W": 449.8334756705314,
+              "Rp_cond_W": 208.27157432143943,
+              "family": "HPE",
+              "count12": 1,
+              "count54": 2,
+              "supply": "rails",
+              "other_ac_W": 0,
+              "routing": "G等效到54 V，Cp+U+Δ等效到12 V，额外备用交流另加一次",
+              "curve_source": "H665",
+              "status": "scenario"
+            },
+            "hardware": "K768",
+            "known_unit_W": 2711.1915450016313,
+            "all_mapped": true,
+            "full_active_coverage": true
+          }
+        ],
+        "moves": [],
+        "days": [
+          {
+            "date": "2026-01-01",
+            "expected_node_s": 1800,
+            "missing_node_s": 0,
+            "unsupported_node_s": 0,
+            "outside_jobs_node_s": 0,
+            "known_node_s": 1800,
+            "scenario_node_s": 1800,
+            "known_covered_kWh": 1.3555957725008156,
+            "scenario_covered_kWh": 1.4577838120721436
+          }
+        ],
+        "slices": [
+          {
+            "date": "2026-01-01",
+            "start_s": 0,
+            "end_s": 900,
+            "expected_hosts": 1,
+            "physical": [
+              {
+                "job": "A",
+                "host": "s",
+                "state": "active",
+                "active_slots": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "exclusive": true,
+                "installed": 4,
+                "idle_slots": [],
+                "supports_unit": true,
+                "counted_as_full": true,
+                "known_W": 2711.1915450016313,
+                "known_kWh": 0.6777978862504078,
+                "scenario_W": 2911.672128965504,
+                "scenario_kWh": 0.7279180322413759
+              }
+            ],
+            "missing": [],
+            "full_active_jobs": [
+              "A"
+            ],
+            "known_subtotal_W": 2711.1915450016313,
+            "scenario_subtotal_W": 2911.672128965504,
+            "conditional_jobs": [
+              {
+                "job": "A",
+                "hosts": 1,
+                "unit_W": 2911.672128965504
+              }
+            ],
+            "planned_scope_W": 2911.672128965504,
+            "margin_W": 88.32787103449638,
+            "within_batch": true,
+            "within_per_host": null
+          },
+          {
+            "date": "2026-01-01",
+            "start_s": 900,
+            "end_s": 1800,
+            "expected_hosts": 1,
+            "physical": [
+              {
+                "job": "B",
+                "host": "s",
+                "state": "active",
+                "active_slots": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "exclusive": true,
+                "installed": 4,
+                "idle_slots": [],
+                "supports_unit": true,
+                "counted_as_full": true,
+                "known_W": 2711.1915450016313,
+                "known_kWh": 0.6777978862504078,
+                "scenario_W": 2919.4631193230707,
+                "scenario_kWh": 0.7298657798307677
+              }
+            ],
+            "missing": [],
+            "full_active_jobs": [
+              "B"
+            ],
+            "known_subtotal_W": 2711.1915450016313,
+            "scenario_subtotal_W": 2919.4631193230707,
+            "conditional_jobs": [
+              {
+                "job": "B",
+                "hosts": 1,
+                "unit_W": 2919.4631193230707
+              }
+            ],
+            "planned_scope_W": 2919.4631193230707,
+            "margin_W": 80.53688067692907,
+            "within_batch": true,
+            "within_per_host": null
+          }
+        ],
+        "kind": "schedule",
+        "measured_W": null,
+        "validated_W": null,
+        "validated_kWh": null,
+        "approved_parameter": null,
+        "normal_completion": null,
+        "synthetic": false,
+        "approved": false,
+        "verified": false
+      },
+      "status": "FAIL",
+      "errors": [
+        "expected specific rejection or HARDWARE_CONFLICT",
+        "scenario_plan_kWh must be absent or null",
+        "scenario_plan_peak_W must be absent or null",
+        "scenario_inventory_kWh must be absent or null",
+        "conflict treated as feasible"
+      ]
+    },
+    {
+      "id": "R16",
+      "purpose": "同机同内存、同盘活动，仅改盘组",
+      "request": {
+        "op": "plan",
+        "kind": "schedule",
+        "platform": "Kestrel_EPYC9554x2_H100x4",
+        "midnight_date": "2026-01-01",
+        "utc_offset_min": 480,
+        "start_s": 0,
+        "end_s": 1800,
+        "inventory": [
+          "s"
+        ],
+        "jobs": [
+          {
+            "job": "A",
+            "start_s": 0,
+            "end_s": 900,
+            "configuration": "SD-01",
+            "hardware": "K1536",
+            "scenario": {
+              "model": "M2",
+              "basis": "QA",
+              "cpu_domain": "RAPL_top0+2_proxy",
+              "bundle_id": "K1536.S15a.seq_write.typical",
+              "X_W": 40,
+              "bridge_W": 0,
+              "family": "HPE",
+              "count12": 1,
+              "count54": 2,
+              "other_ac_W": 0,
+              "equal_split": true,
+              "voltage_V": 230
+            }
+          },
+          {
+            "job": "B",
+            "start_s": 900,
+            "end_s": 1800,
+            "configuration": "SD-01",
+            "hardware": "K1536",
+            "scenario": {
+              "model": "M2",
+              "basis": "QA",
+              "cpu_domain": "RAPL_top0+2_proxy",
+              "bundle_id": "K1536.S76.seq_write.typical",
+              "X_W": 40,
+              "bridge_W": 0,
+              "family": "HPE",
+              "count12": 1,
+              "count54": 2,
+              "other_ac_W": 0,
+              "equal_split": true,
+              "voltage_V": 230
+            }
+          }
+        ],
+        "deployments": [
+          {
+            "job": "A",
+            "start_s": 0,
+            "end_s": 900,
+            "host": "s",
+            "state": "active",
+            "exclusive": true,
+            "active": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "job": "B",
+            "start_s": 900,
+            "end_s": 1800,
+            "host": "s",
+            "state": "active",
+            "exclusive": true,
+            "active": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        ],
+        "budget_W": 3000
+      },
+      "expect": {
+        "rule": "conflict"
+      },
+      "exit_code": 0,
+      "stdout_sha256": "6c477b6d71e6f75a8a0cd573ad0f48d4dd3d19777c10eeeee231af3215e23b24",
+      "response": {
+        "status": "scenario",
+        "grade": "C",
+        "scope": "只含声明的在运作业。未分配库存、未映射、部分卡和驻留均不补零。覆盖不代表训练正常完工",
+        "midnight_date": "2026-01-01",
+        "utc_offset_min": 480,
+        "start_s": 0,
+        "end_s": 1800,
+        "grid_s": 86400,
+        "inventory_node_s": 1800,
+        "expected_node_s": 1800,
+        "recorded_node_s": 1800,
+        "missing_node_s": 0,
+        "unsupported_node_s": 0,
+        "outside_jobs_node_s": 0,
+        "unassigned_inventory_node_s": 0,
+        "known_node_s": 1800,
+        "scenario_node_s": 1800,
+        "unknown_known_node_s": 0,
+        "unknown_scenario_node_s": 0,
+        "unknown_inventory_node_s": 0,
+        "partial_job_support_node_s": 0,
+        "duplicate_rows_ignored": 0,
+        "known_covered_kWh": 1.3555957725008156,
+        "known_avg_covered_over_horizon_kW": 2.7111915450016313,
+        "known_plan_kWh": 1.3555957725008156,
+        "scenario_covered_kWh": 1.4649179613802494,
+        "scenario_plan_kWh": 1.4649179613802494,
+        "scenario_inventory_kWh": 1.4649179613802494,
+        "peak_complete_slices_W": 2937.613372367217,
+        "scenario_plan_peak_W": 2937.613372367217,
+        "within_batch": true,
+        "within_per_host": null,
+        "budget_W": 3000,
+        "reserve_W": 0,
+        "per_host_limit_W": null,
+        "all_mapped_jobs": 2,
+        "full_active_jobs": 2,
+        "complete_scenario_jobs": 2,
+        "jobs": [
+          {
+            "job": "A",
+            "configuration": "SD-01",
+            "hosts_per_job": 1,
+            "expected_node_s": 900,
+            "missing_node_s": 0,
+            "unsupported_node_s": 0,
+            "unresolved_scenario_node_s": 0,
+            "mapped_s": 900,
+            "full_active_s": 900,
+            "warning": [
+              "observed_fragments_only",
+              "冻结均值不保证任何刻钟"
+            ],
+            "condition": {
+              "model": "M2",
+              "basis": "QA",
+              "grade": "C",
+              "approved": false,
+              "scenario_only": true,
+              "scope": "给定假设，未验证",
+              "psu_loss_included": true,
+              "parameter_id": "SD-01_K1536.S15a.seq_write.typical",
+              "source": "NIC|SSD|XD|KC|BR",
+              "U0_W": 51,
+              "X_W": 40,
+              "specification_stress": false,
+              "equipment": "K1536.S15a.seq_write.typical",
+              "missing": "实装、等效桥接、X、均流和支路均未证",
+              "bridge_W": 0,
+              "U_before_bridge_W": 91,
+              "U_effective_W": 91,
+              "cpu_added": true,
+              "node_W": 2922.0584731537806,
+              "dc_each12_W": 332.561901349092,
+              "dc_each54_W": 1234.8148218262697,
+              "ac12_W": 352.6103153757159,
+              "ac54_W": 2569.448157778065,
+              "loss_W": 119.86692815214906,
+              "B_cond_W": 452.42882950124107,
+              "Rp_cond_W": 210.86692815214906,
+              "family": "HPE",
+              "count12": 1,
+              "count54": 2,
+              "supply": "rails",
+              "other_ac_W": 0,
+              "routing": "G等效到54 V，Cp+U+Δ等效到12 V，额外备用交流另加一次",
+              "curve_source": "H665",
+              "status": "scenario"
+            },
+            "hardware": "K1536",
+            "known_unit_W": 2711.1915450016313,
+            "all_mapped": true,
+            "full_active_coverage": true
+          },
+          {
+            "job": "B",
+            "configuration": "SD-01",
+            "hosts_per_job": 1,
+            "expected_node_s": 900,
+            "missing_node_s": 0,
+            "unsupported_node_s": 0,
+            "unresolved_scenario_node_s": 0,
+            "mapped_s": 900,
+            "full_active_s": 900,
+            "warning": [
+              "observed_fragments_only",
+              "冻结均值不保证任何刻钟"
+            ],
+            "condition": {
+              "model": "M2",
+              "basis": "QA",
+              "grade": "C",
+              "approved": false,
+              "scenario_only": true,
+              "scope": "给定假设，未验证",
+              "psu_loss_included": true,
+              "parameter_id": "SD-01_K1536.S76.seq_write.typical",
+              "source": "NIC|SSD|XD|KC|BR",
+              "U0_W": 66,
+              "X_W": 40,
+              "specification_stress": false,
+              "equipment": "K1536.S76.seq_write.typical",
+              "missing": "实装、等效桥接、X、均流和支路均未证",
+              "bridge_W": 0,
+              "U_before_bridge_W": 106,
+              "U_effective_W": 106,
+              "cpu_added": true,
+              "node_W": 2937.613372367217,
+              "dc_each12_W": 347.561901349092,
+              "dc_each54_W": 1234.8148218262697,
+              "ac12_W": 368.16521458915224,
+              "ac54_W": 2569.448157778065,
+              "loss_W": 120.42182736558541,
+              "B_cond_W": 467.9837287146774,
+              "Rp_cond_W": 226.42182736558541,
+              "family": "HPE",
+              "count12": 1,
+              "count54": 2,
+              "supply": "rails",
+              "other_ac_W": 0,
+              "routing": "G等效到54 V，Cp+U+Δ等效到12 V，额外备用交流另加一次",
+              "curve_source": "H665",
+              "status": "scenario"
+            },
+            "hardware": "K1536",
+            "known_unit_W": 2711.1915450016313,
+            "all_mapped": true,
+            "full_active_coverage": true
+          }
+        ],
+        "moves": [],
+        "days": [
+          {
+            "date": "2026-01-01",
+            "expected_node_s": 1800,
+            "missing_node_s": 0,
+            "unsupported_node_s": 0,
+            "outside_jobs_node_s": 0,
+            "known_node_s": 1800,
+            "scenario_node_s": 1800,
+            "known_covered_kWh": 1.3555957725008156,
+            "scenario_covered_kWh": 1.4649179613802494
+          }
+        ],
+        "slices": [
+          {
+            "date": "2026-01-01",
+            "start_s": 0,
+            "end_s": 900,
+            "expected_hosts": 1,
+            "physical": [
+              {
+                "job": "A",
+                "host": "s",
+                "state": "active",
+                "active_slots": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "exclusive": true,
+                "installed": 4,
+                "idle_slots": [],
+                "supports_unit": true,
+                "counted_as_full": true,
+                "known_W": 2711.1915450016313,
+                "known_kWh": 0.6777978862504078,
+                "scenario_W": 2922.0584731537806,
+                "scenario_kWh": 0.7305146182884451
+              }
+            ],
+            "missing": [],
+            "full_active_jobs": [
+              "A"
+            ],
+            "known_subtotal_W": 2711.1915450016313,
+            "scenario_subtotal_W": 2922.0584731537806,
+            "conditional_jobs": [
+              {
+                "job": "A",
+                "hosts": 1,
+                "unit_W": 2922.0584731537806
+              }
+            ],
+            "planned_scope_W": 2922.0584731537806,
+            "margin_W": 77.94152684621943,
+            "within_batch": true,
+            "within_per_host": null
+          },
+          {
+            "date": "2026-01-01",
+            "start_s": 900,
+            "end_s": 1800,
+            "expected_hosts": 1,
+            "physical": [
+              {
+                "job": "B",
+                "host": "s",
+                "state": "active",
+                "active_slots": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "exclusive": true,
+                "installed": 4,
+                "idle_slots": [],
+                "supports_unit": true,
+                "counted_as_full": true,
+                "known_W": 2711.1915450016313,
+                "known_kWh": 0.6777978862504078,
+                "scenario_W": 2937.613372367217,
+                "scenario_kWh": 0.7344033430918042
+              }
+            ],
+            "missing": [],
+            "full_active_jobs": [
+              "B"
+            ],
+            "known_subtotal_W": 2711.1915450016313,
+            "scenario_subtotal_W": 2937.613372367217,
+            "conditional_jobs": [
+              {
+                "job": "B",
+                "hosts": 1,
+                "unit_W": 2937.613372367217
+              }
+            ],
+            "planned_scope_W": 2937.613372367217,
+            "margin_W": 62.38662763278309,
+            "within_batch": true,
+            "within_per_host": null
+          }
+        ],
+        "kind": "schedule",
+        "measured_W": null,
+        "validated_W": null,
+        "validated_kWh": null,
+        "approved_parameter": null,
+        "normal_completion": null,
+        "synthetic": false,
+        "approved": false,
+        "verified": false
+      },
+      "status": "FAIL",
+      "errors": [
+        "expected specific rejection or HARDWARE_CONFLICT",
+        "scenario_plan_kWh must be absent or null",
+        "scenario_plan_peak_W must be absent or null",
+        "scenario_inventory_kWh must be absent or null",
+        "conflict treated as feasible"
+      ]
+    },
+    {
+      "id": "R17",
+      "purpose": "同机同硬件从空闲盘切至顺写",
+      "request": {
+        "op": "plan",
+        "kind": "schedule",
+        "platform": "Kestrel_EPYC9554x2_H100x4",
+        "midnight_date": "2026-01-01",
+        "utc_offset_min": 480,
+        "start_s": 0,
+        "end_s": 1800,
+        "inventory": [
+          "s"
+        ],
+        "jobs": [
+          {
+            "job": "A",
+            "start_s": 0,
+            "end_s": 900,
+            "configuration": "SD-01",
+            "hardware": "K384",
+            "scenario": {
+              "model": "M2",
+              "basis": "QA",
+              "cpu_domain": "RAPL_top0+2_proxy",
+              "bundle_id": "K384.S38.idle.typical",
+              "X_W": 40,
+              "bridge_W": 0,
+              "family": "HPE",
+              "count12": 1,
+              "count54": 2,
+              "other_ac_W": 0,
+              "equal_split": true,
+              "voltage_V": 230
+            }
+          },
+          {
+            "job": "B",
+            "start_s": 900,
+            "end_s": 1800,
+            "configuration": "SD-01",
+            "hardware": "K384",
+            "scenario": {
+              "model": "M2",
+              "basis": "QA",
+              "cpu_domain": "RAPL_top0+2_proxy",
+              "bundle_id": "K384.S38.seq_write.typical",
+              "X_W": 40,
+              "bridge_W": 0,
+              "family": "HPE",
+              "count12": 1,
+              "count54": 2,
+              "other_ac_W": 0,
+              "equal_split": true,
+              "voltage_V": 230
+            }
+          }
+        ],
+        "deployments": [
+          {
+            "job": "A",
+            "start_s": 0,
+            "end_s": 900,
+            "host": "s",
+            "state": "active",
+            "exclusive": true,
+            "active": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "job": "B",
+            "start_s": 900,
+            "end_s": 1800,
+            "host": "s",
+            "state": "active",
+            "exclusive": true,
+            "active": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        ],
+        "budget_W": 3000
+      },
+      "expect": {
+        "rule": "schedule",
+        "occupied_kWh": 1.4577838120721436,
+        "unassigned_node_s": 0
+      },
+      "exit_code": 0,
+      "stdout_sha256": "cb462b02b16efd0b5f33bf4f1d9164e3bc26518c667f30135870aed7ac85593f",
+      "response": {
+        "status": "scenario",
+        "grade": "C",
+        "scope": "只含声明的在运作业。未分配库存、未映射、部分卡和驻留均不补零。覆盖不代表训练正常完工",
+        "midnight_date": "2026-01-01",
+        "utc_offset_min": 480,
+        "start_s": 0,
+        "end_s": 1800,
+        "grid_s": 86400,
+        "inventory_node_s": 1800,
+        "expected_node_s": 1800,
+        "recorded_node_s": 1800,
+        "missing_node_s": 0,
+        "unsupported_node_s": 0,
+        "outside_jobs_node_s": 0,
+        "unassigned_inventory_node_s": 0,
+        "known_node_s": 1800,
+        "scenario_node_s": 1800,
+        "unknown_known_node_s": 0,
+        "unknown_scenario_node_s": 0,
+        "unknown_inventory_node_s": 0,
+        "partial_job_support_node_s": 0,
+        "duplicate_rows_ignored": 0,
+        "known_covered_kWh": 1.3555957725008156,
+        "known_avg_covered_over_horizon_kW": 2.7111915450016313,
+        "known_plan_kWh": 1.3555957725008156,
+        "scenario_covered_kWh": 1.4577838120721436,
+        "scenario_plan_kWh": 1.4577838120721436,
+        "scenario_inventory_kWh": 1.4577838120721436,
+        "peak_complete_slices_W": 2919.4631193230707,
+        "scenario_plan_peak_W": 2919.4631193230707,
+        "within_batch": true,
+        "within_per_host": null,
+        "budget_W": 3000,
+        "reserve_W": 0,
+        "per_host_limit_W": null,
+        "all_mapped_jobs": 2,
+        "full_active_jobs": 2,
+        "complete_scenario_jobs": 2,
+        "jobs": [
+          {
+            "job": "A",
+            "configuration": "SD-01",
+            "hosts_per_job": 1,
+            "expected_node_s": 900,
+            "missing_node_s": 0,
+            "unsupported_node_s": 0,
+            "unresolved_scenario_node_s": 0,
+            "mapped_s": 900,
+            "full_active_s": 900,
+            "warning": [
+              "observed_fragments_only",
+              "冻结均值不保证任何刻钟"
+            ],
+            "condition": {
+              "model": "M2",
+              "basis": "QA",
+              "grade": "C",
+              "approved": false,
+              "scenario_only": true,
+              "scope": "给定假设，未验证",
+              "psu_loss_included": true,
+              "parameter_id": "SD-01_K384.S38.idle.typical",
+              "source": "NIC|SSD|XD|KC|BR",
+              "U0_W": 41,
+              "X_W": 40,
+              "specification_stress": false,
+              "equipment": "K384.S38.idle.typical",
+              "missing": "实装、等效桥接、X、均流和支路均未证",
+              "bridge_W": 0,
+              "U_before_bridge_W": 81,
+              "U_effective_W": 81,
+              "cpu_added": true,
+              "node_W": 2911.672128965504,
+              "dc_each12_W": 322.561901349092,
+              "dc_each54_W": 1234.8148218262697,
+              "ac12_W": 342.22397118743896,
+              "ac54_W": 2569.448157778065,
+              "loss_W": 119.48058396387212,
+              "B_cond_W": 442.0424853129641,
+              "Rp_cond_W": 200.48058396387214,
+              "family": "HPE",
+              "count12": 1,
+              "count54": 2,
+              "supply": "rails",
+              "other_ac_W": 0,
+              "routing": "G等效到54 V，Cp+U+Δ等效到12 V，额外备用交流另加一次",
+              "curve_source": "H665",
+              "status": "scenario"
+            },
+            "hardware": "K384",
+            "known_unit_W": 2711.1915450016313,
+            "all_mapped": true,
+            "full_active_coverage": true
+          },
+          {
+            "job": "B",
+            "configuration": "SD-01",
+            "hosts_per_job": 1,
+            "expected_node_s": 900,
+            "missing_node_s": 0,
+            "unsupported_node_s": 0,
+            "unresolved_scenario_node_s": 0,
+            "mapped_s": 900,
+            "full_active_s": 900,
+            "warning": [
+              "observed_fragments_only",
+              "冻结均值不保证任何刻钟"
+            ],
+            "condition": {
+              "model": "M2",
+              "basis": "QA",
+              "grade": "C",
+              "approved": false,
+              "scenario_only": true,
+              "scope": "给定假设，未验证",
+              "psu_loss_included": true,
+              "parameter_id": "SD-01_K384.S38.seq_write.typical",
+              "source": "NIC|SSD|XD|KC|BR",
+              "U0_W": 48.5,
+              "X_W": 40,
+              "specification_stress": false,
+              "equipment": "K384.S38.seq_write.typical",
+              "missing": "实装、等效桥接、X、均流和支路均未证",
+              "bridge_W": 0,
+              "U_before_bridge_W": 88.5,
+              "U_effective_W": 88.5,
+              "cpu_added": true,
+              "node_W": 2919.4631193230707,
+              "dc_each12_W": 330.061901349092,
+              "dc_each54_W": 1234.8148218262697,
+              "ac12_W": 350.01496154500626,
+              "ac54_W": 2569.448157778065,
+              "loss_W": 119.77157432143943,
+              "B_cond_W": 449.8334756705314,
+              "Rp_cond_W": 208.27157432143943,
+              "family": "HPE",
+              "count12": 1,
+              "count54": 2,
+              "supply": "rails",
+              "other_ac_W": 0,
+              "routing": "G等效到54 V，Cp+U+Δ等效到12 V，额外备用交流另加一次",
+              "curve_source": "H665",
+              "status": "scenario"
+            },
+            "hardware": "K384",
+            "known_unit_W": 2711.1915450016313,
+            "all_mapped": true,
+            "full_active_coverage": true
+          }
+        ],
+        "moves": [],
+        "days": [
+          {
+            "date": "2026-01-01",
+            "expected_node_s": 1800,
+            "missing_node_s": 0,
+            "unsupported_node_s": 0,
+            "outside_jobs_node_s": 0,
+            "known_node_s": 1800,
+            "scenario_node_s": 1800,
+            "known_covered_kWh": 1.3555957725008156,
+            "scenario_covered_kWh": 1.4577838120721436
+          }
+        ],
+        "slices": [
+          {
+            "date": "2026-01-01",
+            "start_s": 0,
+            "end_s": 900,
+            "expected_hosts": 1,
+            "physical": [
+              {
+                "job": "A",
+                "host": "s",
+                "state": "active",
+                "active_slots": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "exclusive": true,
+                "installed": 4,
+                "idle_slots": [],
+                "supports_unit": true,
+                "counted_as_full": true,
+                "known_W": 2711.1915450016313,
+                "known_kWh": 0.6777978862504078,
+                "scenario_W": 2911.672128965504,
+                "scenario_kWh": 0.7279180322413759
+              }
+            ],
+            "missing": [],
+            "full_active_jobs": [
+              "A"
+            ],
+            "known_subtotal_W": 2711.1915450016313,
+            "scenario_subtotal_W": 2911.672128965504,
+            "conditional_jobs": [
+              {
+                "job": "A",
+                "hosts": 1,
+                "unit_W": 2911.672128965504
+              }
+            ],
+            "planned_scope_W": 2911.672128965504,
+            "margin_W": 88.32787103449638,
+            "within_batch": true,
+            "within_per_host": null
+          },
+          {
+            "date": "2026-01-01",
+            "start_s": 900,
+            "end_s": 1800,
+            "expected_hosts": 1,
+            "physical": [
+              {
+                "job": "B",
+                "host": "s",
+                "state": "active",
+                "active_slots": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "exclusive": true,
+                "installed": 4,
+                "idle_slots": [],
+                "supports_unit": true,
+                "counted_as_full": true,
+                "known_W": 2711.1915450016313,
+                "known_kWh": 0.6777978862504078,
+                "scenario_W": 2919.4631193230707,
+                "scenario_kWh": 0.7298657798307677
+              }
+            ],
+            "missing": [],
+            "full_active_jobs": [
+              "B"
+            ],
+            "known_subtotal_W": 2711.1915450016313,
+            "scenario_subtotal_W": 2919.4631193230707,
+            "conditional_jobs": [
+              {
+                "job": "B",
+                "hosts": 1,
+                "unit_W": 2919.4631193230707
+              }
+            ],
+            "planned_scope_W": 2919.4631193230707,
+            "margin_W": 80.53688067692907,
+            "within_batch": true,
+            "within_per_host": null
+          }
+        ],
+        "kind": "schedule",
+        "measured_W": null,
+        "validated_W": null,
+        "validated_kWh": null,
+        "approved_parameter": null,
+        "normal_completion": null,
+        "synthetic": false,
+        "approved": false,
+        "verified": false
+      },
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "R18",
+      "purpose": "换到另一台硬件不同的机器",
+      "request": {
+        "op": "plan",
+        "kind": "schedule",
+        "platform": "Kestrel_EPYC9554x2_H100x4",
+        "midnight_date": "2026-01-01",
+        "utc_offset_min": 480,
+        "start_s": 0,
+        "end_s": 1800,
+        "inventory": [
+          "s",
+          "s2"
+        ],
+        "jobs": [
+          {
+            "job": "A",
+            "start_s": 0,
+            "end_s": 900,
+            "configuration": "SD-01",
+            "hardware": "K384",
+            "scenario": {
+              "model": "M2",
+              "basis": "QA",
+              "cpu_domain": "RAPL_top0+2_proxy",
+              "bundle_id": "K384.S38.idle.typical",
+              "X_W": 40,
+              "bridge_W": 0,
+              "family": "HPE",
+              "count12": 1,
+              "count54": 2,
+              "other_ac_W": 0,
+              "equal_split": true,
+              "voltage_V": 230
+            }
+          },
+          {
+            "job": "B",
+            "start_s": 900,
+            "end_s": 1800,
+            "configuration": "SD-01",
+            "hardware": "K1536",
+            "scenario": {
+              "model": "M2",
+              "basis": "QA",
+              "cpu_domain": "RAPL_top0+2_proxy",
+              "bundle_id": "K1536.S15a.seq_write.typical",
+              "X_W": 40,
+              "bridge_W": 0,
+              "family": "HPE",
+              "count12": 1,
+              "count54": 2,
+              "other_ac_W": 0,
+              "equal_split": true,
+              "voltage_V": 230
+            }
+          }
+        ],
+        "deployments": [
+          {
+            "job": "A",
+            "start_s": 0,
+            "end_s": 900,
+            "host": "s",
+            "state": "active",
+            "exclusive": true,
+            "active": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "job": "B",
+            "start_s": 900,
+            "end_s": 1800,
+            "host": "s2",
+            "state": "active",
+            "exclusive": true,
+            "active": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        ],
+        "budget_W": 3000
+      },
+      "expect": {
+        "rule": "schedule",
+        "occupied_kWh": 1.458432650529821,
+        "unassigned_node_s": 1800
+      },
+      "exit_code": 0,
+      "stdout_sha256": "bfe50c5baf9465cee9e2b58b6941267bd32e86ff1c52a8a77f3d97d4734defd9",
+      "response": {
+        "status": "scenario",
+        "grade": "C",
+        "scope": "只含声明的在运作业。未分配库存、未映射、部分卡和驻留均不补零。覆盖不代表训练正常完工",
+        "midnight_date": "2026-01-01",
+        "utc_offset_min": 480,
+        "start_s": 0,
+        "end_s": 1800,
+        "grid_s": 86400,
+        "inventory_node_s": 3600,
+        "expected_node_s": 1800,
+        "recorded_node_s": 1800,
+        "missing_node_s": 0,
+        "unsupported_node_s": 0,
+        "outside_jobs_node_s": 1800,
+        "unassigned_inventory_node_s": 1800,
+        "known_node_s": 1800,
+        "scenario_node_s": 1800,
+        "unknown_known_node_s": 0,
+        "unknown_scenario_node_s": 0,
+        "unknown_inventory_node_s": 1800,
+        "partial_job_support_node_s": 0,
+        "duplicate_rows_ignored": 0,
+        "known_covered_kWh": 1.3555957725008156,
+        "known_avg_covered_over_horizon_kW": 2.7111915450016313,
+        "known_plan_kWh": 1.3555957725008156,
+        "scenario_covered_kWh": 1.458432650529821,
+        "scenario_plan_kWh": 1.458432650529821,
+        "scenario_inventory_kWh": null,
+        "peak_complete_slices_W": 2922.0584731537806,
+        "scenario_plan_peak_W": 2922.0584731537806,
+        "within_batch": true,
+        "within_per_host": null,
+        "budget_W": 3000,
+        "reserve_W": 0,
+        "per_host_limit_W": null,
+        "all_mapped_jobs": 2,
+        "full_active_jobs": 2,
+        "complete_scenario_jobs": 2,
+        "jobs": [
+          {
+            "job": "A",
+            "configuration": "SD-01",
+            "hosts_per_job": 1,
+            "expected_node_s": 900,
+            "missing_node_s": 0,
+            "unsupported_node_s": 0,
+            "unresolved_scenario_node_s": 0,
+            "mapped_s": 900,
+            "full_active_s": 900,
+            "warning": [
+              "observed_fragments_only",
+              "冻结均值不保证任何刻钟"
+            ],
+            "condition": {
+              "model": "M2",
+              "basis": "QA",
+              "grade": "C",
+              "approved": false,
+              "scenario_only": true,
+              "scope": "给定假设，未验证",
+              "psu_loss_included": true,
+              "parameter_id": "SD-01_K384.S38.idle.typical",
+              "source": "NIC|SSD|XD|KC|BR",
+              "U0_W": 41,
+              "X_W": 40,
+              "specification_stress": false,
+              "equipment": "K384.S38.idle.typical",
+              "missing": "实装、等效桥接、X、均流和支路均未证",
+              "bridge_W": 0,
+              "U_before_bridge_W": 81,
+              "U_effective_W": 81,
+              "cpu_added": true,
+              "node_W": 2911.672128965504,
+              "dc_each12_W": 322.561901349092,
+              "dc_each54_W": 1234.8148218262697,
+              "ac12_W": 342.22397118743896,
+              "ac54_W": 2569.448157778065,
+              "loss_W": 119.48058396387212,
+              "B_cond_W": 442.0424853129641,
+              "Rp_cond_W": 200.48058396387214,
+              "family": "HPE",
+              "count12": 1,
+              "count54": 2,
+              "supply": "rails",
+              "other_ac_W": 0,
+              "routing": "G等效到54 V，Cp+U+Δ等效到12 V，额外备用交流另加一次",
+              "curve_source": "H665",
+              "status": "scenario"
+            },
+            "hardware": "K384",
+            "known_unit_W": 2711.1915450016313,
+            "all_mapped": true,
+            "full_active_coverage": true
+          },
+          {
+            "job": "B",
+            "configuration": "SD-01",
+            "hosts_per_job": 1,
+            "expected_node_s": 900,
+            "missing_node_s": 0,
+            "unsupported_node_s": 0,
+            "unresolved_scenario_node_s": 0,
+            "mapped_s": 900,
+            "full_active_s": 900,
+            "warning": [
+              "observed_fragments_only",
+              "冻结均值不保证任何刻钟"
+            ],
+            "condition": {
+              "model": "M2",
+              "basis": "QA",
+              "grade": "C",
+              "approved": false,
+              "scenario_only": true,
+              "scope": "给定假设，未验证",
+              "psu_loss_included": true,
+              "parameter_id": "SD-01_K1536.S15a.seq_write.typical",
+              "source": "NIC|SSD|XD|KC|BR",
+              "U0_W": 51,
+              "X_W": 40,
+              "specification_stress": false,
+              "equipment": "K1536.S15a.seq_write.typical",
+              "missing": "实装、等效桥接、X、均流和支路均未证",
+              "bridge_W": 0,
+              "U_before_bridge_W": 91,
+              "U_effective_W": 91,
+              "cpu_added": true,
+              "node_W": 2922.0584731537806,
+              "dc_each12_W": 332.561901349092,
+              "dc_each54_W": 1234.8148218262697,
+              "ac12_W": 352.6103153757159,
+              "ac54_W": 2569.448157778065,
+              "loss_W": 119.86692815214906,
+              "B_cond_W": 452.42882950124107,
+              "Rp_cond_W": 210.86692815214906,
+              "family": "HPE",
+              "count12": 1,
+              "count54": 2,
+              "supply": "rails",
+              "other_ac_W": 0,
+              "routing": "G等效到54 V，Cp+U+Δ等效到12 V，额外备用交流另加一次",
+              "curve_source": "H665",
+              "status": "scenario"
+            },
+            "hardware": "K1536",
+            "known_unit_W": 2711.1915450016313,
+            "all_mapped": true,
+            "full_active_coverage": true
+          }
+        ],
+        "moves": [],
+        "days": [
+          {
+            "date": "2026-01-01",
+            "expected_node_s": 1800,
+            "missing_node_s": 0,
+            "unsupported_node_s": 0,
+            "outside_jobs_node_s": 1800,
+            "known_node_s": 1800,
+            "scenario_node_s": 1800,
+            "known_covered_kWh": 1.3555957725008156,
+            "scenario_covered_kWh": 1.458432650529821
+          }
+        ],
+        "slices": [
+          {
+            "date": "2026-01-01",
+            "start_s": 0,
+            "end_s": 900,
+            "expected_hosts": 1,
+            "physical": [
+              {
+                "job": "A",
+                "host": "s",
+                "state": "active",
+                "active_slots": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "exclusive": true,
+                "installed": 4,
+                "idle_slots": [],
+                "supports_unit": true,
+                "counted_as_full": true,
+                "known_W": 2711.1915450016313,
+                "known_kWh": 0.6777978862504078,
+                "scenario_W": 2911.672128965504,
+                "scenario_kWh": 0.7279180322413759
+              }
+            ],
+            "missing": [],
+            "full_active_jobs": [
+              "A"
+            ],
+            "known_subtotal_W": 2711.1915450016313,
+            "scenario_subtotal_W": 2911.672128965504,
+            "conditional_jobs": [
+              {
+                "job": "A",
+                "hosts": 1,
+                "unit_W": 2911.672128965504
+              }
+            ],
+            "planned_scope_W": 2911.672128965504,
+            "margin_W": 88.32787103449638,
+            "within_batch": true,
+            "within_per_host": null
+          },
+          {
+            "date": "2026-01-01",
+            "start_s": 900,
+            "end_s": 1800,
+            "expected_hosts": 1,
+            "physical": [
+              {
+                "job": "B",
+                "host": "s2",
+                "state": "active",
+                "active_slots": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "exclusive": true,
+                "installed": 4,
+                "idle_slots": [],
+                "supports_unit": true,
+                "counted_as_full": true,
+                "known_W": 2711.1915450016313,
+                "known_kWh": 0.6777978862504078,
+                "scenario_W": 2922.0584731537806,
+                "scenario_kWh": 0.7305146182884451
+              }
+            ],
+            "missing": [],
+            "full_active_jobs": [
+              "B"
+            ],
+            "known_subtotal_W": 2711.1915450016313,
+            "scenario_subtotal_W": 2922.0584731537806,
+            "conditional_jobs": [
+              {
+                "job": "B",
+                "hosts": 1,
+                "unit_W": 2922.0584731537806
+              }
+            ],
+            "planned_scope_W": 2922.0584731537806,
+            "margin_W": 77.94152684621943,
+            "within_batch": true,
+            "within_per_host": null
+          }
+        ],
+        "kind": "schedule",
+        "measured_W": null,
+        "validated_W": null,
+        "validated_kWh": null,
+        "approved_parameter": null,
+        "normal_completion": null,
+        "synthetic": false,
+        "approved": false,
+        "verified": false
+      },
+      "status": "PASS",
+      "errors": []
+    }
+  ]
+}

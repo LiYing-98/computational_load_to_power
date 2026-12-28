@@ -1,0 +1,49 @@
+--- original/prototype/schedule.py
++++ revision/prototype/schedule.py
+@@ -12,6 +12,24 @@
+     xs=sequence(xs)
+     need(all(type(i)is int and 0<=i<4 for i in xs)and len(set(xs))==len(xs),'卡槽重复或越界')
+     return tuple(sorted(xs))
++
++def check_assets(deployed,summ):
++    """Known physical attributes persist across gaps and jobs. State may change."""
++    for host in sorted(deployed):
++        known={};conflicts=[]
++        for job in sorted(deployed[host]):
++            row=summ[job]
++            bundle=(row['condition'] or {}).get('equipment')
++            # Validated catalogue grammar: memory.disk.activity.NIC_load.
++            disk=bundle.split('.')[1] if bundle else None
++            for field,value in (('hardware',row['hardware']),('disk',disk)):
++                if value is None:
++                    continue
++                other,prior=known.setdefault(field,(job,value))
++                if prior!=value:
++                    conflicts.append(f'{field} {other}={prior} {job}={value}')
++        if conflicts:
++            raise ValueError(f'HARDWARE_CONFLICT host={host} '+', '.join(conflicts))
+ 
+ def schedule(x):
+     exact_keys(x,'op kind platform midnight_date utc_offset_min start_s end_s inventory jobs deployments',
+@@ -45,9 +63,9 @@
+         jobs[jid]=(l,r,m,g+c,sc['node_W']if sc else None)
+         summ[jid]=dict(job=jid,configuration=cfg,hosts_per_job=m,expected_node_s=(r-l)*m,missing_node_s=Q(0),
+             unsupported_node_s=Q(0),unresolved_scenario_node_s=Q(0),mapped_s=Q(0),full_active_s=Q(0),
+-            warning=warning(v),condition=sc,hardware=branch,known_unit_W=g+c)
++            warning=warning(v,sc),condition=sc,hardware=branch,known_unit_W=g+c)
+     need(jobs,'未声明任何作业')
+-    changes=defaultdict(list);seen=set();dup=0
++    changes=defaultdict(list);seen=set();dup=0;deployed=defaultdict(set)
+     for row in sequence(x['deployments']):
+         exact_keys(row,'job host start_s end_s state exclusive active')
+         j,host=row['job'],row['host'];need(j in jobs and host in inv,'未知作业或资产')
+@@ -57,7 +75,9 @@
+         key=(j,host,a,e,state,ex,active)
+         if key in seen:dup+=1;continue
+         seen.add(key)
++        deployed[host].add(j)
+         changes[a].append((1,host,j,state,ex,active));changes[e].append((-1,host,j,state,ex,active))
++    check_assets(deployed,summ)
+     marks=sorted(marks);current={};previous={};slices=[];daily=defaultdict(lambda:defaultdict(Q))
+     expected=missing=unusable=unused=unknown=knowns=conds=Q(0)
+     known_J=cond_J=Q(0);moves=[];peak=[];ok=[];ok_unit=[]

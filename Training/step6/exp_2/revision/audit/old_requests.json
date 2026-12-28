@@ -1,0 +1,619 @@
+{
+  "SD": {
+    "mode": "S01",
+    "duration_s": 900,
+    "rows": [
+      {
+        "host": "K0",
+        "job": "same_job",
+        "platform": "Kestrel_EPYC9554x2_H100x4",
+        "business": "SD",
+        "model": "Stable Diffusion v2",
+        "state": "active",
+        "exclusive": true,
+        "slots": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "active": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "job_nodes": 1
+      }
+    ]
+  },
+  "LoRA": {
+    "mode": "S01",
+    "duration_s": 900,
+    "rows": [
+      {
+        "host": "K0",
+        "job": "same_job",
+        "platform": "Kestrel_EPYC9554x2_H100x4",
+        "business": "LoRA",
+        "model": "Llama-2 70B LoRA",
+        "state": "active",
+        "exclusive": true,
+        "slots": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "active": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "job_nodes": 2
+      },
+      {
+        "host": "K1",
+        "job": "same_job",
+        "platform": "Kestrel_EPYC9554x2_H100x4",
+        "business": "LoRA",
+        "model": "Llama-2 70B LoRA",
+        "state": "active",
+        "exclusive": true,
+        "slots": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "active": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "job_nodes": 2
+      }
+    ]
+  },
+  "LoRA_one_named": {
+    "mode": "S01",
+    "duration_s": 900,
+    "rows": [
+      {
+        "host": "K0",
+        "job": "same_job",
+        "platform": "Kestrel_EPYC9554x2_H100x4",
+        "business": "LoRA",
+        "model": "Llama-2 70B LoRA",
+        "state": "active",
+        "exclusive": true,
+        "slots": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "active": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "job_nodes": 2
+      }
+    ]
+  },
+  "LoRA_staggered": {
+    "mode": "S01",
+    "duration_s": 900,
+    "rows": [
+      {
+        "host": "K0",
+        "job": "same_job",
+        "platform": "Kestrel_EPYC9554x2_H100x4",
+        "business": "LoRA",
+        "model": "Llama-2 70B LoRA",
+        "state": "active",
+        "exclusive": true,
+        "slots": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "active": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "job_nodes": 2
+      },
+      {
+        "host": "K1",
+        "job": "same_job",
+        "platform": "Kestrel_EPYC9554x2_H100x4",
+        "business": "LoRA",
+        "model": "Llama-2 70B LoRA",
+        "state": "active",
+        "exclusive": true,
+        "slots": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "active": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "job_nodes": 2,
+        "start_s": 450,
+        "end_s": 900
+      }
+    ]
+  },
+  "four_dense": {
+    "mode": "S01",
+    "duration_s": 3600,
+    "rows": [
+      {
+        "host": "T0",
+        "job": "four_working",
+        "platform": "Kestrel_EPYC9554x2_H100x4",
+        "business": "SD",
+        "model": "Stable Diffusion v2",
+        "state": "active",
+        "exclusive": true,
+        "slots": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "active": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "job_nodes": 1
+      }
+    ]
+  },
+  "four_spread": {
+    "mode": "S01",
+    "duration_s": 3600,
+    "rows": [
+      {
+        "host": "T0",
+        "job": "four_working",
+        "platform": "Kestrel_EPYC9554x2_H100x4",
+        "business": "SD",
+        "model": "Stable Diffusion v2",
+        "state": "active",
+        "exclusive": true,
+        "slots": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "active": [
+          0
+        ],
+        "job_nodes": 4
+      },
+      {
+        "host": "T1",
+        "job": "four_working",
+        "platform": "Kestrel_EPYC9554x2_H100x4",
+        "business": "SD",
+        "model": "Stable Diffusion v2",
+        "state": "active",
+        "exclusive": true,
+        "slots": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "active": [
+          0
+        ],
+        "job_nodes": 4
+      },
+      {
+        "host": "T2",
+        "job": "four_working",
+        "platform": "Kestrel_EPYC9554x2_H100x4",
+        "business": "SD",
+        "model": "Stable Diffusion v2",
+        "state": "active",
+        "exclusive": true,
+        "slots": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "active": [
+          0
+        ],
+        "job_nodes": 4
+      },
+      {
+        "host": "T3",
+        "job": "four_working",
+        "platform": "Kestrel_EPYC9554x2_H100x4",
+        "business": "SD",
+        "model": "Stable Diffusion v2",
+        "state": "active",
+        "exclusive": true,
+        "slots": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "active": [
+          0
+        ],
+        "job_nodes": 4
+      }
+    ]
+  },
+  "mixed_real": {
+    "mode": "S01",
+    "duration_s": 900,
+    "rows": [
+      {
+        "host": "SD0",
+        "job": "diffusion",
+        "platform": "Kestrel_EPYC9554x2_H100x4",
+        "business": "SD",
+        "model": "Stable Diffusion v2",
+        "state": "active",
+        "exclusive": true,
+        "slots": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "active": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "job_nodes": 1
+      },
+      {
+        "host": "K0",
+        "job": "same_job",
+        "platform": "Kestrel_EPYC9554x2_H100x4",
+        "business": "LoRA",
+        "model": "Llama-2 70B LoRA",
+        "state": "active",
+        "exclusive": true,
+        "slots": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "active": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "job_nodes": 2
+      },
+      {
+        "host": "K1",
+        "job": "same_job",
+        "platform": "Kestrel_EPYC9554x2_H100x4",
+        "business": "LoRA",
+        "model": "Llama-2 70B LoRA",
+        "state": "active",
+        "exclusive": true,
+        "slots": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "active": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "job_nodes": 2
+      },
+      {
+        "host": "PART0",
+        "job": "partial",
+        "platform": "Kestrel_EPYC9554x2_H100x4",
+        "business": "SD",
+        "model": "Stable Diffusion v2",
+        "state": "active",
+        "exclusive": true,
+        "slots": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "active": [
+          0
+        ],
+        "job_nodes": 1
+      }
+    ]
+  },
+  "midnight_real": {
+    "mode": "S01",
+    "duration_s": 967.25,
+    "rows": [
+      {
+        "host": "K0",
+        "job": "same_job",
+        "platform": "Kestrel_EPYC9554x2_H100x4",
+        "business": "SD",
+        "model": "Stable Diffusion v2",
+        "state": "active",
+        "exclusive": true,
+        "slots": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "active": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "job_nodes": 1,
+        "start_s": 86360,
+        "end_s": 87260
+      },
+      {
+        "host": "K0",
+        "job": "same_job",
+        "platform": "Kestrel_EPYC9554x2_H100x4",
+        "business": "SD",
+        "model": "Stable Diffusion v2",
+        "state": "resident",
+        "exclusive": true,
+        "slots": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "active": [],
+        "job_nodes": 1,
+        "start_s": 87260,
+        "end_s": 87327.25
+      }
+    ],
+    "origin_s": 86360,
+    "grid_s": 900
+  },
+  "transition": {
+    "mode": "S01",
+    "origin_s": 86100,
+    "duration_s": 2130.25,
+    "grid_s": 900,
+    "rows": [
+      {
+        "host": "a",
+        "job": "j1",
+        "platform": "Kestrel_EPYC9554x2_H100x4",
+        "business": "SD",
+        "model": "Stable Diffusion v2",
+        "state": "active",
+        "exclusive": true,
+        "slots": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "active": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "job_nodes": 1,
+        "start_s": 86100,
+        "end_s": 86555.5
+      },
+      {
+        "host": "a",
+        "job": "j2",
+        "platform": "Kestrel_EPYC9554x2_H100x4",
+        "business": "LoRA",
+        "model": "Llama-2 70B LoRA",
+        "state": "active",
+        "exclusive": true,
+        "slots": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "active": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "job_nodes": 2,
+        "start_s": 86555.5,
+        "end_s": 87930.25
+      },
+      {
+        "host": "b",
+        "job": "j2",
+        "platform": "Kestrel_EPYC9554x2_H100x4",
+        "business": "LoRA",
+        "model": "Llama-2 70B LoRA",
+        "state": "active",
+        "exclusive": true,
+        "slots": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "active": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "job_nodes": 2,
+        "start_s": 86555.5,
+        "end_s": 87930.25
+      },
+      {
+        "host": "b",
+        "job": "j3",
+        "platform": "Kestrel_EPYC9554x2_H100x4",
+        "business": "SD",
+        "model": "Stable Diffusion v2",
+        "state": "active",
+        "exclusive": true,
+        "slots": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "active": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "job_nodes": 1,
+        "start_s": 87930.25,
+        "end_s": 88230.25
+      }
+    ]
+  },
+  "migration": {
+    "mode": "S01",
+    "duration_s": 1000,
+    "origin_s": 86200,
+    "rows": [
+      {
+        "host": "old0",
+        "job": "swap",
+        "platform": "Kestrel_EPYC9554x2_H100x4",
+        "business": "LoRA",
+        "model": "Llama-2 70B LoRA",
+        "state": "active",
+        "exclusive": true,
+        "slots": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "active": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "job_nodes": 2,
+        "start_s": 86200,
+        "end_s": 86600
+      },
+      {
+        "host": "old1",
+        "job": "swap",
+        "platform": "Kestrel_EPYC9554x2_H100x4",
+        "business": "LoRA",
+        "model": "Llama-2 70B LoRA",
+        "state": "active",
+        "exclusive": true,
+        "slots": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "active": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "job_nodes": 2,
+        "start_s": 86200,
+        "end_s": 86600
+      },
+      {
+        "host": "new0",
+        "job": "swap",
+        "platform": "Kestrel_EPYC9554x2_H100x4",
+        "business": "LoRA",
+        "model": "Llama-2 70B LoRA",
+        "state": "active",
+        "exclusive": true,
+        "slots": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "active": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "job_nodes": 2,
+        "start_s": 86600,
+        "end_s": 87200
+      },
+      {
+        "host": "new1",
+        "job": "swap",
+        "platform": "Kestrel_EPYC9554x2_H100x4",
+        "business": "LoRA",
+        "model": "Llama-2 70B LoRA",
+        "state": "active",
+        "exclusive": true,
+        "slots": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "active": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "job_nodes": 2,
+        "start_s": 86600,
+        "end_s": 87200
+      }
+    ]
+  }
+}

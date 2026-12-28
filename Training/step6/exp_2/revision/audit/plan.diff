@@ -1,0 +1,99 @@
+--- original/prototype/plan.py
++++ revision/prototype/plan.py
+@@ -109,8 +109,21 @@
+         out.append(r)
+     return out
+ 
+-def warning(v):
+-    return [v['restriction'],'取消记录不得推正常完工' if v['restriction']=='NO_COMPLETED_RUN'else '冻结均值不保证任何刻钟']
++def warning(v,scenario=None):
++    flags=[v['restriction'],'取消记录不得推正常完工' if v['restriction']=='NO_COMPLETED_RUN'else '冻结均值不保证任何刻钟']
++    if scenario and scenario['model']=='M3' and scenario['Rp_cond_W']<0:
++        flags.extend(['B_BELOW_CPU_PROXY','非GPU合计低于CPU代理，复核代理域与输入口径'])
++    return flags
++
++def fits(v,request):
++    """Intersect supplied constraints. Divisibility allows a candidate, never a plan."""
++    if 'workload' in request and request['workload']!=v['workload']:
++        return False
++    if 'working_cards' not in request:
++        return True
++    cards=request['working_cards']
++    per_job=int(v['total_cards'])
++    return cards==request['jobs']*per_job if 'jobs' in request else cards%per_job==0
+ def partial(reason,missing,**kw):
+     return dict(status='partial',reason=reason,missing=missing,grade='UNSET',**kw)
+ def profile(x):
+@@ -126,8 +139,14 @@
+     if 'workload_amount'in x:num(x['workload_amount'],'pos')
+     if 'workload_unit'in x:
+         need('workload_amount'in x,'任务单位缺任务量');valid_memo(x['workload_unit'])
++    if cfg is not None:
++        v,g,c=fixed(cfg)
++        if 'workload'in x:need(x['workload']==v['workload'],'业务与冻结档位冲突')
+     if x.get('gpu_type','H100')not in ('H100','H100 SXM 80GB') or x.get('platform',PLATFORM)!=PLATFORM:
+-        return partial('硬件不在冻结域',['匹配的GPU、CPU与实装资料'])
++        flags={'history_warnings':warning(v)} if cfg is not None else {}
++        return partial('硬件不在冻结域',['匹配的GPU、CPU与实装资料'],**flags)
++    if hardware is not None:need(hardware in ('K384','K768','K1536'),'未识别内存分支')
++    supported=(mounted==active==4 and x.get('state','active')=='active' and x.get('exclusive',True)is True)
+     if cfg is None:
+         need('gpu_type'in x or 'platform'in x or 'workload_amount'in x,'至少提供硬件、任务量或档位')
+         need('scenario'not in x,'未选配置不能应用功率情景')
+@@ -135,21 +154,27 @@
+         candidates=[dict(configuration=k,hosts_per_job=int(v['job_nodes']),requires='指定平台、同一作业逐台四卡在运独占',
+                          card_level_if_matched_W=Q(v['card_W']),power_is_plan=False,
+                          whole_jobs_if_fully_packed=cards//int(v['total_cards']) if cards is not None else None)
+-                    for k,v in inventory().items() if cards is None or (cards>=int(v['total_cards']) and cards%int(v['total_cards'])==0)]
+-        return partial('工作卡数不能唯一确定部署、任务或每卡功率',['configuration','job count','实装与逐机占用','外给日程或吞吐与完工证据'],
++                    for k,v in inventory().items() if supported and fits(v,x)]
++        if not candidates:
++            why=('业务、总工作卡数或作业数与同档满配要求不相容' if supported
++                 else '要求每机实装四卡且四卡全部由同一作业独占在运')
++            return partial(why,['相容的业务与逐机部署'],candidate_profiles=[],hosts=None,card_W=None,
++                           working_cards=cards,workload_amount=x.get('workload_amount'),workload_unit=x.get('workload_unit'))
++        reason='工作卡数不能唯一确定部署、任务或每卡功率'
++        if 'workload' in x or 'jobs' in x:
++            reason='候选仍需确认档位与逐机部署，不能据此确定计划功率'
++        missing=['configuration']+([] if 'jobs' in x else ['job count'])+['实装与逐机占用','外给日程或吞吐与完工证据']
++        return partial(reason,missing,
+              candidate_profiles=candidates,card_W=None,hosts=None,working_cards=cards,
+              workload_amount=x.get('workload_amount'),workload_unit=x.get('workload_unit'),
+              layout_examples=['单台四卡，若满足SD-01全条件可查表','四台各一卡，缺闲卡、共享和部分卡模型']if cards==4 else [])
+-    v,g,c=fixed(cfg);m=int(v['job_nodes'])
+-    if 'workload'in x:need(x['workload']==v['workload'],'业务与冻结档位冲突')
+-    if hardware is not None:need(hardware in ('K384','K768','K1536'),'未识别内存分支')
+-    if mounted!=4 or active!=4 or x.get('state','active')!='active' or x.get('exclusive',True)is not True:
++    m=int(v['job_nodes'])
++    if not supported:
+         return partial('冻结分项仅支持四卡同作业独占运行',['部分卡或共享态的同域参数','闲卡与待机功率'],
+                        idle_cards_unmodelled=mounted-active,history_warnings=warning(v))
+     jobs=x.get('jobs')
+     if 'working_cards'in x:
+-        if jobs is None:return partial('需明确作业数与逐机分配，未据卡数推机数',['jobs','mapping'])
+-        need(x['working_cards']==jobs*4*m,'工作卡和作业规模不符')
++        need(fits(v,x),'工作卡和作业规模不符' if jobs is not None else '工作卡数须能整除为同档完整作业')
+     d=num(x['duration_s'],'pos')if 'duration_s'in x else None
+     if 'scenario'in x:need(isinstance(x['scenario'],dict),'情景不能为空')
+     s=condition(cfg,hardware,x.get('scenario'),g,c)
+@@ -158,7 +183,7 @@
+         platform=PLATFORM,hardware=hardware,scale='冻结F/B1与C1在运均值，时长只取外给占用',
+         hardware_candidates=['K384','K768','K1536'] if not hardware else [hardware],
+         grade='C'if p is not None else 'UNSET',known_grade='既有模型的限定分项',
+-        hosts_per_job=m,hosts=n,jobs=jobs,history_warnings=warning(v),jobs_finished_history=int(v['finished']),
++        hosts_per_job=m,hosts=n,jobs=jobs,history_warnings=warning(v,s),jobs_finished_history=int(v['finished']),
+         jobs_cancelled_history=int(v['cancelled']),active_cards_per_host=4,installed_cards_per_host=4,
+         card_share_W=Q(v['card_W']),G_W=g,Cp_W=c,cpu_domain=PROXY,known_W=g+c,
+         known_batch_kW=n*(g+c)/1000 if n else None,
+@@ -170,6 +195,11 @@
+         planning_assumption='档位即声明完整占用，四卡同一作业在运独占。电量只覆盖所给占用')
+     if 'workload_amount'in x:result.update(workload_amount=x['workload_amount'],workload_unit=x.get('workload_unit'),throughput=None,
+                                            completion_reason='无匹配吞吐，不按任务量推完工或能耗')
++    if jobs is None:
++        result['status']='partial'
++        if x.get('compare_history') or s or 'working_cards' in x:
++            result.update(reason='未确认作业数，仅保留单台信息，不能给出整批计划或历史压力对照')
++        return result
+     if budget is not None and n:
+         L=budget/n-h
+         result['frozen_limits']=dict(scale='冻结均值，等额分配',grade='C',**limit_view(g,c,L))

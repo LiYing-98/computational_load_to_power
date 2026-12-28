@@ -1,0 +1,125 @@
+{
+  "first_control_stop": {
+    "stage": "initial extra check",
+    "assertion": "4 * card_W == G_W",
+    "configuration": "SD-01",
+    "result": "failed",
+    "card_W": "617.4074109131349",
+    "G_W": "2469.6296436525395",
+    "difference_W": "-0.0000000000001",
+    "previous_calls": 8,
+    "saved_log_sha256": "e15baf6c2ba780dec20fc0afa1bf5e45033e5d907df39749ce33afb29d1cd022",
+    "source": "exp_2/src/bind.py and results/frozen.csv wire_delta_W",
+    "resolution": "改用冻结表已声明的 G_W−4×card_W 逐档精确核验，校核 K 时仅用原始 G_W 与 Cp_W。未改表或放宽误差。"
+  },
+  "trial_replies": [
+    {
+      "id": "type_count",
+      "only_changed_field": "reason",
+      "original": "工作卡数不能唯一确定部署、任务或每卡功率",
+      "trial": "候选仍需确认档位与逐机部署，不能据此确定计划功率",
+      "trial_hash": "526ab34db03a5c66b8e9f3aef5727bfc180ae93e3d9e64d78dd9d98ac470390d",
+      "original_hash": "138b9440609b2f150082f09b4bf198a7548015df7b0c17ca6522bdc769c3f9ef",
+      "final_hash": "138b9440609b2f150082f09b4bf198a7548015df7b0c17ca6522bdc769c3f9ef"
+    },
+    {
+      "id": "bad_working",
+      "only_changed_field": "reason",
+      "original": "工作卡和作业规模不符",
+      "trial": "工作卡和作业规模不符，须满足同档完整作业数",
+      "trial_hash": "f3c136494733dc00ab12df8e9d1b6cfad2f402d5b88e10c1ce8a115e16ec44eb",
+      "original_hash": "367592f3a72a48d8df9c032cede2dcd94d18c4709903d065b864787401640a5f",
+      "final_hash": "367592f3a72a48d8df9c032cede2dcd94d18c4709903d065b864787401640a5f"
+    }
+  ],
+  "first_check_records": [
+    {
+      "case_id": "K_LoRA-02",
+      "criterion": "G+Cp，单作业900秒，不补未知整机",
+      "expected": "partial",
+      "actual": "partial",
+      "passed": true,
+      "request_sha256": "ad214e7107eeeb02cfcfb068fc327ad4d6984cea54ac17e714560c76630a725d",
+      "response_sha256": "d27c184bf696a09eac5819c110b99e62ee76b273b80b47c14ad8265427b57641",
+      "request_utf8": "{\"op\":\"plan\",\"configuration\":\"LoRA-02\",\"jobs\":1,\"working_cards\":8,\"duration_s\":900}",
+      "response_utf8": "{\"status\":\"partial\",\"configuration\":\"LoRA-02\",\"workload\":\"Llama-2 70B LoRA\",\"platform\":\"Kestrel_EPYC9554x2_H100x4\",\"hardware\":null,\"scale\":\"冻结F/B1与C1在运均值，时长只取外给占用\",\"hardware_candidates\":[\"K384\",\"K768\",\"K1536\"],\"grade\":\"UNSET\",\"known_grade\":\"既有模型的限定分项\",\"hosts_per_job\":2,\"hosts\":2,\"jobs\":1,\"history_warnings\":[\"NO_COMPLETED_RUN\",\"取消记录不得推正常完工\"],\"jobs_finished_history\":0,\"jobs_cancelled_history\":5,\"active_cards_per_host\":4,\"installed_cards_per_host\":4,\"card_share_W\":591.7095863223196,\"G_W\":2366.8383452892784,\"Cp_W\":260.29702855576187,\"cpu_domain\":\"RAPL_top0+2_proxy\",\"known_W\":2627.13537384504027,\"known_batch_kW\":5.25427074769008054,\"known_kWh\":1.313567686922520135,\"external_duration_s\":900,\"parameter_ids\":[\"S01_LoRA_8_full\",\"candidate.C1.LoRA.all\"],\"known_source\":\"G4|C5|E1|E1R\",\"assumption\":null,\"scenario\":null,\"scenario_batch_kW\":null,\"scenario_kWh\":null,\"missing\":[\"同步交流输入、部署独占、实际资产、同域留出\",\"机内其余负荷和损耗\"],\"planning_assumption\":\"档位即声明完整占用，四卡同一作业在运独占。电量只覆盖所给占用\",\"kind\":\"profile\",\"measured_W\":null,\"validated_W\":null,\"validated_kWh\":null,\"approved_parameter\":null,\"normal_completion\":null,\"synthetic\":false,\"approved\":false,\"verified\":false}\n"
+    },
+    {
+      "case_id": "missing_LoRA-02",
+      "criterion": "虽可整除仍缺 jobs，保留 K、来源和取消限制",
+      "expected": "partial",
+      "actual": "partial",
+      "passed": true,
+      "request_sha256": "e1519802b40b497422b351d6b12f61d54e700629991dfa515bb2a760c0fbc319",
+      "response_sha256": "3b23bb6e83ac55e6911bf94f6a24f62c911783b7285b858e9ee9d52a258b4702",
+      "request_utf8": "{\"op\":\"plan\",\"configuration\":\"LoRA-02\",\"working_cards\":24,\"duration_s\":810,\"budget_W\":42000}",
+      "response_utf8": "{\"status\":\"partial\",\"configuration\":\"LoRA-02\",\"workload\":\"Llama-2 70B LoRA\",\"platform\":\"Kestrel_EPYC9554x2_H100x4\",\"hardware\":null,\"scale\":\"冻结F/B1与C1在运均值，时长只取外给占用\",\"hardware_candidates\":[\"K384\",\"K768\",\"K1536\"],\"grade\":\"UNSET\",\"known_grade\":\"既有模型的限定分项\",\"hosts_per_job\":2,\"hosts\":null,\"jobs\":null,\"history_warnings\":[\"NO_COMPLETED_RUN\",\"取消记录不得推正常完工\"],\"jobs_finished_history\":0,\"jobs_cancelled_history\":5,\"active_cards_per_host\":4,\"installed_cards_per_host\":4,\"card_share_W\":591.7095863223196,\"G_W\":2366.8383452892784,\"Cp_W\":260.29702855576187,\"cpu_domain\":\"RAPL_top0+2_proxy\",\"known_W\":2627.13537384504027,\"known_batch_kW\":null,\"known_kWh\":null,\"external_duration_s\":810,\"parameter_ids\":[\"S01_LoRA_8_full\",\"candidate.C1.LoRA.all\"],\"known_source\":\"G4|C5|E1|E1R\",\"assumption\":null,\"scenario\":null,\"scenario_batch_kW\":null,\"scenario_kWh\":null,\"missing\":[\"同步交流输入、部署独占、实际资产、同域留出\",\"jobs\",\"机内其余负荷和损耗\"],\"planning_assumption\":\"档位即声明完整占用，四卡同一作业在运独占。电量只覆盖所给占用\",\"reason\":\"未确认作业数，仅保留单台信息，不能给出整批计划或历史压力对照\",\"kind\":\"profile\",\"measured_W\":null,\"validated_W\":null,\"validated_kWh\":null,\"approved_parameter\":null,\"normal_completion\":null,\"synthetic\":false,\"approved\":false,\"verified\":false}\n"
+    },
+    {
+      "case_id": "K_LoRA-04",
+      "criterion": "G+Cp，单作业900秒，不补未知整机",
+      "expected": "partial",
+      "actual": "partial",
+      "passed": true,
+      "request_sha256": "8698f67491a4b375dca23c3818410fd9c4c86b3e6f744566b4283410fd2cb8ba",
+      "response_sha256": "ca8a0ddf883f0e16adde9c07b7b35468c5ccb07ea951b92ade9928dd4e9411db",
+      "request_utf8": "{\"op\":\"plan\",\"configuration\":\"LoRA-04\",\"jobs\":1,\"working_cards\":16,\"duration_s\":900}",
+      "response_utf8": "{\"status\":\"partial\",\"configuration\":\"LoRA-04\",\"workload\":\"Llama-2 70B LoRA\",\"platform\":\"Kestrel_EPYC9554x2_H100x4\",\"hardware\":null,\"scale\":\"冻结F/B1与C1在运均值，时长只取外给占用\",\"hardware_candidates\":[\"K384\",\"K768\",\"K1536\"],\"grade\":\"UNSET\",\"known_grade\":\"既有模型的限定分项\",\"hosts_per_job\":4,\"hosts\":4,\"jobs\":1,\"history_warnings\":[\"observed_fragments_only\",\"冻结均值不保证任何刻钟\"],\"jobs_finished_history\":5,\"jobs_cancelled_history\":0,\"active_cards_per_host\":4,\"installed_cards_per_host\":4,\"card_share_W\":578.391277794392,\"G_W\":2313.565111177568,\"Cp_W\":260.29702855576187,\"cpu_domain\":\"RAPL_top0+2_proxy\",\"known_W\":2573.86213973332987,\"known_batch_kW\":10.29544855893331948,\"known_kWh\":2.57386213973332987,\"external_duration_s\":900,\"parameter_ids\":[\"S01_LoRA_16_full\",\"candidate.C1.LoRA.all\"],\"known_source\":\"G4|C5|E1|E1R\",\"assumption\":null,\"scenario\":null,\"scenario_batch_kW\":null,\"scenario_kWh\":null,\"missing\":[\"同步交流输入、部署独占、实际资产、同域留出\",\"机内其余负荷和损耗\"],\"planning_assumption\":\"档位即声明完整占用，四卡同一作业在运独占。电量只覆盖所给占用\",\"kind\":\"profile\",\"measured_W\":null,\"validated_W\":null,\"validated_kWh\":null,\"approved_parameter\":null,\"normal_completion\":null,\"synthetic\":false,\"approved\":false,\"verified\":false}\n"
+    },
+    {
+      "case_id": "missing_LoRA-04",
+      "criterion": "虽可整除仍缺 jobs，保留 K、来源和取消限制",
+      "expected": "partial",
+      "actual": "partial",
+      "passed": true,
+      "request_sha256": "4ba2269021501b95d465c0834dedcfe0beba66297da3473674298a3505bd2a4e",
+      "response_sha256": "9348b96ac2227c3dadb3ba762e10ff66b966ddd0d3ecaeef653c3d4bc99af310",
+      "request_utf8": "{\"op\":\"plan\",\"configuration\":\"LoRA-04\",\"working_cards\":48,\"duration_s\":810,\"budget_W\":42000}",
+      "response_utf8": "{\"status\":\"partial\",\"configuration\":\"LoRA-04\",\"workload\":\"Llama-2 70B LoRA\",\"platform\":\"Kestrel_EPYC9554x2_H100x4\",\"hardware\":null,\"scale\":\"冻结F/B1与C1在运均值，时长只取外给占用\",\"hardware_candidates\":[\"K384\",\"K768\",\"K1536\"],\"grade\":\"UNSET\",\"known_grade\":\"既有模型的限定分项\",\"hosts_per_job\":4,\"hosts\":null,\"jobs\":null,\"history_warnings\":[\"observed_fragments_only\",\"冻结均值不保证任何刻钟\"],\"jobs_finished_history\":5,\"jobs_cancelled_history\":0,\"active_cards_per_host\":4,\"installed_cards_per_host\":4,\"card_share_W\":578.391277794392,\"G_W\":2313.565111177568,\"Cp_W\":260.29702855576187,\"cpu_domain\":\"RAPL_top0+2_proxy\",\"known_W\":2573.86213973332987,\"known_batch_kW\":null,\"known_kWh\":null,\"external_duration_s\":810,\"parameter_ids\":[\"S01_LoRA_16_full\",\"candidate.C1.LoRA.all\"],\"known_source\":\"G4|C5|E1|E1R\",\"assumption\":null,\"scenario\":null,\"scenario_batch_kW\":null,\"scenario_kWh\":null,\"missing\":[\"同步交流输入、部署独占、实际资产、同域留出\",\"jobs\",\"机内其余负荷和损耗\"],\"planning_assumption\":\"档位即声明完整占用，四卡同一作业在运独占。电量只覆盖所给占用\",\"reason\":\"未确认作业数，仅保留单台信息，不能给出整批计划或历史压力对照\",\"kind\":\"profile\",\"measured_W\":null,\"validated_W\":null,\"validated_kWh\":null,\"approved_parameter\":null,\"normal_completion\":null,\"synthetic\":false,\"approved\":false,\"verified\":false}\n"
+    },
+    {
+      "case_id": "K_LoRA-08",
+      "criterion": "G+Cp，单作业900秒，不补未知整机",
+      "expected": "partial",
+      "actual": "partial",
+      "passed": true,
+      "request_sha256": "ba327e0e1695fc2468e1f14ddc956259a7cf91e0d14ea5f96bc614876f3b6431",
+      "response_sha256": "f2e9306707bf743d0d12810d57989209facbb7da6259d06fc86c81ed9f4ac832",
+      "request_utf8": "{\"op\":\"plan\",\"configuration\":\"LoRA-08\",\"jobs\":1,\"working_cards\":32,\"duration_s\":900}",
+      "response_utf8": "{\"status\":\"partial\",\"configuration\":\"LoRA-08\",\"workload\":\"Llama-2 70B LoRA\",\"platform\":\"Kestrel_EPYC9554x2_H100x4\",\"hardware\":null,\"scale\":\"冻结F/B1与C1在运均值，时长只取外给占用\",\"hardware_candidates\":[\"K384\",\"K768\",\"K1536\"],\"grade\":\"UNSET\",\"known_grade\":\"既有模型的限定分项\",\"hosts_per_job\":8,\"hosts\":8,\"jobs\":1,\"history_warnings\":[\"NO_COMPLETED_RUN\",\"取消记录不得推正常完工\"],\"jobs_finished_history\":0,\"jobs_cancelled_history\":6,\"active_cards_per_host\":4,\"installed_cards_per_host\":4,\"card_share_W\":552.1117918584047,\"G_W\":2208.4471674336188,\"Cp_W\":260.29702855576187,\"cpu_domain\":\"RAPL_top0+2_proxy\",\"known_W\":2468.74419598938067,\"known_batch_kW\":19.74995356791504536,\"known_kWh\":4.93748839197876134,\"external_duration_s\":900,\"parameter_ids\":[\"S01_LoRA_32_full\",\"candidate.C1.LoRA.all\"],\"known_source\":\"G4|C5|E1|E1R\",\"assumption\":null,\"scenario\":null,\"scenario_batch_kW\":null,\"scenario_kWh\":null,\"missing\":[\"同步交流输入、部署独占、实际资产、同域留出\",\"机内其余负荷和损耗\"],\"planning_assumption\":\"档位即声明完整占用，四卡同一作业在运独占。电量只覆盖所给占用\",\"kind\":\"profile\",\"measured_W\":null,\"validated_W\":null,\"validated_kWh\":null,\"approved_parameter\":null,\"normal_completion\":null,\"synthetic\":false,\"approved\":false,\"verified\":false}\n"
+    },
+    {
+      "case_id": "missing_LoRA-08",
+      "criterion": "虽可整除仍缺 jobs，保留 K、来源和取消限制",
+      "expected": "partial",
+      "actual": "partial",
+      "passed": true,
+      "request_sha256": "e63946922481b626016aafde4e8f39b3aa0a737efcb005f24e961c36467f0cb3",
+      "response_sha256": "eff7040cf2c4b9f5cd3089890b52ef13f3d40a2585acaad8dd2ac12269c3ff51",
+      "request_utf8": "{\"op\":\"plan\",\"configuration\":\"LoRA-08\",\"working_cards\":96,\"duration_s\":810,\"budget_W\":42000}",
+      "response_utf8": "{\"status\":\"partial\",\"configuration\":\"LoRA-08\",\"workload\":\"Llama-2 70B LoRA\",\"platform\":\"Kestrel_EPYC9554x2_H100x4\",\"hardware\":null,\"scale\":\"冻结F/B1与C1在运均值，时长只取外给占用\",\"hardware_candidates\":[\"K384\",\"K768\",\"K1536\"],\"grade\":\"UNSET\",\"known_grade\":\"既有模型的限定分项\",\"hosts_per_job\":8,\"hosts\":null,\"jobs\":null,\"history_warnings\":[\"NO_COMPLETED_RUN\",\"取消记录不得推正常完工\"],\"jobs_finished_history\":0,\"jobs_cancelled_history\":6,\"active_cards_per_host\":4,\"installed_cards_per_host\":4,\"card_share_W\":552.1117918584047,\"G_W\":2208.4471674336188,\"Cp_W\":260.29702855576187,\"cpu_domain\":\"RAPL_top0+2_proxy\",\"known_W\":2468.74419598938067,\"known_batch_kW\":null,\"known_kWh\":null,\"external_duration_s\":810,\"parameter_ids\":[\"S01_LoRA_32_full\",\"candidate.C1.LoRA.all\"],\"known_source\":\"G4|C5|E1|E1R\",\"assumption\":null,\"scenario\":null,\"scenario_batch_kW\":null,\"scenario_kWh\":null,\"missing\":[\"同步交流输入、部署独占、实际资产、同域留出\",\"jobs\",\"机内其余负荷和损耗\"],\"planning_assumption\":\"档位即声明完整占用，四卡同一作业在运独占。电量只覆盖所给占用\",\"reason\":\"未确认作业数，仅保留单台信息，不能给出整批计划或历史压力对照\",\"kind\":\"profile\",\"measured_W\":null,\"validated_W\":null,\"validated_kWh\":null,\"approved_parameter\":null,\"normal_completion\":null,\"synthetic\":false,\"approved\":false,\"verified\":false}\n"
+    },
+    {
+      "case_id": "K_LoRA-16",
+      "criterion": "G+Cp，单作业900秒，不补未知整机",
+      "expected": "partial",
+      "actual": "partial",
+      "passed": true,
+      "request_sha256": "b71343b466c75288f67f20d6852af4795a8fe81857f121608cf4ea0da7aef81b",
+      "response_sha256": "267d6a15bccc7dbc6dfc1298dc8a7502df86eafd3d12272bb9df2eafb7031964",
+      "request_utf8": "{\"op\":\"plan\",\"configuration\":\"LoRA-16\",\"jobs\":1,\"working_cards\":64,\"duration_s\":900}",
+      "response_utf8": "{\"status\":\"partial\",\"configuration\":\"LoRA-16\",\"workload\":\"Llama-2 70B LoRA\",\"platform\":\"Kestrel_EPYC9554x2_H100x4\",\"hardware\":null,\"scale\":\"冻结F/B1与C1在运均值，时长只取外给占用\",\"hardware_candidates\":[\"K384\",\"K768\",\"K1536\"],\"grade\":\"UNSET\",\"known_grade\":\"既有模型的限定分项\",\"hosts_per_job\":16,\"hosts\":16,\"jobs\":1,\"history_warnings\":[\"observed_fragments_only\",\"冻结均值不保证任何刻钟\"],\"jobs_finished_history\":5,\"jobs_cancelled_history\":0,\"active_cards_per_host\":4,\"installed_cards_per_host\":4,\"card_share_W\":536.3197845203938,\"G_W\":2145.2791380815752,\"Cp_W\":260.29702855576187,\"cpu_domain\":\"RAPL_top0+2_proxy\",\"known_W\":2405.57616663733707,\"known_batch_kW\":38.48921866619739312,\"known_kWh\":9.62230466654934828,\"external_duration_s\":900,\"parameter_ids\":[\"S01_LoRA_64_full\",\"candidate.C1.LoRA.all\"],\"known_source\":\"G4|C5|E1|E1R\",\"assumption\":null,\"scenario\":null,\"scenario_batch_kW\":null,\"scenario_kWh\":null,\"missing\":[\"同步交流输入、部署独占、实际资产、同域留出\",\"机内其余负荷和损耗\"],\"planning_assumption\":\"档位即声明完整占用，四卡同一作业在运独占。电量只覆盖所给占用\",\"kind\":\"profile\",\"measured_W\":null,\"validated_W\":null,\"validated_kWh\":null,\"approved_parameter\":null,\"normal_completion\":null,\"synthetic\":false,\"approved\":false,\"verified\":false}\n"
+    },
+    {
+      "case_id": "missing_LoRA-16",
+      "criterion": "虽可整除仍缺 jobs，保留 K、来源和取消限制",
+      "expected": "partial",
+      "actual": "partial",
+      "passed": true,
+      "request_sha256": "dd408e285b1fcdd5c9ad6690e5b15a4146fc04986514e629de1d01210c8393e9",
+      "response_sha256": "d572ba3200201e77d660e76fc06a433dd2f9d054ac8e9bfb8153b5e6cc587a17",
+      "request_utf8": "{\"op\":\"plan\",\"configuration\":\"LoRA-16\",\"working_cards\":192,\"duration_s\":810,\"budget_W\":42000}",
+      "response_utf8": "{\"status\":\"partial\",\"configuration\":\"LoRA-16\",\"workload\":\"Llama-2 70B LoRA\",\"platform\":\"Kestrel_EPYC9554x2_H100x4\",\"hardware\":null,\"scale\":\"冻结F/B1与C1在运均值，时长只取外给占用\",\"hardware_candidates\":[\"K384\",\"K768\",\"K1536\"],\"grade\":\"UNSET\",\"known_grade\":\"既有模型的限定分项\",\"hosts_per_job\":16,\"hosts\":null,\"jobs\":null,\"history_warnings\":[\"observed_fragments_only\",\"冻结均值不保证任何刻钟\"],\"jobs_finished_history\":5,\"jobs_cancelled_history\":0,\"active_cards_per_host\":4,\"installed_cards_per_host\":4,\"card_share_W\":536.3197845203938,\"G_W\":2145.2791380815752,\"Cp_W\":260.29702855576187,\"cpu_domain\":\"RAPL_top0+2_proxy\",\"known_W\":2405.57616663733707,\"known_batch_kW\":null,\"known_kWh\":null,\"external_duration_s\":810,\"parameter_ids\":[\"S01_LoRA_64_full\",\"candidate.C1.LoRA.all\"],\"known_source\":\"G4|C5|E1|E1R\",\"assumption\":null,\"scenario\":null,\"scenario_batch_kW\":null,\"scenario_kWh\":null,\"missing\":[\"同步交流输入、部署独占、实际资产、同域留出\",\"jobs\",\"机内其余负荷和损耗\"],\"planning_assumption\":\"档位即声明完整占用，四卡同一作业在运独占。电量只覆盖所给占用\",\"reason\":\"未确认作业数，仅保留单台信息，不能给出整批计划或历史压力对照\",\"kind\":\"profile\",\"measured_W\":null,\"validated_W\":null,\"validated_kWh\":null,\"approved_parameter\":null,\"normal_completion\":null,\"synthetic\":false,\"approved\":false,\"verified\":false}\n"
+    }
+  ]
+}

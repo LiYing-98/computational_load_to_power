@@ -1,0 +1,7 @@
+﻿task,status,evidence,conclusion,remaining
+T01,PASS,prototype/plan.py; tests/cases.csv; tests/nine.csv,R01–R11 通过。按已知条件交集列候选，缺 jobs 保留单台、来源和取消限制，整批留空。,未知业务量、同机占用与完工仍需外给。
+T02,PASS,prototype/schedule.py; tests/after/added18.json; tests/extra.csv,R12–R18 通过。冲突在汇总前拒绝，盘态与网卡负荷可变。M3 精确负差提示，作业级也保留。,须稳定物理机标识，未建立换装事件或传感器校准。
+T03,PASS,reports/hosts.md; figures/host_contrasts.png; results/host_pairs.csv; tests/hosts_independent.json,1312 个窗口回执，299 个作业与主机组合。1459 与 5918 对分开，SQLite 数值复核 29718 项。,依据归档掩码，未重读传感器流。机对不独立。
+T04,PASS,audit/errata.csv; results/labels.csv; results/hd_sensitivity.csv; audit/eol.csv; tests/eol_isolation.csv,三项文献勘误，改七条质量说明，保留112行。两份 JSON 由固定输入重建，双跑一致。,交流标签仍为零。未在第二种操作系统实跑。
+T05,PASS,tests/before/summary.json; tests/after/summary.json; tests/differences.csv; tests/extra.md; tests/recheck.json,原题32→32，新增4→18，历史145条前后逐字节一致，隔离62项通过。四张表不变。,只验证接口、历史记录和算术，未验证整机预测精度。
+T06,PASS,reports/main.md; reports/interface.md; reports/freeze.md; results/freeze.csv; reproducibility/end.json,提出分项保留和有条件接入建议，全部审批待审，历史固定路径前后一致。,不冻结新参数，不启动下一阶段。

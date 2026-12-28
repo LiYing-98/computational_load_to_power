@@ -1,0 +1,52 @@
+{
+  "scope": "发布前对 ZIP 的解压副本做独立检查。本记录仅核对交付与复现，不改变科研审查和参数审批状态。",
+  "status": "PASS",
+  "path": "Training/step6/exp_2/revision",
+  "research_files": 76,
+  "bytes": 4294988,
+  "unchanged_filenames": 76,
+  "manifest": "reproducibility/files.csv",
+  "manifest_entries": 75,
+  "manifest_sha256": "7c906e6f004e10a43f3b7d1a294e775d74bb0a12e37715832e2ae2a4a131b5dd",
+  "archive": {
+    "path": "review/Training_step6_exp_2_revision_review.zip",
+    "bytes": 1390542,
+    "sha256": "65465ed604db9188bbb7a6b2f2a003373471e46cc1060c1eba1d8a3bc14c0928",
+    "crc": "PASS",
+    "matches_each_file": true
+  },
+  "runtime": "3.12.14",
+  "checks": {
+    "verify_revision": {
+      "exit_code": 0,
+      "stdout": "PASS 76 files {'.csv': 33, '.md': 11, '.json': 16, '.diff': 2, '.png': 2, '.py': 11, '.jsonl': 1} local links 115 manifest True"
+    },
+    "finish": {
+      "exit_code": 0,
+      "stdout": "MECHANICAL_CHECKS_OK 76 files; 0 reply changes require scientific review"
+    },
+    "recheck": {
+      "exit_code": 0,
+      "stdout": "ARCHIVE_RECHECK 216 36 36 9.367827360010386932385367824135186294E-25"
+    },
+    "isolated": {
+      "exit_code": 0,
+      "stdout": "ISOLATED 62 Counter({'partial': 33, 'reject': 17, 'scenario': 12}) 9 profiles, 12 budget rows, 567 keys"
+    },
+    "controls_matched": [
+      "grid.csv",
+      "recheck.json"
+    ],
+    "isolated_matched": [
+      "budget.csv",
+      "extra.csv",
+      "extra_calls.jsonl",
+      "nine.csv"
+    ]
+  },
+  "publication_only": [
+    "GITHUB_REVIEW_GUIDE.md",
+    "review/verification.json",
+    "review/Training_step6_exp_2_revision_review.zip"
+  ]
+}

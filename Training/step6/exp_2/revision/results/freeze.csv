@@ -1,0 +1,13 @@
+﻿item,recommendation,applies_to,excluded,prerequisites,evidence,approver_status
+GPU 分项 G,沿用 Step4 冻结范围,指定 Kestrel 四卡 H100 SXM 80 GB，九档完整在运,部分卡、跨机型、实际整机、完工外推,核业务与每作业台数、实装、工作卡及独占,results/frozen.csv,PENDING_REVIEW
+CPU 代理 Cp,沿用 Step5 冻结范围,同机 EPYC 9554 双路顶层 0+2 代理，业务共用,完整封装 C、整机或单独内存归因,声明 RAPL_top0+2_proxy，不叠加另一 CPU 估计,tests/nine.csv,PENDING_REVIEW
+取消与时长,保留警示和外给在运占用,LoRA-02 五次、LoRA-08 六次均取消。其余档也仅给指定占用,正常完工、吞吐推断、全年实耗,实际工作量、重试和结局另核,results/frozen.csv,PENDING_REVIEW
+测点与计算,建议保留定义和校验,同一主机同窗 N 全部进线有功，G 全部实装卡，B=N−G，Rp=B−Cp，R=B−C,按额定值、PUE、跨窗或异机相减,核时间掩码、资产、进线归属和 CPU 域，保留负差,results/labels.csv,PENDING_REVIEW
+主机统计,建议保留归档描述,46 次已暴露作业，含短尾共同有效时段,独立机对数、硬件或通信因果及误差标定,按作业或作业对等权对照，注明取消及共同来源,results/host_summary.csv,PENDING_REVIEW
+预算反求,建议限条件保留,等额交流限额，非负剩余额度向下取分瓦,实耗、默认值、现场上限保证,明确尺度、投入、同时性和预留，保留无解,tests/budget.csv,PENDING_REVIEW
+M2 分路,建议限显式 C 级,已列机内负荷、桥接、辅助交流和已覆盖的候选电源点,默认效率、曲线外推、设备确装认定,给定完整假设，仅计一次 PSU 损耗，机外另列,results/rails.csv,PENDING_REVIEW
+M0 M1 M3,仅保留外给假设核算,M0 与 M1 用 Cp 域，M3 的 B 已含 CPU 和机内电源损耗,数据拟合结论、优胜模型及新默认参数,给依据并区分 B、Rp，负差核域,reports/interface.md,PENDING_REVIEW
+外给部署与日程,建议有条件接入,已给时间、物理机与作业映射的完整在运段,自动生成排程、同机换装、共享、空闲与全库存补零,传递拒绝和缺失，宿主标识稳定，按节点秒审计,tests/cases.csv,PENDING_REVIEW
+B、Rp、R 默认参数,暂不冻结,27 个未定键维持空值，540 个 C 级设备小计显式调用,用其他平台、文献或预算门槛填值,取得同域全进线与实装卡、CPU 共同有效区间,results/registry.csv,PENDING_REVIEW
+整机精度与容量,暂不冻结,保留 9、10、11 台历史假设比较,现场可部署台数、独立精度和跨平台迁移,补齐同步交流证据，按作业和机器隔离新验证,tests/grid.csv,PENDING_REVIEW
+Step7 接口,仅建议审查后有条件接入,分项、预算反求和手选情景，日程仅核给定覆盖,自动发布、参数批准、整机默认预测及设施侧推算,负责人审查，接收侧保留空值、警示、输入来源和版本,reports/freeze.md,PENDING_REVIEW
