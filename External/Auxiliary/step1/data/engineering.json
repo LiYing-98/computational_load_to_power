@@ -1,0 +1,22 @@
+{
+  "purpose": "仅作工程量级与敏感性复算，非站点实测，禁止用作默认参数",
+  "site": "M01",
+  "assumptions": {
+    "main_room_m2": 1200, "it_design_kW": 1200, "it_kW": 760, "cooling_kW": 196,
+    "hours": 24, "eta_IT": 0.95, "eta_nonIT": 0.98,
+    "lights": 180, "bright_fractions": [0.02, 0.10, 0.30], "reference_fraction": 0.10,
+    "cameras": 45, "camera_ac_to_device": 0.90,
+    "detectors": 8, "detector_ac_to_device": 0.88,
+    "one_shared_controls_AC_W": 240, "drain_on_AC_W": 1000, "drain_duty": 0.02, "drain_idle_AC_W": 0
+  },
+  "components": {
+    "C01": {"bright_W": 18, "standby_W": 3},
+    "C02": {"typical_poe_W": 4.8},
+    "C03": {"quiescent_24V_W": 8.8}
+  },
+  "lighting_only": {
+    "D01": {"installed_kW": 5.74, "demand_factor": 0.8, "load_factor": 0.8, "hours": 8760, "table_kWh": 32200},
+    "D02": {"installed_kW": 144, "baseline_h_per_day": 24, "controlled_h_per_day": 9, "days": 365},
+    "D03": {"fixtures_high": 12, "fixtures_low": 2, "tubes_per_fixture": 2, "tube_incl_ballast_W": 63, "days_high": 6, "hours_high_per_day": 14, "week_h": 168}
+  }
+}
