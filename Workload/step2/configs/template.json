@@ -1,0 +1,93 @@
+{
+  "scenario_id": "custom_example",
+  "purpose": "user_scenario",
+  "year": 2029,
+  "timezone": "Asia/Shanghai",
+  "sources": {
+    "seren": "inputs/seren_jobs.csv",
+    "burst": "inputs/burst_weeks.csv"
+  },
+  "inventory": {
+    "mode": "direct",
+    "training_hosts": 96,
+    "inference_hosts": 4
+  },
+  "synthetic_layout": {
+    "installed_gpus_per_host": 4,
+    "gpu_model": "scenario_gpu",
+    "hardware_id": "scenario_host",
+    "cpu_model": "scenario_cpu",
+    "sockets": 2,
+    "cooling": "air",
+    "power_profile_id": "pending_profile",
+    "idle_host_state": "standby",
+    "unused_slot_state": "inactive",
+    "allocation_order": "ascending_host_then_slot",
+    "power_binding": "scenario_unvalidated"
+  },
+  "training": {
+    "target_mode": "submitted_node_hours",
+    "target_node_hours": 260000,
+    "training_seed": 89,
+    "period_keys": [
+      1
+    ],
+    "offsets_in_target_year_lengths": [
+      0
+    ],
+    "initial_state_at_first_period": "empty",
+    "month_factors": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "scheduler": "strict_fifo",
+    "gpu_count_policy": "preserve_total_cards",
+    "whole_host_exclusive": true
+  },
+  "inference": {
+    "inference_seed": 1217,
+    "normalization": "each_complete_source_week_before_crop",
+    "month_factors": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "groups": [
+      {
+        "group_id": "Q1",
+        "pool_mode": "shared",
+        "instances": 6,
+        "cards_per_instance": 2,
+        "alpha": 0.67,
+        "batch_enabled": true,
+        "beta": 0.16,
+        "batch_deadline_hours": 9,
+        "reserve_fraction": 0.05,
+        "initial_batch_cohorts": [],
+        "service_id": "scenario_chat",
+        "ref_id": "pending_reference",
+        "features_key": "pending_features"
+      }
+    ]
+  },
+  "output": "results/custom_example"
+}

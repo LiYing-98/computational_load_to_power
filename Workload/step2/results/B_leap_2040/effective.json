@@ -1,0 +1,56 @@
+{
+  "inference": {
+    "groups": [{
+        "alpha": 0.73,
+        "batch_deadline_hours": 6,
+        "batch_enabled": true,
+        "beta": 0.137,
+        "cards_per_instance": 4,
+        "deployment_id": "deploy_G01",
+        "features_key": "pending_features_G01",
+        "group_id": "G01",
+        "initial_batch_cohorts": [],
+        "instances": 3,
+        "model_path": "artifact",
+        "pool_mode": "shared",
+        "ref_id": "scenario_ref_G01",
+        "reserve_fraction": 0,
+        "service_id": "service_G01"
+      }],
+    "inference_seed": 2031,
+    "month_factors": [0.8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    "normalization": "each_complete_source_week_before_crop"
+  },
+  "inventory": {
+    "inference_hosts": 2,
+    "mode": "direct",
+    "training_hosts": 160
+  },
+  "purpose": "verification_only",
+  "scenario_id": "B_leap_2040",
+  "sources": {
+    "burst": "inputs/burst_weeks.csv",
+    "seren": "inputs/seren_jobs.csv"
+  },
+  "synthetic_layout": {
+    "allocation_order": "ascending_host_then_slot",
+    "idle_host_state": "idle",
+    "installed_gpus_per_host": 8,
+    "power_binding": "scenario_unvalidated",
+    "unused_slot_state": "bare"
+  },
+  "timezone": "Asia/Shanghai",
+  "training": {
+    "gpu_count_policy": "preserve_total_cards",
+    "initial_state_at_first_period": "empty",
+    "month_factors": [0.5, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    "offsets_in_target_year_lengths": [0],
+    "period_keys": [100],
+    "scheduler": "strict_fifo",
+    "target_fraction": 0.45,
+    "target_mode": "submitted_node_time_fraction",
+    "training_seed": 2030,
+    "whole_host_exclusive": true
+  },
+  "year": 2040
+}

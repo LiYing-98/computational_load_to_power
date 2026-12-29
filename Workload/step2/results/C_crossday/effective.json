@@ -1,0 +1,140 @@
+{
+  "inference": {
+    "groups": [{
+        "alpha": 1.15,
+        "batch_deadline_hours": 9,
+        "batch_enabled": true,
+        "beta": 0.86,
+        "cards_per_instance": 2,
+        "deployment_id": "deploy_Mixed",
+        "features_key": "pending_features_Mixed",
+        "group_id": "Mixed",
+        "initial_batch_cohorts": [{
+            "arrival": "2026-12-31T20:00:00+08:00",
+            "remaining_instance_h": 0.43
+          }],
+        "instance_hosts": ["H03"],
+        "instances": 1,
+        "model_path": "artifact",
+        "pool_mode": "shared",
+        "ref_id": "scenario_ref_Mixed",
+        "reserve_fraction": 0.05,
+        "service_id": "service_Mixed"
+      }, {
+        "alpha": 0.6,
+        "batch_deadline_hours": 3,
+        "batch_enabled": false,
+        "beta": 0,
+        "cards_per_instance": 2,
+        "deployment_id": "deploy_Live",
+        "features_key": "pending_features_Live",
+        "group_id": "Live",
+        "initial_batch_cohorts": [],
+        "instance_hosts": ["H03"],
+        "instances": 1,
+        "model_path": "artifact",
+        "pool_mode": "online_only",
+        "ref_id": "scenario_ref_Live",
+        "reserve_fraction": 0,
+        "service_id": "service_Live"
+      }, {
+        "alpha": 0,
+        "batch_deadline_hours": 5,
+        "batch_enabled": true,
+        "beta": 0.35,
+        "cards_per_instance": 2,
+        "deployment_id": "deploy_Batch",
+        "features_key": "pending_features_Batch",
+        "group_id": "Batch",
+        "initial_batch_cohorts": [],
+        "instance_hosts": ["H04", "H04"],
+        "instances": 2,
+        "model_path": "artifact",
+        "pool_mode": "batch_only",
+        "ref_id": "scenario_ref_Batch",
+        "reserve_fraction": 0.1,
+        "service_id": "service_Batch"
+      }],
+    "inference_seed": 1217,
+    "month_factors": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    "normalization": "each_complete_source_week_before_crop"
+  },
+  "inventory": {
+    "hosts": [{
+        "host_id": "H01",
+        "pool": "training"
+      }, {
+        "host_id": "H02",
+        "pool": "training"
+      }, {
+        "host_id": "H03",
+        "pool": "inference"
+      }, {
+        "host_id": "H04",
+        "pool": "inference"
+      }, {
+        "host_id": "H05",
+        "pool": "inference"
+      }],
+    "mode": "direct"
+  },
+  "purpose": "verification_only",
+  "scenario_id": "C_crossday",
+  "sources": {
+    "burst": "inputs/burst_weeks.csv",
+    "seren": "inputs/seren_jobs.csv"
+  },
+  "synthetic_layout": {
+    "allocation_order": "ascending_host_then_slot",
+    "cooling": "air",
+    "cpu_model": "scenario_cpu",
+    "gpu_model": "scenario_gpu",
+    "hardware_id": "scenario_host",
+    "idle_host_state": "standby",
+    "installed_gpus_per_host": 4,
+    "power_binding": "scenario_unvalidated",
+    "power_profile_id": "pending_profile",
+    "sockets": 2,
+    "unused_slot_state": "inactive"
+  },
+  "timezone": "Asia/Shanghai",
+  "training": {
+    "gpu_count_policy": "preserve_total_cards",
+    "initial_state_at_first_period": {
+      "queued": [{
+          "gpu_num": 6,
+          "job_id": "C2",
+          "runtime_s": 108095,
+          "source_gpus_per_node": 6,
+          "source_nodes": 1,
+          "submit": -1500
+        }, {
+          "gpu_num": 3,
+          "job_id": "C3",
+          "runtime_s": 64827,
+          "source_gpus_per_node": 3,
+          "source_nodes": 1,
+          "submit": -1350
+        }],
+      "running": [{
+          "gpu_num": 5,
+          "hosts": ["H01", "H02"],
+          "job_id": "C1",
+          "runtime_s": 108077,
+          "source_gpus_per_node": 5,
+          "source_nodes": 1,
+          "start": -3600,
+          "submit": -4000
+        }]
+    },
+    "month_factors": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    "offsets_in_target_year_lengths": [0],
+    "period_keys": [1],
+    "scheduler": "strict_fifo",
+    "target_mode": "submitted_node_hours",
+    "target_node_hours": 0,
+    "training_seed": 89,
+    "whole_host_exclusive": true
+  },
+  "year": 2027
+}

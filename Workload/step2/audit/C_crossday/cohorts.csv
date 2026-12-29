@@ -1,0 +1,64 @@
+﻿item,expected,actual,unit,absolute_error,limit,status,position,evidence
+第 1 日训练 running 编号、时间及占用,1,1,布尔,0,0,通过,,day_1.json
+第 1 日训练 running 数量,1,1,作业,0,0,通过,,by_day.csv
+第 1 日训练 queued 编号、时间及占用,1,1,布尔,0,0,通过,,day_1.json
+第 1 日训练 queued 数量,2,2,作业,0,0,通过,,by_day.csv
+第 1 日执行台秒,172800,172800,台秒,0,0,通过,,by_day.csv
+第 1 日执行卡秒,432000,432000,卡秒,0,0,通过,,by_day.csv
+第 1 日 Mixed 余额,6.62279255319148936170212765957446808510638297872340425531915,6.6227925531914893617021276595744680851,实例小时,6.38297872340425531915E-39,1e-12,通过,,by_day.csv
+第 2 日训练 running 编号、时间及占用,1,1,布尔,0,0,通过,,day_2.json
+第 2 日训练 running 数量,1,1,作业,0,0,通过,,by_day.csv
+第 2 日训练 queued 编号、时间及占用,1,1,布尔,0,0,通过,,day_2.json
+第 2 日训练 queued 数量,1,1,作业,0,0,通过,,by_day.csv
+第 2 日执行台秒,172800,172800,台秒,0,0,通过,,by_day.csv
+第 2 日执行卡秒,500323,500323,卡秒,0,0,通过,,by_day.csv
+第 2 日 Mixed 余额,7.06220744680851063829787234042553191489361702127659574468085,7.0622074468085106382978723404255319149,实例小时,6.38297872340425531915E-39,1e-12,通过,,by_day.csv
+第 3 日训练 running 编号、时间及占用,1,1,布尔,0,0,通过,,day_3.json
+第 3 日训练 running 数量,1,1,作业,0,0,通过,,by_day.csv
+第 3 日训练 queued 编号、时间及占用,1,1,布尔,0,0,通过,,day_3.json
+第 3 日训练 queued 数量,0,0,作业,0,0,通过,,by_day.csv
+第 3 日执行台秒,126172,126172,台秒,0,0,通过,,by_day.csv
+第 3 日执行卡秒,378516,378516,卡秒,0,0,通过,,by_day.csv
+第 3 日 Mixed 余额,6.99797872340425531914893617021276595744680851063829787234043,6.9979787234042553191489361702127659574,实例小时,4.680851063829787234043E-38,1e-12,通过,,by_day.csv
+组清单与汇总一致,1,1,布尔,0,0,通过,,summary.json
+Mixed 第 1 日批次及余额逐项相符,1,1,布尔,0,0,通过,,day_1.json
+Mixed 第 2 日批次及余额逐项相符,1,1,布尔,0,0,通过,,day_2.json
+Mixed 第 3 日批次及余额逐项相符,1,1,布尔,0,0,通过,,day_3.json
+Mixed 逐窗累计前沿、期限及批次去向，共 218 条事件,1,1,布尔,0,0,通过,,inference/Mixed/batch_ledger.csv
+Mixed 年末逐批余额与到达时间，共 9 条,1,1,布尔,0,0,通过,,inference/Mixed/pending.csv
+Mixed 期初＋新增－完成－超期－结转,0,0,实例小时,0,0,通过,,inference/Mixed/batch_ledger.csv
+Mixed 批次账 opening_instance_h,0.43,0.43,实例小时,0.00,1e-7,通过,,inference/Mixed/batch_ledger.csv
+Mixed 批次账 batch_arrivals_instance_h,61.92,61.92,实例小时,0.00,1e-7,通过,,inference/Mixed/batch_ledger.csv
+Mixed 批次账 batch_executed_instance_h,49.8807180851063829787234042553191489361702127659574468085106,49.88071808510638,实例小时,2.9787234042553191489361702127659574468085106E-15,1e-7,通过,,inference/Mixed/batch_ledger.csv
+Mixed 批次账 expired_instance_h,5.47130319148936170212765957446808510638297872340425531914894,5.471303191489362,实例小时,2.9787234042553191489361702127659574468085106E-16,1e-7,通过,,inference/Mixed/batch_ledger.csv
+Mixed 批次账 year_end_pending_instance_h,6.99797872340425531914893617021276595744680851063829787234043,6.997978723404255,实例小时,3.1914893617021276595744680851063829787234043E-16,1e-7,通过,,inference/Mixed/batch_ledger.csv
+Mixed 按完成量加权平均等待,6.35195772894378344081492283452811627739580861789961690522337,6.351957728943783,小时,4.4081492283452811627739580861789961690522337E-16,1e-12,通过,,inference/Mixed/batch_ledger.csv
+Mixed 最长已完成等待,8,8,小时,0,0,通过,,inference/Mixed/batch_ledger.csv
+Mixed 无新增或含期初时不混记超期率,1,1,布尔,0,0,通过,,inference/Mixed/batch_ledger.csv
+Live 第 1 日批次及余额逐项相符,1,1,布尔,0,0,通过,,day_1.json
+Live 第 2 日批次及余额逐项相符,1,1,布尔,0,0,通过,,day_2.json
+Live 第 3 日批次及余额逐项相符,1,1,布尔,0,0,通过,,day_3.json
+Live 逐窗累计前沿、期限及批次去向，共 0 条事件,1,1,布尔,0,0,通过,,inference/Live/batch_ledger.csv
+Live 年末逐批余额与到达时间，共 0 条,1,1,布尔,0,0,通过,,inference/Live/pending.csv
+Live 期初＋新增－完成－超期－结转,0,0,实例小时,0,0,通过,,inference/Live/batch_ledger.csv
+Live 批次账 opening_instance_h,0,0.0,实例小时,0.0,1e-7,通过,,inference/Live/batch_ledger.csv
+Live 批次账 batch_arrivals_instance_h,0,0.0,实例小时,0.0,1e-7,通过,,inference/Live/batch_ledger.csv
+Live 批次账 batch_executed_instance_h,0,0.0,实例小时,0.0,1e-7,通过,,inference/Live/batch_ledger.csv
+Live 批次账 expired_instance_h,0,0.0,实例小时,0.0,1e-7,通过,,inference/Live/batch_ledger.csv
+Live 批次账 year_end_pending_instance_h,0,0.0,实例小时,0.0,1e-7,通过,,inference/Live/batch_ledger.csv
+Live 无完成量时等待留空,1,1,布尔,0,0,通过,,inference/Live/batch_ledger.csv
+Live 无新增或含期初时不混记超期率,1,1,布尔,0,0,通过,,inference/Live/batch_ledger.csv
+Batch 第 1 日批次及余额逐项相符,1,1,布尔,0,0,通过,,day_1.json
+Batch 第 2 日批次及余额逐项相符,1,1,布尔,0,0,通过,,day_2.json
+Batch 第 3 日批次及余额逐项相符,1,1,布尔,0,0,通过,,day_3.json
+Batch 逐窗累计前沿、期限及批次去向，共 144 条事件,1,1,布尔,0,0,通过,,inference/Batch/batch_ledger.csv
+Batch 年末逐批余额与到达时间，共 0 条,1,1,布尔,0,0,通过,,inference/Batch/pending.csv
+Batch 期初＋新增－完成－超期－结转,0,0,实例小时,0,0,通过,,inference/Batch/batch_ledger.csv
+Batch 批次账 opening_instance_h,0,0.0,实例小时,0.0,1e-7,通过,,inference/Batch/batch_ledger.csv
+Batch 批次账 batch_arrivals_instance_h,50.4,50.4,实例小时,0.0,1e-7,通过,,inference/Batch/batch_ledger.csv
+Batch 批次账 batch_executed_instance_h,50.4,50.4,实例小时,0.0,1e-7,通过,,inference/Batch/batch_ledger.csv
+Batch 批次账 expired_instance_h,0,0.0,实例小时,0.0,1e-7,通过,,inference/Batch/batch_ledger.csv
+Batch 批次账 year_end_pending_instance_h,0,0.0,实例小时,0.0,1e-7,通过,,inference/Batch/batch_ledger.csv
+Batch 按完成量加权平均等待,0,0.0,小时,0.0,1e-12,通过,,inference/Batch/batch_ledger.csv
+Batch 最长已完成等待,0,0,小时,0,0,通过,,inference/Batch/batch_ledger.csv
+Batch 超期率,0,0.0,比例,0.0,1e-12,通过,,inference/Batch/batch_ledger.csv

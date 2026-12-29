@@ -1,0 +1,28 @@
+start 2026-12-30T00:01:19+08:00 python 3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]
+C_crossday inventory {'mode': 'direct', 'total_hosts': 5, 'training_hosts': 2, 'inference_hosts': 3} hours 72
+training 0 471772
+inference ['Mixed', 'Live', 'Batch']
+business rows {'hosts': 5, 'host_states': 9, 'training_jobs': 3, 'training_slots': 14, 'inference_groups': 3, 'inference_slots': 8, 'inference_load': 216, 'card_states': 6}
+identical repeat 43
+custom_example inventory {'training_hosts': 96, 'inference_hosts': 4, 'total_hosts': 100, 'mode': 'direct'} hours 8760
+training 916 397349750
+inference ['Q1']
+business rows {'hosts': 100, 'host_states': 40164, 'training_jobs': 727, 'training_slots': 84344, 'inference_groups': 1, 'inference_slots': 12, 'inference_load': 8760, 'card_states': 0}
+Traceback (most recent call last):
+  File "Workload/step2\accept.py", line 64, in <module>
+    result=run(args.bundle.resolve())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "Workload/step2\accept.py", line 19, in run
+    assert plan(config,bundle,test_hours=hours)==out
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "Workload/step2\engine\driver.py", line 81, in plan
+    require(old==digests(path),'same output differs, select new --out: '+str([k for k in old.keys()|current.keys() if k!='files.csv' and old.get(k)!=current.get(k)][:10]))
+  File "Workload/step2\engine\base.py", line 15, in require
+    if not ok: raise ValueError(msg)
+               ^^^^^^^^^^^^^^^^^^^^^
+ValueError: same output differs, select new --out: ['training/end_state.json']
+{
+  "reason": "same output differs, select new --out: ['training/end_state.json']",
+  "start": "2026-12-30T00:01:19+08:00",
+  "status": "failed"
+}

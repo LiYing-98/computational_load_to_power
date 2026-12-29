@@ -1,0 +1,13 @@
+﻿item,expected,actual,unit,absolute_error,limit,status,position,evidence
+组清单与汇总一致,1,1,布尔,0,0,通过,,summary.json
+G01 逐窗累计前沿、期限及批次去向，共 17662 条事件,1,1,布尔,0,0,通过,,inference/G01/batch_ledger.csv
+G01 年末逐批余额与到达时间，共 0 条,1,1,布尔,0,0,通过,,inference/G01/pending.csv
+G01 期初＋新增－完成－超期－结转,0,0,实例小时,0,0,通过,,inference/G01/batch_ledger.csv
+G01 批次账 opening_instance_h,0,0.0,实例小时,0.0,1e-7,通过,,inference/G01/batch_ledger.csv
+G01 批次账 batch_arrivals_instance_h,2825976,2825976.0,实例小时,0.0,1e-7,通过,,inference/G01/batch_ledger.csv
+G01 批次账 batch_executed_instance_h,2825976,2825976.0,实例小时,0.0,1e-7,通过,,inference/G01/batch_ledger.csv
+G01 批次账 expired_instance_h,0,0.0,实例小时,0.0,1e-7,通过,,inference/G01/batch_ledger.csv
+G01 批次账 year_end_pending_instance_h,0,0.0,实例小时,0.0,1e-7,通过,,inference/G01/batch_ledger.csv
+G01 按完成量加权平均等待,0.00575635493364764527526951184692908085829610981861358409434182,0.005756354933647645,小时,2.7526951184692908085829610981861358409434182E-19,1e-12,通过,,inference/G01/batch_ledger.csv
+G01 最长已完成等待,1,1,小时,0,0,通过,,inference/G01/batch_ledger.csv
+G01 超期率,0,0.0,比例,0.0,1e-12,通过,,inference/G01/batch_ledger.csv

@@ -1,0 +1,182 @@
+{
+  "scenario_id": "C_crossday",
+  "purpose": "verification_only",
+  "year": 2027,
+  "timezone": "Asia/Shanghai",
+  "sources": {
+    "seren": "inputs/seren_jobs.csv",
+    "burst": "inputs/burst_weeks.csv"
+  },
+  "inventory": {
+    "mode": "direct",
+    "hosts": [
+      {
+        "host_id": "H01",
+        "pool": "training"
+      },
+      {
+        "host_id": "H02",
+        "pool": "training"
+      },
+      {
+        "host_id": "H03",
+        "pool": "inference"
+      },
+      {
+        "host_id": "H04",
+        "pool": "inference"
+      },
+      {
+        "host_id": "H05",
+        "pool": "inference"
+      }
+    ]
+  },
+  "synthetic_layout": {
+    "installed_gpus_per_host": 4,
+    "gpu_model": "scenario_gpu",
+    "hardware_id": "scenario_host",
+    "cpu_model": "scenario_cpu",
+    "sockets": 2,
+    "cooling": "air",
+    "power_profile_id": "pending_profile",
+    "idle_host_state": "standby",
+    "unused_slot_state": "inactive",
+    "allocation_order": "ascending_host_then_slot",
+    "power_binding": "scenario_unvalidated"
+  },
+  "training": {
+    "target_mode": "submitted_node_hours",
+    "target_node_hours": 0,
+    "training_seed": 89,
+    "period_keys": [
+      1
+    ],
+    "offsets_in_target_year_lengths": [
+      0
+    ],
+    "initial_state_at_first_period": {
+      "running": [
+        {
+          "job_id": "C1",
+          "submit": -4000,
+          "start": -3600,
+          "runtime_s": 108077,
+          "gpu_num": 5,
+          "source_nodes": 1,
+          "source_gpus_per_node": 5,
+          "hosts": [
+            "H01",
+            "H02"
+          ]
+        }
+      ],
+      "queued": [
+        {
+          "job_id": "C2",
+          "submit": -1500,
+          "runtime_s": 108095,
+          "gpu_num": 6,
+          "source_nodes": 1,
+          "source_gpus_per_node": 6
+        },
+        {
+          "job_id": "C3",
+          "submit": -1350,
+          "runtime_s": 64827,
+          "gpu_num": 3,
+          "source_nodes": 1,
+          "source_gpus_per_node": 3
+        }
+      ]
+    },
+    "month_factors": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "scheduler": "strict_fifo",
+    "gpu_count_policy": "preserve_total_cards",
+    "whole_host_exclusive": true
+  },
+  "inference": {
+    "inference_seed": 1217,
+    "normalization": "each_complete_source_week_before_crop",
+    "month_factors": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "groups": [
+      {
+        "group_id": "Mixed",
+        "pool_mode": "shared",
+        "instances": 1,
+        "cards_per_instance": 2,
+        "alpha": 1.15,
+        "batch_enabled": true,
+        "beta": 0.86,
+        "batch_deadline_hours": 9,
+        "reserve_fraction": 0.05,
+        "initial_batch_cohorts": [
+          {
+            "arrival": "2026-12-31T20:00:00+08:00",
+            "remaining_instance_h": 0.43
+          }
+        ],
+        "instance_hosts": [
+          "H03"
+        ]
+      },
+      {
+        "group_id": "Live",
+        "pool_mode": "online_only",
+        "instances": 1,
+        "cards_per_instance": 2,
+        "alpha": 0.6,
+        "batch_enabled": false,
+        "beta": 0,
+        "batch_deadline_hours": 3,
+        "reserve_fraction": 0,
+        "initial_batch_cohorts": [],
+        "instance_hosts": [
+          "H03"
+        ]
+      },
+      {
+        "group_id": "Batch",
+        "pool_mode": "batch_only",
+        "instances": 2,
+        "cards_per_instance": 2,
+        "alpha": 0,
+        "batch_enabled": true,
+        "beta": 0.35,
+        "batch_deadline_hours": 5,
+        "reserve_fraction": 0.1,
+        "initial_batch_cohorts": [],
+        "instance_hosts": [
+          "H04",
+          "H04"
+        ]
+      }
+    ]
+  }
+}

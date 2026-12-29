@@ -1,0 +1,189 @@
+{
+  "notice": "仅供校验器读取。不得从此文件向业务生成器注入结果、参数或默认值。",
+  "step1_review_commit": "98e24cbce60b8094d1f0775f1d50872a2d3eb134",
+  "source_sha256": {
+    "seren_jobs.csv": "651d24eda18f8448a0c78c7469e8e99186e6f0c678c68bbd0d088eb74c71a662",
+    "burst_weeks.csv": "0054e23a3f9e51b5f455cb9e2ce7aef8ff4c7d64c8a74e04a076d1957f91894f"
+  },
+  "cases": {
+    "A": {
+      "year": 2025,
+      "hours": 8760,
+      "cut_h": 48,
+      "weeks": 53,
+      "target_node_s": 17433100800,
+      "retained": 39063,
+      "submitted_node_s": 17438024097,
+      "online_mean": 0.2655530564851211,
+      "exec_mean_if_all_served": 0.46555305648512113,
+      "batch_arrivals_instance_h": 2825976.0,
+      "full_hours": 142,
+      "expired_instance_h": 0,
+      "year_end_pending_instance_h": 0,
+      "quarter_hours": 35040,
+      "n_train_hosts": 691,
+      "n_inference_hosts": 1613,
+      "batch_executed_instance_h": 2825976.0,
+      "first_3_week_offsets_days": [
+        26,
+        47,
+        47
+      ],
+      "fifo_independent_diagnostic": {
+        "fifo_start_left_node_h": 5558.9,
+        "fifo_end_left_node_h": 28764.485,
+        "fifo_executed_node_h": 4820689.9975,
+        "positive_wait_count": 22246,
+        "over_24h_count": 8534,
+        "unstarted_year_end": 147
+      }
+    },
+    "B": {
+      "year": 2040,
+      "hours": 8784,
+      "cut_h": 144,
+      "weeks": 54,
+      "target_node_s": 2276812800,
+      "retained": 4863,
+      "submitted_node_s": 2271350804,
+      "online_mean": 0.2137491905758421,
+      "exec_mean_if_all_served": 0.3507491905758421,
+      "batch_arrivals_instance_h": 3610.224,
+      "full_hours": 0,
+      "expired_instance_h": 0,
+      "year_end_pending_instance_h": 0,
+      "quarter_hours": 35136,
+      "n_train_hosts": 160,
+      "n_inference_hosts": 2,
+      "batch_executed_instance_h": 3610.224,
+      "first_3_week_offsets_days": [
+        33,
+        19,
+        19
+      ]
+    }
+  },
+  "budget_tests_using_A_unit": [
+    {
+      "it_capacity_mw": 50,
+      "training_share": 0.3,
+      "training_hosts": 691,
+      "inference_hosts": 1613
+    },
+    {
+      "it_capacity_mw": 49.11,
+      "training_share": 0.3,
+      "training_hosts": 672,
+      "inference_hosts": 1568
+    },
+    {
+      "it_capacity_mw": 50,
+      "training_share": 0.2,
+      "training_hosts": 460,
+      "inference_hosts": 1844
+    }
+  ],
+  "fifo_micro": {
+    "pool_hosts": 4,
+    "jobs_submit_min_hosts_duration_min": {
+      "A": [
+        0,
+        3,
+        120
+      ],
+      "B": [
+        10,
+        2,
+        60
+      ],
+      "C": [
+        20,
+        1,
+        30
+      ]
+    },
+    "start_min": {
+      "A": 0,
+      "B": 120,
+      "C": 120
+    },
+    "end_min": {
+      "A": 120,
+      "B": 180,
+      "C": 150
+    },
+    "wait_min": {
+      "A": 0,
+      "B": 110,
+      "C": 100
+    },
+    "executed_node_seconds": 30600,
+    "optional_origin": "2025-12-31T23:00:00+08:00",
+    "node_seconds_before_midnight": 10800,
+    "node_seconds_after_midnight": 19800
+  },
+  "batch_micro": {
+    "n": 1,
+    "initial_queue": 0,
+    "deadline_h": 2,
+    "reserve_fraction": 0,
+    "beta": 0.2,
+    "online": [
+      1,
+      0.9,
+      0.6
+    ],
+    "batch_served": [
+      0,
+      0.1,
+      0.4
+    ],
+    "batch_expired": [
+      0,
+      0,
+      0.1
+    ],
+    "queue_at_end": [
+      0.2,
+      0.3,
+      0
+    ],
+    "rho_exec": [
+      1,
+      1,
+      1
+    ]
+  },
+  "continuous_examples": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0.03,
+      0,
+      0.03
+    ],
+    [
+      0.03,
+      0.2,
+      0.23
+    ],
+    [
+      0.473,
+      0,
+      0.473
+    ],
+    [
+      0.501,
+      0,
+      0.501
+    ],
+    [
+      1,
+      0,
+      1
+    ]
+  ]
+}

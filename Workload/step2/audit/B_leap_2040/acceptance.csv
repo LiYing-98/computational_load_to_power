@@ -1,0 +1,110 @@
+﻿item,expected,actual,unit,absolute_error,limit,status,position,evidence
+SHA256 binding.json,1,1,布尔,0,0,通过,,binding.json
+SHA256 business/card_states.csv,1,1,布尔,0,0,通过,,business/card_states.csv
+SHA256 business/host_states.csv,1,1,布尔,0,0,通过,,business/host_states.csv
+SHA256 business/hosts.csv,1,1,布尔,0,0,通过,,business/hosts.csv
+SHA256 business/inference_groups.csv,1,1,布尔,0,0,通过,,business/inference_groups.csv
+SHA256 business/inference_load.csv,1,1,布尔,0,0,通过,,business/inference_load.csv
+SHA256 business/inference_slots.csv,1,1,布尔,0,0,通过,,business/inference_slots.csv
+SHA256 business/manifest.json,1,1,布尔,0,0,通过,,business/manifest.json
+SHA256 business/training_jobs.csv,1,1,布尔,0,0,通过,,business/training_jobs.csv
+SHA256 business/training_slots.csv,1,1,布尔,0,0,通过,,business/training_slots.csv
+SHA256 business_index.csv,1,1,布尔,0,0,通过,,business_index.csv
+SHA256 effective.json,1,1,布尔,0,0,通过,,effective.json
+SHA256 hourly.csv,1,1,布尔,0,0,通过,,hourly.csv
+SHA256 inference/G01/batch_ledger.csv,1,1,布尔,0,0,通过,,inference/G01/batch_ledger.csv
+SHA256 inference/G01/hourly.csv,1,1,布尔,0,0,通过,,inference/G01/hourly.csv
+SHA256 inference/G01/pending.csv,1,1,布尔,0,0,通过,,inference/G01/pending.csv
+SHA256 inference/G01/week_draws.csv,1,1,布尔,0,0,通过,,inference/G01/week_draws.csv
+SHA256 inference/source_weeks.csv,1,1,布尔,0,0,通过,,inference/source_weeks.csv
+SHA256 inference/summary.json,1,1,布尔,0,0,通过,,inference/summary.json
+SHA256 inventory.csv,1,1,布尔,0,0,通过,,inventory.csv
+SHA256 placement.csv,1,1,布尔,0,0,通过,,placement.csv
+SHA256 requested.json,1,1,布尔,0,0,通过,,requested.json
+SHA256 run.json,1,1,布尔,0,0,通过,,run.json
+SHA256 summary.json,1,1,布尔,0,0,通过,,summary.json
+SHA256 training/after_year.csv,1,1,布尔,0,0,通过,,training/after_year.csv
+SHA256 training/end_state.json,1,1,布尔,0,0,通过,,training/end_state.json
+SHA256 training/hourly.csv,1,1,布尔,0,0,通过,,training/hourly.csv
+SHA256 training/ledger.csv,1,1,布尔,0,0,通过,,training/ledger.csv
+SHA256 training/not_retained.csv,1,1,布尔,0,0,通过,,training/not_retained.csv
+SHA256 training/periods.csv,1,1,布尔,0,0,通过,,training/periods.csv
+SHA256 training/running_by_hour.csv,1,1,布尔,0,0,通过,,training/running_by_hour.csv
+SHA256 training/start_state.json,1,1,布尔,0,0,通过,,training/start_state.json
+SHA256 training/summary.json,1,1,布尔,0,0,通过,,training/summary.json
+SHA256 training/weights.csv,1,1,布尔,0,0,通过,,training/weights.csv
+seren 原件,1,1,布尔,0,0,通过,,inputs/seren_jobs.csv
+burst 原件,1,1,布尔,0,0,通过,,inputs/burst_weeks.csv
+目标台秒,2276812800.00,2276812800,台秒,0.00,0,通过,,training/summary.json
+实交作业ID恰为时域交集,1,1,布尔,0,0,通过,,business/training_jobs.csv
+逐作业源行核对,4863,4863,条,0,0,通过,,training/ledger.csv
+最早释放时刻独立重排,4863,4863,条,0,0,通过,,training/ledger.csv
+retained,4863,4863,条,0,0,通过,,training/ledger.csv
+rejected_jobs,0,0,条,0,0,通过,,training/ledger.csv
+start_left_node_s,0,0,node_s,0,0,通过,,training/ledger.csv
+submitted_node_s,2271350804,2271350804,node_s,0,0,通过,,training/ledger.csv
+rejected_node_s,0,0,node_s,0,0,通过,,training/ledger.csv
+executed_node_s,2271350804,2271350804,node_s,0,0,通过,,training/ledger.csv
+end_left_node_s,0,0,node_s,0,0,通过,,training/ledger.csv
+node_s 全年守恒,2271350804,2271350804,node_s,0,0,通过,,training/ledger.csv
+node_s 物理交叠,2271350804,2271350804,node_s,0,0,通过,,business/training_slots.csv
+start_left_gpu_s,0,0,gpu_s,0,0,通过,,training/ledger.csv
+submitted_gpu_s,18170806432,18170806432,gpu_s,0,0,通过,,training/ledger.csv
+rejected_gpu_s,0,0,gpu_s,0,0,通过,,training/ledger.csv
+executed_gpu_s,18170806432,18170806432,gpu_s,0,0,通过,,training/ledger.csv
+end_left_gpu_s,0,0,gpu_s,0,0,通过,,training/ledger.csv
+gpu_s 全年守恒,18170806432,18170806432,gpu_s,0,0,通过,,training/ledger.csv
+gpu_s 物理交叠,18170806432,18170806432,gpu_s,0,0,通过,,business/training_slots.csv
+等待大于零,3059,3059,条,0,0,通过,,training/ledger.csv
+超过一天,2150,2150,条,0,0,通过,,training/ledger.csv
+年末未启,0,0,条,0,0,通过,,training/ledger.csv
+等待 mean,136029.95681677976557680444170265268352868599629858112276,136029.95681677977,s,4.42319555829734731647131400370141887724E-12,1e-7,通过,,training/ledger.csv
+等待 median,53822,53822.0,s,0.0,1e-7,通过,,training/ledger.csv
+等待 p95,479698.1,479698.0999999999,s,1E-10,1e-7,通过,,training/ledger.csv
+物理逐时行数,8784,8784,h,0,0,通过,,physical_hourly.csv
+独立逐时交叠差异 active_node_s,0,0,h,0,0,通过,,physical_hourly.csv
+独立逐时交叠差异 active_gpu_s,0,0,h,0,0,通过,,physical_hourly.csv
+G01 online、queue、JP列最大绝对误差,0,9.9551569506726457399103139013453E-25,比例或实例小时,9.9551569506726457399103139013453E-25,1e-12,通过,,inference/G01/hourly.csv
+G01 zero_demand_hours,225,225,h,0,0,通过,,inference/G01/hourly.csv
+G01 low_demand_hours,2816,2816,h,0,0,通过,,inference/G01/hourly.csv
+G01 zero_exec_hours,0,0,h,0,0,通过,,inference/G01/hourly.csv
+G01 low_exec_hours,0,0,h,0,0,通过,,inference/G01/hourly.csv
+G01 full_hours,0,0,h,0,0,通过,,inference/G01/hourly.csv
+G01 backlog_hours,0,0,h,0,0,通过,,inference/G01/hourly.csv
+G01 online_mean,0.21374919057584210772786974766013579351157166710235553795,0.2137491905758421,比例,7.72786974766013579351157166710235553795E-18,1e-12,通过,,inference/G01/hourly.csv
+G01 exec_mean,0.35074919057584210772786974766013579351157166710235553795,0.3507491905758421,比例,7.72786974766013579351157166710235553795E-18,1e-12,通过,,inference/G01/hourly.csv
+G01 opening_instance_h,0,0.0,实例小时,0.0,1e-7,通过,,inference/G01/hourly.csv
+G01 batch_arrivals_instance_h,3610.224,3610.224,实例小时,0.000,1e-7,通过,,inference/G01/hourly.csv
+G01 expired_instance_h,0,0.0,实例小时,0.0,1e-7,通过,,inference/G01/hourly.csv
+G01 batch_executed_instance_h,3610.224,3610.224,实例小时,0.000,1e-7,通过,,inference/G01/hourly.csv
+G01 year_end_pending_instance_h,0,0.0,实例小时,0.0,1e-7,通过,,inference/G01/hourly.csv
+G01 max_queue_instance_h,0,0.0,实例小时,0.0,1e-7,通过,,inference/G01/hourly.csv
+G01 online_unserved_instance_h,0,0.0,实例小时,0.0,1e-7,通过,,inference/G01/hourly.csv
+G01 逐窗FIFO、期限、源周全部一致,1,1,布尔,0,0,通过,,inference/G01/hourly.csv
+刻钟数,35136,35136,刻钟,0,0,通过,,business/manifest.json
+总台数,162,162,台,0,0,通过,,business/hosts.csv
+训练作业,4863,4863,项,0,0,通过,,business/training_jobs.csv
+推理参与卡,12,12,卡,0,0,通过,,business/inference_slots.csv
+未参与卡秒,126489600,126489600,卡秒,0,0,通过,,business/card_states.csv
+B/year,2040,2040,整数,0,0,通过,,summary.json
+B/hours,8784,8784,整数,0,0,通过,,summary.json
+B/quarter_hours,35136,35136,整数,0,0,通过,,summary.json
+B/cut_h,144,144,整数,0,0,通过,,summary.json
+B/weeks,54,54,整数,0,0,通过,,summary.json
+B/target_node_s,2276812800,2276812800,整数,0,0,通过,,summary.json
+B/retained,4863,4863,整数,0,0,通过,,summary.json
+B/submitted_node_s,2271350804,2271350804,整数,0,0,通过,,summary.json
+B/online_mean,0.2137491905758421,0.2137491905758421,比例,0E-16,1e-12,通过,,summary.json
+B/exec_mean_if_all_served,0.3507491905758421,0.3507491905758421,比例,0E-16,1e-12,通过,,summary.json
+B/batch_arrivals_instance_h,3610.224,3610.224,实例小时,0.000,1e-7,通过,,summary.json
+B/full_hours,0,0,整数,0,0,通过,,summary.json
+B/expired_instance_h,0,0.0,实例小时,0.0,1e-7,通过,,summary.json
+B/year_end_pending_instance_h,0,0.0,实例小时,0.0,1e-7,通过,,summary.json
+B/n_train_hosts,160,160,整数,0,0,通过,,summary.json
+B/n_inference_hosts,2,2,整数,0,0,通过,,summary.json
+B/batch_executed_instance_h,3610.224,3610.224,实例小时,0.000,1e-7,通过,,summary.json
+首三周 0,33,33,相对日,0,0,通过,,inference/G01/week_draws.csv
+首三周 1,19,19,相对日,0,0,通过,,inference/G01/week_draws.csv
+首三周 2,19,19,相对日,0,0,通过,,inference/G01/week_draws.csv
+B/推理卡数,12,12,卡,0,0,通过,,placement.csv
+B/余卡,4,4,卡,0,0,通过,,business/card_states.csv
