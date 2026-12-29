@@ -1,0 +1,20 @@
+--- a/JointPower/step1/revision/jp_metrics.py
++++ b/JointPower/step1/revision/jp_metrics.py
+@@ -3,7 +3,7 @@
+ from collections import defaultdict
+ from datetime import timedelta
+ from jp_io import date,require,span
+-METHODS='direct reference low_proxy zero_proxy gap_interpolation high_interpolation missing'.split()
++METHODS='direct reference_anchor low_proxy zero_proxy high_endpoint_interpolation missing'.split()
+ PARTS='infer_gpu infer_cpu infer_residual train_gpu train_cp train_rp nonrun_gpu idle server shared it cooling other_aux supply_loss center'.split()
+ def complete(values):
+     nums=list(values)
+@@ -81,7 +81,7 @@
+     done=c['kWh'] is not None
+     fullhour=done and all(r['full_bucket'] for r in h)
+     all_methods={r['planning_method']:r for r in cov if r['group_id']=='__all__'}
+-    est=fsum(all_methods[k]['gpu_kWh'] for k in METHODS[2:6])
++    est=fsum(all_methods[k]['gpu_kWh'] for k in ("low_proxy", "zero_proxy", "high_endpoint_interpolation"))
+     denom=all_methods['direct']['known_gpu_kWh_denominator']
+     return dict(scenario_id=m['scenario_id'],site_id=m['site_id'],start=m['start'],end=m['end'],duration_s=sec,
+         valid_s=c['valid_s'],missing_s=c['missing_s'],known_center_kWh=c['known_kWh'],window_count=len(q),hour_count=len(h),

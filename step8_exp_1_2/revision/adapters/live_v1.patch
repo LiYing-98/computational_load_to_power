@@ -1,0 +1,77 @@
+--- a/cluster/step1/src/live.py
++++ b/cluster/step1/src/live.py
+@@ -1,5 +1,6 @@
+ """Explicit Node v6.2 GPU-only adapter. No snapshot, training or measured label path."""
+ import atexit
++import bridge
+ from copy import deepcopy
+ from functools import lru_cache
+ import hashlib
+@@ -12,9 +13,9 @@
+ import sys
+ import tempfile
+ 
+-BASE = Path(__file__).resolve().parents[1]
++BASE = bridge.ROOT / "cluster/step1"
+ ROOT = BASE.parents[1]
+-WORK = BASE / ".runtime/live"
++WORK = bridge.HERE / ".runtime/live"
+ PIN_FILE = BASE / "src/live_pins.json"
+ CAT = "step5/.packages/catboost/"
+ MATRIX = "step8/02_feature_engineering/feature_contract.json"
+@@ -77,7 +78,9 @@
+     def __init__(self):
+         sys.dont_write_bytecode = True
+         self.pins = read_pins()
+-        self.version = signature(self.pins)
++        if signature(self.pins) != bridge.BASE_VERSION:
++            raise ValueError("unexpected original model identity")
++        self.version = bridge.VERSION
+         WORK.mkdir(parents=True, exist_ok=True)
+         self.home = tempfile.TemporaryDirectory(dir=WORK, prefix="api-")
+         self.root = Path(self.home.name)
+@@ -92,6 +95,14 @@
+ 
+     def _setup(self):
+         self.stage("both")
++        # Install two separately pinned Node overlays in this private session only.
++        for name in ("anchor6.py", "engine6.py"):
++            target = self.root / "Node/step6/src" / name
++            content = Path(__file__).with_name(name).read_bytes()
++            if hashlib.sha256(content).hexdigest() != bridge.PINS["bindings"][name]["result"]:
++                raise ValueError("unverified Node overlay")
++            target.write_bytes(content)
++            self.sources["revision/" + name] = hashlib.sha256(content).hexdigest()
+         for mod in ("base6", "anchor6", "engine6", "predict_power_ratio", "ratio_methods", "step8"):
+             if mod in sys.modules:
+                 raise ValueError("已导入其他上游实例，请在干净进程执行 " + mod)
+@@ -295,8 +306,8 @@
+                 return deepcopy(self.cache[cache_key])
+             s.ready(mode)
+             response = s.engine.solve(q)
+-            self.trace.append(dict(version=s.version, request_sha256=signature(q), request=q, response=response))
+-            result.update(request_sha256=signature(q), model_version=s.version, node_scope=q["scope"],
++            self.trace.append(dict(version=s.version, request_sha256=signature([s.version, q]), request=q, response=response))
++            result.update(request_sha256=signature([s.version, q]), model_version=s.version, node_scope=q["scope"],
+                           node_status=response["status"], node_reason=response["reason"])
+             if response["status"] == "rejected":
+                 msg = response["reason"]
+@@ -314,10 +325,14 @@
+                 return stop("上游身份、口径或权限异常 " + ",".join(conflicts))
+             g, k, w = (response[a] for a in ("G_group_W", "k", "reference_W"))
+             status = response["support_status"]
+-            if g is not None and (k is None or w is None or abs(g - w*k) > 1e-6 or
+-                                  not ((rho == 1 and k == 1 and status == "defined_reference_anchor")
+-                                       or (0 < rho < 1 and status == "observed_neighbourhood"))):
+-                return stop("功率与支持域不一致")
++            if g is not None and not (
++                    bridge.valid(response, rho, k) and bridge.positive(g) and bridge.positive(w)
++                    and abs(g - w*k) <= 1e-6):
++                return stop("功率与策略、原支持域或版本不一致")
++            if rho is not None and 0 < rho <= 1:
++                if response.get("prediction_available") != (g is not None):
++                    return stop("模型可用性与功率响应矛盾")
++                result.update(bridge.diagnostics(response))
+             result.update({key: response[key] for key in ("reference_W", "k", "G_group_W", "support_status",
+                            "prediction_key", "warnings", "regime", "model_id")})
+             result["reason"] = "" if g is not None else response["reason"]

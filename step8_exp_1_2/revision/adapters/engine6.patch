@@ -1,0 +1,41 @@
+--- a/Node/step6/src/engine6.py
++++ b/Node/step6/src/engine6.py
+@@ -4,6 +4,7 @@
+ Exact decimal arithmetic is kept until serialization, including epoch seconds.
+ """
+ import csv
++import bridge
+ from decimal import Decimal
+ from fractions import Fraction as F
+ from functools import lru_cache
+@@ -614,6 +615,12 @@
+         k=get(gpu,'k',positive=True)
+         regime=gpu.get('regime')
+         status=gpu.get('support_status')
++        planning='anchor' in q and mode=='P' and 'policy_version' in gpu
++        permitted=(bridge.valid(gpu,gpu['rho'],gpu.get('k')) if planning
++                   else status=='observed_neighbourhood')
++        if planning:
++            require(permitted or k is None and not gpu['prediction_available'],'invalid GPU contract')
++            extra.update(bridge.diagnostics(gpu))
+         if rho is None:
+             missing.append('缺 ρ 或可信 Q_ref，仅能提供相对需求网格')
+             extra['rho_grid']=[.1,.25,.5,.75,.9,1.]
+@@ -633,7 +640,7 @@
+             if 'reference_window_id' in identity:
+                 require(identity['reference_window_id']!=identity.get('target_window_id',identity.get('window_id')),
+                         '同一窗不能声明两个负荷')
+-            if status!='observed_neighbourhood':
++            if not permitted:
+                 missing.append('相对模型不支持该请求 '+str(status))
+         else:
+             require('anchor' in q and k is None,'未知需求模式')
+@@ -656,7 +663,7 @@
+                 if name in item:
+                     require(item[name]==v,'重复声明冲突 '+name)
+         supported=(rho is not None and 0<rho<=1 and
+-                   (regime=='backlogged_reference' or status=='observed_neighbourhood'))
++                   (permitted or (not planning and regime=='backlogged_reference')))
+         if not supported:
+             k=None
+         if supported and ref is not None and k is not None:

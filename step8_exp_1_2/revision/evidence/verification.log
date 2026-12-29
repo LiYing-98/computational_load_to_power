@@ -1,0 +1,92 @@
+test_planning.py
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 2.685s
+
+OK
+
+test_adapters.py
+test_bad_status_or_identity (__main__.Integration.test_bad_status_or_identity) ... ok
+test_low_missing_not_imputed_and_cache (__main__.Integration.test_low_missing_not_imputed_and_cache) ... ok
+test_mixed_methods (__main__.Integration.test_mixed_methods) ... ok
+test_pinned_overlays (__main__.Integration.test_pinned_overlays) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.965s
+
+OK
+
+check_scan.py
+{
+  "result": "PASS",
+  "policy_version": "planning_continuous_v1",
+  "registered": 565,
+  "variable_support": 487,
+  "no_variable_support": 78,
+  "variable_domain": {
+    "supported": 487,
+    "outside_reference_feature_support": 72,
+    "unobserved_reference_configuration": 6
+  },
+  "supported_by_split": {
+    "development": 393,
+    "confirmatory": 94
+  },
+  "singleton_ranges": 0,
+  "uniform_probes": 101,
+  "totals": {
+    "n_probes": 68116,
+    "n_direct": 41416,
+    "n_sparse_direct": 4780,
+    "n_high_endpoint_interpolation": 15510,
+    "n_reference_anchor": 565,
+    "n_not_available": 10625
+  },
+  "in_range_checks": 57413,
+  "max_abs_k_error": 2.220446049250313e-16,
+  "notes": "API ratios only. The 100% identity does not certify a Step8 absolute prediction."
+}
+
+evaluate_history.py
+{
+  "result": "PASS",
+  "split": "historical_confirmatory",
+  "candidate": "B3_extra_trees",
+  "pairs": 415,
+  "raw_max_abs_diff": 0.0,
+  "strict_matched": 415,
+  "node_X_matched": 415,
+  "W_optional_checked": 415,
+  "original_supported_max_abs_diff": 0.0,
+  "old_JP_live_count": 30,
+  "subsets": {
+    "original_supported": 330,
+    "unobserved_reference_configuration": 50,
+    "high": 19,
+    "gap": 11,
+    "below_min": 5
+  },
+  "coverage_strict_direct_revised": [
+    330,
+    341,
+    360
+  ],
+  "weights": "Within subset: equal model / scan group / reference curve / pair",
+  "W_evaluation": "measured P_ref_total_W * k; legacy JP k = planning_group_W / predicted reference_W",
+  "transfer_validation_status": "not_yet_validated"
+}
+subset method  pairs  models  groups  references  k_MAE_pp  k_RMSE_pp      W_MAE
+   gap    raw     11       2       3          10 11.840930  13.102599 310.409984
+   gap     jp     11       2       3          10 11.913521  13.105560 311.164239
+   gap    new     11       2       3          10 11.840930  13.102599 310.409984
+  high    raw     19       4       7          17  5.605347   7.358136  97.067065
+  high     jp     19       4       7          17  4.998923   6.446346  95.960890
+  high    new     19       4       7          17  4.998923   6.446346  95.960890
+
+plot_curves.py
+P0010 1211 probes, k_end = 0.989319793566052
+P0123 1209 probes, k_end = 1.1124921906905325
+P0506 1209 probes, k_end = 1.0254308224540896
+
+check_joint.py
+PASS Counter({'direct': 17, 'high_endpoint_interpolation': 6, 'low_proxy': 4, 'reference_anchor': 4, 'missing': 4, 'zero_proxy': 3}) fixtures ['within_day', 'artifact']

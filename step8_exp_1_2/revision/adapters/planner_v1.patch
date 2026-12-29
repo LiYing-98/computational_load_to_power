@@ -1,0 +1,29 @@
+--- a/JointPower/step1/revision/planning.py
++++ b/JointPower/step1/revision/planning.py
+@@ -5,7 +5,7 @@
+ from decimal import Decimal,localcontext
+ import argparse,sys,json,platform,hashlib
+ from jp_io import R,ROOT,K,read,span,index,write,sha,obj,require,dump,COLUMNS
+-from jp_metrics import PARTS,complete,coverage,aggregate,summary
++from metrics_v1 import PARTS,complete,coverage,aggregate,summary
+ 
+ def trace(biz,catalog,predictor):
+     groups=index(biz['inference_groups'],'group_id')
+@@ -69,7 +69,7 @@
+     return {x.relative_to(folder).as_posix():sha(x) for d in ('business','site') for x in sorted((folder/d).rglob('*')) if x.is_file()}
+ def model_audit(root,biz,catalog):
+     """Informational inventory of the complete trusted registry, independent of path selection."""
+-    from jp_rho import VERSION,LIVE_SHA
++    from jp_rho_v1 import VERSION,LIVE_SHA
+     paths={}
+     issues=[]
+     try:
+@@ -106,7 +106,7 @@
+             import jp_site,jp_train
+             s=jp_site.Site(biz,catalog,site,weather,root)
+             t=jp_train.prepare(biz,catalog,root)
+-        from jp_rho import Predictor
++        from jp_rho_v1 import Predictor
+         dump(out/'model_inventory.json',model_audit(Path(root),biz,catalog))
+         predictor=Predictor(root)
+         rows,issues=trace(biz,catalog,predictor)

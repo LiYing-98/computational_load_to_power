@@ -1,0 +1,41 @@
+--- a/Node/step6/src/anchor6.py
++++ b/Node/step6/src/anchor6.py
+@@ -1,5 +1,6 @@
+ """Read-only binding to the six Step8 pipelines and the locked ratio API. No training code."""
+ from base6 import *
++import bridge
+ from functools import lru_cache
+ sys.dont_write_bytecode=True
+ os.environ['MPLCONFIGDIR']=str(R/'.runtime/mpl')
+@@ -104,10 +105,8 @@
+ def spec(row):
+     return {k:clean(row[k]) for k in FIELDS}
+ def variable(rho,attrs):
+-    api=ratio_api()
+-    ans=api(relative_request_load=rho,reference_pre_features=attrs,regime='backlogged_reference' if rho==1 else 'variable_load')
+-    require(ans['predicted_power_W'] is None and ans['transfer_validation_status']=='not_yet_validated','实测锚点不得进入')
+-    return ans
++    ratio_api()  # verify the original lock, implementation and artifact first
++    return bridge.variable(rho,attrs)
+ @lru_cache(None)
+ def ratios():
+     import pandas as pd
+@@ -185,15 +184,17 @@
+             else:w=float(frozen(level).loc[ref,'y_pred_total'])
+     regime='backlogged_reference' if rho==1 else 'variable_load'
+     why=[]
++    diagnostics={}
+     if w is None:why.append('该层无参考部署绝对输出')
+     if rho is None:support='need_relative_load';why.append('缺相对需求或有依据的参考容量，可给相对情景')
+     elif rho==0:support='idle_separate';why.append('零需求需另核待机或空闲功率')
+     elif rho>1:support='overload';why.append('超出容量研究域')
+     elif method!='replay':
+         ans=variable(rho,spec(base))
++        diagnostics=bridge.diagnostics(ans)
+         ratio=ans['predicted_power_ratio'];support=ans['support_status'];warnings+=ans['warnings']
+     if ratio is None:why.append(support)
+-    return dict(source='predicted',method=method,info_mode=info,model_id=model,level=level,
++    return dict(**diagnostics,source='predicted',method=method,info_mode=info,model_id=model,level=level,
+         prediction_key=(pair or profile)+'/'+level+'/'+str(rho),gpu_count=int(base['x_hardware_num_gpus']),
+         gpu_model=base['x_hardware_gpu_model'],regime=regime,rho=rho,reference_W=w,k=ratio,
+         G_group_W=w*ratio if w is not None and ratio is not None else None,
