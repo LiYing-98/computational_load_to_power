@@ -1,0 +1,25 @@
+﻿编号,项目,最低要求,状态,实际结果,容差或规则,最大偏差,首个差异,复现命令,证据相对路径,限制与后续
+V01,版本与隔离,只读基线、导入路径、关键源文件、原始数据与工作区保全,通过,包14/14，关键文件12/12，基线1400项逐文件与819a7c4一致,Git对象与SHA-256,0个项目文件差异,发布树另有test.txt,python -B -X utf8 verify211.py,runs/01/version.json,未切换工作区，另见preservation.json
+V02,原版复现,两策略共24组，保留震荡、5秒中断和冷态对照,通过,24/24，400热上限59次切换，614 kW第二窗仅5秒,原始结果逐值,与包内同口径结果一致,无超差,python -B -X utf8 kit/External_Cooling_step2_v2.1.1_二次专项修正执行包/checks/check_cases.py baseline --baseline ../revision --out runs/04/old,runs/02/old/checks.json,旧版反例属于复现通过
+A01,独立上限,400热上限，两扰动各59→1次，61分钟恢复,通过,两策略两扰动前60分钟均1次，第61分钟恢复,逐分钟模式和次数,0次,相对旧版第3分钟保持DX,python -B -X utf8 kit/External_Cooling_step2_v2.1.1_二次专项修正执行包/checks/check_cases.py candidate --baseline ../revision --model src --module cooling21 --out runs/04/new,runs/02/arithmetic/reentry.csv,恢复段另计
+A02,比例敏感性,0、0.001、0.005和0.01，恢复时刻及电量对照,通过,0时59次，其余各1次，1%时第62分钟恢复,分段积分，模式精确,无超差,0.01在第61分钟保持DX,python -B -X utf8 tests/reckon211.py runs/04,runs/02/arithmetic/reentry.csv,按前60分钟重算，原工具跨至61分钟
+A03,等号与邻值,398已锁，400未锁，量纲、容量边界及非法参数,通过,398等号和向下邻值放行，向上拒绝，400未锁放行,比较原值，不加容差,0项判据偏差,无,python -B -X utf8 tests/edges211.py --out runs/04/edges,runs/02/edges/fixed_thresholds.json.gz,所有策略结果见同目录summary.json
+A04,无误置锁,缺省上限、800未截顶、纯温度退出、共享与实时限额,通过,无独立上限或800未截顶、温度、限额和共享扰动未误置锁,布尔量精确,0项,无,python -B -X utf8 tests/edges211.py --out runs/04/edges,runs/02/edges/fixed_exclusions.json.gz,静态共享与实时可用分开验证
+A05,保护及组合,已锁仍允许唯一冷源接替，足额和限能力分开验收,通过,已锁399热请求及超过400热请求均能由合法FC供冷，停冷保留锁,行为精确,0项,相对旧版无模式的低温不足已接管,python -B -X utf8 tests/edges211.py --out runs/04/edges,runs/02/edges/fixed_protection.json.gz,正常进入、保护和限能力分别计数
+A06,留出试验,更换硬件上限、负荷和初态，无特定容量或日期分支,通过,317 kW热，初温24.3℃，8步模式完全相符,通用,5.69e-14 kW热以内,无超差,python -B -X utf8 tests/edges211.py --out runs/04/edges,runs/02/edges/summary.json,受控留出，无实测含义
+B01,低温恢复,614阶跃有效900秒，峰温、末温、电能、冷量、短缺逐步核对,通过,614后窗900秒，峰24.081566℃，末24.000912℃，电量27.289552kWh,按相同步长逐段,专项最大功率差5.69e-14 kW以内,相对原版第5秒产生有效结果,python -B -X utf8 kit/External_Cooling_step2_v2.1.1_二次专项修正执行包/checks/check_cases.py candidate --baseline ../revision --model src --module cooling21 --out runs/04/new,runs/02/new/fixed_150_614_5s.json,325秒限能力，330秒请求未满足
+B02,真实不足,950阶跃越带仍完整，1050阶跃到30℃止，前缀和空值正确,通过,950越带后仍完整，1050在654.937834秒止，整窗未知,子步插值及空值精确,无超差,相对旧版第0秒仍能供冷,python -B -X utf8 tests/reckon211.py runs/04,runs/02/arithmetic/transient.csv,不能用18.457125kWh作整窗量
+B03,拒绝与停机,禁用、越域、缺测、上限为零、无请求和余冷,通过,禁用、超域、零限额、缺测、余冷均逐项通过,模式与空值精确,0项,无,python -B -X utf8 tests/edges211.py --out runs/04/edges,runs/02/edges/fixed_exclusions_cold.json.gz,无可信状态不续算
+B04,限制与积分,5与2.5秒，热残差、爬坡、动作、电限额、受限秒数与事件,通过,5秒与2.5秒分算，614主步爬坡与限能力重合10秒,热残差绝对1e-6kJ或相对1e-9,单步5.37e-11，整段1.23e-9 kJ以内,步长差异另列,python -B -X utf8 tests/reckon211.py runs/04,runs/02/arithmetic/fine_minus_main.csv,动作限额另见edges
+B05,对照,恒定614、150到600、室外15℃、室外−10℃及以下,通过,恒614平衡，600全窗，15℃为FC5秒及DX895秒，低温越域拒绝,通用,无超差,无,python -B -X utf8 tests/edges211.py --out runs/04/edges,runs/02/edges/summary.json,详细数值在contrasts
+T01,独立复算,候选36组，单独留存原生步、最大误差及首差,通过,36组候选另加8条旧波形，共430822项比较,连续量通用，离散精确,功率5.69e-14 kW以内,无超差，微小非零首差逐组列出,python -B -X utf8 tests/reckon211.py runs/04,runs/02/arithmetic/detail.json,原生步在native_checked
+T02,历史回归,23单测、18设备、17切换、16接口，列明有意的行为变化,通过,23单测、18设备、17切换、16接口全部通过,旧断言及检查器,0项失败,低温不足及独立上限按新规则,python -B -X utf8 tests/history211.py runs/04/regression,runs/02/regression/,仅切换被测模块及测试输入定位
+T03,原保护逻辑,固定阈值与温差滞回、59次强制切换及30次保护,通过,单阈值60对双阈值2，H试验59对0，强制59次含30次保护,计数精确,0次,无,python -B -X utf8 tests/history211.py runs/04/regression,runs/02/regression/switch_report.json,不以减少强制切换为目标
+T04,全状态恢复,锁内、限能中、7+893秒、跨日跨月、步中变限、损坏和旧版本,通过,锁内跨日和月，7+893秒，步中限制、坏状态和旧版均复核,状态与摘要一致,0个状态差异,开发首差为整数与浮点序列化，已修正,python -B -X utf8 tests/edges211.py --out runs/04/edges,runs/02/edges/summary.json,22组含54项预期拒绝
+Y01,年度数值,B和C各两策略，季节覆盖，12表对照及独立复算,通过,4条全年与三季独立复算，12表175248行通过,旧列与独立热量对账,旧列0，年度独立功率5.69e-14 kW以内,无超差,python -B -X utf8 tests/year211.py runs/04,runs/02/year_compare.json,空动作，无新增分支，另见audit/errors.csv
+Y02,年度重启,每条轨迹逐日364次和跨月11次，35040个刻钟与连续路径一致,通过,每条各364与11次重启，35040窗逐一匹配,完整状态和输出摘要,0项,无,python -B -X utf8 tests/year211.py runs/04,runs/02/year/,每日JSON往返，跨月实际存盘
+J01,接口回放,两组参数两策略各四样例，另测−10℃低负荷下限,通过,B和C各两策略回放4例，极冷6610.938秒到边界,通用,72h刻钟电量小于9e-16 kWh,无超差,python -B -X utf8 tests/joint211.py --out runs/04/joint,runs/02/joint/summary.json,续6历史输入，未换正式程序
+J02,动作和缺口,显式动作、批量逐步对照、前缀不补零、PSD单次、状态接口,通过,动作对齐及合拆窗匹配，缺测从903秒起保留有效前缀,通用,合拆窗电量小于1.12e-16 kWh,无超差,python -B -X utf8 tests/joint211.py --out runs/04/joint,runs/02/joint/C/actions_split_fixed.csv,PSD仅传一个电功率字段，未做全站变更
+J03,实际业务覆盖,有上游功率时按范围执行，无则留缺项清单与检查入口,待上游,盘点无同业务同站2025年完整AC及气象初态,输入证据须匹配,不可计算,未取得可核实年度输入,python -B -X utf8 tests/coverage211.py --out runs/04/business,runs/02/business/inventory.json,需续6提供功率及同步场站资料，见handoff/business.md
+D01,证据等级,合成年、业务、设备和场站证据分开，无实测不得计入通过,通过,已区分合成年、业务、设备及场站四类证据,按证据分级,不适用,无新实测,python -B -X utf8 verify211.py,acceptance.md,设备与场站精度仍未验证
+D02,交付完整,可重跑、报告、代码、配置、验收和续6交接包，保护旧版,通过,两轮正式重建286份一致，运行入口、程序、报告及接入说明齐全,SHA-256与原始数据内容,0份差异,无,python -B -X utf8 verify211.py,runs/repeated.json,审核包不含整仓，重跑要求同级基线

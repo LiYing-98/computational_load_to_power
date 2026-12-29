@@ -1,0 +1,267 @@
+--- revision/cooling21.py
++++ revision_2/src/cooling21.py
+@@ -4,7 +4,7 @@
+ from settings21 import Config, VERSION, MODES, num, inside, require, stamp, micros, digest
+ 
+ 
+-def choose(c, last, ti, to, req, available):
++def choose(c, last, ti, to, req, available, fc_cap_lock=False):
+     """Unrounded selector; no COP is evaluated here."""
+     require(last in MODES, "unknown previous mode")
+     num(ti, *c.indoor)
+@@ -26,7 +26,15 @@
+     # K > 0. Compare on the heat side: division can move an exact
+     # equality below H by one ULP. No rounding or tolerance in dispatch.
+     admit=c.enabled and c.K*(ti-to-c.H)>=req and (not fixed or to<=c.center-c.h)
+-    prefer_fc=enough and (not high if last=="FC" else admit)
++    require(type(fc_cap_lock) is bool, "capacity lock must be boolean")
++    raw_capacity = c.K*max(0.,ti-to)
++    clipped = fc_valid and c.hardware is not None and c.hardware <= raw_capacity
++    dx_sufficient = dx_valid and dx > 0 and dx >= req
++    # The extra entry rule applies only after an actual capped FC exit.
++    gated = (fc_cap_lock and last=="DX" and c.hardware is not None and dx_sufficient)
++    blocked = gated and fc < req + c.reentry_kW
++    prefer_fc = enough and (not high if last=="FC" else admit and not blocked)
++    limited = False
+     protect = False
+     if not lim or (not dx and not c.enabled):
+         mode, why = None, "equipment_off"
+@@ -35,15 +43,25 @@
+     elif enough and (not dx_valid or not dx or dx < req):
+         mode, protect = "FC", True
+         why = "dx_outside" if not dx_valid else "dx_short"
++    elif to < c.outdoor[0] and fc_valid and 0 < fc < req:
++        # The only legal source is real, even when unable to meet the request.
++        mode, why, limited = "FC", "fc_limited_low_ambient", True
+     elif dx_valid:
+         mode = "DX"
+         why = ("dx_short" if dx < req else "fc_exit_temp" if high and last == "FC" else
+                "fc_short_or_invalid" if not enough else "dx_hold")
+     else:
+         mode, why = None, "no_valid_mode"
++    if mode=="DX" and blocked and admit and enough:
++        why = "fc_reentry_blocked"
+     return dict(selected=mode, reason=why, protection=int(protect), delta_K=ti-to,
++                cap_reentry_fraction=c.cap_reentry_fraction, fraction_source=c.fraction_source,
++                reentry_margin_kW=c.reentry_kW, fc_cap_lock_before=fc_cap_lock,
++                fc_reentry_blocked=blocked and admit and enough, fc_limited=limited,
++                fc_hardware_clipped=clipped, fc_temp_exit=(last=="FC" and high),
++                fc_cap_exit_eligible=(last=="FC" and clipped and c.hardware < req and dx_sufficient),
+                 critical_C=critical, entry_C=entry, exit_C=exit_temp, T_decision_C=ti, T_out_C=to,
+-                r_K=margin, Q_margin_kW=fc-req, Q_unclipped_kW=c.K*max(0.,ti-to),
++                r_K=margin, Q_margin_kW=fc-req, Q_unclipped_kW=raw_capacity,
+                 shared_kWth=c.shared, hardware_kWth=c.device.audit["hardware_kWth"] if c.enabled else None,
+                 DX_valid=dx_valid, FC_valid=fc_valid, Q_DX_max_kW=dx if dx_valid else 0,
+                 Q_FC_max_kW=fc, Q_req_kW=req)
+@@ -68,24 +86,31 @@
+     s = dict(version=VERSION, uid=c.uid, site_id=c.site, start=t.isoformat(),
+              T_C=num(ti, *c.indoor), Q_prev_kW=num(previous, 0, c.shared), mode=mode,
+              active=started and previous > 0, started=started, phase_us=0,
+-             remaining_kW=0, hold=None)
++             remaining_kW=0, hold=None, fc_cap_lock=False, fc_limited=False)
+     return seal(s)
+ 
+ 
+ def seal(s):
+     return dict(s, checksum=digest(s))
++
++
++def continuation(held, s):
++    # Report cuts preserve the held decision but never duplicate an instantaneous event.
++    return dict(held["row"], previous_mode=s["mode"], event="", protection=0, switched=0,
++                fc_cap_lock_before=s["fc_cap_lock"], fc_lock_set=False, fc_lock_cleared=False,
++                fc_limited_entry=False, fc_limited_takeover=False)
+ 
+ 
+ def decide(c, s, driver, budget, horizon, held):
+     ti, previous, last = s["T_C"], s["Q_prev_kW"], s["mode"]
+     it, to, sun, avail, target, cap = driver
+     if held and held["driver"] == driver:
+-        return dict(held["row"], previous_mode=last, event="", protection=0, switched=0), budget
++        return continuation(held, s), budget
+     # Preserve the held COP/heat for a new cap on an unconstrained step.
+     # Changing a binding cap re-evaluates feedback on the remaining budget.
+     pure_cap = held and held["driver"][:-1] == driver[:-1] and not held["row"]["cap_active"]
+     if pure_cap:
+-        a = dict(held["row"], previous_mode=last, event="", protection=0, switched=0)
++        a = continuation(held, s)
+         if cap is None or a["P_cool_kW"] <= cap:
+             a.update(cap_missed=False, cap_active=False)
+             return a, budget
+@@ -94,7 +119,7 @@
+     else:
+         a = heat(c, ti, it, to, sun, target)
+         req = a["Q_req_kW"]
+-        a.update(choose(c, last, ti, to, req, avail))
++        a.update(choose(c, last, ti, to, req, avail, s["fc_cap_lock"]))
+         if not req and previous <= min(budget, c.ramp*horizon):
+             a.update(selected=None, reason="no_request", protection=0)
+         if a["reason"] == "no_valid_mode":
+@@ -123,7 +148,15 @@
+     changed = active and s["started"] and mode != last
+     event = ("init" if active and not s["started"] else "resume" if active and not s["active"]
+              else "switch" if changed else "off" if not active and s["active"] else "")
+-    a.update(previous_mode=last, mode=mode, switched=int(changed), event=event,
++    # Commit transitions only after the actual output is known. No lock on an idle source.
++    lock_set = bool(s["active"] and changed and mode=="DX" and a["fc_cap_exit_eligible"])
++    lock_clear = bool(s["fc_cap_lock"] and mode=="FC")
++    lock = (s["fc_cap_lock"] or lock_set) and not lock_clear
++    limited_entry = bool(a["fc_limited"] and active and not s["fc_limited"])
++    a.update(fc_cap_lock=lock, fc_lock_set=lock_set, fc_lock_cleared=lock_clear,
++             fc_limited_entry=limited_entry,
++             fc_limited_takeover=bool(limited_entry and s["active"] and last=="DX"),
++             previous_mode=last, mode=mode, switched=int(changed), event=event,
+              protection=int(active and (not s["active"] or changed) and a["protection"]), COP=cop, Q_act_kW=actual,
+              V_req_m3_s=volume, P_cool_kW=power, forced_jump=maximum < lower, ramp_limited=physical != raw,
+              cap_active=actual < physical, cap_missed=cap is not None and power > cap+1e-9)
+@@ -150,7 +183,7 @@
+     def integral(k):
+         return fsum(a[k]*a["duration_s"] for a in rows)/3600
+     e, q = integral("P_cool_kW"), integral("Q_act_kW")
+-    first = next((a["first_out_s"] for a in rows if a["first_out_s"] is not None), None)
++    first = next((a["window_first_out_s"] for a in rows if a["first_out_s"] is not None), None)
+     temps = [rows[0]["T0_C"]]+[a["T1_C"] for a in rows] if rows else []
+     out = dict(duration_s=duration, valid_s=valid, complete=complete, reason=reason,
+                E_cool_kWh=e if complete else None, known_cool_kWh=e, Q_cool_kWh=q if complete else None,
+@@ -163,6 +196,16 @@
+                shortfall_kWh=integral("short_kW"), heat_deficit_kWh=integral("deficit_kW"),
+                mode_end=rows[-1]["mode"] or rows[-1]["previous_mode"] if rows else None,
+                switches=sum(a["switched"] for a in rows), protections=sum(a["protection"] for a in rows))
++    out.update(fc_cap_lock=rows[-1]["fc_cap_lock"] if rows else None,
++               fc_lock_sets=sum(a["fc_lock_set"] for a in rows),
++               fc_lock_clears=sum(a["fc_lock_cleared"] for a in rows),
++               fc_limited_s=fsum(a["duration_s"] for a in rows if a["fc_limited"]),
++               fc_limited_entries=sum(a["fc_limited_entry"] for a in rows),
++               fc_limited_takeovers=sum(a["fc_limited_takeover"] for a in rows),
++               unmet_s=fsum(a["duration_s"] for a in rows if a["short_kW"]>0),
++               ramp_limited_s=fsum(a["duration_s"] for a in rows if a["ramp_limited"]),
++               capped_s=fsum(a["duration_s"] for a in rows if a["cap_active"]),
++               signed_heat_kWh=fsum((a["Q_load_kW"]-a["Q_act_kW"])*a["duration_s"] for a in rows)/3600)
+     for m in MODES:
+         subset = [a for a in rows if a["mode"] == m]
+         t = fsum(a["duration_s"] for a in subset)
+@@ -192,6 +235,10 @@
+         require(s.pop("checksum",None) == digest(s), "corrupt state")
+         require((s["version"], s["site_id"], s["uid"], s["start"]) ==
+                 (VERSION, c.site, c.uid, t.isoformat()), "state clock/site/config mismatch")
++        require(all(type(s.get(k)) is bool for k in ("fc_cap_lock","fc_limited","active","started")),
++                "invalid checkpoint flags")
++        require(not s["fc_cap_lock"] or (c.hardware is not None and s["mode"]=="DX"), "inconsistent lock")
++        require(not s["fc_limited"] or (s["active"] and s["mode"]=="FC"), "inconsistent limited state")
+         require(s["mode"] in MODES and 0 <= s["phase_us"] < c.control_us, "bad control phase")
+         require(s["phase_us"]==round((t-c.t0).total_seconds()*1e6)%c.control_us and
+                 bool(s["phase_us"])==bool(s["hold"]), "checkpoint phase conflict")
+@@ -215,6 +262,10 @@
+     available = min(num(inputs.get("available_kW", c.shared), 0),
+                     num(action.get("available_kW", c.shared), 0))
+     target = num(action.get("set_C", c.target), *c.indoor)
++    # JSON encodes 614 and 614.0 differently. Keep the sealed hold identical for
++    # a numeric caller and the file adapter, after the same validation in both.
++    it, to, sun, available, target = map(float, (it, to, sun, available, target))
++    cap = None if cap is None else float(cap)
+     driver = [it, to, sun, available, target, cap]
+     if state is None:
+         q = c.q0
+@@ -237,6 +288,7 @@
+         # Skip only exact fixed points with unchanged input, mode, power and temperature.
+         repeat = 1
+         if (phase == 0 and us == left and not a["event"] and not a["protection"]
++                and not (a["fc_limited_entry"] or a["fc_lock_set"] or a["fc_lock_cleared"])
+                 and actual == s["Q_prev_kW"] == a["Q_load_kW"] and mode == s["mode"]):
+             repeat = (span-elapsed)//left
+             us *= repeat
+@@ -260,11 +312,13 @@
+         outside, first = excursion(ti, end, secs, c.band)
+         rows.append(dict(a, start_s=elapsed/1e6, duration_s=secs, repeat=repeat, T0_C=ti, T1_C=end,
+                          short_kW=max(0., a["Q_req_kW"]-actual), deficit_kW=max(0., a["Q_load_kW"]-actual),
+-                         out_band_s=outside, first_out_s=None if first is None else elapsed/1e6+first,
++                         out_band_s=outside, first_out_s=first,
++                         window_first_out_s=None if first is None else elapsed/1e6+first,
+                          control_mode=policy, set_C=target, cap_kW=cap, available_kW=available))
+         elapsed += us
+         phase = (phase+us) % c.control_us
+         s.update(T_C=end, Q_prev_kW=actual, mode=mode, active=actual > 0,
++                 fc_cap_lock=a["fc_cap_lock"], fc_limited=a["fc_limited"] and actual>0,
+                  started=s["started"] or actual > 0, phase_us=phase,
+                  remaining_kW=budget if phase else 0,
+                  hold=dict(driver=driver, row=a, anchor=anchor, origin_us=origin) if phase else None)
+--- revision/settings21.py
++++ revision_2/src/settings21.py
+@@ -5,7 +5,7 @@
+ import math
+ from pathlib import Path
+ 
+-VERSION = "cooling21/2.1.0"
++VERSION = "cooling21/2.1.1"
+ MODES = ("DX", "FC")
+ 
+ 
+@@ -153,7 +153,17 @@
+         require(not reject.intersection(cfg),"obsolete coefficient input")
+         self._building(cfg["room"], cfg["mass"])
+         self._plant(cfg["dx"], cfg["fc"], cfg["shared_capacity_kWth"])
+-        self.uid = digest([VERSION, self.strategy, cfg, self.device.audit if self.enabled else None])
++        # Always bind the effective default to this checkpoint, including old input files.
++        for policy in ("fixed", "capacity"):
++            v = num(cfg["strategies"][policy].get("cap_reentry_fraction", 0.005), 0)
++            require(v < 1, "cap_reentry_fraction must be in [0,1)")
++        controls = cfg["strategies"][self.strategy]
++        self.cap_reentry_fraction = controls.get("cap_reentry_fraction", 0.005)
++        self.fraction_source = "explicit" if "cap_reentry_fraction" in controls else "trial_default"
++        self.hardware = self.device.audit["hardware_kWth"] if self.enabled else None
++        self.reentry_kW = self.cap_reentry_fraction*self.hardware if self.hardware is not None else None
++        self.uid = digest([VERSION, self.strategy, cfg, self.device.audit if self.enabled else None,
++                           self.cap_reentry_fraction, self.fraction_source])
+         self.pref = cfg.get("initial_preference", "DX")
+         require(self.pref in MODES, "unknown initial preference")
+         f, a = cfg["strategies"]["fixed"], cfg["strategies"]["capacity"]
+--- revision/years21.py
++++ revision_2/src/years21.py
+@@ -75,7 +75,9 @@
+ 
+ 
+ SUMS = ("E_cool_kWh Q_cool_kWh E_DX_kWh E_FC_kWh Q_DX_kWh Q_FC_kWh DX_s FC_s "
+-        "switches protections shortfall_kWh out_band_s valid_s heat_deficit_kWh").split()
++        "switches protections shortfall_kWh out_band_s valid_s heat_deficit_kWh "
++        "fc_lock_sets fc_lock_clears fc_limited_s fc_limited_entries fc_limited_takeovers "
++        "unmet_s ramp_limited_s capped_s signed_heat_kWh").split()
+ 
+ 
+ def aggregate(rows):
+@@ -133,7 +135,7 @@
+         for a in response["segments"]:
+             row=dict(a,start_s=offset+a["start_s"])
+             if a["first_out_s"] is not None:
+-                row["first_out_s"]=offset+a["first_out_s"]
++                row["window_first_out_s"]=offset+a["window_first_out_s"]
+             rows.append(row)
+     fail=next((y["reason"] for _,y in parts if not y["complete"]),None)
+     return export_row(x,totals(rows,3600,fail))
+@@ -148,6 +150,7 @@
+     else:
+         agg={**dict.fromkeys(SUMS,0),**dict.fromkeys(["COP_DX","COP_FC","COP_cool","T0_C","T1_C","T_min_C","T_max_C"]), "IT_kWh":0}
+     dur=fsum(row["duration_s"] for row in rows)
++    agg["fc_cap_lock"] = valid[-1]["fc_cap_lock"] if valid else None
+     agg.update(complete=complete,known_cool_kWh=agg["E_cool_kWh"],IT_kWh=fsum(
+         row["it_kW"]*row["duration_s"]/3600 for row in rows) if all(row["it_kW"] is not None for row in rows) else None,
+         known_Q_kWh=agg["Q_cool_kWh"],coverage=agg["valid_s"]/dur,off_s=agg["valid_s"]-agg["DX_s"]-agg["FC_s"],
+@@ -167,7 +170,8 @@
+ def annual(c,data,folder):
+     folder.mkdir(parents=True)
+     save(folder/"calibration.json",dict(version=VERSION,config_hash=c.uid,policy=c.strategy,H=c.H,h=c.h,
+-         max_dt_s=c.max_dt,G=c.G,C=c.C,fc=c.device.audit if c.enabled else None))
++         cap_reentry_fraction=c.cap_reentry_fraction, fraction_source=c.fraction_source,
++         reentry_margin_kW=c.reentry_kW, actions="empty", max_dt_s=c.max_dt,G=c.G,C=c.C,fc=c.device.audit if c.enabled else None))
+     events,quarters,hours,parts,hashes=[],[],[],[],[]
+     month=defaultdict(list)
+     state=None
+@@ -206,7 +210,8 @@
+     bill=roll(hours)
+     changes=[e for e in events if e["switched"] or e["protection"]]
+     bill.update(event_summary(events,bill["valid_s"]))
+-    bill.update(strategy=c.strategy,hours=len(hours),quarters=len(quarters),version=VERSION,
++    bill.update(cap_reentry_fraction=c.cap_reentry_fraction,fraction_source=c.fraction_source,
++                reentry_margin_kW=c.reentry_kW,actions="empty",strategy=c.strategy,hours=len(hours),quarters=len(quarters),version=VERSION,
+                 config_hash=c.uid,K=c.K,a=c.a,eta=c.eta,C=c.C,G_env=c.Genv,G_air=c.Gair,formal=False)
+     dump_rows(folder/"quarter.csv",quarters)
+     dump_rows(folder/"hourly.csv",hours)
