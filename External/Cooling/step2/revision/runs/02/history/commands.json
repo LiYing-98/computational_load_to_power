@@ -1,0 +1,203 @@
+{
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "invocations": {
+    "package.log": {
+      "command": [
+        "python",
+        "-I",
+        "-B",
+        "-X",
+        "utf8",
+        "<kit>\\checks\\verify_package.py"
+      ],
+      "cwd": "<kit>",
+      "start": "2026-12-29T21:12:10.339181+08:00",
+      "elapsed_s": 0.314679,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    "cold_limits.jsonl": {
+      "command": [
+        "python",
+        "-I",
+        "-B",
+        "-X",
+        "utf8",
+        "cold_limits.py",
+        "<out>\\isolated\\C2"
+      ],
+      "cwd": "<kit>\\reference\\audit",
+      "start": "2026-12-29T21:12:10.806591+08:00",
+      "elapsed_s": 0.338082,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    "chatter.jsonl": {
+      "command": [
+        "python",
+        "-I",
+        "-B",
+        "-X",
+        "utf8",
+        "chatter.py",
+        "<out>\\isolated\\C2"
+      ],
+      "cwd": "<kit>\\reference\\audit",
+      "start": "2026-12-29T21:12:10.805586+08:00",
+      "elapsed_s": 0.435423,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    "unit.log": {
+      "command": [
+        "python",
+        "-I",
+        "-B",
+        "-X",
+        "utf8",
+        "-c",
+        "from pathlib import Path; import sys,runpy; sys.path.insert(0,str(Path.cwd())); import cooling2,settings2,bridge,run; print({m.__name__:str(Path(m.__file__).relative_to(Path.cwd())) for m in [cooling2,settings2,bridge,run]},settings2.VERSION,file=sys.stderr); sys.argv=sys.argv[1:]; runpy.run_path(sys.argv[0],run_name='__main__')",
+        "test_cooling2.py"
+      ],
+      "cwd": "<out>\\isolated\\C2",
+      "start": "2026-12-29T21:12:10.805586+08:00",
+      "elapsed_s": 0.639243,
+      "exit_code": 0,
+      "stderr": "{'cooling2': 'cooling2.py', 'settings2': 'settings2.py', 'bridge': 'bridge.py', 'run': 'run.py'} cooling2/2.0.0\r\ntest_capacity_equalities (__main__.Checks.test_capacity_equalities) ... ok\r\ntest_deficit_and_off (__main__.Checks.test_deficit_and_off) ... ok\r\ntest_disabled (__main__.Checks.test_disabled) ... ok\r\ntest_domain_stop_invariant (__main__.Checks.test_domain_stop_invariant) ... ok\r\ntest_duplicate_overlap_zone (__main__.Checks.test_duplicate_overlap_zone) ... ok\r\ntest_edges_zero_and_clip (__main__.Checks.test_edges_zero_and_clip) ... ok\r\ntest_fixed_and_zero_margin (__main__.Checks.test_fixed_and_zero_margin) ... ok\r\ntest_gap_and_independent_restart (__main__.Checks.test_gap_and_independent_restart) ... ok\r\ntest_input_guards (__main__.Checks.test_input_guards) ... ok\r\ntest_mass_and_adjacent (__main__.Checks.test_mass_and_adjacent) ... ok\r\ntest_midstep_release (__main__.Checks.test_midstep_release) ... ok\r\ntest_mode_memory_at_midnight (__main__.Checks.test_mode_memory_at_midnight) ... ok\r\ntest_no_early_effect_and_budget (__main__.Checks.test_no_early_effect_and_budget) ... ok\r\ntest_no_expected_input (__main__.Checks.test_no_expected_input) ... ok\r\ntest_no_reset_of_ramp (__main__.Checks.test_no_reset_of_ramp) ... ok\r\ntest_only_fc_once (__main__.Checks.test_only_fc_once) ... ok\r\ntest_physical_units (__main__.Checks.test_physical_units) ... ok\r\ntest_power_limit_and_ramp (__main__.Checks.test_power_limit_and_ramp) ... ok\r\ntest_report_cut_equality (__main__.Checks.test_report_cut_equality) ... ok\r\ntest_restart_conflicts (__main__.Checks.test_restart_conflicts) ... ok\r\ntest_two_failure_times (__main__.Checks.test_two_failure_times) ... ok\r\ntest_zero_reduction (__main__.Checks.test_zero_reduction) ... ok\r\ntest_zero_request_passive (__main__.Checks.test_zero_request_passive) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 23 tests in 0.044s\r\n\r\nOK\r\n"
+    },
+    "bridge.jsonl": {
+      "command": [
+        "python",
+        "-I",
+        "-B",
+        "-X",
+        "utf8",
+        "edge_bridge.py",
+        "<out>\\isolated\\C2"
+      ],
+      "cwd": "<kit>\\reference\\audit",
+      "start": "2026-12-29T21:12:11.146674+08:00",
+      "elapsed_s": 0.439577,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    "probes.log": {
+      "command": [
+        "python",
+        "-I",
+        "-B",
+        "-X",
+        "utf8",
+        "-c",
+        "from pathlib import Path; import sys,runpy; sys.path.insert(0,str(Path.cwd())); import cooling2,settings2,bridge,run; print({m.__name__:str(Path(m.__file__).relative_to(Path.cwd())) for m in [cooling2,settings2,bridge,run]},settings2.VERSION,file=sys.stderr); sys.argv=sys.argv[1:]; runpy.run_path(sys.argv[0],run_name='__main__')",
+        "probes.py",
+        "<out>\\probes_actual.json"
+      ],
+      "cwd": "<out>\\isolated\\C2",
+      "start": "2026-12-29T21:12:11.446826+08:00",
+      "elapsed_s": 0.425612,
+      "exit_code": 0,
+      "stderr": "{'cooling2': 'cooling2.py', 'settings2': 'settings2.py', 'bridge': 'bridge.py', 'run': 'run.py'} cooling2/2.0.0\r\n"
+    },
+    "check_probes.log": {
+      "command": [
+        "python",
+        "-I",
+        "-B",
+        "-X",
+        "utf8",
+        "review/kit/checks/check_probes.py",
+        "<out>\\probes_actual.json"
+      ],
+      "cwd": "<out>\\isolated\\C2",
+      "start": "2026-12-29T21:12:11.874318+08:00",
+      "elapsed_s": 0.433501,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    "dx.jsonl": {
+      "command": [
+        "python",
+        "-I",
+        "-B",
+        "-X",
+        "utf8",
+        "replay_dx.py",
+        "<out>\\isolated\\C2",
+        "<out>\\isolated\\C1"
+      ],
+      "cwd": "<kit>\\reference\\audit",
+      "start": "2026-12-29T21:12:11.587291+08:00",
+      "elapsed_s": 1.542749,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    "joint.jsonl": {
+      "command": [
+        "python",
+        "-I",
+        "-B",
+        "-X",
+        "utf8",
+        "replay_joint.py",
+        "<out>\\isolated\\C2",
+        "<out>\\isolated\\JP"
+      ],
+      "cwd": "<kit>\\reference\\audit",
+      "start": "2026-12-29T21:12:12.309811+08:00",
+      "elapsed_s": 2.876912,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    "annual.json": {
+      "command": [
+        "python",
+        "-I",
+        "-B",
+        "-X",
+        "utf8",
+        "annual_review.py",
+        "<out>\\isolated\\C2"
+      ],
+      "cwd": "<kit>\\reference\\audit",
+      "start": "2026-12-29T21:12:15.190742+08:00",
+      "elapsed_s": 1.161214,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    "72h.jsonl": {
+      "command": [
+        "python",
+        "-I",
+        "-B",
+        "-X",
+        "utf8",
+        "replay_72h.py",
+        "<out>\\isolated\\C2",
+        "<kit>\\reference\\JP72_fixture.zip"
+      ],
+      "cwd": "<kit>\\reference\\audit",
+      "start": "2026-12-29T21:12:13.132041+08:00",
+      "elapsed_s": 7.085405,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    "controls.json": {
+      "command": [
+        "python",
+        "-I",
+        "-B",
+        "-X",
+        "utf8",
+        "review_controls.py",
+        "<out>\\isolated\\C2",
+        "--annual"
+      ],
+      "cwd": "<kit>\\reference\\audit",
+      "start": "2026-12-29T21:12:11.243038+08:00",
+      "elapsed_s": 13.642024,
+      "exit_code": 0,
+      "stderr": ""
+    }
+  }
+}

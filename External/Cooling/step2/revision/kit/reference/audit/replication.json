@@ -1,0 +1,163 @@
+{
+  "version": "a2f236068bc496c98b8ca129c31bb4a0cbdc2e5f",
+  "input": "official weather copied exactly; IT regenerated to published bytes",
+  "python": "3.12.16",
+  "unit_tests_passed": 23,
+  "commissioning_probes": {
+    "steady_DX": {
+      "mode": "DX",
+      "Q_load_kW": 517.035,
+      "Q_act_kW": 517.035,
+      "COP": 4.0,
+      "P_cool_kW": 129.25875
+    },
+    "steady_FC": {
+      "mode": "FC",
+      "Q_load_kW": 463.71000000000004,
+      "Q_act_kW": 463.71000000000004,
+      "COP": 51.0,
+      "P_cool_kW": 9.092352941176472
+    },
+    "idle_step": {
+      "Q_load_kW": -21.029999999999998,
+      "Q_req_kW": 0.0,
+      "Q_act_kW": 0.0,
+      "P_cool_kW": 0.0,
+      "T1_C": 23.996512437810946
+    },
+    "physical_slope": {
+      "a_per_K": 1.4698125
+    },
+    "selector_fixed": {
+      "modes": [
+        "DX",
+        "FC",
+        "FC",
+        "DX",
+        "DX"
+      ]
+    },
+    "selector_capacity": {
+      "modes": [
+        "DX",
+        "FC",
+        "FC",
+        "FC",
+        "DX"
+      ]
+    },
+    "load_step": {
+      "modes": [
+        "FC",
+        "FC",
+        "FC",
+        "DX",
+        "DX",
+        "FC"
+      ]
+    },
+    "no_fallback": {
+      "Q_FC_max_kW": 600,
+      "complete": false,
+      "P_cool_kW": null
+    },
+    "single_valid": {
+      "mode": "FC",
+      "protection": true
+    }
+  },
+  "csv_exact": {
+    "fixed/hourly.csv": "1e37ee398b0c5e8d3adab8b39430c132f46ee4139b91305fa9c416cf572b5559",
+    "fixed/quarter.csv": "56e462aac2a22610361b0adc13b8f31ef03ec6da5cd544028e7bf5d346713a79",
+    "fixed/monthly.csv": "3803088d8a6dcf7b07f036c75e67ee4364a6ce11274e71ed6b20ce298559b602",
+    "fixed/switches.csv": "03b6e93eb0117e7fcad3b06228609a35dca79932e8f3e4b6a4b8f2e57ff10845",
+    "fixed/events.csv": "33f86d05de8ad059b5f6bf7f542a335fff7b6c883db9615faaa829ddeb016dd4",
+    "capacity/hourly.csv": "f18b21be85c79d1ddda085b9ac7675cc6985b18deec9583396e6cc30fb1866ae",
+    "capacity/quarter.csv": "21c1e4eea5aa5fff31cf0f73e725bce80b2665ae5a3c9b93093973f57cc62539",
+    "capacity/monthly.csv": "971fe245c4dd6af38dae194838185a4758f79a5a50c1de78fcae0b1ee894b1e3",
+    "capacity/switches.csv": "d83b2b6ae37671fe9bb2b932689ea2f79b1929eeaf97dfd6029b251f0191c5a2",
+    "capacity/events.csv": "e5f5f4ee995958dba2c1aaaac41e7660ee46ba2892b297ce9fa8e4a0f349c1dc"
+  },
+  "gzip_content": {
+    "fixed": {
+      "reference": "a7e8be19c28f6cf86ad9835e8de9c7151a1d43264deaeacb8c0de5cd4aeb0d2f",
+      "uncompressed_sha256": "a7e8be19c28f6cf86ad9835e8de9c7151a1d43264deaeacb8c0de5cd4aeb0d2f"
+    },
+    "capacity": {
+      "reference": "29694ff9529e189ff15f618fd22d1513425138c54902115f7ccb6bf4e9fcfc7f",
+      "uncompressed_sha256": "29694ff9529e189ff15f618fd22d1513425138c54902115f7ccb6bf4e9fcfc7f"
+    }
+  },
+  "restarts": {
+    "fixed/daily": {
+      "ok": true,
+      "restarts": 364,
+      "matched": 35040,
+      "failed": 0,
+      "first_difference": null,
+      "max_abs": 0
+    },
+    "fixed/monthly": {
+      "ok": true,
+      "restarts": 11,
+      "matched": 35040,
+      "failed": 0,
+      "first_difference": null,
+      "max_abs": 0
+    },
+    "capacity/daily": {
+      "ok": true,
+      "restarts": 364,
+      "matched": 35040,
+      "failed": 0,
+      "first_difference": null,
+      "max_abs": 0
+    },
+    "capacity/monthly": {
+      "ok": true,
+      "restarts": 11,
+      "matched": 35040,
+      "failed": 0,
+      "first_difference": null,
+      "max_abs": 0
+    }
+  },
+  "independent_replay_regenerated_input": {
+    "fixed": {
+      "ok": true,
+      "counts": {
+        "steps": 6307200,
+        "quarters": 35040,
+        "hours": 8760,
+        "switch_log_rows": 84,
+        "compressed_rows": 43800
+      },
+      "failed_comparisons": 0,
+      "first_failure": null
+    },
+    "capacity": {
+      "ok": true,
+      "counts": {
+        "steps": 6307200,
+        "quarters": 35040,
+        "hours": 8760,
+        "switch_log_rows": 92,
+        "compressed_rows": 43800
+      },
+      "failed_comparisons": 0,
+      "first_failure": null
+    }
+  },
+  "seasonal_regenerated": {
+    "steps": 311040,
+    "success": true,
+    "scenarios": {
+      "winter_fixed": true,
+      "winter_capacity": true,
+      "transition_fixed": true,
+      "transition_capacity": true,
+      "summer_fixed": true,
+      "summer_capacity": true
+    }
+  }
+}

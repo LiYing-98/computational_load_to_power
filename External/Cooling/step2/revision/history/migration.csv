@@ -1,0 +1,24 @@
+﻿case,topic,old_file,new_file,old_status,new_status,migration,explanation
+test_fixed_and_zero_margin,固定温度进入与退出边界及 h 为零时的等号归属,history/01/isolated/C2/test_cooling2.py#L32,test21.py#L33,PASS,PASS,沿用,共同切换至六参数配置及新模板标识。该项断言和数值独立于原设计点，继续验证同一约束。
+test_capacity_equalities,能力策略进入和保持边界的等号与两侧,history/01/isolated/C2/test_cooling2.py#L41,test21.py#L42,PASS,PASS,调整,旧 525 kW 固定请求改为新 K 乘 7 K，以重新到达同一临界温差。未复制旧系数。
+test_edges_zero_and_clip,温域端点、零温差与两重容量截顶,history/01/isolated/C2/test_cooling2.py#L49,test21.py#L50,PASS,PASS,沿用,共同切换至六参数配置及新模板标识。该项断言和数值独立于原设计点，继续验证同一约束。
+test_disabled,禁用 FC 时无需设备参数，DX 温域保持,history/01/isolated/C2/test_cooling2.py#L58,test21.py#L59,PASS,PASS,沿用,共同切换至六参数配置及新模板标识。该项断言和数值独立于原设计点，继续验证同一约束。
+test_deficit_and_off,供冷不足、全停升温、停机 COP 与恢复,history/01/isolated/C2/test_cooling2.py#L64,test21.py#L65,PASS,PASS,沿用,共同切换至六参数配置及新模板标识。该项断言和数值独立于原设计点，继续验证同一约束。
+test_only_fc_once,只有 FC 可足额接替时仅计一次保护,history/01/isolated/C2/test_cooling2.py#L73,test21.py#L74,PASS,PASS,沿用,共同切换至六参数配置及新模板标识。该项断言和数值独立于原设计点，继续验证同一约束。
+test_no_reset_of_ramp,切换共用爬坡预算，零请求余冷仍计电,history/01/isolated/C2/test_cooling2.py#L78,test21.py#L79,PASS,PASS,沿用,共同切换至六参数配置及新模板标识。该项断言和数值独立于原设计点，继续验证同一约束。
+test_zero_request_passive,冬夜无余冷停机、被动降温和模式记忆,history/01/isolated/C2/test_cooling2.py#L86,test21.py#L87,PASS,PASS,沿用,共同切换至六参数配置及新模板标识。该项断言和数值独立于原设计点，继续验证同一约束。
+test_power_limit_and_ramp,电限额与爬坡冲突，物理上限突降,history/01/isolated/C2/test_cooling2.py#L91,test21.py#L92,PASS,PASS,沿用,共同切换至六参数配置及新模板标识。该项断言和数值独立于原设计点，继续验证同一约束。
+test_no_early_effect_and_budget,步中发令前不响应且不重复使用爬坡额度,history/01/isolated/C2/test_cooling2.py#L100,test21.py#L101,PASS,PASS,沿用,共同切换至六参数配置及新模板标识。该项断言和数值独立于原设计点，继续验证同一约束。
+test_midstep_release,解除已生效限额时仅用本步余额,history/01/isolated/C2/test_cooling2.py#L110,test21.py#L111,PASS,PASS,沿用,共同切换至六参数配置及新模板标识。该项断言和数值独立于原设计点，继续验证同一约束。
+test_zero_reduction,零降载命令不虚计限额或调节,history/01/isolated/C2/test_cooling2.py#L119,test21.py#L120,PASS,PASS,沿用,共同切换至六参数配置及新模板标识。该项断言和数值独立于原设计点，继续验证同一约束。
+test_report_cut_equality,切分报表不改变后续状态和温域判断,history/01/isolated/C2/test_cooling2.py#L126,test21.py#L127,PASS,PASS,沿用,共同切换至六参数配置及新模板标识。该项断言和数值独立于原设计点，继续验证同一约束。
+test_domain_stop_invariant,可信边界中断与报告切窗无关,history/01/isolated/C2/test_cooling2.py#L135,test21.py#L136,PASS,PASS,沿用,共同切换至六参数配置及新模板标识。该项断言和数值独立于原设计点，继续验证同一约束。
+test_two_failure_times,首次越带和可信域停算分别记录,history/01/isolated/C2/test_cooling2.py#L144,test21.py#L145,PASS,PASS,沿用,共同切换至六参数配置及新模板标识。该项断言和数值独立于原设计点，继续验证同一约束。
+test_mode_memory_at_midnight,跨午夜完整传态保留历史工况,history/01/isolated/C2/test_cooling2.py#L150,test21.py#L151,PASS,PASS,调整,午夜前 IT 从 500 改为 400 kW，保证满足新进入裕度，跨日后测保持与重启的差异。
+test_restart_conflicts,重启时间、配置、站点、边界和校验值冲突,history/01/isolated/C2/test_cooling2.py#L157,test21.py#L158,PASS,PASS,沿用,共同切换至六参数配置及新模板标识。该项断言和数值独立于原设计点，继续验证同一约束。
+test_gap_and_independent_restart,缺口后原轨迹留空和独立状态恢复,history/01/isolated/C2/test_cooling2.py#L168,test21.py#L169,PASS,PASS,沿用,共同切换至六参数配置及新模板标识。该项断言和数值独立于原设计点，继续验证同一约束。
+test_duplicate_overlap_zone,重复、重叠、时区与来源检查,history/01/isolated/C2/test_cooling2.py#L177,test21.py#L178,PASS,PASS,沿用,共同切换至六参数配置及新模板标识。该项断言和数值独立于原设计点，继续验证同一约束。
+test_input_guards,负值、布尔值、非有限、越域和旧参数注入,history/01/isolated/C2/test_cooling2.py#L186,test21.py#L187,PASS,PASS,沿用,共同切换至六参数配置及新模板标识。该项断言和数值独立于原设计点，继续验证同一约束。
+test_physical_units,设备风量与比热单位显式转换,history/01/isolated/C2/test_cooling2.py#L197,test21.py#L198,PASS,PASS,调整,经正式 FreeCooling 验证 J 与 kJ、秒与小时输入等价和重复单位拒绝。原 physical_slope 数值仅保留在旧版回归。
+test_mass_and_adjacent,空气、实体有效热容与内区相邻边界,history/01/isolated/C2/test_cooling2.py#L202,test21.py#L209,PASS,PASS,沿用,共同切换至六参数配置及新模板标识。该项断言和数值独立于原设计点，继续验证同一约束。
+test_no_expected_input,禁止旧设计点和检验字段影响正式计算,history/01/isolated/C2/test_cooling2.py#L212,test21.py#L219,PASS,PASS,调整,原版忽略 expected 后回算设计点。修订版对两个 expected 字段、两项手给派生系数和设计点分别显式拒绝。

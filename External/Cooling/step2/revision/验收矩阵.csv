@@ -1,0 +1,25 @@
+﻿编号,项目,状态,条件或预期,实际结果,最大差异,容差,复现命令,证据相对路径,局限及未完成原因,对续6影响
+R01,版本隔离与上游保护记录,通过,不改历史路径与索引,原版及上下游六树、HEAD、索引、限定状态与修订前相同,0,摘要一致,python -B -X utf8 verify21.py,preservation.json,工作区原有未提交文件保留,无上游变更
+R02,A组旧版验收与缺陷复现,通过,旧单测23、旧判据9、切换8、复审脚本8,旧版均复现，固定620 kW原缺陷59次,5.83e-11以内,通用,python -B -X utf8 history.py --kit kit --snapshot history/01 --out history_new,history/02/comparisons.json,发布差异见history.md,保留旧版基准
+R03,禁用FC的Step1三种控制对账,通过,禁用FC，C1的A/B/C各96窗,288窗，末温一致,2.85e-14 kW以内,通用,python -B -X utf8 joint_check.py --kit .\kit --snapshot .\history\01 --config runs/04\qa_year\annual_case.json --out runs/04\joint\closure,runs/01/joint/closure/summary.json,仅原动作轨迹,DX可回归
+R04,六项物理参数推导路径和历史字段隔离,通过,移除设计点，拒绝旧输入,独立进程沿六量路径运行，旧系数与校验字段被拒,0,路径和拒绝完全匹配,python -B -X utf8 edges21.py runs/04,runs/01/edges/clean_process.json,拒绝详见同目录rejects.json,须换配置
+R05,18组物理试验,通过,物理夹具18组,18组通过，实际出力算电,能力1.14e-13 kW以内，功率2.14e-14 kW以内,绝对1e-8或相对1e-9,python -B -X utf8 kit/checks/physics.py check runs/01/physics_actual.json,runs/02/logs/check_physics.json,不证明设备精度,仅作公式验算
+R06,手动输入、选表、覆盖、规模和单位,通过,手填、选表、覆盖、缺失、单位及规模冲突,正常配置换算及异常拒绝，含状态等共36条拒绝,0项误收,校验分支一致,python -B -X utf8 edges21.py runs/04,runs/01/edges/parameters.json,表内不含规模,由站点声明有效风量
+R07,参数证据及独立点,部分完成,六量来源、可推荐条件、独立留出点,物性2项有条件推荐，设备4项工程估算，独立点0,不可估,须同边界,人工复核 evidence.md,data/参数证据台账.csv,无同条件净显冷及整机电表,不可转成默认工程选型
+R08,17组临界试验及原始逐分轨迹,通过,临界17组，182 min共输入,单阈值各60次，双阈值2次，保护反例59次,计数0,事件相符,python -B -X utf8 kit/checks/switching.py check runs/01/switch_actual.json,runs/01/switch_trace.csv.gz,初启不计,保留保护事件
+R09,同一设备的H为0与2对照,通过,B设备相同驱动改变H,628.7366 kW下两策略59至0，变负荷60至2,0次,计数一致,python -B -X utf8 probe21.py runs/04,runs/01/switch_report.json,H=0仅用于旧规则诊断,分别留存h与H
+R10,温差等号、截顶可用余量、跳变限额,通过,进入等号、上限截断、共用实时限额跳变,等号允许进入，r=2.128721 K而实际余量50 kW,分支0,通用,python -B -X utf8 edges21.py runs/04,runs/01/edges/thresholds.json,动态限额由available_kW施加,热限额优先
+R11,16项接口与时标,通过,接口16组，单步批量对账,全停0 kW，900 s内步拒绝，第二与第三刻钟定位正确,无超差,包内接口判据,python -B -X utf8 kit/checks/interfaces.py check runs/01/interfaces_actual.json,runs/01/interfaces_actual.json,可选限额不填与缺测须区分,旧初值显式转换
+R12,第四刻钟、跨月越带和损坏状态,通过,第四刻钟、跨月及断点篡改,小时定位3202.848及2334.095 s，损坏状态明确拒绝,事件未错位,通用,python -B -X utf8 interface21.py runs/04,runs/01/interface/,拒绝记录在edges/rejects.json,采用绝对时刻差
+R13,热平衡、冬夜分解与极低负荷,通过,0与−10℃，极低负荷大空间,净需冷475.56与463.71 kW热，大空间于5358.988 s终止,分解和与总量相符,通用,python -B -X utf8 edges21.py runs/04,runs/01/edges/winter.json,过冷反例见oversized_room.json,不虚构供暖与缺口
+R14,三类季节72小时及细化步,通过,三季各72 h两策略，5与2.5 s,独立复算311040步，电量步长敏感性最大0.00659 kWh,主步热残差不超过5.36e-11 kJ,逐步与累计见independent.md,python -B -X utf8 seasonal21.py --data runs/04\qa_year --run runs/04\seasons --out runs/04\seasonal_audit.json,runs/01/refinement.csv,冬季细化越带多28.08 s,控制安全需细化评估
+R15,A、B、C组两策略年度比较,通过,A B C两策略分别复算,6条均通过年度验收，明细见表,A组对三位小数目标小于0.0005 kWh,包内年度判据,python -B -X utf8 replay21.py --out runs/04 --reference runs/01,runs/01/年度策略对照.csv,工程假设不能当实测,勿按时长推定节能
+R16,独立复算和有效前缀,通过,独立复算4条新轨迹，缺口另测,25228800步，四条年热残差0，缺测保留3600 s,电功率不超过5.69e-14 kW,通用及热量尺度,python -B -X utf8 replay21.py --out runs/04 --reference runs/01,runs/01/year_errors.csv,缺口详见edges/missing_hour及low_domain,部分有效不可折算全年
+R17,逐日、跨月、第7秒断点,通过,逐日364、逐月11、7 s断点,各新版每路径35040刻钟全量一致，7秒分切电量差0,0,逐窗状态摘要相同,python -B -X utf8 replay21.py --out runs/04 --reference runs/01,runs/01/edges/restart.json,另见各组restarts与intra_step,完整传递剩余步
+R18,逐项敏感性与差异归因,通过,六项物理量及h H,每策略19条，各项独立扰动并保留事件,无需拟合目标,逐轨迹查覆盖和计数,python -B -X utf8 replay21.py --out runs/04 --reference runs/01,runs/01/sensitivity/,单因素不表示联合不确定度,更新选型须重算
+R19,续6四组分段回放,通过,2 h、24 h、14.99℃、72 h,每策略前三组206段，72 h共290段288窗,72 h窗电量差小于9e-16 kWh,通用,python -B -X utf8 joint_check.py --kit .\kit --snapshot .\history\01 --config runs/04\qa_year\annual_case.json --out runs/04\joint\closure,runs/01/joint/closure/summary.json,低温24 h只比较前8 h,门槛移交子模型
+R20,续6交接与一键重跑,通过,无上游写入，独立复跑与示例,重建242项一致，接入示例实际执行,0,等值，gzip比较解压内容,python -B -X utf8 replay21.py --out runs/04 --reference runs/01,runs/02/rebuild.json,正式集成由续6执行,使用API.md
+R21,程序修复验收,通过,程序缺陷修复，迁移回归23项,23项通过，原版失败与修复分列,0项失败,测试退出0,python -B -X utf8 test21.py,runs/02/logs/migrated.json,旧设计点测试仅限隔离环境,可离线调用
+R22,情景年度完整性,通过,指定合成年度完整,每条8760 h、35040刻钟、未中断,缺口0 s,覆盖31536000 s,python -B -X utf8 replay21.py --out runs/04 --reference runs/01,runs/01/年度策略对照.csv,不代表任意天气可算,仅对应规定驱动
+R23,设备数据验证,未运行,设备留出净冷量与电表对账,独立实测点0,不可估,缺独立证据,待补测后执行,evidence.md,未取得同型同工况同边界数据,无实测误差承诺
+R24,实际场站适用性,未运行,实际站点独立验证,无可核现场时序,不可估,缺现场证据,待取得独立场站时序,report.md,缺同步设备与机房资料,formal=false，不作正式切换
