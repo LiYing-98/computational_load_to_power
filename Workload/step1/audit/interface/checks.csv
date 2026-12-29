@@ -1,0 +1,88 @@
+﻿test,expected,actual,unit,absolute_error,tolerance,status,first_difference,note
+mini_2h.manifest.fields,0,0,缺字段,0,0,通过,,
+mini_2h.hosts.fields,0,0,缺字段,0,0,通过,,
+mini_2h.host_states.fields,0,0,缺字段,0,0,通过,,
+mini_2h.card_states.fields,0,0,缺字段,0,0,通过,,
+mini_2h.training_jobs.fields,0,0,缺字段,0,0,通过,,
+mini_2h.training_slots.fields,0,0,缺字段,0,0,通过,,
+mini_2h.inference_groups.fields,0,0,缺字段,0,0,通过,,
+mini_2h.inference_load.fields,0,0,缺字段,0,0,通过,,
+mini_2h.inference_slots.fields,0,0,缺字段,0,0,通过,,
+mini_2h.rows.original,4,4,行,0,0,通过,,
+mini_2h.rows.0,4,4,行,0,0,通过,,
+mini_2h.rows.0.03,4,4,行,0,0,通过,,
+mini_2h.rows.0.473,4,4,行,0,0,通过,,
+mini_2h.rows.0.501,4,4,行,0,0,通过,,
+mini_2h.rows.1.0,4,4,行,0,0,通过,,
+slot_conflict.source,拒绝,拒绝,判定,0,0,通过,,inference_slots.csv:3 {'slot': '0'} instance layout A A1
+slot_conflict.jp_io,拒绝,拒绝,判定,0,0,通过,,inference_slots.csv:3 {'slot': '0'} instance layout A A1
+slot_conflict.independent,拒绝,拒绝,判定,0,0,通过,,inference_slots.csv:3 {'slot': '0'} 主键重复 inference_slots
+job_slot_conflict.source,拒绝,拒绝,判定,0,0,通过,,"training_slots.csv:3 {'slot': '0'} gap/overlap ('T1', 0) 2026-01-01 23:50:00+08:00 2026-01-02 00:10:00+08:00"
+job_slot_conflict.jp_io,拒绝,拒绝,判定,0,0,通过,,"training_slots.csv:3 {'slot': '0'} gap/overlap ('T1', 0) 2026-01-01 23:50:00+08:00 2026-01-02 00:10:00+08:00"
+job_slot_conflict.independent,拒绝,拒绝,判定,0,0,通过,,training_slots.csv:3 {'slot': '0'} 主键重复 training_slots
+host_gap.source,拒绝,拒绝,判定,0,0,通过,,host_states.csv:2 {'start': '2026-01-01T23:00:01+08:00'} gap/overlap I1 2026-01-01 23:00:01+08:00 2026-01-02 01:00:00+08:00
+host_gap.jp_io,拒绝,拒绝,判定,0,0,通过,,host_states.csv:2 {'start': '2026-01-01T23:00:01+08:00'} gap/overlap I1 2026-01-01 23:00:01+08:00 2026-01-02 01:00:00+08:00
+host_gap.independent,拒绝,拒绝,判定,0,0,通过,,host_states.csv:2 {'start': '2026-01-01T23:00:01+08:00'} 2026-01-01T23:00:00+08:00 状态缺失或重叠
+host_mismatch.source,拒绝,拒绝,判定,0,0,通过,,host_states.csv:5 {'state': 'inference'} ownership T1 0 2026-01-01 23:50:00+08:00
+host_mismatch.jp_io,拒绝,拒绝,判定,0,0,通过,,host_states.csv:5 {'state': 'inference'} ownership T1 0 2026-01-01 23:50:00+08:00
+host_mismatch.independent,拒绝,拒绝,判定,0,0,通过,,host_states.csv:5 {'state': 'inference'} 2026-01-01T23:50:00+08:00 状态错配 T1 0
+load_gap.source,拒绝,拒绝,判定,0,0,通过,,inference_load.csv:2 {'duration_s': '3599'} gap/overlap A 2026-01-02 00:00:00+08:00 2026-01-02 01:00:00+08:00
+load_gap.jp_io,拒绝,拒绝,判定,0,0,通过,,inference_load.csv:2 {'duration_s': '3599'} gap/overlap A 2026-01-02 00:00:00+08:00 2026-01-02 01:00:00+08:00
+load_gap.independent,拒绝,拒绝,判定,0,0,通过,,inference_load.csv:2 {'duration_s': '3599'} 2026-01-01T23:59:59+08:00 负荷缺口或重叠
+overload.source,拒绝,拒绝,判定,0,0,通过,,"inference_load.csv:2 {'rho_online_exec': '0.9', 'rho_batch_exec': '0.2', 'rho_exec': '1.1'} rho A 2026-01-01T23:00:00+08:00"
+overload.jp_io,拒绝,拒绝,判定,0,0,通过,,"inference_load.csv:2 {'rho_online_exec': '0.9', 'rho_batch_exec': '0.2', 'rho_exec': '1.1'} rho A 2026-01-01T23:00:00+08:00"
+overload.independent,拒绝,拒绝,判定,0,0,通过,,"inference_load.csv:2 {'rho_online_exec': '0.9', 'rho_batch_exec': '0.2', 'rho_exec': '1.1'} 2026-01-01T23:00:00+08:00 A 比例"
+negative.source,拒绝,拒绝,判定,0,0,通过,,"inference_load.csv:2 {'rho_online_exec': '-0.1', 'rho_batch_exec': '0.2', 'rho_exec': '0.1'} rho A 2026-01-01T23:00:00+08:00"
+negative.jp_io,拒绝,拒绝,判定,0,0,通过,,"inference_load.csv:2 {'rho_online_exec': '-0.1', 'rho_batch_exec': '0.2', 'rho_exec': '0.1'} rho A 2026-01-01T23:00:00+08:00"
+negative.independent,拒绝,拒绝,判定,0,0,通过,,"inference_load.csv:2 {'rho_online_exec': '-0.1', 'rho_batch_exec': '0.2', 'rho_exec': '0.1'} 2026-01-01T23:00:00+08:00 A 比例"
+near_zero.source,拒绝,拒绝,判定,0,0,通过,,"inference_load.csv:2 {'rho_online_exec': '0', 'rho_batch_exec': '0', 'rho_exec': '0.0000000000001'} rho A 2026-01-01T23:00:00+08:00"
+near_zero.jp_io,拒绝,拒绝,判定,0,0,通过,,"inference_load.csv:2 {'rho_online_exec': '0', 'rho_batch_exec': '0', 'rho_exec': '0.0000000000001'} rho A 2026-01-01T23:00:00+08:00"
+near_zero.independent,拒绝,拒绝,判定,0,0,通过,,"inference_load.csv:2 {'rho_online_exec': '0', 'rho_batch_exec': '0', 'rho_exec': '0.0000000000001'} 2026-01-01T23:00:00+08:00 A 比例"
+near_one.source,拒绝,拒绝,判定,0,0,通过,,"inference_load.csv:2 {'rho_online_exec': '0.8', 'rho_batch_exec': '0.2', 'rho_exec': '0.9999999999999'} rho A 2026-01-01T23:00:00+08:00"
+near_one.jp_io,拒绝,拒绝,判定,0,0,通过,,"inference_load.csv:2 {'rho_online_exec': '0.8', 'rho_batch_exec': '0.2', 'rho_exec': '0.9999999999999'} rho A 2026-01-01T23:00:00+08:00"
+near_one.independent,拒绝,拒绝,判定,0,0,通过,,"inference_load.csv:2 {'rho_online_exec': '0.8', 'rho_batch_exec': '0.2', 'rho_exec': '0.9999999999999'} 2026-01-01T23:00:00+08:00 A 比例"
+pool_mode.source,拒绝,拒绝,判定,0,0,通过,,inference_groups.csv:2 {'pool_mode': 'online_only'} pool conflict A
+pool_mode.jp_io,拒绝,拒绝,判定,0,0,通过,,inference_groups.csv:2 {'pool_mode': 'online_only'} pool conflict A
+pool_mode.independent,拒绝,拒绝,判定,0,0,通过,,inference_groups.csv:2 {'pool_mode': 'online_only'} 2026-01-01T23:00:00+08:00 专用池分量
+wrong_job_size.source,拒绝,拒绝,判定,0,0,通过,,training_jobs.csv:2 {'allocated_gpus': '15'} job GPU count J001 2026-01-01 23:50:00+08:00 16
+wrong_job_size.jp_io,拒绝,拒绝,判定,0,0,通过,,training_jobs.csv:2 {'allocated_gpus': '15'} job GPU count J001 2026-01-01 23:50:00+08:00 16
+wrong_job_size.independent,拒绝,拒绝,判定,0,0,通过,,training_jobs.csv:2 {'allocated_gpus': '15'} 2026-01-01T23:50:00+08:00 参与卡数
+missing_hour.source,拒绝,拒绝,判定,0,0,通过,,inference_load.csv:2 None gap/overlap A 2026-01-02 00:00:00+08:00 2026-01-02 01:00:00+08:00
+missing_hour.jp_io,拒绝,拒绝,判定,0,0,通过,,inference_load.csv:2 None gap/overlap A 2026-01-02 00:00:00+08:00 2026-01-02 01:00:00+08:00
+missing_hour.independent,拒绝,拒绝,判定,0,0,通过,,inference_load.csv:2 None 2026-01-01T23:00:00+08:00 负荷缺口或重叠
+sum_mismatch.source,拒绝,拒绝,判定,0,0,通过,,inference_load.csv:2 {'rho_exec': '0.3'} rho A 2026-01-01T23:00:00+08:00
+sum_mismatch.jp_io,拒绝,拒绝,判定,0,0,通过,,inference_load.csv:2 {'rho_exec': '0.3'} rho A 2026-01-01T23:00:00+08:00
+sum_mismatch.independent,拒绝,拒绝,判定,0,0,通过,,inference_load.csv:2 {'rho_exec': '0.3'} 2026-01-01T23:00:00+08:00 A 比例
+shared_3_20.source,接受,接受,判定,0,0,通过,,"inference_load.csv:2 {'rho_online_exec': '0.03', 'rho_batch_exec': '0.20', 'rho_exec': '0.23'} "
+shared_3_20.jp_io,接受,接受,判定,0,0,通过,,"inference_load.csv:2 {'rho_online_exec': '0.03', 'rho_batch_exec': '0.20', 'rho_exec': '0.23'} "
+shared_3_20.independent,接受,接受,判定,0,0,通过,,"inference_load.csv:2 {'rho_online_exec': '0.03', 'rho_batch_exec': '0.20', 'rho_exec': '0.23'} "
+day_24h.manifest.fields,0,0,缺字段,0,0,通过,,
+day_24h.hosts.fields,0,0,缺字段,0,0,通过,,
+day_24h.host_states.fields,0,0,缺字段,0,0,通过,,
+day_24h.card_states.fields,0,0,缺字段,0,0,通过,,
+day_24h.training_jobs.fields,0,0,缺字段,0,0,通过,,
+day_24h.training_slots.fields,0,0,缺字段,0,0,通过,,
+day_24h.inference_groups.fields,0,0,缺字段,0,0,通过,,
+day_24h.inference_load.fields,0,0,缺字段,0,0,通过,,
+day_24h.inference_slots.fields,0,0,缺字段,0,0,通过,,
+day_24h.rows.original,48,48,行,0,0,通过,,
+day_24h.rows.0,48,48,行,0,0,通过,,
+day_24h.rows.0.03,48,48,行,0,0,通过,,
+day_24h.rows.0.473,48,48,行,0,0,通过,,
+day_24h.rows.0.501,48,48,行,0,0,通过,,
+day_24h.rows.1.0,48,48,行,0,0,通过,,
+continuous_72h.manifest.fields,0,0,缺字段,0,0,通过,,
+continuous_72h.hosts.fields,0,0,缺字段,0,0,通过,,
+continuous_72h.host_states.fields,0,0,缺字段,0,0,通过,,
+continuous_72h.card_states.fields,0,0,缺字段,0,0,通过,,
+continuous_72h.training_jobs.fields,0,0,缺字段,0,0,通过,,
+continuous_72h.training_slots.fields,0,0,缺字段,0,0,通过,,
+continuous_72h.inference_groups.fields,0,0,缺字段,0,0,通过,,
+continuous_72h.inference_load.fields,0,0,缺字段,0,0,通过,,
+continuous_72h.inference_slots.fields,0,0,缺字段,0,0,通过,,
+continuous_72h.rows.original,144,144,行,0,0,通过,,
+continuous_72h.rows.0,144,144,行,0,0,通过,,
+continuous_72h.rows.0.03,144,144,行,0,0,通过,,
+continuous_72h.rows.0.473,144,144,行,0,0,通过,,
+continuous_72h.rows.0.501,144,144,行,0,0,通过,,
+continuous_72h.rows.1.0,144,144,行,0,0,通过,,

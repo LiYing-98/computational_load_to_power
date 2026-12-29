@@ -1,0 +1,70 @@
+﻿file,field,unit,required,primary_key,key_member,foreign_key,writer,supplied_by,availability,rule
+manifest.json,schema_version,版本,必填,scenario_id site_id layout_version business_version,0,,续7,续7,现成协议,JP-annual-1.0
+manifest.json,scenario_id,标识,必填,scenario_id site_id layout_version business_version,1,,续7,续7,情景输入,场景唯一标识
+manifest.json,site_id,标识,必填,scenario_id site_id layout_version business_version,1,site.site_id,续7,双方,双方对齐,site.site_id
+manifest.json,timezone,时区,必填,scenario_id site_id layout_version business_version,0,,续7,续7,现成协议,Asia/Shanghai
+manifest.json,start,北京时间,必填,scenario_id site_id layout_version business_version,0,,续7,续7,情景输入,整秒，包含起点
+manifest.json,end,北京时间,必填,scenario_id site_id layout_version business_version,0,,续7,续7,情景输入,整秒，不含终点
+manifest.json,window_s,秒,必填,scenario_id site_id layout_version business_version,0,,续7,续7,现成协议,报告窗 900
+manifest.json,layout_version,版本,必填,scenario_id site_id layout_version business_version,1,site.layout_version,续7,双方,双方对齐,site.layout_version
+manifest.json,policy_version,版本,必填,scenario_id site_id layout_version business_version,0,,续7,续6,续6配置,原结构检查器锁定 JP-rho-1
+manifest.json,source,来源,必填,scenario_id site_id layout_version business_version,0,,续7,续7,情景输入,合成、历史或混合，标明状态依据
+manifest.json,resolution_note,文本,必填,scenario_id site_id layout_version business_version,0,,续7,续7,情景输入,原始粒度及保持方法
+manifest.json,facility_id,标识,必填,scenario_id site_id layout_version business_version,0,site.facility_id,续7,续6,续6配置,site.facility_id
+manifest.json,business_version,版本,必填,scenario_id site_id layout_version business_version,1,,续7,续7,情景输入,关联需求、队列、违约与种子
+manifest.json,mode,枚举,必填,scenario_id site_id layout_version business_version,0,,续7,续7,现成协议,planning
+hosts.csv,host_id,标识,必填,host_id,1,,续7,双方,双方对齐,装机登记，区分实装与占用
+hosts.csv,hardware_id,标识,必填,host_id,0,硬件目录,续7,双方,双方对齐,机型目录
+hosts.csv,gpu_model,型号,必填,host_id,0,,续7,续7,情景输入,核对部署及硬件
+hosts.csv,installed_gpus,卡/台,必填,host_id,0,,续7,续7,情景输入,物理实装，正整数
+hosts.csv,cpu_model,型号,必填,host_id,0,,续7,续7,情景输入,未知须显式 unspecified 并给情景
+hosts.csv,sockets,颗/台,必填,host_id,0,,续7,续7,情景输入,物理封装数，正整数
+hosts.csv,cooling,枚举,必填,host_id,0,,续7,双方,双方对齐,冷却兼容性，R1b 限 air
+hosts.csv,power_profile_id,标识,必填,host_id,0,catalog.profiles,续7,续6,续6配置,宿主机参数及状态依据
+host_states.csv,host_id,标识,必填,host_id start,1,hosts.host_id,续7,双方,双方对齐,装机登记，区分实装与占用
+host_states.csv,start,北京时间,必填,host_id start,1,,续7,续7,排程后可计算,整秒，包含起点
+host_states.csv,end,北京时间,必填,host_id start,0,,续7,续7,排程后可计算,整秒，不含终点
+host_states.csv,state,枚举,必填,host_id start,0,,续7,续7,排程后可计算,inference / training / idle / standby / off
+host_states.csv,source,来源,必填,host_id start,0,,续7,续7,排程后可计算,合成、历史或混合，标明状态依据
+card_states.csv,host_id,标识,必填,host_id slot start,1,hosts.host_id,续7,双方,双方对齐,装机登记，区分实装与占用
+card_states.csv,slot,卡位,必填,host_id slot start,1,hosts.host_id + 实装槽号,续7,续7,映射后可计算,零起，严格小于 installed_gpus
+card_states.csv,start,北京时间,必填,host_id slot start,1,,续7,续7,排程后可计算,整秒，包含起点
+card_states.csv,end,北京时间,必填,host_id slot start,0,,续7,续7,排程后可计算,整秒，不含终点
+card_states.csv,state,枚举,必填,host_id slot start,0,,续7,续7,排程后可计算,bare / resident / inactive，仅在用主机剩余卡
+card_states.csv,power_key,标识,必填,host_id slot start,0,catalog.card_profiles,续7,续6,续6配置,匹配卡型与非运行状态
+training_jobs.csv,job_id,标识,必填,job_id,1,,续7,续7,可计算,新实例编号，追溯原抽样索引
+training_jobs.csv,template_id,标识,必填,job_id,0,catalog.templates,续7,续6,续6配置,适用任务、平台与总卡数，未知待配
+training_jobs.csv,template_source,来源,必填,job_id,0,,续7,双方,双方对齐,真实依据或 scenario
+training_jobs.csv,submit,北京时间,必填,job_id,0,,续7,续7,可计算,目标提交，早于报告期也保留
+training_jobs.csv,start,北京时间,必填,job_id,0,,续7,续7,排程后可计算,整秒，包含起点
+training_jobs.csv,end,北京时间,必填,job_id,0,,续7,续7,排程后可计算,整秒，不含终点
+training_jobs.csv,allocated_gpus,卡/作业,必填,job_id,0,,续7,续7,排程后可计算,实际参与总数，非实装或来源规模
+training_jobs.csv,source_nodes,台,列必备，未知可空并说明,job_id,0,,续7,续7,现成数据,来源规模
+training_jobs.csv,source_gpus_per_node,卡/台,列必备，未知可空并说明,job_id,0,,续7,续7,现成数据,来源配置，不限定目标主机
+training_jobs.csv,sampled_duration_s,秒,列必备，未知可空并说明,job_id,0,,续7,续7,现成数据,整条记录的占用时长，不加历史等待
+training_slots.csv,job_id,标识,必填,job_id host_id slot start,1,training_jobs.job_id,续7,续7,可计算,新实例编号，追溯原抽样索引
+training_slots.csv,host_id,标识,必填,job_id host_id slot start,1,hosts.host_id,续7,双方,双方对齐,装机登记，区分实装与占用
+training_slots.csv,slot,卡位,必填,job_id host_id slot start,1,hosts.host_id + 实装槽号,续7,续7,映射后可计算,零起，严格小于 installed_gpus
+training_slots.csv,start,北京时间,必填,job_id host_id slot start,1,,续7,续7,排程后可计算,整秒，包含起点
+training_slots.csv,end,北京时间,必填,job_id host_id slot start,0,,续7,续7,排程后可计算,整秒，不含终点
+inference_groups.csv,group_id,标识,必填,group_id,1,,续7,续7,映射后可计算,部署不变的均衡同质组
+inference_groups.csv,deployment_id,标识,必填,group_id,0,部署目录,续7,双方,双方对齐,服务、参考能力与卡型一致
+inference_groups.csv,service_id,标识,必填,group_id,0,服务目录,续7,续7,情景输入,不合并不同能力分母
+inference_groups.csv,pool_mode,枚举,必填,group_id,0,,续7,续7,情景输入,shared / online_only / batch_only
+inference_groups.csv,model_path,枚举,必填,group_id,0,,续7,续6,续6配置,frozen 或 artifact，快照仅作复算
+inference_groups.csv,ref_id,标识,必填,group_id,0,部署注册表,续7,续6,续6配置,登记参考键，新部署不得冒用历史编号
+inference_groups.csv,features_key,标识,frozen 留空，artifact 必填,group_id,0,catalog.features,续7,续6,续6配置,新部署关联 L1 的 26 列
+inference_groups.csv,instances,实例,必填,group_id,0,,续7,续7,情景输入,固定组正整数
+inference_groups.csv,cards_per_instance,卡/实例,必填,group_id,0,,续7,双方,双方对齐,正整数，单个实例同机
+inference_groups.csv,start,北京时间,必填,group_id,0,,续7,续7,情景输入,整秒，包含起点
+inference_groups.csv,end,北京时间,必填,group_id,0,,续7,续7,情景输入,整秒，不含终点
+inference_load.csv,group_id,标识,必填,group_id start,1,inference_groups.group_id,续7,续7,映射后可计算,部署不变的均衡同质组
+inference_load.csv,start,北京时间,必填,group_id start,1,,续7,续7,排程后可计算,整秒，包含起点
+inference_load.csv,duration_s,秒,必填,group_id start,0,,续7,续7,可计算,正整数，不同时给 end
+inference_load.csv,rho_online_exec,比例,必填,group_id start,0,,续7,续7,可计算,在线实际完成量 / 同组能力
+inference_load.csv,rho_batch_exec,比例,必填,group_id start,0,,续7,续7,可计算,实际批量完成量 / 同组能力
+inference_load.csv,rho_exec,比例,必填,group_id start,0,,续7,续7,可计算,分项之和，端点严格一致
+inference_slots.csv,group_id,标识,必填,group_id instance_id host_id slot,1,inference_groups.group_id,续7,续7,映射后可计算,部署不变的均衡同质组
+inference_slots.csv,instance_id,标识,必填,group_id instance_id host_id slot,1,,续7,续7,映射后可计算,组内同一实例可占多卡
+inference_slots.csv,host_id,标识,必填,group_id instance_id host_id slot,1,hosts.host_id,续7,双方,双方对齐,装机登记，区分实装与占用
+inference_slots.csv,slot,卡位,必填,group_id instance_id host_id slot,1,hosts.host_id + 实装槽号,续7,续7,映射后可计算,零起，严格小于 installed_gpus

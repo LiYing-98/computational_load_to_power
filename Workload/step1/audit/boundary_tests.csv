@@ -1,0 +1,22 @@
+﻿test,expected,observed,status
+head_of_line_and_release,"[0, 7200, 7200]","[0, 7200, 7200]",通过
+oversize,拒绝,拒绝,通过
+save_count_1_0,1,1,通过
+save_inside_1_0,39.495,39.495,通过
+save_count_1_-1,0,0,通过
+save_inside_1_-1,0.000,0,通过
+save_count_2_0,2,2,通过
+save_inside_2_0,78.990,78.990,通过
+save_count_2_-1,1,1,通过
+save_inside_2_-1,39.495,39.495,通过
+missing_hour,拒绝,拒绝,通过
+duplicate_hour,拒绝,拒绝,通过
+negative_batch_balance,拒绝,拒绝,通过
+zero_source_week,0,0,通过
+cropped_peak,"(1, 17)","(np.int64(1), np.int64(17))",通过
+partial_then_oldest_first,"[(0, 0, 'served', 1), (0, 1, 'served', 1), (1, 1, 'served', 2)]","[(0, 0, 'served', 1), (0, 1, 'served', 1), (1, 1, 'served', 2)]",通过
+age24_expires_before_execution,"[(0, 24, 'expired', 1), (1, 24, 'served', 1)]","[(0, 24, 'expired', 1), (1, 24, 'served', 1)]",通过
+end_of_year_carry,23,23,通过
+age23_eligible,"(0, 23, 'served', 1)","(0, 23, 'served', 1)",通过
+excess_online_separate,"(1, 1)","(1, 1)",通过
+integer_ceiling,"[4, 4, 5]","[4, 4, 5]",通过

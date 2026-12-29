@@ -1,0 +1,136 @@
+{
+  "version": "Workload_step1-v1.0",
+  "purpose": "本次任务的实验约定，不代表生产默认参数或实测负荷。",
+  "repository_relative_output": "Workload/step1/",
+  "calendar": {
+    "year": 2025,
+    "hours": 8760,
+    "timezone": "Asia/Shanghai",
+    "interval": "[start,end)",
+    "resolution_s": 3600,
+    "interface_window_s": 900
+  },
+  "generator_inputs": {
+    "seren": "inputs/seren_jobs.csv",
+    "burst": "inputs/burst_weeks.csv",
+    "site_case": "case_50mw/config.json",
+    "capacity_benchmark": "inputs/glm53_performance.json",
+    "save_summary": "inputs/bloom_summary.json"
+  },
+  "training": {
+    "source_start": "2023-03-06T00:00:00+08:00",
+    "source_end_exclusive": "2023-08-14T00:00:00+08:00",
+    "weekday0": "Monday",
+    "state_selection": "all",
+    "gpu_pool_sizes": [
+      16,
+      40,
+      64,
+      128,
+      256,
+      512,
+      1024
+    ],
+    "duration_bin_edges_s": [
+      0,
+      60,
+      300,
+      3600,
+      21600,
+      86400
+    ],
+    "last_bin_open_ended": true,
+    "quantile_method": "linear",
+    "reference_rng": "numpy.random.Generator(numpy.random.PCG64(numpy.random.SeedSequence([2026,k])))",
+    "period_keys": [
+      98,
+      99,
+      100
+    ],
+    "period_offsets_h": [
+      -17520,
+      -8760,
+      0
+    ],
+    "group_order": "library_index ascending",
+    "draw_order": "hour_then_row_then_minute_per_draw",
+    "tie_rule": "shorter_prefix",
+    "equal_window_bootstrap": {
+      "repetitions": 100,
+      "records_per_trial": 3775,
+      "seed_sequence": "[2026, 201, i] for i=0..99",
+      "shuffled_duration_seed_sequence": "[2026, 202, i] for i=0..99"
+    },
+    "calendar_sensitivity_january_multiplier": 0.5
+  },
+  "inference": {
+    "source_week_start_days": [
+      5,
+      12,
+      19,
+      26,
+      33,
+      40,
+      47
+    ],
+    "baseline_rng": "numpy.random.Generator(numpy.random.PCG64(2025))",
+    "week_draw": "integers(0,7,size=53)",
+    "paired_seed_start": 3000,
+    "paired_seed_end_inclusive": 3099,
+    "alpha": 0.9,
+    "initial_queue": 0,
+    "deadline_h": 24,
+    "weekly_normalization": "divide_by_peak_before_cropping",
+    "scenarios": [
+      {
+        "id": "web",
+        "normalize": "annual_peak",
+        "batch": "annual_target_minus_mean_online",
+        "capacity": "measured_rate_times_instances",
+        "unit": "equivalent_requests"
+      },
+      {
+        "id": "global_beta",
+        "normalize": "annual_peak",
+        "beta": 0.2,
+        "n": 1
+      },
+      {
+        "id": "weekly_beta",
+        "normalize": "source_week_peak",
+        "beta": [
+          0,
+          0.2,
+          0.9
+        ],
+        "n": 1
+      },
+      {
+        "id": "scale_check",
+        "normalize": "source_week_peak",
+        "beta": 0.2,
+        "n": 8
+      }
+    ],
+    "default_scenario_unit": "equivalent_full_load_instance_hours",
+    "reservation": 0,
+    "queue": "expire_at_age_ge_24_then_add_then_serve_fifo_with_partial_completion",
+    "online_priority": true
+  },
+  "interface": {
+    "version": "JP-annual-1.0",
+    "fixtures": [
+      "context/mini_2h/business",
+      "context/day_24h/business",
+      "context/continuous_72h/business"
+    ],
+    "roundtrip_rho": [
+      0,
+      0.03,
+      0.473,
+      0.501,
+      1.0
+    ],
+    "power_calculation": false
+  }
+}
