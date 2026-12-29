@@ -1,0 +1,37 @@
+{
+  "model_commit": "9945bdfded764e3910944d83623a4272ef364c8f",
+  "profiles": {
+    "P_H1": {
+      "C_W": 320,
+      "R_W": 280,
+      "basis": "H1_scenario"
+    },
+    "P_H3": {
+      "C_W": 280,
+      "R_W": 240,
+      "basis": "H3_scenario"
+    },
+    "P_T": {
+      "idle_kW": 0.3,
+      "idle_source": "  ",
+      "residual_mode": "replace_Rp",
+      "Rp_W": 250,
+      "rp_source": "inference_proxy_trial_only",
+      "rp_grade": "sensitivity",
+      "rp_boundary": "host_AC_minus_G_Cp",
+      "rp_state": "active"
+    }
+  },
+  "templates": {
+    "SD-16-H100": {
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "configuration": "SD-04",
+      "task_gpus": 16,
+      "mode": "F+C1",
+      "hardware_support": "native",
+      "basis": "synthetic_job"
+    }
+  },
+  "card_profiles": {},
+  "features": {}
+}

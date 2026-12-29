@@ -1,0 +1,67 @@
+{
+  "model_commit": "9945bdfded764e3910944d83623a4272ef364c8f",
+  "profiles": {
+    "P_H1": {
+      "C_W": 320,
+      "R_W": 280,
+      "basis": "H1_scenario"
+    },
+    "P_H3": {
+      "C_W": 280,
+      "R_W": 240,
+      "basis": "H3_scenario"
+    },
+    "P_T": {
+      "idle_kW": 0.3,
+      "idle_source": "scenario",
+      "residual_mode": "replace_Rp",
+      "Rp_W": 250,
+      "rp_source": "inference_proxy_trial_only",
+      "rp_grade": "sensitivity",
+      "rp_boundary": "host_AC_minus_G_Cp",
+      "rp_state": "active"
+    }
+  },
+  "templates": {
+    "SD-16-H100": {
+      "platform": "Kestrel_EPYC9554x2_H100x4",
+      "configuration": "SD-04",
+      "task_gpus": 16,
+      "mode": "F+C1",
+      "hardware_support": "native",
+      "basis": "synthetic_job"
+    }
+  },
+  "card_profiles": {},
+  "features": {
+    "DEP_NEW_L1": {
+      "x_hardware_gpu_model": "B200",
+      "diag_architecture_class": "MoE",
+      "x_model_benchmark_weight_precision": "bfloat16",
+      "x_hardware_num_gpus": 4.0,
+      "x_model_benchmark_total_params_billions": 235.0,
+      "x_p5_precision_bits": 16.0,
+      "x_p5_weight_bytes_total": 470000000000.0,
+      "x_hardware_rated_power_w": 1000.0,
+      "x_hardware_aggregate_rated_power_w": 4000.0,
+      "x_hardware_hbm_capacity_gb": 180.0,
+      "x_hardware_hbm_bandwidth_gbps": 8000.0,
+      "x_hardware_precision_matched_peak_compute_tflops": 2250.0,
+      "x_hardware_interconnect_bandwidth_gbps": 1800.0,
+      "x_model_benchmark_activated_params_billions": 19.0,
+      "x_p5_active_param_ratio": 0.08085106382978724,
+      "x_p5_active_weight_bytes_total": 38000000000.0,
+      "x_deployment_max_num_seqs": 128.0,
+      "x_deployment_tensor_parallel": 1.0,
+      "x_deployment_data_parallel": 1.0,
+      "x_deployment_expert_parallel": 4.0,
+      "x_p5_model_parallel_gpus_per_replica": 4.0,
+      "x_p5_max_num_seqs_per_gpu": 32.0,
+      "x_p5_weight_bytes_per_model_parallel_gpu": 117500000000.0,
+      "x_p5_active_weight_bytes_per_model_parallel_gpu": 9500000000.0,
+      "x_p5_weight_hbm_ratio": 0.6527777777777778,
+      "x_p5_active_weight_hbm_ratio": 0.05277777777777778,
+      "label": 888
+    }
+  }
+}

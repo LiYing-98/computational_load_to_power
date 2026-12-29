@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "<ROOT>\\step4\\.venv\\Scripts\\python.exe",
+    "-I",
+    "-B",
+    "-X",
+    "utf8",
+    "<ROOT>\\JointPower\\step1\\revision_1_1\\worker.py",
+    "single",
+    "<ROOT>\\JointPower\\step1\\revision_1_1\\_work\\tests03\\inputs\\transfer_list",
+    "<ROOT>\\JointPower\\step1\\revision_1_1\\_work\\tests03\\calls\\transfer_list",
+    "current",
+    "chain"
+  ],
+  "exit_code": 1,
+  "elapsed_s": 5.26076989993453,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"<ROOT>\\JointPower\\step1\\revision_1_1\\worker.py\", line 73, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"<ROOT>\\JointPower\\step1\\revision_1_1\\worker.py\", line 54, in main\n    stats=evaluate(run,folder,dest,scope=='branch',legacy,wd)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<ROOT>\\JointPower\\step1\\revision_1_1\\worker.py\", line 27, in evaluate\n    effective,states,info=check(folder,Path(td),legacy)\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<ROOT>\\JointPower\\step1\\revision_1_1\\preflight.py\", line 112, in check\n    require(isinstance(transfer,dict) and text(transfer.get(dep)),f'scenario={sid} batch_transfer[{dep}] requires nonempty text')\n  File \"<ROOT>\\JointPower\\step1\\revision_1_1\\preflight.py\", line 16, in require\n    if not ok:raise ValueError(msg)\n              ^^^^^^^^^^^^^^^^^^^^^\nValueError: scenario=unloaded batch_transfer[dedicatedB] requires nonempty text\n"
+}

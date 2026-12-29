@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "<ROOT>\\step4\\.venv\\Scripts\\python.exe",
+    "-I",
+    "-B",
+    "-X",
+    "utf8",
+    "<ROOT>\\JointPower\\step1\\revision_1_1\\worker.py",
+    "single",
+    "<ROOT>\\JointPower\\step1\\revision_1_1\\results\\verification_01\\evidence\\entry\\inputs\\policy",
+    "<ROOT>\\JointPower\\step1\\revision_1_1\\results\\verification_01\\evidence\\entry\\calls\\policy",
+    "current",
+    "chain"
+  ],
+  "exit_code": 1,
+  "elapsed_s": 3.135477199917659,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"<ROOT>\\JointPower\\step1\\revision_1_1\\worker.py\", line 73, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"<ROOT>\\JointPower\\step1\\revision_1_1\\worker.py\", line 54, in main\n    stats=evaluate(run,folder,dest,scope=='branch',legacy,wd)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<ROOT>\\JointPower\\step1\\revision_1_1\\worker.py\", line 27, in evaluate\n    effective,states,info=check(folder,Path(td),legacy)\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<ROOT>\\JointPower\\step1\\revision_1_1\\preflight.py\", line 89, in check\n    for k,v in INPUT.items():require(m.get(k)==v,'input version conflict '+k)\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<ROOT>\\JointPower\\step1\\revision_1_1\\preflight.py\", line 16, in require\n    if not ok:raise ValueError(msg)\n              ^^^^^^^^^^^^^^^^^^^^^\nValueError: input version conflict policy_version\n"
+}

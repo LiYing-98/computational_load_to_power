@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "<ROOT>\\step4\\.venv\\Scripts\\python.exe",
+    "-I",
+    "-B",
+    "-X",
+    "utf8",
+    "<ROOT>\\JointPower\\step1\\revision_1_1\\worker.py",
+    "single",
+    "<ROOT>\\JointPower\\step1\\revision_1_1\\results\\verification_01\\evidence\\entry\\inputs\\label",
+    "<ROOT>\\JointPower\\step1\\revision_1_1\\results\\verification_01\\evidence\\entry\\calls\\label",
+    "current",
+    "chain"
+  ],
+  "exit_code": 1,
+  "elapsed_s": 6.477829899988137,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"<ROOT>\\JointPower\\step1\\revision_1_1\\worker.py\", line 73, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"<ROOT>\\JointPower\\step1\\revision_1_1\\worker.py\", line 54, in main\n    stats=evaluate(run,folder,dest,scope=='branch',legacy,wd)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<ROOT>\\JointPower\\step1\\revision_1_1\\worker.py\", line 27, in evaluate\n    effective,states,info=check(folder,Path(td),legacy)\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<ROOT>\\JointPower\\step1\\revision_1_1\\preflight.py\", line 102, in check\n    validate_declarations(obj,file)\n  File \"<ROOT>\\JointPower\\step1\\revision_1_1\\preflight.py\", line 98, in validate_declarations\n    validate_declarations(x,loc+'.'+k)\n  File \"<ROOT>\\JointPower\\step1\\revision_1_1\\preflight.py\", line 98, in validate_declarations\n    validate_declarations(x,loc+'.'+k)\n  File \"<ROOT>\\JointPower\\step1\\revision_1_1\\preflight.py\", line 96, in validate_declarations\n    require(k.lower() not in forbidden,loc+' prohibited prediction or label '+k)\n  File \"<ROOT>\\JointPower\\step1\\revision_1_1\\preflight.py\", line 16, in require\n    if not ok:raise ValueError(msg)\n              ^^^^^^^^^^^^^^^^^^^^^\nValueError: catalog.features.DEP_NEW_L1 prohibited prediction or label label\n"
+}

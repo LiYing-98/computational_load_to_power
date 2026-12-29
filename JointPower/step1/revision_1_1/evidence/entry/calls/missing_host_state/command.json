@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "<ROOT>\\step4\\.venv\\Scripts\\python.exe",
+    "-I",
+    "-B",
+    "-X",
+    "utf8",
+    "<ROOT>\\JointPower\\step1\\revision_1_1\\worker.py",
+    "single",
+    "<ROOT>\\JointPower\\step1\\revision\\evidence\\invalid\\missing_host_state",
+    "<ROOT>\\JointPower\\step1\\revision_1_1\\_work\\tests03\\calls\\missing_host_state",
+    "current",
+    "chain"
+  ],
+  "exit_code": 1,
+  "elapsed_s": 12.441580999991857,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"<ROOT>\\JointPower\\step1\\revision_1_1\\worker.py\", line 73, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"<ROOT>\\JointPower\\step1\\revision_1_1\\worker.py\", line 54, in main\n    stats=evaluate(run,folder,dest,scope=='branch',legacy,wd)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<ROOT>\\JointPower\\step1\\revision_1_1\\worker.py\", line 29, in evaluate\n    stats=run(effective,out,branch=branch)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<ROOT>\\step8_exp_1_2\\revision\\joint_planning.py\", line 92, in run_case\n    return planner_v1.run(Path(folder), Path(out), branch=branch, root=ROOT)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<ROOT>\\step8_exp_1_2\\revision\\.runtime\\planning-m43mtlua\\planner_v1.py\", line 103, in run\n    biz,catalog,site,weather,pre=read(folder,branch=branch)\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<ROOT>\\JointPower\\step1\\revision\\jp_io.py\", line 38, in read\n    summary=check(b)\n            ^^^^^^^^\n  File \"<ROOT>\\JointPower\\step1\\revision\\sources\\kit\\checks\\check_business.py\", line 78, in check\n    seq([(l,r) for l,r,s in hs[h]],a,b,h)\n  File \"<ROOT>\\JointPower\\step1\\revision\\sources\\kit\\checks\\check_business.py\", line 45, in seq\n    require(cur==b,'incomplete',k,cur,b)\n  File \"<ROOT>\\JointPower\\step1\\revision\\sources\\kit\\checks\\check_business.py\", line 13, in require\n    if not ok:raise ValueError(' '.join(map(str,args)))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: incomplete T4 2026-01-01 12:10:00+08:00 2026-01-01 13:00:00+08:00\n"
+}

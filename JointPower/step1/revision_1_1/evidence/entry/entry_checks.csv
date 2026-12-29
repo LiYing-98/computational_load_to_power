@@ -1,0 +1,85 @@
+name,category,via,expected,actual,exit,passed
+rho_over,legacy19,API,rho,scenario=within_day group=A start=2026-01-01T11:00:00+08:00 row=2 rho range rho_exec,1,True
+rho_negative,legacy19,API,rho,scenario=within_day group=A start=2026-01-01T11:00:00+08:00 row=2 rho invalid rho_batch_exec,1,True
+fake_total,legacy19,API,rho,scenario=within_day group=A start=2026-01-01T11:00:00+08:00 row=2 rho sum,1,True
+nan,legacy19,API,rho,scenario=within_day group=A start=2026-01-01T11:00:00+08:00 row=2 rho invalid rho_exec,1,True
+near_zero,legacy19,API,rho,scenario=within_day group=A start=2026-01-01T11:00:00+08:00 row=2 rho sum,1,True
+near_one,legacy19,API,rho,scenario=within_day group=A start=2026-01-01T11:00:00+08:00 row=2 rho sum,1,True
+double_slot,legacy19,API,instance,instance layout A A1,1,True
+load_gap,legacy19,API,incomplete,incomplete D 2026-01-01 12:00:00+08:00 2026-01-01 13:00:00+08:00,1,True
+missing_host_state,legacy19,API,incomplete,incomplete T4 2026-01-01 12:10:00+08:00 2026-01-01 13:00:00+08:00,1,True
+site_mix,legacy19,API,manifest,manifest mismatch hosts site_id,1,True
+blank_source,legacy19,API,empty,empty source host_states source,1,True
+wrong_pool,legacy19,API,pool conflict,scenario=within_day group=A start=2026-01-01T11:00:00+08:00 row=2 rho pool conflict,1,True
+training_collision,legacy19,API,gap/overlap,"gap/overlap ('I1', 0) 2026-01-01 11:50:00+08:00 2026-01-01 12:10:00+08:00",1,True
+missing_gpu,legacy19,API,job,job GPU count J001 2026-01-01 11:50:00+08:00 15,1,True
+infer_liquid,legacy19,API,cooling=liquid_only,site=Demo host=I1 incompatible cooling=liquid_only with DX_DAY_V1,1,True
+train_liquid,legacy19,API,cooling=liquid_only,site=Demo host=T1 incompatible cooling=liquid_only with DX_DAY_V1,1,True
+missing_nonrun,legacy19,API,incomplete,"incomplete ('I1', 7) 2026-01-01 11:00:00+08:00 2026-01-01 13:00:00+08:00",1,True
+fake_batch,legacy19,API,pool conflict,scenario=unloaded group=B start=2026-01-01T11:00:00+08:00 row=5 rho pool conflict,1,True
+cross_day_chain,legacy19,CLI,R1b_single_calendar_day,R1b_single_calendar_day 2026-01-01 23:00:00+08:00 2026-01-02 01:00:00+08:00,1,True
+idle_kW_zero,state,CLI,scenario=no_job_idle|host=T1|interval=[|profile=P_T|field=idle_kW,"scenario=no_job_idle host=T1 interval=[2026-01-01T00:00:00+08:00,2026-01-02T00:00:00+08:00) profile=P_T state=idle field=idle_kW positive finite number required",1,True
+idle_kW_negative,state,API,scenario=no_job_idle|host=T1|interval=[|profile=P_T|field=idle_kW,"scenario=no_job_idle host=T1 interval=[2026-01-01T00:00:00+08:00,2026-01-02T00:00:00+08:00) profile=P_T state=idle field=idle_kW positive finite number required",1,True
+idle_kW_boolean,state,API,scenario=no_job_idle|host=T1|interval=[|profile=P_T|field=idle_kW,"scenario=no_job_idle host=T1 interval=[2026-01-01T00:00:00+08:00,2026-01-02T00:00:00+08:00) profile=P_T state=idle field=idle_kW positive finite number required",1,True
+idle_kW_NaN,state,API,scenario=no_job_idle|host=T1|interval=[|profile=P_T|field=idle_kW,"scenario=no_job_idle host=T1 interval=[2026-01-01T00:00:00+08:00,2026-01-02T00:00:00+08:00) profile=P_T state=idle field=idle_kW positive finite number required",1,True
+idle_kW_infinite,state,API,scenario=no_job_idle|host=T1|interval=[|profile=P_T|field=idle_kW,"scenario=no_job_idle host=T1 interval=[2026-01-01T00:00:00+08:00,2026-01-02T00:00:00+08:00) profile=P_T state=idle field=idle_kW positive finite number required",1,True
+idle_kW_absent,state,API,scenario=no_job_idle|host=T1|interval=[|profile=P_T|field=idle_kW,"scenario=no_job_idle host=T1 interval=[2026-01-01T00:00:00+08:00,2026-01-02T00:00:00+08:00) profile=P_T state=idle field=idle_kW positive finite number required",1,True
+idle_kW_string,state,API,scenario=no_job_idle|host=T1|interval=[|profile=P_T|field=idle_kW,"scenario=no_job_idle host=T1 interval=[2026-01-01T00:00:00+08:00,2026-01-02T00:00:00+08:00) profile=P_T state=idle field=idle_kW positive finite number required",1,True
+idle_source_blank,state,API,scenario=no_job_idle|host=T1|interval=[|profile=P_T|field=idle_source,"scenario=no_job_idle host=T1 interval=[2026-01-01T00:00:00+08:00,2026-01-02T00:00:00+08:00) profile=P_T state=idle field=idle_source nonblank text required",1,True
+idle_source_numeric,state,API,scenario=no_job_idle|host=T1|interval=[|profile=P_T|field=idle_source,"scenario=no_job_idle host=T1 interval=[2026-01-01T00:00:00+08:00,2026-01-02T00:00:00+08:00) profile=P_T state=idle field=idle_source nonblank text required",1,True
+idle_source_boolean,state,API,scenario=no_job_idle|host=T1|interval=[|profile=P_T|field=idle_source,"scenario=no_job_idle host=T1 interval=[2026-01-01T00:00:00+08:00,2026-01-02T00:00:00+08:00) profile=P_T state=idle field=idle_source nonblank text required",1,True
+idle_source_absent,state,API,scenario=no_job_idle|host=T1|interval=[|profile=P_T|field=idle_source,"scenario=no_job_idle host=T1 interval=[2026-01-01T00:00:00+08:00,2026-01-02T00:00:00+08:00) profile=P_T state=idle field=idle_source nonblank text required",1,True
+idle_source_empty,state,API,scenario=no_job_idle|host=T1|interval=[|profile=P_T|field=idle_source,"scenario=no_job_idle host=T1 interval=[2026-01-01T00:00:00+08:00,2026-01-02T00:00:00+08:00) profile=P_T state=idle field=idle_source nonblank text required",1,True
+idle_source_list,state,API,scenario=no_job_idle|host=T1|interval=[|profile=P_T|field=idle_source,"scenario=no_job_idle host=T1 interval=[2026-01-01T00:00:00+08:00,2026-01-02T00:00:00+08:00) profile=P_T state=idle field=idle_source nonblank text required",1,True
+idle_different_hardware_id,hardware,API,host=T1|profile=P_T|field=hardware_id,"scenario=no_job_idle host=T1 interval=[2026-01-01T00:00:00+08:00,2026-01-02T00:00:00+08:00) profile=P_T state=idle field=hardware_id differs from host Kestrel",1,True
+idle_different_gpu_model,hardware,API,host=T1|profile=P_T|field=gpu_model,"scenario=no_job_idle host=T1 interval=[2026-01-01T00:00:00+08:00,2026-01-02T00:00:00+08:00) profile=P_T state=idle field=gpu_model differs from host H100_SXM_80GB",1,True
+idle_different_installed_gpus,hardware,API,host=T1|profile=P_T|field=installed_gpus,"scenario=no_job_idle host=T1 interval=[2026-01-01T00:00:00+08:00,2026-01-02T00:00:00+08:00) profile=P_T state=idle field=installed_gpus differs from host 4",1,True
+idle_different_cpu_model,hardware,API,host=T1|profile=P_T|field=cpu_model,"scenario=no_job_idle host=T1 interval=[2026-01-01T00:00:00+08:00,2026-01-02T00:00:00+08:00) profile=P_T state=idle field=cpu_model differs from host EPYC9554",1,True
+idle_different_sockets,hardware,API,host=T1|profile=P_T|field=sockets,"scenario=no_job_idle host=T1 interval=[2026-01-01T00:00:00+08:00,2026-01-02T00:00:00+08:00) profile=P_T state=idle field=sockets differs from host 2",1,True
+idle_different_cooling,hardware,API,host=T1|profile=P_T|field=cooling,"scenario=no_job_idle host=T1 interval=[2026-01-01T00:00:00+08:00,2026-01-02T00:00:00+08:00) profile=P_T state=idle field=cooling differs from host air",1,True
+idle_matching,positive,CLI,scenario,scenario,0,True
+standby_kW_zero,state,CLI,scenario=unloaded|host=I2|interval=[|profile=P_H3|field=standby_kW,"scenario=unloaded host=I2 interval=[2026-01-01T12:00:00+08:00,2026-01-01T13:00:00+08:00) profile=P_H3 state=standby field=standby_kW positive finite number required",1,True
+standby_kW_negative,state,API,scenario=unloaded|host=I2|interval=[|profile=P_H3|field=standby_kW,"scenario=unloaded host=I2 interval=[2026-01-01T12:00:00+08:00,2026-01-01T13:00:00+08:00) profile=P_H3 state=standby field=standby_kW positive finite number required",1,True
+standby_kW_boolean,state,API,scenario=unloaded|host=I2|interval=[|profile=P_H3|field=standby_kW,"scenario=unloaded host=I2 interval=[2026-01-01T12:00:00+08:00,2026-01-01T13:00:00+08:00) profile=P_H3 state=standby field=standby_kW positive finite number required",1,True
+standby_kW_NaN,state,API,scenario=unloaded|host=I2|interval=[|profile=P_H3|field=standby_kW,"scenario=unloaded host=I2 interval=[2026-01-01T12:00:00+08:00,2026-01-01T13:00:00+08:00) profile=P_H3 state=standby field=standby_kW positive finite number required",1,True
+standby_kW_infinite,state,API,scenario=unloaded|host=I2|interval=[|profile=P_H3|field=standby_kW,"scenario=unloaded host=I2 interval=[2026-01-01T12:00:00+08:00,2026-01-01T13:00:00+08:00) profile=P_H3 state=standby field=standby_kW positive finite number required",1,True
+standby_kW_absent,state,API,scenario=unloaded|host=I2|interval=[|profile=P_H3|field=standby_kW,"scenario=unloaded host=I2 interval=[2026-01-01T12:00:00+08:00,2026-01-01T13:00:00+08:00) profile=P_H3 state=standby field=standby_kW positive finite number required",1,True
+standby_kW_string,state,API,scenario=unloaded|host=I2|interval=[|profile=P_H3|field=standby_kW,"scenario=unloaded host=I2 interval=[2026-01-01T12:00:00+08:00,2026-01-01T13:00:00+08:00) profile=P_H3 state=standby field=standby_kW positive finite number required",1,True
+standby_source_blank,state,API,scenario=unloaded|host=I2|interval=[|profile=P_H3|field=standby_source,"scenario=unloaded host=I2 interval=[2026-01-01T12:00:00+08:00,2026-01-01T13:00:00+08:00) profile=P_H3 state=standby field=standby_source nonblank text required",1,True
+standby_source_numeric,state,API,scenario=unloaded|host=I2|interval=[|profile=P_H3|field=standby_source,"scenario=unloaded host=I2 interval=[2026-01-01T12:00:00+08:00,2026-01-01T13:00:00+08:00) profile=P_H3 state=standby field=standby_source nonblank text required",1,True
+standby_source_boolean,state,API,scenario=unloaded|host=I2|interval=[|profile=P_H3|field=standby_source,"scenario=unloaded host=I2 interval=[2026-01-01T12:00:00+08:00,2026-01-01T13:00:00+08:00) profile=P_H3 state=standby field=standby_source nonblank text required",1,True
+standby_source_absent,state,API,scenario=unloaded|host=I2|interval=[|profile=P_H3|field=standby_source,"scenario=unloaded host=I2 interval=[2026-01-01T12:00:00+08:00,2026-01-01T13:00:00+08:00) profile=P_H3 state=standby field=standby_source nonblank text required",1,True
+standby_source_empty,state,API,scenario=unloaded|host=I2|interval=[|profile=P_H3|field=standby_source,"scenario=unloaded host=I2 interval=[2026-01-01T12:00:00+08:00,2026-01-01T13:00:00+08:00) profile=P_H3 state=standby field=standby_source nonblank text required",1,True
+standby_source_list,state,API,scenario=unloaded|host=I2|interval=[|profile=P_H3|field=standby_source,"scenario=unloaded host=I2 interval=[2026-01-01T12:00:00+08:00,2026-01-01T13:00:00+08:00) profile=P_H3 state=standby field=standby_source nonblank text required",1,True
+standby_different_hardware_id,hardware,API,host=I2|profile=P_H3|field=hardware_id,"scenario=unloaded host=I2 interval=[2026-01-01T12:00:00+08:00,2026-01-01T13:00:00+08:00) profile=P_H3 state=standby field=hardware_id differs from host T8",1,True
+standby_different_gpu_model,hardware,API,host=I2|profile=P_H3|field=gpu_model,"scenario=unloaded host=I2 interval=[2026-01-01T12:00:00+08:00,2026-01-01T13:00:00+08:00) profile=P_H3 state=standby field=gpu_model differs from host B200",1,True
+standby_different_installed_gpus,hardware,API,host=I2|profile=P_H3|field=installed_gpus,"scenario=unloaded host=I2 interval=[2026-01-01T12:00:00+08:00,2026-01-01T13:00:00+08:00) profile=P_H3 state=standby field=installed_gpus differs from host 8",1,True
+standby_different_cpu_model,hardware,API,host=I2|profile=P_H3|field=cpu_model,"scenario=unloaded host=I2 interval=[2026-01-01T12:00:00+08:00,2026-01-01T13:00:00+08:00) profile=P_H3 state=standby field=cpu_model differs from host unspecified",1,True
+standby_different_sockets,hardware,API,host=I2|profile=P_H3|field=sockets,"scenario=unloaded host=I2 interval=[2026-01-01T12:00:00+08:00,2026-01-01T13:00:00+08:00) profile=P_H3 state=standby field=sockets differs from host 2",1,True
+standby_different_cooling,hardware,API,host=I2|profile=P_H3|field=cooling,"scenario=unloaded host=I2 interval=[2026-01-01T12:00:00+08:00,2026-01-01T13:00:00+08:00) profile=P_H3 state=standby field=cooling differs from host air",1,True
+standby_matching,positive,API,scenario,scenario,0,True
+bound_to_B200_30,hardware,API,scenario=no_job_idle|host=T1|profile=P_T|field=hardware_id,"scenario=no_job_idle host=T1 interval=[2026-01-01T00:00:00+08:00,2026-01-02T00:00:00+08:00) profile=P_T state=idle field=hardware_id differs from host Kestrel",1,True
+bound_to_B200_60,hardware,API,scenario=no_job_idle|host=T1|profile=P_T|field=hardware_id,"scenario=no_job_idle host=T1 interval=[2026-01-01T00:00:00+08:00,2026-01-02T00:00:00+08:00) profile=P_T state=idle field=hardware_id differs from host Kestrel",1,True
+explicit_off,positive,API,scenario,scenario,0,True
+transfer_blank,pool,API,batch_transfer[dedicatedB],scenario=unloaded batch_transfer[dedicatedB] requires nonempty text,1,True
+transfer_number,pool,API,batch_transfer[dedicatedB],scenario=unloaded batch_transfer[dedicatedB] requires nonempty text,1,True
+transfer_bool,pool,API,batch_transfer[dedicatedB],scenario=unloaded batch_transfer[dedicatedB] requires nonempty text,1,True
+transfer_list,pool,API,batch_transfer[dedicatedB],scenario=unloaded batch_transfer[dedicatedB] requires nonempty text,1,True
+transfer_absent,pool,API,batch_transfer[dedicatedB],scenario=unloaded batch_transfer[dedicatedB] requires nonempty text,1,True
+schema,versions,API,schema_version,input version conflict schema_version,1,True
+policy,versions,API,policy_version,input version conflict policy_version,1,True
+commit,versions,API,model_commit,catalog baseline mismatch model_commit,1,True
+registration,versions,API,model_version,catalog version conflict model_version,1,True
+rule,versions,API,power_rule,manifest version conflict power_rule,1,True
+measured_reference_power_W,leakage,API,measured_reference_power_W,catalog.features.DEP_NEW_L1 prohibited prediction or label measured_reference_power_W,1,True
+label,leakage,API,label,catalog.features.DEP_NEW_L1 prohibited prediction or label label,1,True
+predicted_power_W,leakage,API,predicted_power_W,catalog.features.DEP_NEW_L1 prohibited prediction or label predicted_power_W,1,True
+lost_zero,precision,API,precision,scenario=within_day group=A start=2026-01-01T11:00:00+08:00 row=2 rho precision changes endpoint rho_online_exec,1,True
+lost_full,precision,API,precision,scenario=within_day group=A start=2026-01-01T11:00:00+08:00 row=2 rho precision changes endpoint rho_online_exec,1,True
+part_lost,precision,API,precision,scenario=within_day group=A start=2026-01-01T11:00:00+08:00 row=2 rho precision changes endpoint rho_online_exec,1,True
+sum_exceeds,precision,API,sum,scenario=within_day group=A start=2026-01-01T11:00:00+08:00 row=2 rho sum,1,True
+tol_exceeds,precision,API,sum,scenario=within_day group=A start=2026-01-01T11:00:00+08:00 row=2 rho sum,1,True
+infinite,precision,API,rho,scenario=within_day group=A start=2026-01-01T11:00:00+08:00 row=2 rho invalid rho_exec,1,True
+tol_inclusive,precision,API,scenario,scenario,0,True
+plain,precision,API,scenario,scenario,0,True
+scientific,precision,API,scenario,scenario,0,True

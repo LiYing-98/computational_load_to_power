@@ -1,0 +1,422 @@
+{
+  "status": "PASS",
+  "formal": false,
+  "model_version": "bb6c430dfa6b5aab7c5a31e14508e5ff4b27212f287250f84e66ed70013323d1",
+  "policy_version": "planning_continuous_v1",
+  "previous_model_version": "60c6e2eb415e77dfa30369062eb649cb47e84c1e7ce7a299e856901112051948",
+  "raw": "results/verification_01/evidence/probes",
+  "checks": [
+    {
+      "name": "processes",
+      "expected": "旧、新独立进程按顺序成功退出",
+      "actual": {
+        "exit_codes": [
+          0,
+          0
+        ],
+        "versions": [
+          "old",
+          "new"
+        ]
+      },
+      "status": "PASS",
+      "evidence": "commands.json",
+      "reason": ""
+    },
+    {
+      "name": "standard",
+      "expected": "24 旧点、38 双版点、新版 37 个 Node 请求、每版 12 个拒绝原因均匹配原档",
+      "actual": {
+        "verified_legacy_frozen_fixture": 24,
+        "probes": 38,
+        "rejected_per_version": 12,
+        "methods": {
+          "zero_proxy": 3,
+          "low_proxy": 4,
+          "direct": 17,
+          "high_endpoint_interpolation": 6,
+          "reference_anchor": 4,
+          "missing": 4
+        },
+        "node_calls": 37,
+        "old_node_calls": 56,
+        "no_joint_interpolation": true,
+        "comparisons": [
+          {
+            "file": "JointPower/step1/revision/sources/kit/verification/frozen_points.csv",
+            "sha256": "004066c06fb9255b71e145d3acbd843fa74e1a11b037b5833380fe4cd9f93e7f",
+            "rows": 24,
+            "fields": 336,
+            "mismatches": 0,
+            "max_abs": 0.0,
+            "position": "1:rho_left"
+          },
+          {
+            "file": "step8_exp_1_2/revision/evidence/joint/probes.csv",
+            "sha256": "925dda460fe257c2c55ee422a647c00803a4d6a163803afde1cffeca2823574a",
+            "rows": 38,
+            "fields": 722,
+            "mismatches": 0,
+            "max_abs": 0.0,
+            "position": "1:reference_W"
+          },
+          {
+            "file": "step8_exp_1_2/revision/evidence/joint/rejections.csv",
+            "sha256": "2385bbec869336c9e742a5e1da129ee373acd640fd68bdca9ad99369ccf43516",
+            "rows": 12,
+            "fields": 36,
+            "mismatches": 0,
+            "max_abs": null,
+            "position": ""
+          },
+          {
+            "file": "step8_exp_1_2/revision/evidence/joint/node_calls.csv",
+            "sha256": "3fdb121e7eda741ab14d26cf6980be66fb9ce95d552f5cbe3203b643202ccbc4",
+            "rows": 37,
+            "fields": 777,
+            "mismatches": 0,
+            "max_abs": 0.0,
+            "position": "1:rho"
+          }
+        ]
+      },
+      "status": "PASS",
+      "evidence": "frozen_points.csv, probes.csv, node_calls.csv, rejections.csv, *_check.csv",
+      "reason": ""
+    },
+    {
+      "name": "boundary",
+      "expected": "上下限及相邻值、极小比例、端点跨界、缓存与两个空缓存调用顺序符合契约",
+      "actual": {
+        "rows": 49,
+        "bounds": {
+          "P0010": [
+            0.10074921084506863,
+            0.7637996358043964
+          ],
+          "P0123": [
+            0.07200350609676841,
+            0.9504245912933899
+          ]
+        },
+        "precision_and_cache": true,
+        "cold_sparse_high_requests_per_point": 1,
+        "p0010_0473_kW": 6.054729477225465,
+        "p0123_09_W": 706.6210857614885,
+        "p0123_full_W": 635.185595072826,
+        "p0128_full_kW": 5.1195763288018625
+      },
+      "status": "PASS",
+      "evidence": "boundaries.csv",
+      "reason": ""
+    },
+    {
+      "name": "all_keys",
+      "expected": "每版 116×4 点，满载 94→116，其余比例按部署支持保留缺失",
+      "actual": {
+        "keys": 116,
+        "requests_per_version": 464,
+        "counts": {
+          "0": {
+            "old_available": 94,
+            "new_available": 94,
+            "old_methods": {
+              "zero_proxy": 94,
+              "missing": 22
+            },
+            "new_methods": {
+              "zero_proxy": 94,
+              "missing": 22
+            },
+            "new_missing_reasons": {
+              "ValueError: outside_reference_feature_support": 16,
+              "ValueError: unobserved_reference_configuration": 6
+            }
+          },
+          "0.501": {
+            "old_available": 94,
+            "new_available": 94,
+            "old_methods": {
+              "direct": 69,
+              "low_proxy": 12,
+              "gap_interpolation": 13,
+              "missing": 22
+            },
+            "new_methods": {
+              "direct": 82,
+              "low_proxy": 12,
+              "missing": 22
+            },
+            "new_missing_reasons": {
+              "ValueError: outside_reference_feature_support": 16,
+              "ValueError: unobserved_reference_configuration": 6
+            }
+          },
+          "0.9999": {
+            "old_available": 94,
+            "new_available": 94,
+            "old_methods": {
+              "high_interpolation": 94,
+              "missing": 22
+            },
+            "new_methods": {
+              "high_endpoint_interpolation": 94,
+              "missing": 22
+            },
+            "new_missing_reasons": {
+              "ValueError: outside_reference_feature_support": 16,
+              "ValueError: unobserved_reference_configuration": 6
+            }
+          },
+          "1": {
+            "old_available": 94,
+            "new_available": 116,
+            "old_methods": {
+              "reference": 94,
+              "missing": 22
+            },
+            "new_methods": {
+              "reference_anchor": 116
+            },
+            "new_missing_reasons": {}
+          }
+        },
+        "restored_count": 22,
+        "restored_keys": [
+          "P0015",
+          "P0020",
+          "P0024",
+          "P0027",
+          "P0088",
+          "P0114",
+          "P0121",
+          "P0128",
+          "P0132",
+          "P0138",
+          "P0140",
+          "P0143",
+          "P0147",
+          "P0150",
+          "P0153",
+          "P0160",
+          "P0360",
+          "P0363",
+          "P0369",
+          "P0466",
+          "P0507",
+          "P0514"
+        ],
+        "exactly_equal_L1": 116,
+        "mismatches": 0,
+        "reference_receipt": "old/registry.json",
+        "full_load_max_abs_W": 0.0
+      },
+      "status": "PASS",
+      "evidence": "compare_116.csv, restored_22.csv",
+      "reason": ""
+    },
+    {
+      "name": "curves",
+      "expected": "两个部署 0–1 每 1% 及上下限、关键点实调",
+      "actual": {
+        "rows": 214,
+        "distinct_per_ref": 107,
+        "units": "W per instance, all cards",
+        "grid_step": 0.01
+      },
+      "status": "PASS",
+      "evidence": "curves.csv",
+      "reason": ""
+    }
+  ],
+  "mismatches": 0,
+  "abs_tol": 1e-10,
+  "rel_tol": 1e-12,
+  "processes": {
+    "exit_codes": [
+      0,
+      0
+    ],
+    "versions": [
+      "old",
+      "new"
+    ]
+  },
+  "standard": {
+    "verified_legacy_frozen_fixture": 24,
+    "probes": 38,
+    "rejected_per_version": 12,
+    "methods": {
+      "zero_proxy": 3,
+      "low_proxy": 4,
+      "direct": 17,
+      "high_endpoint_interpolation": 6,
+      "reference_anchor": 4,
+      "missing": 4
+    },
+    "node_calls": 37,
+    "old_node_calls": 56,
+    "no_joint_interpolation": true,
+    "comparisons": [
+      {
+        "file": "JointPower/step1/revision/sources/kit/verification/frozen_points.csv",
+        "sha256": "004066c06fb9255b71e145d3acbd843fa74e1a11b037b5833380fe4cd9f93e7f",
+        "rows": 24,
+        "fields": 336,
+        "mismatches": 0,
+        "max_abs": 0.0,
+        "position": "1:rho_left"
+      },
+      {
+        "file": "step8_exp_1_2/revision/evidence/joint/probes.csv",
+        "sha256": "925dda460fe257c2c55ee422a647c00803a4d6a163803afde1cffeca2823574a",
+        "rows": 38,
+        "fields": 722,
+        "mismatches": 0,
+        "max_abs": 0.0,
+        "position": "1:reference_W"
+      },
+      {
+        "file": "step8_exp_1_2/revision/evidence/joint/rejections.csv",
+        "sha256": "2385bbec869336c9e742a5e1da129ee373acd640fd68bdca9ad99369ccf43516",
+        "rows": 12,
+        "fields": 36,
+        "mismatches": 0,
+        "max_abs": null,
+        "position": ""
+      },
+      {
+        "file": "step8_exp_1_2/revision/evidence/joint/node_calls.csv",
+        "sha256": "3fdb121e7eda741ab14d26cf6980be66fb9ce95d552f5cbe3203b643202ccbc4",
+        "rows": 37,
+        "fields": 777,
+        "mismatches": 0,
+        "max_abs": 0.0,
+        "position": "1:rho"
+      }
+    ]
+  },
+  "boundary": {
+    "rows": 49,
+    "bounds": {
+      "P0010": [
+        0.10074921084506863,
+        0.7637996358043964
+      ],
+      "P0123": [
+        0.07200350609676841,
+        0.9504245912933899
+      ]
+    },
+    "precision_and_cache": true,
+    "cold_sparse_high_requests_per_point": 1,
+    "p0010_0473_kW": 6.054729477225465,
+    "p0123_09_W": 706.6210857614885,
+    "p0123_full_W": 635.185595072826,
+    "p0128_full_kW": 5.1195763288018625
+  },
+  "all_keys": {
+    "keys": 116,
+    "requests_per_version": 464,
+    "counts": {
+      "0": {
+        "old_available": 94,
+        "new_available": 94,
+        "old_methods": {
+          "zero_proxy": 94,
+          "missing": 22
+        },
+        "new_methods": {
+          "zero_proxy": 94,
+          "missing": 22
+        },
+        "new_missing_reasons": {
+          "ValueError: outside_reference_feature_support": 16,
+          "ValueError: unobserved_reference_configuration": 6
+        }
+      },
+      "0.501": {
+        "old_available": 94,
+        "new_available": 94,
+        "old_methods": {
+          "direct": 69,
+          "low_proxy": 12,
+          "gap_interpolation": 13,
+          "missing": 22
+        },
+        "new_methods": {
+          "direct": 82,
+          "low_proxy": 12,
+          "missing": 22
+        },
+        "new_missing_reasons": {
+          "ValueError: outside_reference_feature_support": 16,
+          "ValueError: unobserved_reference_configuration": 6
+        }
+      },
+      "0.9999": {
+        "old_available": 94,
+        "new_available": 94,
+        "old_methods": {
+          "high_interpolation": 94,
+          "missing": 22
+        },
+        "new_methods": {
+          "high_endpoint_interpolation": 94,
+          "missing": 22
+        },
+        "new_missing_reasons": {
+          "ValueError: outside_reference_feature_support": 16,
+          "ValueError: unobserved_reference_configuration": 6
+        }
+      },
+      "1": {
+        "old_available": 94,
+        "new_available": 116,
+        "old_methods": {
+          "reference": 94,
+          "missing": 22
+        },
+        "new_methods": {
+          "reference_anchor": 116
+        },
+        "new_missing_reasons": {}
+      }
+    },
+    "restored_count": 22,
+    "restored_keys": [
+      "P0015",
+      "P0020",
+      "P0024",
+      "P0027",
+      "P0088",
+      "P0114",
+      "P0121",
+      "P0128",
+      "P0132",
+      "P0138",
+      "P0140",
+      "P0143",
+      "P0147",
+      "P0150",
+      "P0153",
+      "P0160",
+      "P0360",
+      "P0363",
+      "P0369",
+      "P0466",
+      "P0507",
+      "P0514"
+    ],
+    "exactly_equal_L1": 116,
+    "mismatches": 0,
+    "reference_receipt": "old/registry.json",
+    "full_load_max_abs_W": 0.0
+  },
+  "curves": {
+    "rows": 214,
+    "distinct_per_ref": 107,
+    "units": "W per instance, all cards",
+    "grid_step": 0.01
+  }
+}

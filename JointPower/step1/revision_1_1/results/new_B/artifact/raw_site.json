@@ -1,0 +1,1842 @@
+[
+  {
+    "start": "2026-01-01T11:00:00+08:00",
+    "end": "2026-01-01T11:15:00+08:00",
+    "external_input": {
+      "site": "Demo",
+      "series": "artifact",
+      "start": "2026-01-01T11:00:00+08:00",
+      "duration_s": 900,
+      "hosts": 6,
+      "server_kW": 11.722493782882584,
+      "boundary": "AC_input",
+      "scope_id": "Demo",
+      "spatial_level": "site",
+      "slot": 0
+    },
+    "plan": {
+      "profile": "demo32"
+    },
+    "external": {
+      "network_kW": 2.12746,
+      "storage_kW": 0.662,
+      "rack_it_kW": 0.0692,
+      "known_shared_kW": 2.85866,
+      "shared_kW": 2.85866,
+      "it_kW": 14.581153782882584,
+      "shared_kWh": 0.714665,
+      "it_kWh": 3.645288445720646,
+      "status": "scenario",
+      "reason": "",
+      "trace": {
+        "method": "profile",
+        "sources": [
+          "demo32 | 6 台，32 台/组，站点向上取整 1 组",
+          "network/@demo32/network/0 | N1 | dell_z9864f_atis | 2 × (1063.73 + 0) W",
+          "storage/@demo32/storage/0 | S1 | ibm_fs5300_12 | 1 × (662.0 + 0) W",
+          "rack_it/@demo32/rack_it/0 | R1 | aten_kg0016_220 | 2 × (34.6 + 0) W"
+        ],
+        "items": [
+          {
+            "group": "network",
+            "id": "@demo32/network/0",
+            "count": 2,
+            "device": "dell_z9864f_atis",
+            "unit_W": 1063.73,
+            "extra_optics_W": 0,
+            "kW": 2.12746,
+            "source": "N1",
+            "template": true
+          },
+          {
+            "group": "storage",
+            "id": "@demo32/storage/0",
+            "count": 1,
+            "device": "ibm_fs5300_12",
+            "unit_W": 662.0,
+            "extra_optics_W": 0,
+            "kW": 0.662,
+            "source": "S1",
+            "template": true
+          },
+          {
+            "group": "rack_it",
+            "id": "@demo32/rack_it/0",
+            "count": 2,
+            "device": "aten_kg0016_220",
+            "unit_W": 34.6,
+            "extra_optics_W": 0,
+            "kW": 0.0692,
+            "source": "R1",
+            "template": true
+          }
+        ],
+        "version": "1.0.1",
+        "profile": {
+          "id": "demo32",
+          "basis": "人为给定三类设备的等效数量。只用于试算和检验，不代表真实部署、兼容组合或通用配比。",
+          "hosts": 6,
+          "hosts_per_block": 32,
+          "blocks": 1
+        }
+      },
+      "formal": false
+    },
+    "state_in": {
+      "T_C": 24.25,
+      "Q_prev_kW": 24.0
+    },
+    "weather_source": "synthetic_hourly_hold",
+    "env": {
+      "it_kW": 14.581153782882584,
+      "T_out_C": 28.5,
+      "solar_W_m2": 0.0
+    },
+    "control": {},
+    "cooling": {
+      "T0_C": 24.25,
+      "T1_C": 24.001569415196812,
+      "set_C": 24,
+      "C_kJ_K": 30149.999999999996,
+      "Q_it_kW": 14.581153782882582,
+      "Q_env_kW": 3.782766800583455,
+      "Q_solar_kW": 0.0,
+      "Q_air_kW": 1.4908551508181853,
+      "Q_light_kW": 3.0,
+      "Q_other_kW": 1.0,
+      "Q_load_kW": 23.854775734284225,
+      "Q_req_kW": 32.177200325191535,
+      "Q_cool_kW": 32.177200325191535,
+      "cop": 4.9913888261364265,
+      "P_cool_kW": 6.441260966807359,
+      "P_pair_kW": 21.022414749689947,
+      "cap_kW": null,
+      "in_band": true,
+      "carnot": 10.782534271006076,
+      "Q_short_kW": 0.0,
+      "capacity_limited": false,
+      "ramp_limited": false,
+      "cap_active": false,
+      "cap_missed": false,
+      "forced_jump": false,
+      "end_in_domain": true,
+      "residual_kJ": 4.609832515711787e-10,
+      "first_out_of_band_s": null,
+      "first_cap_miss_s": null,
+      "first_jump_s": null,
+      "first_capacity_limit_s": null,
+      "first_ramp_limit_s": null,
+      "first_domain_exit_s": null,
+      "next_state": {
+        "T_C": 24.001569415196812,
+        "Q_prev_kW": 24.182128708153666
+      },
+      "substeps": 180,
+      "valid_s": 900.0,
+      "period_s": 900.0,
+      "complete": true,
+      "status": "ok",
+      "reason": "",
+      "formal": false,
+      "T_min_C": 24.001569415196812,
+      "T_max_C": 24.25,
+      "peak_step_cool_kW": 13.012648970625634,
+      "last_P_cool_kW": 4.854422326542206,
+      "last_Q_cool_kW": 24.182128708153666,
+      "known_cool_kWh": 1.6103152417018398,
+      "known_pair_kWh": 5.255603687422487,
+      "E_cool_kWh": 1.6103152417018398,
+      "E_pair_kWh": 5.255603687422487,
+      "Q_removed_kWhth": 8.044300081297884
+    },
+    "thermal_status": "within_domain",
+    "auxiliary": {
+      "mode": "fixed",
+      "status": "complete",
+      "other_aux_kW": 4.0
+    },
+    "psd_input": {
+      "it_kW": 14.581153782882584,
+      "cooling_kW": 6.441260966807359,
+      "other_aux_kW": 4.0,
+      "eta_IT": 0.95,
+      "eta_nonIT": 0.98
+    },
+    "psd": {
+      "it_supply_loss_kW": 0.7674291464675052,
+      "cooling_supply_loss_kW": 0.13145430544504827,
+      "aux_supply_loss_kW": 0.08163265306122457,
+      "status": "complete",
+      "missing_fields": [],
+      "known_center_kW": 26.00293085466372,
+      "known_supply_loss_kW": 0.980516104973778,
+      "center_kW": 26.00293085466372,
+      "supply_loss_kW": 0.980516104973778,
+      "supply_efficiency": 0.9622920927470021
+    },
+    "psd_prefix_input": null,
+    "psd_prefix": null,
+    "coverage": {
+      "center_valid_s": 900,
+      "known_center_kWh": 6.500732713665929,
+      "supply_loss_valid_s": 900,
+      "known_supply_loss_kWh": 0.24512902624344451
+    }
+  },
+  {
+    "start": "2026-01-01T11:15:00+08:00",
+    "end": "2026-01-01T11:30:00+08:00",
+    "external_input": {
+      "site": "Demo",
+      "series": "artifact",
+      "start": "2026-01-01T11:15:00+08:00",
+      "duration_s": 900,
+      "hosts": 6,
+      "server_kW": 11.722493782882584,
+      "boundary": "AC_input",
+      "scope_id": "Demo",
+      "spatial_level": "site",
+      "slot": 1
+    },
+    "plan": {
+      "profile": "demo32"
+    },
+    "external": {
+      "network_kW": 2.12746,
+      "storage_kW": 0.662,
+      "rack_it_kW": 0.0692,
+      "known_shared_kW": 2.85866,
+      "shared_kW": 2.85866,
+      "it_kW": 14.581153782882584,
+      "shared_kWh": 0.714665,
+      "it_kWh": 3.645288445720646,
+      "status": "scenario",
+      "reason": "",
+      "trace": {
+        "method": "profile",
+        "sources": [
+          "demo32 | 6 台，32 台/组，站点向上取整 1 组",
+          "network/@demo32/network/0 | N1 | dell_z9864f_atis | 2 × (1063.73 + 0) W",
+          "storage/@demo32/storage/0 | S1 | ibm_fs5300_12 | 1 × (662.0 + 0) W",
+          "rack_it/@demo32/rack_it/0 | R1 | aten_kg0016_220 | 2 × (34.6 + 0) W"
+        ],
+        "items": [
+          {
+            "group": "network",
+            "id": "@demo32/network/0",
+            "count": 2,
+            "device": "dell_z9864f_atis",
+            "unit_W": 1063.73,
+            "extra_optics_W": 0,
+            "kW": 2.12746,
+            "source": "N1",
+            "template": true
+          },
+          {
+            "group": "storage",
+            "id": "@demo32/storage/0",
+            "count": 1,
+            "device": "ibm_fs5300_12",
+            "unit_W": 662.0,
+            "extra_optics_W": 0,
+            "kW": 0.662,
+            "source": "S1",
+            "template": true
+          },
+          {
+            "group": "rack_it",
+            "id": "@demo32/rack_it/0",
+            "count": 2,
+            "device": "aten_kg0016_220",
+            "unit_W": 34.6,
+            "extra_optics_W": 0,
+            "kW": 0.0692,
+            "source": "R1",
+            "template": true
+          }
+        ],
+        "version": "1.0.1",
+        "profile": {
+          "id": "demo32",
+          "basis": "人为给定三类设备的等效数量。只用于试算和检验，不代表真实部署、兼容组合或通用配比。",
+          "hosts": 6,
+          "hosts_per_block": 32,
+          "blocks": 1
+        }
+      },
+      "formal": false
+    },
+    "state_in": {
+      "T_C": 24.001569415196812,
+      "Q_prev_kW": 24.182128708153666
+    },
+    "weather_source": "synthetic_hourly_hold",
+    "env": {
+      "it_kW": 14.581153782882584,
+      "T_out_C": 28.5,
+      "solar_W_m2": 0.0
+    },
+    "control": {},
+    "cooling": {
+      "T0_C": 24.001569415196812,
+      "T1_C": 24.000009852256238,
+      "set_C": 24,
+      "C_kJ_K": 30149.999999999996,
+      "Q_it_kW": 14.581153782882582,
+      "Q_env_kW": 3.824734874300102,
+      "Q_solar_kW": 0.0,
+      "Q_air_kW": 1.5073955092829814,
+      "Q_light_kW": 3.0,
+      "Q_other_kW": 1.0,
+      "Q_load_kW": 23.913284166465665,
+      "Q_req_kW": 23.96552952497494,
+      "Q_cool_kW": 23.96552952497494,
+      "cop": 4.981196155392219,
+      "P_cool_kW": 4.811199506640589,
+      "P_pair_kW": 19.39235328952317,
+      "cap_kW": null,
+      "in_band": true,
+      "carnot": 10.760515785682509,
+      "Q_short_kW": 0.0,
+      "capacity_limited": false,
+      "ramp_limited": false,
+      "cap_active": false,
+      "cap_missed": false,
+      "forced_jump": false,
+      "end_in_domain": true,
+      "residual_kJ": 2.5924706825719568e-11,
+      "first_out_of_band_s": null,
+      "first_cap_miss_s": null,
+      "first_jump_s": null,
+      "first_capacity_limit_s": null,
+      "first_ramp_limit_s": null,
+      "first_domain_exit_s": null,
+      "next_state": {
+        "T_C": 24.000009852256238,
+        "Q_prev_kW": 23.91533917739315
+      },
+      "substeps": 180,
+      "valid_s": 900.0,
+      "period_s": 900.0,
+      "complete": true,
+      "status": "ok",
+      "reason": "",
+      "formal": false,
+      "T_min_C": 24.000009852256238,
+      "T_max_C": 24.001569415196812,
+      "peak_step_cool_kW": 4.852934224356035,
+      "last_P_cool_kW": 4.801183510047287,
+      "last_Q_cool_kW": 23.91533917739315,
+      "known_cool_kWh": 1.2027998766601473,
+      "known_pair_kWh": 4.848088322380793,
+      "E_cool_kWh": 1.2027998766601473,
+      "E_pair_kWh": 4.848088322380793,
+      "Q_removed_kWhth": 5.991382381243735
+    },
+    "thermal_status": "within_domain",
+    "auxiliary": {
+      "mode": "fixed",
+      "status": "complete",
+      "other_aux_kW": 4.0
+    },
+    "psd_input": {
+      "it_kW": 14.581153782882584,
+      "cooling_kW": 4.811199506640589,
+      "other_aux_kW": 4.0,
+      "eta_IT": 0.95,
+      "eta_nonIT": 0.98
+    },
+    "psd": {
+      "it_supply_loss_kW": 0.7674291464675052,
+      "cooling_supply_loss_kW": 0.0981877450334815,
+      "aux_supply_loss_kW": 0.08163265306122457,
+      "status": "complete",
+      "missing_fields": [],
+      "known_center_kW": 24.339602834085383,
+      "known_supply_loss_kW": 0.9472495445622112,
+      "center_kW": 24.339602834085383,
+      "supply_loss_kW": 0.9472495445622112,
+      "supply_efficiency": 0.9610819637847304
+    },
+    "psd_prefix_input": null,
+    "psd_prefix": null,
+    "coverage": {
+      "center_valid_s": 900,
+      "known_center_kWh": 6.084900708521346,
+      "supply_loss_valid_s": 900,
+      "known_supply_loss_kWh": 0.2368123861405528
+    }
+  },
+  {
+    "start": "2026-01-01T11:30:00+08:00",
+    "end": "2026-01-01T11:45:00+08:00",
+    "external_input": {
+      "site": "Demo",
+      "series": "artifact",
+      "start": "2026-01-01T11:30:00+08:00",
+      "duration_s": 900,
+      "hosts": 6,
+      "server_kW": 11.722493782882584,
+      "boundary": "AC_input",
+      "scope_id": "Demo",
+      "spatial_level": "site",
+      "slot": 2
+    },
+    "plan": {
+      "profile": "demo32"
+    },
+    "external": {
+      "network_kW": 2.12746,
+      "storage_kW": 0.662,
+      "rack_it_kW": 0.0692,
+      "known_shared_kW": 2.85866,
+      "shared_kW": 2.85866,
+      "it_kW": 14.581153782882584,
+      "shared_kWh": 0.714665,
+      "it_kWh": 3.645288445720646,
+      "status": "scenario",
+      "reason": "",
+      "trace": {
+        "method": "profile",
+        "sources": [
+          "demo32 | 6 台，32 台/组，站点向上取整 1 组",
+          "network/@demo32/network/0 | N1 | dell_z9864f_atis | 2 × (1063.73 + 0) W",
+          "storage/@demo32/storage/0 | S1 | ibm_fs5300_12 | 1 × (662.0 + 0) W",
+          "rack_it/@demo32/rack_it/0 | R1 | aten_kg0016_220 | 2 × (34.6 + 0) W"
+        ],
+        "items": [
+          {
+            "group": "network",
+            "id": "@demo32/network/0",
+            "count": 2,
+            "device": "dell_z9864f_atis",
+            "unit_W": 1063.73,
+            "extra_optics_W": 0,
+            "kW": 2.12746,
+            "source": "N1",
+            "template": true
+          },
+          {
+            "group": "storage",
+            "id": "@demo32/storage/0",
+            "count": 1,
+            "device": "ibm_fs5300_12",
+            "unit_W": 662.0,
+            "extra_optics_W": 0,
+            "kW": 0.662,
+            "source": "S1",
+            "template": true
+          },
+          {
+            "group": "rack_it",
+            "id": "@demo32/rack_it/0",
+            "count": 2,
+            "device": "aten_kg0016_220",
+            "unit_W": 34.6,
+            "extra_optics_W": 0,
+            "kW": 0.0692,
+            "source": "R1",
+            "template": true
+          }
+        ],
+        "version": "1.0.1",
+        "profile": {
+          "id": "demo32",
+          "basis": "人为给定三类设备的等效数量。只用于试算和检验，不代表真实部署、兼容组合或通用配比。",
+          "hosts": 6,
+          "hosts_per_block": 32,
+          "blocks": 1
+        }
+      },
+      "formal": false
+    },
+    "state_in": {
+      "T_C": 24.000009852256238,
+      "Q_prev_kW": 23.91533917739315
+    },
+    "weather_source": "synthetic_hourly_hold",
+    "env": {
+      "it_kW": 14.581153782882584,
+      "T_out_C": 28.5,
+      "solar_W_m2": 0.0
+    },
+    "control": {},
+    "cooling": {
+      "T0_C": 24.000009852256238,
+      "T1_C": 24.000000061849125,
+      "set_C": 24,
+      "C_kJ_K": 30149.999999999996,
+      "Q_it_kW": 14.581153782882582,
+      "Q_env_kW": 3.824998335630792,
+      "Q_solar_kW": 0.0,
+      "Q_air_kW": 1.5074993440427238,
+      "Q_light_kW": 3.0,
+      "Q_other_kW": 1.0,
+      "Q_load_kW": 23.9136514625561,
+      "Q_req_kW": 23.913979441194137,
+      "Q_cool_kW": 23.913979441194137,
+      "cop": 4.981132477731623,
+      "P_cool_kW": 4.800912151616462,
+      "P_pair_kW": 19.382065934499046,
+      "cap_kW": null,
+      "in_band": true,
+      "carnot": 10.760378227463425,
+      "Q_short_kW": 0.0,
+      "capacity_limited": false,
+      "ramp_limited": false,
+      "cap_active": false,
+      "cap_missed": false,
+      "forced_jump": false,
+      "end_in_domain": true,
+      "residual_kJ": -2.1200814252086845e-10,
+      "first_out_of_band_s": null,
+      "first_cap_miss_s": null,
+      "first_jump_s": null,
+      "first_capacity_limit_s": null,
+      "first_ramp_limit_s": null,
+      "first_domain_exit_s": null,
+      "next_state": {
+        "T_C": 24.000000061849125,
+        "Q_prev_kW": 23.913664363217734
+      },
+      "substeps": 180,
+      "valid_s": 900.0,
+      "period_s": 900.0,
+      "complete": true,
+      "status": "ok",
+      "reason": "",
+      "formal": false,
+      "T_min_C": 24.000000061849125,
+      "T_max_C": 24.000009852256238,
+      "peak_step_cool_kW": 4.8011741670207835,
+      "last_P_cool_kW": 4.800849272443886,
+      "last_Q_cool_kW": 23.913664363217734,
+      "known_cool_kWh": 1.2002280379041155,
+      "known_pair_kWh": 4.8455164836247615,
+      "E_cool_kWh": 1.2002280379041155,
+      "E_pair_kWh": 4.8455164836247615,
+      "Q_removed_kWhth": 5.978494860298534
+    },
+    "thermal_status": "within_domain",
+    "auxiliary": {
+      "mode": "fixed",
+      "status": "complete",
+      "other_aux_kW": 4.0
+    },
+    "psd_input": {
+      "it_kW": 14.581153782882584,
+      "cooling_kW": 4.800912151616462,
+      "other_aux_kW": 4.0,
+      "eta_IT": 0.95,
+      "eta_nonIT": 0.98
+    },
+    "psd": {
+      "it_supply_loss_kW": 0.7674291464675052,
+      "cooling_supply_loss_kW": 0.09797779901258094,
+      "aux_supply_loss_kW": 0.08163265306122457,
+      "status": "complete",
+      "missing_fields": [],
+      "known_center_kW": 24.329105533040355,
+      "known_supply_loss_kW": 0.9470395985413107,
+      "center_kW": 24.329105533040355,
+      "supply_loss_kW": 0.9470395985413107,
+      "supply_efficiency": 0.9610738012026305
+    },
+    "psd_prefix_input": null,
+    "psd_prefix": null,
+    "coverage": {
+      "center_valid_s": 900,
+      "known_center_kWh": 6.082276383260089,
+      "supply_loss_valid_s": 900,
+      "known_supply_loss_kWh": 0.23675989963532768
+    }
+  },
+  {
+    "start": "2026-01-01T11:45:00+08:00",
+    "end": "2026-01-01T11:50:00+08:00",
+    "external_input": {
+      "site": "Demo",
+      "series": "artifact",
+      "start": "2026-01-01T11:45:00+08:00",
+      "duration_s": 300,
+      "hosts": 6,
+      "server_kW": 11.722493782882584,
+      "boundary": "AC_input",
+      "scope_id": "Demo",
+      "spatial_level": "site",
+      "slot": 3
+    },
+    "plan": {
+      "profile": "demo32"
+    },
+    "external": {
+      "network_kW": 2.12746,
+      "storage_kW": 0.662,
+      "rack_it_kW": 0.0692,
+      "known_shared_kW": 2.85866,
+      "shared_kW": 2.85866,
+      "it_kW": 14.581153782882584,
+      "shared_kWh": 0.23822166666666666,
+      "it_kWh": 1.2150961485735488,
+      "status": "scenario",
+      "reason": "",
+      "trace": {
+        "method": "profile",
+        "sources": [
+          "demo32 | 6 台，32 台/组，站点向上取整 1 组",
+          "network/@demo32/network/0 | N1 | dell_z9864f_atis | 2 × (1063.73 + 0) W",
+          "storage/@demo32/storage/0 | S1 | ibm_fs5300_12 | 1 × (662.0 + 0) W",
+          "rack_it/@demo32/rack_it/0 | R1 | aten_kg0016_220 | 2 × (34.6 + 0) W"
+        ],
+        "items": [
+          {
+            "group": "network",
+            "id": "@demo32/network/0",
+            "count": 2,
+            "device": "dell_z9864f_atis",
+            "unit_W": 1063.73,
+            "extra_optics_W": 0,
+            "kW": 2.12746,
+            "source": "N1",
+            "template": true
+          },
+          {
+            "group": "storage",
+            "id": "@demo32/storage/0",
+            "count": 1,
+            "device": "ibm_fs5300_12",
+            "unit_W": 662.0,
+            "extra_optics_W": 0,
+            "kW": 0.662,
+            "source": "S1",
+            "template": true
+          },
+          {
+            "group": "rack_it",
+            "id": "@demo32/rack_it/0",
+            "count": 2,
+            "device": "aten_kg0016_220",
+            "unit_W": 34.6,
+            "extra_optics_W": 0,
+            "kW": 0.0692,
+            "source": "R1",
+            "template": true
+          }
+        ],
+        "version": "1.0.1",
+        "profile": {
+          "id": "demo32",
+          "basis": "人为给定三类设备的等效数量。只用于试算和检验，不代表真实部署、兼容组合或通用配比。",
+          "hosts": 6,
+          "hosts_per_block": 32,
+          "blocks": 1
+        }
+      },
+      "formal": false
+    },
+    "state_in": {
+      "T_C": 24.000000061849125,
+      "Q_prev_kW": 23.913664363217734
+    },
+    "weather_source": "synthetic_hourly_hold",
+    "env": {
+      "it_kW": 14.581153782882584,
+      "T_out_C": 28.5,
+      "solar_W_m2": 0.0
+    },
+    "control": {},
+    "cooling": {
+      "T0_C": 24.000000061849125,
+      "T1_C": 24.00000001140949,
+      "set_C": 24,
+      "C_kJ_K": 30149.999999999996,
+      "Q_it_kW": 14.581153782882582,
+      "Q_env_kW": 3.824999974275786,
+      "Q_solar_kW": 0.0,
+      "Q_air_kW": 1.5074999898616335,
+      "Q_light_kW": 3.0,
+      "Q_other_kW": 1.0,
+      "Q_load_kW": 23.913653747020003,
+      "Q_req_kW": 23.913658816203252,
+      "Q_cool_kW": 23.913658816203252,
+      "cop": 4.981132081688959,
+      "P_cool_kW": 4.800848165442505,
+      "P_pair_kW": 19.38200194832509,
+      "cap_kW": null,
+      "in_band": true,
+      "carnot": 10.760377371921262,
+      "Q_short_kW": 0.0,
+      "capacity_limited": false,
+      "ramp_limited": false,
+      "cap_active": false,
+      "cap_missed": false,
+      "forced_jump": false,
+      "end_in_domain": true,
+      "residual_kJ": -1.2150280540940356e-11,
+      "first_out_of_band_s": null,
+      "first_cap_miss_s": null,
+      "first_jump_s": null,
+      "first_capacity_limit_s": null,
+      "first_ramp_limit_s": null,
+      "first_domain_exit_s": null,
+      "next_state": {
+        "T_C": 24.00000001140949,
+        "Q_prev_kW": 23.913655734668374
+      },
+      "substeps": 60,
+      "valid_s": 300.0,
+      "period_s": 300.0,
+      "complete": true,
+      "status": "ok",
+      "reason": "",
+      "formal": false,
+      "T_min_C": 24.00000001140949,
+      "T_max_C": 24.000000061849125,
+      "peak_step_cool_kW": 4.800849213791539,
+      "last_P_cool_kW": 4.800847550469644,
+      "last_Q_cool_kW": 23.913655734668374,
+      "known_cool_kWh": 0.40007068045354205,
+      "known_pair_kWh": 1.6151668290270909,
+      "E_cool_kWh": 0.40007068045354205,
+      "E_pair_kWh": 1.6151668290270909,
+      "Q_removed_kWhth": 1.9928049013502709
+    },
+    "thermal_status": "within_domain",
+    "auxiliary": {
+      "mode": "fixed",
+      "status": "complete",
+      "other_aux_kW": 4.0
+    },
+    "psd_input": {
+      "it_kW": 14.581153782882584,
+      "cooling_kW": 4.800848165442505,
+      "other_aux_kW": 4.0,
+      "eta_IT": 0.95,
+      "eta_nonIT": 0.98
+    },
+    "psd": {
+      "it_supply_loss_kW": 0.7674291464675052,
+      "cooling_supply_loss_kW": 0.0979764931722961,
+      "aux_supply_loss_kW": 0.08163265306122457,
+      "status": "complete",
+      "missing_fields": [],
+      "known_center_kW": 24.329040241026114,
+      "known_supply_loss_kW": 0.9470382927010258,
+      "center_kW": 24.329040241026114,
+      "supply_loss_kW": 0.9470382927010258,
+      "supply_efficiency": 0.9610737504102594
+    },
+    "psd_prefix_input": null,
+    "psd_prefix": null,
+    "coverage": {
+      "center_valid_s": 300,
+      "known_center_kWh": 2.0274200200855095,
+      "supply_loss_valid_s": 300,
+      "known_supply_loss_kWh": 0.07891985772508547
+    }
+  },
+  {
+    "start": "2026-01-01T11:50:00+08:00",
+    "end": "2026-01-01T12:00:00+08:00",
+    "external_input": {
+      "site": "Demo",
+      "series": "artifact",
+      "start": "2026-01-01T11:50:00+08:00",
+      "duration_s": 600,
+      "hosts": 6,
+      "server_kW": 22.299928150143497,
+      "boundary": "AC_input",
+      "scope_id": "Demo",
+      "spatial_level": "site",
+      "slot": 4
+    },
+    "plan": {
+      "profile": "demo32"
+    },
+    "external": {
+      "network_kW": 2.12746,
+      "storage_kW": 0.662,
+      "rack_it_kW": 0.0692,
+      "known_shared_kW": 2.85866,
+      "shared_kW": 2.85866,
+      "it_kW": 25.158588150143498,
+      "shared_kWh": 0.47644333333333333,
+      "it_kWh": 4.193098025023916,
+      "status": "scenario",
+      "reason": "",
+      "trace": {
+        "method": "profile",
+        "sources": [
+          "demo32 | 6 台，32 台/组，站点向上取整 1 组",
+          "network/@demo32/network/0 | N1 | dell_z9864f_atis | 2 × (1063.73 + 0) W",
+          "storage/@demo32/storage/0 | S1 | ibm_fs5300_12 | 1 × (662.0 + 0) W",
+          "rack_it/@demo32/rack_it/0 | R1 | aten_kg0016_220 | 2 × (34.6 + 0) W"
+        ],
+        "items": [
+          {
+            "group": "network",
+            "id": "@demo32/network/0",
+            "count": 2,
+            "device": "dell_z9864f_atis",
+            "unit_W": 1063.73,
+            "extra_optics_W": 0,
+            "kW": 2.12746,
+            "source": "N1",
+            "template": true
+          },
+          {
+            "group": "storage",
+            "id": "@demo32/storage/0",
+            "count": 1,
+            "device": "ibm_fs5300_12",
+            "unit_W": 662.0,
+            "extra_optics_W": 0,
+            "kW": 0.662,
+            "source": "S1",
+            "template": true
+          },
+          {
+            "group": "rack_it",
+            "id": "@demo32/rack_it/0",
+            "count": 2,
+            "device": "aten_kg0016_220",
+            "unit_W": 34.6,
+            "extra_optics_W": 0,
+            "kW": 0.0692,
+            "source": "R1",
+            "template": true
+          }
+        ],
+        "version": "1.0.1",
+        "profile": {
+          "id": "demo32",
+          "basis": "人为给定三类设备的等效数量。只用于试算和检验，不代表真实部署、兼容组合或通用配比。",
+          "hosts": 6,
+          "hosts_per_block": 32,
+          "blocks": 1
+        }
+      },
+      "formal": false
+    },
+    "state_in": {
+      "T_C": 24.00000001140949,
+      "Q_prev_kW": 23.913655734668374
+    },
+    "weather_source": "synthetic_hourly_hold",
+    "env": {
+      "it_kW": 25.158588150143498,
+      "T_out_C": 28.5,
+      "solar_W_m2": 0.0
+    },
+    "control": {},
+    "cooling": {
+      "T0_C": 24.00000001140949,
+      "T1_C": 24.00000000038827,
+      "set_C": 24,
+      "C_kJ_K": 30149.999999999996,
+      "Q_it_kW": 25.1585881501435,
+      "Q_env_kW": 3.824999997189585,
+      "Q_solar_kW": 0.0,
+      "Q_air_kW": 1.5074999988923659,
+      "Q_light_kW": 3.0,
+      "Q_other_kW": 1.0,
+      "Q_load_kW": 34.491088146225444,
+      "Q_req_kW": 34.49108870004242,
+      "Q_cool_kW": 34.49108870004242,
+      "cop": 4.981132076150944,
+      "P_cool_kW": 6.9243473517158,
+      "P_pair_kW": 32.082935501859296,
+      "cap_kW": null,
+      "in_band": true,
+      "carnot": 10.760377359957893,
+      "Q_short_kW": 0.0,
+      "capacity_limited": false,
+      "ramp_limited": false,
+      "cap_active": false,
+      "cap_missed": false,
+      "forced_jump": false,
+      "end_in_domain": true,
+      "residual_kJ": 3.5949909721155634e-10,
+      "first_out_of_band_s": null,
+      "first_cap_miss_s": null,
+      "first_jump_s": null,
+      "first_capacity_limit_s": null,
+      "first_ramp_limit_s": null,
+      "first_domain_exit_s": null,
+      "next_state": {
+        "T_C": 24.00000000038827,
+        "Q_prev_kW": 34.49108821656314
+      },
+      "substeps": 120,
+      "valid_s": 600.0,
+      "period_s": 600.0,
+      "complete": true,
+      "status": "ok",
+      "reason": "",
+      "formal": false,
+      "T_min_C": 24.00000000038827,
+      "T_max_C": 24.00000001140949,
+      "peak_step_cool_kW": 6.924347619956767,
+      "last_P_cool_kW": 6.924347255483854,
+      "last_Q_cool_kW": 34.49108821656314,
+      "known_cool_kWh": 1.1540578919526334,
+      "known_pair_kWh": 5.34715591697655,
+      "E_cool_kWh": 1.1540578919526334,
+      "E_pair_kWh": 5.34715591697655,
+      "Q_removed_kWhth": 5.748514783340403
+    },
+    "thermal_status": "within_domain",
+    "auxiliary": {
+      "mode": "fixed",
+      "status": "complete",
+      "other_aux_kW": 4.0
+    },
+    "psd_input": {
+      "it_kW": 25.158588150143498,
+      "cooling_kW": 6.9243473517158,
+      "other_aux_kW": 4.0,
+      "eta_IT": 0.95,
+      "eta_nonIT": 0.98
+    },
+    "psd": {
+      "it_supply_loss_kW": 1.3241362184286063,
+      "cooling_supply_loss_kW": 0.14131321125950624,
+      "aux_supply_loss_kW": 0.08163265306122457,
+      "status": "complete",
+      "missing_fields": [],
+      "known_center_kW": 37.63001758460864,
+      "known_supply_loss_kW": 1.547082082749337,
+      "center_kW": 37.63001758460864,
+      "supply_loss_kW": 1.547082082749337,
+      "supply_efficiency": 0.9588870220623514
+    },
+    "psd_prefix_input": null,
+    "psd_prefix": null,
+    "coverage": {
+      "center_valid_s": 600,
+      "known_center_kWh": 6.271669597434773,
+      "supply_loss_valid_s": 600,
+      "known_supply_loss_kWh": 0.25784701379155617
+    }
+  },
+  {
+    "start": "2026-01-01T12:00:00+08:00",
+    "end": "2026-01-01T12:10:00+08:00",
+    "external_input": {
+      "site": "Demo",
+      "series": "artifact",
+      "start": "2026-01-01T12:00:00+08:00",
+      "duration_s": 600,
+      "hosts": 6,
+      "server_kW": 22.526740626483885,
+      "boundary": "AC_input",
+      "scope_id": "Demo",
+      "spatial_level": "site",
+      "slot": 5
+    },
+    "plan": {
+      "profile": "demo32"
+    },
+    "external": {
+      "network_kW": 2.12746,
+      "storage_kW": 0.662,
+      "rack_it_kW": 0.0692,
+      "known_shared_kW": 2.85866,
+      "shared_kW": 2.85866,
+      "it_kW": 25.385400626483886,
+      "shared_kWh": 0.47644333333333333,
+      "it_kWh": 4.230900104413981,
+      "status": "scenario",
+      "reason": "",
+      "trace": {
+        "method": "profile",
+        "sources": [
+          "demo32 | 6 台，32 台/组，站点向上取整 1 组",
+          "network/@demo32/network/0 | N1 | dell_z9864f_atis | 2 × (1063.73 + 0) W",
+          "storage/@demo32/storage/0 | S1 | ibm_fs5300_12 | 1 × (662.0 + 0) W",
+          "rack_it/@demo32/rack_it/0 | R1 | aten_kg0016_220 | 2 × (34.6 + 0) W"
+        ],
+        "items": [
+          {
+            "group": "network",
+            "id": "@demo32/network/0",
+            "count": 2,
+            "device": "dell_z9864f_atis",
+            "unit_W": 1063.73,
+            "extra_optics_W": 0,
+            "kW": 2.12746,
+            "source": "N1",
+            "template": true
+          },
+          {
+            "group": "storage",
+            "id": "@demo32/storage/0",
+            "count": 1,
+            "device": "ibm_fs5300_12",
+            "unit_W": 662.0,
+            "extra_optics_W": 0,
+            "kW": 0.662,
+            "source": "S1",
+            "template": true
+          },
+          {
+            "group": "rack_it",
+            "id": "@demo32/rack_it/0",
+            "count": 2,
+            "device": "aten_kg0016_220",
+            "unit_W": 34.6,
+            "extra_optics_W": 0,
+            "kW": 0.0692,
+            "source": "R1",
+            "template": true
+          }
+        ],
+        "version": "1.0.1",
+        "profile": {
+          "id": "demo32",
+          "basis": "人为给定三类设备的等效数量。只用于试算和检验，不代表真实部署、兼容组合或通用配比。",
+          "hosts": 6,
+          "hosts_per_block": 32,
+          "blocks": 1
+        }
+      },
+      "formal": false
+    },
+    "state_in": {
+      "T_C": 24.00000000038827,
+      "Q_prev_kW": 34.49108821656314
+    },
+    "weather_source": "synthetic_hourly_hold",
+    "env": {
+      "it_kW": 25.385400626483886,
+      "T_out_C": 27.464466,
+      "solar_W_m2": 0.0
+    },
+    "control": {},
+    "cooling": {
+      "T0_C": 24.00000000038827,
+      "T1_C": 24.00000000001322,
+      "set_C": 24,
+      "C_kJ_K": 30149.999999999996,
+      "Q_it_kW": 25.385400626483886,
+      "Q_env_kW": 2.944796099904358,
+      "Q_solar_kW": 0.0,
+      "Q_air_kW": 1.1605961099623057,
+      "Q_light_kW": 3.0,
+      "Q_other_kW": 1.0,
+      "Q_load_kW": 33.49079283635055,
+      "Q_req_kW": 33.4907928551979,
+      "Q_cool_kW": 33.4907928551979,
+      "cop": 5.183694015049652,
+      "P_cool_kW": 6.460796636137311,
+      "P_pair_kW": 31.8461972626212,
+      "cap_kW": null,
+      "in_band": true,
+      "carnot": 11.197957184783395,
+      "Q_short_kW": 0.0,
+      "capacity_limited": false,
+      "ramp_limited": false,
+      "cap_active": false,
+      "cap_missed": false,
+      "forced_jump": false,
+      "end_in_domain": true,
+      "residual_kJ": 6.747669090164386e-10,
+      "first_out_of_band_s": null,
+      "first_cap_miss_s": null,
+      "first_jump_s": null,
+      "first_capacity_limit_s": null,
+      "first_ramp_limit_s": null,
+      "first_domain_exit_s": null,
+      "next_state": {
+        "T_C": 24.00000000001322,
+        "Q_prev_kW": 33.49079283874514
+      },
+      "substeps": 120,
+      "valid_s": 600.0,
+      "period_s": 600.0,
+      "complete": true,
+      "status": "ok",
+      "reason": "",
+      "formal": false,
+      "T_min_C": 24.00000000001322,
+      "T_max_C": 24.00000000038827,
+      "peak_step_cool_kW": 6.460796644908255,
+      "last_P_cool_kW": 6.460796632990706,
+      "last_Q_cool_kW": 33.49079283874514,
+      "known_cool_kWh": 1.0767994393562184,
+      "known_pair_kWh": 5.3076995437702,
+      "E_cool_kWh": 1.0767994393562184,
+      "E_pair_kWh": 5.3076995437702,
+      "Q_removed_kWhth": 5.58179880919965
+    },
+    "thermal_status": "within_domain",
+    "auxiliary": {
+      "mode": "fixed",
+      "status": "complete",
+      "other_aux_kW": 4.0
+    },
+    "psd_input": {
+      "it_kW": 25.385400626483886,
+      "cooling_kW": 6.460796636137311,
+      "other_aux_kW": 4.0,
+      "eta_IT": 0.95,
+      "eta_nonIT": 0.98
+    },
+    "psd": {
+      "it_supply_loss_kW": 1.3360737171833637,
+      "cooling_supply_loss_kW": 0.13185299257423097,
+      "aux_supply_loss_kW": 0.08163265306122457,
+      "status": "complete",
+      "missing_fields": [],
+      "known_center_kW": 37.395756625440015,
+      "known_supply_loss_kW": 1.5495593628188191,
+      "center_kW": 37.395756625440015,
+      "supply_loss_kW": 1.5495593628188191,
+      "supply_efficiency": 0.9585632300921365
+    },
+    "psd_prefix_input": null,
+    "psd_prefix": null,
+    "coverage": {
+      "center_valid_s": 600,
+      "known_center_kWh": 6.232626104240002,
+      "supply_loss_valid_s": 600,
+      "known_supply_loss_kWh": 0.2582598938031365
+    }
+  },
+  {
+    "start": "2026-01-01T12:10:00+08:00",
+    "end": "2026-01-01T12:15:00+08:00",
+    "external_input": {
+      "site": "Demo",
+      "series": "artifact",
+      "start": "2026-01-01T12:10:00+08:00",
+      "duration_s": 300,
+      "hosts": 6,
+      "server_kW": 12.249306259222971,
+      "boundary": "AC_input",
+      "scope_id": "Demo",
+      "spatial_level": "site",
+      "slot": 6
+    },
+    "plan": {
+      "profile": "demo32"
+    },
+    "external": {
+      "network_kW": 2.12746,
+      "storage_kW": 0.662,
+      "rack_it_kW": 0.0692,
+      "known_shared_kW": 2.85866,
+      "shared_kW": 2.85866,
+      "it_kW": 15.107966259222971,
+      "shared_kWh": 0.23822166666666666,
+      "it_kWh": 1.2589971882685809,
+      "status": "scenario",
+      "reason": "",
+      "trace": {
+        "method": "profile",
+        "sources": [
+          "demo32 | 6 台，32 台/组，站点向上取整 1 组",
+          "network/@demo32/network/0 | N1 | dell_z9864f_atis | 2 × (1063.73 + 0) W",
+          "storage/@demo32/storage/0 | S1 | ibm_fs5300_12 | 1 × (662.0 + 0) W",
+          "rack_it/@demo32/rack_it/0 | R1 | aten_kg0016_220 | 2 × (34.6 + 0) W"
+        ],
+        "items": [
+          {
+            "group": "network",
+            "id": "@demo32/network/0",
+            "count": 2,
+            "device": "dell_z9864f_atis",
+            "unit_W": 1063.73,
+            "extra_optics_W": 0,
+            "kW": 2.12746,
+            "source": "N1",
+            "template": true
+          },
+          {
+            "group": "storage",
+            "id": "@demo32/storage/0",
+            "count": 1,
+            "device": "ibm_fs5300_12",
+            "unit_W": 662.0,
+            "extra_optics_W": 0,
+            "kW": 0.662,
+            "source": "S1",
+            "template": true
+          },
+          {
+            "group": "rack_it",
+            "id": "@demo32/rack_it/0",
+            "count": 2,
+            "device": "aten_kg0016_220",
+            "unit_W": 34.6,
+            "extra_optics_W": 0,
+            "kW": 0.0692,
+            "source": "R1",
+            "template": true
+          }
+        ],
+        "version": "1.0.1",
+        "profile": {
+          "id": "demo32",
+          "basis": "人为给定三类设备的等效数量。只用于试算和检验，不代表真实部署、兼容组合或通用配比。",
+          "hosts": 6,
+          "hosts_per_block": 32,
+          "blocks": 1
+        }
+      },
+      "formal": false
+    },
+    "state_in": {
+      "T_C": 24.00000000001322,
+      "Q_prev_kW": 33.49079283874514
+    },
+    "weather_source": "synthetic_hourly_hold",
+    "env": {
+      "it_kW": 15.107966259222971,
+      "T_out_C": 27.464466,
+      "solar_W_m2": 0.0
+    },
+    "control": {},
+    "cooling": {
+      "T0_C": 24.00000000001322,
+      "T1_C": 24.000000000002434,
+      "set_C": 24,
+      "C_kJ_K": 30149.999999999996,
+      "Q_it_kW": 15.107966259222971,
+      "Q_env_kW": 2.9447960999945066,
+      "Q_solar_kW": 0.0,
+      "Q_air_kW": 1.1605961099978348,
+      "Q_light_kW": 3.0,
+      "Q_other_kW": 1.0,
+      "Q_load_kW": 23.213358469215315,
+      "Q_req_kW": 23.213358470298108,
+      "Q_cool_kW": 23.213358470298108,
+      "cop": 5.183694015026135,
+      "P_cool_kW": 4.478149829640566,
+      "P_pair_kW": 19.586116088863537,
+      "cap_kW": null,
+      "in_band": true,
+      "carnot": 11.197957184732592,
+      "Q_short_kW": 0.0,
+      "capacity_limited": false,
+      "ramp_limited": false,
+      "cap_active": false,
+      "cap_missed": false,
+      "forced_jump": false,
+      "end_in_domain": true,
+      "residual_kJ": -3.6036951200907546e-10,
+      "first_out_of_band_s": null,
+      "first_cap_miss_s": null,
+      "first_jump_s": null,
+      "first_capacity_limit_s": null,
+      "first_ramp_limit_s": null,
+      "first_domain_exit_s": null,
+      "next_state": {
+        "T_C": 24.000000000002434,
+        "Q_prev_kW": 23.213358469639534
+      },
+      "substeps": 60,
+      "valid_s": 300.0,
+      "period_s": 300.0,
+      "complete": true,
+      "status": "ok",
+      "reason": "",
+      "formal": false,
+      "T_min_C": 24.000000000002434,
+      "T_max_C": 24.00000000001322,
+      "peak_step_cool_kW": 4.478149829856006,
+      "last_P_cool_kW": 4.478149829514278,
+      "last_Q_cool_kW": 23.213358469639534,
+      "known_cool_kWh": 0.3731791524700472,
+      "known_pair_kWh": 1.6321763407386283,
+      "E_cool_kWh": 0.3731791524700472,
+      "E_pair_kWh": 1.6321763407386283,
+      "Q_removed_kWhth": 1.934446539191509
+    },
+    "thermal_status": "within_domain",
+    "auxiliary": {
+      "mode": "fixed",
+      "status": "complete",
+      "other_aux_kW": 4.0
+    },
+    "psd_input": {
+      "it_kW": 15.107966259222971,
+      "cooling_kW": 4.478149829640566,
+      "other_aux_kW": 4.0,
+      "eta_IT": 0.95,
+      "eta_nonIT": 0.98
+    },
+    "psd": {
+      "it_supply_loss_kW": 0.7951561189064729,
+      "cooling_supply_loss_kW": 0.09139081284980756,
+      "aux_supply_loss_kW": 0.08163265306122457,
+      "status": "complete",
+      "missing_fields": [],
+      "known_center_kW": 24.554295673681043,
+      "known_supply_loss_kW": 0.968179584817505,
+      "center_kW": 24.554295673681043,
+      "supply_loss_kW": 0.968179584817505,
+      "supply_efficiency": 0.9605698490527153
+    },
+    "psd_prefix_input": null,
+    "psd_prefix": null,
+    "coverage": {
+      "center_valid_s": 300,
+      "known_center_kWh": 2.046191306140087,
+      "supply_loss_valid_s": 300,
+      "known_supply_loss_kWh": 0.08068163206812541
+    }
+  },
+  {
+    "start": "2026-01-01T12:15:00+08:00",
+    "end": "2026-01-01T12:30:00+08:00",
+    "external_input": {
+      "site": "Demo",
+      "series": "artifact",
+      "start": "2026-01-01T12:15:00+08:00",
+      "duration_s": 900,
+      "hosts": 6,
+      "server_kW": 12.249306259222971,
+      "boundary": "AC_input",
+      "scope_id": "Demo",
+      "spatial_level": "site",
+      "slot": 7
+    },
+    "plan": {
+      "profile": "demo32"
+    },
+    "external": {
+      "network_kW": 2.12746,
+      "storage_kW": 0.662,
+      "rack_it_kW": 0.0692,
+      "known_shared_kW": 2.85866,
+      "shared_kW": 2.85866,
+      "it_kW": 15.107966259222971,
+      "shared_kWh": 0.714665,
+      "it_kWh": 3.776991564805743,
+      "status": "scenario",
+      "reason": "",
+      "trace": {
+        "method": "profile",
+        "sources": [
+          "demo32 | 6 台，32 台/组，站点向上取整 1 组",
+          "network/@demo32/network/0 | N1 | dell_z9864f_atis | 2 × (1063.73 + 0) W",
+          "storage/@demo32/storage/0 | S1 | ibm_fs5300_12 | 1 × (662.0 + 0) W",
+          "rack_it/@demo32/rack_it/0 | R1 | aten_kg0016_220 | 2 × (34.6 + 0) W"
+        ],
+        "items": [
+          {
+            "group": "network",
+            "id": "@demo32/network/0",
+            "count": 2,
+            "device": "dell_z9864f_atis",
+            "unit_W": 1063.73,
+            "extra_optics_W": 0,
+            "kW": 2.12746,
+            "source": "N1",
+            "template": true
+          },
+          {
+            "group": "storage",
+            "id": "@demo32/storage/0",
+            "count": 1,
+            "device": "ibm_fs5300_12",
+            "unit_W": 662.0,
+            "extra_optics_W": 0,
+            "kW": 0.662,
+            "source": "S1",
+            "template": true
+          },
+          {
+            "group": "rack_it",
+            "id": "@demo32/rack_it/0",
+            "count": 2,
+            "device": "aten_kg0016_220",
+            "unit_W": 34.6,
+            "extra_optics_W": 0,
+            "kW": 0.0692,
+            "source": "R1",
+            "template": true
+          }
+        ],
+        "version": "1.0.1",
+        "profile": {
+          "id": "demo32",
+          "basis": "人为给定三类设备的等效数量。只用于试算和检验，不代表真实部署、兼容组合或通用配比。",
+          "hosts": 6,
+          "hosts_per_block": 32,
+          "blocks": 1
+        }
+      },
+      "formal": false
+    },
+    "state_in": {
+      "T_C": 24.000000000002434,
+      "Q_prev_kW": 23.213358469639534
+    },
+    "weather_source": "synthetic_hourly_hold",
+    "env": {
+      "it_kW": 15.107966259222971,
+      "T_out_C": 27.464466,
+      "solar_W_m2": 0.0
+    },
+    "control": {},
+    "cooling": {
+      "T0_C": 24.000000000002434,
+      "T1_C": 24.00000000000006,
+      "set_C": 24,
+      "C_kJ_K": 30149.999999999996,
+      "Q_it_kW": 15.107966259222971,
+      "Q_env_kW": 2.944796099999584,
+      "Q_solar_kW": 0.0,
+      "Q_air_kW": 1.160596109999836,
+      "Q_light_kW": 3.0,
+      "Q_other_kW": 1.0,
+      "Q_load_kW": 23.213358469222392,
+      "Q_req_kW": 23.21335846930462,
+      "Q_cool_kW": 23.21335846930462,
+      "cop": 5.183694015024811,
+      "P_cool_kW": 4.478149829450055,
+      "P_pair_kW": 19.586116088673023,
+      "cap_kW": null,
+      "in_band": true,
+      "carnot": 11.19795718472973,
+      "Q_short_kW": 0.0,
+      "capacity_limited": false,
+      "ramp_limited": false,
+      "cap_active": false,
+      "cap_missed": false,
+      "forced_jump": false,
+      "end_in_domain": true,
+      "residual_kJ": 2.4535928844216067e-09,
+      "first_out_of_band_s": null,
+      "first_cap_miss_s": null,
+      "first_jump_s": null,
+      "first_capacity_limit_s": null,
+      "first_ramp_limit_s": null,
+      "first_domain_exit_s": null,
+      "next_state": {
+        "T_C": 24.00000000000006,
+        "Q_prev_kW": 23.213358469233015
+      },
+      "substeps": 180,
+      "valid_s": 900.0,
+      "period_s": 900.0,
+      "complete": true,
+      "status": "ok",
+      "reason": "",
+      "formal": false,
+      "T_min_C": 24.00000000000006,
+      "T_max_C": 24.000000000002434,
+      "peak_step_cool_kW": 4.478149829512012,
+      "last_P_cool_kW": 4.478149829436323,
+      "last_Q_cool_kW": 23.213358469233015,
+      "known_cool_kWh": 1.1195374573625136,
+      "known_pair_kWh": 4.896529022168256,
+      "E_cool_kWh": 1.1195374573625136,
+      "E_pair_kWh": 4.896529022168256,
+      "Q_removed_kWhth": 5.803339617326155
+    },
+    "thermal_status": "within_domain",
+    "auxiliary": {
+      "mode": "fixed",
+      "status": "complete",
+      "other_aux_kW": 4.0
+    },
+    "psd_input": {
+      "it_kW": 15.107966259222971,
+      "cooling_kW": 4.478149829450055,
+      "other_aux_kW": 4.0,
+      "eta_IT": 0.95,
+      "eta_nonIT": 0.98
+    },
+    "psd": {
+      "it_supply_loss_kW": 0.7951561189064729,
+      "cooling_supply_loss_kW": 0.09139081284591957,
+      "aux_supply_loss_kW": 0.08163265306122457,
+      "status": "complete",
+      "missing_fields": [],
+      "known_center_kW": 24.554295673486642,
+      "known_supply_loss_kW": 0.968179584813617,
+      "center_kW": 24.554295673486642,
+      "supply_loss_kW": 0.968179584813617,
+      "supply_efficiency": 0.9605698490525615
+    },
+    "psd_prefix_input": null,
+    "psd_prefix": null,
+    "coverage": {
+      "center_valid_s": 900,
+      "known_center_kWh": 6.1385739183716606,
+      "supply_loss_valid_s": 900,
+      "known_supply_loss_kWh": 0.24204489620340425
+    }
+  },
+  {
+    "start": "2026-01-01T12:30:00+08:00",
+    "end": "2026-01-01T12:45:00+08:00",
+    "external_input": {
+      "site": "Demo",
+      "series": "artifact",
+      "start": "2026-01-01T12:30:00+08:00",
+      "duration_s": 900,
+      "hosts": 6,
+      "server_kW": 12.249306259222971,
+      "boundary": "AC_input",
+      "scope_id": "Demo",
+      "spatial_level": "site",
+      "slot": 8
+    },
+    "plan": {
+      "profile": "demo32"
+    },
+    "external": {
+      "network_kW": 2.12746,
+      "storage_kW": 0.662,
+      "rack_it_kW": 0.0692,
+      "known_shared_kW": 2.85866,
+      "shared_kW": 2.85866,
+      "it_kW": 15.107966259222971,
+      "shared_kWh": 0.714665,
+      "it_kWh": 3.776991564805743,
+      "status": "scenario",
+      "reason": "",
+      "trace": {
+        "method": "profile",
+        "sources": [
+          "demo32 | 6 台，32 台/组，站点向上取整 1 组",
+          "network/@demo32/network/0 | N1 | dell_z9864f_atis | 2 × (1063.73 + 0) W",
+          "storage/@demo32/storage/0 | S1 | ibm_fs5300_12 | 1 × (662.0 + 0) W",
+          "rack_it/@demo32/rack_it/0 | R1 | aten_kg0016_220 | 2 × (34.6 + 0) W"
+        ],
+        "items": [
+          {
+            "group": "network",
+            "id": "@demo32/network/0",
+            "count": 2,
+            "device": "dell_z9864f_atis",
+            "unit_W": 1063.73,
+            "extra_optics_W": 0,
+            "kW": 2.12746,
+            "source": "N1",
+            "template": true
+          },
+          {
+            "group": "storage",
+            "id": "@demo32/storage/0",
+            "count": 1,
+            "device": "ibm_fs5300_12",
+            "unit_W": 662.0,
+            "extra_optics_W": 0,
+            "kW": 0.662,
+            "source": "S1",
+            "template": true
+          },
+          {
+            "group": "rack_it",
+            "id": "@demo32/rack_it/0",
+            "count": 2,
+            "device": "aten_kg0016_220",
+            "unit_W": 34.6,
+            "extra_optics_W": 0,
+            "kW": 0.0692,
+            "source": "R1",
+            "template": true
+          }
+        ],
+        "version": "1.0.1",
+        "profile": {
+          "id": "demo32",
+          "basis": "人为给定三类设备的等效数量。只用于试算和检验，不代表真实部署、兼容组合或通用配比。",
+          "hosts": 6,
+          "hosts_per_block": 32,
+          "blocks": 1
+        }
+      },
+      "formal": false
+    },
+    "state_in": {
+      "T_C": 24.00000000000006,
+      "Q_prev_kW": 23.213358469233015
+    },
+    "weather_source": "synthetic_hourly_hold",
+    "env": {
+      "it_kW": 15.107966259222971,
+      "T_out_C": 27.464466,
+      "solar_W_m2": 0.0
+    },
+    "control": {},
+    "cooling": {
+      "T0_C": 24.00000000000006,
+      "T1_C": 24.00000000000006,
+      "set_C": 24,
+      "C_kJ_K": 30149.999999999996,
+      "Q_it_kW": 15.107966259222971,
+      "Q_env_kW": 2.94479609999995,
+      "Q_solar_kW": 0.0,
+      "Q_air_kW": 1.1605961099999802,
+      "Q_light_kW": 3.0,
+      "Q_other_kW": 1.0,
+      "Q_load_kW": 23.2133584692229,
+      "Q_req_kW": 23.213358469233018,
+      "Q_cool_kW": 23.213358469233018,
+      "cop": 5.183694015024715,
+      "P_cool_kW": 4.4781498294363224,
+      "P_pair_kW": 19.586116088659296,
+      "cap_kW": null,
+      "in_band": true,
+      "carnot": 11.197957184729525,
+      "Q_short_kW": 0.0,
+      "capacity_limited": false,
+      "ramp_limited": false,
+      "cap_active": false,
+      "cap_missed": false,
+      "forced_jump": false,
+      "end_in_domain": true,
+      "residual_kJ": 9.103118259190524e-09,
+      "first_out_of_band_s": null,
+      "first_cap_miss_s": null,
+      "first_jump_s": null,
+      "first_capacity_limit_s": null,
+      "first_ramp_limit_s": null,
+      "first_domain_exit_s": null,
+      "next_state": {
+        "T_C": 24.00000000000006,
+        "Q_prev_kW": 23.213358469233015
+      },
+      "substeps": 180,
+      "valid_s": 900.0,
+      "period_s": 900.0,
+      "complete": true,
+      "status": "ok",
+      "reason": "",
+      "formal": false,
+      "T_min_C": 24.00000000000006,
+      "T_max_C": 24.00000000000006,
+      "peak_step_cool_kW": 4.478149829436323,
+      "last_P_cool_kW": 4.478149829436323,
+      "last_Q_cool_kW": 23.213358469233015,
+      "known_cool_kWh": 1.1195374573590806,
+      "known_pair_kWh": 4.896529022164824,
+      "E_cool_kWh": 1.1195374573590806,
+      "E_pair_kWh": 4.896529022164824,
+      "Q_removed_kWhth": 5.8033396173082545
+    },
+    "thermal_status": "within_domain",
+    "auxiliary": {
+      "mode": "fixed",
+      "status": "complete",
+      "other_aux_kW": 4.0
+    },
+    "psd_input": {
+      "it_kW": 15.107966259222971,
+      "cooling_kW": 4.4781498294363224,
+      "other_aux_kW": 4.0,
+      "eta_IT": 0.95,
+      "eta_nonIT": 0.98
+    },
+    "psd": {
+      "it_supply_loss_kW": 0.7951561189064729,
+      "cooling_supply_loss_kW": 0.09139081284563931,
+      "aux_supply_loss_kW": 0.08163265306122457,
+      "status": "complete",
+      "missing_fields": [],
+      "known_center_kW": 24.55429567347263,
+      "known_supply_loss_kW": 0.9681795848133368,
+      "center_kW": 24.55429567347263,
+      "supply_loss_kW": 0.9681795848133368,
+      "supply_efficiency": 0.9605698490525504
+    },
+    "psd_prefix_input": null,
+    "psd_prefix": null,
+    "coverage": {
+      "center_valid_s": 900,
+      "known_center_kWh": 6.138573918368158,
+      "supply_loss_valid_s": 900,
+      "known_supply_loss_kWh": 0.2420448962033342
+    }
+  },
+  {
+    "start": "2026-01-01T12:45:00+08:00",
+    "end": "2026-01-01T13:00:00+08:00",
+    "external_input": {
+      "site": "Demo",
+      "series": "artifact",
+      "start": "2026-01-01T12:45:00+08:00",
+      "duration_s": 900,
+      "hosts": 6,
+      "server_kW": 12.249306259222971,
+      "boundary": "AC_input",
+      "scope_id": "Demo",
+      "spatial_level": "site",
+      "slot": 9
+    },
+    "plan": {
+      "profile": "demo32"
+    },
+    "external": {
+      "network_kW": 2.12746,
+      "storage_kW": 0.662,
+      "rack_it_kW": 0.0692,
+      "known_shared_kW": 2.85866,
+      "shared_kW": 2.85866,
+      "it_kW": 15.107966259222971,
+      "shared_kWh": 0.714665,
+      "it_kWh": 3.776991564805743,
+      "status": "scenario",
+      "reason": "",
+      "trace": {
+        "method": "profile",
+        "sources": [
+          "demo32 | 6 台，32 台/组，站点向上取整 1 组",
+          "network/@demo32/network/0 | N1 | dell_z9864f_atis | 2 × (1063.73 + 0) W",
+          "storage/@demo32/storage/0 | S1 | ibm_fs5300_12 | 1 × (662.0 + 0) W",
+          "rack_it/@demo32/rack_it/0 | R1 | aten_kg0016_220 | 2 × (34.6 + 0) W"
+        ],
+        "items": [
+          {
+            "group": "network",
+            "id": "@demo32/network/0",
+            "count": 2,
+            "device": "dell_z9864f_atis",
+            "unit_W": 1063.73,
+            "extra_optics_W": 0,
+            "kW": 2.12746,
+            "source": "N1",
+            "template": true
+          },
+          {
+            "group": "storage",
+            "id": "@demo32/storage/0",
+            "count": 1,
+            "device": "ibm_fs5300_12",
+            "unit_W": 662.0,
+            "extra_optics_W": 0,
+            "kW": 0.662,
+            "source": "S1",
+            "template": true
+          },
+          {
+            "group": "rack_it",
+            "id": "@demo32/rack_it/0",
+            "count": 2,
+            "device": "aten_kg0016_220",
+            "unit_W": 34.6,
+            "extra_optics_W": 0,
+            "kW": 0.0692,
+            "source": "R1",
+            "template": true
+          }
+        ],
+        "version": "1.0.1",
+        "profile": {
+          "id": "demo32",
+          "basis": "人为给定三类设备的等效数量。只用于试算和检验，不代表真实部署、兼容组合或通用配比。",
+          "hosts": 6,
+          "hosts_per_block": 32,
+          "blocks": 1
+        }
+      },
+      "formal": false
+    },
+    "state_in": {
+      "T_C": 24.00000000000006,
+      "Q_prev_kW": 23.213358469233015
+    },
+    "weather_source": "synthetic_hourly_hold",
+    "env": {
+      "it_kW": 15.107966259222971,
+      "T_out_C": 27.464466,
+      "solar_W_m2": 0.0
+    },
+    "control": {},
+    "cooling": {
+      "T0_C": 24.00000000000006,
+      "T1_C": 24.00000000000006,
+      "set_C": 24,
+      "C_kJ_K": 30149.999999999996,
+      "Q_it_kW": 15.107966259222971,
+      "Q_env_kW": 2.94479609999995,
+      "Q_solar_kW": 0.0,
+      "Q_air_kW": 1.1605961099999802,
+      "Q_light_kW": 3.0,
+      "Q_other_kW": 1.0,
+      "Q_load_kW": 23.2133584692229,
+      "Q_req_kW": 23.213358469233018,
+      "Q_cool_kW": 23.213358469233018,
+      "cop": 5.183694015024715,
+      "P_cool_kW": 4.4781498294363224,
+      "P_pair_kW": 19.586116088659296,
+      "cap_kW": null,
+      "in_band": true,
+      "carnot": 11.197957184729525,
+      "Q_short_kW": 0.0,
+      "capacity_limited": false,
+      "ramp_limited": false,
+      "cap_active": false,
+      "cap_missed": false,
+      "forced_jump": false,
+      "end_in_domain": true,
+      "residual_kJ": 9.103118259190524e-09,
+      "first_out_of_band_s": null,
+      "first_cap_miss_s": null,
+      "first_jump_s": null,
+      "first_capacity_limit_s": null,
+      "first_ramp_limit_s": null,
+      "first_domain_exit_s": null,
+      "next_state": {
+        "T_C": 24.00000000000006,
+        "Q_prev_kW": 23.213358469233015
+      },
+      "substeps": 180,
+      "valid_s": 900.0,
+      "period_s": 900.0,
+      "complete": true,
+      "status": "ok",
+      "reason": "",
+      "formal": false,
+      "T_min_C": 24.00000000000006,
+      "T_max_C": 24.00000000000006,
+      "peak_step_cool_kW": 4.478149829436323,
+      "last_P_cool_kW": 4.478149829436323,
+      "last_Q_cool_kW": 23.213358469233015,
+      "known_cool_kWh": 1.1195374573590806,
+      "known_pair_kWh": 4.896529022164824,
+      "E_cool_kWh": 1.1195374573590806,
+      "E_pair_kWh": 4.896529022164824,
+      "Q_removed_kWhth": 5.8033396173082545
+    },
+    "thermal_status": "within_domain",
+    "auxiliary": {
+      "mode": "fixed",
+      "status": "complete",
+      "other_aux_kW": 4.0
+    },
+    "psd_input": {
+      "it_kW": 15.107966259222971,
+      "cooling_kW": 4.4781498294363224,
+      "other_aux_kW": 4.0,
+      "eta_IT": 0.95,
+      "eta_nonIT": 0.98
+    },
+    "psd": {
+      "it_supply_loss_kW": 0.7951561189064729,
+      "cooling_supply_loss_kW": 0.09139081284563931,
+      "aux_supply_loss_kW": 0.08163265306122457,
+      "status": "complete",
+      "missing_fields": [],
+      "known_center_kW": 24.55429567347263,
+      "known_supply_loss_kW": 0.9681795848133368,
+      "center_kW": 24.55429567347263,
+      "supply_loss_kW": 0.9681795848133368,
+      "supply_efficiency": 0.9605698490525504
+    },
+    "psd_prefix_input": null,
+    "psd_prefix": null,
+    "coverage": {
+      "center_valid_s": 900,
+      "known_center_kWh": 6.138573918368158,
+      "supply_loss_valid_s": 900,
+      "known_supply_loss_kWh": 0.2420448962033342
+    }
+  }
+]

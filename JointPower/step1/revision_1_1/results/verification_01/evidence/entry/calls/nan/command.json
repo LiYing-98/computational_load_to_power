@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "<ROOT>\\step4\\.venv\\Scripts\\python.exe",
+    "-I",
+    "-B",
+    "-X",
+    "utf8",
+    "<ROOT>\\JointPower\\step1\\revision_1_1\\worker.py",
+    "single",
+    "<ROOT>\\JointPower\\step1\\revision\\evidence\\invalid\\nan",
+    "<ROOT>\\JointPower\\step1\\revision_1_1\\results\\verification_01\\evidence\\entry\\calls\\nan",
+    "current",
+    "chain"
+  ],
+  "exit_code": 1,
+  "elapsed_s": 9.75017860007938,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"<ROOT>\\JointPower\\step1\\revision_1_1\\worker.py\", line 73, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"<ROOT>\\JointPower\\step1\\revision_1_1\\worker.py\", line 54, in main\n    stats=evaluate(run,folder,dest,scope=='branch',legacy,wd)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<ROOT>\\JointPower\\step1\\revision_1_1\\worker.py\", line 27, in evaluate\n    effective,states,info=check(folder,Path(td),legacy)\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<ROOT>\\JointPower\\step1\\revision_1_1\\preflight.py\", line 117, in check\n    loads,conversions=normalize(b/'inference_load.csv',groups,sid)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<ROOT>\\JointPower\\step1\\revision_1_1\\preflight.py\", line 64, in normalize\n    require(re.fullmatch(r'[+]?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?',s),pos+' invalid '+k)\n  File \"<ROOT>\\JointPower\\step1\\revision_1_1\\preflight.py\", line 16, in require\n    if not ok:raise ValueError(msg)\n              ^^^^^^^^^^^^^^^^^^^^^\nValueError: scenario=within_day group=A start=2026-01-01T11:00:00+08:00 row=2 rho invalid rho_exec\n"
+}

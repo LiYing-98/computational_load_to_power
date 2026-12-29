@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "<ROOT>\\step4\\.venv\\Scripts\\python.exe",
+    "-I",
+    "-B",
+    "-X",
+    "utf8",
+    "<ROOT>\\JointPower\\step1\\revision_1_1\\worker.py",
+    "single",
+    "<ROOT>\\JointPower\\step1\\revision_1_1\\_work\\tests03\\inputs\\commit",
+    "<ROOT>\\JointPower\\step1\\revision_1_1\\_work\\tests03\\calls\\commit",
+    "current",
+    "chain"
+  ],
+  "exit_code": 1,
+  "elapsed_s": 5.400100199971348,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"<ROOT>\\JointPower\\step1\\revision_1_1\\worker.py\", line 73, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"<ROOT>\\JointPower\\step1\\revision_1_1\\worker.py\", line 54, in main\n    stats=evaluate(run,folder,dest,scope=='branch',legacy,wd)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<ROOT>\\JointPower\\step1\\revision_1_1\\worker.py\", line 27, in evaluate\n    effective,states,info=check(folder,Path(td),legacy)\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<ROOT>\\JointPower\\step1\\revision_1_1\\preflight.py\", line 90, in check\n    require(c.get('model_commit')==COMMIT,'catalog baseline mismatch model_commit')\n  File \"<ROOT>\\JointPower\\step1\\revision_1_1\\preflight.py\", line 16, in require\n    if not ok:raise ValueError(msg)\n              ^^^^^^^^^^^^^^^^^^^^^\nValueError: catalog baseline mismatch model_commit\n"
+}

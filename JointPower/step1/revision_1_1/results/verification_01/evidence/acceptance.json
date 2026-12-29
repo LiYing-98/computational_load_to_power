@@ -1,0 +1,672 @@
+{
+  "status": "PASS",
+  "formal": false,
+  "recommendation": "建议在单日规划与历史复算范围内冻结 JointPower_step1，待独立复审",
+  "scope": "Historical replay and single-day planning with synthetic inputs. No field accuracy claim.",
+  "gates": {
+    "1": "PASS",
+    "2": "PASS",
+    "3": "PASS",
+    "4": "PASS",
+    "5": "PASS"
+  },
+  "checks": [
+    {
+      "gate": 1,
+      "item": "受信版本及工件",
+      "method": "文件摘要及 Git 树核对",
+      "expected": "登记依赖均匹配，执行前后原件零变化，无新增缺件",
+      "actual": {
+        "registered": 81,
+        "matched": 81,
+        "before": "629a4bb408f5bb90694e3295c44cb800ac554edf28155b22a01bbaea92a911a8",
+        "after": "629a4bb408f5bb90694e3295c44cb800ac554edf28155b22a01bbaea92a911a8",
+        "changes": [],
+        "missing_before": [
+          "External/Auxiliary/step1/test.txt",
+          "External/Cooling/step1/revision/.gitattributes",
+          "External/Cooling/step1/revision/review/.gitattributes",
+          "External/Cooling/step1/revision/test.txt",
+          "External/IT/step1/.gitattributes",
+          "External/IT/step1/revision/README.md",
+          "External/IT/step1/test.txt",
+          "External/PSD/step1/test.txt",
+          "cluster/step1/reproducibility/cases.jsonl",
+          "cluster/step1/reproducibility/local_manifest.csv",
+          "cluster/step1/reproducibility/public_review.py",
+          "cluster/step1/test.txt"
+        ],
+        "missing_after": [
+          "External/Auxiliary/step1/test.txt",
+          "External/Cooling/step1/revision/.gitattributes",
+          "External/Cooling/step1/revision/review/.gitattributes",
+          "External/Cooling/step1/revision/test.txt",
+          "External/IT/step1/.gitattributes",
+          "External/IT/step1/revision/README.md",
+          "External/IT/step1/test.txt",
+          "External/PSD/step1/test.txt",
+          "cluster/step1/reproducibility/cases.jsonl",
+          "cluster/step1/reproducibility/local_manifest.csv",
+          "cluster/step1/reproducibility/public_review.py",
+          "cluster/step1/test.txt"
+        ],
+        "snapshot": {
+          "target": "052cdfe7dadbf924b53f9729d1318275793195f6",
+          "available": true,
+          "source": "baseline/github_052cdfe7.json",
+          "registered": 81,
+          "matched": 81,
+          "inventory": {
+            "different": 192,
+            "remote_only": 23,
+            "same": 1796,
+            "local_only": 3496
+          },
+          "versions": "bb6c430dfa6b5aab7c5a31e14508e5ff4b27212f287250f84e66ed70013323d1",
+          "snapshot_registered": {
+            "same": 17
+          },
+          "g": {
+            "same": 50
+          },
+          "j": {
+            "different": 192,
+            "remote_only": 23,
+            "same": 1746,
+            "local_only": 3496
+          },
+          "prior_batches": 212,
+          "prior_different": [
+            "commands.json",
+            "runs.csv"
+          ]
+        },
+        "git_head": "fff442288570957431b7394fbb74d5a543d927fd"
+      },
+      "status": "PASS",
+      "evidence": "evidence/upstream/",
+      "reason": ""
+    },
+    {
+      "gate": 1,
+      "item": "历史严格复算",
+      "method": "只读核对原隔离实调及归档",
+      "expected": "16 表、199066 单元格，28+11 项，10% 按严格口径留缺，E3 电量及峰一致",
+      "actual": {
+        "status": "PASS",
+        "mode": "grid_snapshot",
+        "tables": 16,
+        "identical_cells": 199066,
+        "original_tests": 28,
+        "changes": 11,
+        "local_archive": true,
+        "published_readback": true,
+        "published_helper_differences": {
+          "audit/original.json": {
+            "local": "16b33669c3cd068ee39876cc05ceac7c665f9c4ab9136b9afb0e3195779823a6",
+            "published": "86243508e8b4e0a47afae914cdd9d044e69aaac1a14cc7c5c6e6dc7c7a66d54a"
+          },
+          "review/check_chain.py": {
+            "local": "ba3d48a7997aad44023c331baad04b4405459e4987fef2ba0e74444d17bed972",
+            "published": "fce709ed8d61200b5a43a52103078b0fc0de919a14cca07fa162b5262e7c2dca"
+          }
+        },
+        "E3_center_kWh": 17097.926909488982,
+        "E3_peak_kW": 795.2195537891954,
+        "E3_starts": [
+          "2026-01-01T13:15:00+08:00"
+        ],
+        "E3_Rp_kWh": 0.0,
+        "P0010_at_010": "outside_observed_rho_range",
+        "missing_s": 900,
+        "retained_services": [
+          "B",
+          "C",
+          "D"
+        ],
+        "evidence": [
+          "r1a/review/tables.csv",
+          "r1a/review/original_tests.log",
+          "r1a/review/changes.csv",
+          "r1a/E3.json",
+          "r1a/strict_010.json",
+          "r1a/review/commands.jsonl"
+        ]
+      },
+      "status": "PASS",
+      "evidence": "evidence/legacy/summary.json",
+      "reason": ""
+    },
+    {
+      "gate": 1,
+      "item": "隔离及回执",
+      "method": "实调及独立复算",
+      "expected": "三个独立进程，45 项运行，逐行核验实际版本及输入摘要",
+      "actual": {
+        "processes": {
+          "legacy": 28468,
+          "new_A": 36316,
+          "new_B": 24684
+        },
+        "runs": 45,
+        "rows": 1104,
+        "new": "bb6c430dfa6b5aab7c5a31e14508e5ff4b27212f287250f84e66ed70013323d1",
+        "old": "60c6e2eb415e77dfa30369062eb649cb47e84c1e7ce7a299e856901112051948"
+      },
+      "status": "PASS",
+      "evidence": "evidence/versions.csv",
+      "reason": ""
+    },
+    {
+      "gate": 2,
+      "item": "直接调用",
+      "method": "实调及独立复算",
+      "expected": "旧 24 点、双版 38 点和各 12 例，续1 37 个原始 Node 请求一致",
+      "actual": {
+        "verified_legacy_frozen_fixture": 24,
+        "probes": 38,
+        "rejected_per_version": 12,
+        "methods": {
+          "zero_proxy": 3,
+          "low_proxy": 4,
+          "direct": 17,
+          "high_endpoint_interpolation": 6,
+          "reference_anchor": 4,
+          "missing": 4
+        },
+        "node_calls": 37,
+        "old_node_calls": 56,
+        "no_joint_interpolation": true,
+        "comparisons": [
+          {
+            "file": "JointPower/step1/revision/sources/kit/verification/frozen_points.csv",
+            "sha256": "004066c06fb9255b71e145d3acbd843fa74e1a11b037b5833380fe4cd9f93e7f",
+            "rows": 24,
+            "fields": 336,
+            "mismatches": 0,
+            "max_abs": 0.0,
+            "position": "1:rho_left"
+          },
+          {
+            "file": "step8_exp_1_2/revision/evidence/joint/probes.csv",
+            "sha256": "925dda460fe257c2c55ee422a647c00803a4d6a163803afde1cffeca2823574a",
+            "rows": 38,
+            "fields": 722,
+            "mismatches": 0,
+            "max_abs": 0.0,
+            "position": "1:reference_W"
+          },
+          {
+            "file": "step8_exp_1_2/revision/evidence/joint/rejections.csv",
+            "sha256": "2385bbec869336c9e742a5e1da129ee373acd640fd68bdca9ad99369ccf43516",
+            "rows": 12,
+            "fields": 36,
+            "mismatches": 0,
+            "max_abs": null,
+            "position": ""
+          },
+          {
+            "file": "step8_exp_1_2/revision/evidence/joint/node_calls.csv",
+            "sha256": "3fdb121e7eda741ab14d26cf6980be66fb9ce95d552f5cbe3203b643202ccbc4",
+            "rows": 37,
+            "fields": 777,
+            "mismatches": 0,
+            "max_abs": 0.0,
+            "position": "1:rho"
+          }
+        ]
+      },
+      "status": "PASS",
+      "evidence": "evidence/probes/summary.json",
+      "reason": ""
+    },
+    {
+      "gate": 2,
+      "item": "边界与缓存",
+      "method": "实调及独立复算",
+      "expected": "上下限、相邻值、极值、非整数百分比、精度转换、无二次插值",
+      "actual": {
+        "rows": 49,
+        "bounds": {
+          "P0010": [
+            0.10074921084506863,
+            0.7637996358043964
+          ],
+          "P0123": [
+            0.07200350609676841,
+            0.9504245912933899
+          ]
+        },
+        "precision_and_cache": true,
+        "cold_sparse_high_requests_per_point": 1,
+        "p0010_0473_kW": 6.054729477225465,
+        "p0123_09_W": 706.6210857614885,
+        "p0123_full_W": 635.185595072826,
+        "p0128_full_kW": 5.1195763288018625
+      },
+      "status": "PASS",
+      "evidence": "evidence/probes/boundaries.csv",
+      "reason": ""
+    },
+    {
+      "gate": 2,
+      "item": "满载及非满载",
+      "method": "实调及独立复算",
+      "expected": "两版各 464 次，满载 94 → 116，另三档各保留 22 缺口",
+      "actual": {
+        "keys": 116,
+        "requests_per_version": 464,
+        "counts": {
+          "0": {
+            "old_available": 94,
+            "new_available": 94,
+            "old_methods": {
+              "zero_proxy": 94,
+              "missing": 22
+            },
+            "new_methods": {
+              "zero_proxy": 94,
+              "missing": 22
+            },
+            "new_missing_reasons": {
+              "ValueError: outside_reference_feature_support": 16,
+              "ValueError: unobserved_reference_configuration": 6
+            }
+          },
+          "0.501": {
+            "old_available": 94,
+            "new_available": 94,
+            "old_methods": {
+              "direct": 69,
+              "low_proxy": 12,
+              "gap_interpolation": 13,
+              "missing": 22
+            },
+            "new_methods": {
+              "direct": 82,
+              "low_proxy": 12,
+              "missing": 22
+            },
+            "new_missing_reasons": {
+              "ValueError: outside_reference_feature_support": 16,
+              "ValueError: unobserved_reference_configuration": 6
+            }
+          },
+          "0.9999": {
+            "old_available": 94,
+            "new_available": 94,
+            "old_methods": {
+              "high_interpolation": 94,
+              "missing": 22
+            },
+            "new_methods": {
+              "high_endpoint_interpolation": 94,
+              "missing": 22
+            },
+            "new_missing_reasons": {
+              "ValueError: outside_reference_feature_support": 16,
+              "ValueError: unobserved_reference_configuration": 6
+            }
+          },
+          "1": {
+            "old_available": 94,
+            "new_available": 116,
+            "old_methods": {
+              "reference": 94,
+              "missing": 22
+            },
+            "new_methods": {
+              "reference_anchor": 116
+            },
+            "new_missing_reasons": {}
+          }
+        },
+        "restored_count": 22,
+        "restored_keys": [
+          "P0015",
+          "P0020",
+          "P0024",
+          "P0027",
+          "P0088",
+          "P0114",
+          "P0121",
+          "P0128",
+          "P0132",
+          "P0138",
+          "P0140",
+          "P0143",
+          "P0147",
+          "P0150",
+          "P0153",
+          "P0160",
+          "P0360",
+          "P0363",
+          "P0369",
+          "P0466",
+          "P0507",
+          "P0514"
+        ],
+        "exactly_equal_L1": 116,
+        "mismatches": 0,
+        "reference_receipt": "old/registry.json",
+        "full_load_max_abs_W": 0.0
+      },
+      "status": "PASS",
+      "evidence": "evidence/probes/compare_116.csv",
+      "reason": ""
+    },
+    {
+      "gate": 2,
+      "item": "新旧部署路径",
+      "method": "实调及独立复算",
+      "expected": "A 实调 L1 CatBoost 工件，D 读取冻结预测",
+      "actual": {
+        "paths": [
+          [
+            "A",
+            "artifact"
+          ],
+          [
+            "D",
+            "frozen"
+          ]
+        ],
+        "fit": [
+          "step8/07_final_fit/unique_fits/F_e3c4f0af9e06961f29af2899/full_fit/model_pipeline.joblib"
+        ],
+        "features": [
+          {
+            "group_id": "A",
+            "ref_id": "plan-MoE-A19",
+            "features_key": "DEP_NEW_L1",
+            "missing_columns": [],
+            "unexpected": [],
+            "empty_required": []
+          }
+        ]
+      },
+      "status": "PASS",
+      "evidence": "results/new_A/artifact/",
+      "reason": ""
+    },
+    {
+      "gate": 2,
+      "item": "满载恢复至全中心",
+      "method": "实调及独立复算",
+      "expected": "P0015 两个四卡实例，旧版整站缺失，新版满 86400 秒",
+      "actual": {
+        "before": 0,
+        "after": 86400,
+        "kW": 5.590800533061432,
+        "center_kWh": 645.1918158533334
+      },
+      "status": "PASS",
+      "evidence": "results/new_A/p0015_full/",
+      "reason": ""
+    },
+    {
+      "gate": 3,
+      "item": "公共入口",
+      "method": "命令行、Python 接口与副本篡改反例",
+      "expected": "19 项旧拒绝，40 项状态与错绑拒绝，正例、科学计数、版本、专用池依据等符合预期",
+      "actual": {
+        "status": "PASS",
+        "tests": 84,
+        "rejected": 78,
+        "accepted": 6,
+        "legacy": 19,
+        "states_rejected": 40,
+        "tampered_receipts_detected": 4,
+        "scientific": "exact",
+        "legacy_caller_loaded": true
+      },
+      "status": "PASS",
+      "evidence": "evidence/entry/entry_checks.csv",
+      "reason": ""
+    },
+    {
+      "gate": 3,
+      "item": "输入及路由",
+      "method": "输入逐字段复核",
+      "expected": "原 12 份同字节，3 份派生只改约定字段，所有标识唯一",
+      "actual": {
+        "total": 15,
+        "parents": {
+          "online_only": "no_job_off",
+          "batch_only": "no_job_off",
+          "p0015_full": "mixed"
+        }
+      },
+      "status": "PASS",
+      "evidence": "cases/origins.json",
+      "reason": ""
+    },
+    {
+      "gate": 4,
+      "item": "训练及热失效",
+      "method": "实调及独立复算",
+      "expected": "原 33 项、库存核销、235 秒、895 秒和 900 秒三种失效，未知热态不恢复",
+      "actual": {
+        "thermal": {
+          "status": "PASS",
+          "inside": {
+            "server_kW": 1500.0,
+            "stop": "2026-01-01T11:03:55+08:00",
+            "valid_s": 235,
+            "missing_s": 665,
+            "known_cooling_kWh": 8.66773526331872,
+            "known_supply_loss_kWh": 5.345551546100674,
+            "known_center_kWh": 112.3776715594194,
+            "complete_center_kWh": null,
+            "thermal_complete": false,
+            "diagnostic_T1_C": 30.041699325116895,
+            "next_state": null,
+            "following_it_kW": 22.85866,
+            "following_center_valid_s": 0,
+            "following_status": "THERMAL_STATE_UNKNOWN",
+            "evidence": [
+              "site/inside.json",
+              "thermal.json"
+            ]
+          },
+          "near_end": {
+            "server_kW": 976.5,
+            "stop": "2026-01-01T11:14:55+08:00",
+            "valid_s": 895,
+            "missing_s": 5,
+            "known_cooling_kWh": 34.185386513499026,
+            "known_supply_loss_kWh": 13.532663346408691,
+            "known_center_kWh": 292.19193894324104,
+            "complete_center_kWh": null,
+            "thermal_complete": false,
+            "diagnostic_T1_C": 30.006874637764998,
+            "next_state": null,
+            "following_it_kW": 22.85866,
+            "following_center_valid_s": 0,
+            "following_status": "THERMAL_STATE_UNKNOWN",
+            "evidence": [
+              "site/near_end.json",
+              "thermal.json"
+            ]
+          },
+          "end": {
+            "server_kW": 976.0,
+            "stop": "2026-01-01T11:15:00+08:00",
+            "valid_s": 900,
+            "missing_s": 0,
+            "known_cooling_kWh": 34.3661253348881,
+            "known_supply_loss_kWh": 13.601476870422003,
+            "known_center_kWh": 293.6822672053101,
+            "complete_center_kWh": null,
+            "thermal_complete": false,
+            "diagnostic_T1_C": 30.02232035310336,
+            "next_state": null,
+            "following_it_kW": 22.85866,
+            "following_center_valid_s": 0,
+            "following_status": "THERMAL_STATE_UNKNOWN",
+            "evidence": [
+              "site/end.json",
+              "thermal.json"
+            ]
+          }
+        },
+        "site": {
+          "status": "PASS",
+          "count": 33,
+          "host_s": 4800,
+          "gpu_s": 19200,
+          "version": "Step7/revision-1",
+          "parameter_version": "Step7/eb61b7c2",
+          "platform": "Kestrel_EPYC9554x2_H100x4",
+          "warnings": [
+            "UNASSIGNED_INVENTORY"
+          ],
+          "original_inventory_kWh": null,
+          "unassigned_host_s": 24000,
+          "explicit_state_host_s": {
+            "off": 21000,
+            "training": 4800,
+            "idle": 3000
+          },
+          "T1_idle_kWh": 0.25,
+          "evidence": [
+            "site/verify_33/checks.json",
+            "site/verify_33/borrow_raw.json",
+            "site/fixture.json",
+            "inventory.json"
+          ]
+        }
+      },
+      "status": "PASS",
+      "evidence": "evidence/legacy/",
+      "reason": ""
+    },
+    {
+      "gate": 4,
+      "item": "三批结果与独立积分",
+      "method": "离线独立复算",
+      "expected": "45 例逐请求逐段、刻钟、小时、统计期和同版对照零不一致",
+      "actual": {
+        "counts": {
+          "assertions": 1892336,
+          "inference_groups_intervals": 1104,
+          "node_requests": 736,
+          "cache_hits": 520,
+          "thermal_5s_steps": 332640,
+          "segments": 2244,
+          "training_host_rows": 240,
+          "windows_15min": 2184,
+          "hourly": 546
+        },
+        "archive": {
+          "files": 210,
+          "mismatches": 0
+        },
+        "repeat": {
+          "files": 295,
+          "mismatches": 0
+        },
+        "issues": [],
+        "csv_rows": {
+          "request_links": 1104,
+          "method_coverage": 874,
+          "layer_coverage": 630,
+          "scenarios": 45,
+          "repeat": 295,
+          "archive": 210,
+          "inference_changes": 368,
+          "scenario_changes": 15,
+          "segments_changes": 748,
+          "windows_15min_changes": 728,
+          "hourly_changes": 182,
+          "benchmarks": 111,
+          "mixed_probe_links": 144,
+          "controls": 15
+        }
+      },
+      "status": "PASS",
+      "evidence": "evidence/reconciliation/summary.json",
+      "reason": ""
+    },
+    {
+      "gate": 4,
+      "item": "完整期及缺口",
+      "method": "物理量与状态断言",
+      "expected": "缺失时完整指标留空，跨日仅推理，空闲增量 28.8 kWh，稀疏区直算 6 条",
+      "actual": {
+        "methods": {
+          "zero_proxy": 4,
+          "direct": 29,
+          "low_proxy": 6,
+          "high_endpoint_interpolation": 6,
+          "reference_anchor": 3
+        },
+        "sparse_kWh": 34.90838775943462,
+        "mixed_delta": {
+          "infer_gpu_kWh": -0.04623975868094021,
+          "cooling_kWh": -0.01015873486173291,
+          "supply_loss_kWh": -0.002640992629149963,
+          "center_kWh": -0.05903948617174137,
+          "estimated_run_gpu_kWh": -34.95462751811556,
+          "max_15min_kW": 0.0
+        }
+      },
+      "status": "PASS",
+      "evidence": "results/new_A/",
+      "reason": ""
+    },
+    {
+      "gate": 5,
+      "item": "命令与重放",
+      "method": "实调",
+      "expected": "新旧单例及跨日分支退出成功，3 份关键表与各自批次一致",
+      "actual": {
+        "command_demos": [
+          "demo_01",
+          "mini_01",
+          "previous_01"
+        ],
+        "other_exit_codes": {
+          "initial": 0,
+          "registry": 0,
+          "inputs": 0,
+          "points": 0,
+          "legacy": 0,
+          "new_A": 0,
+          "new_B": 0,
+          "entry": 0,
+          "independent": 0,
+          "single": 0,
+          "branch": 0,
+          "old_single": 0,
+          "archived_strict_and_site": 0,
+          "final": 0
+        }
+      },
+      "status": "PASS",
+      "evidence": "results/*/command.json",
+      "reason": ""
+    },
+    {
+      "gate": 5,
+      "item": "复核与交接",
+      "method": "文件检查",
+      "expected": "任务书原件、实调程序、测试、离线程序、报告、图和续7说明齐全",
+      "actual": {
+        "README.md": 7971,
+        "report.md": 23639,
+        "handoff_to_workload.md": 3685,
+        "verify.py": 3184,
+        "independent.py": 68568,
+        "tests/check_entry.py": 9734,
+        "figures/curves.png": 272967,
+        "figures/mixed.png": 181613,
+        "figures/mixed_15min.csv": 30396,
+        "taskbook.md": 27080
+      },
+      "status": "PASS",
+      "evidence": "README.md",
+      "reason": ""
+    }
+  ]
+}

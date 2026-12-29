@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "<ROOT>\\step4\\.venv\\Scripts\\python.exe",
+    "-I",
+    "-B",
+    "-X",
+    "utf8",
+    "<ROOT>\\JointPower\\step1\\revision_1_1\\worker.py",
+    "single",
+    "<ROOT>\\JointPower\\step1\\revision\\evidence\\invalid\\double_slot",
+    "<ROOT>\\JointPower\\step1\\revision_1_1\\_work\\tests03\\calls\\double_slot",
+    "current",
+    "chain"
+  ],
+  "exit_code": 1,
+  "elapsed_s": 16.051496999920346,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"<ROOT>\\JointPower\\step1\\revision_1_1\\worker.py\", line 73, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"<ROOT>\\JointPower\\step1\\revision_1_1\\worker.py\", line 54, in main\n    stats=evaluate(run,folder,dest,scope=='branch',legacy,wd)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<ROOT>\\JointPower\\step1\\revision_1_1\\worker.py\", line 29, in evaluate\n    stats=run(effective,out,branch=branch)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<ROOT>\\step8_exp_1_2\\revision\\joint_planning.py\", line 92, in run_case\n    return planner_v1.run(Path(folder), Path(out), branch=branch, root=ROOT)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<ROOT>\\step8_exp_1_2\\revision\\.runtime\\planning-5q62g3k5\\planner_v1.py\", line 103, in run\n    biz,catalog,site,weather,pre=read(folder,branch=branch)\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<ROOT>\\JointPower\\step1\\revision\\jp_io.py\", line 38, in read\n    summary=check(b)\n            ^^^^^^^^\n  File \"<ROOT>\\JointPower\\step1\\revision\\sources\\kit\\checks\\check_business.py\", line 96, in check\n    require(len(set(x))==len(x)==positive(r['cards_per_instance']) and len({h for h,k in x})==1,'instance layout',g,i)\n  File \"<ROOT>\\JointPower\\step1\\revision\\sources\\kit\\checks\\check_business.py\", line 13, in require\n    if not ok:raise ValueError(' '.join(map(str,args)))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: instance layout A A1\n"
+}

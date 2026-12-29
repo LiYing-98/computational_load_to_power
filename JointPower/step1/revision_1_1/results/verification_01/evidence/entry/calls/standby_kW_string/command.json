@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "<ROOT>\\step4\\.venv\\Scripts\\python.exe",
+    "-I",
+    "-B",
+    "-X",
+    "utf8",
+    "<ROOT>\\JointPower\\step1\\revision_1_1\\worker.py",
+    "single",
+    "<ROOT>\\JointPower\\step1\\revision_1_1\\results\\verification_01\\evidence\\entry\\inputs\\standby_kW_string",
+    "<ROOT>\\JointPower\\step1\\revision_1_1\\results\\verification_01\\evidence\\entry\\calls\\standby_kW_string",
+    "current",
+    "chain"
+  ],
+  "exit_code": 1,
+  "elapsed_s": 4.395604399964213,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"<ROOT>\\JointPower\\step1\\revision_1_1\\worker.py\", line 73, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"<ROOT>\\JointPower\\step1\\revision_1_1\\worker.py\", line 54, in main\n    stats=evaluate(run,folder,dest,scope=='branch',legacy,wd)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<ROOT>\\JointPower\\step1\\revision_1_1\\worker.py\", line 27, in evaluate\n    effective,states,info=check(folder,Path(td),legacy)\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<ROOT>\\JointPower\\step1\\revision_1_1\\preflight.py\", line 116, in check\n    states=state_records(b,c,sid)\n           ^^^^^^^^^^^^^^^^^^^^^^\n  File \"<ROOT>\\JointPower\\step1\\revision_1_1\\preflight.py\", line 33, in state_records\n    require(type(kw) in (int,float) and kw>0 and kw<=1.7976931348623157e308,label+field+' positive finite number required')\n  File \"<ROOT>\\JointPower\\step1\\revision_1_1\\preflight.py\", line 16, in require\n    if not ok:raise ValueError(msg)\n              ^^^^^^^^^^^^^^^^^^^^^\nValueError: scenario=unloaded host=I2 interval=[2026-01-01T12:00:00+08:00,2026-01-01T13:00:00+08:00) profile=P_H3 state=standby field=standby_kW positive finite number required\n"
+}

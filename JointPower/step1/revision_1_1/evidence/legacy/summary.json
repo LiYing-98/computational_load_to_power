@@ -1,0 +1,134 @@
+{
+  "status": "PASS",
+  "formal": false,
+  "r1a": {
+    "status": "PASS",
+    "mode": "grid_snapshot",
+    "tables": 16,
+    "identical_cells": 199066,
+    "original_tests": 28,
+    "changes": 11,
+    "local_archive": true,
+    "published_readback": true,
+    "published_helper_differences": {
+      "audit/original.json": {
+        "local": "16b33669c3cd068ee39876cc05ceac7c665f9c4ab9136b9afb0e3195779823a6",
+        "published": "86243508e8b4e0a47afae914cdd9d044e69aaac1a14cc7c5c6e6dc7c7a66d54a"
+      },
+      "review/check_chain.py": {
+        "local": "ba3d48a7997aad44023c331baad04b4405459e4987fef2ba0e74444d17bed972",
+        "published": "fce709ed8d61200b5a43a52103078b0fc0de919a14cca07fa162b5262e7c2dca"
+      }
+    },
+    "E3_center_kWh": 17097.926909488982,
+    "E3_peak_kW": 795.2195537891954,
+    "E3_starts": [
+      "2026-01-01T13:15:00+08:00"
+    ],
+    "E3_Rp_kWh": 0.0,
+    "P0010_at_010": "outside_observed_rho_range",
+    "missing_s": 900,
+    "retained_services": [
+      "B",
+      "C",
+      "D"
+    ],
+    "evidence": [
+      "r1a/review/tables.csv",
+      "r1a/review/original_tests.log",
+      "r1a/review/changes.csv",
+      "r1a/E3.json",
+      "r1a/strict_010.json",
+      "r1a/review/commands.jsonl"
+    ]
+  },
+  "site": {
+    "status": "PASS",
+    "count": 33,
+    "host_s": 4800,
+    "gpu_s": 19200,
+    "version": "Step7/revision-1",
+    "parameter_version": "Step7/eb61b7c2",
+    "platform": "Kestrel_EPYC9554x2_H100x4",
+    "warnings": [
+      "UNASSIGNED_INVENTORY"
+    ],
+    "original_inventory_kWh": null,
+    "unassigned_host_s": 24000,
+    "explicit_state_host_s": {
+      "off": 21000,
+      "training": 4800,
+      "idle": 3000
+    },
+    "T1_idle_kWh": 0.25,
+    "evidence": [
+      "site/verify_33/checks.json",
+      "site/verify_33/borrow_raw.json",
+      "site/fixture.json",
+      "inventory.json"
+    ]
+  },
+  "thermal": {
+    "status": "PASS",
+    "inside": {
+      "server_kW": 1500.0,
+      "stop": "2026-01-01T11:03:55+08:00",
+      "valid_s": 235,
+      "missing_s": 665,
+      "known_cooling_kWh": 8.66773526331872,
+      "known_supply_loss_kWh": 5.345551546100674,
+      "known_center_kWh": 112.3776715594194,
+      "complete_center_kWh": null,
+      "thermal_complete": false,
+      "diagnostic_T1_C": 30.041699325116895,
+      "next_state": null,
+      "following_it_kW": 22.85866,
+      "following_center_valid_s": 0,
+      "following_status": "THERMAL_STATE_UNKNOWN",
+      "evidence": [
+        "site/inside.json",
+        "thermal.json"
+      ]
+    },
+    "near_end": {
+      "server_kW": 976.5,
+      "stop": "2026-01-01T11:14:55+08:00",
+      "valid_s": 895,
+      "missing_s": 5,
+      "known_cooling_kWh": 34.185386513499026,
+      "known_supply_loss_kWh": 13.532663346408691,
+      "known_center_kWh": 292.19193894324104,
+      "complete_center_kWh": null,
+      "thermal_complete": false,
+      "diagnostic_T1_C": 30.006874637764998,
+      "next_state": null,
+      "following_it_kW": 22.85866,
+      "following_center_valid_s": 0,
+      "following_status": "THERMAL_STATE_UNKNOWN",
+      "evidence": [
+        "site/near_end.json",
+        "thermal.json"
+      ]
+    },
+    "end": {
+      "server_kW": 976.0,
+      "stop": "2026-01-01T11:15:00+08:00",
+      "valid_s": 900,
+      "missing_s": 0,
+      "known_cooling_kWh": 34.3661253348881,
+      "known_supply_loss_kWh": 13.601476870422003,
+      "known_center_kWh": 293.6822672053101,
+      "complete_center_kWh": null,
+      "thermal_complete": false,
+      "diagnostic_T1_C": 30.02232035310336,
+      "next_state": null,
+      "following_it_kW": 22.85866,
+      "following_center_valid_s": 0,
+      "following_status": "THERMAL_STATE_UNKNOWN",
+      "evidence": [
+        "site/end.json",
+        "thermal.json"
+      ]
+    }
+  }
+}
