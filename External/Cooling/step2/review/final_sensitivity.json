@@ -1,0 +1,47 @@
+{
+  "part": "sensitivity",
+  "ok": true,
+  "commands": [
+    {
+      "cmd": "python -B -X utf8 review/kit/examples/make_year.py <tmp>\\data\\year_2026_01",
+      "exit": 0,
+      "elapsed_s": 0.712876999983564,
+      "stdout": "{\n  \"input_only\": true,\n  \"formal\": false,\n  \"site_id\": \"CoolingDemo\",\n  \"n_hours\": 8760,\n  \"IT_kWh\": 3942000.0,\n  \"outdoor_min_C\": -7.999296223209,\n  \"outdoor_max_C\": 38.0,\n  \"n_below_15_C\": 4378,\n  \"n_above_45_C\": 0\n}\n",
+      "stderr": ""
+    },
+    {
+      "cmd": "python -B -X utf8 studies.py sensitivity --data <tmp>\\data\\year_2026_01 --results <tmp>\\results",
+      "exit": 0,
+      "elapsed_s": 49.19450499990489,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "comparisons": {
+    "data/year_2026_01/annual_case.json": {
+      "reference": "b33f0b78e47fb452d85ef8e77e4d6017e0d452803c6737b14ed72324462481b6",
+      "repeated": "b33f0b78e47fb452d85ef8e77e4d6017e0d452803c6737b14ed72324462481b6"
+    },
+    "data/year_2026_01/input_summary.json": {
+      "reference": "13996f02243fe33945ac78e6fd0c9b4bd512ec430298272ed934ba999e0e49e7",
+      "repeated": "13996f02243fe33945ac78e6fd0c9b4bd512ec430298272ed934ba999e0e49e7"
+    },
+    "data/year_2026_01/it_hourly.csv": {
+      "reference": "9a789c045293d6f28906fcdd6a66491fae324bdd2375409f36dde9a5a3aeb7f8",
+      "repeated": "9a789c045293d6f28906fcdd6a66491fae324bdd2375409f36dde9a5a3aeb7f8"
+    },
+    "data/year_2026_01/site/weather.csv": {
+      "reference": "0556cecfc7454778cdb0cb54d9fbaaf55ec59bc54c0578fdac5ac73014169c00",
+      "repeated": "0556cecfc7454778cdb0cb54d9fbaaf55ec59bc54c0578fdac5ac73014169c00"
+    },
+    "results/sensitivity/cases.csv": {
+      "reference": "d517ddefe0d8ca8f8108cb2a6489559c65bb6af5c558d0bd93abb3d405784965",
+      "repeated": "d517ddefe0d8ca8f8108cb2a6489559c65bb6af5c558d0bd93abb3d405784965"
+    },
+    "results/sensitivity/gaps.json": {
+      "reference": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+      "repeated": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f"
+    }
+  },
+  "failures": []
+}

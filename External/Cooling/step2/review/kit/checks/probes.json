@@ -1,0 +1,20 @@
+{
+  "schema": "cooling.step2.probes.v1",
+  "notes": "各点独立，采用第七节合成机房。steady 不施加电限额与爬坡。selector 只测试判据，室温固定且不积分。气象和请求均按列表顺序输入。依次保留上一模式。复算输出用 checks/actual_template.json 的键。",
+  "defaults": {
+    "T_in_C": 24, "T_set_C": 24, "solar_W_m2": 0, "IT_heat_fraction": 1,
+    "envelope_kW_K": 0.85, "fresh_kW_K": 0.335, "internal_kW": 4, "C_kJ_K": 30150,
+    "DX_out_C": [15,45], "DX_room_C": [20,30], "FC_out_C": [-10,25], "FC_room_C":[20,30],
+    "DX_limit_kWth": 800, "FC_limit_kWth": 800, "available_kWth": 800, "a_per_K": 1.5,
+    "K_kW_per_K": 75, "initial_preference": "DX", "FC_enabled": true
+  },
+  "steady_DX": {"T_out_C":35,"it_kW":500,"strategy":"fixed","center_C":17,"half_band_K":1},
+  "steady_FC": {"T_out_C":-10,"it_kW":500,"strategy":"fixed","center_C":17,"half_band_K":1},
+  "idle_step": {"T_out_C":-10,"it_kW":15.26,"Q_prev_kW":0,"dt_s":5,"previous_mode":"FC","strategy":"fixed","center_C":17,"half_band_K":1},
+  "physical_slope": {"epsilon_eff":0.75,"rho_kg_m3":1.2,"cp_J_kgK":1005,"dp_Pa":400,"eta":0.65},
+  "selector_fixed": {"T_out_C":[17,16,17,18,17],"Q_req_kWth":300,"center_C":17,"half_band_K":1},
+  "selector_capacity": {"T_out_C":[16,15,16,17,17.1],"Q_req_kWth":420,"K_kW_per_K":60,"entry_margin_K":2},
+  "no_fallback": {"T_out_C":14,"Q_req_kWth":700,"K_kW_per_K":60,"strategy":"capacity","entry_margin_K":2},
+  "load_step": {"T_out_C":16,"Q_req_kWth":[300,450,480,481,361,360],"K_kW_per_K":60,"strategy":"capacity","entry_margin_K":2},
+  "single_valid": {"T_out_C":14,"Q_req_kWth":540,"K_kW_per_K":60,"strategy":"capacity","entry_margin_K":2}
+}

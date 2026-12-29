@@ -1,0 +1,80 @@
+{
+  "part": "checks",
+  "ok": true,
+  "commands": [
+    {
+      "cmd": "python -B -X utf8 test_cooling2.py",
+      "exit": 0,
+      "elapsed_s": 0.5113182000350207,
+      "stdout": "",
+      "stderr": "test_capacity_equalities (__main__.Checks.test_capacity_equalities) ... ok\ntest_deficit_and_off (__main__.Checks.test_deficit_and_off) ... ok\ntest_disabled (__main__.Checks.test_disabled) ... ok\ntest_domain_stop_invariant (__main__.Checks.test_domain_stop_invariant) ... ok\ntest_duplicate_overlap_zone (__main__.Checks.test_duplicate_overlap_zone) ... ok\ntest_edges_zero_and_clip (__main__.Checks.test_edges_zero_and_clip) ... ok\ntest_fixed_and_zero_margin (__main__.Checks.test_fixed_and_zero_margin) ... ok\ntest_gap_and_independent_restart (__main__.Checks.test_gap_and_independent_restart) ... ok\ntest_input_guards (__main__.Checks.test_input_guards) ... ok\ntest_mass_and_adjacent (__main__.Checks.test_mass_and_adjacent) ... ok\ntest_midstep_release (__main__.Checks.test_midstep_release) ... ok\ntest_mode_memory_at_midnight (__main__.Checks.test_mode_memory_at_midnight) ... ok\ntest_no_early_effect_and_budget (__main__.Checks.test_no_early_effect_and_budget) ... ok\ntest_no_expected_input (__main__.Checks.test_no_expected_input) ... ok\ntest_no_reset_of_ramp (__main__.Checks.test_no_reset_of_ramp) ... ok\ntest_only_fc_once (__main__.Checks.test_only_fc_once) ... ok\ntest_physical_units (__main__.Checks.test_physical_units) ... ok\ntest_power_limit_and_ramp (__main__.Checks.test_power_limit_and_ramp) ... ok\ntest_report_cut_equality (__main__.Checks.test_report_cut_equality) ... ok\ntest_restart_conflicts (__main__.Checks.test_restart_conflicts) ... ok\ntest_two_failure_times (__main__.Checks.test_two_failure_times) ... ok\ntest_zero_reduction (__main__.Checks.test_zero_reduction) ... ok\ntest_zero_request_passive (__main__.Checks.test_zero_request_passive) ... ok\n\n----------------------------------------------------------------------\nRan 23 tests in 0.039s\n\nOK\n"
+    },
+    {
+      "cmd": "python -B -X utf8 probes.py <tmp>\\probes_actual.json",
+      "exit": 0,
+      "elapsed_s": 0.30228509998414665,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "cmd": "python -B -X utf8 review/kit/checks/check_probes.py <tmp>\\probes_actual.json",
+      "exit": 0,
+      "elapsed_s": 0.30006999999750406,
+      "stdout": "PASS: 9 local probe groups only. No annual or physical validation implied.\n",
+      "stderr": ""
+    },
+    {
+      "cmd": "python -B -X utf8 demo.py --out <tmp>\\examples",
+      "exit": 0,
+      "elapsed_s": 0.43931559997145087,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "cmd": "python -B -X utf8 bridge.py --data <tmp>\\examples\\batch --strategy capacity --out <tmp>\\examples\\bridge_result",
+      "exit": 0,
+      "elapsed_s": 0.367035000002943,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "comparisons": {
+    "examples/cut_7s.json": {
+      "reference": "cece694245129e146b02afb4bff837002941fb78f619a4ccba20843cf0bde7b9",
+      "repeated": "cece694245129e146b02afb4bff837002941fb78f619a4ccba20843cf0bde7b9"
+    },
+    "examples/report.json": {
+      "reference": "f587132ee08dd95fff98f2ce2299b1d0e0ae83259834ce360aff886c8fff4881",
+      "repeated": "f587132ee08dd95fff98f2ce2299b1d0e0ae83259834ce360aff886c8fff4881"
+    },
+    "examples/batch/actions.csv": {
+      "reference": "debfa9325b0d1fc7b148641faaecaba13baf5b6801549e6764b006bdb6cc4c20",
+      "repeated": "debfa9325b0d1fc7b148641faaecaba13baf5b6801549e6764b006bdb6cc4c20"
+    },
+    "examples/batch/annual_case.json": {
+      "reference": "cf9d5ce9a0de61ca9abf5138f7426aba1aae2cbdf2fafb59dcdc5d5e1c422efc",
+      "repeated": "cf9d5ce9a0de61ca9abf5138f7426aba1aae2cbdf2fafb59dcdc5d5e1c422efc"
+    },
+    "examples/batch/it_hourly.csv": {
+      "reference": "c1997c056d5d76c9b8beeb35c9269f301a11e39ad5facc8e2d117e2e8b2056ea",
+      "repeated": "c1997c056d5d76c9b8beeb35c9269f301a11e39ad5facc8e2d117e2e8b2056ea"
+    },
+    "examples/bridge_result/next_state.json": {
+      "reference": "a811fba5601a50425181bd01c8837c37a825333c8b7e3636a104c5ca0fb07eed",
+      "repeated": "a811fba5601a50425181bd01c8837c37a825333c8b7e3636a104c5ca0fb07eed"
+    },
+    "examples/bridge_result/windows.csv": {
+      "reference": "7f0ebaadd00c683a6fb1d52f2c6c311850a79c96252a645cf49876c502ec64c7",
+      "repeated": "7f0ebaadd00c683a6fb1d52f2c6c311850a79c96252a645cf49876c502ec64c7"
+    },
+    "examples/batch/site/site.json": {
+      "reference": "0d30a2567d548eb1d9067291b6db8bb9145cfc4671e67437fb8e78e7c4a41b11",
+      "repeated": "0d30a2567d548eb1d9067291b6db8bb9145cfc4671e67437fb8e78e7c4a41b11"
+    },
+    "examples/batch/site/weather.csv": {
+      "reference": "a06213da92e4dc3519242677d3ea58778f159380fe5abfc39d66eaa8540f1f8e",
+      "repeated": "a06213da92e4dc3519242677d3ea58778f159380fe5abfc39d66eaa8540f1f8e"
+    }
+  },
+  "failures": []
+}

@@ -1,0 +1,138 @@
+{
+  "part": "fixed",
+  "ok": true,
+  "commands": [
+    {
+      "cmd": "python -B -X utf8 review/kit/examples/make_year.py <tmp>\\data\\year_2026_01",
+      "exit": 0,
+      "elapsed_s": 0.6989367000060156,
+      "stdout": "{\n  \"input_only\": true,\n  \"formal\": false,\n  \"site_id\": \"CoolingDemo\",\n  \"n_hours\": 8760,\n  \"IT_kWh\": 3942000.0,\n  \"outdoor_min_C\": -7.999296223209,\n  \"outdoor_max_C\": 38.0,\n  \"n_below_15_C\": 4378,\n  \"n_above_45_C\": 0\n}\n",
+      "stderr": ""
+    },
+    {
+      "cmd": "python -B -X utf8 run.py --strategy fixed --data <tmp>\\data\\year_2026_01 --results <tmp>\\results",
+      "exit": 0,
+      "elapsed_s": 26.061201600008644,
+      "stdout": "{\"E_cool_kWh\": 457098.3648560289, \"Q_cool_kWh\": 3916884.003013736, \"E_DX_kWh\": 380572.2026701237, \"E_FC_kWh\": 76526.1621859052, \"Q_DX_kWh\": 1919608.8615101515, \"Q_FC_kWh\": 1997275.1415035846, \"DX_s\": 14832000.0, \"FC_s\": 16704000.0, \"switches\": 84.0, \"protections\": 0.0, \"shortfall_kWh\": 0.0, \"out_band_s\": 0.0, \"valid_s\": 31536000.0, \"heat_deficit_kWh\": 0.0, \"COP_DX\": 5.044007019015127, \"COP_FC\": 26.099246119929536, \"COP_cool\": 8.569017752333083, \"T0_C\": 24, \"T1_C\": 24.0, \"T_min_C\": 24, \"T_max_C\": 24, \"IT_kWh\": 3942000.0, \"strategy\": \"fixed\", \"complete\": true, \"first_out_s\": null, \"stop_s\": null, \"hours\": 8760, \"quarters\": 35040, \"max_daily_switches\": 3, \"shortest_s\": 18000, \"longest_gap_s\": 0, \"coverage\": 1, \"version\": \"cooling2/2.0.0\", \"config_hash\": \"7d96a33ced89e234cf22cdf9c941069071cc1475029026d93c6da6abceefbe12\", \"K\": 75.0, \"a\": 1.5, \"eta\": 0.4629142556549185, \"C\": 30149.999999999996, \"G_env\": 0.85, \"G_air\": 0.33499999999999996, \"counts\": {\"init\": 1, \"switch\": 84}, \"formal\": false}\n",
+      "stderr": ""
+    },
+    {
+      "cmd": "python -B -X utf8 run.py --strategy fixed --data <tmp>\\data\\year_2026_01 --results <tmp>\\results --restarts <tmp>\\review\\restarts",
+      "exit": 0,
+      "elapsed_s": 36.174014699994586,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "comparisons": {
+    "data/year_2026_01/annual_case.json": {
+      "reference": "b33f0b78e47fb452d85ef8e77e4d6017e0d452803c6737b14ed72324462481b6",
+      "repeated": "b33f0b78e47fb452d85ef8e77e4d6017e0d452803c6737b14ed72324462481b6"
+    },
+    "data/year_2026_01/input_summary.json": {
+      "reference": "13996f02243fe33945ac78e6fd0c9b4bd512ec430298272ed934ba999e0e49e7",
+      "repeated": "13996f02243fe33945ac78e6fd0c9b4bd512ec430298272ed934ba999e0e49e7"
+    },
+    "data/year_2026_01/it_hourly.csv": {
+      "reference": "9a789c045293d6f28906fcdd6a66491fae324bdd2375409f36dde9a5a3aeb7f8",
+      "repeated": "9a789c045293d6f28906fcdd6a66491fae324bdd2375409f36dde9a5a3aeb7f8"
+    },
+    "data/year_2026_01/site/weather.csv": {
+      "reference": "0556cecfc7454778cdb0cb54d9fbaaf55ec59bc54c0578fdac5ac73014169c00",
+      "repeated": "0556cecfc7454778cdb0cb54d9fbaaf55ec59bc54c0578fdac5ac73014169c00"
+    },
+    "review/restarts/fixed/daily/comparison.json": {
+      "reference": "59b5740936ab80452737be8cf704bfbaaeae534d084cf90b66d73610f756eb75",
+      "repeated": "59b5740936ab80452737be8cf704bfbaaeae534d084cf90b66d73610f756eb75"
+    },
+    "review/restarts/fixed/monthly/2026-02.json": {
+      "reference": "942bdeafef7c5d0869dfc0176b2aad9300d7a6cbc2e585e2325150cf07511055",
+      "repeated": "942bdeafef7c5d0869dfc0176b2aad9300d7a6cbc2e585e2325150cf07511055"
+    },
+    "review/restarts/fixed/monthly/2026-03.json": {
+      "reference": "b07bb8aa57c67b02a80a06985450e2be951b31594afe7432d19bacceb720a323",
+      "repeated": "b07bb8aa57c67b02a80a06985450e2be951b31594afe7432d19bacceb720a323"
+    },
+    "review/restarts/fixed/monthly/2026-04.json": {
+      "reference": "66f0e7891f30bc74de2c644cea12f123208d2c1edd8d8fec9a29fc7380f5db3c",
+      "repeated": "66f0e7891f30bc74de2c644cea12f123208d2c1edd8d8fec9a29fc7380f5db3c"
+    },
+    "review/restarts/fixed/monthly/2026-05.json": {
+      "reference": "5c204bebb5fdf85a4fed69bbca60c4f2225c94581ac858d17293c88b88f556d1",
+      "repeated": "5c204bebb5fdf85a4fed69bbca60c4f2225c94581ac858d17293c88b88f556d1"
+    },
+    "review/restarts/fixed/monthly/2026-06.json": {
+      "reference": "b9da6c3fc978111c2055f2985f834f59c035e961166f095e16305833655fc34f",
+      "repeated": "b9da6c3fc978111c2055f2985f834f59c035e961166f095e16305833655fc34f"
+    },
+    "review/restarts/fixed/monthly/2026-07.json": {
+      "reference": "277b4ea650ce54e3118177114d6f32b09fe0c5fda9c6c2c3d7912b596ab9913a",
+      "repeated": "277b4ea650ce54e3118177114d6f32b09fe0c5fda9c6c2c3d7912b596ab9913a"
+    },
+    "review/restarts/fixed/monthly/2026-08.json": {
+      "reference": "0bc8b121af20cc319330361dce391f38d1909970c4e5c0a5b5a69374b4bef798",
+      "repeated": "0bc8b121af20cc319330361dce391f38d1909970c4e5c0a5b5a69374b4bef798"
+    },
+    "review/restarts/fixed/monthly/2026-09.json": {
+      "reference": "2f1f40e969139a64e337081635e7abb677867c57e67c9cfbf2583e2002149b65",
+      "repeated": "2f1f40e969139a64e337081635e7abb677867c57e67c9cfbf2583e2002149b65"
+    },
+    "review/restarts/fixed/monthly/2026-10.json": {
+      "reference": "ac6f0212d7f1011ba8e94a4cb8f5affaa588b815434d452a0e43a19b4d4e5012",
+      "repeated": "ac6f0212d7f1011ba8e94a4cb8f5affaa588b815434d452a0e43a19b4d4e5012"
+    },
+    "review/restarts/fixed/monthly/2026-11.json": {
+      "reference": "6c4695eb91edb6e6d02735dbee53a160466132bef82a4e6fc05682087ca5bfcf",
+      "repeated": "6c4695eb91edb6e6d02735dbee53a160466132bef82a4e6fc05682087ca5bfcf"
+    },
+    "review/restarts/fixed/monthly/2026-12.json": {
+      "reference": "795860a6b831d2c5491dd84e3b76640ef8b78d2896dddfae3c3869d3265cc3ad",
+      "repeated": "795860a6b831d2c5491dd84e3b76640ef8b78d2896dddfae3c3869d3265cc3ad"
+    },
+    "review/restarts/fixed/monthly/comparison.json": {
+      "reference": "872afe83a4cedfa24c1723f10a72123959ca3f51ec0b25662fd812ed47108ea7",
+      "repeated": "872afe83a4cedfa24c1723f10a72123959ca3f51ec0b25662fd812ed47108ea7"
+    },
+    "results/fixed/end_state.json": {
+      "reference": "bcba39ff014247567a18162cf94ff96ddee8fa346a148422236bf077f3ba9386",
+      "repeated": "bcba39ff014247567a18162cf94ff96ddee8fa346a148422236bf077f3ba9386"
+    },
+    "results/fixed/events.csv": {
+      "reference": "33f86d05de8ad059b5f6bf7f542a335fff7b6c883db9615faaa829ddeb016dd4",
+      "repeated": "33f86d05de8ad059b5f6bf7f542a335fff7b6c883db9615faaa829ddeb016dd4"
+    },
+    "results/fixed/exceptions.json": {
+      "reference": "245d83c13124852fc846426b681df537f25664721f3c7596035193216c24efcb",
+      "repeated": "245d83c13124852fc846426b681df537f25664721f3c7596035193216c24efcb"
+    },
+    "results/fixed/hourly.csv": {
+      "reference": "1e37ee398b0c5e8d3adab8b39430c132f46ee4139b91305fa9c416cf572b5559",
+      "repeated": "1e37ee398b0c5e8d3adab8b39430c132f46ee4139b91305fa9c416cf572b5559"
+    },
+    "results/fixed/monthly.csv": {
+      "reference": "3803088d8a6dcf7b07f036c75e67ee4364a6ce11274e71ed6b20ce298559b602",
+      "repeated": "3803088d8a6dcf7b07f036c75e67ee4364a6ce11274e71ed6b20ce298559b602"
+    },
+    "results/fixed/quarter.csv": {
+      "reference": "56e462aac2a22610361b0adc13b8f31ef03ec6da5cd544028e7bf5d346713a79",
+      "repeated": "56e462aac2a22610361b0adc13b8f31ef03ec6da5cd544028e7bf5d346713a79"
+    },
+    "results/fixed/segments.csv.gz": {
+      "reference": "a7e8be19c28f6cf86ad9835e8de9c7151a1d43264deaeacb8c0de5cd4aeb0d2f",
+      "repeated": "a7e8be19c28f6cf86ad9835e8de9c7151a1d43264deaeacb8c0de5cd4aeb0d2f"
+    },
+    "results/fixed/summary.json": {
+      "reference": "623d27ade55d54869eeea48b90686465d4566e1e98a95b00d977061a881a3802",
+      "repeated": "623d27ade55d54869eeea48b90686465d4566e1e98a95b00d977061a881a3802"
+    },
+    "results/fixed/switches.csv": {
+      "reference": "03b6e93eb0117e7fcad3b06228609a35dca79932e8f3e4b6a4b8f2e57ff10845",
+      "repeated": "03b6e93eb0117e7fcad3b06228609a35dca79932e8f3e4b6a4b8f2e57ff10845"
+    },
+    "results/fixed/trace.sha256": {
+      "reference": "e2ef5daa3579cb73ee4cbef6377943d01749f13fd757850e1031756f14136dfc",
+      "repeated": "e2ef5daa3579cb73ee4cbef6377943d01749f13fd757850e1031756f14136dfc"
+    }
+  },
+  "failures": []
+}

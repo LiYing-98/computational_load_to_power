@@ -1,0 +1,50 @@
+[
+  {
+    "start": "2026-12-29T15:26:51.366636+08:00",
+    "elapsed_s": 3.5972899000626057,
+    "cmd": "python -B -X utf8 rebuild.py checks --out review/final_checks.json",
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"./rebuild.py\", line 79, in <module>\n    verify(args.out,args.part)\n  File \"./rebuild.py\", line 70, in verify\n    raise AssertionError(evidence[\"failures\"])\nAssertionError: ['examples\\\\bridge_result\\\\next_state.json', 'examples\\\\bridge_result\\\\windows.csv']\n"
+  },
+  {
+    "start": "2026-12-29T15:26:51.366636+08:00",
+    "elapsed_s": 63.87552630004939,
+    "cmd": "python -B -X utf8 rebuild.py fixed --out review/final_fixed.json",
+    "exit": 0,
+    "stdout": "fixed 27 matched\n",
+    "stderr": ""
+  },
+  {
+    "start": "2026-12-29T15:26:51.367616+08:00",
+    "elapsed_s": 63.88036589999683,
+    "cmd": "python -B -X utf8 rebuild.py capacity --out review/final_capacity.json",
+    "exit": 0,
+    "stdout": "capacity 27 matched\n",
+    "stderr": ""
+  },
+  {
+    "start": "2026-12-29T15:26:51.368654+08:00",
+    "elapsed_s": 50.52953939989675,
+    "cmd": "python -B -X utf8 rebuild.py sensitivity --out review/final_sensitivity.json",
+    "exit": 0,
+    "stdout": "sensitivity 6 matched\n",
+    "stderr": ""
+  },
+  {
+    "start": "2026-12-29T15:26:54.963927+08:00",
+    "elapsed_s": 35.3682536999695,
+    "cmd": "python -B -X utf8 rebuild.py seasons --out review/final_seasons.json",
+    "exit": 0,
+    "stdout": "seasons 9 matched\n",
+    "stderr": ""
+  },
+  {
+    "start": "2026-12-29T15:27:30.332599+08:00",
+    "elapsed_s": 7.817211899906397,
+    "cmd": "python -B -X utf8 dx_compare.py --repeat",
+    "exit": 0,
+    "stdout": "review\\dx_01\\repeat_02 True\n",
+    "stderr": ""
+  }
+]

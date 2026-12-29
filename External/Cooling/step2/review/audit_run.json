@@ -1,0 +1,26 @@
+[
+  {
+    "start": "2026-12-29T15:21:11.910650+08:00",
+    "elapsed_s": 35.19414860010147,
+    "cmd": "python -B -X utf8 independent.py --data data/year_2026_01 --run results/fixed --out review/fixed_audit.json",
+    "exit": 0,
+    "stdout": "{\"strategy\": \"fixed\", \"ok\": true, \"counts\": {\"steps\": 6307200, \"quarters\": 35040, \"hours\": 8760, \"switch_log_rows\": 84, \"compressed_rows\": 43800}, \"first_failure\": null}\n",
+    "stderr": ""
+  },
+  {
+    "start": "2026-12-29T15:21:11.911933+08:00",
+    "elapsed_s": 35.18231619999278,
+    "cmd": "python -B -X utf8 independent.py --data data/year_2026_01 --run results/capacity --out review/capacity_audit.json",
+    "exit": 0,
+    "stdout": "{\"strategy\": \"capacity\", \"ok\": true, \"counts\": {\"steps\": 6307200, \"quarters\": 35040, \"hours\": 8760, \"switch_log_rows\": 92, \"compressed_rows\": 43800}, \"first_failure\": null}\n",
+    "stderr": ""
+  },
+  {
+    "start": "2026-12-29T15:21:11.911933+08:00",
+    "elapsed_s": 7.669302500085905,
+    "cmd": "python -B -X utf8 charts.py --results results --out figures",
+    "exit": 0,
+    "stdout": "{\"case_id\": \"C2_AIR_2026_V1\", \"winter\": \"2026-01-18\", \"transition\": \"2026-05-06\", \"summer\": \"2026-07-20\", \"disagreement_s\": 21600, \"K_kW_K\": 75.0, \"a_per_K\": 1.5, \"fc_hourly\": {\"fixed\": {\"hours\": 4640, \"delta_K\": [6.058297907111999, 31.999296223209], \"COP\": [9.087446860667999, 47.9989443348135], \"ratio_of_sums\": 26.099246119929536}, \"capacity\": {\"hours\": 4678, \"delta_K\": [5.7541575111480014, 31.999296223209], \"COP\": [8.631236266722002, 47.9989443348135], \"ratio_of_sums\": 25.82605497384214}}, \"timezone\": \"+08:00\"}\n",
+    "stderr": ""
+  }
+]
