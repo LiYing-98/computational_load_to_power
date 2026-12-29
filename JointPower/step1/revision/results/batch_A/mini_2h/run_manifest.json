@@ -1,0 +1,100 @@
+{
+  "business": {
+    "schema_version": "JP-annual-1.0",
+    "scenario_id": "mini_2h",
+    "site_id": "Demo",
+    "timezone": "Asia/Shanghai",
+    "start": "2026-01-01T23:00:00+08:00",
+    "end": "2026-01-02T01:00:00+08:00",
+    "window_s": 900,
+    "layout_version": "demo-v1",
+    "policy_version": "JP-rho-1",
+    "source": "synthetic",
+    "resolution_note": "hourly_hold",
+    "facility_id": "DXdemo",
+    "business_version": "demo_schedule_1",
+    "mode": "planning"
+  },
+  "preflight": {
+    "scenario_id": "mini_2h",
+    "hosts": 6,
+    "groups": 2,
+    "rho_rows": 4,
+    "jobs": 1,
+    "windows": 8,
+    "scope": "structure_only"
+  },
+  "scope": "input_and_inference_only",
+  "catalog_commit": "9945bdfded764e3910944d83623a4272ef364c8f",
+  "model_paths": [
+    "frozen"
+  ],
+  "python": "3.12.14",
+  "source_sha256": {
+    "planning.py": "ad8c9aabc08e3ed9ced8178eafbf47c0d07ea8c7630e6cc7eafd66482e986c4a",
+    "jp_io.py": "3c22fed08fdde72fe838aa627d8e3abb6e9143247954e27f9df72dd369509977",
+    "jp_metrics.py": "ea94ef0ab938e1d86a7c9abcc2152fd220caa49cd40f5648b30239f7bed3ed4e",
+    "jp_rho.py": "9bfba6b9fc25dbd97de9d5e8e2844aa81ab1299f95ac99b84dd6a0984dd6397a",
+    "jp_site.py": "08db53dc075248b1fa4f9b50bad0aa9dbebd746ac08690d8c15e06352b80bda3",
+    "jp_train.py": "bd77c6295471312036b0aad9abf8da6b8061fdb74b7e29023b3da556eaea2a0f",
+    "check_business.py": "e0f0b410df323f3b9765a4d05e734d0417ccbff1d065e89599a540839999b83a"
+  },
+  "input_sha256": {
+    "business/card_states.csv": "27bb269c435be4586219682753aa4e7e99bd6ac9f431d2533a2c2e5604aec568",
+    "business/host_states.csv": "b023622634a3436c0a84f7377c47e37765fc9243ba70951be47365f9783a343e",
+    "business/hosts.csv": "b3c34df214d1324b40733af5bf0d1ece6c274676e236ed0e3be1c90eb1327f84",
+    "business/inference_groups.csv": "1bcb5ca95f0467bf7fd243e6c1a9250176deb619443cee0a794310e6fd6515dd",
+    "business/inference_load.csv": "314d507a62ef0f52d1321e23313fa983516401399dc15d3d684cf83c4631a546",
+    "business/inference_slots.csv": "5eea28dad4a38eb8b7ce0c4feedf5e717a9610276e518c87f5731f485de4dec4",
+    "business/manifest.json": "7a71efe7499b5e52dd3604f32e1f5cfe2c451e02690a04e14ed88f03a605c03e",
+    "business/training_jobs.csv": "1db74f4b6115ce9f338b8a2bc3ee1747dae59d468d88c54fae4f9b51e9dc4135",
+    "business/training_slots.csv": "63c515cd233019e4f79873f4fb307e589f01b4f9629fbf98903b916b6c16cf34",
+    "site/power_catalog.json": "0101f1757577f7a9daab03f988115debc3c18e20434e0d966678016559fe33bc",
+    "site/site.json": "dac7d506e909ef7e3a40db1b6c5d7e98d69010b061a525ed3538d904d898a631",
+    "site/weather.csv": "748cb197e4c56d59a8e0a9372aa4aef86a1ce553726b574654a1c8a108ab77c0"
+  },
+  "inference": {
+    "rule": "JP-rho-1",
+    "model_version": "60c6e2eb415e77dfa30369062eb649cb47e84c1e7ce7a299e856901112051948",
+    "dependencies": {
+      "scikit-learn": "1.7.2",
+      "joblib": "1.6.0",
+      "numpy": "2.3.4",
+      "scipy": "1.18.1",
+      "pandas": "3.0.1",
+      "pyarrow": "25.0.1"
+    },
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+    "interpreter": "<ROOT>\\step4\\.venv\\Scripts\\python.exe",
+    "cluster_live_sha256": "84255b82c1c24dc39a5fa0da0c3db687a9ee6b88a6a4086568e509528f757396",
+    "verified_session_sources": {
+      "Node/step6/src/anchor6.py": "d8f39b0e4fce589a7cb27bc3dd153a0ba56765f050d37715c9aa705cbc9f2169",
+      "Node/step6/src/artifact_pins.json": "8c4f222e904a4255ce7318081a1041a3904d391b352e21e3fc6725caa62e81cb",
+      "Node/step6/src/base6.py": "f13f2889a4f238ca3b6249b6917d1a6914c2d5ffd2030e9f27be9821a9e34a37",
+      "Node/step6/src/engine6.py": "ffedab14503aaddc9e3a5f54d59451486b23849414fa74801d4d7069f10391f8",
+      "step8/01_data/04_model_inputs/confirmatory/L1/X_L1.parquet": "2572de03e43434b459c2010efd836acf76dea67c7d29b250b2f4044ab79b99a1",
+      "step8/01_data/04_model_inputs/confirmatory/L1/data_manifest.json": "bc42d442f424dacf3591fa36c8cdd5d6362b7df4bae62f5142279e33e92395b1",
+      "step8/02_feature_engineering/feature_contract.json": "a8dfe71a3990ff07744f13a43042224ee13b20ff1525a60f34c9ffadc14f6624",
+      "step8/07_final_fit/all_final_fits_receipt.json": "5a70cfb5e5642fc308b664f87cc190c82149e4975a578b2ea5e434b3890a00e9",
+      "step8/07_final_fit/final_fit_registry.json": "08bef07832525fd28b072eaeeba16e547db1a757eed10659f428d7d47311c303",
+      "step8/07_final_fit/unique_fits/F_e3c4f0af9e06961f29af2899/completion_receipt.json": "839ed679edc4b6d8276013453d405d2bc3b9e86830c624177218f41c1772b865",
+      "step8/08_confirmatory/predictions/Candidate_L1.receipt.json": "1086ba4ab8471dfe44d75f74b13f4220dc82c6016c9048f4f3727606b3c30210",
+      "step8/08_confirmatory/predictions_frozen_receipt.json": "6781380125c8442b4ad77e9ab6230d6ea6ffbd8b99b919ea952c7adafe0c2c35",
+      "step8_exp_1_2/03_modeling/artifacts/full__B3_extra_trees.joblib": "fbfd35a01abad386b84e9adb02633919e898ce01a86b4bf3e60d2ae2d8352c75",
+      "step8_exp_1_2/03_modeling/candidate_lock.json": "3a26bf5730f7dd2f7899b94d38bbe919f4b7c0b94189ce01bb120aa4dc24b609",
+      "step8_exp_1_2/scripts/predict_power_ratio.py": "1729ebd80000a31eeedc3d3e4ec33e6ba6ed2a6243ca81df94dc1d2d5635b537",
+      "step8_exp_1_2/scripts/ratio_methods.py": "24163298ca8937e9e2afca18ba40f46c144423c30d8ec85300ecc34352ce7128",
+      "step8/08_confirmatory/predictions/Candidate_L1.parquet": "16db11642df0ec60b79ea1f997940c30e37a9ea47925f8e39a1af27088d025c8"
+    },
+    "predictor_sha256": "9bfba6b9fc25dbd97de9d5e8e2844aa81ab1299f95ac99b84dd6a0984dd6397a",
+    "native_requests": 20,
+    "requests": 4,
+    "missing": 0,
+    "hits": 0,
+    "startup_error": "",
+    "formal": false
+  },
+  "formal": false,
+  "registered_dependencies": "model_inventory.json",
+  "session_sources_scope": "loaded so far in this process"
+}

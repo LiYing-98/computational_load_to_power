@@ -1,0 +1,12 @@
+test,status,reason,idle_valid_s,idle_missing_s,idle_kWh,added_server_kWh,known_idle_kW_first,center_valid_s
+missing,pass,MISSING_INVENTORY_STATE,57600,28800,,,0.0,0
+restored,pass,,86400,0,0.0,0.0,0.0,86400
+idle,pass,,86400,0,2.4,2.39999999999975,0.3,86400
+no_source,pass,IDLE_POWER_OR_SOURCE_MISSING,57600,28800,,,0.0,0
+known_partial,pass,MISSING_INVENTORY_STATE,57600,28800,,,0.3,0
+infer_liquid,pass,site=planning_site case=E3 inference_group=H1 cooling='liquid_only'，与单区风冷冲突或没有兼容性依据,,,,,,
+train_liquid,pass,site=planning_site case=E3 training_host=T01 cooling='liquid_only'，与单区风冷冲突或没有兼容性依据,,,,,,
+invalid_method,pass,site=planning_site case=E3 training_host=T02 cooling='unknown_method'，与单区风冷冲突或没有兼容性依据,,,,,,
+other_site,pass,site=not_the_original_demo case=E3 inference_group=H1 cooling='unspecified'，与单区风冷冲突或没有兼容性依据,,,,,,
+explicit_air,pass,0 ASSUMED_AIR_DEMO_ONLY,,,,,,
+demo_assumption,pass,13 ASSUMED_AIR_DEMO_ONLY,,,,,,

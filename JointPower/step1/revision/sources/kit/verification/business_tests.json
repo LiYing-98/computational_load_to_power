@@ -1,0 +1,69 @@
+{
+  "accepted": [
+    {
+      "scenario_id": "mini_2h",
+      "hosts": 6,
+      "groups": 2,
+      "rho_rows": 4,
+      "jobs": 1,
+      "windows": 8,
+      "scope": "structure_only"
+    },
+    {
+      "scenario_id": "continuous_72h",
+      "hosts": 6,
+      "groups": 2,
+      "rho_rows": 144,
+      "jobs": 1,
+      "windows": 288,
+      "scope": "structure_only"
+    },
+    {
+      "scenario_id": "calendar_structural_no_jobs",
+      "hosts": 6,
+      "groups": 2,
+      "rho_rows": 17520,
+      "jobs": 0,
+      "windows": 35040,
+      "scope": "structure_only"
+    }
+  ],
+  "invalid": [
+    {
+      "rejected": "rho mismatch",
+      "reason": "rho"
+    },
+    {
+      "rejected": "over commitment",
+      "reason": "rho"
+    },
+    {
+      "rejected": "not a number",
+      "reason": "rho"
+    },
+    {
+      "rejected": "missing service window",
+      "reason": "incomplete"
+    },
+    {
+      "rejected": "unknown host state",
+      "reason": "incomplete"
+    },
+    {
+      "rejected": "duplicated inference slot",
+      "reason": "instance"
+    },
+    {
+      "rejected": "missing training slot",
+      "reason": "job"
+    },
+    {
+      "rejected": "training and inference collide",
+      "reason": "gap/overlap"
+    },
+    {
+      "rejected": "starts before submit",
+      "reason": "job"
+    }
+  ]
+}

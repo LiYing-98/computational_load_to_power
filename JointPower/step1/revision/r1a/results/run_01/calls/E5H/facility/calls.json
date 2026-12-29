@@ -1,0 +1,88 @@
+{
+  "root": "<ROOT>\\JointPower\\step1\\upstream",
+  "out": "<ROOT>\\JointPower\\step1\\revision\\r1a\\results\\run_01\\calls\\E5H\\facility",
+  "calls": [
+    {
+      "module": "IT",
+      "version": "1.0.1",
+      "method": "batch.run",
+      "status": {
+        "scenario": 96
+      },
+      "inputs": {
+        "request.json": "d5994d4117f98e8171bf8ff28c93348564da1d4329ceda47ab976267b6eb2a8b",
+        "server.csv": "077dbef33e9ae5d6485e13cce9998304d833493aba383d0ba434aeeac90888e8"
+      },
+      "outputs": {
+        "it.csv": "42be6d81d8ae129a547ac37163a43c24cff60e767f86aa6ef9db6b91255e4c25",
+        "it.summary.json": "50bd7fe313d32693a858a3839fa83947610bb0510110d8a2df7fd2006695ce56"
+      },
+      "returned": true
+    },
+    {
+      "module": "Cooling",
+      "version": "1.0.2",
+      "method": "cooling.align + simulate + windows + summarize",
+      "status": "ok",
+      "inputs": {
+        "thermal.json": "ebd7e41b2b28eaa1bcd24649767f88c1a30ad9cb2f3d4d6e5cc71dd20831a1f8",
+        "it.csv": "42be6d81d8ae129a547ac37163a43c24cff60e767f86aa6ef9db6b91255e4c25",
+        "weather.csv": "e05acb5a319b07fd3c124f3614e71cd5efa3b40948595aeadf75d41e0c8f5b84"
+      },
+      "outputs": {
+        "cooling.json": "ae9e514c6110c19b15605138b49ea78385a75207d1856f630e7e2f72462fcf16"
+      },
+      "returned": true
+    },
+    {
+      "module": "Auxiliary",
+      "version": "1.0.0",
+      "method": "auxiliary.series",
+      "status": "complete",
+      "inputs": {
+        "aux_input.json": "01b488be08d33671c4d9bdb5b59ebe62ad662d8acc96e8c40afc4539b0f38cff"
+      },
+      "outputs": {
+        "auxiliary.json": "223355df30c437d28079cf735efacccba7d53915b8e464bc374ae624206762f0"
+      },
+      "returned": true
+    },
+    {
+      "module": "PSD",
+      "version": "1.0.0",
+      "method": "psd.series",
+      "status": "complete",
+      "inputs": {
+        "psd_input.json": "7fe87134864d967216a41dcc4063326d83d19b92e402c81bb1ec61b7c76bd76a"
+      },
+      "outputs": {
+        "psd.json": "1e812b1f08c395e3fd78a4c4d35b73afcdc1b3f2240f2a913f350c52c153d051"
+      },
+      "returned": true
+    }
+  ],
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "sources": {
+    "External/IT/step1/batch.py": "e5350ff8521518a74c45b471d8b019957733990bb64b6022c442b40f18e2023c",
+    "External/IT/step1/external.py": "71c2db1fcbbebeb6b5fdfb9e416000f24a06e3ad81c7def008308c8c20e5a1dd",
+    "External/IT/step1/data/catalog.csv": "c668a5dd8d733ce033a344e02d3015319342c409bf69034f0f8f4366a2673db5",
+    "External/IT/step1/data/profile.json": "477cef97f0515c42d2e29eacb0b1e3a14cef6215e00f354eba1f75290d6411dc",
+    "External/Cooling/step1/revision/cooling/__init__.py": "9bf2b602d20a6772ca22a339646fd94e0f854c77b2883a34ab6a0540a1e443ce",
+    "External/Cooling/step1/revision/cooling/batch.py": "067f6e515182f5848624f5074f99f78b27a32f6ea23f082065af519cd89dfd36",
+    "External/Cooling/step1/revision/cooling/continuous.py": "5c4ddd82733964f1342a398932152c70889cd9654c75f4afeba7e1f6bb284f65",
+    "External/Cooling/step1/revision/cooling/engine.py": "de1b8e5fe70dd1cd0c7bd332563334f6cf245377c45bf5be9b98f9b291ed4277",
+    "External/Cooling/step1/revision/cooling/export.py": "3c76e1015443106dffb63b5841cdff7386a9998bc119a8f1c02095661f80ea43",
+    "External/Cooling/step1/revision/cooling/flex.py": "03a4f91054784e758cb5581b8491250246b27fa6f3075222086f49cd3bd94e08",
+    "External/Cooling/step1/revision/cooling/inputs.py": "5ee45a1d8786cf6da019f694372e4cee713519b4bd7fd3a5fcbfd30723c27917",
+    "External/Cooling/step1/revision/cooling/model.py": "e1636cadf386fc893d90d3a021c185b759b5a8338111bbfa85a499ff29a38c59",
+    "External/Cooling/step1/revision/cooling/physics.py": "f39354f70c29690250573863aed5574d8c88b43cdf74e0e9d31bc44b5198d6af",
+    "External/Cooling/step1/revision/configs/demo.json": "80a8eb304355f6c917564035ba6d4b225b14904fa67c2a45bad80bb344a2eb58",
+    "External/Cooling/step1/revision/examples/day.json": "9707fe9e02125dcdd4bfbdb0d1e5e44b1c10193d19b7f80446588226a2146ddb",
+    "External/Cooling/step1/revision/examples/modes.json": "c0561d28eeae89ee20ad6df8ea4379ea9a19d2403dd3a286fbd3cbc8f26c7fda",
+    "External/Cooling/step1/revision/data/it_day.csv": "44fe66434515901afb4091e6131a2050d5326fcd5a54da38eb9599f2c1b4ffa5",
+    "External/Cooling/step1/revision/data/weather.csv": "5d88ffa46a06c21ceca37653fdf97874dc4f15bbc8974d3660f981aeb2b5bc75",
+    "External/Auxiliary/step1/auxiliary.py": "f110bd931cd5d29bdfe1ecd48071c350a6addbbfa0e69cae41fee18abde466de",
+    "External/PSD/step1/psd.py": "bfe3e64e5833a9c90783874596d4767e73d826dbd16f98941f5d5bdf44a223d9"
+  },
+  "result_sha256": "545870497c1a6393ab79f01df50ffa66734933e83e00c9d0a790cc69e45c895a"
+}

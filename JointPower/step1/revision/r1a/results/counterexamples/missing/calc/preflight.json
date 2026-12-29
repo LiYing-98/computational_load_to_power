@@ -1,0 +1,208 @@
+{
+  "root": "<ROOT>\\JointPower\\step1\\upstream",
+  "inputs": "<ROOT>\\JointPower\\step1\\revision\\r1a\\results\\counterexamples\\missing\\input",
+  "out": "<ROOT>\\JointPower\\step1\\revision\\r1a\\results\\counterexamples\\missing\\calc",
+  "interpreter": "python",
+  "version": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "argv": [
+    "accept_extra.py",
+    "--out",
+    "<ROOT>\\JointPower\\step1\\revision\\r1a\\results",
+    "--root",
+    "<ROOT>\\JointPower\\step1\\upstream",
+    "--baseline",
+    "<ROOT>\\JointPower\\step1\\results"
+  ],
+  "started": "2026-12-29T05:01:26.564317+00:00",
+  "pid": 24684,
+  "cases": [
+    {
+      "case_id": "E3",
+      "infer_hosts": "100",
+      "train_hosts": "8",
+      "train_json": "train_base.json",
+      "state_schedule": "base",
+      "dT_C": "0",
+      "Rp_W": "0"
+    }
+  ],
+  "site": {
+    "site": "planning_site",
+    "source_series": "day",
+    "start": "2026-01-01T00:00:00+08:00",
+    "duration_s": 86400,
+    "window_s": 900,
+    "evidence": "synthetic_scenario",
+    "formal": false,
+    "external_profile": "demo32",
+    "thermal_template": "DX_DAY_V1",
+    "thermal_mode": "A",
+    "thermal_file": "External/Cooling/step1/revision/examples/day.json",
+    "it_heat_fraction": 1,
+    "conditioned_zones": 1,
+    "fixed_kW": 4.0,
+    "aux_breakdown_kW": {
+      "dedicated_lighting_200x15W": 3.0,
+      "dedicated_security_and_fire": 0.6,
+      "independent_room_monitoring": 0.4
+    },
+    "aux_note": "人为设定的专用交流末端，均在区内。照明与其余设备热量已由原制冷算例计入一次。排除 PoE、IT、制冷和供电设备自耗。",
+    "eta_IT": 0.95,
+    "eta_nonIT": 0.98,
+    "training_off_kW": 0.0,
+    "training_off_note": "只对另表明确的断电区间生效，不含启停过渡与待机。",
+    "e7_fixed_pue": 1.3,
+    "e7_reference": "E3"
+  },
+  "source": {
+    "compatibility.py": "6c3ced3561d3790abf6418ed8f9ad8a706e33fc132e9c27913d9e563afb7add1",
+    "facility.py": "da0752d9dc09972c4a1109252553bee6e01f0cbe6d009dd5d380cf536bd462c6",
+    "inference.py": "8353cc27094b36512333558fc4b0b6e3749d9810101e4b019be0c55175087fcc",
+    "metrics.py": "efa4f45c936b586fe74ee037e86bad7217baa159f1947b08e18cbbe5b6523668",
+    "study.py": "020ac3d5acac5cf240e0ada58ff75056d66ba9372da0a4f1f7ef4615a5184d83",
+    "training.py": "51049429224f7512707740fa21c1499a5b33b940e8621dc25a46edf8369d8b31"
+  },
+  "input_sha256": {
+    "cases.csv": "381b8827d4db8544ea367678e559a2c09a906679e4b14ecb4b5f0400d4a75455",
+    "demand.csv": "11a5f077ebf385a4576727855d0a158ef9573b3df50ed17765b8ff2c2034d4b2",
+    "layout.json": "ebb7f09ee5c9b89208b5bb4d1740f6db3b871d3597e9128b574178e1099fff82",
+    "profile_grid.csv": "f899194e748fc6689a017e73b3bdddcbfc59e3d8e7d4f488d66fcb4d27ee06e6",
+    "site.json": "4e66599fad623b6b14b86c0ce43c14e5fc58335b01a07207857b9c34aa4ef0e5",
+    "train_base.json": "3f1f65afee7bc557b287511c3eaa94d1dd91ae13e0ffabeffcb35c4dd9041de0",
+    "train_states.csv": "fdaf95fd627c2ea143307fab83ab31ca71257041e70b0da32c2c27aae765f3ce",
+    "weather.csv": "5d88ffa46a06c21ceca37653fdf97874dc4f15bbc8974d3660f981aeb2b5bc75"
+  },
+  "preflight": "ok",
+  "cooling_warnings": [
+    {
+      "case_id": "E3",
+      "site": "planning_site",
+      "resource": "inference_group",
+      "key": "H1",
+      "cooling": "unspecified",
+      "model": "DX_DAY_V1",
+      "warning": "ASSUMED_AIR_DEMO_ONLY",
+      "verified": false
+    },
+    {
+      "case_id": "E3",
+      "site": "planning_site",
+      "resource": "inference_group",
+      "key": "H2",
+      "cooling": "unspecified",
+      "model": "DX_DAY_V1",
+      "warning": "ASSUMED_AIR_DEMO_ONLY",
+      "verified": false
+    },
+    {
+      "case_id": "E3",
+      "site": "planning_site",
+      "resource": "inference_group",
+      "key": "H3",
+      "cooling": "unspecified",
+      "model": "DX_DAY_V1",
+      "warning": "ASSUMED_AIR_DEMO_ONLY",
+      "verified": false
+    },
+    {
+      "case_id": "E3",
+      "site": "planning_site",
+      "resource": "inference_group",
+      "key": "H4",
+      "cooling": "unspecified",
+      "model": "DX_DAY_V1",
+      "warning": "ASSUMED_AIR_DEMO_ONLY",
+      "verified": false
+    },
+    {
+      "case_id": "E3",
+      "site": "planning_site",
+      "resource": "inference_group",
+      "key": "H5",
+      "cooling": "unspecified",
+      "model": "DX_DAY_V1",
+      "warning": "ASSUMED_AIR_DEMO_ONLY",
+      "verified": false
+    },
+    {
+      "case_id": "E3",
+      "site": "planning_site",
+      "resource": "training_host",
+      "key": "T01",
+      "cooling": "unspecified",
+      "model": "DX_DAY_V1",
+      "warning": "ASSUMED_AIR_DEMO_ONLY",
+      "verified": false
+    },
+    {
+      "case_id": "E3",
+      "site": "planning_site",
+      "resource": "training_host",
+      "key": "T02",
+      "cooling": "unspecified",
+      "model": "DX_DAY_V1",
+      "warning": "ASSUMED_AIR_DEMO_ONLY",
+      "verified": false
+    },
+    {
+      "case_id": "E3",
+      "site": "planning_site",
+      "resource": "training_host",
+      "key": "T03",
+      "cooling": "unspecified",
+      "model": "DX_DAY_V1",
+      "warning": "ASSUMED_AIR_DEMO_ONLY",
+      "verified": false
+    },
+    {
+      "case_id": "E3",
+      "site": "planning_site",
+      "resource": "training_host",
+      "key": "T04",
+      "cooling": "unspecified",
+      "model": "DX_DAY_V1",
+      "warning": "ASSUMED_AIR_DEMO_ONLY",
+      "verified": false
+    },
+    {
+      "case_id": "E3",
+      "site": "planning_site",
+      "resource": "training_host",
+      "key": "T05",
+      "cooling": "unspecified",
+      "model": "DX_DAY_V1",
+      "warning": "ASSUMED_AIR_DEMO_ONLY",
+      "verified": false
+    },
+    {
+      "case_id": "E3",
+      "site": "planning_site",
+      "resource": "training_host",
+      "key": "T06",
+      "cooling": "unspecified",
+      "model": "DX_DAY_V1",
+      "warning": "ASSUMED_AIR_DEMO_ONLY",
+      "verified": false
+    },
+    {
+      "case_id": "E3",
+      "site": "planning_site",
+      "resource": "training_host",
+      "key": "T07",
+      "cooling": "unspecified",
+      "model": "DX_DAY_V1",
+      "warning": "ASSUMED_AIR_DEMO_ONLY",
+      "verified": false
+    },
+    {
+      "case_id": "E3",
+      "site": "planning_site",
+      "resource": "training_host",
+      "key": "T08",
+      "cooling": "unspecified",
+      "model": "DX_DAY_V1",
+      "warning": "ASSUMED_AIR_DEMO_ONLY",
+      "verified": false
+    }
+  ]
+}
