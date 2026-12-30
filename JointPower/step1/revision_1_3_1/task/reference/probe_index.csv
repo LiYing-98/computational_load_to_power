@@ -1,0 +1,63 @@
+﻿编号,验收项,输入及操作,1.3.1应有行为,1.3对新要求的预检,1.3返回状态
+B01,S02,C04 原样，B=350，Cp=200，Rp=150,完整，入口 1.383599283 kWh，只计 B,保持,returned
+B02,S02,C04 补丁，B=100，Cp=200，Rp 缺，调用 validate_config,拒绝同口径合计小于分项,待修,returned
+B03,S02,同 B02，调用 simulate_period,拒绝，不得给完整电量,待修,returned
+B04,S02,同 B03，去掉主机 Cp，作业仍明确 direct 200,拒绝，同一主机唯一明确作业候选不能忽略,待修,returned
+B05,S02,B03 改为 B=200,接受，入口 1.336878382 kWh，不反填 Rp,保持,returned
+B06,S02,B03 改为 B=350,接受，入口与 B01 相同,保持,returned
+B07,S02,B06 改 split,保留已知 200 W，差额、主机与入口仍未知,保持,returned
+B08,S02,B07 改 B=100,即使采用 split 也拒绝明示矛盾,待修,returned
+B09,S02,shared 推理，direct，B=100，仅 C=200 已知,validate_config 拒绝,待修,returned
+B10,S02,shared 推理，direct，B=100，仅 R=150 已知,validate_config 拒绝,待修,returned
+B11,S02,C01 作业 500 与主机 200 未授权,拒绝,保持,rejected
+B12,S02,C05 同机两任务,主机计一次 240+150 W,保持,returned
+B13,S02,C06 同机两任务缺合并依据,已知 GPU 保留，整机和入口不完整,保持,returned
+M01,S05,base_L4 选择 L0+B1,36 对可选，所选无待补,保持,returned
+M02,S05,M01 只去掉 context.model_type,30 对，L0+B1 可选，所选无待补,待修,rejected
+M03,S05,同 M02 选择 L4+B5,30 对，所选不可用，只提示 context.model_type,待修,rejected
+M04,S05,同 M02 明确给 gemma3_text,与现有 Qwen3 证明矛盾，拒绝,保持,rejected
+M05,S05,base_L0 设 fp32、32 位、125B，L0+B1,0 对，唯一补项为 F14,待修,returned
+M06,S05,同 M05 显式声明 F14=null,仅 L0+B0、L0+B1 可选,保持,returned
+M07,S05,missing_p90,20 对,保持,returned
+M08,S05,explicit_null_p90,24 对,保持,returned
+M09,S05,no_KV,30 对,保持,returned
+M10,S05,no_expert_basis,30 对,保持,returned
+T01,S06,F47～53 依次为 256、128、350、370、50、384、100,拒绝，均值偏高,待修,returned
+T02,S06,T01 的标准差改为 10,拒绝，原弱条件也能检出,保持,rejected
+T03,S06,F47～53 依次为 178、306、350、370、50、384、100,拒绝，均值偏低,待修,returned
+T04,S06,F47～53 依次为 256、128、128、128、50、384、10,拒绝，保留旧反例,保持,rejected
+T05,S06,constant_lengths,合法，30 对,保持,returned
+T06,S06,single_length,合法，30 对,保持,returned
+T07,S06,two_lengths,合法，30 对,保持,returned
+E01,S06,legacy_ready 及有效 Qwen3 无共享证明，只给激活专家数 7,拒绝，不存在兼容正整数宽度,待修,returned
+E02,S06,同 E01，激活数 8,接受，36 对，不补宽度,保持,returned
+E03,S06,同 E01，改为只给宽度 1535,拒绝，不存在兼容正整数激活数,待修,returned
+E04,S06,同 E03，宽度 1536,接受，36 对，不补激活数,保持,returned
+E05,S06,两项均给，1536 与 7,拒绝，与 F59 冲突,保持,rejected
+E06,S06,两项均给，1536 与 8,接受，36 对,保持,returned
+E07,S06,原始合格外部专业向量,接受，36 对,保持,returned
+H01,S03,原 D02，317 秒换卡，同切点整算,1.396544680 kWh,保持,returned
+H02,S03,原 D02，落盘恢复,与 H01 一致,保持,returned
+H03,S03,D02_head 原样，D02_tail 只改前 317 秒 CPU,拒绝复用旧断点，指出首个历史冲突,待修,returned
+H04,S03,D02_full 使用相同修改，整算,1.424897303 kWh,保持,returned
+H05,S03,D02_tail 只改第二行已约定换卡作业策略,拒绝，保持切点作业身份,保持,rejected
+H06,S03,D02 以两行 27℃ 出断点，恢复时仅前段改 32℃,拒绝，已算气象改变,待修,returned
+H07,S03,同 H06 改后的资料整算,1.413454349 kWh,保持,returned
+H08,S03,两行 27℃ 出断点，恢复时仅后段改 32℃,允许，与 H09 相同,保持,returned
+H09,S03,同 H08 改后的资料整算,1.427643535 kWh,保持,returned
+H10,S04,D02 三份输入都加空置且未选层的 cross.G，恢复,允许，与 H11 相同,待修,rejected
+H11,S04,同 H10 整算,与 H01 入口电量相同,保持,returned
+H12,S03,原 D02 的历史气象第 150 至 151 秒改 32℃,拒绝复用，定位插入的 1 秒,待修,returned
+I01,S07,修改 Python 对外返回的 L0 身份 fit_id,只读或深拷贝，后续解析与全局标识不变,待修,returned
+X01v,S04,H2 限值 900 W，未给分摊权重，validate_config,定位 i2 并拒绝或显式标注分摊无效,待修,returned
+X01r,S04,H2 限值 900 W，未给分摊权重，resolve_models,定位 i2，分摊无效，计量未就绪,待修,returned
+X02v,S04,i2 权重均 0.5，总和 2，validate_config,定位 i2 并拒绝或显式标注分摊无效,待修,returned
+X02r,S04,i2 权重均 0.5，总和 2，resolve_models,定位 i2，分摊无效，计量未就绪,待修,returned
+X03v,S04,i2 权重均 0.25，来源全空格，validate_config,定位 i2 并拒绝或显式标注分摊无效,待修,returned
+X03r,S04,i2 权重均 0.25，来源全空格，resolve_models,定位 i2，分摊无效，计量未就绪,待修,returned
+X04v,S04,"i2 权重 [true,0,0,0]，validate_config",定位 i2 并拒绝或显式标注分摊无效,待修,returned
+X04r,S04,"i2 权重 [true,0,0,0]，resolve_models",定位 i2，分摊无效，计量未就绪,待修,returned
+X05v,S04,原 cross，同型同限值默认均分，validate_config,预检通过，权重齐备时实例可计量,保持,returned
+X05r,S04,原 cross，同型同限值默认均分，resolve_models,预检通过，权重齐备时实例可计量,保持,returned
+X06v,S04,H2 限值 900 W，i2、i3 均给合法权重和来源，validate_config,预检通过，权重齐备时实例可计量,保持,returned
+X06r,S04,H2 限值 900 W，i2、i3 均给合法权重和来源，resolve_models,预检通过，权重齐备时实例可计量,保持,returned

@@ -1,0 +1,46 @@
+{
+ "meta": {
+  "schema_version": "JP-annual-1.0",
+  "mode": "planning",
+  "policy_version": "JP-rho-1",
+  "business_version": "JP12-manual-v1",
+  "timezone": "Asia/Shanghai",
+  "source": "synthetic",
+  "site_id": "JP12",
+  "facility_id": "JP12-air",
+  "layout_version": "JP12-v1"
+ },
+ "rules": {
+  "joint": "JP-1.3.1",
+  "assignment": "bidirectional-2",
+  "non_gpu": "host-AC-2",
+  "checkpoint": "JP131-state-1",
+  "reference": "S8R2.1",
+  "ratio": "raw_ratio_v2",
+  "cooling": "cooling21/2.1.2",
+  "training": "Step7 revision + S01 F",
+  "formal": false
+ },
+ "validation": {
+  "physical_layout_valid": true,
+  "allocation_valid": true,
+  "allocation_issues": [],
+  "start": "2026-02-01T10:00:00+08:00",
+  "end": "2026-02-01T10:15:00+08:00",
+  "business_segments": 1,
+  "bidirectional_segments": 1,
+  "binding_conflicts": 0,
+  "unresolved_hosts": [],
+  "scope": "structural + static predictions; site totals require real run",
+  "models": {
+   "G": {
+    "available": true,
+    "L": "L3",
+    "B": "B5",
+    "missing": [],
+    "weights_ready": true,
+    "weight_issues": {}
+   }
+  }
+ }
+}

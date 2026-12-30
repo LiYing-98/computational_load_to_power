@@ -1,0 +1,165 @@
+{
+ "version": "JP-1.3.1",
+ "time": "Asia/Shanghai, integer seconds, left closed right open",
+ "units": {
+  "instance": "W",
+  "host": "W",
+  "site": "kW",
+  "energy": "kWh",
+  "temperature": "degC",
+  "time": "s"
+ },
+ "schedule": [
+  "meta",
+  "start",
+  "end",
+  "states",
+  "jobs",
+  "loads",
+  "bare"
+ ],
+ "config": [
+  "site",
+  "hosts",
+  "deployments",
+  "bindings",
+  "catalog",
+  "donors"
+ ],
+ "deployment": [
+  "deployment_id",
+  "service_id",
+  "instances",
+  "cards",
+  "L",
+  "B",
+  "features",
+  "gpu_profile_id",
+  "context",
+  "weight_source",
+  "slot_weights"
+ ],
+ "report": [
+  "segments",
+  "summary",
+  "quarter",
+  "hour",
+  "checkpoint",
+  "training_stats",
+  "meta",
+  "validation",
+  "rules",
+  "previous_segments"
+ ],
+ "availability": [
+  "static_available",
+  "weights_ready",
+  "execution_ratio_valid",
+  "physical_limits_known",
+  "instance_metering_ready",
+  "site_inputs_complete",
+  "allocation_valid",
+  "allocation_issues",
+  "allocation_omitted_from_static_query"
+ ],
+ "dictionary": [
+  "fields64.csv",
+  "rules.csv",
+  "auxiliary.csv",
+  "pairs36.csv",
+  "matrices.json",
+  "boundary.json"
+ ],
+ "diagnostics": [
+  {
+   "id": "PHY",
+   "fragments": [
+    "layout binding",
+    "host/slot",
+    "slot collision",
+    "state collision"
+   ],
+   "response": "恢复报告窗内双向身份、主机和槽号一致性"
+  },
+  {
+   "id": "CPU",
+   "fragments": [
+    "job direct Cp_W conflict",
+    "override_job_cpu",
+    "B conflicts with split"
+   ],
+   "response": "核实主机和作业范围、授权及依据"
+  },
+  {
+   "id": "STAT",
+   "fragments": [
+    "input-token",
+    "std^2",
+    "variance",
+    "std_ddof"
+   ],
+   "response": "核实事前长度、均值、中位数和总体方差"
+  },
+  {
+   "id": "SOURCE",
+   "fragments": [
+    "conflict",
+    "invalid unit",
+    "gpu_profile_id",
+    "not a standard predictor"
+   ],
+   "response": "核对同义来源、版本、单位与正式列"
+  },
+  {
+   "id": "RHO",
+   "fragments": [
+    "rho range",
+    "rho unit",
+    "rho endpoint",
+    "online + batch"
+   ],
+   "response": "恢复执行比例和原精度，禁止端点取整"
+  },
+  {
+   "id": "MODEL",
+   "fragments": [
+    "missing features",
+    "artifact",
+    "unavailable selected"
+   ],
+   "response": "核查所选层根项、适用性及专业权重"
+  },
+  {
+   "id": "RESUME",
+   "fragments": [
+    "checkpoint",
+    "no valid checkpoint"
+   ],
+   "response": "保留原业务区间，核实规则、热状态与时钟"
+  },
+  {
+   "id": "THERMAL",
+   "fragments": [
+    "missing_input",
+    "no_restart_state"
+   ],
+   "response": "保留有效前缀，补齐驱动后重放"
+  },
+  {
+   "id": "HISTORY",
+   "fragments": [
+    "checkpoint history"
+   ],
+   "response": "比对起点至断点的全部输入，回到首个冲突之前重放"
+  },
+  {
+   "id": "SHARE",
+   "fragments": [
+    "invalid allocation"
+   ],
+   "response": "按登记槽位核对权重和来源"
+  }
+ ],
+ "state_version": "JP131-state-1",
+ "rule_version": "JP1.3.1/static.2"
+}

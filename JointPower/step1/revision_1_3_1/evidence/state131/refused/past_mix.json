@@ -1,0 +1,393 @@
+{
+ "config": {
+  "hosts": {
+   "H1": {
+    "hardware_id": "T8",
+    "cards": 4,
+    "gpu_model": "B200",
+    "gpu_tdp_W": 1000,
+    "cpu_model": "unspecified",
+    "cpu_tdps_W": [
+     null,
+     null
+    ],
+    "states_W": {
+     "off": 0,
+     "standby": 170,
+     "idle": 300,
+     "bare": 60
+    },
+    "states_source": "JP12 explicit synthetic AC states, bare per GPU",
+    "platform": "scenario",
+    "power": {
+     "path": "split",
+     "boundary": "host_AC",
+     "source": "JP12 synthetic controlled example",
+     "C_W": 200,
+     "R_W": 150
+    }
+   }
+  },
+  "bindings": {
+   "instance/i1": [
+    {
+     "start": "2026-02-01T10:00:00+08:00",
+     "end": "2026-02-01T10:15:00+08:00",
+     "slots": [
+      [
+       "H1",
+       0
+      ],
+      [
+       "H1",
+       1
+      ],
+      [
+       "H1",
+       2
+      ],
+      [
+       "H1",
+       3
+      ]
+     ]
+    }
+   ]
+  },
+  "deployments": {
+   "G": {
+    "deployment_id": "dep_G",
+    "service_id": "svc_G",
+    "L": "L3",
+    "B": "B3",
+    "features": {
+     "x_hardware_gpu_model": "B200",
+     "diag_architecture_class": "MoE",
+     "x_model_benchmark_weight_precision": "bfloat16",
+     "x_hardware_num_gpus": 4.0,
+     "x_model_benchmark_total_params_billions": 235.0,
+     "x_p5_precision_bits": 16.0,
+     "x_p5_weight_bytes_total": 470000000000.0,
+     "x_hardware_rated_power_w": 1000.0,
+     "x_hardware_aggregate_rated_power_w": 4000.0,
+     "x_hardware_hbm_capacity_gb": 180.0,
+     "x_hardware_hbm_bandwidth_gbps": 8000.0,
+     "x_hardware_precision_matched_peak_compute_tflops": 2250.0,
+     "x_hardware_interconnect_bandwidth_gbps": 1800.0,
+     "x_model_benchmark_activated_params_billions": 22.0,
+     "x_p5_active_param_ratio": 0.09361702127659574,
+     "x_p5_active_weight_bytes_total": 44000000000.0,
+     "x_deployment_max_num_seqs": 128.0,
+     "x_deployment_tensor_parallel": 1.0,
+     "x_deployment_data_parallel": 1.0,
+     "x_deployment_expert_parallel": 4.0,
+     "x_p5_model_parallel_gpus_per_replica": 4.0,
+     "x_p5_max_num_seqs_per_gpu": 32.0,
+     "x_p5_weight_bytes_per_model_parallel_gpu": 117500000000.0,
+     "x_p5_active_weight_bytes_per_model_parallel_gpu": 11000000000.0,
+     "x_p5_weight_hbm_ratio": 0.6527777777777778,
+     "x_p5_active_weight_hbm_ratio": 0.06111111111111111,
+     "x_model_attention_variant": "gqa",
+     "x_model_mlp_structure": "gated",
+     "x_model_num_layers": 94.0,
+     "x_model_hidden_size": 4096.0,
+     "x_model_intermediate_size": 12288.0,
+     "x_model_head_dim": 128.0,
+     "x_model_context_length": 262144.0,
+     "x_model_num_attention_heads": 64.0,
+     "x_model_num_key_value_heads": 4.0,
+     "x_model_dense_layer_count": 0.0,
+     "x_model_moe_layer_count": 94.0,
+     "x_p5_ffn_expansion_ratio": 3.0,
+     "x_p5_gqa_ratio": 16.0,
+     "x_p5_gqa_ratio_applicable": 1.0,
+     "x_p5_transformer_composition_applicable": 1.0,
+     "x_p5_moe_layer_fraction": 1.0,
+     "x_p5_dense_layer_fraction": 0.0,
+     "x_p5_params_per_layer": 2.5,
+     "x_p5_active_params_per_layer": 0.23404255319148937,
+     "x_workload_max_output_tokens": 32768.0,
+     "x_workload_benchmark_input_tokens_mean": 224.61111111111111,
+     "x_workload_benchmark_input_tokens_p50": 189.0,
+     "x_workload_benchmark_input_tokens_p90": 347.20000000000005,
+     "x_workload_benchmark_input_tokens_p95": 434.15,
+     "x_workload_benchmark_input_tokens_min": 50.0,
+     "x_workload_benchmark_input_tokens_max": 2777.0,
+     "x_workload_benchmark_input_tokens_std": 214.37768822775504,
+     "x_workload_benchmark_input_tokens_second_moment": 96407.94444444444,
+     "x_workload_benchmark_input_tokens_rms": 310.4962873279557,
+     "x_workload_benchmark_input_tokens_cv": 0.9544393737570098,
+     "x_p5_prefill_projection_flop_per_request": 3010910952561.778,
+     "x_p5_prefill_attention_flop_per_request": 296954979214.2222,
+     "x_p5_prefill_mlp_flop_per_request": 6376046723072.0,
+     "x_p5_kv_mean_request_bytes": 43240334.222222224,
+     "x_p5_kv_p95_request_bytes": 83579084.8,
+     "x_p5_kv_max_request_bytes": 534605824.0,
+     "x_p5_decode_one_token_flop_mean_context": 42486970595.55556
+    },
+    "cards": 4,
+    "instances": [
+     "i1"
+    ]
+   }
+  },
+  "catalog": [],
+  "donors": {},
+  "site": {
+   "site_id": "JP12",
+   "facility_id": "JP12-air",
+   "layout_version": "JP12-v1",
+   "n_hosts": 1,
+   "n_cards": 4,
+   "thermal_id": "JP12_small_air",
+   "legacy": false,
+   "spec": {
+    "case_id": "JP12_small_air",
+    "site_id": "JP12",
+    "evidence": "synthetic_scenario",
+    "formal": false,
+    "template_note": "Synthetic site for short runs. See contracts/facility.md",
+    "room": {
+     "length_m": 6.0,
+     "width_m": 4,
+     "height_m": 3,
+     "wall_exposed_m2": 18.0,
+     "roof_exposed_m2": 0,
+     "wall_U_W_m2K": 0.5,
+     "roof_U_W_m2K": 0.5,
+     "solar_area_m2": 18.0,
+     "solar_effective_fraction": 0.02,
+     "ach_per_h": 0.2,
+     "light_W_m2": 3,
+     "other_sensible_kW": 0.1,
+     "it_heat_fraction": 1,
+     "air_volume_m3": 72.0,
+     "rho_kg_m3": 1.2,
+     "cp_kJ_kgK": 1.005
+    },
+    "mass": {
+     "mode": "C1",
+     "k_C": 5,
+     "components": null
+    },
+    "dx": {
+     "kind": "equivalent_air_cooled_DX_net_sensible_inclusive",
+     "n_enabled": 1,
+     "q_rated_per_unit_kW": 10,
+     "p_rated_per_unit_kW": 2.5,
+     "t_in_rated_C": 24,
+     "t_out_rated_C": 35,
+     "evap_gap_K": 12,
+     "cond_gap_K": 10,
+     "room_domain_C": [
+      20,
+      30
+     ],
+     "outside_domain_C": [
+      -10,
+      45
+     ],
+     "available_cooling_kW": 10,
+     "auxiliary_included": true,
+     "part_load_factor": 1,
+     "cop_min_outdoor_C": 10
+    },
+    "fc": {
+     "kind": "equivalent_dry_indirect_air_net_sensible",
+     "enabled": true,
+     "room_domain_C": [
+      20,
+      30
+     ],
+     "outside_domain_C": [
+      -10,
+      25
+     ],
+     "Q_limit_kWth": 10,
+     "parameter_source": "physical",
+     "unit_m3_s": 1.25,
+     "n_enabled": 1,
+     "epsilon_net": 0.55,
+     "rho_kg_m3": 1.2,
+     "cp_J_kgK": 1005,
+     "dp_eq_Pa": 700,
+     "eta_eq": 0.65,
+     "Vmax_m3_s": 1.25
+    },
+    "shared_capacity_kWth": 10,
+    "control": {
+     "initial_C": 24,
+     "normal_target_C": 24,
+     "scenario_band_C": [
+      22,
+      26
+     ],
+     "restore_tau_s": 180,
+     "ramp_kWth_s": 2.0,
+     "q_initial": 0.0,
+     "dt_s": 5,
+     "refine_dt_s": 2.5,
+     "recovery_tol_K": 0.1,
+     "recovery_tol_kWe": 1,
+     "hold_s": 300
+    },
+    "control_mode": "A",
+    "initial_preference": "DX",
+    "strategies": {
+     "fixed": {
+      "center_C": 13,
+      "half_band_K": 1,
+      "entry_margin_K": 2,
+      "cap_reentry_fraction": 0.005
+     },
+     "capacity": {
+      "entry_margin_K": 2,
+      "cap_reentry_fraction": 0.005
+     }
+    },
+    "weather_source": "synthetic_hourly_hold",
+    "timezone": "+08:00",
+    "start": "2026-01-01T00:00:00+08:00",
+    "it_boundary": "site_IT_AC_input",
+    "parameter_role": "engineering_estimate"
+   },
+   "strategy": "fixed",
+   "initial": {
+    "T_C": 24.0,
+    "Q_prev_kW": 0.0,
+    "mode": "DX",
+    "started": false
+   },
+   "plan": {
+    "groups": {
+     "network": [
+      {
+       "id": "JP12-network",
+       "count": 1,
+       "device": "dell_z9864f_atis"
+      }
+     ],
+     "storage": [
+      {
+       "id": "JP12-storage",
+       "count": 1,
+       "device": "ibm_fs5300_12"
+      }
+     ],
+     "rack_it": [
+      {
+       "id": "JP12-rack_it",
+       "count": 1,
+       "device": "aten_kg0016_220"
+      }
+     ]
+    }
+   },
+   "eta_IT": 0.95,
+   "eta_nonIT": 0.98,
+   "aux_kW": 0.172,
+   "evidence": "JP12_small_air synthetic case, equipment N1 S1 R1, see contracts/facility.md",
+   "conditioned_zones": 1,
+   "formal": false,
+   "timezone": "+08:00"
+  }
+ },
+ "schedule": {
+  "meta": {
+   "schema_version": "JP-annual-1.0",
+   "mode": "planning",
+   "policy_version": "JP-rho-1",
+   "business_version": "JP12-manual-v1",
+   "timezone": "Asia/Shanghai",
+   "source": "synthetic",
+   "site_id": "JP12",
+   "facility_id": "JP12-air",
+   "layout_version": "JP12-v1"
+  },
+  "start": "2026-02-01T10:07:30+08:00",
+  "end": "2026-02-01T10:15:00+08:00",
+  "states": [
+   {
+    "host_id": "H1",
+    "state": "inference",
+    "start": "2026-02-01T10:00:00+08:00",
+    "end": "2026-02-01T10:15:00+08:00"
+   }
+  ],
+  "jobs": [],
+  "loads": [
+   {
+    "group": "G",
+    "instances": {
+     "i1": [
+      [
+       "H1",
+       0
+      ],
+      [
+       "H1",
+       1
+      ],
+      [
+       "H1",
+       2
+      ],
+      [
+       "H1",
+       3
+      ]
+     ]
+    },
+    "start": "2026-02-01T10:00:00+08:00",
+    "end": "2026-02-01T10:07:30+08:00",
+    "unit": "fraction",
+    "rho_exec": "0.23",
+    "rho_online_exec": "0.13",
+    "rho_batch_exec": "0.10"
+   },
+   {
+    "group": "G",
+    "instances": {
+     "i1": [
+      [
+       "H1",
+       0
+      ],
+      [
+       "H1",
+       1
+      ],
+      [
+       "H1",
+       2
+      ],
+      [
+       "H1",
+       3
+      ]
+     ]
+    },
+    "start": "2026-02-01T10:07:30+08:00",
+    "end": "2026-02-01T10:15:00+08:00",
+    "unit": "fraction",
+    "rho_exec": "0.71",
+    "rho_online_exec": "0.51",
+    "rho_batch_exec": "0.20"
+   }
+  ],
+  "bare": [],
+  "cuts": [
+   "2026-02-01T10:07:30+08:00"
+  ]
+ },
+ "weather": [
+  {
+   "start": "2026-02-01T10:00:00+08:00",
+   "end": "2026-02-01T10:15:00+08:00",
+   "T_out_C": 27,
+   "solar_W_m2": 100,
+   "source": "synthetic"
+  }
+ ],
+ "actions": []
+}

@@ -1,0 +1,1356 @@
+{
+ "legacy": {
+  "train24x8": {
+   "center_kWh": 5.0422988986516835,
+   "coverage": 1.0,
+   "layout": true
+  },
+  "J01": {
+   "center_kWh": 0.6106226937066693,
+   "coverage": 1.0,
+   "layout": true
+  },
+  "shared": {
+   "center_kWh": 1.5988905831605074,
+   "coverage": 1.0,
+   "layout": true
+  },
+  "J03": {
+   "center_kWh": 0.7879943086205774,
+   "coverage": 1.0,
+   "layout": true
+  },
+  "C01_adopted_Cp_W": 200
+ },
+ "tests": [
+  {
+   "test": "C01",
+   "scope": "R10",
+   "expected": "reject_cp",
+   "actual": "rejected",
+   "max_abs_diff": 0.0,
+   "status": "PASS",
+   "diagnostic": "[2026-02-01T10:00:00+08:00,2026-02-01T10:15:00+08:00) job direct Cp_W conflict task host 0 split: 500 W (JP13 synthetic explicit job target, 500 W per running host) vs 200 W (JP12 synthetic controlled example), require override_job_cpu and override_job_cpu_basis"
+  },
+  {
+   "test": "C02",
+   "scope": "R10",
+   "expected": "complete",
+   "actual": "accepted",
+   "max_abs_diff": 0.0,
+   "status": "PASS"
+  },
+  {
+   "test": "C03",
+   "scope": "R10",
+   "expected": "reject_cp",
+   "actual": "rejected",
+   "max_abs_diff": 0.0,
+   "status": "PASS",
+   "diagnostic": "[2026-02-01T10:00:00+08:00,2026-02-01T10:15:00+08:00) B conflicts with split host 0 training split host_AC B_W=351 W (manual JP12 synthetic controlled example), Cp_W=200 W (manual JP12 synthetic controlled example), Rp_W=150 W (manual JP12 synthetic controlled example), require B_W = Cp_W + Rp_W, difference=1 W"
+  },
+  {
+   "test": "C04",
+   "scope": "R10",
+   "expected": "complete",
+   "actual": "accepted",
+   "max_abs_diff": 0.0,
+   "status": "PASS"
+  },
+  {
+   "test": "C05",
+   "scope": "R10",
+   "expected": "complete",
+   "actual": "accepted",
+   "max_abs_diff": 0.0,
+   "status": "PASS"
+  },
+  {
+   "test": "C06",
+   "scope": "R10",
+   "expected": "partial",
+   "actual": "accepted",
+   "max_abs_diff": 0.0,
+   "status": "PASS"
+  },
+  {
+   "test": "C07",
+   "scope": "R10",
+   "expected": "complete",
+   "actual": "accepted",
+   "max_abs_diff": 0.0,
+   "status": "PASS"
+  },
+  {
+   "test": "C08",
+   "scope": "R10",
+   "expected": "complete",
+   "actual": "accepted",
+   "max_abs_diff": 0.0,
+   "status": "PASS"
+  },
+  {
+   "test": "C09",
+   "scope": "R10",
+   "expected": "reject_cp",
+   "actual": "rejected",
+   "max_abs_diff": 0.0,
+   "status": "PASS",
+   "diagnostic": "[2026-02-01T10:00:00+08:00,2026-02-01T10:15:00+08:00) override_job_cpu requires explicit host Cp_W and nonempty override_job_cpu_basis 0"
+  },
+  {
+   "test": "C10",
+   "scope": "R10",
+   "expected": "reject_cp",
+   "actual": "rejected",
+   "max_abs_diff": 0.0,
+   "status": "PASS",
+   "diagnostic": "[2026-02-01T10:00:00+08:00,2026-02-01T10:15:00+08:00) job direct Cp_W conflict task host 0 split: 500 W (JP13 synthetic explicit job target, 500 W per running host) vs 200 W (JP12 synthetic controlled example), require override_job_cpu and override_job_cpu_basis"
+  },
+  {
+   "test": "C11",
+   "scope": "R10",
+   "expected": "reject_cp",
+   "actual": "rejected",
+   "max_abs_diff": 0.0,
+   "status": "PASS",
+   "diagnostic": "[2026-02-01T10:00:00+08:00,2026-02-01T10:15:00+08:00) override_job_cpu requires explicit host Cp_W and nonempty override_job_cpu_basis 0"
+  },
+  {
+   "test": "C12",
+   "scope": "R10",
+   "expected": "reject_cp",
+   "actual": "rejected",
+   "max_abs_diff": 0.0,
+   "status": "PASS",
+   "diagnostic": "[2026-02-01T10:00:00+08:00,2026-02-01T10:15:00+08:00) override_job_cpu requires explicit host Cp_W and nonempty override_job_cpu_basis 0"
+  },
+  {
+   "test": "C13",
+   "scope": "R10",
+   "expected": "reject_cp",
+   "actual": "rejected",
+   "max_abs_diff": 0.0,
+   "status": "PASS",
+   "diagnostic": "[2026-02-01T10:00:00+08:00,2026-02-01T10:15:00+08:00) invalid override_job_cpu 0"
+  },
+  {
+   "test": "C14",
+   "scope": "R10",
+   "expected": "reject_cp",
+   "actual": "rejected",
+   "max_abs_diff": 0.0,
+   "status": "PASS",
+   "diagnostic": "[2026-02-01T10:00:00+08:00,2026-02-01T10:15:00+08:00) Rp and borrow exclusive"
+  },
+  {
+   "test": "C15",
+   "scope": "R10",
+   "expected": "partial",
+   "actual": "accepted",
+   "max_abs_diff": 0.0,
+   "status": "PASS"
+  },
+  {
+   "test": "C16",
+   "scope": "R10",
+   "expected": "complete",
+   "actual": "accepted",
+   "max_abs_diff": 0.0,
+   "status": "PASS"
+  },
+  {
+   "test": "C17",
+   "scope": "R10",
+   "expected": "reject_cp",
+   "actual": "rejected",
+   "max_abs_diff": 0.0,
+   "status": "PASS",
+   "diagnostic": "[2026-02-01T10:00:00+08:00,2026-02-01T10:15:00+08:00) B conflicts with split host 0 training direct host_AC B_W=350.2 W (manual JP12 synthetic controlled example), Cp_W=200 W (manual JP12 synthetic controlled example), Rp_W=150 W (manual JP12 synthetic controlled example), require B_W = Cp_W + Rp_W, difference=0.19999999999998863 W"
+  },
+  {
+   "test": "D01_full",
+   "scope": "R11",
+   "expected": "complete",
+   "actual": "accepted",
+   "max_abs_diff": 0.0,
+   "status": "PASS"
+  },
+  {
+   "test": "D01_head",
+   "scope": "R11",
+   "expected": "complete",
+   "actual": "accepted",
+   "max_abs_diff": 0.0,
+   "status": "PASS"
+  },
+  {
+   "test": "D01_tail",
+   "scope": "R11",
+   "expected": "resume",
+   "actual": "accepted",
+   "max_abs_diff": 0.0,
+   "status": "PASS",
+   "coverage_s": 900,
+   "distinct_process": true
+  },
+  {
+   "test": "D02_full",
+   "scope": "R11",
+   "expected": "complete",
+   "actual": "accepted",
+   "max_abs_diff": 0.0,
+   "status": "PASS"
+  },
+  {
+   "test": "D02_head",
+   "scope": "R11",
+   "expected": "complete",
+   "actual": "accepted",
+   "max_abs_diff": 0.0,
+   "status": "PASS"
+  },
+  {
+   "test": "D02_tail",
+   "scope": "R11",
+   "expected": "resume",
+   "actual": "accepted",
+   "max_abs_diff": 0.0,
+   "status": "PASS",
+   "coverage_s": 900,
+   "distinct_process": true
+  },
+  {
+   "test": "D03",
+   "scope": "R11",
+   "expected": "reject_resume",
+   "actual": "rejected",
+   "max_abs_diff": 0.0,
+   "status": "PASS",
+   "diagnostic": "[2026-02-01T10:07:30+08:00,2026-02-01T10:15:00+08:00) layout binding job/task registered_only=[('0', 0), ('0', 1), ('0', 2), ('0', 3), ('0', 4), ('0', 5), ('0', 6), ('0', 7), ('1', 0), ('1', 1), ('1', 2), ('1', 3), ('1', 4), ('1', 5), ('1', 6), ('1', 7), ('2', 0), ('2', 1), ('2', 2), ('2', 3), ('2', 4), ('2', 5), ('2', 6), ('2', 7)] executed_only=[]"
+  },
+  {
+   "test": "D04",
+   "scope": "R11",
+   "expected": "reject_resume",
+   "actual": "rejected",
+   "max_abs_diff": 0.0,
+   "status": "PASS",
+   "diagnostic": "job/task retain original allocation intervals [2026-02-01T10:00:00+08:00,2026-02-01T10:15:00+08:00), got end 2026-02-01T10:07:30+08:00; 仅裁报告窗，保留原分配区间"
+  },
+  {
+   "test": "D05",
+   "scope": "R11",
+   "expected": "reject_resume",
+   "actual": "rejected",
+   "max_abs_diff": 0.0,
+   "status": "PASS",
+   "diagnostic": "job/task retain original allocation intervals [2026-02-01T10:00:00+08:00,2026-02-01T10:15:00+08:00), expected 2026-02-01T10:00:00+08:00, got 2026-02-01T10:07:30+08:00; 仅裁报告窗，保留原分配区间"
+  },
+  {
+   "test": "D06",
+   "scope": "R11",
+   "expected": "reject_resume",
+   "actual": "rejected",
+   "max_abs_diff": 0.0,
+   "status": "PASS",
+   "diagnostic": "checkpoint time/site/version incompatible. 旧版断点不可续算，请从起点重算"
+  },
+  {
+   "test": "D07_full",
+   "scope": "R11",
+   "expected": "complete",
+   "actual": "accepted",
+   "max_abs_diff": 0.0,
+   "status": "PASS"
+  },
+  {
+   "test": "D07_head",
+   "scope": "R11",
+   "expected": "complete",
+   "actual": "accepted",
+   "max_abs_diff": 0.0,
+   "status": "PASS"
+  },
+  {
+   "test": "D07_tail",
+   "scope": "R11",
+   "expected": "resume",
+   "actual": "accepted",
+   "max_abs_diff": 0.0,
+   "status": "PASS",
+   "coverage_s": 900,
+   "distinct_process": true
+  },
+  {
+   "test": "D08",
+   "scope": "R11",
+   "expected": "reject_resume",
+   "actual": "rejected",
+   "max_abs_diff": 0.0,
+   "status": "PASS",
+   "diagnostic": "checkpoint time/site/version [2026-02-01T10:00:00+08:00,2026-02-01T10:07:30+08:00) deployments/G old=32b03810c6bdb24f3377ae98dd1697b202c61fa66db1ef11fee6f5e1e79f6dda supplied=77d8368d9cf90476577de27d761f2487f7790771afd361faadebd79c44f6c36a 核对原配置及模型版本，回到起点重算"
+  },
+  {
+   "test": "D09",
+   "scope": "R11",
+   "expected": "reject_resume",
+   "actual": "rejected",
+   "max_abs_diff": 0.0,
+   "status": "PASS",
+   "diagnostic": "checkpoint time/site/version [2026-02-01T10:00:00+08:00,2026-02-01T10:07:30+08:00) deployments/G old=32b03810c6bdb24f3377ae98dd1697b202c61fa66db1ef11fee6f5e1e79f6dda supplied=601bd7fdac47feaa1c26e7dece72a3fa22b5147df9fed3c5390d76a8c459f78f 核对原配置及模型版本，回到起点重算"
+  },
+  {
+   "test": "D10",
+   "scope": "R11",
+   "expected": "reject_resume",
+   "actual": "rejected",
+   "max_abs_diff": 0.0,
+   "status": "PASS",
+   "diagnostic": "checkpoint time/site/version [2026-02-01T10:00:00+08:00,2026-02-01T10:07:30+08:00) deployments/G old=32b03810c6bdb24f3377ae98dd1697b202c61fa66db1ef11fee6f5e1e79f6dda supplied=0c00b5a1b9040c9acfc7f440cdd29d9e369c786f06b859616151328b17377a02 核对原配置及模型版本，回到起点重算"
+  },
+  {
+   "test": "D11",
+   "scope": "R11",
+   "expected": "reject_resume",
+   "actual": "rejected",
+   "max_abs_diff": 0.0,
+   "status": "PASS",
+   "diagnostic": "checkpoint thermal continuity"
+  },
+  {
+   "test": "D12",
+   "scope": "R11",
+   "expected": "reject_resume",
+   "actual": "rejected",
+   "max_abs_diff": 0.0,
+   "status": "PASS",
+   "diagnostic": "checkpoint history [2026-02-01T10:00:00+08:00,2026-02-01T10:07:30+08:00) jobs/task old=24b9e8b8a2e0b373553caa66b418ca9beca791430af941b030becd2171f99456 supplied=3e8fe2e377c351ba257f5fef769f6231c60a8d6a3ed91b56540bb3638e977f79 checkpoint job/instance identity at 2026-02-01T10:07:30+08:00 expected={'jobs': [{'identity': 'e31375fa4ed98f411070420886720aa36487bd82ec78d22fcc718f65300301b8', 'job_id': 'task', 'N': 24, 'slots': [['0', 0], ['0', 1], ['0', 2], ['0', 3], ['0', 4], ['0', 5], ['0', 6], ['0', 7], ['1', 0], ['1', 1], ['1', 2], ['1', 3], ['1', 4], ['1', 5], ['1', 6], ['1', 7], ['2', 0], ['2', 1], ['2', 2], ['2', 3], ['2', 4], ['2', 5], ['2', 6], ['2', 7]], 'age_s': 450, 'actual_start': '2026-02-01T10:00:00+08:00', 'actual_end': '2026-02-01T10:15:00+08:00'}], 'instances': {}} supplied={'jobs': [{'identity': '7ff69290a702409808f7a7b6b6c9451c7224933347b96f3f5810f4531aa7bd2f', 'job_id': 'task', 'N': 24, 'slots': [['0', 0], ['0', 1], ['0', 2], ['0', 3], ['0', 4], ['0', 5], ['0', 6], ['0', 7], ['1', 0], ['1', 1], ['1', 2], ['1', 3], ['1', 4], ['1', 5], ['1', 6], ['1', 7], ['2', 0], ['2', 1], ['2', 2], ['2', 3], ['2', 4], ['2', 5], ['2', 6], ['2', 7]], 'age_s': 450, 'actual_start': '2026-02-01T10:00:00+08:00', 'actual_end': '2026-02-01T10:15:00+08:00'}], 'instances': {}}. 补传并核对 [2026-02-01T10:00:00+08:00,2026-02-01T10:07:30+08:00)，回退到 2026-02-01T10:00:00+08:00 之前可验证断点重放，否则从 2026-02-01T10:00:00+08:00 重算"
+  },
+  {
+   "test": "D13",
+   "scope": "R11",
+   "expected": "resume",
+   "actual": "accepted",
+   "max_abs_diff": 0.0,
+   "status": "PASS",
+   "coverage_s": 900,
+   "distinct_process": true
+  },
+  {
+   "test": "D14",
+   "scope": "R11",
+   "expected": "reject_resume",
+   "actual": "rejected",
+   "max_abs_diff": 0.0,
+   "status": "PASS",
+   "diagnostic": "checkpoint time/site/version [2026-02-01T10:00:00+08:00,2026-02-01T10:07:30+08:00) meta old=22567f782079b979cc0444b25e63fe95b385090fd85489014b1a9abe344665ff supplied=5c37f3c97f18537b29b3ddf84c334aaa0d06a49f181f28e7afad899e64896126 核对原配置及模型版本，回到起点重算"
+  },
+  {
+   "test": "D15",
+   "scope": "R11",
+   "expected": "reject_resume",
+   "actual": "rejected",
+   "max_abs_diff": 0.0,
+   "status": "PASS",
+   "diagnostic": "checkpoint history [2026-02-01T10:05:17+08:00,2026-02-01T10:15:00+08:00)  checkpoint job/instance identity at 2026-02-01T10:05:17+08:00 expected={'jobs': [{'identity': '90d77e0aaa734ad02885796af9aec31846f008a3a0c80a74057a92ca56441c78', 'job_id': 'moving', 'N': 3, 'slots': [['T', 4], ['T', 5], ['T', 6]], 'age_s': 317, 'actual_start': '2026-02-01T10:00:00+08:00', 'actual_end': '2026-02-01T10:15:00+08:00'}], 'instances': {}} supplied={'jobs': [{'identity': 'a6fc6d2371caa90fb01e7cf0a5a802b0e50e5a8c46f1a0a00138e44564d48d4e', 'job_id': 'moving', 'N': 3, 'slots': [['T', 4], ['T', 5], ['T', 6]], 'age_s': 317, 'actual_start': '2026-02-01T10:00:00+08:00', 'actual_end': '2026-02-01T10:15:00+08:00'}], 'instances': {}}. 补传并核对 [2026-02-01T10:00:00+08:00,2026-02-01T10:05:17+08:00)，回退到 2026-02-01T10:05:17+08:00 之前可验证断点重放，否则从 2026-02-01T10:00:00+08:00 重算"
+  },
+  {
+   "test": "D16",
+   "scope": "R11",
+   "expected": "reject_resume",
+   "actual": "rejected",
+   "max_abs_diff": 0.0,
+   "status": "PASS",
+   "diagnostic": "checkpoint time/site/version [2026-02-01T10:00:00+08:00,2026-02-01T10:05:17+08:00) hosts/T old=ceeb3344995512159a1561ef78eb25a3b15316c9ae9b31854df6bdeaa025a3bb supplied=abeee07b63aab0ba86f947bc13cfb309ec85e9673b2182146b1f7dfa789aa0b6 核对原配置及模型版本，回到起点重算"
+  },
+  {
+   "test": "J01",
+   "scope": "R09",
+   "expected": "reject_layout",
+   "actual": "rejected",
+   "max_abs_diff": 0.0,
+   "status": "PASS",
+   "diagnostic": "[2026-02-01T10:00:00+08:00,2026-02-01T10:15:00+08:00) layout binding job/task registered_only=[('0', 0), ('0', 1), ('0', 2), ('0', 3), ('0', 4), ('0', 5), ('0', 6), ('0', 7), ('1', 0), ('1', 1), ('1', 2), ('1', 3), ('1', 4), ('1', 5), ('1', 6), ('1', 7), ('2', 0), ('2', 1), ('2', 2), ('2', 3), ('2', 4), ('2', 5), ('2', 6), ('2', 7)] executed_only=[]"
+  },
+  {
+   "test": "J02",
+   "scope": "R09",
+   "expected": "complete",
+   "actual": "accepted",
+   "max_abs_diff": 0.0,
+   "status": "PASS"
+  },
+  {
+   "test": "J03",
+   "scope": "R09",
+   "expected": "reject_layout",
+   "actual": "rejected",
+   "max_abs_diff": 0.0,
+   "status": "PASS",
+   "diagnostic": "[2026-02-01T10:00:00+08:00,2026-02-01T10:15:00+08:00) layout binding instance/i1 registered_only=[('H1', 0), ('H1', 1), ('H1', 2), ('H1', 3)] executed_only=[]"
+  },
+  {
+   "test": "J04",
+   "scope": "R09",
+   "expected": "complete",
+   "actual": "accepted",
+   "max_abs_diff": 0.0,
+   "status": "PASS"
+  },
+  {
+   "test": "J05",
+   "scope": "R09",
+   "expected": "complete",
+   "actual": "accepted",
+   "max_abs_diff": 0.0,
+   "status": "PASS"
+  },
+  {
+   "test": "J06",
+   "scope": "R09",
+   "expected": "reject_layout",
+   "actual": "rejected",
+   "max_abs_diff": 0.0,
+   "status": "PASS",
+   "diagnostic": "[2026-02-01T10:05:17+08:00,2026-02-01T10:05:18+08:00) layout binding job/task registered_only=[('0', 0), ('0', 1), ('0', 2), ('0', 3), ('0', 4), ('0', 5), ('0', 6), ('0', 7), ('1', 0), ('1', 1), ('1', 2), ('1', 3), ('1', 4), ('1', 5), ('1', 6), ('1', 7), ('2', 0), ('2', 1), ('2', 2), ('2', 3), ('2', 4), ('2', 5), ('2', 6), ('2', 7)] executed_only=[]"
+  },
+  {
+   "test": "J07",
+   "scope": "R09",
+   "expected": "reject_layout",
+   "actual": "rejected",
+   "max_abs_diff": 0.0,
+   "status": "PASS",
+   "diagnostic": "[2026-02-01T10:05:17+08:00,2026-02-01T10:05:18+08:00) layout binding registered job/task overlapping identity [['0', 0], ['0', 1], ['0', 2], ['0', 3], ['0', 4], ['0', 5], ['0', 6], ['0', 7], ['1', 0], ['1', 1], ['1', 2], ['1', 3], ['1', 4], ['1', 5], ['1', 6], ['1', 7], ['2', 0], ['2', 1], ['2', 2], ['2', 3], ['2', 4], ['2', 5], ['2', 6], ['2', 7]]"
+  },
+  {
+   "test": "J08",
+   "scope": "R09",
+   "expected": "reject_layout",
+   "actual": "rejected",
+   "max_abs_diff": 0.0,
+   "status": "PASS",
+   "diagnostic": "[2026-02-01T10:00:00+08:00,2026-02-01T10:15:00+08:00) layout binding job/task registered_only=[] executed_only=[('0', 0), ('0', 1), ('0', 2), ('0', 3), ('0', 4), ('0', 5), ('0', 6), ('0', 7), ('1', 0), ('1', 1), ('1', 2), ('1', 3), ('1', 4), ('1', 5), ('1', 6), ('1', 7), ('2', 0), ('2', 1), ('2', 2), ('2', 3), ('2', 4), ('2', 5), ('2', 6), ('2', 7)]"
+  },
+  {
+   "test": "J09",
+   "scope": "R09",
+   "expected": "reject_layout",
+   "actual": "rejected",
+   "max_abs_diff": 0.0,
+   "status": "PASS",
+   "diagnostic": "[2026-02-01T10:00:00+08:00,2026-02-01T10:15:00+08:00) layout binding registered job/task host/slot ['0', False]"
+  },
+  {
+   "test": "J10",
+   "scope": "R09",
+   "expected": "complete",
+   "actual": "accepted",
+   "max_abs_diff": 4.440892098500626e-16,
+   "status": "PASS"
+  },
+  {
+   "test": "J11",
+   "scope": "R09",
+   "expected": "reject_layout",
+   "actual": "rejected",
+   "max_abs_diff": 0.0,
+   "status": "PASS",
+   "diagnostic": "[2026-02-01T10:05:17+08:00,2026-02-01T10:05:18+08:00) layout binding registered job/ghost slot collision ('0', 0) with job/task"
+  },
+  {
+   "test": "J12",
+   "scope": "R09",
+   "expected": "reject_layout",
+   "actual": "rejected",
+   "max_abs_diff": 0.0,
+   "status": "PASS",
+   "diagnostic": "[2026-02-01T10:05:17+08:00,2026-02-01T10:05:18+08:00) layout binding registered job/ghost host/slot ['missing_host', 0]"
+  },
+  {
+   "test": "J13",
+   "scope": "R09",
+   "expected": "reject_layout",
+   "actual": "rejected",
+   "max_abs_diff": 0.0,
+   "status": "PASS",
+   "diagnostic": "[2026-02-01T10:05:17+08:00,2026-02-01T10:05:18+08:00) layout binding registered job/ghost host/slot ['0', 8]"
+  },
+  {
+   "test": "J14",
+   "scope": "R09",
+   "expected": "complete",
+   "actual": "accepted",
+   "max_abs_diff": 0.0,
+   "status": "PASS"
+  },
+  {
+   "test": "J15",
+   "scope": "R09",
+   "expected": "reject_layout",
+   "actual": "rejected",
+   "max_abs_diff": 0.0,
+   "status": "PASS",
+   "diagnostic": "[2026-02-01T10:00:00+08:00,2026-02-01T10:15:00+08:00) layout binding instance/i2 registered_only=[('H1', 4)] executed_only=[('H2', 0)]"
+  },
+  {
+   "test": "J16",
+   "scope": "R09",
+   "expected": "reject_layout",
+   "actual": "rejected",
+   "max_abs_diff": 0.0,
+   "status": "PASS",
+   "diagnostic": "[2026-02-01T10:05:17+08:00,2026-02-01T10:05:18+08:00) layout binding instance/i1 registered_only=[('H1', 0), ('H1', 1), ('H1', 2), ('H1', 3)] executed_only=[]"
+  },
+  {
+   "test": "J17",
+   "scope": "R09",
+   "expected": "reject_layout",
+   "actual": "rejected",
+   "max_abs_diff": 0.0,
+   "status": "PASS",
+   "diagnostic": "[2026-02-01T10:00:00+08:00,2026-02-01T10:07:30+08:00) layout binding executed job/task overlapping identity [['0', 0], ['0', 1], ['0', 2], ['0', 3], ['0', 4], ['0', 5], ['0', 6], ['0', 7], ['1', 0], ['1', 1], ['1', 2], ['1', 3], ['1', 4], ['1', 5], ['1', 6], ['1', 7], ['2', 0], ['2', 1], ['2', 2], ['2', 3], ['2', 4], ['2', 5], ['2', 6], ['2', 7]]"
+  },
+  {
+   "test": "J18",
+   "scope": "R09",
+   "expected": "reject_layout",
+   "actual": "rejected",
+   "max_abs_diff": 0.0,
+   "status": "PASS",
+   "diagnostic": "[2026-02-01T10:00:00+08:00,2026-02-01T10:07:30+08:00) layout binding registered job/task slot collision ('0', 0) with job/task"
+  },
+  {
+   "test": "J19",
+   "scope": "R09",
+   "expected": "reject_layout",
+   "actual": "rejected",
+   "max_abs_diff": 0.0,
+   "status": "PASS",
+   "diagnostic": "[2026-02-01T10:00:00+08:00,2026-02-01T10:07:30+08:00) layout binding executed job/task host/slot ['0', False]"
+  },
+  {
+   "test": "J20",
+   "scope": "R09",
+   "expected": "reject_layout",
+   "actual": "rejected",
+   "max_abs_diff": 0.0,
+   "status": "PASS",
+   "diagnostic": "[2026-02-01T10:00:00+08:00,2026-02-01T10:07:30+08:00) layout binding registered unknown/ghost invalid object [['0', 0], ['0', 1], ['0', 2], ['0', 3], ['0', 4], ['0', 5], ['0', 6], ['0', 7], ['1', 0], ['1', 1], ['1', 2], ['1', 3], ['1', 4], ['1', 5], ['1', 6], ['1', 7], ['2', 0], ['2', 1], ['2', 2], ['2', 3], ['2', 4], ['2', 5], ['2', 6], ['2', 7]]"
+  },
+  {
+   "test": "J21",
+   "scope": "R09",
+   "expected": "reject_layout",
+   "actual": "rejected",
+   "max_abs_diff": 0.0,
+   "status": "PASS",
+   "diagnostic": "[2026-02-01T10:00:00+08:00,2026-02-01T10:07:30+08:00) layout binding executed job/task host/slot ['0', -1]"
+  },
+  {
+   "test": "J22",
+   "scope": "R09",
+   "expected": "reject_layout",
+   "actual": "rejected",
+   "max_abs_diff": 0.0,
+   "status": "PASS",
+   "diagnostic": "[2026-02-01T10:00:00+08:00,2026-02-01T10:15:00+08:00) layout binding instance/i1 registered_only=[] executed_only=[('H1', 0), ('H1', 1), ('H1', 2), ('H1', 3)]"
+  },
+  {
+   "test": "J23",
+   "scope": "R09",
+   "expected": "reject_layout",
+   "actual": "rejected",
+   "max_abs_diff": 0.0,
+   "status": "PASS",
+   "diagnostic": "[2026-02-01T10:00:00+08:00,2026-02-01T10:15:00+08:00) bare slot collision ('H1', 0) with ('inference', 'i1')"
+  },
+  {
+   "test": "J24",
+   "scope": "R09",
+   "expected": "complete",
+   "actual": "accepted",
+   "max_abs_diff": 2.2737367544323206e-13,
+   "status": "PASS"
+  },
+  {
+   "test": "J25",
+   "scope": "R09",
+   "expected": "reject_layout",
+   "actual": "rejected",
+   "max_abs_diff": 0.0,
+   "status": "PASS",
+   "diagnostic": "[2026-02-01T10:05:17+08:00,2026-02-01T10:05:18+08:00) layout binding instance/i1 registered_only=[] executed_only=[('H1', 0), ('H1', 1), ('H1', 2), ('H1', 3)]"
+  },
+  {
+   "test": "J26",
+   "scope": "R09",
+   "expected": "reject_layout",
+   "actual": "rejected",
+   "max_abs_diff": 0.0,
+   "status": "PASS",
+   "diagnostic": "[2026-02-01T10:00:00+08:00,2026-02-01T10:15:00+08:00) state collision instance/i1 ('H1', 0) idle"
+  },
+  {
+   "test": "J27",
+   "scope": "R09",
+   "expected": "reject_layout",
+   "actual": "rejected",
+   "max_abs_diff": 0.0,
+   "status": "PASS",
+   "diagnostic": "[2026-02-01T10:00:00+08:00,2026-02-01T10:15:00+08:00) layout binding executed instance/i1 host/slot ['H1', False]"
+  },
+  {
+   "test": "J28",
+   "scope": "R09",
+   "expected": "reject_layout",
+   "actual": "rejected",
+   "max_abs_diff": 0.0,
+   "status": "PASS",
+   "diagnostic": "[2026-02-01T10:00:00+08:00,2026-02-01T10:15:00+08:00) load overlap G {'i1': [['H1', 0], ['H1', 1], ['H1', 2], ['H1', 3]]}"
+  },
+  {
+   "test": "J29",
+   "scope": "R09",
+   "expected": "reject_layout",
+   "actual": "rejected",
+   "max_abs_diff": 0.0,
+   "status": "PASS",
+   "diagnostic": "site inventory mismatch"
+  },
+  {
+   "test": "J30",
+   "scope": "R09",
+   "expected": "complete",
+   "actual": "accepted",
+   "max_abs_diff": 0.0,
+   "status": "PASS"
+  },
+  {
+   "test": "J31",
+   "scope": "R09",
+   "expected": "reject_layout",
+   "actual": "rejected",
+   "max_abs_diff": 0.0,
+   "status": "PASS",
+   "diagnostic": "[2026-02-01T10:00:00+08:00,2026-02-01T10:07:30+08:00) layout binding executed job/task slot collision ('0', 0) with job/task"
+  }
+ ],
+ "original": [
+  {
+   "case": "L0A_B0",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 4
+  },
+  {
+   "case": "L0A_B1",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 4
+  },
+  {
+   "case": "L0A_B2",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 4
+  },
+  {
+   "case": "L0A_B3",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 4
+  },
+  {
+   "case": "L0A_B4",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 4
+  },
+  {
+   "case": "L0A_B5",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 4
+  },
+  {
+   "case": "L0_B0",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 4
+  },
+  {
+   "case": "L0_B1",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 4
+  },
+  {
+   "case": "L0_B2",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 4
+  },
+  {
+   "case": "L0_B3",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 4
+  },
+  {
+   "case": "L0_B4",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 4
+  },
+  {
+   "case": "L0_B5",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 4
+  },
+  {
+   "case": "L1_B0",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 4
+  },
+  {
+   "case": "L1_B1",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 4
+  },
+  {
+   "case": "L1_B2",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 4
+  },
+  {
+   "case": "L1_B3",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 4
+  },
+  {
+   "case": "L1_B4",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 4
+  },
+  {
+   "case": "L1_B5",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 4
+  },
+  {
+   "case": "L2_B0",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 4
+  },
+  {
+   "case": "L2_B1",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 4
+  },
+  {
+   "case": "L2_B2",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 4
+  },
+  {
+   "case": "L2_B3",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 4
+  },
+  {
+   "case": "L2_B4",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 4
+  },
+  {
+   "case": "L2_B5",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 4
+  },
+  {
+   "case": "L3_B0",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 4
+  },
+  {
+   "case": "L3_B1",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 4
+  },
+  {
+   "case": "L3_B2",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 4
+  },
+  {
+   "case": "L3_B3",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 4
+  },
+  {
+   "case": "L3_B4",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 4
+  },
+  {
+   "case": "L3_B5",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 4
+  },
+  {
+   "case": "L4_B0",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 4
+  },
+  {
+   "case": "L4_B1",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 4
+  },
+  {
+   "case": "L4_B2",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 4
+  },
+  {
+   "case": "L4_B3",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 4
+  },
+  {
+   "case": "L4_B4",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 4
+  },
+  {
+   "case": "L4_B5",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 4
+  },
+  {
+   "case": "bridge_cap",
+   "segments": 98,
+   "conflicts": 0,
+   "objects": 982,
+   "slot_segments": 1600
+  },
+  {
+   "case": "bridge_direct",
+   "segments": 98,
+   "conflicts": 0,
+   "objects": 982,
+   "slot_segments": 1600
+  },
+  {
+   "case": "bridge_train",
+   "segments": 98,
+   "conflicts": 0,
+   "objects": 982,
+   "slot_segments": 1600
+  },
+  {
+   "case": "controls",
+   "segments": 3,
+   "conflicts": 0,
+   "objects": 3,
+   "slot_segments": 12
+  },
+  {
+   "case": "cross",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 3,
+   "slot_segments": 12
+  },
+  {
+   "case": "direct",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 3,
+   "slot_segments": 12
+  },
+  {
+   "case": "engineering",
+   "segments": 10,
+   "conflicts": 0,
+   "objects": 102,
+   "slot_segments": 192
+  },
+  {
+   "case": "filled",
+   "segments": 3,
+   "conflicts": 0,
+   "objects": 3,
+   "slot_segments": 12
+  },
+  {
+   "case": "gap",
+   "segments": 3,
+   "conflicts": 0,
+   "objects": 3,
+   "slot_segments": 12
+  },
+  {
+   "case": "idle",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 0,
+   "slot_segments": 0
+  },
+  {
+   "case": "independent",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 3,
+   "slot_segments": 12
+  },
+  {
+   "case": "interval",
+   "segments": 5,
+   "conflicts": 0,
+   "objects": 3,
+   "slot_segments": 12
+  },
+  {
+   "case": "matched_mixed",
+   "segments": 98,
+   "conflicts": 0,
+   "objects": 982,
+   "slot_segments": 1600
+  },
+  {
+   "case": "matched_no_job",
+   "segments": 96,
+   "conflicts": 0,
+   "objects": 960,
+   "slot_segments": 1536
+  },
+  {
+   "case": "matched_off_control",
+   "segments": 98,
+   "conflicts": 0,
+   "objects": 980,
+   "slot_segments": 1568
+  },
+  {
+   "case": "midnight",
+   "segments": 8,
+   "conflicts": 0,
+   "objects": 5,
+   "slot_segments": 18
+  },
+  {
+   "case": "missing_feature",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 4
+  },
+  {
+   "case": "moving",
+   "segments": 2,
+   "conflicts": 0,
+   "objects": 2,
+   "slot_segments": 6
+  },
+  {
+   "case": "multi_cpu_explicit",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 2,
+   "slot_segments": 6
+  },
+  {
+   "case": "multi_cpu_unknown",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 2,
+   "slot_segments": 6
+  },
+  {
+   "case": "no_B",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 4
+  },
+  {
+   "case": "no_aux",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 4
+  },
+  {
+   "case": "no_cut",
+   "segments": 7,
+   "conflicts": 0,
+   "objects": 4,
+   "slot_segments": 14
+  },
+  {
+   "case": "no_initial",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 4
+  },
+  {
+   "case": "no_limit",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 4
+  },
+  {
+   "case": "no_match",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 4
+  },
+  {
+   "case": "off",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 0,
+   "slot_segments": 0
+  },
+  {
+   "case": "old_artifact",
+   "segments": 10,
+   "conflicts": 0,
+   "objects": 102,
+   "slot_segments": 192
+  },
+  {
+   "case": "old_batch_only",
+   "segments": 96,
+   "conflicts": 0,
+   "objects": 960,
+   "slot_segments": 1536
+  },
+  {
+   "case": "old_borrowed",
+   "segments": 10,
+   "conflicts": 0,
+   "objects": 102,
+   "slot_segments": 192
+  },
+  {
+   "case": "old_equal_execution",
+   "segments": 10,
+   "conflicts": 0,
+   "objects": 102,
+   "slot_segments": 192
+  },
+  {
+   "case": "old_mini_2h",
+   "segments": 10,
+   "conflicts": 0,
+   "objects": 102,
+   "slot_segments": 192
+  },
+  {
+   "case": "old_mixed",
+   "segments": 98,
+   "conflicts": 0,
+   "objects": 982,
+   "slot_segments": 1600
+  },
+  {
+   "case": "old_no_job_idle",
+   "segments": 96,
+   "conflicts": 0,
+   "objects": 960,
+   "slot_segments": 1536
+  },
+  {
+   "case": "old_no_job_off",
+   "segments": 96,
+   "conflicts": 0,
+   "objects": 960,
+   "slot_segments": 1536
+  },
+  {
+   "case": "old_online_only",
+   "segments": 96,
+   "conflicts": 0,
+   "objects": 960,
+   "slot_segments": 1536
+  },
+  {
+   "case": "old_p0015_full",
+   "segments": 98,
+   "conflicts": 0,
+   "objects": 982,
+   "slot_segments": 1600
+  },
+  {
+   "case": "old_unloaded",
+   "segments": 10,
+   "conflicts": 0,
+   "objects": 62,
+   "slot_segments": 122
+  },
+  {
+   "case": "old_weather_gap",
+   "segments": 98,
+   "conflicts": 0,
+   "objects": 982,
+   "slot_segments": 1600
+  },
+  {
+   "case": "old_within_day",
+   "segments": 10,
+   "conflicts": 0,
+   "objects": 102,
+   "slot_segments": 192
+  },
+  {
+   "case": "one_unresolved_host",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 3,
+   "slot_segments": 12
+  },
+  {
+   "case": "online23",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 4
+  },
+  {
+   "case": "override",
+   "segments": 10,
+   "conflicts": 0,
+   "objects": 102,
+   "slot_segments": 192
+  },
+  {
+   "case": "pct501",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 4
+  },
+  {
+   "case": "shared",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 4
+  },
+  {
+   "case": "shortfall",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 4
+  },
+  {
+   "case": "simple",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 4
+  },
+  {
+   "case": "split",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 3,
+   "slot_segments": 12
+  },
+  {
+   "case": "standby",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 0,
+   "slot_segments": 0
+  },
+  {
+   "case": "train24x4",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 24
+  },
+  {
+   "case": "train24x8",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 24
+  },
+  {
+   "case": "train3x4",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 3
+  },
+  {
+   "case": "train3x8",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 3
+  },
+  {
+   "case": "train5x4",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 5
+  },
+  {
+   "case": "train5x8",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 5
+  },
+  {
+   "case": "train6x4",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 6
+  },
+  {
+   "case": "train6x8",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 6
+  },
+  {
+   "case": "train_direct",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 3
+  },
+  {
+   "case": "uncached",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 3,
+   "slot_segments": 12
+  },
+  {
+   "case": "varied",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 3,
+   "slot_segments": 12
+  },
+  {
+   "case": "winter_capacity",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 4
+  },
+  {
+   "case": "winter_fixed",
+   "segments": 1,
+   "conflicts": 0,
+   "objects": 1,
+   "slot_segments": 4
+  }
+ ],
+ "smoke": false,
+ "R09": {
+  "status": "PASS",
+  "tested": 1476,
+  "passed": 1476,
+  "expected_rejections": 24,
+  "failed": 0,
+  "not_run": 0,
+  "max_abs_diff": 2.2737367544323206e-13
+ },
+ "R10": {
+  "status": "PASS",
+  "tested": 17,
+  "passed": 17,
+  "expected_rejections": 9,
+  "failed": 0,
+  "not_run": 0,
+  "max_abs_diff": 0.0
+ },
+ "R11": {
+  "status": "PASS",
+  "tested": 22,
+  "passed": 22,
+  "expected_rejections": 12,
+  "failed": 0,
+  "not_run": 0,
+  "max_abs_diff": 0.0
+ }
+}

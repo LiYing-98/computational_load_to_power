@@ -1,0 +1,379 @@
+{
+ "config": {
+  "hosts": {
+   "T": {
+    "hardware_id": "Kestrel",
+    "cards": 8,
+    "gpu_model": "H100",
+    "gpu_tdp_W": 700,
+    "cpu_model": "EPYC9554",
+    "cpu_tdps_W": [
+     360,
+     360
+    ],
+    "states_W": {
+     "off": 0,
+     "standby": 170,
+     "idle": 300,
+     "bare": 60
+    },
+    "states_source": "JP12 explicit synthetic AC states, bare per GPU",
+    "platform": "scenario",
+    "power": {
+     "path": "split",
+     "boundary": "host_AC",
+     "source": "JP12 synthetic controlled example",
+     "Rp_W": 150
+    }
+   }
+  },
+  "bindings": {
+   "job/moving": [
+    {
+     "start": "2026-02-01T10:00:00+08:00",
+     "end": "2026-02-01T10:05:17+08:00",
+     "slots": [
+      [
+       "T",
+       0
+      ],
+      [
+       "T",
+       1
+      ],
+      [
+       "T",
+       2
+      ]
+     ]
+    },
+    {
+     "start": "2026-02-01T10:05:17+08:00",
+     "end": "2026-02-01T10:15:00+08:00",
+     "slots": [
+      [
+       "T",
+       4
+      ],
+      [
+       "T",
+       5
+      ],
+      [
+       "T",
+       6
+      ]
+     ]
+    }
+   ]
+  },
+  "deployments": {},
+  "catalog": [],
+  "donors": {},
+  "site": {
+   "site_id": "JP12",
+   "facility_id": "JP12-air",
+   "layout_version": "JP12-v1",
+   "n_hosts": 1,
+   "n_cards": 8,
+   "thermal_id": "JP12_small_air",
+   "legacy": false,
+   "spec": {
+    "case_id": "JP12_small_air",
+    "site_id": "JP12",
+    "evidence": "synthetic_scenario",
+    "formal": false,
+    "template_note": "Synthetic site for short runs. See contracts/facility.md",
+    "room": {
+     "length_m": 6.0,
+     "width_m": 4,
+     "height_m": 3,
+     "wall_exposed_m2": 18.0,
+     "roof_exposed_m2": 0,
+     "wall_U_W_m2K": 0.5,
+     "roof_U_W_m2K": 0.5,
+     "solar_area_m2": 18.0,
+     "solar_effective_fraction": 0.02,
+     "ach_per_h": 0.2,
+     "light_W_m2": 3,
+     "other_sensible_kW": 0.1,
+     "it_heat_fraction": 1,
+     "air_volume_m3": 72.0,
+     "rho_kg_m3": 1.2,
+     "cp_kJ_kgK": 1.005
+    },
+    "mass": {
+     "mode": "C1",
+     "k_C": 5,
+     "components": null
+    },
+    "dx": {
+     "kind": "equivalent_air_cooled_DX_net_sensible_inclusive",
+     "n_enabled": 2,
+     "q_rated_per_unit_kW": 10,
+     "p_rated_per_unit_kW": 2.5,
+     "t_in_rated_C": 24,
+     "t_out_rated_C": 35,
+     "evap_gap_K": 12,
+     "cond_gap_K": 10,
+     "room_domain_C": [
+      20,
+      30
+     ],
+     "outside_domain_C": [
+      -10,
+      45
+     ],
+     "available_cooling_kW": 20,
+     "auxiliary_included": true,
+     "part_load_factor": 1,
+     "cop_min_outdoor_C": 10
+    },
+    "fc": {
+     "kind": "equivalent_dry_indirect_air_net_sensible",
+     "enabled": true,
+     "room_domain_C": [
+      20,
+      30
+     ],
+     "outside_domain_C": [
+      -10,
+      25
+     ],
+     "Q_limit_kWth": 20,
+     "parameter_source": "physical",
+     "unit_m3_s": 2.5,
+     "n_enabled": 1,
+     "epsilon_net": 0.55,
+     "rho_kg_m3": 1.2,
+     "cp_J_kgK": 1005,
+     "dp_eq_Pa": 700,
+     "eta_eq": 0.65,
+     "Vmax_m3_s": 2.5
+    },
+    "shared_capacity_kWth": 20,
+    "control": {
+     "initial_C": 24,
+     "normal_target_C": 24,
+     "scenario_band_C": [
+      22,
+      26
+     ],
+     "restore_tau_s": 180,
+     "ramp_kWth_s": 4.0,
+     "q_initial": 0.0,
+     "dt_s": 5,
+     "refine_dt_s": 2.5,
+     "recovery_tol_K": 0.1,
+     "recovery_tol_kWe": 1,
+     "hold_s": 300
+    },
+    "control_mode": "A",
+    "initial_preference": "DX",
+    "strategies": {
+     "fixed": {
+      "center_C": 13,
+      "half_band_K": 1,
+      "entry_margin_K": 2,
+      "cap_reentry_fraction": 0.005
+     },
+     "capacity": {
+      "entry_margin_K": 2,
+      "cap_reentry_fraction": 0.005
+     }
+    },
+    "weather_source": "synthetic_hourly_hold",
+    "timezone": "+08:00",
+    "start": "2026-01-01T00:00:00+08:00",
+    "it_boundary": "site_IT_AC_input",
+    "parameter_role": "engineering_estimate"
+   },
+   "strategy": "fixed",
+   "initial": {
+    "T_C": 24.0,
+    "Q_prev_kW": 0.0,
+    "mode": "DX",
+    "started": false
+   },
+   "plan": {
+    "groups": {
+     "network": [
+      {
+       "id": "JP12-network",
+       "count": 1,
+       "device": "dell_z9864f_atis"
+      }
+     ],
+     "storage": [
+      {
+       "id": "JP12-storage",
+       "count": 1,
+       "device": "ibm_fs5300_12"
+      }
+     ],
+     "rack_it": [
+      {
+       "id": "JP12-rack_it",
+       "count": 1,
+       "device": "aten_kg0016_220"
+      }
+     ]
+    }
+   },
+   "eta_IT": 0.95,
+   "eta_nonIT": 0.98,
+   "aux_kW": 0.172,
+   "evidence": "JP12_small_air synthetic case, equipment N1 S1 R1, see contracts/facility.md",
+   "conditioned_zones": 1,
+   "formal": false,
+   "timezone": "+08:00"
+  }
+ },
+ "schedule": {
+  "meta": {
+   "schema_version": "JP-annual-1.0",
+   "mode": "planning",
+   "policy_version": "JP-rho-1",
+   "business_version": "JP12-manual-v1",
+   "timezone": "Asia/Shanghai",
+   "source": "synthetic",
+   "site_id": "JP12",
+   "facility_id": "JP12-air",
+   "layout_version": "JP12-v1"
+  },
+  "start": "2026-02-01T10:00:00+08:00",
+  "end": "2026-02-01T10:05:17+08:00",
+  "states": [
+   {
+    "host_id": "T",
+    "state": "training",
+    "start": "2026-02-01T10:00:00+08:00",
+    "end": "2026-02-01T10:15:00+08:00"
+   }
+  ],
+  "jobs": [
+   {
+    "job_id": "moving",
+    "start": "2026-02-01T10:00:00+08:00",
+    "end": "2026-02-01T10:05:17+08:00",
+    "N": 3,
+    "slots": [
+     [
+      "T",
+      0
+     ],
+     [
+      "T",
+      1
+     ],
+     [
+      "T",
+      2
+     ]
+    ],
+    "template": "SD",
+    "actual_start": "2026-02-01T10:00:00+08:00",
+    "actual_end": "2026-02-01T10:15:00+08:00"
+   },
+   {
+    "job_id": "moving",
+    "start": "2026-02-01T10:05:17+08:00",
+    "end": "2026-02-01T10:15:00+08:00",
+    "N": 3,
+    "slots": [
+     [
+      "T",
+      4
+     ],
+     [
+      "T",
+      5
+     ],
+     [
+      "T",
+      6
+     ]
+    ],
+    "template": "SD",
+    "actual_start": "2026-02-01T10:00:00+08:00",
+    "actual_end": "2026-02-01T10:15:00+08:00"
+   }
+  ],
+  "loads": [],
+  "bare": [
+   {
+    "host_id": "T",
+    "slot": 3,
+    "start": "2026-02-01T10:00:00+08:00",
+    "end": "2026-02-01T10:05:17+08:00"
+   },
+   {
+    "host_id": "T",
+    "slot": 4,
+    "start": "2026-02-01T10:00:00+08:00",
+    "end": "2026-02-01T10:05:17+08:00"
+   },
+   {
+    "host_id": "T",
+    "slot": 5,
+    "start": "2026-02-01T10:00:00+08:00",
+    "end": "2026-02-01T10:05:17+08:00"
+   },
+   {
+    "host_id": "T",
+    "slot": 6,
+    "start": "2026-02-01T10:00:00+08:00",
+    "end": "2026-02-01T10:05:17+08:00"
+   },
+   {
+    "host_id": "T",
+    "slot": 7,
+    "start": "2026-02-01T10:00:00+08:00",
+    "end": "2026-02-01T10:05:17+08:00"
+   },
+   {
+    "host_id": "T",
+    "slot": 0,
+    "start": "2026-02-01T10:05:17+08:00",
+    "end": "2026-02-01T10:15:00+08:00"
+   },
+   {
+    "host_id": "T",
+    "slot": 1,
+    "start": "2026-02-01T10:05:17+08:00",
+    "end": "2026-02-01T10:15:00+08:00"
+   },
+   {
+    "host_id": "T",
+    "slot": 2,
+    "start": "2026-02-01T10:05:17+08:00",
+    "end": "2026-02-01T10:15:00+08:00"
+   },
+   {
+    "host_id": "T",
+    "slot": 3,
+    "start": "2026-02-01T10:05:17+08:00",
+    "end": "2026-02-01T10:15:00+08:00"
+   },
+   {
+    "host_id": "T",
+    "slot": 7,
+    "start": "2026-02-01T10:05:17+08:00",
+    "end": "2026-02-01T10:15:00+08:00"
+   }
+  ],
+  "cuts": [
+   "2026-02-01T10:05:17+08:00"
+  ]
+ },
+ "weather": [
+  {
+   "start": "2026-02-01T10:00:00+08:00",
+   "end": "2026-02-01T10:15:00+08:00",
+   "T_out_C": 27,
+   "solar_W_m2": 100,
+   "source": "synthetic"
+  }
+ ],
+ "actions": []
+}

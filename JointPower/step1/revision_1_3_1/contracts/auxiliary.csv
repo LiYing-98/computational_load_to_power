@@ -1,0 +1,30 @@
+﻿key,name_zh,unit,condition
+features,直接给定向量,规范字段字典,可给部分或全部，按 rules.csv 规定的口径，禁用功率标签
+reuse,已核对的部署事实,规范字段字典,来自主机登记和单实例占用，限 1、6，与明示值检查一致
+cards,单实例卡数,张,正整数，按分配而非整机或机群
+gpu_profile_id,参考 GPU 型谱,版本键,指定型号并精确选键，额定功率不可回填实物限值
+L / B,层选择,枚举,可分别查询，实际预测必须同时明确指定，无自动降级
+context.model_profile.model_id,模型标识,模型库完整名称,与 config_revision 联合唯一，不以简称或参数量猜测
+context.model_profile.config_revision,配置修订,修订键,与快照一致，受限不补结构
+context.model_profile.adopt_benchmark,采用档案基准,布尔,默认关闭，显式开启时须说明依据，仅映射 2、3、7、16
+context.model_profile.basis,基准映射依据,文本,采用档案基准时必填，说明同版本与部署一致性
+context.planned_lengths,事前基础请求长度,token 列表,非空正整数序列，保留原有重复值，不接收历史输出长度
+context.length_summary_basis,摘要可比性,类别,exact 为同总体精确值；approximate 或 different_population 需补充同口径资料
+context.repeat_count,统一重复次数,次,正整数，未指定按列表一次计量，只放大总量
+context.length_unit,长度单位,token,仅 token，可省略即规范单位
+context.std_ddof,总体标准差自由度修正,0,规范统计为总体，无从确认者不能当作总体填写
+context.units,逐字段单位声明,字典,若声明须逐项等于 rules.csv 的规范单位，错误单位拒绝
+context.scope,资料范围,instance,单实例，按同一部署逐一解析
+context.as_of,资料形成时点,ISO 8601,若声明须带时区，与 prediction_time 成对且不得晚于后者
+context.prediction_time,预测时点,ISO 8601,与 as_of 成对，未声明时仅沿用事前资料约定，不能核实时间
+context.deployment_dtype.kv-cache-dtype,缓存精度,枚举,第一顺位，指定部署记录中缺该键按 auto
+context.deployment_dtype.dtype,运行精度,枚举,第二顺位，auto 再读精确版本配置，不按权重位数推算
+context.static_deployment,受信部署原件,文件名,仅接收冻结清单中匹配型号与模型的文件，解析两个精度标量
+context.model_type,具体模型类型,类别,档案或上游已核定资料，区别于架构大类
+context.moe_intermediate_size,专家中间层宽度,维,MoE 需正整数，纯 Dense 无此要求
+context.active_expert_count,每 token 激活专家数,个,MoE 需正整数，不可由 FLOP 反推
+context.shared_absence_basis,无共享专家贡献依据,证据键,仅认可与 qwen3_moe 对应的 transformers4571_modeling_qwen3_moe
+auxiliary.kv_bytes,KV 元素字节,字节/元素,内部结果，映射 1、2 或 4，不接受手填
+auxiliary.length_stats,列表统计,统计对象,总体口径，基础条数与统一重复后的总量分开
+auxiliary.physics_derived,七列独立生成,布尔,核对全部条件后由 compact_physics 生成，与外部提供分开标记
+auxiliary.physics_provided,外部七列,布尔,明确提供全部七列，与专业校验是否通过分开记录

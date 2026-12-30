@@ -1,0 +1,897 @@
+[
+  {
+    "inputs": {
+      "job": {
+        "job_id": "no_cards",
+        "template": "B0",
+        "N": 0,
+        "slots": [
+          [
+            "H000",
+            0
+          ],
+          [
+            "H000",
+            1
+          ],
+          [
+            "H000",
+            2
+          ],
+          [
+            "H000",
+            3
+          ]
+        ],
+        "basis": "S01 mixed task scenario or explicit arithmetic fixture, no field validation",
+        "duration_s": 900
+      },
+      "hosts": {
+        "H000": {
+          "cards": 4,
+          "gpu_model": "H100",
+          "gpu_tdp_W": 700,
+          "cpu_model": "EPYC9554",
+          "cpu_tdps_W": [
+            360,
+            360
+          ]
+        }
+      }
+    },
+    "reason": "training: N"
+  },
+  {
+    "inputs": {
+      "job": {
+        "job_id": "negative",
+        "template": "B0",
+        "N": -1,
+        "slots": [
+          [
+            "H000",
+            0
+          ],
+          [
+            "H000",
+            1
+          ],
+          [
+            "H000",
+            2
+          ],
+          [
+            "H000",
+            3
+          ]
+        ],
+        "basis": "S01 mixed task scenario or explicit arithmetic fixture, no field validation",
+        "duration_s": 900
+      },
+      "hosts": {
+        "H000": {
+          "cards": 4,
+          "gpu_model": "H100",
+          "gpu_tdp_W": 700,
+          "cpu_model": "EPYC9554",
+          "cpu_tdps_W": [
+            360,
+            360
+          ]
+        }
+      }
+    },
+    "reason": "training: N"
+  },
+  {
+    "inputs": {
+      "job": {
+        "job_id": "fraction",
+        "template": "B0",
+        "N": 3.5,
+        "slots": [
+          [
+            "H000",
+            0
+          ],
+          [
+            "H000",
+            1
+          ],
+          [
+            "H000",
+            2
+          ],
+          [
+            "H000",
+            3
+          ]
+        ],
+        "basis": "S01 mixed task scenario or explicit arithmetic fixture, no field validation",
+        "duration_s": 900
+      },
+      "hosts": {
+        "H000": {
+          "cards": 4,
+          "gpu_model": "H100",
+          "gpu_tdp_W": 700,
+          "cpu_model": "EPYC9554",
+          "cpu_tdps_W": [
+            360,
+            360
+          ]
+        }
+      }
+    },
+    "reason": "training: N"
+  },
+  {
+    "inputs": {
+      "job": {
+        "job_id": "bool",
+        "template": "B0",
+        "N": true,
+        "slots": [
+          [
+            "H000",
+            0
+          ],
+          [
+            "H000",
+            1
+          ],
+          [
+            "H000",
+            2
+          ],
+          [
+            "H000",
+            3
+          ]
+        ],
+        "basis": "S01 mixed task scenario or explicit arithmetic fixture, no field validation",
+        "duration_s": 900
+      },
+      "hosts": {
+        "H000": {
+          "cards": 4,
+          "gpu_model": "H100",
+          "gpu_tdp_W": 700,
+          "cpu_model": "EPYC9554",
+          "cpu_tdps_W": [
+            360,
+            360
+          ]
+        }
+      }
+    },
+    "reason": "training: N"
+  },
+  {
+    "inputs": {
+      "job": {
+        "job_id": "placement",
+        "template": "B0",
+        "N": 3,
+        "slots": [
+          [
+            "H000",
+            0
+          ],
+          [
+            "H000",
+            1
+          ],
+          [
+            "H000",
+            2
+          ],
+          [
+            "H000",
+            3
+          ]
+        ],
+        "basis": "S01 mixed task scenario or explicit arithmetic fixture, no field validation",
+        "duration_s": 900
+      },
+      "hosts": {
+        "H000": {
+          "cards": 4,
+          "gpu_model": "H100",
+          "gpu_tdp_W": 700,
+          "cpu_model": "EPYC9554",
+          "cpu_tdps_W": [
+            360,
+            360
+          ]
+        }
+      }
+    },
+    "reason": "training: slots/N"
+  },
+  {
+    "inputs": {
+      "job": {
+        "job_id": "duplicate",
+        "template": "B0",
+        "N": 4,
+        "slots": [
+          [
+            "H000",
+            0
+          ],
+          [
+            "H000",
+            0
+          ],
+          [
+            "H000",
+            0
+          ],
+          [
+            "H000",
+            0
+          ]
+        ],
+        "basis": "S01 mixed task scenario or explicit arithmetic fixture, no field validation",
+        "duration_s": 900
+      },
+      "hosts": {
+        "H000": {
+          "cards": 4,
+          "gpu_model": "H100",
+          "gpu_tdp_W": 700,
+          "cpu_model": "EPYC9554",
+          "cpu_tdps_W": [
+            360,
+            360
+          ]
+        }
+      }
+    },
+    "reason": "training: duplicate/invalid slot"
+  },
+  {
+    "inputs": {
+      "job": {
+        "job_id": "wrong_host",
+        "template": "B0",
+        "N": 4,
+        "slots": [
+          [
+            "H001",
+            0
+          ],
+          [
+            "H001",
+            1
+          ],
+          [
+            "H001",
+            2
+          ],
+          [
+            "H001",
+            3
+          ]
+        ],
+        "basis": "S01 mixed task scenario or explicit arithmetic fixture, no field validation",
+        "duration_s": 900
+      },
+      "hosts": {
+        "H000": {
+          "cards": 4,
+          "gpu_model": "H100",
+          "gpu_tdp_W": 700,
+          "cpu_model": "EPYC9554",
+          "cpu_tdps_W": [
+            360,
+            360
+          ]
+        }
+      }
+    },
+    "reason": "training: host_id"
+  },
+  {
+    "inputs": {
+      "job": {
+        "job_id": "out_of_range",
+        "template": "B0",
+        "N": 4,
+        "slots": [
+          [
+            "H000",
+            1
+          ],
+          [
+            "H000",
+            2
+          ],
+          [
+            "H000",
+            3
+          ],
+          [
+            "H000",
+            4
+          ]
+        ],
+        "basis": "S01 mixed task scenario or explicit arithmetic fixture, no field validation",
+        "duration_s": 900
+      },
+      "hosts": {
+        "H000": {
+          "cards": 4,
+          "gpu_model": "H100",
+          "gpu_tdp_W": 700,
+          "cpu_model": "EPYC9554",
+          "cpu_tdps_W": [
+            360,
+            360
+          ]
+        }
+      }
+    },
+    "reason": "training: duplicate/invalid slot"
+  },
+  {
+    "inputs": {
+      "job": {
+        "job_id": "no_mapping",
+        "template": "new",
+        "N": 4,
+        "slots": [
+          [
+            "H000",
+            0
+          ],
+          [
+            "H000",
+            1
+          ],
+          [
+            "H000",
+            2
+          ],
+          [
+            "H000",
+            3
+          ]
+        ],
+        "basis": "S01 mixed task scenario or explicit arithmetic fixture, no field validation",
+        "duration_s": 900
+      },
+      "hosts": {
+        "H000": {
+          "cards": 4,
+          "gpu_model": "H100",
+          "gpu_tdp_W": 700,
+          "cpu_model": "EPYC9554",
+          "cpu_tdps_W": [
+            360,
+            360
+          ]
+        }
+      }
+    },
+    "reason": "training: unsupported template"
+  },
+  {
+    "inputs": {
+      "job": {
+        "job_id": "unjustified",
+        "template": "B0",
+        "N": 4,
+        "slots": [
+          [
+            "H000",
+            0
+          ],
+          [
+            "H000",
+            1
+          ],
+          [
+            "H000",
+            2
+          ],
+          [
+            "H000",
+            3
+          ]
+        ],
+        "basis": "",
+        "duration_s": 900
+      },
+      "hosts": {
+        "H000": {
+          "cards": 4,
+          "gpu_model": "H100",
+          "gpu_tdp_W": 700,
+          "cpu_model": "EPYC9554",
+          "cpu_tdps_W": [
+            360,
+            360
+          ]
+        }
+      }
+    },
+    "reason": "training: basis"
+  },
+  {
+    "inputs": {
+      "job": {
+        "job_id": "direct_missing",
+        "template": "B0",
+        "N": 4,
+        "slots": [
+          [
+            "H000",
+            0
+          ],
+          [
+            "H000",
+            1
+          ],
+          [
+            "H000",
+            2
+          ],
+          [
+            "H000",
+            3
+          ]
+        ],
+        "basis": "S01 mixed task scenario or explicit arithmetic fixture, no field validation",
+        "duration_s": 900,
+        "gpu_policy": "direct"
+      },
+      "hosts": {
+        "H000": {
+          "cards": 4,
+          "gpu_model": "H100",
+          "gpu_tdp_W": 700,
+          "cpu_model": "EPYC9554",
+          "cpu_tdps_W": [
+            360,
+            360
+          ]
+        }
+      }
+    },
+    "reason": "training: gpu_direct_W"
+  },
+  {
+    "inputs": {
+      "job": {
+        "job_id": "dual_input",
+        "template": "B0",
+        "N": 4,
+        "slots": [
+          [
+            "H000",
+            0
+          ],
+          [
+            "H000",
+            1
+          ],
+          [
+            "H000",
+            2
+          ],
+          [
+            "H000",
+            3
+          ]
+        ],
+        "basis": "S01 mixed task scenario or explicit arithmetic fixture, no field validation",
+        "duration_s": 900,
+        "card_W": 550
+      },
+      "hosts": {
+        "H000": {
+          "cards": 4,
+          "gpu_model": "H100",
+          "gpu_tdp_W": 700,
+          "cpu_model": "EPYC9554",
+          "cpu_tdps_W": [
+            360,
+            360
+          ]
+        }
+      }
+    },
+    "reason": "training: gpu_direct_W conflicts with policy"
+  },
+  {
+    "inputs": {
+      "job": {
+        "job_id": "source_gpu",
+        "template": "B0",
+        "N": 4,
+        "slots": [
+          [
+            "H000",
+            0
+          ],
+          [
+            "H000",
+            1
+          ],
+          [
+            "H000",
+            2
+          ],
+          [
+            "H000",
+            3
+          ]
+        ],
+        "basis": "S01 mixed task scenario or explicit arithmetic fixture, no field validation",
+        "duration_s": 900,
+        "source_gpu_tdp_W": 0
+      },
+      "hosts": {
+        "H000": {
+          "cards": 4,
+          "gpu_model": "H100",
+          "gpu_tdp_W": 700,
+          "cpu_model": "EPYC9554",
+          "cpu_tdps_W": [
+            360,
+            360
+          ]
+        }
+      }
+    },
+    "reason": "training: source_gpu_tdp_W"
+  },
+  {
+    "inputs": {
+      "job": {
+        "job_id": "source_cpu",
+        "template": "B0",
+        "N": 4,
+        "slots": [
+          [
+            "H000",
+            0
+          ],
+          [
+            "H000",
+            1
+          ],
+          [
+            "H000",
+            2
+          ],
+          [
+            "H000",
+            3
+          ]
+        ],
+        "basis": "S01 mixed task scenario or explicit arithmetic fixture, no field validation",
+        "duration_s": 900,
+        "source_cpu_tdps_W": [
+          0,
+          0
+        ]
+      },
+      "hosts": {
+        "H000": {
+          "cards": 4,
+          "gpu_model": "H100",
+          "gpu_tdp_W": 700,
+          "cpu_model": "EPYC9554",
+          "cpu_tdps_W": [
+            360,
+            360
+          ]
+        }
+      }
+    },
+    "reason": "training: source_cpu_tdps_W"
+  },
+  {
+    "inputs": {
+      "job": {
+        "job_id": "contradict",
+        "template": "B0",
+        "N": 4,
+        "slots": [
+          [
+            "H000",
+            0
+          ],
+          [
+            "H000",
+            1
+          ],
+          [
+            "H000",
+            2
+          ],
+          [
+            "H000",
+            3
+          ]
+        ],
+        "basis": "S01 mixed task scenario or explicit arithmetic fixture, no field validation",
+        "duration_s": 900,
+        "business": "LoRA"
+      },
+      "hosts": {
+        "H000": {
+          "cards": 4,
+          "gpu_model": "H100",
+          "gpu_tdp_W": 700,
+          "cpu_model": "EPYC9554",
+          "cpu_tdps_W": [
+            360,
+            360
+          ]
+        }
+      }
+    },
+    "reason": "training: business/template conflict"
+  },
+  {
+    "inputs": {
+      "job": {
+        "job_id": "unexpected_cfg",
+        "template": "B0",
+        "N": 4,
+        "slots": [
+          [
+            "H000",
+            0
+          ],
+          [
+            "H000",
+            1
+          ],
+          [
+            "H000",
+            2
+          ],
+          [
+            "H000",
+            3
+          ]
+        ],
+        "basis": "S01 mixed task scenario or explicit arithmetic fixture, no field validation",
+        "duration_s": 900,
+        "configuration": "SD-01"
+      },
+      "hosts": {
+        "H000": {
+          "cards": 4,
+          "gpu_model": "H100",
+          "gpu_tdp_W": 700,
+          "cpu_model": "EPYC9554",
+          "cpu_tdps_W": [
+            360,
+            360
+          ]
+        }
+      }
+    },
+    "reason": "training: configuration/N/template conflict"
+  },
+  {
+    "inputs": {
+      "job": {
+        "job_id": "ambiguous",
+        "template": "B0",
+        "N": 4,
+        "slots": [
+          [
+            "H000",
+            0
+          ],
+          [
+            "H000",
+            1
+          ],
+          [
+            "H000",
+            2
+          ],
+          [
+            "H000",
+            3
+          ]
+        ],
+        "basis": "S01 mixed task scenario or explicit arithmetic fixture, no field validation",
+        "duration_s": 900
+      },
+      "hosts": {
+        "H000": {
+          "cards": 4,
+          "gpu_model": "Scenario-980",
+          "gpu_tdp_W": 980,
+          "cpu_model": [
+            "EPYC9554",
+            "EPYC9654"
+          ],
+          "cpu_tdps_W": [
+            300
+          ]
+        }
+      }
+    },
+    "reason": "training: ambiguous cpu_model"
+  },
+  {
+    "inputs": {
+      "job": {
+        "job_id": "wrong_size",
+        "template": "B0",
+        "N": 4,
+        "slots": [
+          [
+            "H000",
+            0
+          ],
+          [
+            "H000",
+            1
+          ],
+          [
+            "H000",
+            2
+          ],
+          [
+            "H000",
+            3
+          ]
+        ],
+        "basis": "S01 mixed task scenario or explicit arithmetic fixture, no field validation",
+        "duration_s": 900
+      },
+      "hosts": {
+        "H000": {
+          "cards": 4,
+          "gpu_model": "Scenario-980",
+          "gpu_tdp_W": 980,
+          "cpu_model": "Scenario-300",
+          "cpu_tdps_W": [
+            300
+          ],
+          "limit_W": [
+            500
+          ]
+        }
+      }
+    },
+    "reason": "training: limit_W by slot"
+  },
+  {
+    "inputs": {
+      "job": {
+        "job_id": "bad_limit",
+        "template": "B0",
+        "N": 4,
+        "slots": [
+          [
+            "H000",
+            0
+          ],
+          [
+            "H000",
+            1
+          ],
+          [
+            "H000",
+            2
+          ],
+          [
+            "H000",
+            3
+          ]
+        ],
+        "basis": "S01 mixed task scenario or explicit arithmetic fixture, no field validation",
+        "duration_s": 900
+      },
+      "hosts": {
+        "H000": {
+          "cards": 4,
+          "gpu_model": "Scenario-980",
+          "gpu_tdp_W": 980,
+          "cpu_model": "Scenario-300",
+          "cpu_tdps_W": [
+            300
+          ],
+          "limit_W": -1
+        }
+      }
+    },
+    "reason": "training: limit_W"
+  },
+  {
+    "inputs": {
+      "job": {
+        "job_id": "invalid_TDP",
+        "template": "B0",
+        "N": 4,
+        "slots": [
+          [
+            "H000",
+            0
+          ],
+          [
+            "H000",
+            1
+          ],
+          [
+            "H000",
+            2
+          ],
+          [
+            "H000",
+            3
+          ]
+        ],
+        "basis": "S01 mixed task scenario or explicit arithmetic fixture, no field validation",
+        "duration_s": 900
+      },
+      "hosts": {
+        "H000": {
+          "cards": 4,
+          "gpu_model": "Scenario-980",
+          "gpu_tdp_W": 980,
+          "cpu_model": "Scenario-300",
+          "cpu_tdps_W": [
+            360,
+            -1
+          ]
+        }
+      }
+    },
+    "reason": "training: cpu_tdps_W"
+  },
+  {
+    "inputs": {
+      "job": {
+        "job_id": "bad_platform",
+        "template": "B0",
+        "N": 4,
+        "slots": [
+          [
+            "H000",
+            0
+          ],
+          [
+            "H000",
+            1
+          ],
+          [
+            "H000",
+            2
+          ],
+          [
+            "H000",
+            3
+          ]
+        ],
+        "basis": "S01 mixed task scenario or explicit arithmetic fixture, no field validation",
+        "duration_s": 900
+      },
+      "hosts": {
+        "H000": {
+          "cards": 4,
+          "gpu_model": "Scenario-980",
+          "gpu_tdp_W": 980,
+          "cpu_model": "Scenario-300",
+          "cpu_tdps_W": [
+            300
+          ],
+          "platform": "Kestrel_EPYC9554x2_H100x4"
+        }
+      }
+    },
+    "reason": "training: Kestrel platform conflict"
+  }
+]

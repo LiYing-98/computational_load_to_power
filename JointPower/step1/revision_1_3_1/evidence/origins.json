@@ -1,0 +1,77 @@
+{
+ "imports": {
+  "cli": {
+   "path": "JointPower/step1/revision_1_3_1/cli.py",
+   "sha256": "3d4aabbc829d84180b40b4d93c7aee2a2b183952ad6eb4fe956686e0ca894193"
+  },
+  "src.backend": {
+   "path": "JointPower/step1/revision_1_3_1/src/backend.py",
+   "sha256": "3782f2ffb8b0b624cbc694da7ee87cf1bf9f55e2d4cb2c40c9b4150edd747551"
+  },
+  "src.catalog": {
+   "path": "JointPower/step1/revision_1_3_1/src/catalog.py",
+   "sha256": "5af9052930e25e68ab822940cb507e3f19b49b6b937808819f32056262549399"
+  },
+  "src.checkpoint": {
+   "path": "JointPower/step1/revision_1_3_1/src/checkpoint.py",
+   "sha256": "8ed96be2b6cafb0bfecbb953658635f0aa58ea8169d941ed5b2fde726ba02bee"
+  },
+  "src.examples": {
+   "path": "JointPower/step1/revision_1_3_1/src/examples.py",
+   "sha256": "42ddc1ce383773e49141d8c1985ffe430657834f19da9667209d612db80661fd"
+  },
+  "src.facility": {
+   "path": "JointPower/step1/revision_1_3_1/src/facility.py",
+   "sha256": "aff0c69236e8a7ec35ecd3f3a3f157b3655a1f52d4b5b5f3e1ede7c1daf239d3"
+  },
+  "src.features": {
+   "path": "JointPower/step1/revision_1_3_1/src/features.py",
+   "sha256": "0d4223cfbc6df3cc5d7d1be0e97ed98877b4380700a5e6ae63b5c384ca1d9927"
+  },
+  "src.gpu": {
+   "path": "JointPower/step1/revision_1_3_1/src/gpu.py",
+   "sha256": "30b3068a28f93466edbc9d418ad43988bb33c9818428b86fcd08a4ddab429df3"
+  },
+  "src.meter": {
+   "path": "JointPower/step1/revision_1_3_1/src/meter.py",
+   "sha256": "ae0e273e0f6244aa102a0abb9ee376bc9aed522d39e51cca2080765dba2f7f85"
+  },
+  "src.schema": {
+   "path": "JointPower/step1/revision_1_3_1/src/schema.py",
+   "sha256": "9e926f6f2f7683ad2e193a0bd94489e51fc8bcec262f14ae7cca8a0b08b6fb9c"
+  },
+  "src.train": {
+   "path": "JointPower/step1/revision_1_3_1/src/train.py",
+   "sha256": "d873960fd23955a81625ebbd815ce1a95dfe4c01d82cae6f39786808dab4028a"
+  },
+  "step8.revision_2.predict": {
+   "path": "step8/revision_2/predict.py",
+   "sha256": "87731047f64d18d8372484ff8fdb779bf02505f919abc86ef904c11e7fdd2b81"
+  },
+  "step8_exp_1_2.revision_2.raw_ratio_v2": {
+   "path": "step8_exp_1_2/revision_2/raw_ratio_v2.py",
+   "sha256": "8ca9f6d8f1bdd6fc9ece8c4a3aaf46d0d7e77eebed0f32872180956ea8a3ec48"
+  }
+ },
+ "functions": {
+  "validate_config": "JointPower.step1.revision_1_3_1.src.schema",
+  "resolve_models": "JointPower.step1.revision_1_3_1.src.schema",
+  "predict_snapshot": "JointPower.step1.revision_1_3_1.src.backend",
+  "simulate_period": "JointPower.step1.revision_1_3_1.src.backend",
+  "resume_simulation": "JointPower.step1.revision_1_3_1.src.backend"
+ },
+ "rules": {
+  "joint": "JP-1.3.1",
+  "assignment": "bidirectional-2",
+  "non_gpu": "host-AC-2",
+  "checkpoint": "JP131-state-1",
+  "reference": "S8R2.1",
+  "ratio": "raw_ratio_v2",
+  "cooling": "cooling21/2.1.2",
+  "training": "Step7 revision + S01 F",
+  "formal": false
+ },
+ "static": "JP1.3.1/static.2",
+ "runtime_link_to_base": false,
+ "professional_layer_digest": "f1303902f185fe6d8cbc178b914964a475a3269367eabf4bcfc12169eee954dc"
+}
