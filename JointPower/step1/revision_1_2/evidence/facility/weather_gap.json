@@ -1,0 +1,1510 @@
+{
+  "label": "JP_1_1",
+  "site": {
+    "facility_id": "DXdemo",
+    "site_id": "Demo",
+    "layout_version": "demo-v1",
+    "thermal_id": "DX_DAY_V1",
+    "thermal_config": "External/Cooling/step1/revision/examples/day.json",
+    "initial": {
+      "T_C": 24.25,
+      "Q_prev_kW": 24.0
+    },
+    "control_mode": "A",
+    "conditioned_zones": 1,
+    "it_heat_fraction": 1,
+    "shared_profile": "demo32",
+    "aux_kW": 4.0,
+    "eta_IT": 0.95,
+    "eta_nonIT": 0.98,
+    "evidence": "synthetic",
+    "formal": false
+  },
+  "spec": {
+    "case_id": "C2R_DRY_3X34",
+    "site_id": "Demo",
+    "evidence": "synthetic_scenario",
+    "formal": false,
+    "template_note": "3 units, one-side effective air flow specified. No site calibration.",
+    "room": {
+      "length_m": 50,
+      "width_m": 20,
+      "height_m": 5,
+      "wall_exposed_m2": 700,
+      "roof_exposed_m2": 1000,
+      "wall_U_W_m2K": 0.5,
+      "roof_U_W_m2K": 0.5,
+      "solar_area_m2": 1000,
+      "solar_effective_fraction": 0.02,
+      "ach_per_h": 0.2,
+      "light_W_m2": 3,
+      "other_sensible_kW": 1,
+      "it_heat_fraction": 1,
+      "air_volume_m3": 5000,
+      "rho_kg_m3": 1.2,
+      "cp_kJ_kgK": 1.005
+    },
+    "mass": {
+      "mode": "C1",
+      "k_C": 5,
+      "components": null
+    },
+    "dx": {
+      "kind": "equivalent_air_cooled_DX_net_sensible_inclusive",
+      "n_enabled": 8,
+      "q_rated_per_unit_kW": 100,
+      "p_rated_per_unit_kW": 25,
+      "t_in_rated_C": 24,
+      "t_out_rated_C": 35,
+      "evap_gap_K": 12,
+      "cond_gap_K": 10,
+      "room_domain_C": [
+        20,
+        30
+      ],
+      "outside_domain_C": [
+        -10,
+        45
+      ],
+      "available_cooling_kW": 800,
+      "auxiliary_included": true,
+      "part_load_factor": 1,
+      "cop_min_outdoor_C": 10
+    },
+    "fc": {
+      "kind": "equivalent_dry_indirect_air_net_sensible",
+      "enabled": true,
+      "room_domain_C": [
+        20,
+        30
+      ],
+      "outside_domain_C": [
+        -10,
+        25
+      ],
+      "Q_limit_kWth": 800,
+      "parameter_source": "physical",
+      "profile": "dry_plate_3x34",
+      "unit_m3_s": 34,
+      "n_enabled": 3,
+      "epsilon_net": 0.55,
+      "rho_kg_m3": 1.2,
+      "cp_J_kgK": 1005,
+      "dp_eq_Pa": 700,
+      "eta_eq": 0.65,
+      "Vmax_m3_s": 102
+    },
+    "shared_capacity_kWth": 800,
+    "control": {
+      "initial_C": 24,
+      "normal_target_C": 24,
+      "scenario_band_C": [
+        22,
+        26
+      ],
+      "restore_tau_s": 180,
+      "ramp_kWth_s": 30,
+      "q_initial": "balanced",
+      "dt_s": 5,
+      "refine_dt_s": 2.5,
+      "recovery_tol_K": 0.1,
+      "recovery_tol_kWe": 1,
+      "hold_s": 300
+    },
+    "control_mode": "A",
+    "initial_preference": "DX",
+    "strategies": {
+      "fixed": {
+        "center_C": 13,
+        "half_band_K": 1,
+        "entry_margin_K": 2,
+        "cap_reentry_fraction": 0.005
+      },
+      "capacity": {
+        "entry_margin_K": 2,
+        "cap_reentry_fraction": 0.005
+      }
+    },
+    "weather_source": "synthetic_hourly_hold",
+    "timezone": "+08:00",
+    "start": "2026-01-01T00:00:00+08:00",
+    "end_exclusive": "2026-01-02T00:00:00+08:00",
+    "it_boundary": "site_IT_AC_input",
+    "annual_it_kWh": 3942000,
+    "parameter_role": "engineering_estimate"
+  },
+  "records": [
+    {
+      "inputs": {
+        "start": "2026-01-01T00:00:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 14.71643507744709,
+        "T_out_C": 27.464466,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 11.857775077447089,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T00:15:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 14.71643507744709,
+        "T_out_C": 27.464466,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 11.857775077447089,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T00:30:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 14.71643507744709,
+        "T_out_C": 27.464466,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 11.857775077447089,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T00:45:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 14.71643507744709,
+        "T_out_C": 27.464466,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 11.857775077447089,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T01:00:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 14.729676825570342,
+        "T_out_C": 26.669873,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 11.871016825570342,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T01:15:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 14.729676825570342,
+        "T_out_C": 26.669873,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 11.871016825570342,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T01:30:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 14.729676825570342,
+        "T_out_C": 26.669873,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 11.871016825570342,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T01:45:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 14.729676825570342,
+        "T_out_C": 26.669873,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 11.871016825570342,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T02:00:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 14.457234728513273,
+        "T_out_C": 26.170371,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 11.598574728513272,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T02:15:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 14.457234728513273,
+        "T_out_C": 26.170371,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 11.598574728513272,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T02:30:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 14.457234728513273,
+        "T_out_C": 26.170371,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 11.598574728513272,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T02:45:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 14.457234728513273,
+        "T_out_C": 26.170371,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 11.598574728513272,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T03:00:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 14.592688014471102,
+        "T_out_C": 26.0,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 11.734028014471102,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T03:15:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 14.592688014471102,
+        "T_out_C": 26.0,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 11.734028014471102,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T03:30:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 14.592688014471102,
+        "T_out_C": 26.0,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 11.734028014471102,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T03:45:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 14.592688014471102,
+        "T_out_C": 26.0,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 11.734028014471102,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T04:00:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 14.921702286058805,
+        "T_out_C": 26.170371,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.063042286058804,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T04:15:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 14.921702286058805,
+        "T_out_C": 26.170371,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.063042286058804,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T04:30:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 14.921702286058805,
+        "T_out_C": 26.170371,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.063042286058804,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T04:45:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 14.921702286058805,
+        "T_out_C": 26.170371,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.063042286058804,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T05:00:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.191481256711374,
+        "T_out_C": 26.669873,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.332821256711373,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T05:15:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.191481256711374,
+        "T_out_C": 26.669873,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.332821256711373,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T05:30:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.191481256711374,
+        "T_out_C": 26.669873,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.332821256711373,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T05:45:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.191481256711374,
+        "T_out_C": 26.669873,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.332821256711373,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T06:00:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.737807424879273,
+        "T_out_C": 27.464466,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.879147424879273,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T06:15:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.737807424879273,
+        "T_out_C": 27.464466,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.879147424879273,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T06:30:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.737807424879273,
+        "T_out_C": 27.464466,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.879147424879273,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T06:45:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.737807424879273,
+        "T_out_C": 27.464466,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.879147424879273,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T07:00:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.30561939536491,
+        "T_out_C": 28.5,
+        "solar_W_m2": 181.173332,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.44695939536491,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T07:15:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.30561939536491,
+        "T_out_C": 28.5,
+        "solar_W_m2": 181.173332,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.44695939536491,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T07:30:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.30561939536491,
+        "T_out_C": 28.5,
+        "solar_W_m2": 181.173332,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.44695939536491,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T07:45:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.30561939536491,
+        "T_out_C": 28.5,
+        "solar_W_m2": 181.173332,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.44695939536491,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T08:00:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.511092847247609,
+        "T_out_C": 14.99,
+        "solar_W_m2": 350.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.652432847247608,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T08:15:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.511092847247609,
+        "T_out_C": 14.99,
+        "solar_W_m2": 350.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.652432847247608,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T08:30:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.511092847247609,
+        "T_out_C": 14.99,
+        "solar_W_m2": 350.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.652432847247608,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T08:45:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.511092847247609,
+        "T_out_C": 14.99,
+        "solar_W_m2": 350.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.652432847247608,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T09:00:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 14.935728119810166,
+        "T_out_C": 31.0,
+        "solar_W_m2": 494.974747,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.077068119810166,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T09:15:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 14.935728119810166,
+        "T_out_C": 31.0,
+        "solar_W_m2": 494.974747,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.077068119810166,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T09:30:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 14.935728119810166,
+        "T_out_C": 31.0,
+        "solar_W_m2": 494.974747,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.077068119810166,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T09:45:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 14.935728119810166,
+        "T_out_C": 31.0,
+        "solar_W_m2": 494.974747,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.077068119810166,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T10:00:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 14.962376179041579,
+        "T_out_C": 32.294095,
+        "solar_W_m2": 606.217783,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.103716179041578,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T10:15:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 14.962376179041579,
+        "T_out_C": 32.294095,
+        "solar_W_m2": 606.217783,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.103716179041578,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T10:30:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 14.962376179041579,
+        "T_out_C": 32.294095,
+        "solar_W_m2": 606.217783,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.103716179041578,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T10:45:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 14.962376179041579,
+        "T_out_C": 32.294095,
+        "solar_W_m2": 606.217783,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.103716179041578,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T11:00:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.078526976118665,
+        "T_out_C": 33.5,
+        "solar_W_m2": 676.148078,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.219866976118665,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T11:15:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.078526976118665,
+        "T_out_C": 33.5,
+        "solar_W_m2": 676.148078,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.219866976118665,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T11:30:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.078526976118665,
+        "T_out_C": 33.5,
+        "solar_W_m2": 676.148078,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.219866976118665,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T11:45:00+08:00",
+        "duration_s": 300,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.078526976118665,
+        "T_out_C": 33.5,
+        "solar_W_m2": 676.148078,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.219866976118665,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T11:50:00+08:00",
+        "duration_s": 600,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 25.65596134337958,
+        "T_out_C": 33.5,
+        "solar_W_m2": 676.148078,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 22.79730134337958,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T12:00:00+08:00",
+        "duration_s": 600,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 25.293869444708005,
+        "T_out_C": 34.535534,
+        "solar_W_m2": 700.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 22.435209444708004,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T12:10:00+08:00",
+        "duration_s": 300,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.01643507744709,
+        "T_out_C": 34.535534,
+        "solar_W_m2": 700.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.15777507744709,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T12:15:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.01643507744709,
+        "T_out_C": 34.535534,
+        "solar_W_m2": 700.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.15777507744709,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T12:30:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.01643507744709,
+        "T_out_C": 34.535534,
+        "solar_W_m2": 700.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.15777507744709,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T12:45:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.01643507744709,
+        "T_out_C": 34.535534,
+        "solar_W_m2": 700.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.15777507744709,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T13:00:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.029676825570343,
+        "T_out_C": 35.330127,
+        "solar_W_m2": 676.148078,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.171016825570343,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T13:15:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.029676825570343,
+        "T_out_C": 35.330127,
+        "solar_W_m2": 676.148078,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.171016825570343,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T13:30:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.029676825570343,
+        "T_out_C": 35.330127,
+        "solar_W_m2": 676.148078,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.171016825570343,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T13:45:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.029676825570343,
+        "T_out_C": 35.330127,
+        "solar_W_m2": 676.148078,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.171016825570343,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T14:00:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 14.757234728513273,
+        "T_out_C": 35.829629,
+        "solar_W_m2": 606.217783,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 11.898574728513273,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T14:15:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 14.757234728513273,
+        "T_out_C": 35.829629,
+        "solar_W_m2": 606.217783,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 11.898574728513273,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T14:30:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 14.757234728513273,
+        "T_out_C": 35.829629,
+        "solar_W_m2": 606.217783,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 11.898574728513273,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T14:45:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 14.757234728513273,
+        "T_out_C": 35.829629,
+        "solar_W_m2": 606.217783,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 11.898574728513273,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T15:00:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 14.892688014471103,
+        "T_out_C": 36.0,
+        "solar_W_m2": 494.974747,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.034028014471103,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T15:15:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 14.892688014471103,
+        "T_out_C": 36.0,
+        "solar_W_m2": 494.974747,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.034028014471103,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T15:30:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 14.892688014471103,
+        "T_out_C": 36.0,
+        "solar_W_m2": 494.974747,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.034028014471103,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T15:45:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 14.892688014471103,
+        "T_out_C": 36.0,
+        "solar_W_m2": 494.974747,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.034028014471103,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T16:00:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.221702286058806,
+        "T_out_C": 35.829629,
+        "solar_W_m2": 350.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.363042286058805,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T16:15:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.221702286058806,
+        "T_out_C": 35.829629,
+        "solar_W_m2": 350.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.363042286058805,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T16:30:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.221702286058806,
+        "T_out_C": 35.829629,
+        "solar_W_m2": 350.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.363042286058805,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T16:45:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.221702286058806,
+        "T_out_C": 35.829629,
+        "solar_W_m2": 350.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.363042286058805,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T17:00:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.491481256711374,
+        "T_out_C": 35.330127,
+        "solar_W_m2": 181.173332,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.632821256711374,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T17:15:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.491481256711374,
+        "T_out_C": 35.330127,
+        "solar_W_m2": 181.173332,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.632821256711374,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T17:30:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.491481256711374,
+        "T_out_C": 35.330127,
+        "solar_W_m2": 181.173332,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.632821256711374,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T17:45:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.491481256711374,
+        "T_out_C": 35.330127,
+        "solar_W_m2": 181.173332,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.632821256711374,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T18:00:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 16.037807424879272,
+        "T_out_C": 34.535534,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 13.179147424879273,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T18:15:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 16.037807424879272,
+        "T_out_C": 34.535534,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 13.179147424879273,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T18:30:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 16.037807424879272,
+        "T_out_C": 34.535534,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 13.179147424879273,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T18:45:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 16.037807424879272,
+        "T_out_C": 34.535534,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 13.179147424879273,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T19:00:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.605619395364911,
+        "T_out_C": 33.5,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.746959395364911,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T19:15:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.605619395364911,
+        "T_out_C": 33.5,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.746959395364911,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T19:30:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.605619395364911,
+        "T_out_C": 33.5,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.746959395364911,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T19:45:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.605619395364911,
+        "T_out_C": 33.5,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.746959395364911,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T20:00:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.81109284724761,
+        "T_out_C": 32.294095,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.952432847247609,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T20:15:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.81109284724761,
+        "T_out_C": 32.294095,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.952432847247609,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T20:30:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.81109284724761,
+        "T_out_C": 32.294095,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.952432847247609,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T20:45:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.81109284724761,
+        "T_out_C": 32.294095,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.952432847247609,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T21:00:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.235728119810167,
+        "T_out_C": 31.0,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.377068119810167,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T21:15:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.235728119810167,
+        "T_out_C": 31.0,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.377068119810167,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T21:30:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.235728119810167,
+        "T_out_C": 31.0,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.377068119810167,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T21:45:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.235728119810167,
+        "T_out_C": 31.0,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.377068119810167,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T22:00:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.26237617904158,
+        "T_out_C": 29.705905,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.403716179041579,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T22:15:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.26237617904158,
+        "T_out_C": 29.705905,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.403716179041579,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T22:30:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.26237617904158,
+        "T_out_C": 29.705905,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.403716179041579,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T22:45:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.26237617904158,
+        "T_out_C": 29.705905,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.403716179041579,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T23:00:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 14.983874618577127,
+        "T_out_C": 28.5,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.125214618577127,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T23:15:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 14.983874618577127,
+        "T_out_C": 28.5,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.125214618577127,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T23:30:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 14.983874618577127,
+        "T_out_C": 28.5,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.125214618577127,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T23:45:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 14.983874618577127,
+        "T_out_C": 28.5,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.125214618577127,
+      "shared_kW": 2.85866
+    }
+  ]
+}

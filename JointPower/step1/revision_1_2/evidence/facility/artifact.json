@@ -1,0 +1,278 @@
+{
+  "label": "JP_1_1",
+  "site": {
+    "facility_id": "DXdemo",
+    "site_id": "Demo",
+    "layout_version": "demo-v1",
+    "thermal_id": "DX_DAY_V1",
+    "thermal_config": "External/Cooling/step1/revision/examples/day.json",
+    "initial": {
+      "T_C": 24.25,
+      "Q_prev_kW": 24.0
+    },
+    "control_mode": "A",
+    "conditioned_zones": 1,
+    "it_heat_fraction": 1,
+    "shared_profile": "demo32",
+    "aux_kW": 4.0,
+    "eta_IT": 0.95,
+    "eta_nonIT": 0.98,
+    "evidence": "synthetic",
+    "formal": false
+  },
+  "spec": {
+    "case_id": "C2R_DRY_3X34",
+    "site_id": "Demo",
+    "evidence": "synthetic_scenario",
+    "formal": false,
+    "template_note": "3 units, one-side effective air flow specified. No site calibration.",
+    "room": {
+      "length_m": 50,
+      "width_m": 20,
+      "height_m": 5,
+      "wall_exposed_m2": 700,
+      "roof_exposed_m2": 1000,
+      "wall_U_W_m2K": 0.5,
+      "roof_U_W_m2K": 0.5,
+      "solar_area_m2": 1000,
+      "solar_effective_fraction": 0.02,
+      "ach_per_h": 0.2,
+      "light_W_m2": 3,
+      "other_sensible_kW": 1,
+      "it_heat_fraction": 1,
+      "air_volume_m3": 5000,
+      "rho_kg_m3": 1.2,
+      "cp_kJ_kgK": 1.005
+    },
+    "mass": {
+      "mode": "C1",
+      "k_C": 5,
+      "components": null
+    },
+    "dx": {
+      "kind": "equivalent_air_cooled_DX_net_sensible_inclusive",
+      "n_enabled": 8,
+      "q_rated_per_unit_kW": 100,
+      "p_rated_per_unit_kW": 25,
+      "t_in_rated_C": 24,
+      "t_out_rated_C": 35,
+      "evap_gap_K": 12,
+      "cond_gap_K": 10,
+      "room_domain_C": [
+        20,
+        30
+      ],
+      "outside_domain_C": [
+        -10,
+        45
+      ],
+      "available_cooling_kW": 800,
+      "auxiliary_included": true,
+      "part_load_factor": 1,
+      "cop_min_outdoor_C": 10
+    },
+    "fc": {
+      "kind": "equivalent_dry_indirect_air_net_sensible",
+      "enabled": true,
+      "room_domain_C": [
+        20,
+        30
+      ],
+      "outside_domain_C": [
+        -10,
+        25
+      ],
+      "Q_limit_kWth": 800,
+      "parameter_source": "physical",
+      "profile": "dry_plate_3x34",
+      "unit_m3_s": 34,
+      "n_enabled": 3,
+      "epsilon_net": 0.55,
+      "rho_kg_m3": 1.2,
+      "cp_J_kgK": 1005,
+      "dp_eq_Pa": 700,
+      "eta_eq": 0.65,
+      "Vmax_m3_s": 102
+    },
+    "shared_capacity_kWth": 800,
+    "control": {
+      "initial_C": 24,
+      "normal_target_C": 24,
+      "scenario_band_C": [
+        22,
+        26
+      ],
+      "restore_tau_s": 180,
+      "ramp_kWth_s": 30,
+      "q_initial": "balanced",
+      "dt_s": 5,
+      "refine_dt_s": 2.5,
+      "recovery_tol_K": 0.1,
+      "recovery_tol_kWe": 1,
+      "hold_s": 300
+    },
+    "control_mode": "A",
+    "initial_preference": "DX",
+    "strategies": {
+      "fixed": {
+        "center_C": 13,
+        "half_band_K": 1,
+        "entry_margin_K": 2,
+        "cap_reentry_fraction": 0.005
+      },
+      "capacity": {
+        "entry_margin_K": 2,
+        "cap_reentry_fraction": 0.005
+      }
+    },
+    "weather_source": "synthetic_hourly_hold",
+    "timezone": "+08:00",
+    "start": "2026-01-01T11:00:00+08:00",
+    "end_exclusive": "2026-01-01T13:00:00+08:00",
+    "it_boundary": "site_IT_AC_input",
+    "annual_it_kWh": 3942000,
+    "parameter_role": "engineering_estimate"
+  },
+  "records": [
+    {
+      "inputs": {
+        "start": "2026-01-01T11:00:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 14.581153782882584,
+        "T_out_C": 28.5,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 11.722493782882584,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T11:15:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 14.581153782882584,
+        "T_out_C": 28.5,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 11.722493782882584,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T11:30:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 14.581153782882584,
+        "T_out_C": 28.5,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 11.722493782882584,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T11:45:00+08:00",
+        "duration_s": 300,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 14.581153782882584,
+        "T_out_C": 28.5,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 11.722493782882584,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T11:50:00+08:00",
+        "duration_s": 600,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 25.158588150143498,
+        "T_out_C": 28.5,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 22.299928150143497,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T12:00:00+08:00",
+        "duration_s": 600,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 25.385400626483886,
+        "T_out_C": 27.464466,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 22.526740626483885,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T12:10:00+08:00",
+        "duration_s": 300,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.107966259222971,
+        "T_out_C": 27.464466,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.249306259222971,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T12:15:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.107966259222971,
+        "T_out_C": 27.464466,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.249306259222971,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T12:30:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.107966259222971,
+        "T_out_C": 27.464466,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.249306259222971,
+      "shared_kW": 2.85866
+    },
+    {
+      "inputs": {
+        "start": "2026-01-01T12:45:00+08:00",
+        "duration_s": 900,
+        "site_id": "Demo",
+        "boundary": "site_IT_AC_input",
+        "it_kW": 15.107966259222971,
+        "T_out_C": 27.464466,
+        "solar_W_m2": 0.0,
+        "source": "synthetic_hourly_hold"
+      },
+      "server_kW": 12.249306259222971,
+      "shared_kW": 2.85866
+    }
+  ]
+}

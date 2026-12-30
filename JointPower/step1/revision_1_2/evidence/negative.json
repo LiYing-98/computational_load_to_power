@@ -1,0 +1,1905 @@
+{
+ "summary": {
+  "A02": {
+   "tested": 21,
+   "passed": 21,
+   "expected_rejections": 14,
+   "not_run": 0,
+   "max_abs_diff": 0.0,
+   "status": "PASS"
+  },
+  "A06": {
+   "tested": 26,
+   "passed": 26,
+   "expected_rejections": 23,
+   "not_run": 0,
+   "max_abs_diff": 0.0,
+   "status": "PASS"
+  },
+  "A08": {
+   "tested": 27,
+   "passed": 27,
+   "expected_rejections": 20,
+   "not_run": 0,
+   "max_abs_diff": 0.0,
+   "status": "PASS"
+  },
+  "A12": {
+   "tested": 23,
+   "passed": 23,
+   "expected_rejections": 22,
+   "not_run": 0,
+   "max_abs_diff": 0.0,
+   "status": "PASS"
+  },
+  "A13": {
+   "tested": 39,
+   "passed": 39,
+   "expected_rejections": 39,
+   "not_run": 0,
+   "max_abs_diff": 0.0,
+   "status": "PASS"
+  }
+ },
+ "cases": [
+  {
+   "id": "A02-01",
+   "gate": "A02",
+   "test": "invalid GPU TDP",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "GPU TDP",
+   "passed": true,
+   "actual": "reject",
+   "message": "GPU TDP"
+  },
+  {
+   "id": "A02-02",
+   "gate": "A02",
+   "test": "zero CPU TDP",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "CPU TDP",
+   "passed": true,
+   "actual": "reject",
+   "message": "H1 CPU TDP"
+  },
+  {
+   "id": "A02-03",
+   "gate": "A02",
+   "test": "per-slot limits wrong length",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "limit size",
+   "passed": true,
+   "actual": "reject",
+   "message": "limit size"
+  },
+  {
+   "id": "A02-04",
+   "gate": "A02",
+   "test": "unphysical limit",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "limit",
+   "passed": true,
+   "actual": "reject",
+   "message": "limit"
+  },
+  {
+   "id": "A02-05",
+   "gate": "A02",
+   "test": "AC state missing source",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "states source",
+   "passed": true,
+   "actual": "reject",
+   "message": "states source H1"
+  },
+  {
+   "id": "A02-06",
+   "gate": "A02",
+   "test": "negative idle power",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "idle",
+   "passed": true,
+   "actual": "reject",
+   "message": "H1idle"
+  },
+  {
+   "id": "A02-07",
+   "gate": "A02",
+   "test": "hardware mismatch",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "GPU mismatch",
+   "passed": true,
+   "actual": "reject",
+   "message": "GPU mismatch i1"
+  },
+  {
+   "id": "A02-08",
+   "gate": "A02",
+   "test": "physical rating conflicts with feature",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "rated power",
+   "passed": true,
+   "actual": "reject",
+   "message": "rated power conflict i1"
+  },
+  {
+   "id": "A02-09",
+   "gate": "A02",
+   "test": "aggregate station count",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "inventory",
+   "passed": true,
+   "actual": "reject",
+   "message": "site inventory mismatch"
+  },
+  {
+   "id": "A02-10",
+   "gate": "A02",
+   "test": "eta IT above unity",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "eta_IT",
+   "passed": true,
+   "actual": "reject",
+   "message": "site.eta_IT"
+  },
+  {
+   "id": "A02-11",
+   "gate": "A02",
+   "test": "zero non-IT efficiency",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "eta_nonIT",
+   "passed": true,
+   "actual": "reject",
+   "message": "site.eta_nonIT"
+  },
+  {
+   "id": "A02-12",
+   "gate": "A02",
+   "test": "unknown strategy",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "strategy",
+   "passed": true,
+   "actual": "reject",
+   "message": "thermal site/strategy"
+  },
+  {
+   "id": "A06-01",
+   "gate": "A06",
+   "test": "instance loses slot",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "instance cards",
+   "passed": true,
+   "actual": "reject",
+   "message": "instance cards i1"
+  },
+  {
+   "id": "A06-02",
+   "gate": "A06",
+   "test": "occupied slot repeated",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "slot collision",
+   "passed": true,
+   "actual": "reject",
+   "message": "slot collision ['H1', 0]"
+  },
+  {
+   "id": "A06-03",
+   "gate": "A06",
+   "test": "out-of-bounds slot",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "host/slot",
+   "passed": true,
+   "actual": "reject",
+   "message": "host/slot ['H1', 8]"
+  },
+  {
+   "id": "A06-04",
+   "gate": "A06",
+   "test": "boolean slot",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "host/slot",
+   "passed": true,
+   "actual": "reject",
+   "message": "host/slot ['H1', True]"
+  },
+  {
+   "id": "A06-05",
+   "gate": "A06",
+   "test": "bare card shares occupied slot",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "slot collision",
+   "passed": true,
+   "actual": "reject",
+   "message": "slot collision ['H2', 0]"
+  },
+  {
+   "id": "A06-06",
+   "gate": "A06",
+   "test": "card state unknown",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "nonrun state",
+   "passed": true,
+   "actual": "reject",
+   "message": "nonrun state"
+  },
+  {
+   "id": "A06-07",
+   "gate": "A06",
+   "test": "off host still running",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "state collision",
+   "passed": true,
+   "actual": "reject",
+   "message": "state collision ['H1', 0]"
+  },
+  {
+   "id": "A06-08",
+   "gate": "A06",
+   "test": "unknown physical host",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "host/slot",
+   "passed": true,
+   "actual": "reject",
+   "message": "host/slot ['H0', 0]"
+  },
+  {
+   "id": "A06-09",
+   "gate": "A06",
+   "test": "shared total differs from parts",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "online + batch",
+   "passed": true,
+   "actual": "reject",
+   "message": "rho_exec != online + batch"
+  },
+  {
+   "id": "A06-10",
+   "gate": "A06",
+   "test": "same-host swaps with unchanged slot count",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "layout binding",
+   "passed": true,
+   "actual": "reject",
+   "message": "layout binding instance/i1 2026-02-01T10:00:00+08:00"
+  },
+  {
+   "id": "A06-11",
+   "gate": "A06",
+   "test": "wrong-host swaps with unchanged slot count",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "layout binding",
+   "passed": true,
+   "actual": "reject",
+   "message": "layout binding instance/i1 2026-02-01T10:00:00+08:00"
+  },
+  {
+   "id": "A06-12",
+   "gate": "A06",
+   "test": "missing states",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "host state",
+   "passed": true,
+   "actual": "reject",
+   "message": "missing or overlapping host state 2026-02-01T10:00:00+08:00"
+  },
+  {
+   "id": "A06-13",
+   "gate": "A06",
+   "test": "missing bare",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "missing active slot",
+   "passed": true,
+   "actual": "reject",
+   "message": "missing active slot H2"
+  },
+  {
+   "id": "A06-14",
+   "gate": "A06",
+   "test": "two simultaneous physical bindings",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "layout binding",
+   "passed": true,
+   "actual": "reject",
+   "message": "layout binding instance/i1 2026-02-01T10:00:00+08:00"
+  },
+  {
+   "id": "A06-15",
+   "gate": "A06",
+   "test": "cross-host without weights, unequal card limits",
+   "entry": "simulate_period",
+   "expected": "reject",
+   "expected_message": "cross-host needs weights",
+   "passed": true,
+   "actual": "reject",
+   "message": "cross-host needs weights i2"
+  },
+  {
+   "id": "A06-16",
+   "gate": "A06",
+   "test": "invalid allocation [0.25, 0.25, 0.25, 0.25] source=",
+   "entry": "simulate_period",
+   "expected": "reject",
+   "expected_message": "slot_weights|weight",
+   "passed": true,
+   "actual": "reject",
+   "message": "slot_weights"
+  },
+  {
+   "id": "A06-17",
+   "gate": "A06",
+   "test": "invalid allocation [0.25, 0.25, 0.25] source=fixture",
+   "entry": "simulate_period",
+   "expected": "reject",
+   "expected_message": "slot_weights|weight",
+   "passed": true,
+   "actual": "reject",
+   "message": "slot_weights"
+  },
+  {
+   "id": "A06-18",
+   "gate": "A06",
+   "test": "invalid allocation [0.25, 0.25, 0.25, 0.5] source=fixture",
+   "entry": "simulate_period",
+   "expected": "reject",
+   "expected_message": "slot_weights|weight",
+   "passed": true,
+   "actual": "reject",
+   "message": "slot_weights"
+  },
+  {
+   "id": "A06-19",
+   "gate": "A06",
+   "test": "invalid allocation [-0.5, 0.5, 0.5, 0.5] source=fixture",
+   "entry": "simulate_period",
+   "expected": "reject",
+   "expected_message": "slot_weights|weight",
+   "passed": true,
+   "actual": "reject",
+   "message": "weight"
+  },
+  {
+   "id": "A06-20",
+   "gate": "A06",
+   "test": "weighted host allocation normal",
+   "entry": "simulate_period",
+   "expected": "complete",
+   "expected_message": "",
+   "passed": true,
+   "actual": "complete",
+   "details": {
+    "slots": [
+     [
+      "H1",
+      4
+     ],
+     [
+      "H1",
+      5
+     ],
+     [
+      "H2",
+      2
+     ],
+     [
+      "H2",
+      3
+     ]
+    ],
+    "expected_weights": [
+     0.1,
+     0.2,
+     0.3,
+     0.4
+    ],
+    "weights": [
+     0.1,
+     0.2,
+     0.3,
+     0.4
+    ],
+    "used_W": 2843.4266859319714,
+    "allocation": {
+     "H1": {
+      "instance_id": "i2",
+      "slots": [
+       4,
+       5
+      ],
+      "fraction": 0.30000000000000004,
+      "W": 853.0280057795916
+     },
+     "H2": {
+      "instance_id": "i2",
+      "slots": [
+       2,
+       3
+      ],
+      "fraction": 0.7,
+      "W": 1990.39868015238
+     }
+    },
+    "max_abs_diff": 0.0
+   }
+  },
+  {
+   "id": "A06-21",
+   "gate": "A06",
+   "test": "weighted host allocation reversed",
+   "entry": "simulate_period",
+   "expected": "complete",
+   "expected_message": "",
+   "passed": true,
+   "actual": "complete",
+   "details": {
+    "slots": [
+     [
+      "H2",
+      3
+     ],
+     [
+      "H2",
+      2
+     ],
+     [
+      "H1",
+      5
+     ],
+     [
+      "H1",
+      4
+     ]
+    ],
+    "expected_weights": [
+     0.4,
+     0.3,
+     0.2,
+     0.1
+    ],
+    "weights": [
+     0.4,
+     0.3,
+     0.2,
+     0.1
+    ],
+    "used_W": 2843.4266859319714,
+    "allocation": {
+     "H1": {
+      "instance_id": "i2",
+      "slots": [
+       5,
+       4
+      ],
+      "fraction": 0.30000000000000004,
+      "W": 853.0280057795916
+     },
+     "H2": {
+      "instance_id": "i2",
+      "slots": [
+       3,
+       2
+      ],
+      "fraction": 0.7,
+      "W": 1990.39868015238
+     }
+    },
+    "max_abs_diff": 0.0
+   }
+  },
+  {
+   "id": "A06-22",
+   "gate": "A06",
+   "test": "declared cards mismatch",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "job N/slots",
+   "passed": true,
+   "actual": "reject",
+   "message": "job N/slots task"
+  },
+  {
+   "id": "A06-23",
+   "gate": "A06",
+   "test": "declared cards invalid",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "job N/slots",
+   "passed": true,
+   "actual": "reject",
+   "message": "job N/slots task"
+  },
+  {
+   "id": "A06-24",
+   "gate": "A06",
+   "test": "training duplicated slot",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "slot collision",
+   "passed": true,
+   "actual": "reject",
+   "message": "slot collision ['0', 1]"
+  },
+  {
+   "id": "A06-25",
+   "gate": "A06",
+   "test": "training placement swapped with bare",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "layout binding",
+   "passed": true,
+   "actual": "reject",
+   "message": "layout binding job/task 2026-02-01T10:00:00+08:00"
+  },
+  {
+   "id": "A08-01",
+   "gate": "A08",
+   "test": "M0 Rp in inference",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "wrong component domain",
+   "passed": true,
+   "actual": "reject",
+   "message": "wrong component domain H1"
+  },
+  {
+   "id": "A08-02",
+   "gate": "A08",
+   "test": "host source empty",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "source or boundary",
+   "passed": true,
+   "actual": "reject",
+   "message": "power source or boundary H1"
+  },
+  {
+   "id": "A08-03",
+   "gate": "A08",
+   "test": "wrong AC boundary",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "source or boundary",
+   "passed": true,
+   "actual": "reject",
+   "message": "power source or boundary H1"
+  },
+  {
+   "id": "A08-04",
+   "gate": "A08",
+   "test": "path ambiguous with both decompositions",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "explicit path",
+   "passed": true,
+   "actual": "reject",
+   "message": "explicit path H1"
+  },
+  {
+   "id": "A08-05",
+   "gate": "A08",
+   "test": "negative residual",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "R_W",
+   "passed": true,
+   "actual": "reject",
+   "message": "H1/R_W"
+  },
+  {
+   "id": "A08-06",
+   "gate": "A08",
+   "test": "negative CPU",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "C_W",
+   "passed": true,
+   "actual": "reject",
+   "message": "H1/C_W"
+  },
+  {
+   "id": "A08-07",
+   "gate": "A08",
+   "test": "split B differs from C + R",
+   "entry": "simulate_period",
+   "expected": "reject",
+   "expected_message": "conflicts with split",
+   "passed": true,
+   "actual": "reject",
+   "message": "B conflicts with split H1"
+  },
+  {
+   "id": "A08-08",
+   "gate": "A08",
+   "test": "direct B differs from C + R",
+   "entry": "simulate_period",
+   "expected": "reject",
+   "expected_message": "conflicts with split",
+   "passed": true,
+   "actual": "reject",
+   "message": "B conflicts with split H1"
+  },
+  {
+   "id": "A08-09",
+   "gate": "A08",
+   "test": "Rp already given",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "Rp and borrow",
+   "passed": true,
+   "actual": "reject",
+   "message": "Rp and borrow exclusive"
+  },
+  {
+   "id": "A08-10",
+   "gate": "A08",
+   "test": "borrow with direct",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "Rp and borrow",
+   "passed": true,
+   "actual": "reject",
+   "message": "Rp and borrow exclusive"
+  },
+  {
+   "id": "A08-11",
+   "gate": "A08",
+   "test": "inference C in training",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "wrong component domain",
+   "passed": true,
+   "actual": "reject",
+   "message": "wrong component domain 0"
+  },
+  {
+   "id": "A08-12",
+   "gate": "A08",
+   "test": "donor invalid state",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "donor mismatch",
+   "passed": true,
+   "actual": "reject",
+   "message": "donor mismatch 0"
+  },
+  {
+   "id": "A08-13",
+   "gate": "A08",
+   "test": "donor invalid source",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "donor mismatch",
+   "passed": true,
+   "actual": "reject",
+   "message": "donor mismatch 0"
+  },
+  {
+   "id": "A08-14",
+   "gate": "A08",
+   "test": "donor invalid boundary",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "donor boundary",
+   "passed": true,
+   "actual": "reject",
+   "message": "donor boundary 0"
+  },
+  {
+   "id": "A08-15",
+   "gate": "A08",
+   "test": "donor invalid R_W",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "donor R",
+   "passed": true,
+   "actual": "reject",
+   "message": "donor R"
+  },
+  {
+   "id": "A08-16",
+   "gate": "A08",
+   "test": "donor wrong cards",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "donor mismatch",
+   "passed": true,
+   "actual": "reject",
+   "message": "donor mismatch 0"
+  },
+  {
+   "id": "A08-17",
+   "gate": "A08",
+   "test": "donor wrong cpu_model",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "donor mismatch",
+   "passed": true,
+   "actual": "reject",
+   "message": "donor mismatch 0"
+  },
+  {
+   "id": "A08-18",
+   "gate": "A08",
+   "test": "donor wrong gpu_model",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "donor mismatch",
+   "passed": true,
+   "actual": "reject",
+   "message": "donor mismatch 0"
+  },
+  {
+   "id": "A08-19",
+   "gate": "A08",
+   "test": "donor wrong cpu_tdps_W",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "donor mismatch",
+   "passed": true,
+   "actual": "reject",
+   "message": "donor mismatch 0"
+  },
+  {
+   "id": "A08-20",
+   "gate": "A08",
+   "test": "borrow without scope difference",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "donor boundary",
+   "passed": true,
+   "actual": "reject",
+   "message": "donor boundary 0"
+  },
+  {
+   "id": "A02-13",
+   "gate": "A02",
+   "test": "two matching registry records",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "ambiguous profile",
+   "passed": true,
+   "actual": "reject",
+   "message": "ambiguous profile 0"
+  },
+  {
+   "id": "A02-14",
+   "gate": "A02",
+   "test": "manual in conflict without override",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "require override",
+   "passed": true,
+   "actual": "reject",
+   "message": "manual + catalog require override 0"
+  },
+  {
+   "id": "A02-15",
+   "gate": "A02",
+   "test": "override with provenance",
+   "entry": "simulate_period",
+   "expected": "complete",
+   "expected_message": "",
+   "passed": true,
+   "actual": "complete",
+   "details": {
+    "status": "override",
+    "path": "split",
+    "active_W": 3063.307551536701,
+    "bare_W": 180.0,
+    "C_W": 250.11489420431087,
+    "R_W": 160,
+    "B_W": 410.1148942043109,
+    "AC_W": 3653.422445741012,
+    "center_kWh": 1.7421666930463464,
+    "pue": 1.2872156313071945,
+    "peak": 6.968666772185386,
+    "coverage": 1.0,
+    "issue": null,
+    "unverified": null,
+    "max_abs_diff": 0.0
+   }
+  },
+  {
+   "id": "A02-16",
+   "gate": "A02",
+   "test": "unique catalog match",
+   "entry": "simulate_period",
+   "expected": "complete",
+   "expected_message": "",
+   "passed": true,
+   "actual": "complete",
+   "details": {
+    "status": "catalog",
+    "path": "split",
+    "active_W": 3063.307551536701,
+    "bare_W": 180.0,
+    "C_W": 250.11489420431087,
+    "R_W": 150,
+    "B_W": 400.1148942043109,
+    "AC_W": 3643.422445741012,
+    "center_kWh": 1.7390519662944015,
+    "pue": 1.2872921058143898,
+    "peak": 6.956207865177606,
+    "coverage": 1.0,
+    "issue": null,
+    "unverified": null,
+    "max_abs_diff": 0.0
+   }
+  },
+  {
+   "id": "A02-17",
+   "gate": "A02",
+   "test": "no profile match cpu_model",
+   "entry": "simulate_period",
+   "expected": "partial",
+   "expected_message": "",
+   "passed": true,
+   "actual": "partial",
+   "details": {
+    "status": "no_match",
+    "path": null,
+    "active_W": 3063.307551536701,
+    "bare_W": 180.0,
+    "C_W": 250.11489420431087,
+    "R_W": null,
+    "B_W": null,
+    "AC_W": null,
+    "center_kWh": null,
+    "pue": null,
+    "peak": null,
+    "coverage": 0.0,
+    "issue": [
+     "non-GPU"
+    ],
+    "unverified": null
+   }
+  },
+  {
+   "id": "A02-18",
+   "gate": "A02",
+   "test": "no profile match gpu_model",
+   "entry": "simulate_period",
+   "expected": "partial",
+   "expected_message": "",
+   "passed": true,
+   "actual": "partial",
+   "details": {
+    "status": "no_match",
+    "path": null,
+    "active_W": 3063.307551536701,
+    "bare_W": 180.0,
+    "C_W": 250.11489420431087,
+    "R_W": null,
+    "B_W": null,
+    "AC_W": null,
+    "center_kWh": null,
+    "pue": null,
+    "peak": null,
+    "coverage": 0.0,
+    "issue": [
+     "non-GPU"
+    ],
+    "unverified": null
+   }
+  },
+  {
+   "id": "A02-19",
+   "gate": "A02",
+   "test": "no profile match cpu_tdps_W",
+   "entry": "simulate_period",
+   "expected": "partial",
+   "expected_message": "",
+   "passed": true,
+   "actual": "partial",
+   "details": {
+    "status": "no_match",
+    "path": null,
+    "active_W": 3063.307551536701,
+    "bare_W": 180.0,
+    "C_W": 250.11489420431087,
+    "R_W": null,
+    "B_W": null,
+    "AC_W": null,
+    "center_kWh": null,
+    "pue": null,
+    "peak": null,
+    "coverage": 0.0,
+    "issue": [
+     "non-GPU"
+    ],
+    "unverified": null
+   }
+  },
+  {
+   "id": "A02-20",
+   "gate": "A02",
+   "test": "no profile match cards",
+   "entry": "simulate_period",
+   "expected": "partial",
+   "expected_message": "",
+   "passed": true,
+   "actual": "partial",
+   "details": {
+    "status": "no_match",
+    "path": null,
+    "active_W": 3063.307551536701,
+    "bare_W": 180.0,
+    "C_W": 250.11489420431087,
+    "R_W": null,
+    "B_W": null,
+    "AC_W": null,
+    "center_kWh": null,
+    "pue": null,
+    "peak": null,
+    "coverage": 0.0,
+    "issue": [
+     "non-GPU"
+    ],
+    "unverified": null
+   }
+  },
+  {
+   "id": "A02-21",
+   "gate": "A02",
+   "test": "profile validity expired",
+   "entry": "simulate_period",
+   "expected": "partial",
+   "expected_message": "",
+   "passed": true,
+   "actual": "partial",
+   "details": {
+    "status": "no_match",
+    "path": null,
+    "active_W": 3063.307551536701,
+    "bare_W": 180.0,
+    "C_W": 250.11489420431087,
+    "R_W": null,
+    "B_W": null,
+    "AC_W": null,
+    "center_kWh": null,
+    "pue": null,
+    "peak": null,
+    "coverage": 0.0,
+    "issue": [
+     "non-GPU"
+    ],
+    "unverified": null
+   }
+  },
+  {
+   "id": "A08-21",
+   "gate": "A08",
+   "test": "explicit donor boundary difference",
+   "entry": "simulate_period",
+   "expected": "complete",
+   "expected_message": "",
+   "passed": true,
+   "actual": "complete",
+   "details": {
+    "status": "manual",
+    "path": "split",
+    "active_W": 3063.307551536701,
+    "bare_W": 180.0,
+    "C_W": 250.11489420431087,
+    "R_W": 150,
+    "B_W": 400.1148942043109,
+    "AC_W": 3643.422445741012,
+    "center_kWh": 1.7390519662944015,
+    "pue": 1.2872921058143898,
+    "peak": 6.956207865177606,
+    "coverage": 1.0,
+    "issue": null,
+    "unverified": true,
+    "max_abs_diff": 0.0
+   }
+  },
+  {
+   "id": "A08-22",
+   "gate": "A08",
+   "test": "explicit Rp zero",
+   "entry": "simulate_period",
+   "expected": "complete",
+   "expected_message": "",
+   "passed": true,
+   "actual": "complete",
+   "details": {
+    "status": "manual",
+    "path": "split",
+    "active_W": 3063.307551536701,
+    "bare_W": 180.0,
+    "C_W": 250.11489420431087,
+    "R_W": 0,
+    "B_W": 250.11489420431087,
+    "AC_W": 3493.422445741012,
+    "center_kWh": 1.6923310650152297,
+    "pue": 1.2884741582273282,
+    "peak": 6.769324260060919,
+    "coverage": 1.0,
+    "issue": null,
+    "unverified": null,
+    "max_abs_diff": 0.0
+   }
+  },
+  {
+   "id": "A08-23",
+   "gate": "A08",
+   "test": "Rp missing",
+   "entry": "simulate_period",
+   "expected": "partial",
+   "expected_message": "",
+   "passed": true,
+   "actual": "partial",
+   "details": {
+    "status": "manual",
+    "path": "split",
+    "active_W": 3063.307551536701,
+    "bare_W": 180.0,
+    "C_W": 250.11489420431087,
+    "R_W": null,
+    "B_W": null,
+    "AC_W": null,
+    "center_kWh": null,
+    "pue": null,
+    "peak": null,
+    "coverage": 0.0,
+    "issue": [
+     "non-GPU"
+    ],
+    "unverified": null
+   }
+  },
+  {
+   "id": "A08-24",
+   "gate": "A08",
+   "test": "direct does not count components",
+   "entry": "simulate_period",
+   "expected": "complete",
+   "expected_message": "",
+   "passed": true,
+   "actual": "complete",
+   "details": {
+    "status": "manual",
+    "path": "direct",
+    "active_W": 3063.307551536701,
+    "bare_W": 180.0,
+    "C_W": null,
+    "R_W": null,
+    "B_W": 350,
+    "AC_W": 3593.307551536701,
+    "center_kWh": 1.7234425461294964,
+    "pue": 1.287679660446794,
+    "peak": 6.893770184517986,
+    "coverage": 1.0,
+    "issue": null,
+    "unverified": null,
+    "max_abs_diff": 0.0
+   }
+  },
+  {
+   "id": "A08-25",
+   "gate": "A08",
+   "test": "direct B missing",
+   "entry": "simulate_period",
+   "expected": "partial",
+   "expected_message": "",
+   "passed": true,
+   "actual": "partial",
+   "details": {
+    "status": "manual",
+    "path": "direct",
+    "active_W": 3063.307551536701,
+    "bare_W": 180.0,
+    "C_W": null,
+    "R_W": null,
+    "B_W": null,
+    "AC_W": null,
+    "center_kWh": null,
+    "pue": null,
+    "peak": null,
+    "coverage": 0.0,
+    "issue": [
+     "non-GPU"
+    ],
+    "unverified": null
+   }
+  },
+  {
+   "id": "A08-26",
+   "gate": "A08",
+   "test": "known zero direct",
+   "entry": "simulate_period",
+   "expected": "complete",
+   "expected_message": "",
+   "passed": true,
+   "actual": "complete",
+   "details": {
+    "status": "manual",
+    "path": "direct",
+    "active_W": 3063.307551536701,
+    "bare_W": 180.0,
+    "C_W": null,
+    "R_W": null,
+    "B_W": 0,
+    "AC_W": 3243.307551536701,
+    "center_kWh": 1.6144271098114287,
+    "pue": 1.2906027610378061,
+    "peak": 6.457708439245715,
+    "coverage": 1.0,
+    "issue": null,
+    "unverified": null,
+    "max_abs_diff": 0.0
+   }
+  },
+  {
+   "id": "A08-27",
+   "gate": "A08",
+   "test": "split B only cannot stand in for Rp",
+   "entry": "simulate_period",
+   "expected": "partial",
+   "expected_message": "",
+   "passed": true,
+   "actual": "partial",
+   "details": {
+    "status": "manual",
+    "path": "split",
+    "active_W": 3063.307551536701,
+    "bare_W": 180.0,
+    "C_W": 250.11489420431087,
+    "R_W": null,
+    "B_W": null,
+    "AC_W": null,
+    "center_kWh": null,
+    "pue": null,
+    "peak": null,
+    "coverage": 0.0,
+    "issue": [
+     "non-GPU"
+    ],
+    "unverified": null
+   }
+  },
+  {
+   "id": "A06-26",
+   "gate": "A06",
+   "test": "missing bare power keeps active GPU",
+   "entry": "simulate_period",
+   "expected": "partial",
+   "expected_message": "",
+   "passed": true,
+   "actual": "partial",
+   "details": {
+    "status": "manual",
+    "path": "split",
+    "active_W": 3063.307551536701,
+    "bare_W": null,
+    "C_W": 250.11489420431087,
+    "R_W": 150,
+    "B_W": 400.1148942043109,
+    "AC_W": null,
+    "center_kWh": null,
+    "pue": null,
+    "peak": null,
+    "coverage": 0.0,
+    "issue": [
+     "bare GPUs"
+    ],
+    "unverified": null
+   }
+  },
+  {
+   "id": "A13-01",
+   "gate": "A13",
+   "test": "rho 1.1 fraction",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "range",
+   "passed": true,
+   "actual": "reject",
+   "message": "rho range"
+  },
+  {
+   "id": "A13-02",
+   "gate": "A13",
+   "test": "rho -1e-20 fraction",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "range",
+   "passed": true,
+   "actual": "reject",
+   "message": "rho range"
+  },
+  {
+   "id": "A13-03",
+   "gate": "A13",
+   "test": "rho NaN fraction",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "range",
+   "passed": true,
+   "actual": "reject",
+   "message": "rho range"
+  },
+  {
+   "id": "A13-04",
+   "gate": "A13",
+   "test": "rho inf fraction",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "range",
+   "passed": true,
+   "actual": "reject",
+   "message": "rho range"
+  },
+  {
+   "id": "A13-05",
+   "gate": "A13",
+   "test": "rho 100.00001 percent",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "range",
+   "passed": true,
+   "actual": "reject",
+   "message": "rho range"
+  },
+  {
+   "id": "A13-06",
+   "gate": "A13",
+   "test": "rho 0.999999999999999999999 fraction",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "precision",
+   "passed": true,
+   "actual": "reject",
+   "message": "rho endpoint precision: use representable input"
+  },
+  {
+   "id": "A13-07",
+   "gate": "A13",
+   "test": "rho 1e-1000 fraction",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "precision",
+   "passed": true,
+   "actual": "reject",
+   "message": "rho endpoint precision: use representable input"
+  },
+  {
+   "id": "A13-08",
+   "gate": "A13",
+   "test": "rho 0.501 ratio",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "unit",
+   "passed": true,
+   "actual": "reject",
+   "message": "rho unit"
+  },
+  {
+   "id": "A13-09",
+   "gate": "A13",
+   "test": "rho 50.1 fraction",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "range",
+   "passed": true,
+   "actual": "reject",
+   "message": "rho range"
+  },
+  {
+   "id": "A13-10",
+   "gate": "A13",
+   "test": "rho 3% percent",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "format",
+   "passed": true,
+   "actual": "reject",
+   "message": "rho format"
+  },
+  {
+   "id": "A13-11",
+   "gate": "A13",
+   "test": "host ID conflicts with dictionary",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "host_id mismatch",
+   "passed": true,
+   "actual": "reject",
+   "message": "host_id mismatch H1"
+  },
+  {
+   "id": "A13-12",
+   "gate": "A13",
+   "test": "unknown deployment",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "unknown group",
+   "passed": true,
+   "actual": "reject",
+   "message": "unknown group not-configured"
+  },
+  {
+   "id": "A13-13",
+   "gate": "A13",
+   "test": "empty instance",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "instance identity",
+   "passed": true,
+   "actual": "reject",
+   "message": "instance identity"
+  },
+  {
+   "id": "A13-14",
+   "gate": "A13",
+   "test": "instance ID mismatch",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "instance identity",
+   "passed": true,
+   "actual": "reject",
+   "message": "instance identity"
+  },
+  {
+   "id": "A13-15",
+   "gate": "A13",
+   "test": "empty deployment ID",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "deployment IDs",
+   "passed": true,
+   "actual": "reject",
+   "message": "deployment IDs"
+  },
+  {
+   "id": "A13-16",
+   "gate": "A13",
+   "test": "unknown schema version",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "schema_version",
+   "passed": true,
+   "actual": "reject",
+   "message": "schema_version"
+  },
+  {
+   "id": "A13-17",
+   "gate": "A13",
+   "test": "execution rule overwrites schedule version",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "policy_version",
+   "passed": true,
+   "actual": "reject",
+   "message": "policy_version"
+  },
+  {
+   "id": "A13-18",
+   "gate": "A13",
+   "test": "empty business version",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "business mode/version",
+   "passed": true,
+   "actual": "reject",
+   "message": "business mode/version"
+  },
+  {
+   "id": "A13-19",
+   "gate": "A13",
+   "test": "mode mismatch",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "business mode/version",
+   "passed": true,
+   "actual": "reject",
+   "message": "business mode/version"
+  },
+  {
+   "id": "A13-20",
+   "gate": "A13",
+   "test": "site mismatch",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "site mismatch",
+   "passed": true,
+   "actual": "reject",
+   "message": "site mismatch site_id"
+  },
+  {
+   "id": "A13-21",
+   "gate": "A13",
+   "test": "facility mismatch",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "site mismatch",
+   "passed": true,
+   "actual": "reject",
+   "message": "site mismatch facility_id"
+  },
+  {
+   "id": "A13-22",
+   "gate": "A13",
+   "test": "layout mismatch",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "site mismatch",
+   "passed": true,
+   "actual": "reject",
+   "message": "site mismatch layout_version"
+  },
+  {
+   "id": "A13-23",
+   "gate": "A13",
+   "test": "time zone wrong",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "timezone",
+   "passed": true,
+   "actual": "reject",
+   "message": "timezone"
+  },
+  {
+   "id": "A13-24",
+   "gate": "A13",
+   "test": "facility zone wrong",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "timezone",
+   "passed": true,
+   "actual": "reject",
+   "message": "timezone"
+  },
+  {
+   "id": "A13-25",
+   "gate": "A13",
+   "test": "thermal model site conflict",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "thermal site",
+   "passed": true,
+   "actual": "reject",
+   "message": "thermal site/strategy"
+  },
+  {
+   "id": "A13-26",
+   "gate": "A13",
+   "test": "conflicting duration",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "duration_s",
+   "passed": true,
+   "actual": "reject",
+   "message": "duration_s"
+  },
+  {
+   "id": "A13-27",
+   "gate": "A13",
+   "test": "start timestamp no time zone",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "clock",
+   "passed": true,
+   "actual": "reject",
+   "message": "site.clock must be ISO seconds +08:00"
+  },
+  {
+   "id": "A13-28",
+   "gate": "A13",
+   "test": "fractional timestamp",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "clock",
+   "passed": true,
+   "actual": "reject",
+   "message": "site.clock must be ISO seconds +08:00"
+  },
+  {
+   "id": "A13-29",
+   "gate": "A13",
+   "test": "zero report interval",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "report time",
+   "passed": true,
+   "actual": "reject",
+   "message": "report time"
+  },
+  {
+   "id": "A13-30",
+   "gate": "A13",
+   "test": "inverted load",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "empty interval",
+   "passed": true,
+   "actual": "reject",
+   "message": "empty interval"
+  },
+  {
+   "id": "A13-31",
+   "gate": "A13",
+   "test": "actual start later than visible segment",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "job actual times",
+   "passed": true,
+   "actual": "reject",
+   "message": "job actual times"
+  },
+  {
+   "id": "A13-32",
+   "gate": "A13",
+   "test": "actual end before visible segment",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "job actual times",
+   "passed": true,
+   "actual": "reject",
+   "message": "job actual times"
+  },
+  {
+   "id": "A13-33",
+   "gate": "A13",
+   "test": "overlap states",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "host state",
+   "passed": true,
+   "actual": "reject",
+   "message": "missing or overlapping host state 2026-02-01T10:00:00+08:00"
+  },
+  {
+   "id": "A13-34",
+   "gate": "A13",
+   "test": "overlap loads",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "load overlap",
+   "passed": true,
+   "actual": "reject",
+   "message": "load overlap"
+  },
+  {
+   "id": "A13-35",
+   "gate": "A13",
+   "test": "job ID same, conflicting templates",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "job identity conflict",
+   "passed": true,
+   "actual": "reject",
+   "message": "job identity conflict"
+  },
+  {
+   "id": "A13-36",
+   "gate": "A13",
+   "test": "deployment ID duplicate",
+   "entry": "validate_config",
+   "expected": "reject",
+   "expected_message": "deployment_id collision",
+   "passed": true,
+   "actual": "reject",
+   "message": "deployment_id collision"
+  },
+  {
+   "id": "A13-37",
+   "gate": "A13",
+   "test": "two concurrent weather records",
+   "entry": "simulate_period",
+   "expected": "reject",
+   "expected_message": "overlapping forcing",
+   "passed": true,
+   "actual": "reject",
+   "message": "overlapping forcing 2026-02-01T10:00:00+08:00"
+  },
+  {
+   "id": "A13-38",
+   "gate": "A13",
+   "test": "conflicting action intervals",
+   "entry": "simulate_period",
+   "expected": "reject",
+   "expected_message": "overlapping forcing",
+   "passed": true,
+   "actual": "reject",
+   "message": "overlapping forcing 2026-02-01T10:00:00+08:00"
+  },
+  {
+   "id": "A13-39",
+   "gate": "A13",
+   "test": "snapshot over multiple drivers",
+   "entry": "predict_snapshot",
+   "expected": "reject",
+   "expected_message": "constant drivers",
+   "passed": true,
+   "actual": "reject",
+   "message": "snapshot requires constant drivers"
+  },
+  {
+   "id": "A12-01",
+   "gate": "A12",
+   "test": "valid baseline before single-defect changes",
+   "entry": "resume_simulation",
+   "expected": "complete",
+   "expected_message": "",
+   "passed": true,
+   "actual": "complete",
+   "details": {
+    "expected_s": 2036,
+    "actual_s": 2036,
+    "previous_segments": 6,
+    "coverage": 1.0
+   }
+  },
+  {
+   "id": "A12-02",
+   "gate": "A12",
+   "test": "absent checkpoint",
+   "entry": "resume_simulation",
+   "expected": "reject",
+   "expected_message": "no valid checkpoint",
+   "passed": true,
+   "actual": "reject",
+   "message": "no valid checkpoint"
+  },
+  {
+   "id": "A12-03",
+   "gate": "A12",
+   "test": "altered digest",
+   "entry": "resume_simulation",
+   "expected": "reject",
+   "expected_message": "checkpoint checksum",
+   "passed": true,
+   "actual": "reject",
+   "message": "checkpoint checksum"
+  },
+  {
+   "id": "A12-04",
+   "gate": "A12",
+   "test": "stale model signature",
+   "entry": "resume_simulation",
+   "expected": "reject",
+   "expected_message": "checkpoint time/site/version",
+   "passed": true,
+   "actual": "reject",
+   "message": "checkpoint time/site/version"
+  },
+  {
+   "id": "A12-05",
+   "gate": "A12",
+   "test": "no thermal continuation",
+   "entry": "resume_simulation",
+   "expected": "reject",
+   "expected_message": "checkpoint state unavailable",
+   "passed": true,
+   "actual": "reject",
+   "message": "checkpoint state unavailable"
+  },
+  {
+   "id": "A12-06",
+   "gate": "A12",
+   "test": "history lost last interval",
+   "entry": "resume_simulation",
+   "expected": "reject",
+   "expected_message": "checkpoint state unavailable",
+   "passed": true,
+   "actual": "reject",
+   "message": "checkpoint state unavailable"
+  },
+  {
+   "id": "A12-07",
+   "gate": "A12",
+   "test": "history missing origin",
+   "entry": "resume_simulation",
+   "expected": "reject",
+   "expected_message": "checkpoint history",
+   "passed": true,
+   "actual": "reject",
+   "message": "checkpoint history"
+  },
+  {
+   "id": "A12-08",
+   "gate": "A12",
+   "test": "history gap midway",
+   "entry": "resume_simulation",
+   "expected": "reject",
+   "expected_message": "checkpoint history",
+   "passed": true,
+   "actual": "reject",
+   "message": "checkpoint history"
+  },
+  {
+   "id": "A12-09",
+   "gate": "A12",
+   "test": "history repeat midway",
+   "entry": "resume_simulation",
+   "expected": "reject",
+   "expected_message": "checkpoint history",
+   "passed": true,
+   "actual": "reject",
+   "message": "checkpoint history"
+  },
+  {
+   "id": "A12-10",
+   "gate": "A12",
+   "test": "history wrong duration",
+   "entry": "resume_simulation",
+   "expected": "reject",
+   "expected_message": "checkpoint history",
+   "passed": true,
+   "actual": "reject",
+   "message": "checkpoint history"
+  },
+  {
+   "id": "A12-11",
+   "gate": "A12",
+   "test": "unfinished quarter total changed",
+   "entry": "resume_simulation",
+   "expected": "reject",
+   "expected_message": "checkpoint partial",
+   "passed": true,
+   "actual": "reject",
+   "message": "checkpoint partial"
+  },
+  {
+   "id": "A12-12",
+   "gate": "A12",
+   "test": "unfinished hour total changed",
+   "entry": "resume_simulation",
+   "expected": "reject",
+   "expected_message": "checkpoint partial",
+   "passed": true,
+   "actual": "reject",
+   "message": "checkpoint partial"
+  },
+  {
+   "id": "A12-13",
+   "gate": "A12",
+   "test": "thermal clock shifted",
+   "entry": "resume_simulation",
+   "expected": "reject",
+   "expected_message": "checkpoint clock",
+   "passed": true,
+   "actual": "reject",
+   "message": "checkpoint clock"
+  },
+  {
+   "id": "A12-14",
+   "gate": "A12",
+   "test": "overlap one second",
+   "entry": "resume_simulation",
+   "expected": "reject",
+   "expected_message": "checkpoint time/site/version",
+   "passed": true,
+   "actual": "reject",
+   "message": "checkpoint time/site/version"
+  },
+  {
+   "id": "A12-15",
+   "gate": "A12",
+   "test": "gap one second",
+   "entry": "resume_simulation",
+   "expected": "reject",
+   "expected_message": "checkpoint time/site/version",
+   "passed": true,
+   "actual": "reject",
+   "message": "checkpoint time/site/version"
+  },
+  {
+   "id": "A12-16",
+   "gate": "A12",
+   "test": "machine changed gpu_tdp_W",
+   "entry": "resume_simulation",
+   "expected": "reject",
+   "expected_message": "checkpoint time/site/version",
+   "passed": true,
+   "actual": "reject",
+   "message": "checkpoint time/site/version"
+  },
+  {
+   "id": "A12-17",
+   "gate": "A12",
+   "test": "machine changed states_source",
+   "entry": "resume_simulation",
+   "expected": "reject",
+   "expected_message": "checkpoint time/site/version",
+   "passed": true,
+   "actual": "reject",
+   "message": "checkpoint time/site/version"
+  },
+  {
+   "id": "A12-18",
+   "gate": "A12",
+   "test": "business version changed",
+   "entry": "resume_simulation",
+   "expected": "reject",
+   "expected_message": "checkpoint time/site/version",
+   "passed": true,
+   "actual": "reject",
+   "message": "checkpoint time/site/version"
+  },
+  {
+   "id": "A12-19",
+   "gate": "A12",
+   "test": "running job changed template",
+   "entry": "resume_simulation",
+   "expected": "reject",
+   "expected_message": "checkpoint job/instance identity",
+   "passed": true,
+   "actual": "reject",
+   "message": "checkpoint job/instance identity"
+  },
+  {
+   "id": "A12-20",
+   "gate": "A12",
+   "test": "running job changed gpu_policy",
+   "entry": "resume_simulation",
+   "expected": "reject",
+   "expected_message": "checkpoint job/instance identity",
+   "passed": true,
+   "actual": "reject",
+   "message": "checkpoint job/instance identity"
+  },
+  {
+   "id": "A12-21",
+   "gate": "A12",
+   "test": "incorrect checkpoint age_s",
+   "entry": "resume_simulation",
+   "expected": "reject",
+   "expected_message": "checkpoint job/instance identity",
+   "passed": true,
+   "actual": "reject",
+   "message": "checkpoint job/instance identity"
+  },
+  {
+   "id": "A12-22",
+   "gate": "A12",
+   "test": "incorrect checkpoint slots",
+   "entry": "resume_simulation",
+   "expected": "reject",
+   "expected_message": "checkpoint job/instance identity",
+   "passed": true,
+   "actual": "reject",
+   "message": "checkpoint job/instance identity"
+  },
+  {
+   "id": "A12-23",
+   "gate": "A12",
+   "test": "incorrect checkpoint job_id",
+   "entry": "resume_simulation",
+   "expected": "reject",
+   "expected_message": "checkpoint job/instance identity",
+   "passed": true,
+   "actual": "reject",
+   "message": "checkpoint job/instance identity"
+  }
+ ],
+ "checkpoint_source": "evidence/joint/midnight",
+ "status": "PASS",
+ "scope": "Discrete domain, missing-field and exception tests. max_abs_diff is zero for matched logical results."
+}
