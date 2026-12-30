@@ -1,0 +1,31 @@
+{
+  "scope": "step8_exp_1_2/revision_2",
+  "review_type": "独立代码审查、反例实算、修复后复审，另以独立进程执行数值交叉验证",
+  "original_findings": [
+    {"location":"scripts/predict_power_ratio.py::predict_power_ratio","behavior":"只用主候选。变负荷拒绝 0 与 1，非 observed_neighbourhood 返回空","disposition":"保留严格版，二次入口不引用"},
+    {"location":"revision/planning.py::predict_many","behavior":"0 与低于局部最低值不可用，超过最高值后从最高点连接至 (1,1)，1 为 reference_anchor","disposition":"保留首次修订，二次入口不引用"},
+    {"location":"scripts/ratio_methods.py::predict","behavior":"零列常数、分段 Ridge 和原拟合变换加 ExtraTrees 均能直接计算","disposition":"原样调用，不重训或重写"}
+  ],
+  "first_review": {
+    "finding":"连续派生量的容差会放过结构性零偏差、略超 1 的占比和非整数的每副本卡数",
+    "location":"standard.py::same, clean, INT",
+    "before":["evidence/issues/01_structural_before.json","evidence/issues/02_derived_before.json"],
+    "fix":"结构性零要求精确为零。普通派生关系只保留相对容差，比例另验上界，每副本卡数要求整数。未更改模型值、训练文件或验收容差。",
+    "after":"evidence/B5/negative.json",
+    "rejected_after_fix":["P0085 x_p5_gqa_ratio=1e-14","P0509 x_p5_dense_layer_fraction=1e-14","P0010 x_p5_moe_layer_fraction=1.00000000001","P0010 x_p5_model_parallel_gpus_per_replica=4.00000000001"]
+  },
+  "second_review": {
+    "reviewer":"独立只读审查者",
+    "files":["raw_ratio_v2.py","standard.py","actual.py","baseline.py","checks.py","independent.py","probes.py","verify.py"],
+    "checks":["候选锁与训练范围联合绑定","校验后加载、权重缓存隔离","原预处理及全域原值入参","缺失与结构零","异常、端点、未见部署","4 个失败用例独立重试","独立脚本与归档对照路径"],
+    "status":"PASS",
+    "unresolved":[]
+  },
+  "numeric_review": {
+    "script":"independent.py",
+    "method":"原锁重新绑定，独立重建历史及网格输入，另按测试向量手算常数、Ridge 基函数和逐树均值",
+    "scope":"六层 A–F 修复后全量执行。两种旧版入口均实算前后回归。未运行旧版全量写回流程。",
+    "receipts":["evidence/status.json","evidence/acceptance.csv","evidence/alternating.json","evidence/old_before.json","evidence/old_after.json"],
+    "status":"PASS"
+  }
+}
