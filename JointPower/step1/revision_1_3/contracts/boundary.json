@@ -1,0 +1,130 @@
+{
+  "rule_version": "JP-1.3",
+  "assignment": "bidirectional-1",
+  "checkpoint": "JP13-state-1",
+  "time": {
+    "zone": "Asia/Shanghai",
+    "offset": "+08:00",
+    "precision": "second",
+    "interval": "[start,end)",
+    "cut_sources": [
+      "bindings",
+      "jobs",
+      "loads",
+      "states",
+      "bare",
+      "catalog",
+      "cuts",
+      "weather",
+      "actions",
+      "quarter"
+    ]
+  },
+  "deployment": {
+    "type": "instance/<instance_id>",
+    "binding": "config.bindings",
+    "execution": "schedule.loads[].instances",
+    "identity": "per-instance",
+    "slot_type": [
+      "host_id:string",
+      "slot:int (not bool)"
+    ],
+    "limit_order": [
+      "host.limit_W[slot] or scalar",
+      "host.gpu_tdp_W",
+      "unresolved"
+    ],
+    "weight_order": "active binding sequence, remapped to execution by physical slot"
+  },
+  "job": {
+    "type": "job/<job_id>",
+    "execution": "schedule.jobs[]",
+    "assignment": "[start,end)",
+    "original": "[actual_start,actual_end), default single allocation",
+    "limit": "per slot"
+  },
+  "power_unit": "W",
+  "cpu_policy": {
+    "override_job_cpu": {
+      "path": "config.hosts.<host_id>.power.override_job_cpu",
+      "type": "boolean",
+      "default": false,
+      "requires": [
+        "Cp_W",
+        "override_job_cpu_basis"
+      ],
+      "basis_type": "nonblank string",
+      "unrelated": [
+        "config.hosts.<host_id>.override"
+      ]
+    },
+    "direct": "B_W",
+    "split": {
+      "inference": "C_W + R_W",
+      "training": "Cp_W + Rp_W"
+    },
+    "receipt": "segments[].hosts[].cpu_resolution",
+    "comparison": {
+      "rtol": 1e-9,
+      "atol": 0.000001
+    },
+    "multi": "explicit host Cp_W with source or unresolved, unless B_W metered directly"
+  },
+  "diagnostics": [
+    [
+      "layout binding",
+      "缺登记、缺执行、槽位差异或登记重叠",
+      "J01,J03,J06-J09,J11-J13,J15,J16"
+    ],
+    [
+      "host/slot",
+      "槽号不是合法索引或主机不存在",
+      "J09,J12,J13,J19,J21,J27"
+    ],
+    [
+      "slot collision",
+      "物理卡位重复",
+      "J11,J18,J23,J31"
+    ],
+    [
+      "job direct Cp_W conflict",
+      "单作业与主机的直给 Cp 不同，且无专用覆盖授权",
+      "C01,C10"
+    ],
+    [
+      "override_job_cpu",
+      "主机选择权限和依据不完整",
+      "C09,C11-C13"
+    ],
+    [
+      "B conflicts with split",
+      "两条非 GPU 路径数值矛盾",
+      "C03,C17"
+    ],
+    [
+      "Rp and borrow exclusive",
+      "借用 R 与直给 Rp 互斥",
+      "C14"
+    ],
+    [
+      "retain original allocation intervals",
+      "只裁报告窗，保留完整分配行",
+      "D04,D05"
+    ],
+    [
+      "checkpoint time/site/version",
+      "断点时间、版本、配置或来源变化",
+      "D06,D08-D10,D14,D16"
+    ],
+    [
+      "checkpoint thermal continuity",
+      "原生热状态与上段不连续",
+      "D11"
+    ],
+    [
+      "checkpoint job/instance identity",
+      "连续作业身份、策略、计时或占用变化",
+      "D12,D15"
+    ]
+  ]
+}

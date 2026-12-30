@@ -1,0 +1,544 @@
+[
+ {
+  "start": "2026-02-01T10:00:00+08:00",
+  "end": "2026-02-01T10:15:00+08:00",
+  "duration_s": 900,
+  "power_kW": {
+   "infer_gpu": 0.0,
+   "train_gpu": 1.8522222327394047,
+   "bare": 0.3,
+   "whole": 0.0,
+   "non_gpu": 0.35,
+   "direct": 0.35,
+   "server": 2.502222232739405,
+   "train_cpu": null,
+   "train_residual": null,
+   "infer_cpu": 0.0,
+   "infer_residual": 0.0,
+   "resolved_hosts": 2.502222232739405,
+   "resolved_instances": 0.0,
+   "shared": 1.7603300000000002,
+   "it": 4.262552232739405,
+   "cooling": 0.8545500440794326,
+   "aux": 0.172,
+   "loss": 0.245294855254286,
+   "center": 5.534397132073123
+  },
+  "groups": {},
+  "hosts": [
+   {
+    "host_id": "0",
+    "state": "training",
+    "profile": {
+     "path": "direct",
+     "boundary": "host_AC",
+     "source": "JP12 synthetic controlled example",
+     "B_W": 350,
+     "status": "manual"
+    },
+    "allocation": [
+     {
+      "job_id": "task",
+      "slots": [
+       0,
+       1,
+       2
+      ],
+      "W": 1852.2222327394047
+     }
+    ],
+    "bare_slots": [
+     [
+      3,
+      "bare"
+     ],
+     [
+      4,
+      "bare"
+     ],
+     [
+      5,
+      "bare"
+     ],
+     [
+      6,
+      "bare"
+     ],
+     [
+      7,
+      "bare"
+     ]
+    ],
+    "installed": 8,
+    "cpu_resolution": {
+     "jobs": [
+      {
+       "job_id": "task",
+       "Cp_W": null,
+       "cpu_policy": "ratio",
+       "source": "candidate.C0.pooled.all",
+       "domain": "RAPL_top0+2_proxy",
+       "ratio": null,
+       "route": "extension",
+       "adopted": false,
+       "disposition": "non-GPU B only, check component if present"
+      }
+     ],
+     "host_Cp_W": null,
+     "host_source": null,
+     "rule": "job",
+     "basis": "candidate.C0.pooled.all",
+     "comparison_Cp_W": null,
+     "adopted_Cp_W": null,
+     "metering": "direct B only"
+    },
+    "active_W": 1852.2222327394047,
+    "bare_W": 300.0,
+    "C_W": null,
+    "R_W": null,
+    "B_W": 350,
+    "AC_W": 2502.2222327394047,
+    "path": "direct",
+    "issue": null
+   }
+  ],
+  "inference": [],
+  "training": [
+   {
+    "job_id": "task",
+    "N": 3,
+    "template": "B0",
+    "business": "unknown",
+    "basis": "S01 pooled training scenario",
+    "route": "extension",
+    "native": null,
+    "cpu_source": {
+     "W": 250.11489420431087,
+     "ref": "candidate.C0.pooled.all",
+     "samples": 46,
+     "SD": 25,
+     "LoRA": 21
+    },
+    "cpu_domain": "RAPL_top0+2_proxy",
+    "gpu_policy": "keep",
+    "cpu_policy": "ratio",
+    "source_gpu_tdp_W": null,
+    "source_cpu_total_W": null,
+    "job_gpu_W": 1852.2222327394047,
+    "hosts": {
+     "0": {
+      "G_W": 1852.2222327394047,
+      "Cp_W": null,
+      "K_W": null,
+      "cards": [
+       {
+        "slot": 0,
+        "precap_W": 617.4074109131349,
+        "limit_W": 700,
+        "limit_source": "gpu_tdp_W",
+        "used_W": 617.4074109131349,
+        "capped": false
+       },
+       {
+        "slot": 1,
+        "precap_W": 617.4074109131349,
+        "limit_W": 700,
+        "limit_source": "gpu_tdp_W",
+        "used_W": 617.4074109131349,
+        "capped": false
+       },
+       {
+        "slot": 2,
+        "precap_W": 617.4074109131349,
+        "limit_W": 700,
+        "limit_source": "gpu_tdp_W",
+        "used_W": 617.4074109131349,
+        "capped": false
+       }
+      ],
+      "gpu_ratio": 1.0,
+      "cpu_ratio": null,
+      "target_gpu_tdp_W": 700,
+      "target_cpu_total_W": 720.0,
+      "warnings": [
+       "cpu_missing_source_tdp"
+      ],
+      "gpu_model": "H100",
+      "cpu_model": "EPYC9554"
+     }
+    },
+    "validated_on_target": false,
+    "lower_cards": 4,
+    "upper_cards": 4,
+    "weight": 0.0,
+    "lower": {
+     "W": 617.4074109131349,
+     "ref": "S01_B0_4_full",
+     "samples": 5
+    },
+    "upper": {
+     "W": 617.4074109131349,
+     "ref": "S01_B0_4_full",
+     "samples": 5
+    },
+    "method": "below",
+    "card_W": 617.4074109131349,
+    "sample_scope": "S01 F full-run mean",
+    "age_s": 0,
+    "actual_start": "2026-02-01T10:00:00+08:00",
+    "actual_end": "2026-02-01T10:15:00+08:00"
+   }
+  ],
+  "facility": {
+   "start": "2026-02-01T10:00:00+08:00",
+   "duration_s": 900,
+   "formal": false,
+   "versions": {
+    "shared": "1.0.1",
+    "auxiliary": "1.0.0",
+    "psd": "1.0.0",
+    "cooling": "cooling21/2.1.2"
+   },
+   "strategy": "fixed",
+   "shared_kW": 1.7603300000000002,
+   "it_kW": 4.262552232739405,
+   "cooling_kW": 0.8545500440794326,
+   "aux_kW": 0.172,
+   "loss_kW": 0.245294855254286,
+   "center_kW": 5.534397132073123,
+   "next_state": {
+    "version": "cooling21/2.1.2",
+    "uid": "02999d3619766f3a8c4a110ba0366ae1a7c4fd5771ba7afe4a0bb23a994983e4",
+    "site_id": "JP12",
+    "start": "2026-02-01T10:15:00+08:00",
+    "T_C": 24.0,
+    "Q_prev_kW": 4.512024232739404,
+    "mode": "DX",
+    "active": true,
+    "started": true,
+    "phase_us": 0,
+    "remaining_kW": 0,
+    "hold": null,
+    "fc_cap_lock": false,
+    "fc_limited": false,
+    "checksum": "9d3f21ef037f448cbdc1e341c575dd42be8526cfcb20bb8413a2a20ee9ff1cf0",
+    "_origin": "2026-02-01T10:00:00+08:00"
+   },
+   "complete": true,
+   "thermal_complete": true,
+   "valid_s": 900.0,
+   "center_valid_s": 900.0,
+   "reason": null,
+   "known_cooling_kWh": 0.21363751101985815,
+   "known_loss_kWh": 0.0613237138135715,
+   "known_center_kWh": 1.3835992830182808,
+   "window": {
+    "site": "JP12",
+    "scope_id": "JP12",
+    "series": "JP12-v1",
+    "slot": 0,
+    "start": "2026-02-01T10:00:00+08:00",
+    "duration_s": 900,
+    "hosts": 1,
+    "spatial_level": "site",
+    "boundary": "AC_input",
+    "server_kW": 2.502222232739405
+   },
+   "external": {
+    "network_kW": 1.06373,
+    "storage_kW": 0.662,
+    "rack_it_kW": 0.0346,
+    "known_shared_kW": 1.7603300000000002,
+    "shared_kW": 1.7603300000000002,
+    "it_kW": 4.262552232739405,
+    "shared_kWh": 0.44008250000000004,
+    "it_kWh": 1.0656380581848512,
+    "status": "scenario",
+    "reason": "",
+    "trace": {
+     "method": "groups",
+     "sources": [
+      "network/JP12-network | N1 | dell_z9864f_atis | 1 × (1063.73 + 0) W",
+      "storage/JP12-storage | S1 | ibm_fs5300_12 | 1 × (662.0 + 0) W",
+      "rack_it/JP12-rack_it | R1 | aten_kg0016_220 | 1 × (34.6 + 0) W"
+     ],
+     "items": [
+      {
+       "group": "network",
+       "id": "JP12-network",
+       "count": 1,
+       "device": "dell_z9864f_atis",
+       "unit_W": 1063.73,
+       "extra_optics_W": 0,
+       "kW": 1.06373,
+       "source": "N1",
+       "template": false
+      },
+      {
+       "group": "storage",
+       "id": "JP12-storage",
+       "count": 1,
+       "device": "ibm_fs5300_12",
+       "unit_W": 662.0,
+       "extra_optics_W": 0,
+       "kW": 0.662,
+       "source": "S1",
+       "template": false
+      },
+      {
+       "group": "rack_it",
+       "id": "JP12-rack_it",
+       "count": 1,
+       "device": "aten_kg0016_220",
+       "unit_W": 34.6,
+       "extra_optics_W": 0,
+       "kW": 0.0346,
+       "source": "R1",
+       "template": false
+      }
+     ],
+     "version": "1.0.1"
+    },
+    "formal": false
+   },
+   "cooling_input": {
+    "site_id": "JP12",
+    "start": "2026-02-01T10:00:00+08:00",
+    "duration_s": 900,
+    "thermal_id": "JP12_small_air",
+    "boundary": "site_IT_AC_input",
+    "it_kW": 4.262552232739405,
+    "T_out_C": 27,
+    "solar_W_m2": 100,
+    "source": "synthetic"
+   },
+   "action": {},
+   "thermal": {
+    "duration_s": 900,
+    "valid_s": 900.0,
+    "complete": true,
+    "reason": null,
+    "E_cool_kWh": 0.21363751101985815,
+    "known_cool_kWh": 0.21363751101985815,
+    "Q_cool_kWh": 1.128006058184851,
+    "P_cool_kW": 0.8545500440794326,
+    "Q_cool_kW": 4.512024232739404,
+    "T0_C": 24.0,
+    "T1_C": 24.0,
+    "T_min_C": 24.0,
+    "T_max_C": 24.0,
+    "in_band": true,
+    "first_out_s": null,
+    "out_band_s": 0.0,
+    "stop_s": null,
+    "shortfall_kWh": 0.0,
+    "heat_deficit_kWh": 0.0,
+    "mode_end": "DX",
+    "switches": 0,
+    "protections": 0,
+    "fc_cap_lock": false,
+    "fc_lock_sets": 0,
+    "fc_lock_clears": 0,
+    "fc_limited_s": 0.0,
+    "fc_limited_entries": 0,
+    "fc_limited_takeovers": 0,
+    "unmet_s": 0.0,
+    "ramp_limited_s": 0.0,
+    "capped_s": 0.0,
+    "signed_heat_kWh": 0.0,
+    "double_short_s": 0.0,
+    "thermal_short_s": 0.0,
+    "DX_s": 900.0,
+    "E_DX_kWh": 0.21363751101985815,
+    "Q_DX_kWh": 1.128006058184851,
+    "COP_DX": 5.28,
+    "P_DX_kW": 0.8545500440794326,
+    "FC_s": 0.0,
+    "E_FC_kWh": 0.0,
+    "Q_FC_kWh": 0.0,
+    "COP_FC": null,
+    "P_FC_kW": 0.0,
+    "cooling_operating_mode": "DX",
+    "cooling_kW": 0.8545500440794326,
+    "cooling_kWh": 0.21363751101985815,
+    "diagnostics": {
+     "version": "cooling21/2.1.2",
+     "uid": "02999d3619766f3a8c4a110ba0366ae1a7c4fd5771ba7afe4a0bb23a994983e4",
+     "strategy": "fixed",
+     "parameters": {
+      "dx.cop_min_outdoor_C": {
+       "input": 10,
+       "effective": 10,
+       "unit": "degC",
+       "scope": "DX operating COP only",
+       "source": "explicit"
+      },
+      "dx.outside_domain_C": {
+       "input": [
+        -10,
+        45
+       ],
+       "effective": [
+        -10,
+        45
+       ],
+       "unit": "degC",
+       "scope": "dx inclusive ambient",
+       "source": "explicit"
+      },
+      "fc.outside_domain_C": {
+       "input": [
+        -10,
+        25
+       ],
+       "effective": [
+        -10,
+        25
+       ],
+       "unit": "degC",
+       "scope": "fc inclusive ambient",
+       "source": "explicit"
+      },
+      "strategies.fixed.entry_margin_K": {
+       "input": 2,
+       "effective": 2,
+       "unit": "K",
+       "scope": "fixed",
+       "source": "explicit"
+      },
+      "strategies.fixed.center_C": {
+       "input": 13,
+       "effective": 13,
+       "unit": "degC",
+       "scope": "fixed",
+       "source": "explicit"
+      },
+      "strategies.fixed.half_band_K": {
+       "input": 1,
+       "effective": 1,
+       "unit": "K",
+       "scope": "fixed",
+       "source": "explicit"
+      },
+      "strategies.fixed.cap_reentry_fraction": {
+       "input": 0.005,
+       "effective": 0.005,
+       "unit": "1",
+       "scope": "fixed FC hardware reentry",
+       "source": "explicit"
+      },
+      "strategies.capacity.entry_margin_K": {
+       "input": 2,
+       "effective": 2,
+       "unit": "K",
+       "scope": "capacity",
+       "source": "explicit"
+      },
+      "strategies.capacity.cap_reentry_fraction": {
+       "input": 0.005,
+       "effective": 0.005,
+       "unit": "1",
+       "scope": "capacity FC hardware reentry",
+       "source": "explicit"
+      }
+     },
+     "notices": [],
+     "DX_domain": [
+      -10,
+      45
+     ],
+     "FC_domain": [
+      -10,
+      25
+     ]
+    },
+    "failure": null,
+    "it_kW": 4.262552232739405,
+    "start": "2026-02-01T10:00:00+08:00",
+    "control_mode": "A",
+    "next_state": {
+     "version": "cooling21/2.1.2",
+     "uid": "02999d3619766f3a8c4a110ba0366ae1a7c4fd5771ba7afe4a0bb23a994983e4",
+     "site_id": "JP12",
+     "start": "2026-02-01T10:15:00+08:00",
+     "T_C": 24.0,
+     "Q_prev_kW": 4.512024232739404,
+     "mode": "DX",
+     "active": true,
+     "started": true,
+     "phase_us": 0,
+     "remaining_kW": 0,
+     "hold": null,
+     "fc_cap_lock": false,
+     "fc_limited": false,
+     "checksum": "9d3f21ef037f448cbdc1e341c575dd42be8526cfcb20bb8413a2a20ee9ff1cf0"
+    }
+   },
+   "auxiliary": {
+    "mode": "fixed",
+    "status": "complete",
+    "other_aux_kW": 0.172
+   },
+   "psd_input": {
+    "it_kW": 4.262552232739405,
+    "cooling_kW": 0.8545500440794326,
+    "other_aux_kW": 0.172,
+    "eta_IT": 0.95,
+    "eta_nonIT": 0.98
+   },
+   "psd": {
+    "it_supply_loss_kW": 0.22434485435470572,
+    "cooling_supply_loss_kW": 0.01743979681794762,
+    "aux_supply_loss_kW": 0.003510204081632656,
+    "status": "complete",
+    "missing_fields": [],
+    "known_center_kW": 5.534397132073123,
+    "known_supply_loss_kW": 0.245294855254286,
+    "center_kW": 5.534397132073123,
+    "supply_loss_kW": 0.245294855254286,
+    "supply_efficiency": 0.9556781254758997
+   },
+   "psd_prefix": null,
+   "unmet_s": 0.0,
+   "in_band": true,
+   "out_band_s": 0.0,
+   "switches": 0,
+   "protections": 0,
+   "DX_s": 900.0,
+   "FC_s": 0.0,
+   "mode_end": "DX",
+   "stop_s": null,
+   "T0_C": 24.0,
+   "T1_C": 24.0,
+   "capped_s": 0.0,
+   "cap_missed": false,
+   "mode_reasons": [
+    "fc_short_or_invalid"
+   ],
+   "events": [
+    {
+     "start_s": 0.0,
+     "previous_mode": "DX",
+     "mode": "DX",
+     "event": "init",
+     "reason": "fc_short_or_invalid",
+     "switched": 0,
+     "protection": 0,
+     "fc_lock_set": false,
+     "fc_lock_cleared": false,
+     "fc_limited_entry": false,
+     "fc_limited_takeover": false
+    }
+   ],
+   "substeps": 2,
+   "substeps_sha256": "bbae891a1dd9d884b9091f239588c26b1029bcc20f35adb1d85d58e9f0feda52"
+  },
+  "layout": {
+   "registered_sha256": "f762818a7ca73e70927ac97afc9c64de8cc7f320a2488a891f880f21e2a31f0a",
+   "executed_sha256": "f762818a7ca73e70927ac97afc9c64de8cc7f320a2488a891f880f21e2a31f0a",
+   "objects": 1,
+   "active_slots": 3,
+   "conflicts": 0
+  }
+ }
+]
