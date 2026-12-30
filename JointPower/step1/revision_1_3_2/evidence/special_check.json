@@ -1,0 +1,1577 @@
+{
+ "migration": {
+  "tested": 500,
+  "passed": 500,
+  "expected_rejections": 264,
+  "inherited_extra": 294,
+  "boundary": 70,
+  "negative": 136,
+  "retained": 424,
+  "replaced": 76,
+  "physical_max_abs_delta_W": 0.0
+ },
+ "probes": {
+  "tested": 62,
+  "passed": 62,
+  "expected_rejections": 19,
+  "rows": [
+   {
+    "id": "B01",
+    "scope": "S02",
+    "request_sha256": "2fb47cc4f58c3756fc3a6282d85377469ed6b6f19be8428543c05d6b2ebd84a1",
+    "old": "returned",
+    "new": "returned",
+    "intent": "C04 原样，B=350，Cp=200，Rp=150",
+    "method": "保留",
+    "new_id": "B01",
+    "expected": "完整，入口 1.383599283 kWh，只计 B",
+    "observed": "{'center_kWh': 1.3835992830182808, 'server_kWh': 0.6255555581848512, 'coverage': 1.0, 'train_cpu_kWh': None}",
+    "reason": "相同原始业务与判据，显式整机诊断用于明细核对，换版状态按原业务输入比对",
+    "cause_checked": [],
+    "status": "PASS"
+   },
+   {
+    "id": "B02",
+    "scope": "S02",
+    "request_sha256": "c380575299a7789d637d3e1cc65a415c22c5354eecc5c3315e2fb5d2587cf423",
+    "old": "rejected",
+    "new": "rejected",
+    "intent": "C04 补丁，B=100，Cp=200，Rp 缺，调用 validate_config",
+    "method": "保留",
+    "new_id": "B02",
+    "expected": "拒绝同口径合计小于分项",
+    "observed": "[2026-02-01T10:00:00+08:00,2026-02-01T10:15:00+08:00) B conflicts with split host 0 training direct host_AC B_W=100 W (manual JP12 synthetic controlled example), Cp_W=200 W (manual JP12 synthetic controlled example), Rp_W=None W (manual JP12 synthetic controlled example), require B_W >= Cp_W, deficit=100 W",
+    "reason": "相同原始业务与判据，显式整机诊断用于明细核对，换版状态按原业务输入比对",
+    "cause_checked": [
+     "B_W=100",
+     "Cp_W=200",
+     "host 0",
+     "direct",
+     "manual"
+    ],
+    "status": "PASS"
+   },
+   {
+    "id": "B03",
+    "scope": "S02",
+    "request_sha256": "c380575299a7789d637d3e1cc65a415c22c5354eecc5c3315e2fb5d2587cf423",
+    "old": "rejected",
+    "new": "rejected",
+    "intent": "同 B02，调用 simulate_period",
+    "method": "保留",
+    "new_id": "B03",
+    "expected": "拒绝，不得给完整电量",
+    "observed": "[2026-02-01T10:00:00+08:00,2026-02-01T10:15:00+08:00) B conflicts with split host 0 training direct host_AC B_W=100 W (manual JP12 synthetic controlled example), Cp_W=200 W (manual JP12 synthetic controlled example), Rp_W=None W (manual JP12 synthetic controlled example), require B_W >= Cp_W, deficit=100 W",
+    "reason": "相同原始业务与判据，显式整机诊断用于明细核对，换版状态按原业务输入比对",
+    "cause_checked": [
+     "B_W=100",
+     "Cp_W=200",
+     "host 0",
+     "direct"
+    ],
+    "status": "PASS"
+   },
+   {
+    "id": "B04",
+    "scope": "S02",
+    "request_sha256": "0a95fdd5e45ea6dbbb16ab0073570a2408f01d86ab09ceb61dea0fdc43b68f1b",
+    "old": "rejected",
+    "new": "rejected",
+    "intent": "同 B03，去掉主机 Cp，作业仍明确 direct 200",
+    "method": "保留",
+    "new_id": "B04",
+    "expected": "拒绝，同一主机唯一明确作业候选不能忽略",
+    "observed": "[2026-02-01T10:00:00+08:00,2026-02-01T10:15:00+08:00) B conflicts with split host 0 training direct host_AC B_W=100 W (manual JP12 synthetic controlled example), Cp_W=200 W (job task direct JP13 synthetic explicit job target, 200 W per running host), Rp_W=None W (manual JP12 synthetic controlled example), require B_W >= Cp_W, deficit=100 W",
+    "reason": "相同原始业务与判据，显式整机诊断用于明细核对，换版状态按原业务输入比对",
+    "cause_checked": [
+     "B_W=100",
+     "Cp_W=200",
+     "job task direct"
+    ],
+    "status": "PASS"
+   },
+   {
+    "id": "B05",
+    "scope": "S02",
+    "request_sha256": "0e543c1efc561213b825cd04461cef14f11cb78bc5205ba5ecc1641634b30ffb",
+    "old": "returned",
+    "new": "returned",
+    "intent": "B03 改为 B=200",
+    "method": "保留",
+    "new_id": "B05",
+    "expected": "接受，入口 1.336878382 kWh，不反填 Rp",
+    "observed": "{'center_kWh': 1.3368783817391092, 'server_kWh': 0.5880555581848512, 'coverage': 1.0, 'train_cpu_kWh': None}",
+    "reason": "相同原始业务与判据，显式整机诊断用于明细核对，换版状态按原业务输入比对",
+    "cause_checked": [],
+    "status": "PASS"
+   },
+   {
+    "id": "B06",
+    "scope": "S02",
+    "request_sha256": "298171352d506f3710fa34590a6be6cacb17ffa2621160658182ee3b5b421174",
+    "old": "returned",
+    "new": "returned",
+    "intent": "B03 改为 B=350",
+    "method": "保留",
+    "new_id": "B06",
+    "expected": "接受，入口与 B01 相同",
+    "observed": "{'center_kWh': 1.3835992830182808, 'server_kWh': 0.6255555581848512, 'coverage': 1.0, 'train_cpu_kWh': None}",
+    "reason": "相同原始业务与判据，显式整机诊断用于明细核对，换版状态按原业务输入比对",
+    "cause_checked": [],
+    "status": "PASS"
+   },
+   {
+    "id": "B07",
+    "scope": "S02",
+    "request_sha256": "1e84ea1458ef2565f2eca77530f35e90ca1793af9686dd985c3e18589b1e0df7",
+    "old": "returned",
+    "new": "returned",
+    "intent": "B06 改 split",
+    "method": "保留",
+    "new_id": "B07",
+    "expected": "保留已知 200 W，差额、主机与入口仍未知",
+    "observed": "{'center_kWh': None, 'server_kWh': None, 'coverage': 0.0, 'train_cpu_kWh': 0.05}",
+    "reason": "相同原始业务与判据，显式整机诊断用于明细核对，换版状态按原业务输入比对",
+    "cause_checked": [],
+    "status": "PASS"
+   },
+   {
+    "id": "B08",
+    "scope": "S02",
+    "request_sha256": "cbfc040a233c78057f3b8d5ebf84060d5c3748fc32cc3186ba58e4391934e9ae",
+    "old": "rejected",
+    "new": "rejected",
+    "intent": "B07 改 B=100",
+    "method": "保留",
+    "new_id": "B08",
+    "expected": "即使采用 split 也拒绝明示矛盾",
+    "observed": "[2026-02-01T10:00:00+08:00,2026-02-01T10:15:00+08:00) B conflicts with split host 0 training split host_AC B_W=100 W (manual JP12 synthetic controlled example), Cp_W=200 W (manual JP12 synthetic controlled example), Rp_W=None W (manual JP12 synthetic controlled example), require B_W >= Cp_W, deficit=100 W",
+    "reason": "相同原始业务与判据，显式整机诊断用于明细核对，换版状态按原业务输入比对",
+    "cause_checked": [
+     "B_W=100",
+     "Cp_W=200",
+     "training split"
+    ],
+    "status": "PASS"
+   },
+   {
+    "id": "B09",
+    "scope": "S02",
+    "request_sha256": "491a47ca7eddeb4ffa154f50fb6df902d792f3571f1384b88e65c70a344c1a4c",
+    "old": "rejected",
+    "new": "rejected",
+    "intent": "shared 推理，direct，B=100，仅 C=200 已知",
+    "method": "保留",
+    "new_id": "B09",
+    "expected": "validate_config 拒绝",
+    "observed": "[2026-02-01T10:00:00+08:00,2026-02-01T10:15:00+08:00) B conflicts with split host H1 inference direct host_AC B_W=100 W (manual JP12 synthetic controlled example), C_W=200 W (manual JP12 synthetic controlled example), R_W=None W (manual JP12 synthetic controlled example), require B_W >= C_W, deficit=100 W",
+    "reason": "相同原始业务与判据，显式整机诊断用于明细核对，换版状态按原业务输入比对",
+    "cause_checked": [
+     "B_W=100",
+     "C_W=200",
+     "inference direct"
+    ],
+    "status": "PASS"
+   },
+   {
+    "id": "B10",
+    "scope": "S02",
+    "request_sha256": "b883b1481d25dc8425d32b187e5d86ffcb29973d86ef9060350e8644c39a7cee",
+    "old": "rejected",
+    "new": "rejected",
+    "intent": "shared 推理，direct，B=100，仅 R=150 已知",
+    "method": "保留",
+    "new_id": "B10",
+    "expected": "validate_config 拒绝",
+    "observed": "[2026-02-01T10:00:00+08:00,2026-02-01T10:15:00+08:00) B conflicts with split host H1 inference direct host_AC B_W=100 W (manual JP12 synthetic controlled example), C_W=None W (None), R_W=150 W (manual JP12 synthetic controlled example), require B_W >= R_W, deficit=50 W",
+    "reason": "相同原始业务与判据，显式整机诊断用于明细核对，换版状态按原业务输入比对",
+    "cause_checked": [
+     "B_W=100",
+     "R_W=150",
+     "inference direct"
+    ],
+    "status": "PASS"
+   },
+   {
+    "id": "B11",
+    "scope": "S02",
+    "request_sha256": "f287aa28c108d5c2502ddfeda862cde53a3856ae6af906621cc71ff95f3d90f5",
+    "old": "rejected",
+    "new": "rejected",
+    "intent": "C01 作业 500 与主机 200 未授权",
+    "method": "保留",
+    "new_id": "B11",
+    "expected": "拒绝",
+    "observed": "[2026-02-01T10:00:00+08:00,2026-02-01T10:15:00+08:00) job direct Cp_W conflict task host 0 split: 500 W (JP13 synthetic explicit job target, 500 W per running host) vs 200 W (JP12 synthetic controlled example), require override_job_cpu and override_job_cpu_basis",
+    "reason": "相同原始业务与判据，显式整机诊断用于明细核对，换版状态按原业务输入比对",
+    "cause_checked": [
+     "500 W",
+     "200 W",
+     "override_job_cpu"
+    ],
+    "status": "PASS"
+   },
+   {
+    "id": "B12",
+    "scope": "S02",
+    "request_sha256": "dfc21bb5a7a32b340e475057c002721ef535737f402139aa6402595e1975f3ef",
+    "old": "returned",
+    "new": "returned",
+    "intent": "C05 同机两任务",
+    "method": "保留",
+    "new_id": "B12",
+    "expected": "主机计一次 240+150 W",
+    "observed": "{'center_kWh': 1.8928972118611493, 'server_kWh': 1.034337747926591, 'coverage': 1.0, 'train_cpu_kWh': 0.06}",
+    "reason": "相同原始业务与判据，显式整机诊断用于明细核对，换版状态按原业务输入比对",
+    "cause_checked": [],
+    "status": "PASS"
+   },
+   {
+    "id": "B13",
+    "scope": "S02",
+    "request_sha256": "086ef0853ca317363600eec5d7ebc758b8efa1c8b0900d98594ed8f82857e963",
+    "old": "returned",
+    "new": "returned",
+    "intent": "C06 同机两任务缺合并依据",
+    "method": "保留",
+    "new_id": "B13",
+    "expected": "已知 GPU 保留，整机和入口不完整",
+    "observed": "{'center_kWh': None, 'server_kWh': None, 'coverage': 0.0, 'train_cpu_kWh': None}",
+    "reason": "相同原始业务与判据，显式整机诊断用于明细核对，换版状态按原业务输入比对",
+    "cause_checked": [],
+    "status": "PASS"
+   },
+   {
+    "id": "M01",
+    "scope": "S05",
+    "request_sha256": "53eaac3bd0bf793b28b2aad60b8ed1272c8740219c53b372dd8f24e29fed10f5",
+    "old": "returned",
+    "new": "returned",
+    "intent": "base_L4 选择 L0+B1",
+    "method": "保留",
+    "new_id": "M01",
+    "expected": "36 对可选，所选无待补",
+    "observed": "True",
+    "reason": "相同原始业务与判据，显式整机诊断用于明细核对，换版状态按原业务输入比对",
+    "cause_checked": [],
+    "status": "PASS"
+   },
+   {
+    "id": "M02",
+    "scope": "S05",
+    "request_sha256": "173e373fcef6b4f29b59a8bd9ab12f30742ab3ef57a42cf1a85addb97100ae6d",
+    "old": "returned",
+    "new": "returned",
+    "intent": "M01 只去掉 context.model_type",
+    "method": "保留",
+    "new_id": "M02",
+    "expected": "30 对，L0+B1 可选，所选无待补",
+    "observed": "True",
+    "reason": "相同原始业务与判据，显式整机诊断用于明细核对，换版状态按原业务输入比对",
+    "cause_checked": [],
+    "status": "PASS"
+   },
+   {
+    "id": "M03",
+    "scope": "S05",
+    "request_sha256": "b2ff025db98625f3c4638b2d6ba23b5efda18fd33677bb09abe48e3f2c2f5554",
+    "old": "returned",
+    "new": "returned",
+    "intent": "同 M02 选择 L4+B5",
+    "method": "保留",
+    "new_id": "M03",
+    "expected": "30 对，所选不可用，只提示 context.model_type",
+    "observed": "False",
+    "reason": "相同原始业务与判据，显式整机诊断用于明细核对，换版状态按原业务输入比对",
+    "cause_checked": [],
+    "status": "PASS"
+   },
+   {
+    "id": "M04",
+    "scope": "S05",
+    "request_sha256": "26de93cfda9e545ef00d41260f054810764535cfd3801185b29ce7200107dc92",
+    "old": "rejected",
+    "new": "rejected",
+    "intent": "同 M02 明确给 gemma3_text",
+    "method": "保留",
+    "new_id": "M04",
+    "expected": "与现有 Qwen3 证明矛盾，拒绝",
+    "observed": "shared_absence_basis incompatible with model_type {'shared_absence_basis': 'transformers4571_modeling_qwen3_moe', 'model_type': 'gemma3_text', 'sources': {'model_type': 'context.model_type', 'shared_absence_basis': 'context.shared_absence_basis'}, 'required_model_type': 'qwen3_moe'}",
+    "reason": "相同原始业务与判据，显式整机诊断用于明细核对，换版状态按原业务输入比对",
+    "cause_checked": [
+     "context.model_type",
+     "shared_absence_basis",
+     "gemma3_text"
+    ],
+    "status": "PASS"
+   },
+   {
+    "id": "M05",
+    "scope": "S05",
+    "request_sha256": "c15cb06aa2e4e8a96c99f3bd5d3116dad8b1ad3420f3273161c8ae07298eec10",
+    "old": "returned",
+    "new": "returned",
+    "intent": "base_L0 设 fp32、32 位、125B，L0+B1",
+    "method": "保留",
+    "new_id": "M05",
+    "expected": "0 对，唯一补项为 F14",
+    "observed": "False",
+    "reason": "相同原始业务与判据，显式整机诊断用于明细核对，换版状态按原业务输入比对",
+    "cause_checked": [],
+    "status": "PASS"
+   },
+   {
+    "id": "M06",
+    "scope": "S05",
+    "request_sha256": "e32452679c03582b7f04916949327d48b263804f944e0073bc0120bbafb22354",
+    "old": "returned",
+    "new": "returned",
+    "intent": "同 M05 显式声明 F14=null",
+    "method": "保留",
+    "new_id": "M06",
+    "expected": "仅 L0+B0、L0+B1 可选",
+    "observed": "True",
+    "reason": "相同原始业务与判据，显式整机诊断用于明细核对，换版状态按原业务输入比对",
+    "cause_checked": [],
+    "status": "PASS"
+   },
+   {
+    "id": "M07",
+    "scope": "S05",
+    "request_sha256": "3a127866c283a01e99b6a6dd02f2da218c238ba3bb808320f6ad77556319e1e7",
+    "old": "returned",
+    "new": "returned",
+    "intent": "missing_p90",
+    "method": "保留",
+    "new_id": "M07",
+    "expected": "20 对",
+    "observed": "True",
+    "reason": "相同原始业务与判据，显式整机诊断用于明细核对，换版状态按原业务输入比对",
+    "cause_checked": [],
+    "status": "PASS"
+   },
+   {
+    "id": "M08",
+    "scope": "S05",
+    "request_sha256": "631b7164814ab252801e8b12730fb3c4e5f02e5c33957b0808893229304c19ee",
+    "old": "returned",
+    "new": "returned",
+    "intent": "explicit_null_p90",
+    "method": "保留",
+    "new_id": "M08",
+    "expected": "24 对",
+    "observed": "True",
+    "reason": "相同原始业务与判据，显式整机诊断用于明细核对，换版状态按原业务输入比对",
+    "cause_checked": [],
+    "status": "PASS"
+   },
+   {
+    "id": "M09",
+    "scope": "S05",
+    "request_sha256": "9bd6a22822ffc532641b3f49ae43bd9a1566c73872b81541b4302dfdba9e9362",
+    "old": "returned",
+    "new": "returned",
+    "intent": "no_KV",
+    "method": "保留",
+    "new_id": "M09",
+    "expected": "30 对",
+    "observed": "True",
+    "reason": "相同原始业务与判据，显式整机诊断用于明细核对，换版状态按原业务输入比对",
+    "cause_checked": [],
+    "status": "PASS"
+   },
+   {
+    "id": "M10",
+    "scope": "S05",
+    "request_sha256": "fc6cbc75077b3546771a8589bf2ae9bfec8a023130982d8e9b8e232916d67998",
+    "old": "returned",
+    "new": "returned",
+    "intent": "no_expert_basis",
+    "method": "保留",
+    "new_id": "M10",
+    "expected": "30 对",
+    "observed": "True",
+    "reason": "相同原始业务与判据，显式整机诊断用于明细核对，换版状态按原业务输入比对",
+    "cause_checked": [],
+    "status": "PASS"
+   },
+   {
+    "id": "T01",
+    "scope": "S06",
+    "request_sha256": "564983ffa2ee39b37978d9bfd1e0bc1dd84b8f2ede8907e1291301a6e0b4b331",
+    "old": "rejected",
+    "new": "rejected",
+    "intent": "F47～53 依次为 256、128、350、370、50、384、100",
+    "method": "保留",
+    "new_id": "T01",
+    "expected": "拒绝，均值偏高",
+    "observed": "abs(mean-p50) <= std violated {'mean': 256, 'p50': 128, 'std': 100, 'gap': 128, 'excess': 28, 'tolerance': 1.28e-08, 'unit': 'token', 'method': 'linear', 'ddof': 0}",
+    "reason": "相同原始业务与判据，显式整机诊断用于明细核对，换版状态按原业务输入比对",
+    "cause_checked": [
+     "abs(mean-p50) <= std",
+     "excess",
+     "ddof",
+     "tolerance"
+    ],
+    "status": "PASS"
+   },
+   {
+    "id": "T02",
+    "scope": "S06",
+    "request_sha256": "2b0e9ab2ae65ecea4d78942f1ced67a14ebef9f7f760d1c1b53e2b9c36184f41",
+    "old": "rejected",
+    "new": "rejected",
+    "intent": "T01 的标准差改为 10",
+    "method": "保留",
+    "new_id": "T02",
+    "expected": "拒绝，原弱条件也能检出",
+    "observed": "abs(mean-p50) <= std violated {'mean': 256, 'p50': 128, 'std': 10, 'gap': 128, 'excess': 118, 'tolerance': 1.28e-08, 'unit': 'token', 'method': 'linear', 'ddof': 0}",
+    "reason": "相同原始业务与判据，显式整机诊断用于明细核对，换版状态按原业务输入比对",
+    "cause_checked": [
+     "abs(mean-p50) <= std",
+     "excess",
+     "ddof",
+     "tolerance"
+    ],
+    "status": "PASS"
+   },
+   {
+    "id": "T03",
+    "scope": "S06",
+    "request_sha256": "50a2f0ed8042a5b1440c0dcf341787bcc35f0fa8bd2475a3bff3a04ed0c3604f",
+    "old": "rejected",
+    "new": "rejected",
+    "intent": "F47～53 依次为 178、306、350、370、50、384、100",
+    "method": "保留",
+    "new_id": "T03",
+    "expected": "拒绝，均值偏低",
+    "observed": "abs(mean-p50) <= std violated {'mean': 178, 'p50': 306, 'std': 100, 'gap': 128, 'excess': 28, 'tolerance': 1.28e-08, 'unit': 'token', 'method': 'linear', 'ddof': 0}",
+    "reason": "相同原始业务与判据，显式整机诊断用于明细核对，换版状态按原业务输入比对",
+    "cause_checked": [
+     "abs(mean-p50) <= std",
+     "excess",
+     "ddof",
+     "tolerance"
+    ],
+    "status": "PASS"
+   },
+   {
+    "id": "T04",
+    "scope": "S06",
+    "request_sha256": "4990f7bf69cab31e645efdafe12ef5a1849c09c8364d033069771b7be1540083",
+    "old": "rejected",
+    "new": "rejected",
+    "intent": "F47～53 依次为 256、128、128、128、50、384、10",
+    "method": "保留",
+    "new_id": "T04",
+    "expected": "拒绝，保留旧反例",
+    "observed": "abs(mean-p50) <= std violated {'mean': 256, 'p50': 128, 'std': 10, 'gap': 128, 'excess': 118, 'tolerance': 1.28e-08, 'unit': 'token', 'method': 'linear', 'ddof': 0}",
+    "reason": "相同原始业务与判据，显式整机诊断用于明细核对，换版状态按原业务输入比对",
+    "cause_checked": [
+     "abs(mean-p50) <= std",
+     "excess",
+     "ddof",
+     "tolerance"
+    ],
+    "status": "PASS"
+   },
+   {
+    "id": "T05",
+    "scope": "S06",
+    "request_sha256": "93e14d74ec4c4b6ddef4242abf6a6d1862c67f5e7008e1cbeb87abf002695d48",
+    "old": "returned",
+    "new": "returned",
+    "intent": "constant_lengths",
+    "method": "保留",
+    "new_id": "T05",
+    "expected": "合法，30 对",
+    "observed": "True",
+    "reason": "相同原始业务与判据，显式整机诊断用于明细核对，换版状态按原业务输入比对",
+    "cause_checked": [],
+    "status": "PASS"
+   },
+   {
+    "id": "T06",
+    "scope": "S06",
+    "request_sha256": "550d044bfec7084130583d7cdce0e83264850413e38f9a80f1a1cc0481d2d346",
+    "old": "returned",
+    "new": "returned",
+    "intent": "single_length",
+    "method": "保留",
+    "new_id": "T06",
+    "expected": "合法，30 对",
+    "observed": "True",
+    "reason": "相同原始业务与判据，显式整机诊断用于明细核对，换版状态按原业务输入比对",
+    "cause_checked": [],
+    "status": "PASS"
+   },
+   {
+    "id": "T07",
+    "scope": "S06",
+    "request_sha256": "c46b0830fbda622ddcff23d4462d66aa540274bee632dc9980479a6b12da27f1",
+    "old": "returned",
+    "new": "returned",
+    "intent": "two_lengths",
+    "method": "保留",
+    "new_id": "T07",
+    "expected": "合法，30 对",
+    "observed": "True",
+    "reason": "相同原始业务与判据，显式整机诊断用于明细核对，换版状态按原业务输入比对",
+    "cause_checked": [],
+    "status": "PASS"
+   },
+   {
+    "id": "E01",
+    "scope": "S06",
+    "request_sha256": "0104fb27c20ed6cda480e199ef2b7a92b40beefaeb243eccc60ce182abcc8ab4",
+    "old": "rejected",
+    "new": "rejected",
+    "intent": "legacy_ready 及有效 Qwen3 无共享证明，只给激活专家数 7",
+    "method": "保留",
+    "new_id": "E01",
+    "expected": "拒绝，不存在兼容正整数宽度",
+    "observed": "external conflict x_p5_prefill_mlp_flop_per_request no compatible positive integer {'supplied': 6376046723072.0, 'unit': 'FLOP/request', 'known': 'context.active_expert_count', 'known_value': 7, 'residual': 1556652032.0, 'tolerance': 637.6046723072001, 'dependencies': ['x_model_mlp_structure', 'x_model_hidden_size', 'x_model_dense_layer_count', 'x_model_intermediate_size', 'x_model_moe_layer_count', 'x_workload_benchmark_input_tokens_mean', 'context.model_type', 'context.active_expert_count', 'context.shared_absence_basis'], 'proof': 'transformers4571_modeling_qwen3_moe'}",
+    "reason": "相同原始业务与判据，显式整机诊断用于明细核对，换版状态按原业务输入比对",
+    "cause_checked": [
+     "positive integer",
+     "active_expert_count",
+     "residual"
+    ],
+    "status": "PASS"
+   },
+   {
+    "id": "E02",
+    "scope": "S06",
+    "request_sha256": "57cd0378e0f3e67e41e6a29f17df984c731df29cf0cfa4dad3558472948c5f81",
+    "old": "returned",
+    "new": "returned",
+    "intent": "同 E01，激活数 8",
+    "method": "保留",
+    "new_id": "E02",
+    "expected": "接受，36 对，不补宽度",
+    "observed": "True",
+    "reason": "相同原始业务与判据，显式整机诊断用于明细核对，换版状态按原业务输入比对",
+    "cause_checked": [],
+    "status": "PASS"
+   },
+   {
+    "id": "E03",
+    "scope": "S06",
+    "request_sha256": "b82af3717343dad73cbb0ec36c8e789f79bb1434dba98aca2ee4ae8cbbf12a59",
+    "old": "rejected",
+    "new": "rejected",
+    "intent": "同 E01，改为只给宽度 1535",
+    "method": "保留",
+    "new_id": "E03",
+    "expected": "拒绝，不存在兼容正整数激活数",
+    "observed": "external conflict x_p5_prefill_mlp_flop_per_request no compatible positive integer {'supplied': 6376046723072.0, 'unit': 'FLOP/request', 'known': 'context.moe_intermediate_size', 'known_value': 1535, 'residual': 4151072085.333008, 'tolerance': 637.6046723072001, 'dependencies': ['x_model_mlp_structure', 'x_model_hidden_size', 'x_model_dense_layer_count', 'x_model_intermediate_size', 'x_model_moe_layer_count', 'x_workload_benchmark_input_tokens_mean', 'context.model_type', 'context.moe_intermediate_size', 'context.shared_absence_basis'], 'proof': 'transformers4571_modeling_qwen3_moe'}",
+    "reason": "相同原始业务与判据，显式整机诊断用于明细核对，换版状态按原业务输入比对",
+    "cause_checked": [
+     "positive integer",
+     "moe_intermediate_size",
+     "residual"
+    ],
+    "status": "PASS"
+   },
+   {
+    "id": "E04",
+    "scope": "S06",
+    "request_sha256": "f1a2931a917b260a2ce87d3df641480d2c1b8b58c506b0d35c5cc51a8292872c",
+    "old": "returned",
+    "new": "returned",
+    "intent": "同 E03，宽度 1536",
+    "method": "保留",
+    "new_id": "E04",
+    "expected": "接受，36 对，不补激活数",
+    "observed": "True",
+    "reason": "相同原始业务与判据，显式整机诊断用于明细核对，换版状态按原业务输入比对",
+    "cause_checked": [],
+    "status": "PASS"
+   },
+   {
+    "id": "E05",
+    "scope": "S06",
+    "request_sha256": "2d1a275aeed1a24f72c157f035cb64bc9f336b52ed102d2db78ff225450c15d1",
+    "old": "rejected",
+    "new": "rejected",
+    "intent": "两项均给，1536 与 7",
+    "method": "保留",
+    "new_id": "E05",
+    "expected": "拒绝，与 F59 冲突",
+    "observed": "external conflict x_p5_prefill_mlp_flop_per_request {'supplied': 6376046723072.0, 'independent': 5579040882688.0, 'dependencies': ['x_model_mlp_structure', 'x_model_hidden_size', 'x_model_dense_layer_count', 'x_model_intermediate_size', 'x_model_moe_layer_count', 'x_workload_benchmark_input_tokens_mean', 'context.model_type', 'context.moe_intermediate_size', 'context.active_expert_count', 'context.shared_absence_basis']}",
+    "reason": "相同原始业务与判据，显式整机诊断用于明细核对，换版状态按原业务输入比对",
+    "cause_checked": [
+     "prefill_mlp_flop",
+     "independent",
+     "supplied"
+    ],
+    "status": "PASS"
+   },
+   {
+    "id": "E06",
+    "scope": "S06",
+    "request_sha256": "05078696feb8abb39814e3c1d5293cc0e9783d20d2e4bb5841c0e4f560c32bcb",
+    "old": "returned",
+    "new": "returned",
+    "intent": "两项均给，1536 与 8",
+    "method": "保留",
+    "new_id": "E06",
+    "expected": "接受，36 对",
+    "observed": "True",
+    "reason": "相同原始业务与判据，显式整机诊断用于明细核对，换版状态按原业务输入比对",
+    "cause_checked": [],
+    "status": "PASS"
+   },
+   {
+    "id": "E07",
+    "scope": "S06",
+    "request_sha256": "27660c2a2f3e656f6cb8e7749ddc951b7a51619d717a39fd906ab829bc1786d4",
+    "old": "returned",
+    "new": "returned",
+    "intent": "原始合格外部专业向量",
+    "method": "保留",
+    "new_id": "E07",
+    "expected": "接受，36 对",
+    "observed": "True",
+    "reason": "相同原始业务与判据，显式整机诊断用于明细核对，换版状态按原业务输入比对",
+    "cause_checked": [],
+    "status": "PASS"
+   },
+   {
+    "id": "H01",
+    "scope": "S03",
+    "request_sha256": "7bf3cbabf1418affaff0d710a4cc7d109828c67a1730e9d36b8d1ede6771eef9",
+    "old": "returned",
+    "new": "returned",
+    "intent": "原 D02，317 秒换卡，同切点整算",
+    "method": "保留",
+    "new_id": "H01",
+    "expected": "1.396544680 kWh",
+    "observed": "{'center_kWh': 1.3965446796176517, 'server_kWh': 0.6359460335221241, 'coverage': 1.0, 'train_cpu_kWh': 0.060390475337273}",
+    "reason": "相同原始业务与判据，显式整机诊断用于明细核对，换版状态按原业务输入比对",
+    "cause_checked": [],
+    "status": "PASS"
+   },
+   {
+    "id": "H02",
+    "scope": "S03",
+    "request_sha256": "ba4dfadd857f3a619eccfbbcf94be99e57c1b8bd5e5fb9ba7393b1426d8e4343",
+    "old": "returned",
+    "new": "returned",
+    "intent": "原 D02，落盘恢复",
+    "method": "保留",
+    "new_id": "H02",
+    "expected": "与 H01 一致",
+    "observed": "{'center_kWh': 1.3965446796176517, 'server_kWh': 0.6359460335221241, 'coverage': 1.0, 'train_cpu_kWh': 0.060390475337273}",
+    "reason": "相同原始业务与判据，显式整机诊断用于明细核对，换版状态按原业务输入比对",
+    "cause_checked": [],
+    "status": "PASS"
+   },
+   {
+    "id": "H03",
+    "scope": "S03",
+    "request_sha256": "3a08eed79dd36b08bafba670926d1a0472344431705fd6646e209720947a7b2c",
+    "old": "rejected",
+    "new": "rejected",
+    "intent": "D02_head 原样，D02_tail 只改前 317 秒 CPU",
+    "method": "保留",
+    "new_id": "H03",
+    "expected": "拒绝复用旧断点，指出首个历史冲突",
+    "observed": "checkpoint history [2026-02-01T10:00:00+08:00,2026-02-01T10:05:17+08:00) jobs/moving old=1e2629accf6c6964d7018a7c9cd04125f4391955c86f816a91daa5ab2c3c37c2 supplied=55badbee58a40bd24519730816f841c0e835afbd002f7775f42e11dcb53bd93e. 补传并核对 [2026-02-01T10:00:00+08:00,2026-02-01T10:05:17+08:00)，回退到 2026-02-01T10:00:00+08:00 之前可验证断点重放，否则从 2026-02-01T10:00:00+08:00 重算",
+    "reason": "相同原始业务与判据，显式整机诊断用于明细核对，换版状态按原业务输入比对",
+    "cause_checked": [
+     "10:00:00",
+     "10:05:17",
+     "jobs/moving",
+     "回退"
+    ],
+    "status": "PASS"
+   },
+   {
+    "id": "H04",
+    "scope": "S03",
+    "request_sha256": "0f17a5ae02472ebb16671df49e13ae38ac826b4e05ae8c7f96e83858e333e8eb",
+    "old": "returned",
+    "new": "returned",
+    "intent": "D02_full 使用相同修改，整算",
+    "method": "保留",
+    "new_id": "H04",
+    "expected": "1.424897303 kWh",
+    "observed": "{'center_kWh': 1.4248973026054235, 'server_kWh': 0.6587029438755513, 'coverage': 1.0, 'train_cpu_kWh': 0.08314738569070018}",
+    "reason": "相同原始业务与判据，显式整机诊断用于明细核对，换版状态按原业务输入比对",
+    "cause_checked": [],
+    "status": "PASS"
+   },
+   {
+    "id": "H05",
+    "scope": "S03",
+    "request_sha256": "fe318bfcc6fdf81104a4f27b7acc4ec25fbbbf3ce769ac1332df501b2d8b804d",
+    "old": "rejected",
+    "new": "rejected",
+    "intent": "D02_tail 只改第二行已约定换卡作业策略",
+    "method": "保留",
+    "new_id": "H05",
+    "expected": "拒绝，保持切点作业身份",
+    "observed": "checkpoint 2026-02-01T10:05:17+08:00 commitment jobs/moving [2026-02-01T10:05:17+08:00,2026-02-01T10:15:00+08:00) fields=['Cp_W', 'basis', 'cpu_policy'] old=cbacdab625562456983e3127296b5f3273a8e3fbf0bd9a0b052693b31ccc2592 supplied=7af2d0fef6693f5ddc1f108fdb05df6834f7a17ae0943d0fb102f9bc5773ff8f checkpoint job/instance identity at 2026-02-01T10:05:17+08:00 expected={'jobs': [{'identity': '90d77e0aaa734ad02885796af9aec31846f008a3a0c80a74057a92ca56441c78', 'job_id': 'moving', 'N': 3, 'slots': [['T', 4], ['T', 5], ['T', 6]], 'age_s': 317, 'actual_start': '2026-02-01T10:00:00+08:00', 'actual_end': '2026-02-01T10:15:00+08:00'}], 'instances': {}} supplied={'jobs': [{'identity': '582aa1322d1b14fb6eb87c271563e7903b9f23c22ef6c0d65b6f128cb8f9bf41', 'job_id': 'moving', 'N': 3, 'slots': [['T', 4], ['T', 5], ['T', 6]], 'age_s': 317, 'actual_start': '2026-02-01T10:00:00+08:00', 'actual_end': '2026-02-01T10:15:00+08:00'}], 'instances': {}}. 补传原始分配行，变更须回退到首次签发该承诺前的可信断点，必要时从起点重算",
+    "reason": "相同原始业务与判据，显式整机诊断用于明细核对，换版状态按原业务输入比对",
+    "cause_checked": [
+     "10:05:17",
+     "checkpoint job/instance identity"
+    ],
+    "status": "PASS"
+   },
+   {
+    "id": "H06",
+    "scope": "S03",
+    "request_sha256": "3593efed9a48df2c548c801488214f36a3ea9cb518f1a5ecb898b3daa0530456",
+    "old": "rejected",
+    "new": "rejected",
+    "intent": "D02 以两行 27℃ 出断点，恢复时仅前段改 32℃",
+    "method": "保留",
+    "new_id": "H06",
+    "expected": "拒绝，已算气象改变",
+    "observed": "checkpoint history [2026-02-01T10:00:00+08:00,2026-02-01T10:05:17+08:00) weather/site old=1409eb822a4c13349f9271e0d14b08905fa31c1182ee6240fa65843b1aa0815e supplied=7704f8ed80f69b4dc64d36d96fb4ed731243e07ec8b112d3ac17fac8c4c4402a. 补传并核对 [2026-02-01T10:00:00+08:00,2026-02-01T10:05:17+08:00)，回退到 2026-02-01T10:00:00+08:00 之前可验证断点重放，否则从 2026-02-01T10:00:00+08:00 重算",
+    "reason": "相同原始业务与判据，显式整机诊断用于明细核对，换版状态按原业务输入比对",
+    "cause_checked": [
+     "10:00:00",
+     "10:05:17",
+     "weather/site",
+     "回退"
+    ],
+    "status": "PASS"
+   },
+   {
+    "id": "H07",
+    "scope": "S03",
+    "request_sha256": "e3da5dce282a73c8e48ecf7f87f678d5c933c108bf2f5d4d6775eb5a75920f9c",
+    "old": "returned",
+    "new": "returned",
+    "intent": "同 H06 改后的资料整算",
+    "method": "保留",
+    "new_id": "H07",
+    "expected": "1.413454349 kWh",
+    "observed": "{'center_kWh': 1.413454348634629, 'server_kWh': 0.6359460335221241, 'coverage': 1.0, 'train_cpu_kWh': 0.060390475337273}",
+    "reason": "相同原始业务与判据，显式整机诊断用于明细核对，换版状态按原业务输入比对",
+    "cause_checked": [],
+    "status": "PASS"
+   },
+   {
+    "id": "H08",
+    "scope": "S03",
+    "request_sha256": "e8e7afa663336797a40b81f1bfc3f61ceef715e31daa99bdc1e9fe861086866e",
+    "old": "returned",
+    "new": "returned",
+    "intent": "两行 27℃ 出断点，恢复时仅后段改 32℃",
+    "method": "保留",
+    "new_id": "H08",
+    "expected": "允许，与 H09 相同",
+    "observed": "{'center_kWh': 1.4276435346236382, 'server_kWh': 0.6359460335221241, 'coverage': 1.0, 'train_cpu_kWh': 0.060390475337273}",
+    "reason": "相同原始业务与判据，显式整机诊断用于明细核对，换版状态按原业务输入比对",
+    "cause_checked": [],
+    "status": "PASS"
+   },
+   {
+    "id": "H09",
+    "scope": "S03",
+    "request_sha256": "c2cf0c4efbbe4df1d7fa6a97b64c8c39ad6f00e56c19a5064c6e0e29ba36d8cf",
+    "old": "returned",
+    "new": "returned",
+    "intent": "同 H08 改后的资料整算",
+    "method": "保留",
+    "new_id": "H09",
+    "expected": "1.427643535 kWh",
+    "observed": "{'center_kWh': 1.4276435346236382, 'server_kWh': 0.6359460335221241, 'coverage': 1.0, 'train_cpu_kWh': 0.060390475337273}",
+    "reason": "相同原始业务与判据，显式整机诊断用于明细核对，换版状态按原业务输入比对",
+    "cause_checked": [],
+    "status": "PASS"
+   },
+   {
+    "id": "H10",
+    "scope": "S04",
+    "request_sha256": "0cc1899248fe9a81c1d32004d09e6d43f1c4f7d9a790584963534fd82ed9f1a5",
+    "old": "returned",
+    "new": "returned",
+    "intent": "D02 三份输入都加空置且未选层的 cross.G，恢复",
+    "method": "保留",
+    "new_id": "H10",
+    "expected": "允许，与 H11 相同",
+    "observed": "{'center_kWh': 1.3965446796176517, 'server_kWh': 0.6359460335221241, 'coverage': 1.0, 'train_cpu_kWh': 0.060390475337273}",
+    "reason": "相同原始业务与判据，显式整机诊断用于明细核对，换版状态按原业务输入比对",
+    "cause_checked": [],
+    "status": "PASS"
+   },
+   {
+    "id": "H11",
+    "scope": "S04",
+    "request_sha256": "0227c40e7097b1da6f4358392ce223fbddbe4b3dc3a85362c6e595b326cc4505",
+    "old": "returned",
+    "new": "returned",
+    "intent": "同 H10 整算",
+    "method": "保留",
+    "new_id": "H11",
+    "expected": "与 H01 入口电量相同",
+    "observed": "{'center_kWh': 1.3965446796176517, 'server_kWh': 0.6359460335221241, 'coverage': 1.0, 'train_cpu_kWh': 0.060390475337273}",
+    "reason": "相同原始业务与判据，显式整机诊断用于明细核对，换版状态按原业务输入比对",
+    "cause_checked": [],
+    "status": "PASS"
+   },
+   {
+    "id": "H12",
+    "scope": "S03",
+    "request_sha256": "8ef35618d713fd11aea1c86478340ec5246fa5484e35d99612dc98c0b02f3ba4",
+    "old": "rejected",
+    "new": "rejected",
+    "intent": "原 D02 的历史气象第 150 至 151 秒改 32℃",
+    "method": "保留",
+    "new_id": "H12",
+    "expected": "拒绝复用，定位插入的 1 秒",
+    "observed": "checkpoint history [2026-02-01T10:02:30+08:00,2026-02-01T10:02:31+08:00) weather/site old=1409eb822a4c13349f9271e0d14b08905fa31c1182ee6240fa65843b1aa0815e supplied=7704f8ed80f69b4dc64d36d96fb4ed731243e07ec8b112d3ac17fac8c4c4402a. 补传并核对 [2026-02-01T10:00:00+08:00,2026-02-01T10:05:17+08:00)，回退到 2026-02-01T10:02:30+08:00 之前可验证断点重放，否则从 2026-02-01T10:00:00+08:00 重算",
+    "reason": "相同原始业务与判据，显式整机诊断用于明细核对，换版状态按原业务输入比对",
+    "cause_checked": [
+     "10:02:30",
+     "10:02:31",
+     "weather/site",
+     "回退"
+    ],
+    "status": "PASS"
+   },
+   {
+    "id": "I01",
+    "scope": "S07",
+    "request_sha256": "36b7db0bf4fff86c430e3ee80dfe905503b19492bb99d800c4ccd03543ea83e3",
+    "old": "returned",
+    "new": "returned",
+    "intent": "修改 Python 对外返回的 L0 身份 fit_id",
+    "method": "保留",
+    "new_id": "I01",
+    "expected": "只读或深拷贝，后续解析与全局标识不变",
+    "observed": "returned",
+    "reason": "相同原始业务与判据，显式整机诊断用于明细核对，换版状态按原业务输入比对",
+    "cause_checked": [],
+    "status": "PASS"
+   },
+   {
+    "id": "X01v",
+    "scope": "S04",
+    "request_sha256": "c69945134c9a27a357f6e4a91da4188e34f70a61606f30228b0e2d12dd771789",
+    "old": "rejected",
+    "new": "returned",
+    "intent": "H2 限值 900 W，未给分摊权重，validate_config",
+    "method": "等价替换",
+    "new_id": "X01v",
+    "expected": "物理检查通过，工件就绪可计量。无迁移警告",
+    "observed": "True",
+    "reason": "按物理卡位逐卡限功，用户比例不参与计量",
+    "cause_checked": [],
+    "status": "PASS"
+   },
+   {
+    "id": "X01r",
+    "scope": "S04",
+    "request_sha256": "c69945134c9a27a357f6e4a91da4188e34f70a61606f30228b0e2d12dd771789",
+    "old": "returned",
+    "new": "returned",
+    "intent": "H2 限值 900 W，未给分摊权重，resolve_models",
+    "method": "等价替换",
+    "new_id": "X01r",
+    "expected": "物理检查通过，工件就绪可计量。无迁移警告",
+    "observed": "True",
+    "reason": "按物理卡位逐卡限功，用户比例不参与计量",
+    "cause_checked": [],
+    "status": "PASS"
+   },
+   {
+    "id": "X02v",
+    "scope": "S04",
+    "request_sha256": "2e4f6d79432b02673935f7ddcbf321121997c05b54d05bd4e9d6cea2ee76e18d",
+    "old": "rejected",
+    "new": "returned",
+    "intent": "i2 权重均 0.5，总和 2，validate_config",
+    "method": "等价替换",
+    "new_id": "X02v",
+    "expected": "物理检查通过，工件就绪可计量。忽略旧字段并提示",
+    "observed": "True",
+    "reason": "按物理卡位逐卡限功，用户比例不参与计量",
+    "cause_checked": [],
+    "status": "PASS"
+   },
+   {
+    "id": "X02r",
+    "scope": "S04",
+    "request_sha256": "2e4f6d79432b02673935f7ddcbf321121997c05b54d05bd4e9d6cea2ee76e18d",
+    "old": "returned",
+    "new": "returned",
+    "intent": "i2 权重均 0.5，总和 2，resolve_models",
+    "method": "等价替换",
+    "new_id": "X02r",
+    "expected": "物理检查通过，工件就绪可计量。忽略旧字段并提示",
+    "observed": "True",
+    "reason": "按物理卡位逐卡限功，用户比例不参与计量",
+    "cause_checked": [],
+    "status": "PASS"
+   },
+   {
+    "id": "X03v",
+    "scope": "S04",
+    "request_sha256": "33047f5008ba300cf925d063a38df3afa6fed10d89453f4437ccf6d3de23be92",
+    "old": "rejected",
+    "new": "returned",
+    "intent": "i2 权重均 0.25，来源全空格，validate_config",
+    "method": "等价替换",
+    "new_id": "X03v",
+    "expected": "物理检查通过，工件就绪可计量。忽略旧字段并提示",
+    "observed": "True",
+    "reason": "按物理卡位逐卡限功，用户比例不参与计量",
+    "cause_checked": [],
+    "status": "PASS"
+   },
+   {
+    "id": "X03r",
+    "scope": "S04",
+    "request_sha256": "33047f5008ba300cf925d063a38df3afa6fed10d89453f4437ccf6d3de23be92",
+    "old": "returned",
+    "new": "returned",
+    "intent": "i2 权重均 0.25，来源全空格，resolve_models",
+    "method": "等价替换",
+    "new_id": "X03r",
+    "expected": "物理检查通过，工件就绪可计量。忽略旧字段并提示",
+    "observed": "True",
+    "reason": "按物理卡位逐卡限功，用户比例不参与计量",
+    "cause_checked": [],
+    "status": "PASS"
+   },
+   {
+    "id": "X04v",
+    "scope": "S04",
+    "request_sha256": "7dd4febe66dba7dbbcb97c490b80c4002baa548a996d440dd31bf4c46da30f19",
+    "old": "rejected",
+    "new": "returned",
+    "intent": "i2 权重 [true,0,0,0]，validate_config",
+    "method": "等价替换",
+    "new_id": "X04v",
+    "expected": "物理检查通过，工件就绪可计量。忽略旧字段并提示",
+    "observed": "True",
+    "reason": "按物理卡位逐卡限功，用户比例不参与计量",
+    "cause_checked": [],
+    "status": "PASS"
+   },
+   {
+    "id": "X04r",
+    "scope": "S04",
+    "request_sha256": "7dd4febe66dba7dbbcb97c490b80c4002baa548a996d440dd31bf4c46da30f19",
+    "old": "returned",
+    "new": "returned",
+    "intent": "i2 权重 [true,0,0,0]，resolve_models",
+    "method": "等价替换",
+    "new_id": "X04r",
+    "expected": "物理检查通过，工件就绪可计量。忽略旧字段并提示",
+    "observed": "True",
+    "reason": "按物理卡位逐卡限功，用户比例不参与计量",
+    "cause_checked": [],
+    "status": "PASS"
+   },
+   {
+    "id": "X05v",
+    "scope": "S04",
+    "request_sha256": "40f2ef2c0db01d10f454d3448343f6417e5a19fe96ee13484895ca4e75cde165",
+    "old": "returned",
+    "new": "returned",
+    "intent": "原 cross，同型同限值默认均分，validate_config",
+    "method": "重验",
+    "new_id": "X05v",
+    "expected": "物理检查通过，工件就绪可计量。无迁移警告",
+    "observed": "True",
+    "reason": "按物理卡位逐卡限功，用户比例不参与计量",
+    "cause_checked": [],
+    "status": "PASS"
+   },
+   {
+    "id": "X05r",
+    "scope": "S04",
+    "request_sha256": "40f2ef2c0db01d10f454d3448343f6417e5a19fe96ee13484895ca4e75cde165",
+    "old": "returned",
+    "new": "returned",
+    "intent": "原 cross，同型同限值默认均分，resolve_models",
+    "method": "重验",
+    "new_id": "X05r",
+    "expected": "物理检查通过，工件就绪可计量。无迁移警告",
+    "observed": "True",
+    "reason": "按物理卡位逐卡限功，用户比例不参与计量",
+    "cause_checked": [],
+    "status": "PASS"
+   },
+   {
+    "id": "X06v",
+    "scope": "S04",
+    "request_sha256": "7c0e120a0f5df307c600ab9eae45296ce6bdec451501acb3d4cb01b4853a1cb0",
+    "old": "returned",
+    "new": "returned",
+    "intent": "H2 限值 900 W，i2、i3 均给合法权重和来源，validate_config",
+    "method": "等价替换",
+    "new_id": "X06v",
+    "expected": "物理检查通过，工件就绪可计量。忽略旧字段并提示",
+    "observed": "True",
+    "reason": "按物理卡位逐卡限功，用户比例不参与计量",
+    "cause_checked": [],
+    "status": "PASS"
+   },
+   {
+    "id": "X06r",
+    "scope": "S04",
+    "request_sha256": "7c0e120a0f5df307c600ab9eae45296ce6bdec451501acb3d4cb01b4853a1cb0",
+    "old": "returned",
+    "new": "returned",
+    "intent": "H2 限值 900 W，i2、i3 均给合法权重和来源，resolve_models",
+    "method": "等价替换",
+    "new_id": "X06r",
+    "expected": "物理检查通过，工件就绪可计量。忽略旧字段并提示",
+    "observed": "True",
+    "reason": "按物理卡位逐卡限功，用户比例不参与计量",
+    "cause_checked": [],
+    "status": "PASS"
+   }
+  ]
+ },
+ "center": {
+  "comparison": {
+   "mode": "regression",
+   "pass_check": true,
+   "counts": {
+    "cases": 98,
+    "complete": 88,
+    "values": 182234,
+    "quarter": 1397,
+    "hour": 407,
+    "segments": 1445,
+    "hosts": 8184,
+    "additional_checks": 390968,
+    "inference": 13479,
+    "inference_slots": 21750,
+    "training": 57,
+    "partial": 10
+   },
+   "max_abs_delta": {
+    "values": 7.105427357601002e-15,
+    "additional_checks": 3.552713678800501e-15
+   }
+  },
+  "valid_checkpoints": 89,
+  "unavailable_checkpoints": 9,
+  "calls": {
+   "scope": "indexed center cases, excludes snapshot, split-run and exception probes",
+   "requests": 13479,
+   "unique": 493,
+   "cache_hits": 11727,
+   "invalid": 1,
+   "live_pairs": 1751
+  }
+ },
+ "order": {
+  "tested": 7,
+  "passed": 7,
+  "expected_rejections": 4,
+  "rows": [
+   {
+    "test": "PureWindowsPath",
+    "first": "bridge_cap",
+    "result": "accepted"
+   },
+   {
+    "test": "PurePosixPath",
+    "first": "L0A_B0",
+    "result": "accepted"
+   },
+   {
+    "test": "reversed",
+    "result": "accepted"
+   },
+   {
+    "test": "missing",
+    "result": "rejected",
+    "reason": "duplicate or different case IDs"
+   },
+   {
+    "test": "duplicate",
+    "result": "rejected",
+    "reason": "duplicate or different case IDs"
+   },
+   {
+    "test": "case",
+    "result": "rejected",
+    "reason": "duplicate or different case IDs"
+   },
+   {
+    "test": "mismatch",
+    "result": "rejected",
+    "reason": "duplicate or different case IDs"
+   }
+  ]
+ },
+ "meter_extra": {
+  "tested": 131,
+  "passed": 131,
+  "expected_rejections": 49,
+  "by_scope": {
+   "S02": {
+    "tested": 57,
+    "passed": 57,
+    "expected_rejections": 35,
+    "max_abs_diff_W": 0.0
+   },
+   "S04": {
+    "tested": 74,
+    "passed": 74,
+    "expected_rejections": 14,
+    "max_abs_diff_W": 0.0
+   }
+  }
+ },
+ "history_extra": {
+  "tested": 56,
+  "passed": 56,
+  "expected_rejections": 38,
+  "max_center_abs_diff_kWh": 0.0,
+  "CLI_batches": [
+   "full",
+   "head",
+   "mid",
+   "tail"
+  ],
+  "trajectory_exclusions": [
+   "inference.cache_hit"
+  ]
+ },
+ "features_extra": {
+  "S05": {
+   "tested": 23,
+   "passed": 23,
+   "expected_rejections": 5,
+   "max_abs_diff": 0.0,
+   "max_rel_diff": 0.0,
+   "checks": 1,
+   "by_unit": {
+    "TFLOP/s/GPU": 0.0
+   }
+  },
+  "S06": {
+   "tested": 53,
+   "passed": 53,
+   "expected_rejections": 15,
+   "max_abs_diff": 1.4210854715202004e-14,
+   "max_rel_diff": 1.2012698448345666e-16,
+   "checks": 367,
+   "by_unit": {
+    "count": 0.0,
+    "token": 1.4210854715202004e-14,
+    "token²": 0.0,
+    "ratio": 0.0,
+    "FLOP": 0.0,
+    "byte": 0.0
+   }
+  }
+ },
+ "cache_extra": {
+  "tested": 31,
+  "passed": 31,
+  "unavailable": 4,
+  "cache_paths": 2,
+  "hits_in_sequences": 4,
+  "misses_in_sequences": 16
+ },
+ "cluster_extra": {
+  "tested": 25,
+  "passed": 25,
+  "expected_rejections": 11,
+  "max_abs_delta": {
+   "W": 0.0,
+   "kW": 1.7763568394002505e-15,
+   "kWh": 0.0
+  },
+  "server_kW": {
+   "equal": 9.470280057795913,
+   "900": 9.470280057795913,
+   "tight": 8.626853371863943,
+   "same_total": 9.470280057795913,
+   "reverse": 8.626853371863943,
+   "old_fields": 8.626853371863943,
+   "hybrid": 8.626853371863943,
+   "within": 9.098566714829929,
+   "missing": null,
+   "nocache": 8.626853371863943
+  },
+  "reduction_W": {
+   "equal": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "900": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tight": [
+    0.0,
+    421.7133429659857,
+    421.7133429659857
+   ],
+   "same_total": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "reverse": [
+    0.0,
+    421.7133429659857,
+    421.7133429659857
+   ],
+   "old_fields": [
+    0.0,
+    421.7133429659857,
+    421.7133429659857
+   ],
+   "hybrid": [
+    0.0,
+    421.7133429659857,
+    421.7133429659857
+   ],
+   "within": [
+    371.7133429659857,
+    0.0,
+    0.0
+   ],
+   "missing": [
+    0.0,
+    null,
+    421.7133429659857
+   ],
+   "nocache": [
+    0.0,
+    421.7133429659857,
+    421.7133429659857
+   ]
+  },
+  "sentinels": {
+   "simple": {
+    "default": 0,
+    "off": 0,
+    "trapped": "host AC export visited",
+    "on": 1,
+    "center_kWh": 1.5368309866033285
+   },
+   "train3x4": {
+    "default": 0,
+    "off": 0,
+    "trapped": "host AC export visited",
+    "on": 1,
+    "center_kWh": 1.324455261136511
+   },
+   "matched_mixed": {
+    "default": 0,
+    "off": 0,
+    "trapped": "host AC export visited",
+    "on": 2,
+    "center_kWh": 10.788308350971231
+   }
+  },
+  "view_combinations": 30,
+  "unmatched_training": 1
+ },
+ "state_extra": {
+  "tested": 44,
+  "passed": 44,
+  "expected_rejections": 36,
+  "max_center_abs_diff_kWh": 0.0,
+  "step7_files": 16,
+  "trajectory_exclusions": [
+   "inference.cache_hit"
+  ]
+ },
+ "precision_extra": {
+  "tested": 32,
+  "passed": 32,
+  "expected_rejections": 9,
+  "max_abs_diff": 0,
+  "prediction_hits": 2,
+  "prediction_misses": 3,
+  "cache_rejection_repeats": 1
+ },
+ "cache_physical": {
+  "tested": 28,
+  "expected_rejections": 3,
+  "passed": 28,
+  "commands": 9,
+  "calls_per_model": 60,
+  "hits": 20,
+  "misses": 60,
+  "steps": 40
+ },
+ "content_faults": {
+  "tested": 29,
+  "passed": 29,
+  "expected_rejections": 24,
+  "rows": [
+   {
+    "id": "valid-control",
+    "input": "results/simple/summary.json",
+    "mutation": "unchanged CLI control",
+    "checker": "compare_98.check_case",
+    "status": "returned",
+    "expected_reason": null,
+    "actual": "pass"
+   },
+   {
+    "id": "valid-number",
+    "input": "results/simple/summary.json",
+    "mutation": "center_kWh += 0.03125",
+    "checker": "compare_98.check_case",
+    "status": "rejected",
+    "expected_reason": "center_kWh expected",
+    "actual": "results/simple/summary.json/center_kWh expected 1.5368309866033285, got 1.5680809866033285"
+   },
+   {
+    "id": "duplicate-json-key",
+    "input": "results/simple/summary.json",
+    "mutation": "insert a second center_kWh before original",
+    "checker": "compare_98.unique",
+    "status": "rejected",
+    "expected_reason": "duplicate key center_kWh",
+    "actual": "duplicate key center_kWh"
+   },
+   {
+    "id": "missing-record",
+    "input": "results/interval/quarter.json",
+    "mutation": "delete the first quarter",
+    "checker": "compare_98.check_case",
+    "status": "rejected",
+    "expected_reason": "missing or extra interval",
+    "actual": "results/interval/quarter.json missing or extra interval"
+   },
+   {
+    "id": "duplicate-record",
+    "input": "results/interval/quarter.json",
+    "mutation": "repeat the first quarter",
+    "checker": "compare_98.check_case",
+    "status": "rejected",
+    "expected_reason": "duplicate quarter",
+    "actual": "duplicate quarter ('2026-02-01T10:00:00+08:00', '2026-02-01T10:15:00+08:00')"
+   },
+   {
+    "id": "order-windows",
+    "input": "results/interval/quarter.json",
+    "mutation": "reverse traversal while retaining interval keys",
+    "checker": "compare_98.check_case",
+    "status": "returned",
+    "expected_reason": null,
+    "actual": "pass"
+   },
+   {
+    "id": "null-to-zero",
+    "input": "results/no_limit/summary.json",
+    "mutation": "center_kWh null to 0",
+    "checker": "compare_98.check_case",
+    "status": "rejected",
+    "expected_reason": "center_kWh expected",
+    "actual": "results/no_limit/summary.json/center_kWh expected None, got 0"
+   },
+   {
+    "id": "single-card",
+    "input": "evidence/boundary/observed/J24.json",
+    "mutation": "single-card",
+    "checker": "compare_98.check_case",
+    "status": "rejected",
+    "expected_reason": "/used_W expected",
+    "actual": "evidence/boundary/observed/J24.json/inference/('G', 'i2')/_cards/('H2', 3)/used_W expected 710.8566714829929, got 77"
+   },
+   {
+    "id": "swap-slots",
+    "input": "evidence/boundary/observed/J24.json",
+    "mutation": "swap-slots",
+    "checker": "compare_98.check_case",
+    "status": "rejected",
+    "expected_reason": "slot mapping",
+    "actual": "slot mapping"
+   },
+   {
+    "id": "duplicate-slot",
+    "input": "evidence/boundary/observed/J24.json",
+    "mutation": "duplicate-slot",
+    "checker": "compare_98.check_case",
+    "status": "rejected",
+    "expected_reason": "duplicate slot",
+    "actual": "duplicate slot"
+   },
+   {
+    "id": "model-id",
+    "input": "evidence/boundary/observed/J24.json",
+    "mutation": "model-id",
+    "checker": "compare_98.check_case",
+    "status": "rejected",
+    "expected_reason": "/fit_id expected",
+    "actual": "evidence/boundary/observed/J24.json/inference/('G', 'i2')/fit_id expected F_50745942c01f83988fbb2ce1, got wrong-model"
+   },
+   {
+    "id": "swap-source",
+    "input": "evidence/boundary/observed/J24.json",
+    "mutation": "swap-source",
+    "checker": "compare_98.check_case",
+    "status": "rejected",
+    "expected_reason": "limit mapping",
+    "actual": "limit mapping"
+   },
+   {
+    "id": "bare-double",
+    "input": "evidence/boundary/observed/J24.json",
+    "mutation": "double bare",
+    "checker": "compare_98.check_case",
+    "status": "rejected",
+    "expected_reason": "/bare expected",
+    "actual": "evidence/boundary/observed/J24.json/power_kW/bare expected 0.24, got 0.48"
+   },
+   {
+    "id": "cpu_split-double",
+    "input": "evidence/boundary/observed/J24.json",
+    "mutation": "double cpu_split",
+    "checker": "compare_98.check_case",
+    "status": "rejected",
+    "expected_reason": "/cpu_split expected",
+    "actual": "evidence/boundary/observed/J24.json/power_kW/cpu_split expected 0.4, got 0.8"
+   },
+   {
+    "id": "swap-host-shares",
+    "input": "evidence/boundary/observed/J24.json",
+    "mutation": "transfer 1 W without changing total",
+    "checker": "compare_98.check_case",
+    "status": "rejected",
+    "expected_reason": "/W expected",
+    "actual": "evidence/boundary/observed/J24.json/hosts/H1/allocation/('instance_id', 'i2')/W expected 1421.7133429659857, got 1422.7133429659857"
+   },
+   {
+    "id": "equal-total-wrong-vector",
+    "input": "evidence/physical/sequences.json",
+    "mutation": "swap two unequal limits without changing sum",
+    "checker": "keyed physical comparison",
+    "status": "rejected",
+    "expected_reason": "/limit_W expected",
+    "actual": "evidence/physical/sequences.json/('H1', 4)/limit_W expected 1000, got 500"
+   },
+   {
+    "id": "window-edge",
+    "input": "results/interval/quarter.json",
+    "mutation": "extend first end",
+    "checker": "compare_98.check_case",
+    "status": "rejected",
+    "expected_reason": "missing or extra interval",
+    "actual": "results/interval/quarter.json missing or extra interval"
+   },
+   {
+    "id": "misplaced-card",
+    "input": "evidence/boundary/observed/J24.json",
+    "mutation": "exchange one slot between i1 and i2",
+    "checker": "boundary_check.physical",
+    "status": "rejected",
+    "expected_reason": "registration/execution/model/host mismatch",
+    "actual": "registration/execution/model/host mismatch"
+   },
+   {
+    "id": "order-objects",
+    "input": "evidence/boundary/observed/J24.json",
+    "mutation": "permute hosts, allocations and instances, reverse all associated slot tuples",
+    "checker": "compare_98.check_case",
+    "status": "returned",
+    "expected_reason": null,
+    "actual": "pass"
+   },
+   {
+    "id": "duplicate-host",
+    "input": "evidence/boundary/observed/J24.json",
+    "mutation": "duplicate host ID",
+    "checker": "compare_98.check_case",
+    "status": "rejected",
+    "expected_reason": "duplicate host",
+    "actual": "duplicate host H1"
+   },
+   {
+    "id": "state-control",
+    "input": "results/simple/checkpoint.json",
+    "mutation": "original checkpoint",
+    "checker": "history_extra.review_state",
+    "status": "returned",
+    "expected_reason": null,
+    "actual": "pass"
+   },
+   {
+    "id": "corrupt-checksum",
+    "input": "results/simple/checkpoint.json",
+    "mutation": "change integrated center power by 1 kW",
+    "checker": "history_extra.review_state",
+    "status": "rejected",
+    "expected_reason": "state checksum or lock",
+    "actual": "state checksum or lock"
+   },
+   {
+    "id": "rehashed-power",
+    "input": "results/simple/checkpoint.json",
+    "mutation": "same change, renew checksum",
+    "checker": "history_extra.review_state",
+    "status": "rejected",
+    "expected_reason": "checkpoint segment power_kW",
+    "actual": "checkpoint segment power_kW"
+   },
+   {
+    "id": "rehashed-temperature",
+    "input": "results/simple/checkpoint.json",
+    "mutation": "thermal T_C += 1 and renew checksum",
+    "checker": "history_extra.review_state",
+    "status": "rejected",
+    "expected_reason": "thermal boundary",
+    "actual": "thermal boundary"
+   },
+   {
+    "id": "rehashed-proof",
+    "input": "results/simple/checkpoint.json",
+    "mutation": "replace weather proof and renew checksum",
+    "checker": "history_extra.review_state",
+    "status": "rejected",
+    "expected_reason": "resubmitted inputs",
+    "actual": "resubmitted inputs"
+   },
+   {
+    "id": "commitment-change",
+    "input": "evidence/boundary/observed/D02_head.json",
+    "mutation": "change future basis and renew local checksums",
+    "checker": "history_extra.review_state",
+    "status": "rejected",
+    "expected_reason": "independent commitment mismatch",
+    "actual": "independent commitment mismatch"
+   },
+   {
+    "id": "order-criteria",
+    "input": "boundary/expectations.json",
+    "mutation": "reverse criteria input order",
+    "checker": "boundary_check.check",
+    "status": "returned",
+    "expected_reason": null,
+    "actual": "pass"
+   },
+   {
+    "id": "alter-criteria",
+    "input": "boundary/expectations.json",
+    "mutation": "C04 expected non_gpu_kWh += 0.01",
+    "checker": "boundary_check.check",
+    "status": "rejected",
+    "expected_reason": "non_gpu_kWh",
+    "actual": "('non_gpu_kWh', 0.0875, 0.09749999999999999)"
+   },
+   {
+    "id": "alter-probe-status",
+    "input": "evidence/after/observed.json",
+    "mutation": "B02 rejected to returned",
+    "checker": "check_probes.check",
+    "status": "rejected",
+    "expected_reason": "expected explicit rejection",
+    "actual": "expected explicit rejection"
+   }
+  ]
+ }
+}

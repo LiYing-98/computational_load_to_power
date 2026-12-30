@@ -1,0 +1,11 @@
+﻿id,scope,criteria,status,tested,passed,expected_rejections,failed,not_run,max_abs_diff,evidence_path,notes
+R01,基线,44 份定位摘要与本地差异，旧版复现和专业依赖保护,PASS,49,49,0,0,0,0,evidence/public_mapping.json | evidence/before.json | evidence/preservation.json | evidence/baseline/external.json,44 份指定文件和 5 组冻结基线。另对照回读 1608 件及保护清单。
+R02,旧比例退役,新输入无功率权重，旧字段明确忽略，物理登记与占用核验保留,PASS,19,19,0,0,0,0,evidence/probe_matrix.csv | evidence/negative.json | evidence/meter_extra.json | contracts/meter132.md,X 双入口 12 项、A06-15～21 七项。物理负例另见继承 S04、R09。
+R03,逐卡计量,10 组逐卡、7 个非法上限、10 个实调变体，逐卡限功且不回填,PASS,27,27,7,0,0,0.0,evidence/external/check_cluster.json | evidence/cluster_extra.json | evidence/physical/sequences.json,向量 10、非法 7、实调 10。每变体三模式仅计一例，差值为 W。
+R04,集群汇总,关明细仍能算，双模式对齐，分项互斥、缺项、主机重复与设施闭合,PASS,113,113,11,0,0,1.7763568394002505e-15,evidence/nohost/index.json | evidence/extended.json | evidence/cluster_extra.json | evidence/joint/check.json,98 例双模式、3 例诊断隔离、11 个非法输入及 1 个无档案。kW。
+R05,精度,独立 22/22 和补充边界，禁止静默错配,PASS,54,54,17,0,0,0,evidence/external/check_precision.json | evidence/precision_extra.json | contracts/precision132.md,22 项固定判据和 32 项额外条件。
+R06,承诺保护,独立 19/19 和多次恢复，既有承诺锁定及独立未来驱动可变,PASS,63,63,46,0,0,0.0,evidence/external/check_checkpoint.json | evidence/state_extra.json | evidence/state132 | contracts/state132.md,固定 19 项与补充 44 项。连续恢复、未声明行、依赖、拒绝信息和完整末态，kWh。
+R07,接口与缓存,五入口及 CLI 同口径，等总异向量、冷热缓存和工件异常,PASS,59,59,3,0,0,0,evidence/cache_extra.json | evidence/physical | evidence/paths | evidence/phase.csv | contracts/cache132.md,31 项原缓存测试、物理缓存序列中的独立条件、CLI 与严格 JSON。未核定不计拒绝。
+R08,继承回归,旧验收逐项迁移、专业真实调用、98 例 182234 个核心值与扩展字段映射,PASS,660,660,283,0,0,1.4210854715202004e-14,evidence/regression_A.csv | evidence/regression_R.csv | evidence/regression_S.csv | evidence/migration.csv | evidence/probe_matrix.csv | evidence/external/compare_98.json | evidence/extended.json,原 62、294、70、136 及 98 例。专业与继承分表另计，最大差取跨版本原单位。
+R09,离线与复跑,独立分项重建、改错检出、干净复跑、跨路径解压复核,PASS,47,47,33,0,0,5.3574922276364494e-11,evidence/special_check.json | evidence/injections.json | evidence/repeat.json | evidence/delivery_trial.json | evidence/facility/check.json,内容 29、对象排序 7、字段破坏 4、解压命令 6、清单破坏 1。并要求全量复跑成功。热平衡残差 kJ。
+R10,交付,报告、交接、原始证据、包外回执完整，未自行冻结或进入 Step2,PASS,18,18,0,0,0,0,README.md | report.md | handoff_to_step2.md | package.py | evidence/delivery_trial.json,18 个交付入口。最终 ZIP 的通过还需包外 package_receipt.json 和 SHA256SUMS.txt。

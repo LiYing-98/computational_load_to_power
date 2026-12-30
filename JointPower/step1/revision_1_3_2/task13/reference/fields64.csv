@@ -1,0 +1,65 @@
+﻿id,中文名称,feature_name,归类,主路径,单位,模型,依赖编号或辅助字段,原契约定义,备注
+1,GPU型号,x_hardware_gpu_model,基础资料,单实例卡位核验或部署资料,category,L0|L0A|L1|L2|L3|L4|B3|B4|B5,,identity from published pre-run benchmark configuration,不可用主机总卡数或整个池的卡数代替实例规模
+2,架构大类,diag_architecture_class,基础资料,部署事实或明确采用同一版本基准资料,category,L0|L0A|L1|L2|L3|L4|B3|B4|B5,,"alias for broad public Dense/MoE/Hybrid taxonomy, not HF architecture class or concrete identity",不得凭模型名猜测。精度与KV精度、运行dtype分别配置
+3,基准权重精度,x_model_benchmark_weight_precision,基础资料,部署事实或明确采用同一版本基准资料,category,L0|L0A|L1|L2|L3|L4|B3|B4|B5,,identity from published pre-run benchmark configuration,不得凭模型名猜测。精度与KV精度、运行dtype分别配置
+4,注意力类型,x_model_attention_variant,基础资料,准确版本的模型结构档案或显式提供,category,L2|L3|L4|B5,,identity from frozen canonical architecture with raw-field mapping,不可用模型家族猜测。混合结构的专业编码单列
+5,MLP结构,x_model_mlp_structure,基础资料,准确版本的模型结构档案或显式提供,category,L2|L3|L4|B5,,identity from frozen canonical architecture with raw-field mapping,不可用模型家族猜测。混合结构的专业编码单列
+6,单逻辑实例GPU数,x_hardware_num_gpus,基础资料,单实例卡位核验或部署资料,count,L0|L0A|L1|L2|L3|L4|B3|B4|B5,,identity from published pre-run benchmark configuration,不可用主机总卡数或整个池的卡数代替实例规模
+7,模型总参数量,x_model_benchmark_total_params_billions,基础资料,部署事实或明确采用同一版本基准资料,billion parameters,L0|L0A|L1|L2|L3|L4|B3|B4|B5,,identity from published pre-run benchmark configuration,不得凭模型名猜测。精度与KV精度、运行dtype分别配置
+8,每参数位数,x_p5_precision_bits,条件派生,Step8 master,bits/parameter,L0|L0A|L1|L2|L3|L4|B4|B5,3,bfloat16=16， fp8=8， mxfp4=4,精度须有映射依据
+9,权重总字节,x_p5_weight_bytes_total,条件派生,Step8 master,bytes,L0|L0A|L1|L2|L3|L4|B4|B5,7|8,params_billions*1e9*bits/8,十进制单位，未知不可补零，除数须有效
+10,单卡参考额定功率,x_hardware_rated_power_w,型谱查询,GPU 标签与显式参考型谱键，或同口径直给,W/GPU,L0|L0A|L1|L2|L3|L4|B4|B5,1|gpu_profile_id,frozen reference GPU profile lookup,参考硬件特征不能替代现场卡功率上限
+11,实例参考额定总功率,x_hardware_aggregate_rated_power_w,条件派生,Step8 master,W,L0|L0A|L1|L2|L3|L4|B4|B5,6|10,reference per-GPU rated power*N_GPU,十进制单位，未知不可补零，除数须有效
+12,单卡HBM容量,x_hardware_hbm_capacity_gb,型谱查询,GPU 标签与显式参考型谱键，或同口径直给,decimal GB/GPU,L0|L0A|L1|L2|L3|L4|B4|B5,1|gpu_profile_id,frozen reference GPU profile lookup,参考硬件特征不能替代现场卡功率上限
+13,单卡HBM带宽,x_hardware_hbm_bandwidth_gbps,型谱查询,GPU 标签与显式参考型谱键，或同口径直给,decimal GB/s/GPU,L0|L0A|L1|L2|L3|L4|B4|B5,1|gpu_profile_id,frozen reference GPU profile lookup,参考硬件特征不能替代现场卡功率上限
+14,按精度匹配的稠密峰值算力,x_hardware_precision_matched_peak_compute_tflops,型谱查询,GPU 标签与显式参考型谱键，或同口径直给,TFLOP/s/GPU,L0|L0A|L1|L2|L3|L4|B4|B5,1|gpu_profile_id|8,reference dense tensor-core peak selected by benchmark weight bits， unsupported combination=NaN,无对应精度的稠密峰值保留合法未知，不借邻近精度
+15,单卡双向互连带宽,x_hardware_interconnect_bandwidth_gbps,型谱查询,GPU 标签与显式参考型谱键，或同口径直给,bidirectional decimal GB/s/GPU,L0|L0A|L1|L2|L3|L4|B4|B5,1|gpu_profile_id,frozen reference GPU profile lookup,参考硬件特征不能替代现场卡功率上限
+16,激活参数量,x_model_benchmark_activated_params_billions,基础资料,部署事实或明确采用同一版本基准资料,billion parameters,L0A|L1|L2|L3|L4|B3|B4|B5,,identity from published pre-run benchmark configuration,不得凭模型名猜测。精度与KV精度、运行dtype分别配置
+17,激活参数占比,x_p5_active_param_ratio,条件派生,Step8 master,dimensionless,L0A|L1|L2|L3|L4|B4|B5,16|7,activated/total,十进制单位，未知不可补零，除数须有效
+18,激活权重字节,x_p5_active_weight_bytes_total,条件派生,Step8 master,bytes,L0A|L1|L2|L3|L4|B4|B5,16|8,active_params_billions*1e9*bits/8,十进制单位，未知不可补零，除数须有效
+19,最大并发序列数,x_deployment_max_num_seqs,基础资料,实际部署参数,count,L1|L2|L3|L4|B2|B3|B4|B5,,identity from published pre-run benchmark configuration,不可从GPU总数或开关猜测
+20,张量并行度,x_deployment_tensor_parallel,基础资料,实际部署参数,count,L1|L2|L3|L4|B4|B5,,identity from published pre-run benchmark configuration,不可从GPU总数或开关猜测
+21,数据并行度,x_deployment_data_parallel,基础资料,实际部署参数,count,L1|L2|L3|L4|B4|B5,,identity from published pre-run benchmark configuration,不可从GPU总数或开关猜测
+22,专家并行度,x_deployment_expert_parallel,基础资料,实际部署参数,count,L1|L2|L3|L4|B4|B5,,identity from published pre-run benchmark configuration,不可从GPU总数或开关猜测
+23,每副本模型并行卡数,x_p5_model_parallel_gpus_per_replica,条件派生,Step8 master,GPU/replica,L1|L2|L3|L4|B4|B5,6|21,N_GPU/DP， positive divisible integers,十进制单位，未知不可补零，除数须有效
+24,每卡最大并发序列数,x_p5_max_num_seqs_per_gpu,条件派生,Step8 master,sequences/GPU,L1|L2|L3|L4|B4|B5,19|6,max_num_seqs/N_GPU， not per-replica concurrency,十进制单位，未知不可补零，除数须有效
+25,每模型并行卡权重字节,x_p5_weight_bytes_per_model_parallel_gpu,条件派生,Step8 master,bytes/GPU,L1|L2|L3|L4|B4|B5,9|23,weight_bytes/model_parallel_GPUs,十进制单位，未知不可补零，除数须有效
+26,每模型并行卡激活权重字节,x_p5_active_weight_bytes_per_model_parallel_gpu,条件派生,Step8 master,bytes/GPU,L1|L2|L3|L4|B4|B5,18|23,active_weight_bytes/model_parallel_GPUs,十进制单位，未知不可补零，除数须有效
+27,每卡权重占HBM比,x_p5_weight_hbm_ratio,条件派生,Step8 master,dimensionless,L1|L2|L3|L4|B4|B5,25|12,weight_bytes_per_MP_GPU/(HBM_GB*1e9),十进制单位，未知不可补零，除数须有效
+28,每卡激活权重占HBM比,x_p5_active_weight_hbm_ratio,条件派生,Step8 master,dimensionless,L1|L2|L3|L4|B4|B5,26|12,active_weight_bytes_per_MP_GPU/(HBM_GB*1e9),十进制单位，未知不可补零，除数须有效
+29,总层数,x_model_num_layers,基础资料,准确版本的模型结构档案或显式提供,layers,L2|L3|L4|B5,,identity from frozen canonical architecture with raw-field mapping,不可用模型家族猜测。混合结构的专业编码单列
+30,隐层宽度,x_model_hidden_size,基础资料,准确版本的模型结构档案或显式提供,count,L2|L3|L4|B5,,identity from frozen canonical architecture with raw-field mapping,不可用模型家族猜测。混合结构的专业编码单列
+31,中间层宽度,x_model_intermediate_size,基础资料,准确版本的模型结构档案或显式提供,count,L2|L3|L4|B5,,identity from frozen canonical architecture with raw-field mapping,不可用模型家族猜测。混合结构的专业编码单列
+32,单头维度,x_model_head_dim,基础资料,准确版本的模型结构档案或显式提供,count,L2|L3|L4|B5,,identity from frozen canonical architecture with raw-field mapping,不可用模型家族猜测。混合结构的专业编码单列
+33,模型上下文长度,x_model_context_length,基础资料,准确版本的模型结构档案或显式提供,tokens,L2|L3|L4|B5,,identity from frozen canonical architecture with raw-field mapping,不可用模型家族猜测。混合结构的专业编码单列
+34,注意力头数,x_model_num_attention_heads,基础资料,准确版本的模型结构档案或显式提供,count,L2|L3|L4|B5,,identity from frozen canonical architecture with raw-field mapping,不可用模型家族猜测。混合结构的专业编码单列
+35,键值头数,x_model_num_key_value_heads,基础资料,准确版本的模型结构档案或显式提供,count,L2|L3|L4|B5,,identity from frozen canonical architecture with raw-field mapping,不可用模型家族猜测。混合结构的专业编码单列
+36,稠密层数,x_model_dense_layer_count,基础资料,准确版本的模型结构档案或显式提供,layers,L2|L3|L4|B5,,identity from frozen canonical architecture with raw-field mapping， hybrid pure-Transformer composition N/A encoded0 with applicability0,不可用模型家族猜测。混合结构的专业编码单列
+37,MoE层数,x_model_moe_layer_count,基础资料,准确版本的模型结构档案或显式提供,layers,L2|L3|L4|B5,,identity from frozen canonical architecture with raw-field mapping， hybrid pure-Transformer composition N/A encoded0 with applicability0,不可用模型家族猜测。混合结构的专业编码单列
+38,FFN扩展比,x_p5_ffn_expansion_ratio,条件派生,Step8 derive_static,dimensionless,L2|L3|L4|B5,31|30,intermediate_size/hidden_size,区分适用、结构零与未知。明确 Nemotron 混合结构时采用专业专用编码
+39,GQA分组比,x_p5_gqa_ratio,条件派生,Step8 derive_static,dimensionless,L2|L3|L4|B5,4|34|35,Q_heads/KV_heads for GQA， structural0 with applicability0 for MLA/hybrid， unknown staysNaN,区分适用、结构零与未知。明确 Nemotron 混合结构时采用专业专用编码
+40,GQA适用标志,x_p5_gqa_ratio_applicable,条件派生,Step8 derive_static,indicator,L2|L3|L4|B5,4,GQA=1， MLA/hybrid=0， unknown=NaN,区分适用、结构零与未知。明确 Nemotron 混合结构时采用专业专用编码
+41,Transformer层构成适用标志,x_p5_transformer_composition_applicable,条件派生,Step8 derive_static,indicator,L2|L3|L4|B5,4|29|36|37|model_type*,pure Transformer composition=1， Nemotron explicit hybrid schedule=0， unknown=NaN,区分适用、结构零与未知。明确 Nemotron 混合结构时采用专业专用编码
+42,MoE层比例,x_p5_moe_layer_fraction,条件派生,Step8 derive_static,dimensionless,L2|L3|L4|B5,41|37|29,moe_layers/all_layers for pure stack， hybrid structural0 with applicability0,区分适用、结构零与未知。明确 Nemotron 混合结构时采用专业专用编码
+43,稠密层比例,x_p5_dense_layer_fraction,条件派生,Step8 derive_static,dimensionless,L2|L3|L4|B5,41|36|29,dense_layers/all_layers for pure stack， hybrid structural0 with applicability0,区分适用、结构零与未知。明确 Nemotron 混合结构时采用专业专用编码
+44,平均每层总参数,x_p5_params_per_layer,条件派生,Step8 derive_static,billion parameters/layer,L2|L3|L4|B5,7|29,total_params_billions/layers,区分适用、结构零与未知。明确 Nemotron 混合结构时采用专业专用编码
+45,平均每层激活参数,x_p5_active_params_per_layer,条件派生,Step8 derive_static,billion activated parameters/layer,L2|L3|L4|B5,16|29,activated_params_billions/layers,区分适用、结构零与未知。明确 Nemotron 混合结构时采用专业专用编码
+46,规划输出长度上限,x_workload_max_output_tokens,基础资料,规划参数,output-token cap/request,L3|L4|B5,,identity， frozen pre-run planned tokenizer statistics,不可由实际生成长度或上下文上限替代
+47,输入长度均值,x_workload_benchmark_input_tokens_mean,基础资料,原始事前长度列表统计或同口径摘要,tokens/request,L3|L4|B5,,identity， frozen pre-run planned tokenizer statistics,基础请求列表，linear 分位，总体标准差
+48,输入长度中位数,x_workload_benchmark_input_tokens_p50,基础资料,原始事前长度列表统计或同口径摘要,tokens/request,L3|L4|B5,,identity， frozen pre-run planned tokenizer statistics,基础请求列表，linear 分位，总体标准差
+49,输入长度P90,x_workload_benchmark_input_tokens_p90,基础资料,原始事前长度列表统计或同口径摘要,tokens/request,L3|L4|B5,,identity， frozen pre-run planned tokenizer statistics,基础请求列表，linear 分位，总体标准差
+50,输入长度P95,x_workload_benchmark_input_tokens_p95,基础资料,原始事前长度列表统计或同口径摘要,tokens/request,L3|L4|B5,,identity， frozen pre-run planned tokenizer statistics,基础请求列表，linear 分位，总体标准差
+51,最小输入长度,x_workload_benchmark_input_tokens_min,基础资料,原始事前长度列表统计或同口径摘要,tokens/request,L3|L4|B5,,identity， frozen pre-run planned tokenizer statistics,基础请求列表，linear 分位，总体标准差
+52,最大输入长度,x_workload_benchmark_input_tokens_max,基础资料,原始事前长度列表统计或同口径摘要,tokens/request,L3|L4|B5,,identity， frozen pre-run planned tokenizer statistics,基础请求列表，linear 分位，总体标准差
+53,输入长度总体标准差,x_workload_benchmark_input_tokens_std,基础资料,原始事前长度列表统计或同口径摘要,tokens/request,L3|L4|B5,,identity， frozen pre-run planned tokenizer statistics,基础请求列表，linear 分位，总体标准差
+54,输入长度二阶原点矩,x_workload_benchmark_input_tokens_second_moment,条件派生,规划长度统计,tokens^2/request^2,L3|L4|B5,47|53,sum(input_length^2)/request_count from frozen pre-run planned statistics,54 也可用同口径平方和除以请求数，均值为正，标准差用总体定义
+55,输入长度均方根,x_workload_benchmark_input_tokens_rms,条件派生,规划长度统计,tokens/request,L3|L4|B5,54,sqrt(second_moment),54 也可用同口径平方和除以请求数，均值为正，标准差用总体定义
+56,输入长度变异系数,x_workload_benchmark_input_tokens_cv,条件派生,规划长度统计,dimensionless,L3|L4|B5,53|47,population_std/mean,54 也可用同口径平方和除以请求数，均值为正，标准差用总体定义
+57,每请求预填充投影FLOP,x_p5_prefill_projection_flop_per_request,条件派生,Step8 compact_physics,FLOP/request,L4,29|30|32|34|35|47,2*N*H*D*(2*A+2*K)*mean_length,按专业七项整组判定，依赖列只列算式直接项，另需组前提。带星号为路由专家分支
+58,每请求预填充注意力FLOP,x_p5_prefill_attention_flop_per_request,条件派生,Step8 compact_physics,FLOP/request,L4,29|34|32|54,"4*N*A*D*E[length^2]， full-square proxy, not exact causal/sliding kernel",按专业七项整组判定，依赖列只列算式直接项，另需组前提。带星号为路由专家分支
+59,每请求预填充MLP FLOP,x_p5_prefill_mlp_flop_per_request,条件派生,Step8 compact_physics,FLOP/request,L4,5|30|36|31|37|moe_intermediate_size*|active_expert_count*|shared_absence_basis*|47,2*g*H*(dense_layers*I + moe_layers*I_expert*active_experts)*mean_length， g=3 gated else2， proven routed-only MoE,按专业七项整组判定，依赖列只列算式直接项，另需组前提。带星号为路由专家分支
+60,均值长度KV字节,x_p5_kv_mean_request_bytes,条件派生,Step8 compact_physics,bytes/request,L4,29|35|32|kv_bytes|47,2*N*K*D*known_KV_bytes*mean_length,按专业七项整组判定，依赖列只列算式直接项，另需组前提。带星号为路由专家分支
+61,P95长度KV字节,x_p5_kv_p95_request_bytes,条件派生,Step8 compact_physics,bytes/request,L4,29|35|32|kv_bytes|50,2*N*K*D*known_KV_bytes*p95_length,按专业七项整组判定，依赖列只列算式直接项，另需组前提。带星号为路由专家分支
+62,最大长度KV字节,x_p5_kv_max_request_bytes,条件派生,Step8 compact_physics,bytes/request,L4,29|35|32|kv_bytes|52,2*N*K*D*known_KV_bytes*max_length,按专业七项整组判定，依赖列只列算式直接项，另需组前提。带星号为路由专家分支
+63,平均上下文下单步解码FLOP,x_p5_decode_one_token_flop_mean_context,条件派生,Step8 compact_physics,FLOP/token,L4,29|30|32|34|35|5|36|31|37|moe_intermediate_size*|active_expert_count*|shared_absence_basis*|47,projection_per_token+MLP_per_token+4*N*A*D*(mean_input_length+1),按专业七项整组判定，依赖列只列算式直接项，另需组前提。带星号为路由专家分支
+64,实际综合执行需求比例,rho_request,动态需求,实际执行安排,fraction,B0接口|B1|B2|B3|B4|B5,rho_online_exec|rho_batch_exec|unit,rho_exec = rho_online_exec + rho_batch_exec（同一共享实例，统一单位）,B0 仍校验，矩阵不含此列。L 不接收此列

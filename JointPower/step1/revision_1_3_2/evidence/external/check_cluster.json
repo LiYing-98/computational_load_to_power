@@ -1,0 +1,1485 @@
+{
+  "mode": "live",
+  "live_executed": true,
+  "vectors": [
+    {
+      "id": "original_3800",
+      "W": [
+        950.0,
+        950.0,
+        900,
+        900
+      ],
+      "total_W": 3700.0
+    },
+    {
+      "id": "same_sum",
+      "W": [
+        950.0,
+        950.0,
+        950.0,
+        950.0
+      ],
+      "total_W": 3800.0
+    },
+    {
+      "id": "reverse",
+      "W": [
+        900,
+        950.0,
+        900,
+        950.0
+      ],
+      "total_W": 3700.0
+    },
+    {
+      "id": "all_cap",
+      "W": [
+        1000,
+        1000,
+        900,
+        900
+      ],
+      "total_W": 3800.0
+    },
+    {
+      "id": "no_cap",
+      "W": [
+        700.0,
+        700.0,
+        700.0,
+        700.0
+      ],
+      "total_W": 2800.0
+    },
+    {
+      "id": "partial",
+      "W": [
+        900,
+        null,
+        950.0,
+        850
+      ],
+      "total_W": null
+    },
+    {
+      "id": "one",
+      "W": [
+        700
+      ],
+      "total_W": 700.0
+    },
+    {
+      "id": "odd_3",
+      "W": [
+        300,
+        333.3333333333333,
+        333.3333333333333
+      ],
+      "total_W": 966.6666666666666
+    },
+    {
+      "id": "exact",
+      "W": [
+        900.0,
+        900.0,
+        900.0
+      ],
+      "total_W": 2700.0
+    },
+    {
+      "id": "cap_before_division_trap",
+      "W": [
+        1000.0,
+        1000.0,
+        1000.0,
+        200
+      ],
+      "total_W": 3200.0
+    }
+  ],
+  "expected": {
+    "equal": {
+      "cards": {
+        "i1": [
+          {
+            "host_id": "H1",
+            "slot": 0,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H1",
+            "slot": 1,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H1",
+            "slot": 2,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H1",
+            "slot": 3,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          }
+        ],
+        "i2": [
+          {
+            "host_id": "H1",
+            "slot": 4,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H1",
+            "slot": 5,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H2",
+            "slot": 2,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H2",
+            "slot": 3,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          }
+        ],
+        "i3": [
+          {
+            "host_id": "H2",
+            "slot": 0,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H2",
+            "slot": 1,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H1",
+            "slot": 6,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H1",
+            "slot": 7,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          }
+        ]
+      },
+      "host_AC_W": {
+        "H1": 6036.853371863944,
+        "H2": 3433.4266859319714
+      },
+      "power_kW": {
+        "infer_gpu": 8.530280057795913,
+        "train_gpu": 0,
+        "bare": 0.24,
+        "whole": 0,
+        "direct": 0,
+        "cpu_split": 0.4,
+        "residual_split": 0.3,
+        "non_gpu": 0.7,
+        "gpu_total": 8.770280057795913,
+        "server": 9.470280057795913
+      }
+    },
+    "900": {
+      "cards": {
+        "i1": [
+          {
+            "host_id": "H1",
+            "slot": 0,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H1",
+            "slot": 1,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H1",
+            "slot": 2,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H1",
+            "slot": 3,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          }
+        ],
+        "i2": [
+          {
+            "host_id": "H1",
+            "slot": 4,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H1",
+            "slot": 5,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H2",
+            "slot": 2,
+            "precap_W": 710.8566714829929,
+            "limit_W": 900,
+            "limit_source": "actual_limit",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H2",
+            "slot": 3,
+            "precap_W": 710.8566714829929,
+            "limit_W": 900,
+            "limit_source": "actual_limit",
+            "used_W": 710.8566714829929,
+            "capped": false
+          }
+        ],
+        "i3": [
+          {
+            "host_id": "H2",
+            "slot": 0,
+            "precap_W": 710.8566714829929,
+            "limit_W": 900,
+            "limit_source": "actual_limit",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H2",
+            "slot": 1,
+            "precap_W": 710.8566714829929,
+            "limit_W": 900,
+            "limit_source": "actual_limit",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H1",
+            "slot": 6,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H1",
+            "slot": 7,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          }
+        ]
+      },
+      "host_AC_W": {
+        "H1": 6036.853371863944,
+        "H2": 3433.4266859319714
+      },
+      "power_kW": {
+        "infer_gpu": 8.530280057795913,
+        "train_gpu": 0,
+        "bare": 0.24,
+        "whole": 0,
+        "direct": 0,
+        "cpu_split": 0.4,
+        "residual_split": 0.3,
+        "non_gpu": 0.7,
+        "gpu_total": 8.770280057795913,
+        "server": 9.470280057795913
+      }
+    },
+    "tight": {
+      "cards": {
+        "i1": [
+          {
+            "host_id": "H1",
+            "slot": 0,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H1",
+            "slot": 1,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H1",
+            "slot": 2,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H1",
+            "slot": 3,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          }
+        ],
+        "i2": [
+          {
+            "host_id": "H1",
+            "slot": 4,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H1",
+            "slot": 5,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H2",
+            "slot": 2,
+            "precap_W": 710.8566714829929,
+            "limit_W": 500,
+            "limit_source": "actual_limit",
+            "used_W": 500,
+            "capped": true
+          },
+          {
+            "host_id": "H2",
+            "slot": 3,
+            "precap_W": 710.8566714829929,
+            "limit_W": 500,
+            "limit_source": "actual_limit",
+            "used_W": 500,
+            "capped": true
+          }
+        ],
+        "i3": [
+          {
+            "host_id": "H2",
+            "slot": 0,
+            "precap_W": 710.8566714829929,
+            "limit_W": 500,
+            "limit_source": "actual_limit",
+            "used_W": 500,
+            "capped": true
+          },
+          {
+            "host_id": "H2",
+            "slot": 1,
+            "precap_W": 710.8566714829929,
+            "limit_W": 500,
+            "limit_source": "actual_limit",
+            "used_W": 500,
+            "capped": true
+          },
+          {
+            "host_id": "H1",
+            "slot": 6,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H1",
+            "slot": 7,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          }
+        ]
+      },
+      "host_AC_W": {
+        "H1": 6036.853371863944,
+        "H2": 2590.0
+      },
+      "power_kW": {
+        "infer_gpu": 7.6868533718639425,
+        "train_gpu": 0,
+        "bare": 0.24,
+        "whole": 0,
+        "direct": 0,
+        "cpu_split": 0.4,
+        "residual_split": 0.3,
+        "non_gpu": 0.7,
+        "gpu_total": 7.926853371863943,
+        "server": 8.626853371863943
+      }
+    },
+    "same_total": {
+      "cards": {
+        "i1": [
+          {
+            "host_id": "H1",
+            "slot": 0,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H1",
+            "slot": 1,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H1",
+            "slot": 2,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H1",
+            "slot": 3,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          }
+        ],
+        "i2": [
+          {
+            "host_id": "H1",
+            "slot": 4,
+            "precap_W": 710.8566714829929,
+            "limit_W": 750,
+            "limit_source": "actual_limit",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H1",
+            "slot": 5,
+            "precap_W": 710.8566714829929,
+            "limit_W": 750,
+            "limit_source": "actual_limit",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H2",
+            "slot": 2,
+            "precap_W": 710.8566714829929,
+            "limit_W": 750,
+            "limit_source": "actual_limit",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H2",
+            "slot": 3,
+            "precap_W": 710.8566714829929,
+            "limit_W": 750,
+            "limit_source": "actual_limit",
+            "used_W": 710.8566714829929,
+            "capped": false
+          }
+        ],
+        "i3": [
+          {
+            "host_id": "H2",
+            "slot": 0,
+            "precap_W": 710.8566714829929,
+            "limit_W": 750,
+            "limit_source": "actual_limit",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H2",
+            "slot": 1,
+            "precap_W": 710.8566714829929,
+            "limit_W": 750,
+            "limit_source": "actual_limit",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H1",
+            "slot": 6,
+            "precap_W": 710.8566714829929,
+            "limit_W": 750,
+            "limit_source": "actual_limit",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H1",
+            "slot": 7,
+            "precap_W": 710.8566714829929,
+            "limit_W": 750,
+            "limit_source": "actual_limit",
+            "used_W": 710.8566714829929,
+            "capped": false
+          }
+        ]
+      },
+      "host_AC_W": {
+        "H1": 6036.853371863944,
+        "H2": 3433.4266859319714
+      },
+      "power_kW": {
+        "infer_gpu": 8.530280057795913,
+        "train_gpu": 0,
+        "bare": 0.24,
+        "whole": 0,
+        "direct": 0,
+        "cpu_split": 0.4,
+        "residual_split": 0.3,
+        "non_gpu": 0.7,
+        "gpu_total": 8.770280057795913,
+        "server": 9.470280057795913
+      }
+    },
+    "reverse": {
+      "cards": {
+        "i1": [
+          {
+            "host_id": "H1",
+            "slot": 3,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H1",
+            "slot": 2,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H1",
+            "slot": 1,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H1",
+            "slot": 0,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          }
+        ],
+        "i2": [
+          {
+            "host_id": "H2",
+            "slot": 3,
+            "precap_W": 710.8566714829929,
+            "limit_W": 500,
+            "limit_source": "actual_limit",
+            "used_W": 500,
+            "capped": true
+          },
+          {
+            "host_id": "H2",
+            "slot": 2,
+            "precap_W": 710.8566714829929,
+            "limit_W": 500,
+            "limit_source": "actual_limit",
+            "used_W": 500,
+            "capped": true
+          },
+          {
+            "host_id": "H1",
+            "slot": 5,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H1",
+            "slot": 4,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          }
+        ],
+        "i3": [
+          {
+            "host_id": "H1",
+            "slot": 7,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H1",
+            "slot": 6,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H2",
+            "slot": 1,
+            "precap_W": 710.8566714829929,
+            "limit_W": 500,
+            "limit_source": "actual_limit",
+            "used_W": 500,
+            "capped": true
+          },
+          {
+            "host_id": "H2",
+            "slot": 0,
+            "precap_W": 710.8566714829929,
+            "limit_W": 500,
+            "limit_source": "actual_limit",
+            "used_W": 500,
+            "capped": true
+          }
+        ]
+      },
+      "host_AC_W": {
+        "H1": 6036.853371863944,
+        "H2": 2590.0
+      },
+      "power_kW": {
+        "infer_gpu": 7.6868533718639425,
+        "train_gpu": 0,
+        "bare": 0.24,
+        "whole": 0,
+        "direct": 0,
+        "cpu_split": 0.4,
+        "residual_split": 0.3,
+        "non_gpu": 0.7,
+        "gpu_total": 7.926853371863943,
+        "server": 8.626853371863943
+      }
+    },
+    "old_fields": {
+      "cards": {
+        "i1": [
+          {
+            "host_id": "H1",
+            "slot": 0,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H1",
+            "slot": 1,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H1",
+            "slot": 2,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H1",
+            "slot": 3,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          }
+        ],
+        "i2": [
+          {
+            "host_id": "H1",
+            "slot": 4,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H1",
+            "slot": 5,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H2",
+            "slot": 2,
+            "precap_W": 710.8566714829929,
+            "limit_W": 500,
+            "limit_source": "actual_limit",
+            "used_W": 500,
+            "capped": true
+          },
+          {
+            "host_id": "H2",
+            "slot": 3,
+            "precap_W": 710.8566714829929,
+            "limit_W": 500,
+            "limit_source": "actual_limit",
+            "used_W": 500,
+            "capped": true
+          }
+        ],
+        "i3": [
+          {
+            "host_id": "H2",
+            "slot": 0,
+            "precap_W": 710.8566714829929,
+            "limit_W": 500,
+            "limit_source": "actual_limit",
+            "used_W": 500,
+            "capped": true
+          },
+          {
+            "host_id": "H2",
+            "slot": 1,
+            "precap_W": 710.8566714829929,
+            "limit_W": 500,
+            "limit_source": "actual_limit",
+            "used_W": 500,
+            "capped": true
+          },
+          {
+            "host_id": "H1",
+            "slot": 6,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H1",
+            "slot": 7,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          }
+        ]
+      },
+      "host_AC_W": {
+        "H1": 6036.853371863944,
+        "H2": 2590.0
+      },
+      "power_kW": {
+        "infer_gpu": 7.6868533718639425,
+        "train_gpu": 0,
+        "bare": 0.24,
+        "whole": 0,
+        "direct": 0,
+        "cpu_split": 0.4,
+        "residual_split": 0.3,
+        "non_gpu": 0.7,
+        "gpu_total": 7.926853371863943,
+        "server": 8.626853371863943
+      }
+    },
+    "hybrid": {
+      "cards": {
+        "i1": [
+          {
+            "host_id": "H1",
+            "slot": 0,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H1",
+            "slot": 1,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H1",
+            "slot": 2,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H1",
+            "slot": 3,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          }
+        ],
+        "i2": [
+          {
+            "host_id": "H1",
+            "slot": 4,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H1",
+            "slot": 5,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H2",
+            "slot": 2,
+            "precap_W": 710.8566714829929,
+            "limit_W": 500,
+            "limit_source": "actual_limit",
+            "used_W": 500,
+            "capped": true
+          },
+          {
+            "host_id": "H2",
+            "slot": 3,
+            "precap_W": 710.8566714829929,
+            "limit_W": 500,
+            "limit_source": "actual_limit",
+            "used_W": 500,
+            "capped": true
+          }
+        ],
+        "i3": [
+          {
+            "host_id": "H2",
+            "slot": 0,
+            "precap_W": 710.8566714829929,
+            "limit_W": 500,
+            "limit_source": "actual_limit",
+            "used_W": 500,
+            "capped": true
+          },
+          {
+            "host_id": "H2",
+            "slot": 1,
+            "precap_W": 710.8566714829929,
+            "limit_W": 500,
+            "limit_source": "actual_limit",
+            "used_W": 500,
+            "capped": true
+          },
+          {
+            "host_id": "H1",
+            "slot": 6,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H1",
+            "slot": 7,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          }
+        ]
+      },
+      "host_AC_W": {
+        "H1": 6036.853371863944,
+        "H2": 2590.0
+      },
+      "power_kW": {
+        "infer_gpu": 7.6868533718639425,
+        "train_gpu": 0,
+        "bare": 0.24,
+        "whole": 0,
+        "direct": 0.35,
+        "cpu_split": 0.2,
+        "residual_split": 0.15,
+        "non_gpu": 0.7,
+        "gpu_total": 7.926853371863943,
+        "server": 8.626853371863943
+      }
+    },
+    "within": {
+      "cards": {
+        "i1": [
+          {
+            "host_id": "H1",
+            "slot": 0,
+            "precap_W": 710.8566714829929,
+            "limit_W": 400,
+            "limit_source": "actual_limit",
+            "used_W": 400,
+            "capped": true
+          },
+          {
+            "host_id": "H1",
+            "slot": 1,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H1",
+            "slot": 2,
+            "precap_W": 710.8566714829929,
+            "limit_W": 650,
+            "limit_source": "actual_limit",
+            "used_W": 650,
+            "capped": true
+          },
+          {
+            "host_id": "H1",
+            "slot": 3,
+            "precap_W": 710.8566714829929,
+            "limit_W": 750,
+            "limit_source": "actual_limit",
+            "used_W": 710.8566714829929,
+            "capped": false
+          }
+        ],
+        "i2": [
+          {
+            "host_id": "H1",
+            "slot": 4,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "actual_limit",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H1",
+            "slot": 5,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "actual_limit",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H2",
+            "slot": 2,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H2",
+            "slot": 3,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          }
+        ],
+        "i3": [
+          {
+            "host_id": "H2",
+            "slot": 0,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H2",
+            "slot": 1,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H1",
+            "slot": 6,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "actual_limit",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H1",
+            "slot": 7,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "actual_limit",
+            "used_W": 710.8566714829929,
+            "capped": false
+          }
+        ]
+      },
+      "host_AC_W": {
+        "H1": 5665.1400288979585,
+        "H2": 3433.4266859319714
+      },
+      "power_kW": {
+        "infer_gpu": 8.158566714829929,
+        "train_gpu": 0,
+        "bare": 0.24,
+        "whole": 0,
+        "direct": 0,
+        "cpu_split": 0.4,
+        "residual_split": 0.3,
+        "non_gpu": 0.7,
+        "gpu_total": 8.39856671482993,
+        "server": 9.098566714829929
+      }
+    },
+    "missing": {
+      "cards": {
+        "i1": [
+          {
+            "host_id": "H1",
+            "slot": 0,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H1",
+            "slot": 1,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H1",
+            "slot": 2,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H1",
+            "slot": 3,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          }
+        ],
+        "i2": [
+          {
+            "host_id": "H1",
+            "slot": 4,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H1",
+            "slot": 5,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H2",
+            "slot": 2,
+            "precap_W": 710.8566714829929,
+            "limit_W": 500,
+            "limit_source": "actual_limit",
+            "used_W": 500,
+            "capped": true
+          },
+          {
+            "host_id": "H2",
+            "slot": 3,
+            "precap_W": 710.8566714829929,
+            "limit_W": null,
+            "limit_source": "unresolved",
+            "used_W": null,
+            "capped": null
+          }
+        ],
+        "i3": [
+          {
+            "host_id": "H2",
+            "slot": 0,
+            "precap_W": 710.8566714829929,
+            "limit_W": 500,
+            "limit_source": "actual_limit",
+            "used_W": 500,
+            "capped": true
+          },
+          {
+            "host_id": "H2",
+            "slot": 1,
+            "precap_W": 710.8566714829929,
+            "limit_W": 500,
+            "limit_source": "actual_limit",
+            "used_W": 500,
+            "capped": true
+          },
+          {
+            "host_id": "H1",
+            "slot": 6,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H1",
+            "slot": 7,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          }
+        ]
+      },
+      "host_AC_W": {
+        "H1": 6036.853371863944,
+        "H2": null
+      },
+      "power_kW": {
+        "infer_gpu": null,
+        "train_gpu": 0,
+        "bare": 0.24,
+        "whole": 0,
+        "direct": 0,
+        "cpu_split": 0.4,
+        "residual_split": 0.3,
+        "non_gpu": 0.7,
+        "gpu_total": null,
+        "server": null
+      }
+    },
+    "nocache": {
+      "cards": {
+        "i1": [
+          {
+            "host_id": "H1",
+            "slot": 0,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H1",
+            "slot": 1,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H1",
+            "slot": 2,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H1",
+            "slot": 3,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          }
+        ],
+        "i2": [
+          {
+            "host_id": "H1",
+            "slot": 4,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H1",
+            "slot": 5,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H2",
+            "slot": 2,
+            "precap_W": 710.8566714829929,
+            "limit_W": 500,
+            "limit_source": "actual_limit",
+            "used_W": 500,
+            "capped": true
+          },
+          {
+            "host_id": "H2",
+            "slot": 3,
+            "precap_W": 710.8566714829929,
+            "limit_W": 500,
+            "limit_source": "actual_limit",
+            "used_W": 500,
+            "capped": true
+          }
+        ],
+        "i3": [
+          {
+            "host_id": "H2",
+            "slot": 0,
+            "precap_W": 710.8566714829929,
+            "limit_W": 500,
+            "limit_source": "actual_limit",
+            "used_W": 500,
+            "capped": true
+          },
+          {
+            "host_id": "H2",
+            "slot": 1,
+            "precap_W": 710.8566714829929,
+            "limit_W": 500,
+            "limit_source": "actual_limit",
+            "used_W": 500,
+            "capped": true
+          },
+          {
+            "host_id": "H1",
+            "slot": 6,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          },
+          {
+            "host_id": "H1",
+            "slot": 7,
+            "precap_W": 710.8566714829929,
+            "limit_W": 1000,
+            "limit_source": "TDP",
+            "used_W": 710.8566714829929,
+            "capped": false
+          }
+        ]
+      },
+      "host_AC_W": {
+        "H1": 6036.853371863944,
+        "H2": 2590.0
+      },
+      "power_kW": {
+        "infer_gpu": 7.6868533718639425,
+        "train_gpu": 0,
+        "bare": 0.24,
+        "whole": 0,
+        "direct": 0,
+        "cpu_split": 0.4,
+        "residual_split": 0.3,
+        "non_gpu": 0.7,
+        "gpu_total": 7.926853371863943,
+        "server": 8.626853371863943
+      }
+    }
+  },
+  "invalid": [
+    {
+      "id": "empty",
+      "error": "limits_W must be a non-empty physical vector"
+    },
+    {
+      "id": "boolean",
+      "error": "invalid limit_W[0]: True"
+    },
+    {
+      "id": "zero",
+      "error": "invalid limit_W[0]: 0"
+    },
+    {
+      "id": "negative",
+      "error": "invalid limit_W[0]: -1"
+    },
+    {
+      "id": "nan",
+      "error": "invalid limit_W[0]: nan"
+    },
+    {
+      "id": "inf",
+      "error": "invalid limit_W[0]: inf"
+    },
+    {
+      "id": "string",
+      "error": "invalid limit_W[0]: '500'"
+    }
+  ],
+  "live_center_kW": {
+    "equal": 14.215835578793836,
+    "900": 14.215835578793836,
+    "tight": 13.165018114003258,
+    "same_total": 14.215835578793836,
+    "reverse": 13.165018114003258,
+    "old_fields": 13.165018114003258,
+    "hybrid": 13.165018114003258,
+    "within": 13.752721381437444,
+    "missing": null,
+    "nocache": 13.165018114003258
+  }
+}

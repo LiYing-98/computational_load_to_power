@@ -1,0 +1,3902 @@
+{
+ "revision": "1.3.1",
+ "files": {
+  "evidence/meter_extra.json": "4757f04517a1c0505d6549cd5059771fe17d19ab6a1ba260a37ec7ec11e62ef5",
+  "evidence/history_extra.json": "e0f9d4534b1892dc568e2f7ec344bc29d03f95918144bec1b4110d1ebf24f27d",
+  "evidence/features_extra.json": "61da7defa7e038465973ae620a8132fc88531427e828bf8e3022903802b9f36f",
+  "evidence/cache_extra.json": "209279a88f5f22d9d185c316fffe501df7263a656ee9af77e8c9a047d68204f0",
+  "evidence/boundary/check.json": "ac032db1b7663c188d492b73d4ce0c9c78891a2c2a6d8232acc54bb1e853a479",
+  "evidence/negative.json": "778a2c21b89c6b1e4c51cf6c2dd3c33336b30faa38ab99df0a98a387ca4f3bcc"
+ },
+ "suites": {
+  "meter_extra": {
+   "absent-resolve": {
+    "intent": "resolve 来源缺失 (absent-resolve)",
+    "status": "returned",
+    "record_sha256": "6402bda3d34d131380297b8b382ceb2af10f8b903db22e1baa46ccd0073eace9",
+    "input_sha256": "4979972f85d61ef36bde5dee702523b923352dbaa01c5b345f2813c045eac687",
+    "entry": "resolve"
+   },
+   "absent-simulate": {
+    "intent": "simulate 来源缺失 (absent-simulate)",
+    "status": "rejected",
+    "record_sha256": "04bc38cd3ecc18435eaac5803f19442acb377e0ebaa14f077a16249048308b1f",
+    "input_sha256": "4979972f85d61ef36bde5dee702523b923352dbaa01c5b345f2813c045eac687",
+    "entry": "simulate"
+   },
+   "absent-snapshot": {
+    "intent": "snapshot 来源缺失 (absent-snapshot)",
+    "status": "rejected",
+    "record_sha256": "1aeb5b450f7e89fba7cbf94a8d83ed56f42249129aa5bd9971390656b1ecdc3d",
+    "input_sha256": "4979972f85d61ef36bde5dee702523b923352dbaa01c5b345f2813c045eac687",
+    "entry": "snapshot"
+   },
+   "absent-validate": {
+    "intent": "validate 来源缺失 (absent-validate)",
+    "status": "rejected",
+    "record_sha256": "78bf04edcf95623cd967a281aeab2fd11f8f8d1af719ac0944829839d252d9af",
+    "input_sha256": "4979972f85d61ef36bde5dee702523b923352dbaa01c5b345f2813c045eac687",
+    "entry": "validate"
+   },
+   "authorize-100": {
+    "intent": "simulate 显式授权后重核B下界 (authorize-100)",
+    "status": "rejected",
+    "record_sha256": "ed1104777ca8fe653696e1a2f1c07c716e2b8bbc7d48b29a0f0caeb45a1c1c4f",
+    "input_sha256": "071dd5eea705e011eb540cc72da12d6e290285ccf7286e876c35ff788d766f86",
+    "entry": "simulate"
+   },
+   "authorize-200": {
+    "intent": "simulate 显式授权后重核B下界 (authorize-200)",
+    "status": "returned",
+    "record_sha256": "b4d47cbc237ceaf601c85b7b9cd94b4aaae3912fac969cf6d459f5127194aa29",
+    "input_sha256": "876ba9f695e9bfa1af10d34acfb47d9b5228670b84bfaf76004d5fa1f22c64bb",
+    "entry": "simulate"
+   },
+   "blank-resolve": {
+    "intent": "resolve 来源空白 (blank-resolve)",
+    "status": "returned",
+    "record_sha256": "e4299e21de584594704959e202cdfda72cc05163a6ba304a89ae92b3f41bb337",
+    "input_sha256": "33047f5008ba300cf925d063a38df3afa6fed10d89453f4437ccf6d3de23be92",
+    "entry": "resolve"
+   },
+   "blank-simulate": {
+    "intent": "simulate 来源空白 (blank-simulate)",
+    "status": "rejected",
+    "record_sha256": "d993e393aabc0ac9d2203ac2d16856c7e426325c3db702e6808ea3e823dc1d9f",
+    "input_sha256": "33047f5008ba300cf925d063a38df3afa6fed10d89453f4437ccf6d3de23be92",
+    "entry": "simulate"
+   },
+   "blank-snapshot": {
+    "intent": "snapshot 来源空白 (blank-snapshot)",
+    "status": "rejected",
+    "record_sha256": "8ebb5cbd36c7e08891d3982a3382c49bbbe89cdd460bd1e62c5b7e355644098f",
+    "input_sha256": "33047f5008ba300cf925d063a38df3afa6fed10d89453f4437ccf6d3de23be92",
+    "entry": "snapshot"
+   },
+   "blank-validate": {
+    "intent": "validate 来源空白 (blank-validate)",
+    "status": "rejected",
+    "record_sha256": "17af766426fdcf147949e784d93308043c0852ff586fa273083498b063dbc8f0",
+    "input_sha256": "33047f5008ba300cf925d063a38df3afa6fed10d89453f4437ccf6d3de23be92",
+    "entry": "validate"
+   },
+   "boolean-resolve": {
+    "intent": "resolve 布尔份额 (boolean-resolve)",
+    "status": "returned",
+    "record_sha256": "b00e9fd2d335e0fe90d37526a2e1f5899ac49428f0862de255def7f1ae2b4b27",
+    "input_sha256": "cba42d3955faa13759ac5d9be3bd0d2920616fb3878403d7edd9a4db99194487",
+    "entry": "resolve"
+   },
+   "boolean-simulate": {
+    "intent": "simulate 布尔份额 (boolean-simulate)",
+    "status": "rejected",
+    "record_sha256": "5fe5f3860ab15d9ac2887a0b8011bd0eb1268a05ff655c53ccb96f6ffb9fa16a",
+    "input_sha256": "cba42d3955faa13759ac5d9be3bd0d2920616fb3878403d7edd9a4db99194487",
+    "entry": "simulate"
+   },
+   "boolean-snapshot": {
+    "intent": "snapshot 布尔份额 (boolean-snapshot)",
+    "status": "rejected",
+    "record_sha256": "2f90cfdc77e62840818fdcf5c6300d8148c3c14abb28698a84f329ddadc14bb9",
+    "input_sha256": "cba42d3955faa13759ac5d9be3bd0d2920616fb3878403d7edd9a4db99194487",
+    "entry": "snapshot"
+   },
+   "boolean-validate": {
+    "intent": "validate 布尔份额 (boolean-validate)",
+    "status": "rejected",
+    "record_sha256": "7f62e2ca2b591605bf35471e14db8902e455fa6bce8ce416e334717687274b8e",
+    "input_sha256": "cba42d3955faa13759ac5d9be3bd0d2920616fb3878403d7edd9a4db99194487",
+    "entry": "validate"
+   },
+   "borrow-False-300": {
+    "intent": "simulate 残余借用及供体边界 (borrow-False-300)",
+    "status": "rejected",
+    "record_sha256": "cd410ca4349cd0e873440b314baa52e2c51c7fb5d6ea19bd397bdf51554e9ed5",
+    "input_sha256": "114be1161926b68de3785b15e5e2c5f1b64f3dcea2179d46c7c8dc88920c8020",
+    "entry": "simulate"
+   },
+   "borrow-False-350": {
+    "intent": "simulate 残余借用及供体边界 (borrow-False-350)",
+    "status": "returned",
+    "record_sha256": "464fde4b8d8c79166f16d3f77041a90d075eab37534d4147b30fd5e2b05a298a",
+    "input_sha256": "57d622a54dfc2614d6fe16aae114c3282cbcd07bd882789737494121c4a9995e",
+    "entry": "simulate"
+   },
+   "borrow-True-300": {
+    "intent": "simulate 残余借用及供体边界 (borrow-True-300)",
+    "status": "rejected",
+    "record_sha256": "79969357ae22e271158fcca268de20be3ffb25c03fcb9a56dba957fb210957e2",
+    "input_sha256": "e336876c190c38a5d77e3d0e50e82afd60f501237cf39f75a6e3edaa4631a751",
+    "entry": "simulate"
+   },
+   "borrow-True-350": {
+    "intent": "simulate 残余借用及供体边界 (borrow-True-350)",
+    "status": "returned",
+    "record_sha256": "16bab3e208bdaad187a647dd65bba82f5c18169513cfb337a0f9465a451359dd",
+    "input_sha256": "ddaa1d8b3d14e012e2158ace3cbfc338e6227e49c3866f4c30375f5b47e322ff",
+    "entry": "simulate"
+   },
+   "both-missing": {
+    "intent": "resolve 分摊资料和工件共同缺失 (both-missing)",
+    "status": "returned",
+    "record_sha256": "60a54e6626c297d841090e0354ad34f5dd0c56c94a92cde8b0983ac7d48ea01c",
+    "input_sha256": "c69945134c9a27a357f6e4a91da4188e34f70a61606f30228b0e2d12dd771789",
+    "entry": "resolve"
+   },
+   "catalog-False-False": {
+    "intent": "simulate 时间档案、覆盖授权及切点 (catalog-False-False)",
+    "status": "rejected",
+    "record_sha256": "9e4820f8a862e5f8db51976f6dd410a343c6e5f5c91c4e2b7e301792140fe18b",
+    "input_sha256": "a502b798e716c3f2c3ed60070780af5e0ee030505204f5c42d2ab2a11ac81c00",
+    "entry": "simulate"
+   },
+   "catalog-False-True": {
+    "intent": "simulate 时间档案、覆盖授权及切点 (catalog-False-True)",
+    "status": "returned",
+    "record_sha256": "c38999dedd04ece939e23193d9807dd9b608e6198693c7ba012fa3dfc9562adf",
+    "input_sha256": "fe74554c7f74b5cb0fbc5f3e13309a4fd16a95c19f8e8bb0627f47b6c2556fda",
+    "entry": "simulate"
+   },
+   "catalog-True-False": {
+    "intent": "simulate 时间档案、覆盖授权及切点 (catalog-True-False)",
+    "status": "rejected",
+    "record_sha256": "8433d1a771057e41f8031b7b88f9b8bbe9090aa7c9d3bb72bcdd907c44996e71",
+    "input_sha256": "9751fabff74caa7b473f59fe7b689ad8584b258b62379455b01dbcd18bb4ebd2",
+    "entry": "simulate"
+   },
+   "catalog-True-True": {
+    "intent": "simulate 时间档案、覆盖授权及切点 (catalog-True-True)",
+    "status": "returned",
+    "record_sha256": "a8dee80ba0f4fb29b612d36ec421ceeb5f1d3bd72dd61d792532ebaf917a92fc",
+    "input_sha256": "1f6a2f653cb079bc7eefe6081a138ff3c7e544c04f5cad27e345a95362ac6a0e",
+    "entry": "simulate"
+   },
+   "catalog-resume-False": {
+    "intent": "resume 时间档案、覆盖授权及切点 (catalog-resume-False)",
+    "status": "rejected",
+    "record_sha256": "58265073b36245b6b5fb60672d921ddbde4133a173bb24b2b0b9bc9116f25e66",
+    "input_sha256": "a502b798e716c3f2c3ed60070780af5e0ee030505204f5c42d2ab2a11ac81c00",
+    "entry": "resume"
+   },
+   "catalog-resume-True": {
+    "intent": "resume 时间档案、覆盖授权及切点 (catalog-resume-True)",
+    "status": "returned",
+    "record_sha256": "b46259d8265d7cfe19c1622d4e8eb163005ac6c91a49aa215bdce967b08a0b1e",
+    "input_sha256": "fe74554c7f74b5cb0fbc5f3e13309a4fd16a95c19f8e8bb0627f47b6c2556fda",
+    "entry": "resume"
+   },
+   "direct-C_W-False": {
+    "intent": "simulate 直接合计中的已知项 (direct-C_W-False)",
+    "status": "rejected",
+    "record_sha256": "2761eb9f4e6702600dc0b39c1f2df0db707bfd7e38f0042f384008a7fcd4e20a",
+    "input_sha256": "54d9c36c2545d2e16cba8f68af868f54bad1788520718e592d85718f68c4c246",
+    "entry": "simulate"
+   },
+   "direct-C_W-True": {
+    "intent": "simulate 直接合计中的已知项 (direct-C_W-True)",
+    "status": "returned",
+    "record_sha256": "7b29caa366850732a6386ddbf2bee7daf4a1b3e4fdedde7176bea2db10c4cb58",
+    "input_sha256": "77855fada941d66a3f4717cd85199690a4a1998ac6ad58e5ff30f7b161a12003",
+    "entry": "simulate"
+   },
+   "direct-Cp_W-False": {
+    "intent": "simulate 直接合计中的已知项 (direct-Cp_W-False)",
+    "status": "rejected",
+    "record_sha256": "8da8539ff81d44d27cecfc345096331e246e510b1a7c32842cf573920c00866a",
+    "input_sha256": "c380575299a7789d637d3e1cc65a415c22c5354eecc5c3315e2fb5d2587cf423",
+    "entry": "simulate"
+   },
+   "direct-Cp_W-True": {
+    "intent": "simulate 直接合计中的已知项 (direct-Cp_W-True)",
+    "status": "returned",
+    "record_sha256": "fcab11b5145529a52d82c9903ca98328d1cc0e68112717b1d5a0032353afe61c",
+    "input_sha256": "0e543c1efc561213b825cd04461cef14f11cb78bc5205ba5ecc1641634b30ffb",
+    "entry": "simulate"
+   },
+   "direct-R_W-False": {
+    "intent": "simulate 直接合计中的已知项 (direct-R_W-False)",
+    "status": "rejected",
+    "record_sha256": "2a4354e5ae701e28192b2b24a9a2bb6752c9f8bda47a086f7713ac83f089c93a",
+    "input_sha256": "63ad0c0c298f142ebf4ff0149c549ae409940093bc50a1e19ee72ac5591b22fa",
+    "entry": "simulate"
+   },
+   "direct-R_W-True": {
+    "intent": "simulate 直接合计中的已知项 (direct-R_W-True)",
+    "status": "returned",
+    "record_sha256": "074e798c66818103dd3dd330d36a21d2154a6bc451f56e7b16a3d2dd55b99c25",
+    "input_sha256": "d9706448271c94b24f678911439721fc63d6477269b168b07a9574df9f1199ce",
+    "entry": "simulate"
+   },
+   "direct-Rp_W-False": {
+    "intent": "simulate 直接合计中的已知项 (direct-Rp_W-False)",
+    "status": "rejected",
+    "record_sha256": "d09f4c39b2481316caac9cb9809e044c3c917b549dc1c4e94f8ce26591dc9bee",
+    "input_sha256": "8621d2c4a1a4d03ee05344f2c7f1c9d7a67c7371b537a0c4e84f7af1641d72a3",
+    "entry": "simulate"
+   },
+   "direct-Rp_W-True": {
+    "intent": "simulate 直接合计中的已知项 (direct-Rp_W-True)",
+    "status": "returned",
+    "record_sha256": "89490d49fe14b7d50711ee33d033c905d52f049479b61524016fd04b9cad1128",
+    "input_sha256": "5592d46e803df7e53f2e155851299a2328eed43499cf24346adaa3a6b56eeeeb",
+    "entry": "simulate"
+   },
+   "epsilon-resolve": {
+    "intent": "resolve 权重和超容差 (epsilon-resolve)",
+    "status": "returned",
+    "record_sha256": "124f1c663e859a132c565397f2784cae71bfa08907502dc434d2c5ecb231725f",
+    "input_sha256": "28719513f3716201b9b14441e05eec0f2e68cb156e4b08a7de384c50b1ddafb1",
+    "entry": "resolve"
+   },
+   "epsilon-simulate": {
+    "intent": "simulate 权重和超容差 (epsilon-simulate)",
+    "status": "rejected",
+    "record_sha256": "ab444550771fb47f9180546c83171dec4a2c0d5fb216e7c257a309c8f9bccb5c",
+    "input_sha256": "28719513f3716201b9b14441e05eec0f2e68cb156e4b08a7de384c50b1ddafb1",
+    "entry": "simulate"
+   },
+   "epsilon-snapshot": {
+    "intent": "snapshot 权重和超容差 (epsilon-snapshot)",
+    "status": "rejected",
+    "record_sha256": "6a20d7aee9054ddcacf9a20c0642a51fe42e8ceb03c76a356871662e0379800d",
+    "input_sha256": "28719513f3716201b9b14441e05eec0f2e68cb156e4b08a7de384c50b1ddafb1",
+    "entry": "snapshot"
+   },
+   "epsilon-validate": {
+    "intent": "validate 权重和超容差 (epsilon-validate)",
+    "status": "rejected",
+    "record_sha256": "2429064d378f32dff789d9a3ff501aa0888db818206a97d511f35b3affc0fc1f",
+    "input_sha256": "28719513f3716201b9b14441e05eec0f2e68cb156e4b08a7de384c50b1ddafb1",
+    "entry": "validate"
+   },
+   "full-proxy-direct": {
+    "intent": "simulate 两分项均知时核合计 (full-proxy-direct)",
+    "status": "rejected",
+    "record_sha256": "b04d234c2703f097f0799b1ffe07ff30396a0ea67c9a341009c3149e04314af0",
+    "input_sha256": "a8c710c1d5a2223e794c8010a29f7942d297813b0c8d0ba799bd497d6b12c497",
+    "entry": "simulate"
+   },
+   "full-proxy-split": {
+    "intent": "simulate 两分项均知时核合计 (full-proxy-split)",
+    "status": "rejected",
+    "record_sha256": "be3d55896061e7539fbfeee31efcc016c1dea9ed7edfd2df86e7d67701772280",
+    "input_sha256": "e1074e3b6a9986d2cf13843bb2b3fe2dfa88f28f77e530490b82097f96716861",
+    "entry": "simulate"
+   },
+   "idle-bad-static": {
+    "intent": "validate 闲置部署的旧分摊错误 (idle-bad-static)",
+    "status": "rejected",
+    "record_sha256": "46744a44f8efc0d10eb2da4f3ab3c7202041643bf46cca354db934f53d2023f9",
+    "input_sha256": "f6a53fdcb0b0945b5e6b6f63f0847d7f52dff88c2a7abae38045420cb2215915",
+    "entry": "validate"
+   },
+   "length-resolve": {
+    "intent": "resolve 份额长度错误 (length-resolve)",
+    "status": "returned",
+    "record_sha256": "2c5c1bca762980759a249d4f5fb8fed3233bda825697753fd183e0b7a5070c4f",
+    "input_sha256": "505b04523173ed1ec2a0a29f98d2feb30023152ea9346b618a2b2d8c182b7e40",
+    "entry": "resolve"
+   },
+   "length-simulate": {
+    "intent": "simulate 份额长度错误 (length-simulate)",
+    "status": "rejected",
+    "record_sha256": "c54779b450594c65d569fd9e6b60e84cf4a45e7320f3abc358b9000d58b0e20d",
+    "input_sha256": "505b04523173ed1ec2a0a29f98d2feb30023152ea9346b618a2b2d8c182b7e40",
+    "entry": "simulate"
+   },
+   "length-snapshot": {
+    "intent": "snapshot 份额长度错误 (length-snapshot)",
+    "status": "rejected",
+    "record_sha256": "00d0a23d4f072c971d413f3305fed59b9b62e8dcb3dd26382f2b45a21dfaeb6f",
+    "input_sha256": "505b04523173ed1ec2a0a29f98d2feb30023152ea9346b618a2b2d8c182b7e40",
+    "entry": "snapshot"
+   },
+   "length-validate": {
+    "intent": "validate 份额长度错误 (length-validate)",
+    "status": "rejected",
+    "record_sha256": "f8c3d37d7811198dbc5134d975f34bcc1c7d98ecb194af589ef61bd07edbccaf",
+    "input_sha256": "505b04523173ed1ec2a0a29f98d2feb30023152ea9346b618a2b2d8c182b7e40",
+    "entry": "validate"
+   },
+   "life-activate": {
+    "intent": "resume 启用、释放、常驻及全闲时恢复 (life-activate)",
+    "status": "returned",
+    "record_sha256": "efccd42a26a1d111cb3637aeda994e8c4c1698397bc47c6db08775c79cb6382b",
+    "input_sha256": "ad5eee01dca61bf1498ebebb2bb10e217e29c58a2ac3f8c28ea7e1d7d1a3032d",
+    "entry": "resume"
+   },
+   "life-never": {
+    "intent": "resume 启用、释放、常驻及全闲时恢复 (life-never)",
+    "status": "returned",
+    "record_sha256": "c2217ddc81deeed545117746c39dfa70131be61ab47d726b50347be198b582ec",
+    "input_sha256": "21c1989a8905f493ac5e145c0b10ded17db15c1073dc02f56700fd48d132c806",
+    "entry": "resume"
+   },
+   "life-release": {
+    "intent": "resume 启用、释放、常驻及全闲时恢复 (life-release)",
+    "status": "returned",
+    "record_sha256": "3beda0a5c9c96d3c6b494e230bee03179d55fb0d6f17b19346b25a415cf4088c",
+    "input_sha256": "6a5f8353ac1dc30562be250f9d8e7a03867c6d7c3bf946a59a759b1bb25bb036",
+    "entry": "resume"
+   },
+   "life-zero": {
+    "intent": "resume 启用、释放、常驻及全闲时恢复 (life-zero)",
+    "status": "returned",
+    "record_sha256": "9843ed13d6f9219bc1a0891137f6178cef53ea82d2d119690fcb0e3ef01c51eb",
+    "input_sha256": "9218215946033eb39f5f92015a2aadba1bdca84a6bdf8c5db611754dacc9fc4b",
+    "entry": "resume"
+   },
+   "lower-host-simulate": {
+    "intent": "simulate 已知非GPU分项与合计下界 (lower-host-simulate)",
+    "status": "rejected",
+    "record_sha256": "c3d85de91418b8c65a2bfa831e7ab2957c9d163822307346cd51d3b8b2e01d44",
+    "input_sha256": "c380575299a7789d637d3e1cc65a415c22c5354eecc5c3315e2fb5d2587cf423",
+    "entry": "simulate"
+   },
+   "lower-host-snapshot": {
+    "intent": "snapshot 已知非GPU分项与合计下界 (lower-host-snapshot)",
+    "status": "rejected",
+    "record_sha256": "3c7ec6eaf101cf84883c356801e003fad979577491fbf372eaf0879ab593848a",
+    "input_sha256": "c380575299a7789d637d3e1cc65a415c22c5354eecc5c3315e2fb5d2587cf423",
+    "entry": "snapshot"
+   },
+   "lower-host-validate": {
+    "intent": "validate 已知非GPU分项与合计下界 (lower-host-validate)",
+    "status": "rejected",
+    "record_sha256": "d4629c6dead65c30225d38379cb349923a3f49221f60720f52546ed0e328561a",
+    "input_sha256": "c380575299a7789d637d3e1cc65a415c22c5354eecc5c3315e2fb5d2587cf423",
+    "entry": "validate"
+   },
+   "lower-job-simulate": {
+    "intent": "simulate 已知非GPU分项与合计下界 (lower-job-simulate)",
+    "status": "rejected",
+    "record_sha256": "1be87588b879432c21ad5fc7578a2bc83cffed62603859a0c7a986ae165fd93f",
+    "input_sha256": "0a95fdd5e45ea6dbbb16ab0073570a2408f01d86ab09ceb61dea0fdc43b68f1b",
+    "entry": "simulate"
+   },
+   "lower-job-snapshot": {
+    "intent": "snapshot 已知非GPU分项与合计下界 (lower-job-snapshot)",
+    "status": "rejected",
+    "record_sha256": "e5b5d00c792eea41fb2f2f2479ff19650834e56fe1c4fe9bd003ba5594b25ab4",
+    "input_sha256": "0a95fdd5e45ea6dbbb16ab0073570a2408f01d86ab09ceb61dea0fdc43b68f1b",
+    "entry": "snapshot"
+   },
+   "lower-job-validate": {
+    "intent": "validate 已知非GPU分项与合计下界 (lower-job-validate)",
+    "status": "rejected",
+    "record_sha256": "d8728e4ae8c80e4fc37ae962b58a84dbdaa6e75b7842486d4405463089825abd",
+    "input_sha256": "0a95fdd5e45ea6dbbb16ab0073570a2408f01d86ab09ceb61dea0fdc43b68f1b",
+    "entry": "validate"
+   },
+   "lower-tolerance-0": {
+    "intent": "simulate 已知非GPU分项与合计下界 (lower-tolerance-0)",
+    "status": "returned",
+    "record_sha256": "227a51c775fa4da45525300391fd07b358d83221611a886b5b3e615f94af5d0b",
+    "input_sha256": "f240d03ef17d080a1940813ee2b1f21889520bfe4c42c1c28a8de6a04012b475",
+    "entry": "simulate"
+   },
+   "lower-tolerance-1": {
+    "intent": "simulate 已知非GPU分项与合计下界 (lower-tolerance-1)",
+    "status": "rejected",
+    "record_sha256": "f3d94687bfd1ec3586a503e561296965f83c2a82a6cf7f5db1b9d40dd0b692be",
+    "input_sha256": "6c8f32d7b006ecbbcffe847862a1fefb42a53cf6735f9e0c04f8cc058b837c10",
+    "entry": "simulate"
+   },
+   "lower-tolerance-2": {
+    "intent": "simulate 已知非GPU分项与合计下界 (lower-tolerance-2)",
+    "status": "returned",
+    "record_sha256": "047bb03f90574965bfa9edd3c614a29ed6b1c73155d251e07a88a334aea13893",
+    "input_sha256": "298171352d506f3710fa34590a6be6cacb17ffa2621160658182ee3b5b421174",
+    "entry": "simulate"
+   },
+   "missing-activate": {
+    "intent": "resume 运行相关工件缺失 (missing-activate)",
+    "status": "rejected",
+    "record_sha256": "8792c1a2920580851a00cdbe49b279dff8746c7148ac7e63d68c395fc5f32f8b",
+    "input_sha256": "ad5eee01dca61bf1498ebebb2bb10e217e29c58a2ac3f8c28ea7e1d7d1a3032d",
+    "entry": "resume"
+   },
+   "missing-release": {
+    "intent": "resume 运行相关工件缺失 (missing-release)",
+    "status": "rejected",
+    "record_sha256": "b4620fc68b444112e3e7ac0450217e5b38ca404cdb91c3b9409fd9480f0d97b0",
+    "input_sha256": "6a5f8353ac1dc30562be250f9d8e7a03867c6d7c3bf946a59a759b1bb25bb036",
+    "entry": "resume"
+   },
+   "missing-zero": {
+    "intent": "resume 运行相关工件缺失 (missing-zero)",
+    "status": "rejected",
+    "record_sha256": "0c38374f92052c735b97d4e055b1152aa33da0403891be05c77b1dfad6a19a4f",
+    "input_sha256": "9218215946033eb39f5f92015a2aadba1bdca84a6bdf8c5db611754dacc9fc4b",
+    "entry": "resume"
+   },
+   "missing_card-resolve": {
+    "intent": "resolve 某份额为null (missing_card-resolve)",
+    "status": "returned",
+    "record_sha256": "1e82dc2bd1af902aa8bd934e26568b7e8e0e076f16ee0a47ca43c3701977bf47",
+    "input_sha256": "eecdc121be722ed10af20cb025b1bdd217f68fdea6f5cb149824d926fb444914",
+    "entry": "resolve"
+   },
+   "missing_card-simulate": {
+    "intent": "simulate 某份额为null (missing_card-simulate)",
+    "status": "rejected",
+    "record_sha256": "afa407bbf4d0d494816a3595ccccb602522247c1485d93a5fe1ffeb352b4dfcb",
+    "input_sha256": "eecdc121be722ed10af20cb025b1bdd217f68fdea6f5cb149824d926fb444914",
+    "entry": "simulate"
+   },
+   "missing_card-snapshot": {
+    "intent": "snapshot 某份额为null (missing_card-snapshot)",
+    "status": "rejected",
+    "record_sha256": "2fcdf096268fb687c77a7f8df8c83d549da10f6008b52de29a68b63470832878",
+    "input_sha256": "eecdc121be722ed10af20cb025b1bdd217f68fdea6f5cb149824d926fb444914",
+    "entry": "snapshot"
+   },
+   "missing_card-validate": {
+    "intent": "validate 某份额为null (missing_card-validate)",
+    "status": "rejected",
+    "record_sha256": "5477bb565c877ec7ef5a912c62085c45a7defa6d056ab8eccf848a68f785c9e6",
+    "input_sha256": "eecdc121be722ed10af20cb025b1bdd217f68fdea6f5cb149824d926fb444914",
+    "entry": "validate"
+   },
+   "missing_weights-resolve": {
+    "intent": "resolve 跨机异上限未给份额 (missing_weights-resolve)",
+    "status": "returned",
+    "record_sha256": "4d604d0f51e1dd45c8ab2872a03bd4d0e70c34c244d24d92af773ec7193e7441",
+    "input_sha256": "c69945134c9a27a357f6e4a91da4188e34f70a61606f30228b0e2d12dd771789",
+    "entry": "resolve"
+   },
+   "missing_weights-simulate": {
+    "intent": "simulate 跨机异上限未给份额 (missing_weights-simulate)",
+    "status": "rejected",
+    "record_sha256": "ed19edc9c65f38d3ef316b88fa4dcf9149abea469ffbdb366fd06c83de4725b8",
+    "input_sha256": "c69945134c9a27a357f6e4a91da4188e34f70a61606f30228b0e2d12dd771789",
+    "entry": "simulate"
+   },
+   "missing_weights-snapshot": {
+    "intent": "snapshot 跨机异上限未给份额 (missing_weights-snapshot)",
+    "status": "rejected",
+    "record_sha256": "3c6146cf36848108c42dd8bdba81eea545dfa540bbd8fb1ea3e796d4574a1956",
+    "input_sha256": "c69945134c9a27a357f6e4a91da4188e34f70a61606f30228b0e2d12dd771789",
+    "entry": "snapshot"
+   },
+   "missing_weights-validate": {
+    "intent": "validate 跨机异上限未给份额 (missing_weights-validate)",
+    "status": "rejected",
+    "record_sha256": "38f05fe1c95c75e382538af132b522c719b2a928bdb54afc822bff998e77e89e",
+    "input_sha256": "c69945134c9a27a357f6e4a91da4188e34f70a61606f30228b0e2d12dd771789",
+    "entry": "validate"
+   },
+   "mixed-resolve": {
+    "intent": "resolve 同一实例混用不同型号 (mixed-resolve)",
+    "status": "returned",
+    "record_sha256": "1f332d30decf9e29c08f60a86d226a4226ff9da7cf8fea538eee68b248985486",
+    "input_sha256": "ed74bf02be3eb16cabc507cdc95b169a88a4a13e91e0d5224fdcb6d895d3d431",
+    "entry": "resolve"
+   },
+   "mixed-simulate": {
+    "intent": "simulate 同一实例混用不同型号 (mixed-simulate)",
+    "status": "rejected",
+    "record_sha256": "e1d0859684db98f53d7e577bf94b60238857f3e1a574856ef885e9e84d5507b6",
+    "input_sha256": "ed74bf02be3eb16cabc507cdc95b169a88a4a13e91e0d5224fdcb6d895d3d431",
+    "entry": "simulate"
+   },
+   "mixed-snapshot": {
+    "intent": "snapshot 同一实例混用不同型号 (mixed-snapshot)",
+    "status": "rejected",
+    "record_sha256": "77cec68d0ad8d2cb4ec9cc2972716d32eed39ebf2ebc2209a1a88b7d1c6d1aab",
+    "input_sha256": "ed74bf02be3eb16cabc507cdc95b169a88a4a13e91e0d5224fdcb6d895d3d431",
+    "entry": "snapshot"
+   },
+   "mixed-validate": {
+    "intent": "validate 同一实例混用不同型号 (mixed-validate)",
+    "status": "rejected",
+    "record_sha256": "fcf21e3a83430f1d4657a6ae60a3ea080fbbb0225b1707d6317b07d5790fd8a1",
+    "input_sha256": "ed74bf02be3eb16cabc507cdc95b169a88a4a13e91e0d5224fdcb6d895d3d431",
+    "entry": "validate"
+   },
+   "multi-no-merge-100": {
+    "intent": "simulate 多作业缺合并依据 (multi-no-merge-100)",
+    "status": "rejected",
+    "record_sha256": "779771bff232a808631717870bfe9b4b2fcfaca80f85b425e54e4f9d48fc761c",
+    "input_sha256": "d6f3f976d78c470d5a7a7a649931154a53cf8708cdf565bc8c3f7d0bcefd924a",
+    "entry": "simulate"
+   },
+   "multi-no-merge-160": {
+    "intent": "simulate 多作业缺合并依据 (multi-no-merge-160)",
+    "status": "returned",
+    "record_sha256": "27e2cbbdb4699f54fb32c42a2d9b616762e668e8b52a19ee7b0d9c0123622eee",
+    "input_sha256": "a1ef4460d8a485f626d37a12f1ae8660bae603b5c31633f64bd908f946afd4c7",
+    "entry": "simulate"
+   },
+   "nan-resolve": {
+    "intent": "resolve NaN份额 (nan-resolve)",
+    "status": "returned",
+    "record_sha256": "c149155a909303b5fd47b0b294e6b89687cf00e3469745b35fc3d8407530d1e6",
+    "input_sha256": "aec5b056b2dd619bc10cfe9d1b8047ed00ef2d124f2f3e419043a46e7a880faf",
+    "entry": "resolve"
+   },
+   "nan-simulate": {
+    "intent": "simulate NaN份额 (nan-simulate)",
+    "status": "rejected",
+    "record_sha256": "869e02059880748554ad5ea425360ced4a3691f12b5bb8c69cbffbfcdfdfa192",
+    "input_sha256": "aec5b056b2dd619bc10cfe9d1b8047ed00ef2d124f2f3e419043a46e7a880faf",
+    "entry": "simulate"
+   },
+   "nan-snapshot": {
+    "intent": "snapshot NaN份额 (nan-snapshot)",
+    "status": "rejected",
+    "record_sha256": "4299d164cdd8af77444ddd4cefe85366a057c3163a85d317c43a3e574dc0ed6d",
+    "input_sha256": "aec5b056b2dd619bc10cfe9d1b8047ed00ef2d124f2f3e419043a46e7a880faf",
+    "entry": "snapshot"
+   },
+   "nan-validate": {
+    "intent": "validate NaN份额 (nan-validate)",
+    "status": "rejected",
+    "record_sha256": "2a24b1af8d498c8f99abc3c47421dd75d1692f49ef3f0f87cc6f5022b4eb64f7",
+    "input_sha256": "aec5b056b2dd619bc10cfe9d1b8047ed00ef2d124f2f3e419043a46e7a880faf",
+    "entry": "validate"
+   },
+   "negative-resolve": {
+    "intent": "resolve 负份额 (negative-resolve)",
+    "status": "returned",
+    "record_sha256": "8dae81c3ea54689d6186a28924e2a7fcd3df91914867e4afa823c71ac0054ee4",
+    "input_sha256": "85a44e5d78e60cb573aff5377d5cd8040fca5f03ea145cd554e730a647227036",
+    "entry": "resolve"
+   },
+   "negative-simulate": {
+    "intent": "simulate 负份额 (negative-simulate)",
+    "status": "rejected",
+    "record_sha256": "500b68571402d2a13a9445956e93ea428d82a4f001f8ab4398dba2835c322a79",
+    "input_sha256": "85a44e5d78e60cb573aff5377d5cd8040fca5f03ea145cd554e730a647227036",
+    "entry": "simulate"
+   },
+   "negative-snapshot": {
+    "intent": "snapshot 负份额 (negative-snapshot)",
+    "status": "rejected",
+    "record_sha256": "e0aa340a57d3ee165b931d6a1cfcb144c634601394642cfcaa1de3e007148852",
+    "input_sha256": "85a44e5d78e60cb573aff5377d5cd8040fca5f03ea145cd554e730a647227036",
+    "entry": "snapshot"
+   },
+   "negative-validate": {
+    "intent": "validate 负份额 (negative-validate)",
+    "status": "rejected",
+    "record_sha256": "5b92e4e78b621966f53930e369937d3112eea450b11abbe04c2e8557fff924d6",
+    "input_sha256": "85a44e5d78e60cb573aff5377d5cd8040fca5f03ea145cd554e730a647227036",
+    "entry": "validate"
+   },
+   "nonfinite-resolve": {
+    "intent": "resolve 无穷份额 (nonfinite-resolve)",
+    "status": "returned",
+    "record_sha256": "4217500ed4672ec7ef3d6c79f27e145917acdf130ecfc391e81fcc4c1f2f10fc",
+    "input_sha256": "8ac153f98129982927f0caf6fa9ba8a4de3000d543a2cbd51488b1ee5412733e",
+    "entry": "resolve"
+   },
+   "nonfinite-simulate": {
+    "intent": "simulate 无穷份额 (nonfinite-simulate)",
+    "status": "rejected",
+    "record_sha256": "8971c955ae6e7bab05cba32988c9e88113c393aeb658c35671b570e457cdfc52",
+    "input_sha256": "8ac153f98129982927f0caf6fa9ba8a4de3000d543a2cbd51488b1ee5412733e",
+    "entry": "simulate"
+   },
+   "nonfinite-snapshot": {
+    "intent": "snapshot 无穷份额 (nonfinite-snapshot)",
+    "status": "rejected",
+    "record_sha256": "c03b204e5ce7f51f1e2ea1812fb07fdd068920096221850b2cd67d8683ae12f5",
+    "input_sha256": "8ac153f98129982927f0caf6fa9ba8a4de3000d543a2cbd51488b1ee5412733e",
+    "entry": "snapshot"
+   },
+   "nonfinite-validate": {
+    "intent": "validate 无穷份额 (nonfinite-validate)",
+    "status": "rejected",
+    "record_sha256": "38078890a55e54eeb8109e86f69dc4697e59c532c9fe52623e28e2b4a3e55b59",
+    "input_sha256": "8ac153f98129982927f0caf6fa9ba8a4de3000d543a2cbd51488b1ee5412733e",
+    "entry": "validate"
+   },
+   "not_text-resolve": {
+    "intent": "resolve 非文本来源 (not_text-resolve)",
+    "status": "returned",
+    "record_sha256": "ba5750f6a389a9982b7cb3482cf027a69e3cce0c783b6c6f40da0d1938fe63fb",
+    "input_sha256": "addd4a5cf3d3c964322a03889b0206efec2a5b8a0227d356da30809c5fb1c1cf",
+    "entry": "resolve"
+   },
+   "not_text-simulate": {
+    "intent": "simulate 非文本来源 (not_text-simulate)",
+    "status": "rejected",
+    "record_sha256": "450dfdd95ae266913b0fa44a46abede4c87914ae705da80bf1e23a67f72292dc",
+    "input_sha256": "addd4a5cf3d3c964322a03889b0206efec2a5b8a0227d356da30809c5fb1c1cf",
+    "entry": "simulate"
+   },
+   "not_text-snapshot": {
+    "intent": "snapshot 非文本来源 (not_text-snapshot)",
+    "status": "rejected",
+    "record_sha256": "5f5b82f252573ec2030a2094df7807f87b950586a28d22c3b5974f9c44b8a061",
+    "input_sha256": "addd4a5cf3d3c964322a03889b0206efec2a5b8a0227d356da30809c5fb1c1cf",
+    "entry": "snapshot"
+   },
+   "not_text-validate": {
+    "intent": "validate 非文本来源 (not_text-validate)",
+    "status": "rejected",
+    "record_sha256": "08e21db10d130129b10d647097b449bd3a2a4bbb945cabe68aec5465f93bdd4e",
+    "input_sha256": "addd4a5cf3d3c964322a03889b0206efec2a5b8a0227d356da30809c5fb1c1cf",
+    "entry": "validate"
+   },
+   "null-resolve": {
+    "intent": "resolve 份额列表为空 (null-resolve)",
+    "status": "returned",
+    "record_sha256": "1ca1b3f9e615ac8483c56e5f112e3d83974799ca68b1f86f71a221bf10d9002f",
+    "input_sha256": "b3e0f0c41edf09ed60edefb9a089c1ede73e1d1e890e4c7b26a20334761d51e5",
+    "entry": "resolve"
+   },
+   "null-simulate": {
+    "intent": "simulate 份额列表为空 (null-simulate)",
+    "status": "rejected",
+    "record_sha256": "3075271aea8eaffabeba11cdcf479b8ee8952138b7b6562f8039ec7890b15432",
+    "input_sha256": "b3e0f0c41edf09ed60edefb9a089c1ede73e1d1e890e4c7b26a20334761d51e5",
+    "entry": "simulate"
+   },
+   "null-snapshot": {
+    "intent": "snapshot 份额列表为空 (null-snapshot)",
+    "status": "rejected",
+    "record_sha256": "606ee6a65b758f75caf57761860c649f3a6780a2db2e12d9e61a22c66cfdf205",
+    "input_sha256": "b3e0f0c41edf09ed60edefb9a089c1ede73e1d1e890e4c7b26a20334761d51e5",
+    "entry": "snapshot"
+   },
+   "null-validate": {
+    "intent": "validate 份额列表为空 (null-validate)",
+    "status": "rejected",
+    "record_sha256": "ff08aaa0f68121f1025c7e0f2a5150faa4a24ecb1b6d7ad1adcd920d328d8a90",
+    "input_sha256": "b3e0f0c41edf09ed60edefb9a089c1ede73e1d1e890e4c7b26a20334761d51e5",
+    "entry": "validate"
+   },
+   "physical-disparate": {
+    "intent": "simulate 核验跨机功率比例与物理槽映射 (physical-disparate)",
+    "status": "returned",
+    "record_sha256": "1ed373f86006a3dba3770165a2b031a2f0b1874212bd1153d93f00f8bb413ca8",
+    "input_sha256": "ea247b8bfc2a3af8ca1cd8b290b97dcbd579b285a65c104e4b121c269d1b4a46",
+    "entry": "simulate",
+    "i2_host_W": {
+     "H1": 853.0280057795916,
+     "H2": 1990.39868015238
+    }
+   },
+   "physical-equal": {
+    "intent": "simulate 核验跨机功率比例与物理槽映射 (physical-equal)",
+    "status": "returned",
+    "record_sha256": "edf38dffd68388c3aa29f52650505f8e4cecd452ed245ff6c10da2ec0977db5e",
+    "input_sha256": "40f2ef2c0db01d10f454d3448343f6417e5a19fe96ee13484895ca4e75cde165",
+    "entry": "simulate",
+    "i2_host_W": {
+     "H1": 1421.7133429659857,
+     "H2": 1421.7133429659857
+    }
+   },
+   "physical-near_one": {
+    "intent": "simulate 核验跨机功率比例与物理槽映射 (physical-near_one)",
+    "status": "returned",
+    "record_sha256": "f09b9e06aff60b77086c7ea64f55ffc741be79301385b25be4d1dd2e7bba9c4f",
+    "input_sha256": "fb5d0e4517f526e0dc1a1a86cba031febb58de8b5513d1ed98d297f1d41730b9",
+    "entry": "simulate",
+    "i2_host_W": {
+     "H1": 853.0280057795916,
+     "H2": 1990.39868015238
+    }
+   },
+   "physical-reversed": {
+    "intent": "simulate 核验跨机功率比例与物理槽映射 (physical-reversed)",
+    "status": "returned",
+    "record_sha256": "340f50f115f39808865b28cf3f1ec76731f6c501e7fe05ef0f8050b1b4e7215b",
+    "input_sha256": "7666053ccef9bf5d1bdb48b47e4c978807e9a547e8d6320edb1a9123b3f6d959",
+    "entry": "simulate",
+    "i2_host_W": {
+     "H1": 853.0280057795916,
+     "H2": 1990.39868015238
+    }
+   },
+   "physical-weighted": {
+    "intent": "simulate 核验跨机功率比例与物理槽映射 (physical-weighted)",
+    "status": "returned",
+    "record_sha256": "d81bbca09af029f599e38151426a9c75c7bfec6107527a008475c9f0eaa508ae",
+    "input_sha256": "2149dc5f01067399482fbc225f7975d464231516dcdeadda816b2b0a3d2a987b",
+    "entry": "simulate",
+    "i2_host_W": {
+     "H1": 853.0280057795916,
+     "H2": 1990.39868015238
+    }
+   },
+   "proxy-direct": {
+    "intent": "simulate 单作业模型代理的采用边界 (proxy-direct)",
+    "status": "returned",
+    "record_sha256": "952b9ad47e64a9297843801b8fe8161b0af1ef937ba21abe8021f725d650cd1c",
+    "input_sha256": "1d0dd72f219daad686a0c5195c830d2fb7ba015d1d68216073d8b4093772d6b5",
+    "entry": "simulate"
+   },
+   "proxy-split": {
+    "intent": "simulate 单作业模型代理的采用边界 (proxy-split)",
+    "status": "rejected",
+    "record_sha256": "e90bab23e6d6585146763682ded85a38765bf15d164db0bd6538d380dd55ca48",
+    "input_sha256": "676f5b9747a4f54b651008392c69a07605db8a1f46f707e568639fb377a0fb87",
+    "entry": "simulate"
+   },
+   "relative-tolerance-0": {
+    "intent": "validate 大数下相对容差 (relative-tolerance-0)",
+    "status": "returned",
+    "record_sha256": "2b21ce4ae9adf850610e1b31e8ab2317452830c98512dc23e3deec7437072baf",
+    "input_sha256": "35f75f51f81e16e6b4d6c59c5371f95cc22da00287bb710eb3cc90925cf32712",
+    "entry": "validate"
+   },
+   "relative-tolerance-1": {
+    "intent": "validate 大数下相对容差 (relative-tolerance-1)",
+    "status": "rejected",
+    "record_sha256": "aefbe275c4ccf3a2e5023ed9550f1f1fbbdef96dcd055401825771a7714f3864",
+    "input_sha256": "b6dcb5e90cc1c2298b1921bdef6452292d5ec4be2a8c8368e7022d30e4712463",
+    "entry": "validate"
+   },
+   "split-C_W-False": {
+    "intent": "simulate 已拆分路径中的已知项 (split-C_W-False)",
+    "status": "rejected",
+    "record_sha256": "ec935d09ba2fef8c807238c0bbf5155ef8d5690e0b67e20c4b6750524d028b57",
+    "input_sha256": "6bfd33c29cea3cfeb53bb4ff83000c17a85610f36c74789a0041950c5092b29d",
+    "entry": "simulate"
+   },
+   "split-C_W-True": {
+    "intent": "simulate 已拆分路径中的已知项 (split-C_W-True)",
+    "status": "returned",
+    "record_sha256": "56be02a5d29aa3f30781b8df3a0fab0e59181ae4912a8dd7ea01809611446e37",
+    "input_sha256": "e9160853dcaa97f861b3cc59e38b166d2a5a7d81a995909526222cae71f26a31",
+    "entry": "simulate"
+   },
+   "split-Cp_W-False": {
+    "intent": "simulate 已拆分路径中的已知项 (split-Cp_W-False)",
+    "status": "rejected",
+    "record_sha256": "3453f38284fd30b0717bea23fe395b3811e694e2e4754f8180401bd3dc51707f",
+    "input_sha256": "cbfc040a233c78057f3b8d5ebf84060d5c3748fc32cc3186ba58e4391934e9ae",
+    "entry": "simulate"
+   },
+   "split-Cp_W-True": {
+    "intent": "simulate 已拆分路径中的已知项 (split-Cp_W-True)",
+    "status": "returned",
+    "record_sha256": "0398ac4f351984043688fe58cb403d251aecaa3ff1a61936697cff217c88e5bd",
+    "input_sha256": "26e88b2aeaeb9fa0194d1eca63ac0aabf695358d24b976b648e2bfc3e23008bc",
+    "entry": "simulate"
+   },
+   "split-R_W-False": {
+    "intent": "simulate 已拆分路径中的已知项 (split-R_W-False)",
+    "status": "rejected",
+    "record_sha256": "3a0bbb76d701a04e5196877be17c4f9451cf8433bdd0bf937a78b3f6eddeb75a",
+    "input_sha256": "0b2b5312f07007934e7de2726a89d7416f78798e2795f976abeb690ba7b869d9",
+    "entry": "simulate"
+   },
+   "split-R_W-True": {
+    "intent": "simulate 已拆分路径中的已知项 (split-R_W-True)",
+    "status": "returned",
+    "record_sha256": "8beae85429a8b445b84cb7c11d0b8d840c6310b49d65288195ca8e115d3f75b4",
+    "input_sha256": "9a2840c1520172853841f02c2197d76b1ca057455b36aabb8ac180e2c22a4969",
+    "entry": "simulate"
+   },
+   "split-Rp_W-False": {
+    "intent": "simulate 已拆分路径中的已知项 (split-Rp_W-False)",
+    "status": "rejected",
+    "record_sha256": "84bac36a6bda0caff81f664c4550746d9445f6d4acc7e6687e7f3d33ea31a9c4",
+    "input_sha256": "52f13ca9b928da923cb996997cd80e5ea991bea2b3f9824f39473a5cf92c4c3e",
+    "entry": "simulate"
+   },
+   "split-Rp_W-True": {
+    "intent": "simulate 已拆分路径中的已知项 (split-Rp_W-True)",
+    "status": "returned",
+    "record_sha256": "dcbff253c85a835f1aa01eeda6e00c35a652abe6c6721da56289fbd6a6adc597",
+    "input_sha256": "0c72210d4f288ba059f9958e2ce2efe233f8edf9baf5fba7a6085e69677f11f7",
+    "entry": "simulate"
+   },
+   "sum-resolve": {
+    "intent": "resolve 权重和为2 (sum-resolve)",
+    "status": "returned",
+    "record_sha256": "4840d3ebc019a09282425fec5bc36470b225c4d73e70cf802defa3fa724b754d",
+    "input_sha256": "abe513f22b035d6e769a3aa98ae77c4dc20eae40e24cfe2a66e04b15cdd632d2",
+    "entry": "resolve"
+   },
+   "sum-simulate": {
+    "intent": "simulate 权重和为2 (sum-simulate)",
+    "status": "rejected",
+    "record_sha256": "c70f7221ff0aae69f2353a8e28c7a4bec2909de1ecaea4cbf31e7af8916520b5",
+    "input_sha256": "abe513f22b035d6e769a3aa98ae77c4dc20eae40e24cfe2a66e04b15cdd632d2",
+    "entry": "simulate"
+   },
+   "sum-snapshot": {
+    "intent": "snapshot 权重和为2 (sum-snapshot)",
+    "status": "rejected",
+    "record_sha256": "d123014d9d913c83c045612288b294cc234c9f470824d92dec43523477f60b92",
+    "input_sha256": "abe513f22b035d6e769a3aa98ae77c4dc20eae40e24cfe2a66e04b15cdd632d2",
+    "entry": "snapshot"
+   },
+   "sum-tolerance-0": {
+    "intent": "simulate 权重和为2 (sum-tolerance-0)",
+    "status": "returned",
+    "record_sha256": "0c1b19f870e0ebad0a8920127b259531e48d906bfdbc765b05c365b01d607df2",
+    "input_sha256": "6f9f94b629e574004862c090c191150a812717eddae165666bb5a16ca7977f99",
+    "entry": "simulate"
+   },
+   "sum-tolerance-1": {
+    "intent": "simulate 权重和为2 (sum-tolerance-1)",
+    "status": "rejected",
+    "record_sha256": "420183805edb648c11a3e8ec7997d2161493e51cfa24492684361ca9655305c2",
+    "input_sha256": "60a73536cf7ead09b60b1c8626f36320b408a0ab71843d6f571a538e593a777e",
+    "entry": "simulate"
+   },
+   "sum-validate": {
+    "intent": "validate 权重和为2 (sum-validate)",
+    "status": "rejected",
+    "record_sha256": "c415ef1a2a10ae14c29d9c95b028ba225e9e352b76f6f021a13d6fd53cf6a522",
+    "input_sha256": "abe513f22b035d6e769a3aa98ae77c4dc20eae40e24cfe2a66e04b15cdd632d2",
+    "entry": "validate"
+   },
+   "typed-B_W--1": {
+    "intent": "validate 功率字段类型与有限性 (typed-B_W--1)",
+    "status": "rejected",
+    "record_sha256": "6657fd24a586a73ab14857857ff2087b29e097bc6e6fcd7c1057bac73c8675c8",
+    "input_sha256": "7010b68aea6ffac1c4fade4cb18b33c5dd9c7cec12f6c6491b8665b1a6192c19",
+    "entry": "validate"
+   },
+   "typed-B_W-<Python.NaN>": {
+    "intent": "validate 功率字段类型与有限性 (typed-B_W-<Python.NaN>)",
+    "status": "rejected",
+    "record_sha256": "6a888270a744600f78ad0f286d8aa8fac2bc2774b92b604af21be41a10bc8669",
+    "input_sha256": "7a3eac1054be791bc5f64a76cef9d7096a662cc42526b0d80251cd55bfa13c9b",
+    "entry": "validate"
+   },
+   "typed-B_W-NaN": {
+    "intent": "validate 功率字段类型与有限性 (typed-B_W-NaN)",
+    "status": "rejected",
+    "record_sha256": "f952ea2afe4f71f7fbc3173a36c2dd2be78c624de238b7dda0172f29d428283b",
+    "input_sha256": "c60a9803680e15446f3691ff0ee3904f4897bb5646ceead0369d0560b9674ac2",
+    "entry": "validate"
+   },
+   "typed-Cp_W-True": {
+    "intent": "validate 功率字段类型与有限性 (typed-Cp_W-True)",
+    "status": "rejected",
+    "record_sha256": "43f6a7cf41d34020b29dad6d7c6243e109b5f693817510d7fe901245d19f6e03",
+    "input_sha256": "85d92de37e9e58ab35329a80d7c610329edcb4cf2e796aebfcf7ef091448ddf4",
+    "entry": "validate"
+   },
+   "typed-Rp_W-<Python.Infinity>": {
+    "intent": "validate 功率字段类型与有限性 (typed-Rp_W-<Python.Infinity>)",
+    "status": "rejected",
+    "record_sha256": "d170f83ddbcf82f1dd62951e29dce43b75bb8333db3ba542b042136357e7d982",
+    "input_sha256": "da637335c31daceb0f8bd2d80b894136f332d0b007ffa709ac992ccfc30ad265",
+    "entry": "validate"
+   },
+   "typed-Rp_W-False": {
+    "intent": "validate 功率字段类型与有限性 (typed-Rp_W-False)",
+    "status": "rejected",
+    "record_sha256": "88db6d5f8a34cfe238f52e169d98c154b6d91914338e634e6444a0b2e8d60254",
+    "input_sha256": "c9ac8c181db47d6d19d36b807efb14f45dc06d284b417beda60461674c6b4f55",
+    "entry": "validate"
+   },
+   "unknown_limit-resolve": {
+    "intent": "resolve 跨机缺上限且未给份额 (unknown_limit-resolve)",
+    "status": "returned",
+    "record_sha256": "04561974b7b80834eab74879f3b9c92f6dae4279d481b07718d68130370be7c3",
+    "input_sha256": "96a8ee9b6aa34e5c879b3f815d4dba1c0ac5466fe88fa22529d82ed59b603702",
+    "entry": "resolve"
+   },
+   "unknown_limit-simulate": {
+    "intent": "simulate 跨机缺上限且未给份额 (unknown_limit-simulate)",
+    "status": "rejected",
+    "record_sha256": "8746fb83afa774c7bcac4e9b344276b98fd836270b3b7d78ea68ec5d49ab38a6",
+    "input_sha256": "96a8ee9b6aa34e5c879b3f815d4dba1c0ac5466fe88fa22529d82ed59b603702",
+    "entry": "simulate"
+   },
+   "unknown_limit-snapshot": {
+    "intent": "snapshot 跨机缺上限且未给份额 (unknown_limit-snapshot)",
+    "status": "rejected",
+    "record_sha256": "6ab04994d865f409d8ba3333fe6788be4fe30c7bb5083f680bbe26b56491f974",
+    "input_sha256": "96a8ee9b6aa34e5c879b3f815d4dba1c0ac5466fe88fa22529d82ed59b603702",
+    "entry": "snapshot"
+   },
+   "unknown_limit-validate": {
+    "intent": "validate 跨机缺上限且未给份额 (unknown_limit-validate)",
+    "status": "rejected",
+    "record_sha256": "5c726c598ffe8699f428111cb5c4bb2986083c52e5e0fd6fa2a6b52fdad48123",
+    "input_sha256": "96a8ee9b6aa34e5c879b3f815d4dba1c0ac5466fe88fa22529d82ed59b603702",
+    "entry": "validate"
+   },
+   "zero-direct-0": {
+    "intent": "simulate 零功率档案 (zero-direct-0)",
+    "status": "returned",
+    "record_sha256": "60264b64d8389cf5ec51bea20dfa114fd64931844a883f485c771373d6f59b8f",
+    "input_sha256": "49bb2d3ab8b861d5ca78bdf4b96888a6d0c82363b42384017bfc3f2ca7ced597",
+    "entry": "simulate"
+   },
+   "zero-direct-1": {
+    "intent": "simulate 零功率档案 (zero-direct-1)",
+    "status": "rejected",
+    "record_sha256": "1e6d9d83c38f319684875be3be4721923d280cdc42ccafdeabc6f53106f77564",
+    "input_sha256": "87ebfbf377bd920903483a0aba46063f344e165c0879c76d319b3e67b7fb30a5",
+    "entry": "simulate"
+   },
+   "zero-split-0": {
+    "intent": "simulate 零功率档案 (zero-split-0)",
+    "status": "returned",
+    "record_sha256": "eb280c7781d70027eb2f6ec105164033c344487ed450dad54697cd71be87dace",
+    "input_sha256": "0f39c18431987b310e0b0a70efbccfa29744bf36acc351fefc3e4a758c35e4de",
+    "entry": "simulate"
+   },
+   "zero-split-1": {
+    "intent": "simulate 零功率档案 (zero-split-1)",
+    "status": "rejected",
+    "record_sha256": "ca69328fdc684a456a7aec2f3956f6b1d82788f6586089e1bbf88980c8671a7b",
+    "input_sha256": "405384390149c0fd3629e6d2e7bd182661839543f08294293e8cf62574416756",
+    "entry": "simulate"
+   }
+  },
+  "history_extra": {
+   "D01": {
+    "intent": "无换卡的跨窗训练",
+    "status": "returned",
+    "record_sha256": "ae4b8860355c57420d22c235b3d13ed776f1c2d364f84bc329a8f59f686ea4bb",
+    "input_sha256": "38487cbe6435de4f0708d23a5ebe36ab074029dd554923bd6f8c6a1e3bbd7785",
+    "full_kWh": 5.0422988986516835
+   },
+   "D02": {
+    "intent": "第317秒换卡",
+    "status": "returned",
+    "record_sha256": "0a5870e6f019e721ce46893fe17c01d05d294ee48e8469b986d358ce6271a405",
+    "input_sha256": "3cc4c169aa90aebf4d8ab5284e5cfcbe0b91be6b53af62a93cc458c6af12a152",
+    "full_kWh": 1.3965446796176517
+   },
+   "D07": {
+    "intent": "推理跨窗",
+    "status": "returned",
+    "record_sha256": "3a57d45b4e21f77dbcc6afd3428ab11b38ed111c6d22dea533293a75f76e9ad8",
+    "input_sha256": "68c709c9cecd6cc4d86e03a9c0fb2193eb23e3752c55fd5fdb22894e76fed10b",
+    "full_kWh": 1.598890583160507
+   },
+   "D13": {
+    "intent": "槽位重排",
+    "status": "returned",
+    "record_sha256": "fabac9d224a6e6c16fa9d35ee1a8928ef5c41a8bc2c6326ddb2b8ce511da92ba",
+    "input_sha256": "d8f0f0ec767b5a5839e457b337d5192facfcf21c19b1bf4cad2210f1f4267cd6",
+    "full_kWh": 5.0422988986516835
+   },
+   "D15": {
+    "intent": "换卡处改CPU策略",
+    "status": "rejected",
+    "record_sha256": "2bf4d5d58b80b3d30bf02c1879dde3d8f75441c6799493afa7c22ae367e13b69",
+    "input_sha256": "2c93ac7f2df0c7b7298d89c6e6eb33b03bb7f3401c1c2185f57fb6615a12287f",
+    "reason_required": "checkpoint job/instance identity"
+   },
+   "D16": {
+    "intent": "更改目标卡TDP",
+    "status": "rejected",
+    "record_sha256": "597fcd70a07255d8f09b56e9e491f42d735aece760748e64d30a460e017d35a7",
+    "input_sha256": "ea26bdc8b031228d0839d945e932871c08c1f27fdab8571567702af7130bcbe1",
+    "reason_required": "hosts/T"
+   },
+   "bad_checksum": {
+    "intent": "断点校验和损坏",
+    "status": "rejected",
+    "record_sha256": "e6cd0fbc34d6568c25823961948b5d80871c493196bbf4e115a18f613849862f",
+    "input_sha256": "3fa36c5e0bca1df97e09e0ac1919ad72a9f5ab010394644ca8013a495ddc4249",
+    "reason_required": "checkpoint checksum"
+   },
+   "clock_gap": {
+    "intent": "恢复时钟错位",
+    "status": "rejected",
+    "record_sha256": "ee6dd79a72060436525a718e913a928511f442fb4d55756205385c0310dea8f1",
+    "input_sha256": "a534ffa34fb80df9c8064cb82bc66707b1ce6ff594d2b1130ea78b8893af53ba",
+    "reason_required": "time/site/version"
+   },
+   "duplicate": {
+    "intent": "一秒内重复气象",
+    "status": "rejected",
+    "record_sha256": "08a4bbcbb66ecf7a79ba1fb62e9bb66e58f2a4771d9c409b16204e42ff47a8cc",
+    "input_sha256": "17eac31854d5f98a387a84b64566844d4978dff0fe024250fd8653c50e69b0f5",
+    "reason_required": "weather/site"
+   },
+   "filled": {
+    "intent": "缺测补齐后重算",
+    "status": "returned",
+    "record_sha256": "2c43f591d5e25981fc9a7603ede4046f3cd452b34b14d72450cfb4eec61920cf",
+    "input_sha256": "8d8ac8ef13c24262ee02a4b55071866d6fbf0110772cb3b10a147e51857ef290",
+    "full_kWh": 1.598890583160507
+   },
+   "finished_job_missing": {
+    "intent": "漏传已完工作的历史",
+    "status": "rejected",
+    "record_sha256": "4ee4d203c9628108a1aac724f6a2b3cb6ccfd69bde3eb313ec97fba328ccbddd",
+    "input_sha256": "78d60f05448a09ab12ac2d6883af36ab5a58c43187714d5d22aeec6cba3c5ee1",
+    "reason_required": "jobs/started"
+   },
+   "gap": {
+    "intent": "历史气象间断一秒",
+    "status": "rejected",
+    "record_sha256": "d85a2cf723e16b974fcc9bea05036a0da426a614ccab9445e1a04d46af4034a9",
+    "input_sha256": "4d25bf0518bf49d1aa4dd8a3305f1a9789d3a66ca0f3375f08cccf8c8fa7ec3e",
+    "reason_required": "weather/site"
+   },
+   "host_source": {
+    "intent": "主机档案来源更换",
+    "status": "rejected",
+    "record_sha256": "ada93c0a729d2598319d7c33df3f268ed51a14574b61d17fdde1b77ba155fab3",
+    "input_sha256": "2ae1c6216ee0559eb1359630b7b190b38ec96fa96185de22d9f4c4fc51bbee35",
+    "reason_required": "hosts/T"
+   },
+   "malformed_weights": {
+    "intent": "分摊表结构非法",
+    "status": "rejected",
+    "record_sha256": "368294b83ff99fb1dcbf901f0038f147f8b26e5ee2301d1af497291315f7b8cc",
+    "input_sha256": "88eb68b3eca710b2378a1985298e6d1597711688457ce2e69142da66d7e361b6",
+    "reason_required": "invalid slot_weights"
+   },
+   "midnight": {
+    "intent": "跨午夜恢复",
+    "status": "returned",
+    "record_sha256": "e21a960e42e7aeec549d903311b363a91d6edd8cce6ae153c41f683e63009fa3",
+    "input_sha256": "184800bde670cf5b18918d7f34d6d568b949b7c579f7898a59a491d7e78c9de1",
+    "full_kWh": 2.831389023238769
+   },
+   "missing_thermal": {
+    "intent": "热态丢失",
+    "status": "rejected",
+    "record_sha256": "4fd74a634d50b2daac585828fb78ebbce944335963af1d5fd1762e81245e15ba",
+    "input_sha256": "2efc93d229ed99280f1fe4b611843dbb61ec7536e5127f277378626fa87f668b",
+    "reason_required": "checkpoint state unavailable"
+   },
+   "model_drift": {
+    "intent": "历史和本窗GPU异型",
+    "status": "rejected",
+    "record_sha256": "692350f1e71a37803c7f5d16b8afc22df273dd6f3d594926af24b09fc94c4e0e",
+    "input_sha256": "b8c14bf3152358c142ab431d99ce7296ac66d320e785a436695b15b22c2428b1",
+    "reason_required": "GPU mismatch: mixed physical models dep_G"
+   },
+   "new_control": {
+    "intent": "切点后修改控制",
+    "status": "returned",
+    "record_sha256": "1131c7c1b14b98a0b9032579eab8ba08974142c53f78797a59c2082bfbb58d58",
+    "input_sha256": "babae207c8a8ba73972177131ea721073ac5654d5ceda80c172208d4cd4cd3db",
+    "full_kWh": 1.2870798830457681
+   },
+   "new_edge": {
+    "intent": "数值相同但插入积分边界",
+    "status": "rejected",
+    "record_sha256": "ef75dfff3f71b9dae929792d4553995185665bd1750003d6c66732d534adff89",
+    "input_sha256": "54ee0735050cff3752306c7fd3fe3d4d13bfd742d9e369f1ba56acdd11ed9267",
+    "reason_required": "boundary inserted"
+   },
+   "new_load": {
+    "intent": "切点后改变独立推理量",
+    "status": "returned",
+    "record_sha256": "29990f04d849983559bcb164d750bde599b9f404d665630f9ef61501552aa64a",
+    "input_sha256": "ddda2dcadea35276b7f921c0ac5b3496221bef654dee0cd4d722343520c56f45",
+    "full_kWh": 1.6326071872815113
+   },
+   "new_weather": {
+    "intent": "切点后改变气温",
+    "status": "returned",
+    "record_sha256": "1d676306cc37f52696a28fe079aa302a2a1d23dbdd8836ba5699b1670ea56c49",
+    "input_sha256": "929ba572d3e73ca7a06cbc3e262665ac929189a37ea03f731fe20081174cac66",
+    "full_kWh": 1.4276435346236382
+   },
+   "one_second": {
+    "intent": "仅一秒温度变化",
+    "status": "rejected",
+    "record_sha256": "92ddb5200752a18b752f2719e8edf48f03dfa2276e7eebffb3355085164ec945",
+    "input_sha256": "c0028e21a270c5d4fd954f95afbc38bde0ccb08c5b0e117e627e00b5eaa7129b",
+    "reason_required": "weather/site"
+   },
+   "partial": {
+    "intent": "未完窗丢失",
+    "status": "rejected",
+    "record_sha256": "fa38db886542f31842fec8229b1ec54114729ac1dc8e6b714ab96ffc92c9be3a",
+    "input_sha256": "d2be6d2497ce9e2e4cdd8e29e288b0c968e0f2f634bb6374ac4a860f4828e9b5",
+    "reason_required": "checkpoint partial"
+   },
+   "past_CPU": {
+    "intent": "历史作业CPU改值",
+    "status": "rejected",
+    "record_sha256": "95846b974b59d64ec415a562e0c7adb88bcf408616911e0a76bc0d2eb62f3762",
+    "input_sha256": "af3ecb58e677dfc624946f6c346c407256bcaecb895d4aef158bf2eef4211c0c",
+    "reason_required": "jobs/moving"
+   },
+   "past_bare": {
+    "intent": "历史裸卡状态变化",
+    "status": "rejected",
+    "record_sha256": "b8e8faa034c82288238b73165c07ba470e5119bbbdb27c185e4395a3c2ee1901",
+    "input_sha256": "47c07d8f34bf0cb58e59e13b34cf3751ef832e01e3bd08e23dcc975e333bd234",
+    "reason_required": "bare/T/3"
+   },
+   "past_basis": {
+    "intent": "历史给值依据变化",
+    "status": "rejected",
+    "record_sha256": "47349e03b36d81a1eaf66b664d4796a316964f57ed6c6af1fa0d323008b81d14",
+    "input_sha256": "671d5cca8718163a8ae2a520adc21082138caae1160d1f7ce67a995127c33092",
+    "reason_required": "jobs/moving"
+   },
+   "past_card": {
+    "intent": "历史实例换槽",
+    "status": "rejected",
+    "record_sha256": "b27b7727b62ac906526eed74dea28aca79ff52021b3dcbe61a3f6f8b2dd5caca",
+    "input_sha256": "67bc37b478a68e6509c7ee80822e065580eb2acb216130dd9a9b9cb96d850a8f",
+    "reason_required": "loads/G"
+   },
+   "past_control": {
+    "intent": "历史控制变化",
+    "status": "rejected",
+    "record_sha256": "0097b81520b4310f58550ed0fe447507ca0cef7b14d374d362357068aedff5b0",
+    "input_sha256": "ee830037148d9579c3b3247b9807c2d64f730a5d5ae8cbd885aacc2ecf1fc028",
+    "reason_required": "actions/site"
+   },
+   "past_job_absent": {
+    "intent": "历史少作业行",
+    "status": "rejected",
+    "record_sha256": "ee044f3bb8fbef41ca398e26b6d04568b750914874f20513d2b6cd8d01a471f5",
+    "input_sha256": "0071961d046fcdcb2ae4b6a76bc7467ca50dcffc9f763e20a92e976218e09c59",
+    "reason_required": "jobs/moving"
+   },
+   "past_job_duplicate": {
+    "intent": "历史重复作业",
+    "status": "rejected",
+    "record_sha256": "dbdc9c7b9309d4e67f6a44878208181b66c409b37b2629658f7091f4e2e84449",
+    "input_sha256": "d3b1a21feae90196652f6e9c10447527f5a1c9640c4f27dfd063ff1701336735",
+    "reason_required": "jobs/moving"
+   },
+   "past_mix": {
+    "intent": "比例总量相同但在线与批量分量更改",
+    "status": "rejected",
+    "record_sha256": "31107bda2121a71989d362c490a07b930f3503b7a12b8bd6f1213e1f4ebc45cd",
+    "input_sha256": "c59f71ebee47316fac058fab2ca289f8f9879601d9bc5cd066afc85c722d60bf",
+    "reason_required": "loads/G"
+   },
+   "past_nonfinite": {
+    "intent": "历史零负荷改成NaN",
+    "status": "rejected",
+    "record_sha256": "4c28668c266da78231e9c02f5d2784166f6a707e4df396d1a2295e3637adffe8",
+    "input_sha256": "40ab3575b618af4da3bec28b396798161548139a5fe4f5852fe16265774dee4f",
+    "reason_required": "history loads non-finite execution ratio"
+   },
+   "past_ratio": {
+    "intent": "历史执行比例变化",
+    "status": "rejected",
+    "record_sha256": "82688a831fc91abac9a62dcaa7ce5f8885c14abe2fd513c40cda21e8e9599db3",
+    "input_sha256": "2220fc7f40ed823edbd955e8fc2478852753b0d02df7d220f0b35cbac3a587e6",
+    "reason_required": "loads/G"
+   },
+   "past_state": {
+    "intent": "整机历史状态变化",
+    "status": "rejected",
+    "record_sha256": "46b1cb59945cc73142ab5f359adfe071dce73e55ae1e34c47675ad5b9be24648",
+    "input_sha256": "3b81ec450c4b77785b431f7b8d685ea34828ba9da98b6b89e3a41b1ec750e635",
+    "reason_required": "states/T"
+   },
+   "past_temperature": {
+    "intent": "历史气温变化",
+    "status": "rejected",
+    "record_sha256": "d8ea7a1a4027240494560a4b122124d23c1a366386c8d4aba5884462c37813a9",
+    "input_sha256": "6b2b0159d4dbfe8e31b37c99a7fd88b993838298e9f5fb171948f4e29d15ae1d",
+    "reason_required": "weather/site"
+   },
+   "past_template": {
+    "intent": "历史作业模板变化",
+    "status": "rejected",
+    "record_sha256": "5199bc4efd6f5808dc917194e660399237db3065a97a74373d970a881100d716",
+    "input_sha256": "617a09cca6549aad8b37a5bc515f12a54c637ce90b968cf8c92dccca1033f2e6",
+    "reason_required": "jobs/moving"
+   },
+   "past_unit": {
+    "intent": "历史比例单位变化",
+    "status": "rejected",
+    "record_sha256": "c78c29119fa6f9985995b8710fc4380ec20bee11a630ab3a6a6a802b6c4c9102",
+    "input_sha256": "d2eb676f132dc0a1238be9be509470eaa63dc5e53fd7ebd425d1c110c8f00b6a",
+    "reason_required": "loads/G"
+   },
+   "permutation": {
+    "intent": "多种表与行等价重排",
+    "status": "returned",
+    "record_sha256": "c22f7a704df41e6e5ed44c0b073939a78909d3381108f027d842668e5c32c34d",
+    "input_sha256": "df7ffa058cba893c08cb79509136fb67df2a51a255692fbf2a7f18e208fd7ba4",
+    "full_kWh": 1.3965446796176517
+   },
+   "prior_version": {
+    "intent": "旧版状态误续",
+    "status": "rejected",
+    "record_sha256": "87986c336f542d90308a4504fbc247bd3ade118aa088bad77aa8974d7a772c91",
+    "input_sha256": "6c460c3cc9eb516d2464121189537c2060800d5d15da2b7435207c4ff19b182a",
+    "reason_required": "旧版断点不可续算"
+   },
+   "prior_zero": {
+    "intent": "零执行比例仍常驻",
+    "status": "returned",
+    "record_sha256": "c2b257c53b49ad64208086a5f0140817feff9ff7afc62f2c309f563cf63ff86e",
+    "input_sha256": "ec156fcc8a6e2ba15b6612b9764db87c3c8af7b725907aa0c1044d38afc24791",
+    "full_kWh": 1.5700781699326314
+   },
+   "proof_removed": {
+    "intent": "历史证明删除",
+    "status": "rejected",
+    "record_sha256": "40e6b4129225e5bb1bbf3c9d01d44a554e400a089cbd5bf9b2c72d8f0a4f242f",
+    "input_sha256": "0b7082d97b989c6fa80d03c57b07d52b0124e487999ea1311feb3671f3cbfca5",
+    "reason_required": "checkpoint history"
+   },
+   "release": {
+    "intent": "实例释放后仍有资料复用",
+    "status": "returned",
+    "record_sha256": "8b47469e4df34888045c5746322e1ade4b019fa0ca25bf65731f31a1cabe6aff",
+    "input_sha256": "ee95298055a4a00acc4af7676b15408bdc60670c1527b52ba8b59245cb05dbbf",
+    "full_kWh": 1.1482789079873426
+   },
+   "removed_edge": {
+    "intent": "历史积分边界消失",
+    "status": "rejected",
+    "record_sha256": "dceac69b7a99819f43e37197727a48c7e6f2d75946e5fa290722d76ff9e15454",
+    "input_sha256": "4da13677bffef5458188eda66950dd8cdc75091694174982999b3fde38eca7c2",
+    "reason_required": "boundary removed"
+   },
+   "replay_CPU": {
+    "intent": "历史CPU改值后从头算",
+    "status": "returned",
+    "record_sha256": "b780d9eb2cd8ffa8157cdd94f23bcf6dced12236af6f9011a20960c135435065",
+    "input_sha256": "2f2ae4a028046bd51da0656f24fdc322b39348cb4079e791387ba53fa86bed1c",
+    "full_kWh": 1.4248973026054235
+   },
+   "replay_weather": {
+    "intent": "变更天气后重新计算",
+    "status": "returned",
+    "record_sha256": "ba769cbbfc52b1f770f5c45acd7acc28412422bbc8ced85c6dfb7cbf03d0a4c6",
+    "input_sha256": "49484b8202dc0ae1ec6b2999c7de639bf0f428bf70508b644c7571f691838114",
+    "full_kWh": 1.413454348634629
+   },
+   "same_hardware_move": {
+    "intent": "同型号跨机迁移",
+    "status": "returned",
+    "record_sha256": "39b4aac2e55e14df4fd74d86ca258b02a05e63e803cf9264732be9434de98938",
+    "input_sha256": "8215d89a20d13a1a39a05c8591150b3204ce437ed23e517e373f7242a7dcad6d",
+    "full_kWh": 1.6923323857188513
+   },
+   "shifted_clock": {
+    "intent": "热态时间偏移",
+    "status": "rejected",
+    "record_sha256": "fc6fa6d957c718bd2378bda4e07d0a338f9ebf9a0f026f5684c1c527f4d61854",
+    "input_sha256": "4733372337ed4641972cee0f85cbf5ee7e196f341e9f36c15b7e8b1eb0cc4670",
+    "reason_required": "checkpoint clock"
+   },
+   "slot_order": {
+    "intent": "逆序提交同一组物理卡",
+    "status": "returned",
+    "record_sha256": "1395c6c08e9998754f96c99fa4b47b4c50f7323e957ab25c2e65f489da50a14e",
+    "input_sha256": "b8bd3709dc54f202d956cc9eff35c450a4dc8533645fe497949e1a8126ec2a22",
+    "full_kWh": 3.553958894698459
+   },
+   "twice": {
+    "intent": "两次磁盘恢复",
+    "status": "returned",
+    "record_sha256": "8ff1727f2326e7f95cd7b0102e00111b4f6a65836b6ee1edb745b8a429bc78dc",
+    "input_sha256": "31a936126b5841a6fc3c8109ee59ff137357a2f0d3abffbe61b405861e2a35d5",
+    "full_kWh": 1.3965446796176517
+   },
+   "twice_history": {
+    "intent": "多次恢复后追改首段",
+    "status": "rejected",
+    "record_sha256": "4ab00dcb1c82894c11ad46ba99d063a152714ce2cf2eb165754144d453abc1e2",
+    "input_sha256": "3841bbf5d321360a4b883639b8418f4f50fcbd5590e08d801c13c5faa8fca630",
+    "reason_required": "jobs/moving"
+   },
+   "unused": {
+    "intent": "从未启用的部署缺选型",
+    "status": "returned",
+    "record_sha256": "1aeaaaf0c0a280741f3922592777ea8d901c60267bc05c5362fcebe15e67824b",
+    "input_sha256": "ab5ba6c9395ca9b587c78de7fca1048114d2572e12f6d8fc6d7c66bb23dccb38",
+    "full_kWh": 1.3965446796176517
+   },
+   "weather_missing": {
+    "intent": "历史天气遗漏",
+    "status": "rejected",
+    "record_sha256": "da75948a6a7732b871e7d6ede40620a30235e40c9f39dd12460ffa37766d25d9",
+    "input_sha256": "a9c8cc5bf0b6b99dc74369522cde2b2a9fa9dfbd6ec07e76e270910da26dac91",
+    "reason_required": "weather/site"
+   },
+   "weather_source": {
+    "intent": "仅更改气象来源",
+    "status": "rejected",
+    "record_sha256": "edbe6ab2765084f5b92db41a1daa7b4b059df97ea88b774c4ffcb88a73c1a603",
+    "input_sha256": "8f0d8ab4bea2ed073ecf9dd197ef6810c474ccb5ec14ae191d0860af206fdcbc",
+    "reason_required": "weather/site"
+   },
+   "weight_map": {
+    "intent": "仅交换登记槽顺序破坏原比例配对",
+    "status": "rejected",
+    "record_sha256": "f140ff7f92118c98ad1a3676834285c626592e532226ebf1e0c58b58ce81adb0",
+    "input_sha256": "9cb7637e5013c51172b94cd04f9d2296626359b7686f595b1a5d73ea0e2f3d86",
+    "reason_required": "bindings/instance/i2"
+   },
+   "weights_only": {
+    "intent": "仅旧分摊值变动",
+    "status": "rejected",
+    "record_sha256": "e8eaabe6f52665add8e8360a7e3f1165aa5685c284bca3e66d0b5d6454d1dbc6",
+    "input_sha256": "8dadc32394535031c4319cd3737fa87fcbe14dcc1762696eea2b8636d71bf4aa",
+    "reason_required": "bindings/instance/i2"
+   },
+   "wrong_signature": {
+    "intent": "版本签名损坏",
+    "status": "rejected",
+    "record_sha256": "fdd846266343c46f4648a55fda1ae4774e2eb4319879f1bcff83c277d4a9724c",
+    "input_sha256": "85f040e9708ccb760b8253d23f35b160ae64ec9c399d1428f657d3296f5d950c",
+    "reason_required": "signature"
+   }
+  },
+  "features_extra": {
+   "e_both_recomputed": {
+    "intent": "宽度及激活数齐备后复算",
+    "status": "returned",
+    "record_sha256": "83145bc19a2f35acaf00974e4be16d9d2a96247889f061ac17831b231c003913",
+    "input_sha256": "58fee64b312ec6cac3ac1879aa12573c3981e7308103d8e2ffff4e52239d3df0",
+    "expected": {
+     "selected": true,
+     "pair_count": 36,
+     "supplement": []
+    }
+   },
+   "e_dense": {
+    "intent": "稠密模型无混合专家约束",
+    "status": "returned",
+    "record_sha256": "3523ed0e05c2ffd58ccf58483ae5e81f9411b07f7d5a398d44820b63be844baa",
+    "input_sha256": "260fda768bd6330745b4ace142a5efddda6dfaef6ff675699c0775f2ef835160",
+    "expected": {
+     "selected": true,
+     "pair_count": 36,
+     "supplement": []
+    }
+   },
+   "e_gated_active": {
+    "intent": "门控层仅激活数可行性",
+    "status": "returned",
+    "record_sha256": "1bdad20efbec6829e0971e2ab8674f23ed8da488706595fe537a8549c40017e7",
+    "input_sha256": "54c2abaf011af8392ab967f1fb2e4dfa4e17e0beceb7d2b90d18040203b25eca",
+    "expected": {
+     "selected": true,
+     "pair_count": 36,
+     "supplement": []
+    }
+   },
+   "e_gated_bad_active": {
+    "intent": "门控层仅激活数冲突",
+    "status": "rejected",
+    "record_sha256": "ba8cf6167bb1cc1c74ce394a43c5e2dd00df691f437f7fb5747e8c9fbe967f80",
+    "input_sha256": "18226462ce6a2091a9f9ee4c65c6fa1e618f8b4bb106ca89377af0e3ebb50369"
+   },
+   "e_gated_bad_both": {
+    "intent": "门控层宽度及激活数冲突",
+    "status": "rejected",
+    "record_sha256": "14663d06fdffd8b2992ab13c8753fdaf76532b44cbc8d3562444d104bbef12df",
+    "input_sha256": "2cf9ca96338aa2f187442893d8dbf2d64e434f023ce697e49320cc60178dcd57"
+   },
+   "e_gated_bad_width": {
+    "intent": "门控层仅宽度冲突",
+    "status": "rejected",
+    "record_sha256": "8532a0ecac67c718e6d4a1aa4658f1bcfff8f5679aa553224fa7a192e164a876",
+    "input_sha256": "35ea1ef4dc6c742024cd637c6f0a8d0a7febd634a4f8db5ea4a0ca4ca7ba336b"
+   },
+   "e_gated_both": {
+    "intent": "门控层宽度及激活数可行性",
+    "status": "returned",
+    "record_sha256": "d4d2eeb6bc68264b04744f59ce5fc7bb88c0eb23550a242a5cc9c71b4e9c27b7",
+    "input_sha256": "6b79f4c0703716564f073ac5f194dc5c387021402ca736cc4c10e1dfdb81c722",
+    "expected": {
+     "selected": true,
+     "pair_count": 36,
+     "supplement": []
+    }
+   },
+   "e_gated_width": {
+    "intent": "门控层仅宽度可行性",
+    "status": "returned",
+    "record_sha256": "d5ea3fd2f38c45a098e9a8063abb3fc01aadf52ea5dfe2d7d6d1c29c06ce3b81",
+    "input_sha256": "d2722354f384f3ec4327850128747680e5388273bffd3c65c74dfd9d877fd56b",
+    "expected": {
+     "selected": true,
+     "pair_count": 36,
+     "supplement": []
+    }
+   },
+   "e_kv": {
+    "intent": "KV可独立推导",
+    "status": "returned",
+    "record_sha256": "aed4d7cfd9cb54e40880e41f78bb7c38f44784bf9ad896a296ad452ec7e3cffc",
+    "input_sha256": "97c1d696d1ea4a324cf8a4e154a425f7dfa393d4be74f2d445135c78af24cb82",
+    "expected": {
+     "selected": true,
+     "pair_count": 36,
+     "supplement": []
+    }
+   },
+   "e_kv_bad": {
+    "intent": "KV外部值矛盾",
+    "status": "rejected",
+    "record_sha256": "49587dd6685cece1ceaf0b126030191c9b5597135975f6d813504d3c93669ed1",
+    "input_sha256": "428b1db5ba4a32800bc650a3cd398ae38cdb6e106588f37a2d0b38e5dfe8443e"
+   },
+   "e_legacy": {
+    "intent": "历史外部向量",
+    "status": "returned",
+    "record_sha256": "112dbdd099fad01b65d210e9c55312e32ee008f15ffe698539aa2d87744b2660",
+    "input_sha256": "27660c2a2f3e656f6cb8e7749ddc951b7a51619d717a39fd906ab829bc1786d4",
+    "expected": {
+     "selected": true,
+     "pair_count": 36,
+     "supplement": []
+    }
+   },
+   "e_mixed_active": {
+    "intent": "混合层仅激活数可行性",
+    "status": "returned",
+    "record_sha256": "60b07c3001512714880e710954962f740b7c9d06b57298df871377ebf6d13b2f",
+    "input_sha256": "d95eebbecb8169f3ffec77ceffa3ba975a686cfb45ff4ca8bcc5962b7a70191b",
+    "expected": {
+     "selected": true,
+     "pair_count": 36,
+     "supplement": []
+    }
+   },
+   "e_mixed_bad_active": {
+    "intent": "混合层仅激活数冲突",
+    "status": "rejected",
+    "record_sha256": "1ea26e93a3f2c2911b46416fbf8b2383d5eab06c871f9d0f862f60282a4b7afa",
+    "input_sha256": "971dbfbeffc0b370549a13e5ea1ab47205fbda0992f00a54225c13f5fc8241f1"
+   },
+   "e_mixed_bad_both": {
+    "intent": "混合层宽度及激活数冲突",
+    "status": "rejected",
+    "record_sha256": "8045834693ba5e514564e9200b22835ad0a537dc739797d8e4f331bf887bd9e2",
+    "input_sha256": "baa6e8ce54c10dfe41909ff61416baeb3bc279d25343fc1e157cc9ff42b3e0cd"
+   },
+   "e_mixed_bad_width": {
+    "intent": "混合层仅宽度冲突",
+    "status": "rejected",
+    "record_sha256": "4d6e05e474b8c55d599a1ed2d80830f84e6e78967bae1bf1b0641bb9933322b0",
+    "input_sha256": "43c8efe37f3a8d75140ae8d7e1bc36739fc816856787bd0efcec3c9b1edc4df3"
+   },
+   "e_mixed_both": {
+    "intent": "混合层宽度及激活数可行性",
+    "status": "returned",
+    "record_sha256": "4cdf18b8e045edaf2b268c8a431ad5096608cccb9d2cfad469aeb732c9cd5d8b",
+    "input_sha256": "6f6c11ec52300e077d4089ce1bcc728915ff98c60e567fea223135c197d102f4",
+    "expected": {
+     "selected": true,
+     "pair_count": 36,
+     "supplement": []
+    }
+   },
+   "e_mixed_width": {
+    "intent": "混合层仅宽度可行性",
+    "status": "returned",
+    "record_sha256": "36a11576e5aba37fa9db7bc5b5a0c76b555ebf457b1932c6f4b93e92919904ff",
+    "input_sha256": "378f2b3a759c636bf00a80d296eed5911dee4c642f6fded067d44d3d823800d1",
+    "expected": {
+     "selected": true,
+     "pair_count": 36,
+     "supplement": []
+    }
+   },
+   "e_moe_active": {
+    "intent": "纯专家仅激活数可行性",
+    "status": "returned",
+    "record_sha256": "09131221825ffde0c8b994772abb1145f5be50ca37e34e2df0b76ee91856117b",
+    "input_sha256": "8e30610bc053baa2128a42151438a0efb7571d0bd1a7923291279f0f7998f64b",
+    "expected": {
+     "selected": true,
+     "pair_count": 36,
+     "supplement": []
+    }
+   },
+   "e_moe_bad_active": {
+    "intent": "纯专家仅激活数冲突",
+    "status": "rejected",
+    "record_sha256": "fa7f3a42e4f0d5aa256e8a9c07a7f35c84a183db632bcd5ae510ba321c0f4e84",
+    "input_sha256": "5c1da8339e78b9230fcca9a12e428cdd7b59996ef115c564710cad3e27a536b3"
+   },
+   "e_moe_bad_both": {
+    "intent": "纯专家宽度及激活数冲突",
+    "status": "rejected",
+    "record_sha256": "fce09230ac8f9d36061fec230539fbaa5f5d7e725d66aea35b6060c95f90fa26",
+    "input_sha256": "d3aa0810e7ac8cd47ee182caaf639b53c164c82ae6ea8fd5d679d71f877d2f98"
+   },
+   "e_moe_bad_width": {
+    "intent": "纯专家仅宽度冲突",
+    "status": "rejected",
+    "record_sha256": "09b67452df601dd8c21289d0e37ecbfd36d65dcf56fc91e0bdb7ce353b758404",
+    "input_sha256": "2d43ac3b3c3647edbe61e662255ee24bdfa824cf61c667413524d5fca2d39877"
+   },
+   "e_moe_both": {
+    "intent": "纯专家宽度及激活数可行性",
+    "status": "returned",
+    "record_sha256": "ec9558da85276c9e25bf97be9b287c68cc2ae0b9fa7e8c41c5b13d72e35367df",
+    "input_sha256": "4e5a3a35823e1dab480a29a2d3f6460ee3c886423cb0a075f5a881311d5d8373",
+    "expected": {
+     "selected": true,
+     "pair_count": 36,
+     "supplement": []
+    }
+   },
+   "e_moe_width": {
+    "intent": "纯专家仅宽度可行性",
+    "status": "returned",
+    "record_sha256": "9baf4916f646b47e584e8f40553c313b4f157b842dd89bbd206a2f8bc5167a20",
+    "input_sha256": "fa64e20d9f58cf07dcaa573136c7730c448164e9d6ba65baf69fcaa50860e7ba",
+    "expected": {
+     "selected": true,
+     "pair_count": 36,
+     "supplement": []
+    }
+   },
+   "e_no_proof": {
+    "intent": "缺结构证明",
+    "status": "returned",
+    "record_sha256": "d9e8aa5bc15822d48cec38ffda9b575287c347c4b70e1c06bfdc13401f6f63f2",
+    "input_sha256": "d49190b5b5aa7993ff39647dc9f49b66a39cf0c974d44408df17017f6f6e1520",
+    "expected": {
+     "selected": true,
+     "pair_count": 36,
+     "supplement": []
+    }
+   },
+   "e_pending": {
+    "intent": "专家证据待补",
+    "status": "returned",
+    "record_sha256": "4b13ce149191395aff9b25fe597b5b03126e53f9921d8a540ca337ee4af56570",
+    "input_sha256": "8a7e5171fe6bcaea29e1e81f7f94ea9b96fb25b60a4f1688a331fe949c6f1a12",
+    "expected": {
+     "selected": true,
+     "pair_count": 36,
+     "supplement": []
+    }
+   },
+   "e_tol_inside": {
+    "intent": "专家派生容差内",
+    "status": "returned",
+    "record_sha256": "408d22bfd8bb39bc8f728e59b1408c153b3e2ccb0a855f892ecfd071821838a2",
+    "input_sha256": "3a070a1d5258827924b8d1bb213efb9c7bb1a9dc8f73e0a3149b77f66290148f",
+    "expected": {
+     "selected": true,
+     "pair_count": 30,
+     "supplement": []
+    }
+   },
+   "e_tol_outside": {
+    "intent": "专家派生容差外",
+    "status": "rejected",
+    "record_sha256": "662984245672eced4651eb39f55502630b820f6208971a85d1fa7e4fc6a427b3",
+    "input_sha256": "c901bfdac2649ccdd10dec46c9d75142567e79982c548b73b74830d46cf95d21"
+   },
+   "e_unconfirmed": {
+    "intent": "专家依据未确认",
+    "status": "returned",
+    "record_sha256": "69b73c667bb8ae499e4b31cf64fde429a55ef39073f62126fbb735de17382692",
+    "input_sha256": "a13c2ed993c212935bdc89aed98e985f02e1c6f4f0c1bf33c90e0b48bb6d0ca7",
+    "expected": {
+     "selected": true,
+     "pair_count": 36,
+     "supplement": []
+    }
+   },
+   "e_unsupported": {
+    "intent": "未支持的架构依据",
+    "status": "returned",
+    "record_sha256": "339d303ec25617468a7e27509403f119078e94a4702d31418965e12dc911d353",
+    "input_sha256": "7c93b3be5c785a48d10d3c01cf9a52808c3372549358e876481af55bd06324d2",
+    "expected": {
+     "selected": false,
+     "pair_count": 30,
+     "supplement": []
+    }
+   },
+   "m_base_L0": {
+    "intent": "最低层模型资料",
+    "status": "returned",
+    "record_sha256": "a012d2c75e42dc9ad5b2c828a0fccb77cd552fd00891fad142ea3c1535bd34de",
+    "input_sha256": "36b7db0bf4fff86c430e3ee80dfe905503b19492bb99d800c4ccd03543ea83e3",
+    "expected": {
+     "selected": true,
+     "pair_count": 2,
+     "supplement": []
+    }
+   },
+   "m_direct_hardware": {
+    "intent": "直接给硬件而缺高级特征",
+    "status": "returned",
+    "record_sha256": "726d5b8b986a3df96aca2bb6d6fc2203008cfec4ef44bba0dda68283ce369316",
+    "input_sha256": "5a6852e190779e8513ebb718bfd8a16bc838b81e26298f641cf5fb9abed3a1f7",
+    "expected": {
+     "selected": true,
+     "pair_count": 15,
+     "supplement": []
+    }
+   },
+   "m_explicit_null_p90": {
+    "intent": "P90显式未知",
+    "status": "returned",
+    "record_sha256": "67da68484802ded61fabbd283dca3a7f39dc2ff0dbe5f3ef525fee629de64df3",
+    "input_sha256": "81cd85c1b1937083812b6cb510e45a5afe9685c1f87bf5479386e7cf3bbf7240",
+    "expected": {
+     "selected": true,
+     "pair_count": 24,
+     "supplement": []
+    }
+   },
+   "m_missing_p90": {
+    "intent": "P90缺键",
+    "status": "returned",
+    "record_sha256": "bf14f4f7fab0dce639fec54f408b2ff3b0e9829783ba2e3dc71e3cac90c931fa",
+    "input_sha256": "1a9438f1f860ca64cb9c53d01f034aef877b031e178de205b928e522992c7c9c",
+    "expected": {
+     "selected": false,
+     "pair_count": 20,
+     "supplement": [
+      "x_workload_benchmark_input_tokens_p90"
+     ]
+    }
+   },
+   "m_no_KV": {
+    "intent": "缺KV资料",
+    "status": "returned",
+    "record_sha256": "c65f616f7c81dfd0e95c783127ad54a8c1d7ad264cfa1742b5d5eb02b566f22d",
+    "input_sha256": "c3e4732998d2ff2442300cae1cb1b9371a639ca04cfc1c7b01eaa98aaf1d318d",
+    "expected": {
+     "selected": true,
+     "pair_count": 30,
+     "supplement": []
+    }
+   },
+   "m_no_expert_basis": {
+    "intent": "缺共享专家证据",
+    "status": "returned",
+    "record_sha256": "2719f2c728f252bc58acdf0a5f9fd824d7f124a1ff5873c121b7dee89a6e4dc8",
+    "input_sha256": "510d690eb38a580378d723724687fbf514b9fc15821e6ce8f4050f9b541cd1fe",
+    "expected": {
+     "selected": true,
+     "pair_count": 30,
+     "supplement": []
+    }
+   },
+   "m_peak_bool": {
+    "intent": "布尔峰值",
+    "status": "rejected",
+    "record_sha256": "be11d600e992058cdbd1dd558d4cefb5d6f42237c623c0254653f789e472cb9b",
+    "input_sha256": "4341cc3d3cc72f3e8c9237f7f52ba2553a39a36b5b88d8873d08bec24425d2be"
+   },
+   "m_peak_combined": {
+    "intent": "多项缺失时的峰值补录",
+    "status": "returned",
+    "record_sha256": "e1d06641c43f8d11239f11ba1d532e7224b12646eacf3ebb21a4d42e58e7b066",
+    "input_sha256": "58932b3c71ec55d064e210425d27b580dd32a92a0767a814ef4c9ab96f13fefa",
+    "expected": {
+     "selected": false,
+     "pair_count": 0,
+     "supplement": [
+      "x_hardware_precision_matched_peak_compute_tflops"
+     ]
+    }
+   },
+   "m_peak_known": {
+    "intent": "FP32给定同口径峰值",
+    "status": "returned",
+    "record_sha256": "066f0e9cad34f2003875d3e4da182063ff95e491f1b3245a01bfeec44ba90f27",
+    "input_sha256": "f13f81e588457ec5beb027bcd2fa28e564575043953ed3d686e9dc6d3d63fcb3",
+    "expected": {
+     "selected": true,
+     "pair_count": 2,
+     "supplement": []
+    }
+   },
+   "m_peak_mismatch": {
+    "intent": "外部峰值与型谱冲突",
+    "status": "rejected",
+    "record_sha256": "c0e35f98d7c22a3ecebb1dd974397264510632132f655f2ec3575764076db7e1",
+    "input_sha256": "325dd1d40f662d0a89e308a96b3763def56792c85cb2ae99e89a4cb2d880fe5d"
+   },
+   "m_peak_missing": {
+    "intent": "FP32无峰值",
+    "status": "returned",
+    "record_sha256": "01228875b62d868e5021a3017d166589d0e6bc290b9c416366f8c8f20fa4b74f",
+    "input_sha256": "c15cb06aa2e4e8a96c99f3bd5d3116dad8b1ad3420f3273161c8ae07298eec10",
+    "expected": {
+     "selected": false,
+     "pair_count": 0,
+     "supplement": [
+      "x_hardware_precision_matched_peak_compute_tflops"
+     ]
+    }
+   },
+   "m_peak_null": {
+    "intent": "FP32峰值明确未知",
+    "status": "returned",
+    "record_sha256": "92b121b52955c4fce57d548e512f8651e205ef42a49c1d5296796bb828d482fa",
+    "input_sha256": "e32452679c03582b7f04916949327d48b263804f944e0073bc0120bbafb22354",
+    "expected": {
+     "selected": true,
+     "pair_count": 2,
+     "supplement": []
+    }
+   },
+   "m_peak_zero": {
+    "intent": "零峰值",
+    "status": "rejected",
+    "record_sha256": "779383ddd2d92d52ee46cb4055d2033cf24b361f9b574c468f3d4d3a55ea67d6",
+    "input_sha256": "831d85a0d3c4ced52da80b22aa7fb3f7ba515b9c831a3a332fa8c7f2d9660a50"
+   },
+   "m_pending_L0": {
+    "intent": "模型类型待补时单独选择L0",
+    "status": "returned",
+    "record_sha256": "351f3592b12081841e9b7ac9e871bd4c97355e39480d73057217d7946a40e531",
+    "input_sha256": "173e373fcef6b4f29b59a8bd9ab12f30742ab3ef57a42cf1a85addb97100ae6d",
+    "expected": {
+     "selected": true,
+     "pair_count": 30,
+     "supplement": []
+    }
+   },
+   "m_pending_L3": {
+    "intent": "模型类型待补时单独选择L3",
+    "status": "returned",
+    "record_sha256": "7d1374f2f06d8568eb00e5f3b7c53ca498b4fab67a80ad5d324abf9ebf41bb36",
+    "input_sha256": "41b214090ffcf5b681f7672ae5cab2731a65e7bb5e8d88a4c4be36aa72fa9b13",
+    "expected": {
+     "selected": true,
+     "pair_count": 30,
+     "supplement": []
+    }
+   },
+   "m_pending_L4": {
+    "intent": "模型类型待补时单独选择L4",
+    "status": "returned",
+    "record_sha256": "e1994481daf3c2cbf3ac91c6bb92d4b8f2298696782770ac04aca35778ae9da1",
+    "input_sha256": "b2ff025db98625f3c4638b2d6ba23b5efda18fd33677bb09abe48e3f2c2f5554",
+    "expected": {
+     "selected": false,
+     "pair_count": 30,
+     "supplement": [
+      "context.model_type"
+     ]
+    }
+   },
+   "m_profile_conflict": {
+    "intent": "型谱与外部模型类型冲突",
+    "status": "rejected",
+    "record_sha256": "220a45155666a55c8f2bab268f8d570fbab2a37f6de14c1c07a1dd1ac9260697",
+    "input_sha256": "f2ea7b9ff86c61d1130a1bc193577699e3a7fc74ef5bfed1b6b667605db6e09a"
+   },
+   "m_profile_repair": {
+    "intent": "恢复经核实模型型谱",
+    "status": "returned",
+    "record_sha256": "26844413dbe19dd983fe00365ff5a76d743bed02f1aec35eeea593f35249cc77",
+    "input_sha256": "70fbd0f062bde95b231408d5215aaa7286c6c04dbbd43a7458145eb1114f8347",
+    "expected": {
+     "selected": true,
+     "pair_count": 36,
+     "supplement": []
+    }
+   },
+   "m_strip_six": {
+    "intent": "移除六个派生特征后的可用组合",
+    "status": "returned",
+    "record_sha256": "827138970e64f5169fa59f12cfd0edd2d8a4a5f8c4c593afa5d77fb343e84a99",
+    "input_sha256": "5a5b5858a253ebe758a8683ec5882efefa5ad2a1f932379d28da37e6c5d8aafd",
+    "expected": {
+     "selected": true,
+     "pair_count": 36,
+     "supplement": []
+    }
+   },
+   "m_type_confirmed": {
+    "intent": "模型类型与共享专家证据相符",
+    "status": "returned",
+    "record_sha256": "8762bc36d425b547dfbda5737e86261bee57a0df2eb566ee373011d944782cf2",
+    "input_sha256": "d26b34ed15a525a84855a660d55265b716a8c7e59f23eaa624bea82696062874",
+    "expected": {
+     "selected": true,
+     "pair_count": 36,
+     "supplement": []
+    }
+   },
+   "m_type_conflict": {
+    "intent": "模型类型和专家证据冲突",
+    "status": "rejected",
+    "record_sha256": "1d942b0215faece492b83a51b359085e3a04408ac97d40474f1a82a35dcf746f",
+    "input_sha256": "26de93cfda9e545ef00d41260f054810764535cfd3801185b29ce7200107dc92"
+   },
+   "m_type_null": {
+    "intent": "模型类型显式未知",
+    "status": "returned",
+    "record_sha256": "044fdddcdf1d78b3489c3bb420d084c4235180ffb6cefc80d3d37763c86f4ecb",
+    "input_sha256": "b49dbb4fad2ffc2ab269d1a77cb73fddfea91a641c0f14ff39cd52d9b375df05",
+    "expected": {
+     "selected": false,
+     "pair_count": 30,
+     "supplement": [
+      "context.model_type"
+     ]
+    }
+   },
+   "m_unsupported_peak": {
+    "intent": "H100和mxfp4峰值合法未知",
+    "status": "returned",
+    "record_sha256": "05b99f18580cc2faf8ee87ffcc4fc305fe5f9945d21f0a6a6522f6614215bdb7",
+    "input_sha256": "9db94a8c6c952971ba4835aa3d67484c5b081456aa937b8df9b51b29bc31b78e",
+    "expected": {
+     "selected": true,
+     "pair_count": 30,
+     "supplement": []
+    }
+   },
+   "t_boundary": {
+    "intent": "长度统计边界相等",
+    "status": "returned",
+    "record_sha256": "be0eb6216363e7f166eca5ce1ad575aab3573926d246df142bde293f1f4d2804",
+    "input_sha256": "310974e683255bf24956f75d9ddf5c562d466bdfb1ae54553f4ef1eacd775327",
+    "expected": {
+     "selected": true,
+     "pair_count": 36,
+     "supplement": []
+    }
+   },
+   "t_defer_approximate": {
+    "intent": "高层暂缓使用近似摘要",
+    "status": "returned",
+    "record_sha256": "9ae1603ff685ccbc2caef861b96c0c9ee76011ee3f6bfa26a367c0b69b4e805b",
+    "input_sha256": "eee9b6810ff8855cda27d6b392c3b99557161fd4f0d9a28a06ebdec32268ec23",
+    "expected": {
+     "selected": false,
+     "pair_count": 20,
+     "supplement": [
+      "context.planned_lengths"
+     ]
+    }
+   },
+   "t_defer_different_population": {
+    "intent": "高层暂缓使用异总体摘要",
+    "status": "returned",
+    "record_sha256": "9087096641190df27a12dcf852570dda5856d006412014621ec9181d4eb7d67f",
+    "input_sha256": "6bbf0a579643cdd8ee0acf124c5a1e9537e757ac3ec43f187494805acd68bcd3",
+    "expected": {
+     "selected": false,
+     "pair_count": 20,
+     "supplement": [
+      "context.planned_lengths"
+     ]
+    }
+   },
+   "t_high": {
+    "intent": "均值过高",
+    "status": "rejected",
+    "record_sha256": "f821f5793030ed7b7366a8b1e680f15e4cae5d7d690a735f21e3627d65b461c8",
+    "input_sha256": "564983ffa2ee39b37978d9bfd1e0bc1dd84b8f2ede8907e1291301a6e0b4b331"
+   },
+   "t_inside": {
+    "intent": "长度统计容差内",
+    "status": "returned",
+    "record_sha256": "b125b524c796cba374ed8c362187b18fd0a2e5e542f7d5a58d62878168864962",
+    "input_sha256": "c6ef6de96e541779e8b6a6ac829df42be6891e2a7f0f42defb0f028fa38c6cd4",
+    "expected": {
+     "selected": true,
+     "pair_count": 36,
+     "supplement": []
+    }
+   },
+   "t_list_precedence": {
+    "intent": "原始长度清单优先",
+    "status": "returned",
+    "record_sha256": "9bc713cfc32e87d2a88668d97fcc1cf35dae9227a775809fcde2179816168a23",
+    "input_sha256": "5df182cdbd725497fe210002ce18167d2cd296bcca0419748329e941dd84f6dd",
+    "expected": {
+     "selected": true,
+     "pair_count": 36,
+     "supplement": []
+    }
+   },
+   "t_low": {
+    "intent": "均值过低",
+    "status": "rejected",
+    "record_sha256": "5d64bea50e27863142e863a35541d24f0135a4ed43940646ccbde0c477046475",
+    "input_sha256": "50a2f0ed8042a5b1440c0dcf341787bcc35f0fa8bd2475a3bff3a04ed0c3604f"
+   },
+   "t_low_tier_approximate": {
+    "intent": "低层选型使用近似摘要",
+    "status": "returned",
+    "record_sha256": "788d9301129007b34d3dd0525652c4b1f4cb0e1d7f12945451d3cd89fbcf6bb6",
+    "input_sha256": "70a28e4a8b863737a8097a394e449edd52bfd21c0d049b185e7cd190bd20bc8c",
+    "expected": {
+     "selected": true,
+     "pair_count": 20,
+     "supplement": []
+    }
+   },
+   "t_low_tier_different_population": {
+    "intent": "低层选型使用异总体摘要",
+    "status": "returned",
+    "record_sha256": "ec717f4d161f93785a399b2eb3092e4347c2c3d0691acd7b933bce680fb5fedf",
+    "input_sha256": "4ababc6647018e8b348ba3f3b4ed19c35ddd1a1c7fc2309c47f43b76955a11a5",
+    "expected": {
+     "selected": true,
+     "pair_count": 20,
+     "supplement": []
+    }
+   },
+   "t_old": {
+    "intent": "历史不相容长度摘要",
+    "status": "rejected",
+    "record_sha256": "fc78fdedcba5fda66be43fac504375d977fb438e6d36250c50d48e663d26a4c5",
+    "input_sha256": "4990f7bf69cab31e645efdafe12ef5a1849c09c8364d033069771b7be1540083"
+   },
+   "t_outside": {
+    "intent": "长度统计容差外",
+    "status": "rejected",
+    "record_sha256": "beff7438c3ce7c92758c1cd4c71ef36ae460b760f8135ba109acab292e5200c0",
+    "input_sha256": "9a2e3fee20cfbd7494f6867b758785b25a8e26471eac0bdcbb558bfe7259fe59"
+   },
+   "t_raw_const_1": {
+    "intent": "原始长度序列常数，重复1次",
+    "status": "returned",
+    "record_sha256": "dbdf073a2f17b0672087a34c9c48f3c2160eb5adf5a2d4fef02de4ea828e868c",
+    "input_sha256": "bba13f9e5582788249855ba3ecbf53b25cea9068e22ebfb8c13c4c6568d088d4",
+    "expected": {
+     "selected": true,
+     "pair_count": 36,
+     "supplement": []
+    }
+   },
+   "t_raw_const_5": {
+    "intent": "原始长度序列常数，重复5次",
+    "status": "returned",
+    "record_sha256": "1356fe98d8ed78f149131c479acb7a52b2ab788e9a4c29aefd940c7c1608da63",
+    "input_sha256": "aea1dc104bc36954fd27ce2f512558908fd03c36a74aad5348c1f8d1385aa213",
+    "expected": {
+     "selected": true,
+     "pair_count": 36,
+     "supplement": []
+    }
+   },
+   "t_raw_duplicates_1": {
+    "intent": "原始长度序列重复值，重复1次",
+    "status": "returned",
+    "record_sha256": "05a9f3df00598b246ce2d706ca15b614e660fdb17cee4049739748ae3adb1498",
+    "input_sha256": "09bed933801807595a07806d5d5ff3a9bd9eb4a589688d0d277edba98d16f4d3",
+    "expected": {
+     "selected": true,
+     "pair_count": 36,
+     "supplement": []
+    }
+   },
+   "t_raw_duplicates_5": {
+    "intent": "原始长度序列重复值，重复5次",
+    "status": "returned",
+    "record_sha256": "4785c5a468b5d84db6014db3a867a5d14914df070516eb1aed98e8aee420f5d4",
+    "input_sha256": "284c9fd51f38e5767d4e950f28fb937c1e1f127df04ecaa418be11d7be22ed44",
+    "expected": {
+     "selected": true,
+     "pair_count": 36,
+     "supplement": []
+    }
+   },
+   "t_raw_even_1": {
+    "intent": "原始长度序列偶数，重复1次",
+    "status": "returned",
+    "record_sha256": "fc40e349245c334e8e2d88e1430a5a63bb6e40d7717a3cddb072179148f56260",
+    "input_sha256": "8c16cfaa2708bdbdee4b67cb4f66e1dcca8add0ee646ef5a836105134d03c381",
+    "expected": {
+     "selected": true,
+     "pair_count": 36,
+     "supplement": []
+    }
+   },
+   "t_raw_even_5": {
+    "intent": "原始长度序列偶数，重复5次",
+    "status": "returned",
+    "record_sha256": "d94c8b601880290d7a1b4167bda7a253c2ffde8302b9fabeed3d2e9053788576",
+    "input_sha256": "96fb5959736c7701bb1119c0bde76f20f2de625af96cd4a0d4e24ef3fd93f4c4",
+    "expected": {
+     "selected": true,
+     "pair_count": 36,
+     "supplement": []
+    }
+   },
+   "t_raw_odd_1": {
+    "intent": "原始长度序列奇数，重复1次",
+    "status": "returned",
+    "record_sha256": "68502d0a00c50a8cfe61c6c19fb68a04e2ca0e4fa2dcf1737f710b709cd5aaf7",
+    "input_sha256": "e1178822c62b24472e9c5e95182f09164389d741044699a6af0ba26b8dec09bb",
+    "expected": {
+     "selected": true,
+     "pair_count": 36,
+     "supplement": []
+    }
+   },
+   "t_raw_odd_5": {
+    "intent": "原始长度序列奇数，重复5次",
+    "status": "returned",
+    "record_sha256": "7f09b35fd14a90571c43dfc3b3cf1166b83a828c4f6dd5760affc94fd4b64756",
+    "input_sha256": "c1c06d2f681b826986c89a9eec96a66cbe8c57b9ceb6d8aadce5886698835a3f",
+    "expected": {
+     "selected": true,
+     "pair_count": 36,
+     "supplement": []
+    }
+   },
+   "t_raw_one_1": {
+    "intent": "原始长度序列单项，重复1次",
+    "status": "returned",
+    "record_sha256": "4ff9562820a4fbd2b06a745921ae0ea221feee3429c1595b1af75411a838499b",
+    "input_sha256": "cd141c2a71c0f7e8cf8b0c9559d154ae5e4ecb0987e385ed0530983877662f3a",
+    "expected": {
+     "selected": true,
+     "pair_count": 36,
+     "supplement": []
+    }
+   },
+   "t_raw_one_5": {
+    "intent": "原始长度序列单项，重复5次",
+    "status": "returned",
+    "record_sha256": "e4aae0b1a418116b4fcb55679e015cf7b14bcb00cd0a813d3b42352db4c48de0",
+    "input_sha256": "80c986a88753c8f833e29dc1bd1a6e3f96a3db36452e6c4143ab811c5ce8cf87",
+    "expected": {
+     "selected": true,
+     "pair_count": 36,
+     "supplement": []
+    }
+   },
+   "t_raw_two_1": {
+    "intent": "原始长度序列双项，重复1次",
+    "status": "returned",
+    "record_sha256": "e690dc0647d9118ab111a6a009a342b40d1d4588f786cd0d1f70e8a302fd6647",
+    "input_sha256": "ab8b1378f682a4562e0d7aab2212aa676182f7e0d46a91697e7f481ae17262ed",
+    "expected": {
+     "selected": true,
+     "pair_count": 36,
+     "supplement": []
+    }
+   },
+   "t_raw_two_5": {
+    "intent": "原始长度序列双项，重复5次",
+    "status": "returned",
+    "record_sha256": "7ba572e369d7c7bc790e95c44a9382fc7b723eb72483fd7fb29729a890918cbd",
+    "input_sha256": "03fe3eb722c7f906d4c75d0f37b75aa74b1e671b6b7fd1a14384267ba11ff7f3",
+    "expected": {
+     "selected": true,
+     "pair_count": 36,
+     "supplement": []
+    }
+   },
+   "t_unknown": {
+    "intent": "标准差合法未知",
+    "status": "returned",
+    "record_sha256": "5a5dcfaf5d1494df1d3cc5733f003f35ca1988a43a82a208f052601247eaff15",
+    "input_sha256": "94e83598d0a6ee3b421f2091ef66a1e21588bb5ca6ba11815d22d0ea244f4b4d",
+    "expected": {
+     "selected": false,
+     "pair_count": 24,
+     "supplement": [
+      "x_workload_benchmark_input_tokens_std"
+     ]
+    }
+   }
+  },
+  "cache_extra": {
+   "B3/absent": {
+    "intent": "B3热缓存失件",
+    "status": "unavailable",
+    "record_sha256": "6ed991e060115ab2c75146b22e4cb4bc75ae26ccee335985c31897a25ceb5be4",
+    "input_sha256": "bea24a9e77d557e642f5f5001123f3e2d9d0c0deb94ba252ca90bb5a4e27a408"
+   },
+   "B3/wrong": {
+    "intent": "B3热缓存错件",
+    "status": "unavailable",
+    "record_sha256": "b4191208d6a3e9e6533cbaa7c89ee9a9fa89c4e3fc3304edfec31a37c5ed4e2b",
+    "input_sha256": "f31bbcd58bbc11c3b5b483bd7e16285d6bcdae5cd1db0897f9cd92abb728b180"
+   },
+   "L3/absent": {
+    "intent": "L3热缓存失件",
+    "status": "unavailable",
+    "record_sha256": "a317bf8419efc0ecddf49b9c2111d28c3b2de19eff197a72713ac5a8e4c93147",
+    "input_sha256": "9273a4098ad65a7712a8c04206a97d8c64309f7a8511a07afd7bd389c7513713"
+   },
+   "L3/wrong": {
+    "intent": "L3热缓存错件",
+    "status": "unavailable",
+    "record_sha256": "7aaac6348bd9f203a7070334dc9a62404458f3aea4e1be667e92401bf1d7dca1",
+    "input_sha256": "4b6da9538f7e2d18276b02ef50ecffa6e4aeea0a5f9cfcaa2bcffe04e01b8aec"
+   },
+   "cli/missing_feature/resolve": {
+    "intent": "missing_feature/resolve 的命令行与Python一致性",
+    "status": "returned",
+    "record_sha256": "76f4dd9d653321da831967d99a975cd819163e2821ea019ba348959a5f484c31",
+    "input_sha256": "ef058665cc1e5cd21ddd315a7b8c01ac15a007625733334ccdf09e926f9ed103"
+   },
+   "cli/missing_feature/validate": {
+    "intent": "missing_feature/validate 的命令行与Python一致性",
+    "status": "returned",
+    "record_sha256": "513f9fc963c782b9d8d220b864f13f19f8af471e22588182b5850c22ddc8d01c",
+    "input_sha256": "ef058665cc1e5cd21ddd315a7b8c01ac15a007625733334ccdf09e926f9ed103"
+   },
+   "cli/no_limit/resolve": {
+    "intent": "no_limit/resolve 的命令行与Python一致性",
+    "status": "returned",
+    "record_sha256": "cfa091fc5d7519491c307e8e491071d4262416fe187d853c925f900eb0af8640",
+    "input_sha256": "ad29ac701d8451ef2114548c8a6ef9ac3e0d320a1e9a5e5d5533d3cc6868c09b"
+   },
+   "cli/no_limit/validate": {
+    "intent": "no_limit/validate 的命令行与Python一致性",
+    "status": "returned",
+    "record_sha256": "63b5a69c2588006620c032547eb2898b7d3b916e6d4be0d3bd3be3934266845d",
+    "input_sha256": "ad29ac701d8451ef2114548c8a6ef9ac3e0d320a1e9a5e5d5533d3cc6868c09b"
+   },
+   "request/B": {
+    "intent": "单请求改变负荷层",
+    "status": "returned",
+    "record_sha256": "f349ec752e937dc7651bdc7b591caa37fe9b5fb4a0416cd34be5ab84e8faa74c",
+    "input_sha256": "8aaae49d48a09f7002181c38d5bae8a6764d4437644376209ffae5f5690565e5",
+    "cache_hit": false
+   },
+   "request/L": {
+    "intent": "单请求改参考层",
+    "status": "returned",
+    "record_sha256": "df413c9c6674b3bb188e318900252d5ea205d145b2fce9a9aa75244b524ec639",
+    "input_sha256": "1741d38e1e85e8e52840d3e9435b487524d950469fb34c75de9a7ff0da057eaf",
+    "cache_hit": false
+   },
+   "request/again": {
+    "intent": "单请求回到原输入",
+    "status": "returned",
+    "record_sha256": "05eeb59a39b142a4023541cd9177001830aeae5430d20aeec9f178ad50bb97d6",
+    "input_sha256": "19b117321cf655707ccb71cd6286b3e41520c6c3da6acc95123e5110d9c99fa0",
+    "cache_hit": true
+   },
+   "request/cold": {
+    "intent": "单请求首次调用",
+    "status": "returned",
+    "record_sha256": "5b13a5c18937b79ce2d941d7e0231f440c68c29b4c73961f797aa817a188e7b5",
+    "input_sha256": "19b117321cf655707ccb71cd6286b3e41520c6c3da6acc95123e5110d9c99fa0",
+    "cache_hit": false
+   },
+   "request/limit": {
+    "intent": "单请求物理上限变化",
+    "status": "returned",
+    "record_sha256": "ead4d89fd5b026cd3ced725a2afe8b67b7af1225402e88dace5f6bef6f07493a",
+    "input_sha256": "823a3793b2dceb4c0effb35f4d019ac4ec44ecc750952983569a92fffc3689f2",
+    "cache_hit": false
+   },
+   "request/projection": {
+    "intent": "单请求专业输入投影变化",
+    "status": "returned",
+    "record_sha256": "2e11c7cd14087dd9d353045809916ba0e8eff0411ff38eb3395c4bdd1a52a8e8",
+    "input_sha256": "710b0db67bb062fe8c34af7cefb48742170cd4f2c51fb0e38dec523602b446a0",
+    "cache_hit": false
+   },
+   "request/repeat": {
+    "intent": "单请求同条件复用",
+    "status": "returned",
+    "record_sha256": "f01c0ab7b0a7faafa2b1459c028c137f7da8bf31a58609fcb5b778e7565e3c4b",
+    "input_sha256": "19b117321cf655707ccb71cd6286b3e41520c6c3da6acc95123e5110d9c99fa0",
+    "cache_hit": true
+   },
+   "request/rho": {
+    "intent": "单请求相邻可表示执行比例",
+    "status": "returned",
+    "record_sha256": "131db34d0da4f5b42acc35954ddf62a42f866b7fa5cc39b8fee3128edb7e0e1c",
+    "input_sha256": "8647de8a1b611a66feecf0ef84037c05b007a6a97c320fe49558a35c13355f90",
+    "cache_hit": false
+   },
+   "request/rule": {
+    "intent": "单请求规则版本变化",
+    "status": "returned",
+    "record_sha256": "276334dbcf5e39bfd1836e6f0e7bf169373a87954e81cf1fbf4bfebd34b0e029",
+    "input_sha256": "19b117321cf655707ccb71cd6286b3e41520c6c3da6acc95123e5110d9c99fa0",
+    "cache_hit": false
+   },
+   "request/source": {
+    "intent": "单请求仅来源变化",
+    "status": "returned",
+    "record_sha256": "20a16b6fcc62696791fe1ddb14f3c414810fd00a1182d1266a3c7d21d95fe6b4",
+    "input_sha256": "78c7328a8c47a8ec601fd59712a7b6bfa8a920b6e4b500a6b9e607d5277b0c8f",
+    "cache_hit": false
+   },
+   "resolve": {
+    "intent": "resolve 返回对象深层修改后再次调用",
+    "status": "returned",
+    "record_sha256": "de49cf6de19afd24a3187ad5d9858fa8c58568560fd8edb9e4d08df197abb18d",
+    "input_sha256": "3cc1b13698655368aa147d8fd3616102fb89da1db03ab061ba0e93c890da6fff"
+   },
+   "resolve_models": {
+    "intent": "resolve_models 返回对象深层修改后再次调用",
+    "status": "returned",
+    "record_sha256": "1094ca3a4526fab16c05edc5b98054c06daa490eba66a4f946d5a4f195f643e5",
+    "input_sha256": "3cc1b13698655368aa147d8fd3616102fb89da1db03ab061ba0e93c890da6fff"
+   },
+   "response": {
+    "intent": "response 返回对象深层修改后再次调用",
+    "status": "returned",
+    "record_sha256": "12a9916486e1fe7dcf968def9b28b8bbe428cdcf5dda05290be18b0578a5018b",
+    "input_sha256": "fea1a01715d35c0fc8a0c0f6d1433f83281f99f83268352a5fc6645331870a31"
+   },
+   "segment/B": {
+    "intent": "模拟段改变负荷层",
+    "status": "returned",
+    "record_sha256": "288118d1c9d8f0e59d8c4a74f5b7ff84fd6806db05b417b7be209cda91ec9057",
+    "input_sha256": "8aaae49d48a09f7002181c38d5bae8a6764d4437644376209ffae5f5690565e5",
+    "cache_hit": false
+   },
+   "segment/L": {
+    "intent": "模拟段改参考层",
+    "status": "returned",
+    "record_sha256": "304e850e89e2724380595ac8bd35b8a93020867cb6f9da2a2acfc257f7f0b44a",
+    "input_sha256": "1741d38e1e85e8e52840d3e9435b487524d950469fb34c75de9a7ff0da057eaf",
+    "cache_hit": false
+   },
+   "segment/again": {
+    "intent": "模拟段回到原输入",
+    "status": "returned",
+    "record_sha256": "7b4d13fd6ab21c8b3a0052021db32ecdc7c200420a352147622197f0c4695077",
+    "input_sha256": "19b117321cf655707ccb71cd6286b3e41520c6c3da6acc95123e5110d9c99fa0",
+    "cache_hit": true
+   },
+   "segment/cold": {
+    "intent": "模拟段首次调用",
+    "status": "returned",
+    "record_sha256": "5350311a41ec4255964f1eeff202b56791ce5d751cb8f227280aa8a5a1ba7a4f",
+    "input_sha256": "19b117321cf655707ccb71cd6286b3e41520c6c3da6acc95123e5110d9c99fa0",
+    "cache_hit": false
+   },
+   "segment/limit": {
+    "intent": "模拟段物理上限变化",
+    "status": "returned",
+    "record_sha256": "64ceac6eae004ea33e3a6196b5f087605b9435e3b814f24af66767b6279917ff",
+    "input_sha256": "823a3793b2dceb4c0effb35f4d019ac4ec44ecc750952983569a92fffc3689f2",
+    "cache_hit": false
+   },
+   "segment/projection": {
+    "intent": "模拟段专业输入投影变化",
+    "status": "returned",
+    "record_sha256": "90e0293143a410adad7da67bd52b55f61263b950c95fc5d5242c10025a0d0c78",
+    "input_sha256": "710b0db67bb062fe8c34af7cefb48742170cd4f2c51fb0e38dec523602b446a0",
+    "cache_hit": false
+   },
+   "segment/repeat": {
+    "intent": "模拟段同条件复用",
+    "status": "returned",
+    "record_sha256": "0179c546acdac5a87aeca65827f1b4c10271cefce1ce3125a77782fac5fc10aa",
+    "input_sha256": "19b117321cf655707ccb71cd6286b3e41520c6c3da6acc95123e5110d9c99fa0",
+    "cache_hit": true
+   },
+   "segment/rho": {
+    "intent": "模拟段相邻可表示执行比例",
+    "status": "returned",
+    "record_sha256": "0b8925df5a6f00069bc71a582c23645d542bf1d638f4a76a055791576de13a2a",
+    "input_sha256": "8647de8a1b611a66feecf0ef84037c05b007a6a97c320fe49558a35c13355f90",
+    "cache_hit": false
+   },
+   "segment/rule": {
+    "intent": "模拟段规则版本变化",
+    "status": "returned",
+    "record_sha256": "8dae1380d3ffb22c130bd99c0871e2c3eeceec106b75f96938a45c14b1218233",
+    "input_sha256": "19b117321cf655707ccb71cd6286b3e41520c6c3da6acc95123e5110d9c99fa0",
+    "cache_hit": false
+   },
+   "segment/source": {
+    "intent": "模拟段仅来源变化",
+    "status": "returned",
+    "record_sha256": "46bb136b7d9c033e526b3a5a12536eef73ebf448722d09ace582f67d021a16c1",
+    "input_sha256": "78c7328a8c47a8ec601fd59712a7b6bfa8a920b6e4b500a6b9e607d5277b0c8f",
+    "cache_hit": false
+   }
+  },
+  "boundary": {
+   "C01": {
+    "intent": "单作业直给500 W与主机直给200 W冲突，无专门覆盖授权，拒绝",
+    "status": "rejected",
+    "record_sha256": "12c8e59c7c2404be33ac952061b010988299060667cd98063d4a64882cd56128",
+    "expected": "reject_cp",
+    "input_sha256": "f287aa28c108d5c2502ddfeda862cde53a3856ae6af906621cc71ff95f3d90f5"
+   },
+   "C02": {
+    "intent": "同值仅采用一次，Cp=200 W、Rp=150 W",
+    "status": "accepted",
+    "record_sha256": "cb702f8b46de05248e1b8067a1a7a2cdea7002782c58f27099896f8d0567568d",
+    "expected": "complete",
+    "input_sha256": "d36f952c245fa5531d58283df31950820412ef2f20bab2dceb991793888fdbc8"
+   },
+   "C03": {
+    "intent": "额外 B=351 W 与 200+150 W 矛盾，拒绝",
+    "status": "rejected",
+    "record_sha256": "4214483ccd246e9b5e689a5b2f1cb88b2c07d2618a565bc410c1a535bcc654b8",
+    "expected": "reject_cp",
+    "input_sha256": "1ade1d3ca3734733c502c35041c079792461ec8fb19c25b4f78549f74f631c0f"
+   },
+   "C04": {
+    "intent": "主机 direct 只计 B=350 W，显式分项只作核对，不另计",
+    "status": "accepted",
+    "record_sha256": "1c6d8a6f40d6e65307f4766cb00c5120e98481ebdd3cbdf29eb12e38ed704506",
+    "expected": "complete",
+    "input_sha256": "2fb47cc4f58c3756fc3a6282d85377469ed6b6f19be8428543c05d6b2ebd84a1"
+   },
+   "C05": {
+    "intent": "旧例，主机明示合并依据，240 W 和 150 W 各计一次",
+    "status": "accepted",
+    "record_sha256": "2e23600772221b9b5ab9c7089ce4783edcae1f3ce44359809e725ad7bdc4a364",
+    "expected": "complete",
+    "input_sha256": "dfc21bb5a7a32b340e475057c002721ef535737f402139aa6402595e1975f3ef"
+   },
+   "C06": {
+    "intent": "旧例，同机多作业各自 Cp 不同且无合并依据，GPU 已知，主机与入口未核定",
+    "status": "accepted",
+    "record_sha256": "787ea4bc1ee8ee1796a1b63a22254e4df29fbd07e1f4f7a46781bf8140ed0f8e",
+    "expected": "partial",
+    "input_sha256": "086ef0853ca317363600eec5d7ebc758b8efa1c8b0900d98594ed8f82857e963"
+   },
+   "C07": {
+    "intent": "旧例，B 已给，Cp 未知也不重复要求拆分",
+    "status": "accepted",
+    "record_sha256": "5ab615fa1ef9074759e234f3c37a066e227ee0c67114911a0f742cfe4e90d68c",
+    "expected": "complete",
+    "input_sha256": "406bd3c298b8e613dc0a1f3448ac247f57efbc45ddd7eae303e5d56ee9e8ff7f"
+   },
+   "C08": {
+    "intent": "有授权且说明依据，选主机200 W覆盖单作业500 W",
+    "status": "accepted",
+    "record_sha256": "f3b6b4e21091cb4c357437e19e7c08cbbe9306d813232493df3d13599adcd7cc",
+    "expected": "complete",
+    "input_sha256": "3edb095cbd4969cea9e9e34a71c9d16a0bc0beaeef7b9b41f62983a0de61698a"
+   },
+   "C09": {
+    "intent": "仅给覆盖开关，缺少依据",
+    "status": "rejected",
+    "record_sha256": "6b06746dc5765a641a24a08bbecb78a29e2040ab2864ffaa98dce440a03f0f20",
+    "expected": "reject_cp",
+    "input_sha256": "d4fd74b7ca0da8ef985efe9ea6beb3ea6833ce32eb84e60d135cfc9f63810a18"
+   },
+   "C10": {
+    "intent": "普通档案覆盖不能替代CPU覆盖授权",
+    "status": "rejected",
+    "record_sha256": "39e4c95d2f1126ed0067ef3007740af419186a7b5de636b5db1e3447f0f005a2",
+    "expected": "reject_cp",
+    "input_sha256": "ec66d4dec1aa043cbb5a189f8326a73fbbf5ec4ddbf7dd0aaa00ad1d6ecffae8"
+   },
+   "C11": {
+    "intent": "仅写覆盖依据，缺少授权",
+    "status": "rejected",
+    "record_sha256": "3de9dbf2f2b737b65e1541e12f0ec645f28196c729d11b0268c751e469e9b0ff",
+    "expected": "reject_cp",
+    "input_sha256": "3a201173c42bcf512a92ea41c935e8abc8fa04be3805fe9d893de30ce6a5b228"
+   },
+   "C12": {
+    "intent": "授权依据只有空格",
+    "status": "rejected",
+    "record_sha256": "800e2332d0de57f78976779c98f15939fa517900733827e4072eb1f87d06de7e",
+    "expected": "reject_cp",
+    "input_sha256": "39bf3db34206265b849209bce0c7ebba349575339c6f8cd9409bf8d25553b9e3"
+   },
+   "C13": {
+    "intent": "字符串true不能作为布尔授权",
+    "status": "rejected",
+    "record_sha256": "1ea0159d602277bcef398197c75ff1e0b1eda1a3312eaed222c682e7242c1d6a",
+    "expected": "reject_cp",
+    "input_sha256": "5d193c60207c5edfb267d116b807287fd81c8d76e56095e6500328656f06a463"
+   },
+   "C14": {
+    "intent": "残余功率直接给值与借用冲突",
+    "status": "rejected",
+    "record_sha256": "d245c59b181c31c6baef53c2e9ed939ed9dbe44c493aaac7c2d44ab03e70e78e",
+    "expected": "reject_cp",
+    "input_sha256": "7e909150f56af7519d3d8d04791296c8ae77d97cedfaf832ed36d08397c2e965"
+   },
+   "C15": {
+    "intent": "同模板多任务也不能无依据合并CPU",
+    "status": "accepted",
+    "record_sha256": "04d0840c4e611ab1113bf3c096eea2a360184f341086b2010ef700abc4de70a8",
+    "expected": "partial",
+    "input_sha256": "0866166abaee1debdedff909ca08dc190efaf4a6fba6cbb548e506c254a9bc29"
+   },
+   "C16": {
+    "intent": "额外给定B=350 W与两项和一致",
+    "status": "accepted",
+    "record_sha256": "dadb0c14fe4a474aa84ff86723fdebcccf71dff778168130b77b97676714df30",
+    "expected": "complete",
+    "input_sha256": "aa0069229a5304004f47d17f53d11bc908b4b5f22d4f69c103e2823fe0060830"
+   },
+   "C17": {
+    "intent": "直接B=350.2 W与完整拆分不等",
+    "status": "rejected",
+    "record_sha256": "b4e52de593178f4b9be69b10a7dcdbdbde696d8cbf3dcf456c7774d9616296b5",
+    "expected": "reject_cp",
+    "input_sha256": "acacb3960f05a07551a86d90d5aa8d5d537038bc16beabe9d412592bf0bfb7ee"
+   },
+   "D01_full": {
+    "intent": "含相同切点的完整计算，供续算对照",
+    "status": "accepted",
+    "record_sha256": "dbf76e4a908950d2e060a7b02ac642462ae9c909565a7597b1d63e96d9b06922",
+    "expected": "complete",
+    "input_sha256": "2909ae6fada10a1d0c0aeb532bf566c2e9458af932849de4a04d5bb442d840dd"
+   },
+   "D01_head": {
+    "intent": "仅裁报告窗，原始行完整保留，生成断点",
+    "status": "accepted",
+    "record_sha256": "adbc7cd0d30d0c50b2ccc78f028bab0372f0d428776f2d6dd5e5682c098601f3",
+    "expected": "complete",
+    "input_sha256": "36df79baa3609ff0b107fc8c62930fcaa2b42b8ef68efc48b1d8ca7963c30399"
+   },
+   "D01_tail": {
+    "intent": "必须使用前段断点续算。与同切点整段对齐",
+    "status": "accepted",
+    "record_sha256": "3f589831329ba346d66e3ebc62cbe4103d7d2ef7764901d1866db218c25a880f",
+    "expected": "resume",
+    "input_sha256": "54ddcb40ea9defdec76235d5a6f2d3ee50dc40a1f3aa811aafbd3d63380aa543"
+   },
+   "D02_full": {
+    "intent": "含相同切点的完整计算，供续算对照",
+    "status": "accepted",
+    "record_sha256": "ca96f316b82d5344e0049a78caa87a2139bd9d108ab0ea6d9c836815c49582c7",
+    "expected": "complete",
+    "input_sha256": "7bf3cbabf1418affaff0d710a4cc7d109828c67a1730e9d36b8d1ede6771eef9"
+   },
+   "D02_head": {
+    "intent": "仅裁报告窗，原始行完整保留，生成断点",
+    "status": "accepted",
+    "record_sha256": "5b03224f9449f735d1971351e8cf8de3a01b2e6f8021979cc37437914473e917",
+    "expected": "complete",
+    "input_sha256": "aae61355bcac503399dcf8f5cb922624a6b5c5a5e5fcb619a1e25ef4221b764d"
+   },
+   "D02_tail": {
+    "intent": "必须使用前段断点续算。与同切点整段对齐",
+    "status": "accepted",
+    "record_sha256": "7c3aa891110100c94ded8e006d21c5d8ba9963f99ff57de518d4ae016e89692a",
+    "expected": "resume",
+    "input_sha256": "ba4dfadd857f3a619eccfbbcf94be99e57c1b8bd5e5fb9ba7393b1426d8e4343"
+   },
+   "D03": {
+    "intent": "后段漏传且关机，保留作业登记，必须拒绝",
+    "status": "rejected",
+    "record_sha256": "40be75b844b3badf2dde77229dc06e94fa7d6917150054da4605c85e353a6d5f",
+    "expected": "reject_resume",
+    "input_sha256": "7c8046749ed7dcbcb51fa09050bd53ffa7667e83676f27b36489559620aaa3f0"
+   },
+   "D04": {
+    "intent": "裁短连续原分配尾部",
+    "status": "rejected",
+    "record_sha256": "703c56eadcfdb6257efb3e9b32f4d430eee9d7211fbf7d71ea8d5a25e996434b",
+    "expected": "reject_resume",
+    "input_sha256": "5c9477a91d94127ee628da959fa4f57bc55bd0e414d6bcc70939ec9fb2c028a5"
+   },
+   "D05": {
+    "intent": "丢掉原分配起点",
+    "status": "rejected",
+    "record_sha256": "efd1db9c0df1fb2e67da4b02624a26b97c71dd1b2f264c36d0a93574872e6262",
+    "expected": "reject_resume",
+    "input_sha256": "0f8c3c6e14001729a023a0cb2d614e373780e8d2734b323230059be8f01de261"
+   },
+   "D06": {
+    "intent": "用错误的旧配置或版本续算",
+    "status": "rejected",
+    "record_sha256": "c3f6d65feb2d529f8791dd8e355169de176acffcefe0ca633cb76b26633841bd",
+    "expected": "reject_resume",
+    "input_sha256": "54ddcb40ea9defdec76235d5a6f2d3ee50dc40a1f3aa811aafbd3d63380aa543"
+   },
+   "D07_full": {
+    "intent": "推理共享实例整算",
+    "status": "accepted",
+    "record_sha256": "335d4ca502a5b88ed063767b846a0fb60ec87905f4ec07b2cd88c0f2dd336657",
+    "expected": "complete",
+    "input_sha256": "2c01813766fa82974571543cd9bb6b5497f346b46c166f37720f6a58803661b6"
+   },
+   "D07_head": {
+    "intent": "共享实例前窗签发状态",
+    "status": "accepted",
+    "record_sha256": "cd9c971e8d3d4187e9f2496e2227af014346025e89476469368fb3227602dad4",
+    "expected": "complete",
+    "input_sha256": "28ed6c0f9446aeecdd1324f4f4fc8ee16693c6dfdbecf332c88dad46d295032e"
+   },
+   "D07_tail": {
+    "intent": "跨450秒切点继续共享实例",
+    "status": "accepted",
+    "record_sha256": "e625dd464c9b1971563066dc23310a0cd726386f3f85967450afefb5f7a99af2",
+    "expected": "resume",
+    "input_sha256": "9b8d6f609291db22e507308cdc71701f27c754f102e73a6443fc0fdf60084a61"
+   },
+   "D08": {
+    "intent": "恢复时调整L层",
+    "status": "rejected",
+    "record_sha256": "96d55b806a5f7babfadfb8238a19c8017eeeaf8ff81093cf06e87a3d4f37c48c",
+    "expected": "reject_resume",
+    "input_sha256": "55529a6a9cbeb2fad04bb7770083e676b3f3438c29b8c1757aefe8f29012b261"
+   },
+   "D09": {
+    "intent": "恢复时更换硬件型谱声明",
+    "status": "rejected",
+    "record_sha256": "1f17a3d4460d789423a91e3318b48c7de9473de701b1457013ff1d2418a4f9d1",
+    "expected": "reject_resume",
+    "input_sha256": "72c4265be65185158f0bae90089adf7a8179523a0f891ddc751cbb124c9584ce"
+   },
+   "D10": {
+    "intent": "恢复时删除GQA特征",
+    "status": "rejected",
+    "record_sha256": "c6255fce27753a1c6a30564d98b77994053d21242c8682d22ff2847139cba8ad",
+    "expected": "reject_resume",
+    "input_sha256": "3d7a6b7f43045b730699c36c5c0826daed75b28ba33f8fdbf1261f94bce4b52a"
+   },
+   "D11": {
+    "intent": "重新签摘要后修改热态",
+    "status": "rejected",
+    "record_sha256": "a3eebd5878441e5dcda1b5db93323090b3ab38781e1fd31268295deff5088cda",
+    "expected": "reject_resume",
+    "input_sha256": "54ddcb40ea9defdec76235d5a6f2d3ee50dc40a1f3aa811aafbd3d63380aa543"
+   },
+   "D12": {
+    "intent": "更换运行作业CPU策略",
+    "status": "rejected",
+    "record_sha256": "cceb32c90699d866e991b4d8f197ee6b6d5af4c10206b82a3a55f98f947c62e6",
+    "expected": "reject_resume",
+    "input_sha256": "0e3f476b47fccf184917c8644b3bab17e0023b277df6cf63529f217668c44604"
+   },
+   "D13": {
+    "intent": "重排执行槽位，身份不变",
+    "status": "accepted",
+    "record_sha256": "1a2b5ff6babb22bfb0e35644fe9c6657169929346e1b8749e7cb90e45cbe2a32",
+    "expected": "resume",
+    "input_sha256": "ec37bae312c878abaa11610ea99eb68299005dfd5f05f1bb0f02d6b5a29f5d48"
+   },
+   "D14": {
+    "intent": "修改业务版本",
+    "status": "rejected",
+    "record_sha256": "26b445bc2ec60165f05f28469258894a2e0a325002dc90c4ebb9638f085c4e36",
+    "expected": "reject_resume",
+    "input_sha256": "cf5c7e9e4ea37678dacd8fba84844822478a8111a975d1c4cc7bb70cb12a6509"
+   },
+   "D15": {
+    "intent": "在换卡瞬间改后续行CPU策略",
+    "status": "rejected",
+    "record_sha256": "c3e243c047e24d83fdddc9012c091c2710e6d27ffa3b9187c2970e5cfc87ebde",
+    "expected": "reject_resume",
+    "input_sha256": "403bc457f0eec9ce929a3dfea5dad5125f35dc4801f0e606f724b36763f4e3fc"
+   },
+   "D16": {
+    "intent": "更改设备目标TDP",
+    "status": "rejected",
+    "record_sha256": "7c208362538723ad16d9f0c46957abd5df59c7cae4417675530b149482bf3e9e",
+    "expected": "reject_resume",
+    "input_sha256": "b5b3a3ec7b08490bd7fd7845988dfb8747a147637365d4e90d8cc29351bd2b86"
+   },
+   "J01": {
+    "intent": "登记 job/task 有效，删除作业、关机，拒绝",
+    "status": "rejected",
+    "record_sha256": "6e7ceca1f7f611d738aa1bf4ea86e68018a2e44033b4ad8fe6249d97f3a96014",
+    "expected": "reject_layout",
+    "input_sha256": "f62aa827024b23989ef4dc25a71aa218b93b847f661ae595ff151cbb9b8917bb"
+   },
+   "J02": {
+    "intent": "解除全部登记且执行关机，整机功率为零，设施仍计",
+    "status": "accepted",
+    "record_sha256": "80dfba4bfbeb38df02bf3de18b8eb957c779960797b7fcd4c2944195da66fcf5",
+    "expected": "complete",
+    "input_sha256": "09a62583b4d206c981dbf7647a881280e4daa904fded6516fedb697adeeed38c"
+   },
+   "J03": {
+    "intent": "登记 instance/i1 有效，删除负荷、改报裸卡，拒绝",
+    "status": "rejected",
+    "record_sha256": "100c8b67351e4aa5dd6042cf217074058dabf2936912d3a134717abd1f29d7a7",
+    "expected": "reject_layout",
+    "input_sha256": "bf51e9d6d4658b2fae7634708349772a44ddb48e6ef44ff77a084b43dfff72c1"
+   },
+   "J04": {
+    "intent": "合法释放并报告裸卡。4×60 W 与 350 W 主机项各一次",
+    "status": "accepted",
+    "record_sha256": "43a55bc6fbcfe290b36c07116c02e26bb31e23dccd925106c8cc8882c6da1d0e",
+    "expected": "complete",
+    "input_sha256": "d89a5548f14e8dbc95ee6232c9e1b91ff69b0f583d36e5064bc55cdcecdb1fcc"
+   },
+   "J05": {
+    "intent": "零需求且仍在部署，实例照常调用，不能当成释放",
+    "status": "accepted",
+    "record_sha256": "21f0418ff9c1a4efceeb1c163256ec1e01109a3952196fcd2e4f3243abeb1969",
+    "expected": "complete",
+    "input_sha256": "fa2ff953935b6363df4aba50e7e93dc158795c607274ad5315d178a62cc4a0ad"
+   },
+   "J06": {
+    "intent": "仅中间一秒漏传作业，由裸卡补全表面占用，拒绝",
+    "status": "rejected",
+    "record_sha256": "07bb66a8cbba93226cee26534093a0cb104ef34b401c888b376a97392bbdfe3d",
+    "expected": "reject_layout",
+    "input_sha256": "2bcb1bf15f1ffce84d27f753b2c71aa387b3815ef52a05cca47d42a0079543b6"
+   },
+   "J07": {
+    "intent": "同一有效登记中间重叠一秒，拒绝",
+    "status": "rejected",
+    "record_sha256": "ebb0b6ead95abeb1251ada0d8db8d1d3e39805c9e3de5ef28949238aa1229fa8",
+    "expected": "reject_layout",
+    "input_sha256": "282e9fd9e194e1a0a7facd47d07f5f52c7fdf857755acb974b67c0ef54e4afac"
+   },
+   "J08": {
+    "intent": "保留作业但删除对应登记，拒绝",
+    "status": "rejected",
+    "record_sha256": "cf80fe4c1d665ed5ffa7c87b6c6116c8c0289003518f477b7201c47ee9dc5c3e",
+    "expected": "reject_layout",
+    "input_sha256": "214389aee553537a42fce99748d7afe238ef6366358cb07144b015b1fdf4b7ca"
+   },
+   "J09": {
+    "intent": "登记卡号 False 与执行卡号 0 比较前先核实类型，拒绝",
+    "status": "rejected",
+    "record_sha256": "576999b58ac50b6125064cdde72a02196059a3c6ade90c852c631701138207c9",
+    "expected": "reject_layout",
+    "input_sha256": "3c7a1be8abae8078e840ff4168a6e06bb201d396cef065d4812c656dd46ed731"
+   },
+   "J10": {
+    "intent": "登记在第317秒合法换行，调度不换行且卡位顺序相反，保持原业务功率",
+    "status": "accepted",
+    "record_sha256": "2339dc93cf9e5195540a6c4ba47c5223beaed90d0bdd871aa04cd8ba8de3bb6f",
+    "expected": "complete",
+    "input_sha256": "02cd75cb2ceb1fd36ccc16e7f6e93d7cab3ec204e884b642aa8e1b4ea5081162"
+   },
+   "J11": {
+    "intent": "一秒额外登记与既有作业重占同一卡位，拒绝",
+    "status": "rejected",
+    "record_sha256": "3d7b071780f481c3ee44163504488f1e76223a1211bb202de3d7da513e35893d",
+    "expected": "reject_layout",
+    "input_sha256": "9641392b9161d658057548fbf971d46c9c908ff806a325f42b3b414ff641a84f"
+   },
+   "J12": {
+    "intent": "额外登记主机不存在，拒绝",
+    "status": "rejected",
+    "record_sha256": "0f6b31b4fd3346f0b33d01fd8260418742b320c28e1df71e9dbe1e821e44df05",
+    "expected": "reject_layout",
+    "input_sha256": "8fd8ef99df1015c967902cedac566a8d55c26ab720ef894c3dc3066068ca0b11"
+   },
+   "J13": {
+    "intent": "额外登记的槽号越界，拒绝",
+    "status": "rejected",
+    "record_sha256": "d8d39435d23152f7a0b93d20328210cb6824a09ff8e63869ac3c3e8b57f4eecd",
+    "expected": "reject_layout",
+    "input_sha256": "7bcc69bcb0a76b426379794a8dce7670965dec1844407b062531dea728a8f0d5"
+   },
+   "J14": {
+    "intent": "窗外登记恰在报告期末开始，本期不算且不误报",
+    "status": "accepted",
+    "record_sha256": "de9117e2fb4343fc32b35a1af40f6f6e5a270318e31c176f75e9de83fea9ad2b",
+    "expected": "complete",
+    "input_sha256": "d1f57f410306e5a4b9b57bc6ff4c96ebd7663ba863efe5894645d31d6a0b2fd1"
+   },
+   "J15": {
+    "intent": "两实例互换卡位，总卡数未变，拒绝",
+    "status": "rejected",
+    "record_sha256": "a4d6a9f6cae67766d86bffc0f2f9f548915c9ddd7e1e9a3ab3e98b7349e36513",
+    "expected": "reject_layout",
+    "input_sha256": "0106db95ba89cbc59d4d595b999fd7a50744fb204285a782ff60b66cd8159a89"
+   },
+   "J16": {
+    "intent": "推理仅中间一秒漏传，由裸卡补全表面占用，拒绝",
+    "status": "rejected",
+    "record_sha256": "f758813d0d3d05d94c4aa185133265209b1386a46ffaa4e6382c257690471863",
+    "expected": "reject_layout",
+    "input_sha256": "563fd5ad1b1a126d3343600fd55695441d65f2ba4490d5424a5c36fc7d222c5e"
+   },
+   "J17": {
+    "intent": "同一训练作业重复执行",
+    "status": "rejected",
+    "record_sha256": "35508a7e8e111ee327d72c50e402c71b5223e40fcb2ee8b87064259f4233cc39",
+    "expected": "reject_layout",
+    "input_sha256": "809c912dd44d146eec7f7d7cc879ab63d12c7395cc6bce0154dbc7b5ac91ff31"
+   },
+   "J18": {
+    "intent": "登记中重复物理槽位",
+    "status": "rejected",
+    "record_sha256": "37fca48c4b5ea0d7ae7a1080b70bb346fb8b3ac3461975c3f1887e24ddab7e74",
+    "expected": "reject_layout",
+    "input_sha256": "7dad8103095efb5244064ddd285182e32164165457573c84aab9dbe89e685875"
+   },
+   "J19": {
+    "intent": "训练卡号误填布尔值",
+    "status": "rejected",
+    "record_sha256": "1ff7b761ed5386ab13bef776cbf272f60747626bd7cdd899281f64e2a66b9749",
+    "expected": "reject_layout",
+    "input_sha256": "c129d8cde47e09795c8666f5cd007c07c3576cc135b07fdbae0f25c9acdac339"
+   },
+   "J20": {
+    "intent": "未知登记实体前缀",
+    "status": "rejected",
+    "record_sha256": "676048be5e3e44c297e422e79210442e7fab83bcf97054d83bce0a480e4c7759",
+    "expected": "reject_layout",
+    "input_sha256": "0ddc76e224b7cfa1f1047591af3f7efb4d2ace1dc93f58f2be12508bd0905225"
+   },
+   "J21": {
+    "intent": "训练负槽位",
+    "status": "rejected",
+    "record_sha256": "207a8522be753a4d02f01ef0f6171bd2edde3ba56378fd6f52eddb816755d45d",
+    "expected": "reject_layout",
+    "input_sha256": "0d56d0f22715a9c1f824ed051c4a4abf78d12678b575b4fdb3858d893b3794fa"
+   },
+   "J22": {
+    "intent": "推理侧缺少登记",
+    "status": "rejected",
+    "record_sha256": "60c5097813d2a8c7674094914439850998b4e12019e25bc1b220ffe724425f62",
+    "expected": "reject_layout",
+    "input_sha256": "fd9eb998e2eba1dda204be5e729aa3c43df1cc718ab233e294c9210a9dd032a1"
+   },
+   "J23": {
+    "intent": "裸卡与推理重占",
+    "status": "rejected",
+    "record_sha256": "643e62baadf6bf1d18fa17befb5935948cafe409162a6ff34c7550b921f03731",
+    "expected": "reject_layout",
+    "input_sha256": "03ad34e955c4de15fd817dac138fafafc55e3ba77c611804c2cc725549c8aee1"
+   },
+   "J24": {
+    "intent": "跨机i2倒序，旧登记比例决定H1与H2的30%和70%分配",
+    "status": "accepted",
+    "record_sha256": "c3317376e812a4842cd453f1e7f27681915a2a922ce823cf06fee19e8e3dad39",
+    "expected": "complete",
+    "input_sha256": "172e6d3e51479a15c0371b7dec0b76a944360fc5867982795cc2d0351c366e35",
+    "i2_host_W": {
+     "H1": 853.0280057795916,
+     "H2": 1990.39868015238
+    }
+   },
+   "J25": {
+    "intent": "推理有效登记中断1秒",
+    "status": "rejected",
+    "record_sha256": "a23b33f2820d8d74b0ec14504de36e8b644a0be0d56608793a56cc09dd15198e",
+    "expected": "reject_layout",
+    "input_sha256": "503a2e8419e60a4c59f2b26b1f9a752958f4dc4a9ebbbf7651a3dc910cf91079"
+   },
+   "J26": {
+    "intent": "闲置整机仍有推理",
+    "status": "rejected",
+    "record_sha256": "b49d120e0bc5215c53e6f69c8ed513669faed03e0c820d14a18950158f0583e7",
+    "expected": "reject_layout",
+    "input_sha256": "1f7e2e9771469a4e8784ddf7cadf57886c0826e22aa9645fc1178aeaa672926c"
+   },
+   "J27": {
+    "intent": "推理卡号误填布尔值",
+    "status": "rejected",
+    "record_sha256": "c96487456e0da8fc628fd9a11f2432bd208c1dcbc54cb88d72f4cd209c7c86d3",
+    "expected": "reject_layout",
+    "input_sha256": "4077462788664337ee391663ffd2125c478c8ab29f863e7629032f46dff3e4e0"
+   },
+   "J28": {
+    "intent": "重复负荷记录",
+    "status": "rejected",
+    "record_sha256": "79e057c77f4d629921c097e8e17a50cc144a4e05fb62500dfe4376ace4efb505",
+    "expected": "reject_layout",
+    "input_sha256": "4238db8edbb4e16238143eded803abd86845c850207b93a14e834faeb4ff783b"
+   },
+   "J29": {
+    "intent": "站点卡数与清册不一致",
+    "status": "rejected",
+    "record_sha256": "7eae61fc25163e5542dac4c309b08e1109344e4e2f2e5c4e80b5a8dd536bb70c",
+    "expected": "reject_layout",
+    "input_sha256": "a2e0153be7bc83565b452d2093fc80314f7a883239ac70181f6136cb0fe538cc"
+   },
+   "J30": {
+    "intent": "执行行在317秒分开且物理占用不变",
+    "status": "accepted",
+    "record_sha256": "f27ce707a98d941f049521a33f06acba0fd560e9e3283ac1dabac1e72f344024",
+    "expected": "complete",
+    "input_sha256": "0824ff91016b38c4b7967e70f66f2de0749d01dcda6b1169d705ece8f57a65b5"
+   },
+   "J31": {
+    "intent": "训练执行行重复使用0号槽",
+    "status": "rejected",
+    "record_sha256": "e0ddef8cdbbda67221cb88fe6856b67747b0c9f816cde97687dc9ae2e6592873",
+    "expected": "reject_layout",
+    "input_sha256": "058b0bd1497443c979b7b61b60634ed459a6a7d11ba66fbc3326f581fcbccb69"
+   }
+  },
+  "negative": {
+   "A02-01": {
+    "intent": "invalid GPU TDP",
+    "status": "reject",
+    "record_sha256": "cb1bb56af2f4d4045bdc2988db71f7ad5cf9ee2c1aa008ba088a98a87c303e36",
+    "expected": "reject",
+    "expected_message": "GPU TDP",
+    "entry": "validate_config"
+   },
+   "A02-02": {
+    "intent": "zero CPU TDP",
+    "status": "reject",
+    "record_sha256": "fad86679d268eed3abe24d97c74b0f59219bf176b4b859caf960e936afc0c40a",
+    "expected": "reject",
+    "expected_message": "CPU TDP",
+    "entry": "validate_config"
+   },
+   "A02-03": {
+    "intent": "per-slot limits wrong length",
+    "status": "reject",
+    "record_sha256": "cc5a40712bf2d96babcacb5cd28518f899ffe55bb9361111edc0b86b76124244",
+    "expected": "reject",
+    "expected_message": "limit size",
+    "entry": "validate_config"
+   },
+   "A02-04": {
+    "intent": "unphysical limit",
+    "status": "reject",
+    "record_sha256": "3683bf62bceb772da32135cbfc6bfaf801cf00594bb2801faf40d9f5693e5467",
+    "expected": "reject",
+    "expected_message": "limit",
+    "entry": "validate_config"
+   },
+   "A02-05": {
+    "intent": "AC state missing source",
+    "status": "reject",
+    "record_sha256": "35db3d474146f309156811dffa0e7d43e389d9cb2ce77c34b8ef0f1fb36c841f",
+    "expected": "reject",
+    "expected_message": "states source",
+    "entry": "validate_config"
+   },
+   "A02-06": {
+    "intent": "negative idle power",
+    "status": "reject",
+    "record_sha256": "e68cd77b59e1577d47787b20b6dd3fe8d9ebce506e95078708ad354f7dbdb40f",
+    "expected": "reject",
+    "expected_message": "idle",
+    "entry": "validate_config"
+   },
+   "A02-07": {
+    "intent": "hardware mismatch",
+    "status": "reject",
+    "record_sha256": "41eb570f9ef90595c5a2f4b77b865010c0873c3b30e018ff982373fb427e9e72",
+    "expected": "reject",
+    "expected_message": "GPU mismatch",
+    "entry": "validate_config"
+   },
+   "A02-08": {
+    "intent": "aggregate station count",
+    "status": "reject",
+    "record_sha256": "f503ce96c155750d9019e7e0790d844c21f8537b9c0e154cdaf89904efeb71e1",
+    "expected": "reject",
+    "expected_message": "inventory",
+    "entry": "validate_config"
+   },
+   "A02-09": {
+    "intent": "eta IT above unity",
+    "status": "reject",
+    "record_sha256": "46257c2914d4f75cf8ea4f9638f69708a1c2aa1ccd08b46180a659a1ca1c1fe6",
+    "expected": "reject",
+    "expected_message": "eta_IT",
+    "entry": "validate_config"
+   },
+   "A02-10": {
+    "intent": "zero non-IT efficiency",
+    "status": "reject",
+    "record_sha256": "e7bb93956a191cbb9fcb74ebe5014f6c5d52e9de884be9c0bdb8a170d9e8ad83",
+    "expected": "reject",
+    "expected_message": "eta_nonIT",
+    "entry": "validate_config"
+   },
+   "A02-11": {
+    "intent": "unknown strategy",
+    "status": "reject",
+    "record_sha256": "071af4f3b87e3092f700bc8b1e35db9c5ad628726e0d41ce9bb7196bb2d33035",
+    "expected": "reject",
+    "expected_message": "strategy",
+    "entry": "validate_config"
+   },
+   "A02-12": {
+    "intent": "physical TDP distinct from reference profile",
+    "status": "complete",
+    "record_sha256": "bbe39ef51b120956c136c3836310a43b5efb9cfc054e5747d1acd8b021f350e2",
+    "expected": "complete",
+    "expected_message": "",
+    "entry": "simulate_period"
+   },
+   "A02-13": {
+    "intent": "two matching registry records",
+    "status": "reject",
+    "record_sha256": "5d5a544177f3b85d7fc1bddcdcbce2feb43b5cf89c7b92ff37533901329af44f",
+    "expected": "reject",
+    "expected_message": "ambiguous profile",
+    "entry": "validate_config"
+   },
+   "A02-14": {
+    "intent": "manual in conflict without override",
+    "status": "reject",
+    "record_sha256": "0eab9ae0a8aadf2ffbf533e8826fda16212aa3430c68c1fb615b78ad21027a81",
+    "expected": "reject",
+    "expected_message": "require override",
+    "entry": "validate_config"
+   },
+   "A02-15": {
+    "intent": "override with provenance",
+    "status": "complete",
+    "record_sha256": "cbae3c360b818f42919e6278e4d97be0f122afc75bf20dc7a0a243291578a512",
+    "expected": "complete",
+    "expected_message": "",
+    "entry": "simulate_period"
+   },
+   "A02-16": {
+    "intent": "unique catalog match",
+    "status": "complete",
+    "record_sha256": "e7e51c7faef7316d7faf09187f6a96c0531a68df2390faf1584bd4eebd1b92eb",
+    "expected": "complete",
+    "expected_message": "",
+    "entry": "simulate_period"
+   },
+   "A02-17": {
+    "intent": "no profile match cpu_model",
+    "status": "partial",
+    "record_sha256": "6e7d58b453eefb894cc647aa54db0be627b31d1a94bbf7c489d3ab1dfe2913bd",
+    "expected": "partial",
+    "expected_message": "",
+    "entry": "simulate_period"
+   },
+   "A02-18": {
+    "intent": "no profile match gpu_model",
+    "status": "partial",
+    "record_sha256": "f4a0dd3f534c1a33e036da3dc7396b91865322c79946abdeae1ac76b9df6afc9",
+    "expected": "partial",
+    "expected_message": "",
+    "entry": "simulate_period"
+   },
+   "A02-19": {
+    "intent": "no profile match cpu_tdps_W",
+    "status": "partial",
+    "record_sha256": "475738306100a8a5b4638d12746b9ba42fbdc01c583d58e73f77ca9f3b25f723",
+    "expected": "partial",
+    "expected_message": "",
+    "entry": "simulate_period"
+   },
+   "A02-20": {
+    "intent": "no profile match cards",
+    "status": "partial",
+    "record_sha256": "73fa2003bc52410d6bbe0e15e392a0cde91fdceb5bebac87cff17662910e2853",
+    "expected": "partial",
+    "expected_message": "",
+    "entry": "simulate_period"
+   },
+   "A02-21": {
+    "intent": "profile validity expired",
+    "status": "partial",
+    "record_sha256": "b09aa648900aee8f045400a003f088909189f042e4bb327af5ca7121931b1933",
+    "expected": "partial",
+    "expected_message": "",
+    "entry": "simulate_period"
+   },
+   "A06-01": {
+    "intent": "instance loses slot",
+    "status": "reject",
+    "record_sha256": "6b8c6a5aa12eb2ce6844e94ee16cf8f0e89c722ee7dbba83234f07e59ac46ef3",
+    "expected": "reject",
+    "expected_message": "instance cards",
+    "entry": "validate_config"
+   },
+   "A06-02": {
+    "intent": "occupied slot repeated",
+    "status": "reject",
+    "record_sha256": "906ab338bc1719400e7c14a7a28c400e7849af4d68d07f3444475b4e47d11a99",
+    "expected": "reject",
+    "expected_message": "slot collision",
+    "entry": "validate_config"
+   },
+   "A06-03": {
+    "intent": "out-of-bounds slot",
+    "status": "reject",
+    "record_sha256": "0d8d95eb3c19207cabfdc85db0c99c061ddc3b4778e7a5e25aa7742bd0f79556",
+    "expected": "reject",
+    "expected_message": "host/slot",
+    "entry": "validate_config"
+   },
+   "A06-04": {
+    "intent": "boolean slot",
+    "status": "reject",
+    "record_sha256": "eacbf0120a30d45207863c164c485d75a51ee3e25bdf4bf844dc44580aa5f1d1",
+    "expected": "reject",
+    "expected_message": "host/slot",
+    "entry": "validate_config"
+   },
+   "A06-05": {
+    "intent": "bare card shares occupied slot",
+    "status": "reject",
+    "record_sha256": "de4ba407724fe6d89d668a39e26f18c5ee29449332d8cdec9bc3c28541da0e55",
+    "expected": "reject",
+    "expected_message": "slot collision",
+    "entry": "validate_config"
+   },
+   "A06-06": {
+    "intent": "card state unknown",
+    "status": "reject",
+    "record_sha256": "d481ee0c82df5d68b1c918ac0d77eed954c588e427f10c50d4b888b6e281a56e",
+    "expected": "reject",
+    "expected_message": "nonrun state",
+    "entry": "validate_config"
+   },
+   "A06-07": {
+    "intent": "off host still running",
+    "status": "reject",
+    "record_sha256": "0e6949b3be3f545e80d9256653a2bb6a057321f2aca4685ad98f2bb68fdb257a",
+    "expected": "reject",
+    "expected_message": "state collision",
+    "entry": "validate_config"
+   },
+   "A06-08": {
+    "intent": "unknown physical host",
+    "status": "reject",
+    "record_sha256": "f06f420981ee70e6e4ddeb22f136f0b85695adb51f6cbb9c04da80c045ccb049",
+    "expected": "reject",
+    "expected_message": "host/slot",
+    "entry": "validate_config"
+   },
+   "A06-09": {
+    "intent": "shared total differs from parts",
+    "status": "reject",
+    "record_sha256": "d12dee01a93ebac7612f9dcb7c388e12f07066773c3d34457d5fb0fcc1d0a680",
+    "expected": "reject",
+    "expected_message": "online + batch",
+    "entry": "validate_config"
+   },
+   "A06-10": {
+    "intent": "same-host swaps with unchanged slot count",
+    "status": "reject",
+    "record_sha256": "5f33d7a64c6a4aca92a7961eab27a85c549c1f6eaedd8735919b0160ddeb5b7f",
+    "expected": "reject",
+    "expected_message": "layout binding",
+    "entry": "validate_config"
+   },
+   "A06-11": {
+    "intent": "wrong-host swaps with unchanged slot count",
+    "status": "reject",
+    "record_sha256": "517372f4818ce4a5267e6a165915abc64a49ecaec464b4bba10b080ec8a7a192",
+    "expected": "reject",
+    "expected_message": "layout binding",
+    "entry": "validate_config"
+   },
+   "A06-12": {
+    "intent": "missing states",
+    "status": "reject",
+    "record_sha256": "ad198b4a57720c1317d695cb6f5d3be23c0ff3e5ea7aa24c07ba06587ff17888",
+    "expected": "reject",
+    "expected_message": "host state",
+    "entry": "validate_config"
+   },
+   "A06-13": {
+    "intent": "missing bare",
+    "status": "reject",
+    "record_sha256": "8ca9ba8e6de8d3de795f46ff03af964783c9197c677110b9189923b4f6c67846",
+    "expected": "reject",
+    "expected_message": "missing active slot",
+    "entry": "validate_config"
+   },
+   "A06-14": {
+    "intent": "two simultaneous physical bindings",
+    "status": "reject",
+    "record_sha256": "443ac3b20b5b6aeae9f2577d758039ccee63717612995c58985e7d0ab872eb18",
+    "expected": "reject",
+    "expected_message": "layout binding",
+    "entry": "validate_config"
+   },
+   "A06-15": {
+    "intent": "cross-host without weights, unequal card limits",
+    "status": "reject",
+    "record_sha256": "60ea84a9b386f2439f78d7f1603128d3302ab1546398fef375d29b546ee5754e",
+    "expected": "reject",
+    "expected_message": "cross-host needs weights",
+    "entry": "simulate_period"
+   },
+   "A06-16": {
+    "intent": "invalid allocation [0.25, 0.25, 0.25, 0.25] source=",
+    "status": "reject",
+    "record_sha256": "16c7f9e7c286e2e451503ad910e8e596172e560fea7b154a34bda08bbfbd0c55",
+    "expected": "reject",
+    "expected_message": "slot_weights|weight",
+    "entry": "simulate_period"
+   },
+   "A06-17": {
+    "intent": "invalid allocation [0.25, 0.25, 0.25] source=fixture",
+    "status": "reject",
+    "record_sha256": "3f70d881f772f92f60c2912fd3d9b7d70d5e5b2f23baf582d151bf8981fd278f",
+    "expected": "reject",
+    "expected_message": "slot_weights|weight",
+    "entry": "simulate_period"
+   },
+   "A06-18": {
+    "intent": "invalid allocation [0.25, 0.25, 0.25, 0.5] source=fixture",
+    "status": "reject",
+    "record_sha256": "c7eb124d7d1a077d9a0f28670c1f8a920989ff2230e605668d4ce6a4a57c3f43",
+    "expected": "reject",
+    "expected_message": "slot_weights|weight",
+    "entry": "simulate_period"
+   },
+   "A06-19": {
+    "intent": "invalid allocation [-0.5, 0.5, 0.5, 0.5] source=fixture",
+    "status": "reject",
+    "record_sha256": "9cf48ca6ca4c41f95798b8041d02d382d1e00ac42691bfaf42a0f381a91a7de1",
+    "expected": "reject",
+    "expected_message": "slot_weights|weight",
+    "entry": "simulate_period"
+   },
+   "A06-20": {
+    "intent": "weighted host allocation normal",
+    "status": "complete",
+    "record_sha256": "52c0e7a12fb6b1f7108e79b87587319afaf6d9338c982b5effba4be941219917",
+    "expected": "complete",
+    "expected_message": "",
+    "entry": "simulate_period",
+    "i2_host_W": {
+     "H1": 853.0280057795916,
+     "H2": 1990.39868015238
+    }
+   },
+   "A06-21": {
+    "intent": "weighted host allocation reversed",
+    "status": "complete",
+    "record_sha256": "e12d7b36d178e99e808da9f107b570ea4bd01471edd9d9f7e91b66c0c331db13",
+    "expected": "complete",
+    "expected_message": "",
+    "entry": "simulate_period",
+    "i2_host_W": {
+     "H1": 853.0280057795916,
+     "H2": 1990.39868015238
+    }
+   },
+   "A06-22": {
+    "intent": "declared cards mismatch",
+    "status": "reject",
+    "record_sha256": "41e483d073b2418e393feb5014ca9c80e507e9ae1d78c20aecdb6bfc0be281ff",
+    "expected": "reject",
+    "expected_message": "job N/slots",
+    "entry": "validate_config"
+   },
+   "A06-23": {
+    "intent": "declared cards invalid",
+    "status": "reject",
+    "record_sha256": "0ce5c377bd1f8717d7bdbfd80982b632e42faf2adad7d294370b0b3bb287b6e0",
+    "expected": "reject",
+    "expected_message": "job N/slots",
+    "entry": "validate_config"
+   },
+   "A06-24": {
+    "intent": "training duplicated slot",
+    "status": "reject",
+    "record_sha256": "b53adeedfea43d3ac076e5a316b07026dbd9b920f501a88a913e53e2c447087f",
+    "expected": "reject",
+    "expected_message": "slot collision",
+    "entry": "validate_config"
+   },
+   "A06-25": {
+    "intent": "training placement swapped with bare",
+    "status": "reject",
+    "record_sha256": "ea86da11d86dd406f4e3a5a998e796d4576e324c1932202b1b0d4b8afab2caeb",
+    "expected": "reject",
+    "expected_message": "layout binding",
+    "entry": "validate_config"
+   },
+   "A06-26": {
+    "intent": "missing bare power keeps active GPU",
+    "status": "partial",
+    "record_sha256": "efa3c037862b7f363bb7ebc5785c609775f76431adea46b1ce7e668e129cca43",
+    "expected": "partial",
+    "expected_message": "",
+    "entry": "simulate_period"
+   },
+   "A08-01": {
+    "intent": "M0 Rp in inference",
+    "status": "reject",
+    "record_sha256": "99bbaf338c2772be9d2ee36bbf426f976677296d5d533d59ce580fa75e9beb29",
+    "expected": "reject",
+    "expected_message": "wrong component domain",
+    "entry": "validate_config"
+   },
+   "A08-02": {
+    "intent": "host source empty",
+    "status": "reject",
+    "record_sha256": "baec93aedb7247ba582e80576fd9106d9b408e47525457fb9afa5813a8f4266e",
+    "expected": "reject",
+    "expected_message": "source or boundary",
+    "entry": "validate_config"
+   },
+   "A08-03": {
+    "intent": "wrong AC boundary",
+    "status": "reject",
+    "record_sha256": "f96227703b87b6a9024820b35595b577bff33ebadf6acbc3239a9fd4dfba4662",
+    "expected": "reject",
+    "expected_message": "source or boundary",
+    "entry": "validate_config"
+   },
+   "A08-04": {
+    "intent": "path ambiguous with both decompositions",
+    "status": "reject",
+    "record_sha256": "6aa4872e74d21e80d3fec0d9192b904c07d2610c1d52b612fe34aa7b902cbbcb",
+    "expected": "reject",
+    "expected_message": "explicit path",
+    "entry": "validate_config"
+   },
+   "A08-05": {
+    "intent": "negative residual",
+    "status": "reject",
+    "record_sha256": "9b68b93efa01bebf2c2f1e8523e5a08148c2a4129703d8d37617b6498d498c67",
+    "expected": "reject",
+    "expected_message": "R_W",
+    "entry": "validate_config"
+   },
+   "A08-06": {
+    "intent": "negative CPU",
+    "status": "reject",
+    "record_sha256": "05067cec281044d9b42849d397dc41f55328195dbda38cbc1205e4a1cbc66067",
+    "expected": "reject",
+    "expected_message": "C_W",
+    "entry": "validate_config"
+   },
+   "A08-07": {
+    "intent": "split B differs from C + R",
+    "status": "reject",
+    "record_sha256": "2cc7559e4cade966d6f69e764c06b9e2d3f3635df9f22d79bfb8f30d7f561d9e",
+    "expected": "reject",
+    "expected_message": "conflicts with split",
+    "entry": "simulate_period"
+   },
+   "A08-08": {
+    "intent": "direct B differs from C + R",
+    "status": "reject",
+    "record_sha256": "9a93c2e32da467ebf7a43546613ff06f093074f4c04631759bf54161dc2c758e",
+    "expected": "reject",
+    "expected_message": "conflicts with split",
+    "entry": "simulate_period"
+   },
+   "A08-09": {
+    "intent": "Rp already given",
+    "status": "reject",
+    "record_sha256": "e45e6fb65ea1b69cf3f9821803e133d79f1ec7be76cf156bacf9455e1489c5dd",
+    "expected": "reject",
+    "expected_message": "Rp and borrow",
+    "entry": "validate_config"
+   },
+   "A08-10": {
+    "intent": "borrow with direct",
+    "status": "reject",
+    "record_sha256": "7171e3a3f881cfc6c77cc8c845d14a0d678096d8ab480098c2af362eff4d1c9e",
+    "expected": "reject",
+    "expected_message": "Rp and borrow",
+    "entry": "validate_config"
+   },
+   "A08-11": {
+    "intent": "inference C in training",
+    "status": "reject",
+    "record_sha256": "5aed73750d6dec493df283b8ba6d6ad4b177ba2041a01e0a3b0188845f3caea4",
+    "expected": "reject",
+    "expected_message": "wrong component domain",
+    "entry": "validate_config"
+   },
+   "A08-12": {
+    "intent": "donor invalid state",
+    "status": "reject",
+    "record_sha256": "0a1355357b2c31aece4bf68f7ab6081c71c88d3dad2e90b4b10ff32e3de05667",
+    "expected": "reject",
+    "expected_message": "donor mismatch",
+    "entry": "validate_config"
+   },
+   "A08-13": {
+    "intent": "donor invalid source",
+    "status": "reject",
+    "record_sha256": "f4183b9e2877a24bfbcd4d8c63b899de4b20e719183b681dd3d2810f67cb3f3b",
+    "expected": "reject",
+    "expected_message": "donor mismatch",
+    "entry": "validate_config"
+   },
+   "A08-14": {
+    "intent": "donor invalid boundary",
+    "status": "reject",
+    "record_sha256": "1f4dffa4132f5452c474831109798e560bc0cd6232ddcbd338fe0ada2e12411c",
+    "expected": "reject",
+    "expected_message": "donor boundary",
+    "entry": "validate_config"
+   },
+   "A08-15": {
+    "intent": "donor invalid R_W",
+    "status": "reject",
+    "record_sha256": "08eccd7a60a904d2af884d582d846b8e11cfacdfc4477da260df80294db37791",
+    "expected": "reject",
+    "expected_message": "donor R",
+    "entry": "validate_config"
+   },
+   "A08-16": {
+    "intent": "donor wrong cards",
+    "status": "reject",
+    "record_sha256": "af22bb5b4df3f3b3889b330d35921565f7290e6d899379468bbafa1b151e5f63",
+    "expected": "reject",
+    "expected_message": "donor mismatch",
+    "entry": "validate_config"
+   },
+   "A08-17": {
+    "intent": "donor wrong cpu_model",
+    "status": "reject",
+    "record_sha256": "425dc12311a4e075a3c8cebcea685a8c9ab6de75060c96d4a48ce8c86a613d34",
+    "expected": "reject",
+    "expected_message": "donor mismatch",
+    "entry": "validate_config"
+   },
+   "A08-18": {
+    "intent": "donor wrong gpu_model",
+    "status": "reject",
+    "record_sha256": "d8dcbe7baa93e049d9439d2a6ebb35ee587b7ca441a31995f2e3d614ade939a8",
+    "expected": "reject",
+    "expected_message": "donor mismatch",
+    "entry": "validate_config"
+   },
+   "A08-19": {
+    "intent": "donor wrong cpu_tdps_W",
+    "status": "reject",
+    "record_sha256": "be7606a3902ea452a92aa17a0800d0109d1093fd4ed3cfb01e226e4273578ebe",
+    "expected": "reject",
+    "expected_message": "donor mismatch",
+    "entry": "validate_config"
+   },
+   "A08-20": {
+    "intent": "borrow without scope difference",
+    "status": "reject",
+    "record_sha256": "dd2e2ff7f2c8ab8f4220293ab9d66f8d8ac40e2d2d997df0d0382b9a2e917eb7",
+    "expected": "reject",
+    "expected_message": "donor boundary",
+    "entry": "validate_config"
+   },
+   "A08-21": {
+    "intent": "explicit donor boundary difference",
+    "status": "complete",
+    "record_sha256": "b4505a506236ae0c413ae30f4756012c6050cf4a26ea6dd40bf136ff35364e61",
+    "expected": "complete",
+    "expected_message": "",
+    "entry": "simulate_period"
+   },
+   "A08-22": {
+    "intent": "explicit Rp zero",
+    "status": "complete",
+    "record_sha256": "eb4a98e3fdd01c9258ab75d3cb476c00840632df932b995ccd9361da2e926bf4",
+    "expected": "complete",
+    "expected_message": "",
+    "entry": "simulate_period"
+   },
+   "A08-23": {
+    "intent": "Rp missing",
+    "status": "partial",
+    "record_sha256": "8ee4c0ababad5f669f2d0cd2f01419de32cf355b20e7862d0e3b4132434e2444",
+    "expected": "partial",
+    "expected_message": "",
+    "entry": "simulate_period"
+   },
+   "A08-24": {
+    "intent": "direct does not count components",
+    "status": "complete",
+    "record_sha256": "7215dd516105262f28da7d1700f0defbcd22078114a02cf2b420b523aea48480",
+    "expected": "complete",
+    "expected_message": "",
+    "entry": "simulate_period"
+   },
+   "A08-25": {
+    "intent": "direct B missing",
+    "status": "partial",
+    "record_sha256": "d13063b4c2059b0cf18f2d9232bd9c763e2f398be41b975284b76ebe1de38cab",
+    "expected": "partial",
+    "expected_message": "",
+    "entry": "simulate_period"
+   },
+   "A08-26": {
+    "intent": "known zero direct",
+    "status": "complete",
+    "record_sha256": "8ad8703007733dc0221aef9155ff6a71763ff148c71a9276a6c6c437a9f855a1",
+    "expected": "complete",
+    "expected_message": "",
+    "entry": "simulate_period"
+   },
+   "A08-27": {
+    "intent": "split B only cannot stand in for Rp",
+    "status": "partial",
+    "record_sha256": "a795b4bc82eb420fcb58ed9087b1439bed8bf8bc94ffa71a4d789b97d0725b8b",
+    "expected": "partial",
+    "expected_message": "",
+    "entry": "simulate_period"
+   },
+   "A12-01": {
+    "intent": "valid baseline before single-defect changes",
+    "status": "complete",
+    "record_sha256": "9d067c88b5e36aef3c4469436d3919d0038c18f839628f31d131f0e151f0f6fe",
+    "expected": "complete",
+    "expected_message": "",
+    "entry": "resume_simulation"
+   },
+   "A12-02": {
+    "intent": "absent checkpoint",
+    "status": "reject",
+    "record_sha256": "90847712b9cbe753a45aa72f410e1b18abc49d366e009b5af81fd945e53f98ec",
+    "expected": "reject",
+    "expected_message": "no valid checkpoint",
+    "entry": "resume_simulation"
+   },
+   "A12-03": {
+    "intent": "altered digest",
+    "status": "reject",
+    "record_sha256": "af496e85c73f5a08f00f0b6bcc08e12d10760e8f24251ac00cda3ec55c0fbc86",
+    "expected": "reject",
+    "expected_message": "checkpoint checksum",
+    "entry": "resume_simulation"
+   },
+   "A12-04": {
+    "intent": "stale model signature",
+    "status": "reject",
+    "record_sha256": "4fd47d11510f843d9d7f80a9f57eed4bdb2537e4b23deb5bea81176ca06db2bc",
+    "expected": "reject",
+    "expected_message": "checkpoint time/site/version",
+    "entry": "resume_simulation"
+   },
+   "A12-05": {
+    "intent": "no thermal continuation",
+    "status": "reject",
+    "record_sha256": "e4548a33d3982b7085bffdf838f6f7db7530f43eacee43c0c3bd522f47d4efd8",
+    "expected": "reject",
+    "expected_message": "checkpoint state unavailable",
+    "entry": "resume_simulation"
+   },
+   "A12-06": {
+    "intent": "history lost last interval",
+    "status": "reject",
+    "record_sha256": "9a08438e2f42fdad74ccfdf1882b602c1420ac5faf5df0bd570b38898a896ac5",
+    "expected": "reject",
+    "expected_message": "checkpoint state unavailable",
+    "entry": "resume_simulation"
+   },
+   "A12-07": {
+    "intent": "history missing origin",
+    "status": "reject",
+    "record_sha256": "c631e60e4030fd889cbcc1cedc04de7ae2f8ee01509a9e0a853331b131b2cf56",
+    "expected": "reject",
+    "expected_message": "checkpoint history",
+    "entry": "resume_simulation"
+   },
+   "A12-08": {
+    "intent": "history gap midway",
+    "status": "reject",
+    "record_sha256": "11a20e521bbb98a8ce7d3e2a0be58d5f7ad51a03154846c46309e60de29aab2e",
+    "expected": "reject",
+    "expected_message": "checkpoint history",
+    "entry": "resume_simulation"
+   },
+   "A12-09": {
+    "intent": "history repeat midway",
+    "status": "reject",
+    "record_sha256": "88e850f0d9908da2fc9759ee5afbcea1175b47f9234b9dc5b448bff5b48e70fb",
+    "expected": "reject",
+    "expected_message": "checkpoint history",
+    "entry": "resume_simulation"
+   },
+   "A12-10": {
+    "intent": "history wrong duration",
+    "status": "reject",
+    "record_sha256": "610a44991cab3fd9d41ff0c17a746a216e1fca0f2d8cf62c011299003764205a",
+    "expected": "reject",
+    "expected_message": "checkpoint history",
+    "entry": "resume_simulation"
+   },
+   "A12-11": {
+    "intent": "unfinished quarter total changed",
+    "status": "reject",
+    "record_sha256": "c43164625d113a2e45416c5703a355b73d0f2b174fa0222e001b4c3529294629",
+    "expected": "reject",
+    "expected_message": "checkpoint partial",
+    "entry": "resume_simulation"
+   },
+   "A12-12": {
+    "intent": "unfinished hour total changed",
+    "status": "reject",
+    "record_sha256": "83ebed37adb880d4fcb627ef61114cb7f31515f5fa10f37e94e815dad2aba297",
+    "expected": "reject",
+    "expected_message": "checkpoint partial",
+    "entry": "resume_simulation"
+   },
+   "A12-13": {
+    "intent": "thermal clock shifted",
+    "status": "reject",
+    "record_sha256": "6007e80ad412742e091c903b48ade160bb2b9e2e54cfb07f6273242f99ecf379",
+    "expected": "reject",
+    "expected_message": "checkpoint clock",
+    "entry": "resume_simulation"
+   },
+   "A12-14": {
+    "intent": "overlap one second",
+    "status": "reject",
+    "record_sha256": "f3a33b7b607cdcc488b584422e0d72c76bd34a94002a659c5d235fc640437e81",
+    "expected": "reject",
+    "expected_message": "checkpoint time/site/version",
+    "entry": "resume_simulation"
+   },
+   "A12-15": {
+    "intent": "gap one second",
+    "status": "reject",
+    "record_sha256": "ccd2cface2200c3a89516740b365e1d9cb29f3a9d9e084eb5e077596c63d63c6",
+    "expected": "reject",
+    "expected_message": "checkpoint time/site/version",
+    "entry": "resume_simulation"
+   },
+   "A12-16": {
+    "intent": "machine changed gpu_tdp_W",
+    "status": "reject",
+    "record_sha256": "93938e3ab5594af84ca6ad0d0a56c2d8a8aec4b62ed14cbe083682421da4a774",
+    "expected": "reject",
+    "expected_message": "checkpoint time/site/version",
+    "entry": "resume_simulation"
+   },
+   "A12-17": {
+    "intent": "machine changed states_source",
+    "status": "reject",
+    "record_sha256": "8bf5a0b9b66c2b0c3a4b57b175d6aecb06d4fe6521fd72fcad252fce71ee4c6a",
+    "expected": "reject",
+    "expected_message": "checkpoint time/site/version",
+    "entry": "resume_simulation"
+   },
+   "A12-18": {
+    "intent": "business version changed",
+    "status": "reject",
+    "record_sha256": "3e45184b94488bea9d135014b2f155f55378ce05a764b2e1b5ff6e434e3123f3",
+    "expected": "reject",
+    "expected_message": "checkpoint time/site/version",
+    "entry": "resume_simulation"
+   },
+   "A12-19": {
+    "intent": "running job changed template",
+    "status": "reject",
+    "record_sha256": "7fa4fb567c3b60c40e997dc2bb32f94f2a23cc2df504c55e1fb902ce8778745d",
+    "expected": "reject",
+    "expected_message": "checkpoint job/instance identity",
+    "entry": "resume_simulation"
+   },
+   "A12-20": {
+    "intent": "running job changed gpu_policy",
+    "status": "reject",
+    "record_sha256": "ebf9a413b380e0d8f1237ae2e4660153dc9663de6a3f9a9403cb3672ef6da915",
+    "expected": "reject",
+    "expected_message": "checkpoint job/instance identity",
+    "entry": "resume_simulation"
+   },
+   "A12-21": {
+    "intent": "incorrect checkpoint age_s",
+    "status": "reject",
+    "record_sha256": "bb906cebf8ca5009f2074e70771c4c0a3f5cd3cc43431e46dc56d2c3f7382f00",
+    "expected": "reject",
+    "expected_message": "checkpoint job/instance identity",
+    "entry": "resume_simulation"
+   },
+   "A12-22": {
+    "intent": "incorrect checkpoint slots",
+    "status": "reject",
+    "record_sha256": "a60b18c858908514c9da745645a93abcaa1ea6140e88877000cde6ac8f981123",
+    "expected": "reject",
+    "expected_message": "checkpoint job/instance identity",
+    "entry": "resume_simulation"
+   },
+   "A12-23": {
+    "intent": "incorrect checkpoint job_id",
+    "status": "reject",
+    "record_sha256": "34ee1c2816b6f2dae3c2eb2264f02ed32d9894de9968e233a196c5a3a594d18e",
+    "expected": "reject",
+    "expected_message": "checkpoint job/instance identity",
+    "entry": "resume_simulation"
+   },
+   "A13-01": {
+    "intent": "rho 1.1 fraction",
+    "status": "reject",
+    "record_sha256": "dc996a91e2bc7c126629daa15e2a9e5b79accc30acaa9e13783b660dd2f651a3",
+    "expected": "reject",
+    "expected_message": "range",
+    "entry": "validate_config"
+   },
+   "A13-02": {
+    "intent": "rho -1e-20 fraction",
+    "status": "reject",
+    "record_sha256": "e1a47dc397bd1f5d57c875338b8424e12d61637b3d637430345cf418ca76eb70",
+    "expected": "reject",
+    "expected_message": "range",
+    "entry": "validate_config"
+   },
+   "A13-03": {
+    "intent": "rho NaN fraction",
+    "status": "reject",
+    "record_sha256": "a7fb038da0f9d16024dcc111c70c70b2b08f6308c241ca1b1fd39923285f4b18",
+    "expected": "reject",
+    "expected_message": "range",
+    "entry": "validate_config"
+   },
+   "A13-04": {
+    "intent": "rho inf fraction",
+    "status": "reject",
+    "record_sha256": "8f7e64f4b83592bec49fe9052ab215f0311c4c6513ccf281e2135c7dc0bee3b0",
+    "expected": "reject",
+    "expected_message": "range",
+    "entry": "validate_config"
+   },
+   "A13-05": {
+    "intent": "rho 100.00001 percent",
+    "status": "reject",
+    "record_sha256": "93acea65e84b0a81d238d657195449021849e30273b893bc7794e0e395dbda09",
+    "expected": "reject",
+    "expected_message": "range",
+    "entry": "validate_config"
+   },
+   "A13-06": {
+    "intent": "rho 0.999999999999999999999 fraction",
+    "status": "reject",
+    "record_sha256": "25edc3be7cbd4faddcdb886909c4a85846b8c4613974e4bbbe4701b721748f16",
+    "expected": "reject",
+    "expected_message": "precision",
+    "entry": "validate_config"
+   },
+   "A13-07": {
+    "intent": "rho 1e-1000 fraction",
+    "status": "reject",
+    "record_sha256": "2c124152f65a64dadfbdafcc0536c096c6f678f3634c1c1f69741d65c7ed7d12",
+    "expected": "reject",
+    "expected_message": "precision",
+    "entry": "validate_config"
+   },
+   "A13-08": {
+    "intent": "rho 0.501 ratio",
+    "status": "reject",
+    "record_sha256": "c58d16cd9088170fdb99388922518a9082ffe92bd6f422ef2d646de95e16440c",
+    "expected": "reject",
+    "expected_message": "unit",
+    "entry": "validate_config"
+   },
+   "A13-09": {
+    "intent": "rho 50.1 fraction",
+    "status": "reject",
+    "record_sha256": "d889bd614ce569a35b2f3a7f88e80246f3c3e6e658bde47f389a6fe6122e37f0",
+    "expected": "reject",
+    "expected_message": "range",
+    "entry": "validate_config"
+   },
+   "A13-10": {
+    "intent": "rho 3% percent",
+    "status": "reject",
+    "record_sha256": "b911b2571ab137f0578ae07b8b6db62ab6fef94263143c073a8ae443ebf5ba26",
+    "expected": "reject",
+    "expected_message": "format",
+    "entry": "validate_config"
+   },
+   "A13-11": {
+    "intent": "host ID conflicts with dictionary",
+    "status": "reject",
+    "record_sha256": "e445de1b9b5415003727462fa7e0366653e8f36c3f6c610af5be7cbda731e5ed",
+    "expected": "reject",
+    "expected_message": "host_id mismatch",
+    "entry": "validate_config"
+   },
+   "A13-12": {
+    "intent": "unknown deployment",
+    "status": "reject",
+    "record_sha256": "af901053ab2d6901507027a6ca9f143aae4862d3cc6942f6f2ce3985a2b641d6",
+    "expected": "reject",
+    "expected_message": "unknown group",
+    "entry": "validate_config"
+   },
+   "A13-13": {
+    "intent": "empty instance",
+    "status": "reject",
+    "record_sha256": "53eb51bac8977a043c5c7bba90c575ad241dc40cb527d55f4ede5b176d824051",
+    "expected": "reject",
+    "expected_message": "instance identity",
+    "entry": "validate_config"
+   },
+   "A13-14": {
+    "intent": "instance ID mismatch",
+    "status": "reject",
+    "record_sha256": "964c6fc0d49d97c7a47e7b1de1dcccd45c45bdb3f64d80acfbdbf27f70b66f60",
+    "expected": "reject",
+    "expected_message": "instance identity",
+    "entry": "validate_config"
+   },
+   "A13-15": {
+    "intent": "empty deployment ID",
+    "status": "reject",
+    "record_sha256": "ab88047dba4f2c499f6215266fcd15dd0c42af9c648a3b1026c635a25c017267",
+    "expected": "reject",
+    "expected_message": "deployment IDs",
+    "entry": "validate_config"
+   },
+   "A13-16": {
+    "intent": "unknown schema version",
+    "status": "reject",
+    "record_sha256": "88ed02053380e4fc82bda1e7a3596e42b1aff7557268b15f3c95c10c55be3508",
+    "expected": "reject",
+    "expected_message": "schema_version",
+    "entry": "validate_config"
+   },
+   "A13-17": {
+    "intent": "execution rule overwrites schedule version",
+    "status": "reject",
+    "record_sha256": "be4ef5420a07f2a276844ba539b22e1ae2673399fbcd9ac73fd0ae95852a4a5c",
+    "expected": "reject",
+    "expected_message": "policy_version",
+    "entry": "validate_config"
+   },
+   "A13-18": {
+    "intent": "empty business version",
+    "status": "reject",
+    "record_sha256": "59e7088c9805201074e4bdda299b4436401ddaea1d538a7b304b35a2a5d279ee",
+    "expected": "reject",
+    "expected_message": "business mode/version",
+    "entry": "validate_config"
+   },
+   "A13-19": {
+    "intent": "mode mismatch",
+    "status": "reject",
+    "record_sha256": "ff5c327e691c2c7cb8e9e84c43ae285e6bf8e29ca93162d86f7c42d9abe1ce04",
+    "expected": "reject",
+    "expected_message": "business mode/version",
+    "entry": "validate_config"
+   },
+   "A13-20": {
+    "intent": "site mismatch",
+    "status": "reject",
+    "record_sha256": "d8b41b2f69f9f7296e39fae62dd91867a2d00590335ff957a8c0f0f0ab3ad6da",
+    "expected": "reject",
+    "expected_message": "site mismatch",
+    "entry": "validate_config"
+   },
+   "A13-21": {
+    "intent": "facility mismatch",
+    "status": "reject",
+    "record_sha256": "7448e43dda50040dfa062e0159ece0a10126c8bd842b2c343bba9b803fd5f21d",
+    "expected": "reject",
+    "expected_message": "site mismatch",
+    "entry": "validate_config"
+   },
+   "A13-22": {
+    "intent": "layout mismatch",
+    "status": "reject",
+    "record_sha256": "6dd93fc46d983992721d42d6459eb202924d21b25c3580ef2b66c2b4ff62419c",
+    "expected": "reject",
+    "expected_message": "site mismatch",
+    "entry": "validate_config"
+   },
+   "A13-23": {
+    "intent": "time zone wrong",
+    "status": "reject",
+    "record_sha256": "e84dfda636dcb4b62fc0ba854e5ad0c580fb50dbe9c4204e6b65f29c1eee0e2e",
+    "expected": "reject",
+    "expected_message": "timezone",
+    "entry": "validate_config"
+   },
+   "A13-24": {
+    "intent": "facility zone wrong",
+    "status": "reject",
+    "record_sha256": "26ee29bab368b21e60905364afa4728db1b638197b99b3a1f3c0869acaa75f5f",
+    "expected": "reject",
+    "expected_message": "timezone",
+    "entry": "validate_config"
+   },
+   "A13-25": {
+    "intent": "thermal model site conflict",
+    "status": "reject",
+    "record_sha256": "4451f7d3d1d01136f7e4e06561abfedf43d09ed4d52109d7729d8a186cce0538",
+    "expected": "reject",
+    "expected_message": "thermal site",
+    "entry": "validate_config"
+   },
+   "A13-26": {
+    "intent": "conflicting duration",
+    "status": "reject",
+    "record_sha256": "682e78f61e8533a098d2221be31944d0f4e26f094f6b50003bd258e515a413f6",
+    "expected": "reject",
+    "expected_message": "duration_s",
+    "entry": "validate_config"
+   },
+   "A13-27": {
+    "intent": "start timestamp no time zone",
+    "status": "reject",
+    "record_sha256": "44dec87a244f7eecaf44f4724dadb34c8cba3cad04dd57b11dedfc50e2a2d487",
+    "expected": "reject",
+    "expected_message": "clock",
+    "entry": "validate_config"
+   },
+   "A13-28": {
+    "intent": "fractional timestamp",
+    "status": "reject",
+    "record_sha256": "87be27780661a19a474226eda9a5a828bfc99c3ed2d7a189a871d504168038d6",
+    "expected": "reject",
+    "expected_message": "clock",
+    "entry": "validate_config"
+   },
+   "A13-29": {
+    "intent": "zero report interval",
+    "status": "reject",
+    "record_sha256": "237e396d6aaa115a2b5517e43493e322d5e3f3fe7ee0d5a302db6b195a3b872b",
+    "expected": "reject",
+    "expected_message": "report time",
+    "entry": "validate_config"
+   },
+   "A13-30": {
+    "intent": "inverted load",
+    "status": "reject",
+    "record_sha256": "21668f87d7062ba2104539abf9a5279490d1bfb017a0ff7aab4522949d180c12",
+    "expected": "reject",
+    "expected_message": "empty interval",
+    "entry": "validate_config"
+   },
+   "A13-31": {
+    "intent": "actual start later than visible segment",
+    "status": "reject",
+    "record_sha256": "ab36d8e4e7ac2ac6d85e9ea7a09cb1685b56fc3f59bac86ac4a1c249153b83a6",
+    "expected": "reject",
+    "expected_message": "job actual times",
+    "entry": "validate_config"
+   },
+   "A13-32": {
+    "intent": "actual end before visible segment",
+    "status": "reject",
+    "record_sha256": "bd08c5bcfefe764ec1f04ccf3a1a814e99f105b65ab64268d59e65e77b3fa295",
+    "expected": "reject",
+    "expected_message": "job actual times",
+    "entry": "validate_config"
+   },
+   "A13-33": {
+    "intent": "overlap states",
+    "status": "reject",
+    "record_sha256": "35200f68b94deb83a6222fdb710a7916711dcd6a7d490b150dede8f59e0b84a0",
+    "expected": "reject",
+    "expected_message": "host state",
+    "entry": "validate_config"
+   },
+   "A13-34": {
+    "intent": "overlap loads",
+    "status": "reject",
+    "record_sha256": "34bc9356ea34186e96ecd25d432bf5221a004c8cf21ff6ce8e744de022176a61",
+    "expected": "reject",
+    "expected_message": "load overlap",
+    "entry": "validate_config"
+   },
+   "A13-35": {
+    "intent": "job ID same, conflicting templates",
+    "status": "reject",
+    "record_sha256": "444926cff2b68bfd0d14b79bf2908a9f26a9bf4e9cd63a076cda9e9f7fc3ae92",
+    "expected": "reject",
+    "expected_message": "job identity conflict",
+    "entry": "validate_config"
+   },
+   "A13-36": {
+    "intent": "deployment ID duplicate",
+    "status": "reject",
+    "record_sha256": "3fb14ee5d06ec0d1a2f90eeeb0570c9aa35c0fd56498dbf26f2c047b16b7e200",
+    "expected": "reject",
+    "expected_message": "deployment_id collision",
+    "entry": "validate_config"
+   },
+   "A13-37": {
+    "intent": "two concurrent weather records",
+    "status": "reject",
+    "record_sha256": "255f3e45fe28ae275b4ed14a285bd250aa43caf259a003f17124ac06c902bafd",
+    "expected": "reject",
+    "expected_message": "overlapping forcing",
+    "entry": "simulate_period"
+   },
+   "A13-38": {
+    "intent": "conflicting action intervals",
+    "status": "reject",
+    "record_sha256": "db139050cb7691ec5712b2ed73ba255e03159ee0ba251f4503120332f55705eb",
+    "expected": "reject",
+    "expected_message": "overlapping forcing",
+    "entry": "simulate_period"
+   },
+   "A13-39": {
+    "intent": "snapshot over multiple drivers",
+    "status": "reject",
+    "record_sha256": "f7bd4a28881ca550521f3e064df56c43503149d8fd9b2aedc1c288a10ffa96f0",
+    "expected": "reject",
+    "expected_message": "constant drivers",
+    "entry": "predict_snapshot"
+   }
+  }
+ }
+}
