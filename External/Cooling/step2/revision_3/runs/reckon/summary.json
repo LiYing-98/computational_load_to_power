@@ -1,0 +1,97 @@
+{
+  "ok": true,
+  "version": "cooling21/2.1.2",
+  "candidate": "runs/first",
+  "source": {
+    "src/bridge21.py": "0a1dd3991dfec9498f7729f74c967bf7ac5857d008159c771b1b2301840f9c0b",
+    "src/cooling21.py": "984891df1e640550dd2f61b24b5a6ac618fc4829ed7e517b91ad707508df602b",
+    "src/data/compatibility.json": "e6b15577cbb7a9cde31faa8fe9ee49a04f8e444b02ca0dea97b352c24d48be89",
+    "src/data/profiles.json": "2c1f3794cfb32142bd4f9a3ded91dc394e38b39bf6200ce8d3051f5c81e2f801",
+    "src/settings21.py": "90147028e23fbcfec422c791699f810e2bc4a4efbf0c1e562f3eec34f5d23524",
+    "src/years21.py": "f28b49e8bf484fd50331e6cf8e01e88a9176dc15fa0d8eab193cc8c1a810c17e",
+    "configs/B.json": "852d833231bad0049c37c59ffc2c5b57fb0431b7a0b0c0579b910ac48c1d510b",
+    "configs/C.json": "0b368c637bd264b2cd936b83b3de6b25e5c1b72aa3aed44b0eaa1678366399da",
+    "configs/C_winter.json": "611afc9e93e28a6ac38015df830918161c06f79e26f29418e7b74928a61087a5"
+  },
+  "interpreter": "3.12.14",
+  "test_sources": {
+    "cases.py": "0732b9064f9a9ccb59e88fd3aac8b576b8bc5294a807093d3cd7ef3182d62116",
+    "emit.py": "bb0f78439243bc330fe432c65bc74075e649bee17c8a526cac51917cdb929a7a",
+    "oracle.py": "5a711282e20e952fb8c634793fe00f09f56e5ee493ec3e4759da52842b2b9d52",
+    "run.py": "dd7e1d23c82c3dc04123e6a90fe2551b2028015d1e137ba8b97789e6d48e5204"
+  },
+  "checks": 14508,
+  "steps": 336,
+  "pairs": 4,
+  "mutations": {
+    "ignored_cop": {
+      "file": "settings21.py",
+      "function": "effective",
+      "before": "90147028e23fbcfec422c791699f810e2bc4a4efbf0c1e562f3eec34f5d23524",
+      "mutant": "0b4e01810b093b78fc5b7f405171b87c9ee90c0f9418e80d901561ff110f9f4e",
+      "fixture": "fixed_DX_10",
+      "first": {
+        "index": 0,
+        "key": "COP",
+        "actual": 10.153846153846155,
+        "expected": 16.5
+      },
+      "elapsed_s": 0,
+      "failure_count": 9,
+      "restored": true,
+      "restored_checks": 49
+    },
+    "wrong_weather": {
+      "file": "cooling21.py",
+      "function": "heat",
+      "before": "984891df1e640550dd2f61b24b5a6ac618fc4829ed7e517b91ad707508df602b",
+      "mutant": "dc4610bc7881353f4eb9f8d6c0cc8da857a9aa1fb11a3ea1ce6be21bd6e3c040",
+      "fixture": "fixed_DX_10",
+      "first": {
+        "index": 0,
+        "key": "Q_load_kW",
+        "actual": 487.41,
+        "expected": 469.635
+      },
+      "elapsed_s": 0,
+      "failure_count": 13,
+      "restored": true,
+      "restored_checks": 49
+    },
+    "forced_dx": {
+      "file": "cooling21.py",
+      "function": "choose",
+      "before": "984891df1e640550dd2f61b24b5a6ac618fc4829ed7e517b91ad707508df602b",
+      "mutant": "2fb10784b6997ee20151a914a43b331271bd8eb20249a9da09570061911ad9f6",
+      "fixture": "B",
+      "first": {
+        "index": 14,
+        "key": "mode",
+        "actual": "DX",
+        "expected": "FC"
+      },
+      "elapsed_s": 70,
+      "failure_count": 28,
+      "restored": true,
+      "restored_checks": 651
+    },
+    "fixed_center": {
+      "file": "cooling21.py",
+      "function": "choose",
+      "before": "984891df1e640550dd2f61b24b5a6ac618fc4829ed7e517b91ad707508df602b",
+      "mutant": "49efa2c7b3cec7fc89392df36c182d149593484b9d2b154fbb398b7d2fa0cd4a",
+      "fixture": "A",
+      "first": {
+        "index": 5,
+        "key": "mode",
+        "actual": "FC",
+        "expected": "DX"
+      },
+      "elapsed_s": 25,
+      "failure_count": 15,
+      "restored": true,
+      "restored_checks": 264
+    }
+  },
+  "fresh_output_sha256": "d09bedc7ef7fb550ca606557858207b46794fa056662c46faf4ff9f525791803"
+}

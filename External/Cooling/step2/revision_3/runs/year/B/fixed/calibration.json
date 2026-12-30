@@ -1,0 +1,201 @@
+{
+  "version": "cooling21/2.1.2",
+  "config_hash": "30c8e15741302063d62ea6f0f8e0023294c0951e8299ea30280aafdc5a19ef1f",
+  "policy": "fixed",
+  "H": 2,
+  "h": 1,
+  "cap_reentry_fraction": 0.005,
+  "fraction_source": "trial_default",
+  "reentry_margin_kW": 4.0,
+  "diagnostics": {
+    "version": "cooling21/2.1.2",
+    "uid": "30c8e15741302063d62ea6f0f8e0023294c0951e8299ea30280aafdc5a19ef1f",
+    "strategy": "fixed",
+    "parameters": {
+      "dx.cop_min_outdoor_C": {
+        "input": null,
+        "effective": 15,
+        "unit": "degC",
+        "scope": "DX operating COP only",
+        "source": "compatibility.json"
+      },
+      "dx.outside_domain_C": {
+        "input": [
+          15,
+          45
+        ],
+        "effective": [
+          15,
+          45
+        ],
+        "unit": "degC",
+        "scope": "dx inclusive ambient",
+        "source": "explicit"
+      },
+      "fc.outside_domain_C": {
+        "input": [
+          -10,
+          25
+        ],
+        "effective": [
+          -10,
+          25
+        ],
+        "unit": "degC",
+        "scope": "fc inclusive ambient",
+        "source": "explicit"
+      },
+      "strategies.fixed.entry_margin_K": {
+        "input": 2,
+        "effective": 2,
+        "unit": "K",
+        "scope": "fixed",
+        "source": "explicit"
+      },
+      "strategies.fixed.center_C": {
+        "input": 17,
+        "effective": 17,
+        "unit": "degC",
+        "scope": "fixed",
+        "source": "explicit"
+      },
+      "strategies.fixed.half_band_K": {
+        "input": 1,
+        "effective": 1,
+        "unit": "K",
+        "scope": "fixed",
+        "source": "explicit"
+      },
+      "strategies.fixed.cap_reentry_fraction": {
+        "input": null,
+        "effective": 0.005,
+        "unit": "1",
+        "scope": "fixed FC hardware reentry",
+        "source": "compatibility.json"
+      },
+      "strategies.capacity.entry_margin_K": {
+        "input": 2,
+        "effective": 2,
+        "unit": "K",
+        "scope": "capacity",
+        "source": "explicit"
+      },
+      "strategies.capacity.cap_reentry_fraction": {
+        "input": null,
+        "effective": 0.005,
+        "unit": "1",
+        "scope": "capacity FC hardware reentry",
+        "source": "compatibility.json"
+      }
+    },
+    "notices": [],
+    "DX_domain": [
+      15,
+      45
+    ],
+    "FC_domain": [
+      -10,
+      25
+    ]
+  },
+  "actions": "empty",
+  "max_dt_s": 30.0,
+  "G": 1.185,
+  "C": 30149.999999999996,
+  "fc": {
+    "profile": null,
+    "table": {},
+    "fields": {
+      "epsilon_net": {
+        "value": 0.7,
+        "original": [
+          "epsilon_net",
+          0.7,
+          1
+        ],
+        "source": "manual",
+        "profile_value": null,
+        "overridden": false
+      },
+      "rho_kg_m3": {
+        "value": 1.2,
+        "original": [
+          "rho_kg_m3",
+          1.2,
+          1
+        ],
+        "source": "manual",
+        "profile_value": null,
+        "overridden": false
+      },
+      "cp_J_kgK": {
+        "value": 1005.0,
+        "original": [
+          "cp_J_kgK",
+          1005.0,
+          1
+        ],
+        "source": "manual",
+        "profile_value": null,
+        "overridden": false
+      },
+      "Vmax_m3_s": {
+        "value": 90.0,
+        "original": [
+          "Vmax_m3_s",
+          90.0,
+          1
+        ],
+        "source": "manual",
+        "profile_value": null,
+        "overridden": false
+      },
+      "dp_eq_Pa": {
+        "value": 480.0,
+        "original": [
+          "dp_eq_Pa",
+          480.0,
+          1
+        ],
+        "source": "manual",
+        "profile_value": null,
+        "overridden": false
+      },
+      "eta_eq": {
+        "value": 0.6,
+        "original": [
+          "eta_eq",
+          0.6,
+          1
+        ],
+        "source": "manual",
+        "profile_value": null,
+        "overridden": false
+      }
+    },
+    "provided": {
+      "kind": "equivalent_dry_indirect_air_net_sensible",
+      "enabled": true,
+      "room_domain_C": [
+        20,
+        30
+      ],
+      "outside_domain_C": [
+        -10,
+        25
+      ],
+      "Q_limit_kWth": 800,
+      "parameter_source": "physical",
+      "epsilon_net": 0.7,
+      "rho_kg_m3": 1.2,
+      "cp_J_kgK": 1005.0,
+      "Vmax_m3_s": 90.0,
+      "dp_eq_Pa": 480.0,
+      "eta_eq": 0.6
+    },
+    "K_kW_K": 75.978,
+    "a_per_K": 1.0552499999999998,
+    "hardware_kWth": 800,
+    "limits": "hardware,shared,available"
+  }
+}

@@ -1,0 +1,427 @@
+--- ../revision_2/tests/test21.py
++++ tests/history/test21.py
+@@ -1,4 +1,4 @@
+-"""Unit and adversarial checks. Run from the Step2 root."""
++"""Migrated Step2 unit checks for v2.1.2. See test_input_guards for domain change."""
+ import unittest
+ import sys
+ from datetime import timedelta
+@@ -8,13 +8,13 @@
+ from pathlib import Path
+ 
+ import sys
+-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"src"))
++sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"src"))
+ import cooling21,settings21,hashlib
+-assert Path(cooling21.__file__).resolve().parent==Path(__file__).resolve().parents[1]/"src"
++assert Path(cooling21.__file__).resolve().parent==Path(__file__).resolve().parents[2]/"src"
+ print(settings21.VERSION, "src/cooling21.py", hashlib.sha256(Path(cooling21.__file__).read_bytes()).hexdigest())
+ 
+ from years21 import read
+-DATA=Path(__file__).resolve().parents[2]/"revision/examples"
++DATA=Path(__file__).resolve().parents[3]/"revision/examples"
+ from bridge21 import batch
+ from cooling21 import step, Config, choose, heat, initial, simulate
+ from settings21 import FreeCooling
+@@ -195,12 +195,32 @@
+         for data in (self.x(to=None,it=-20),self.x(it=True),self.x(it=float("nan")),self.x(to=inf)):
+             with self.assertRaises(ValueError):
+                 self.run1(data)
+-        for item,key,value in (("fc","K_scenario",0),("fc","a_scenario",False),("dx","outside_domain_C",[-10,45]),
++        for item,key,value in (("fc","K_scenario",0),("fc","a_scenario",False),("dx","outside_domain_C",[45,-10]),
++                              ("dx","outside_domain_C",[-10,-10]), ("dx","outside_domain_C",[-10,inf]),
+                               ("dx","evap_gap_K",0),("room","solar_in_boundary",True)):
+             cfg=deepcopy(self.cfg)
+             cfg[item][key]=value
+             with self.assertRaises(ValueError):
+                 Config(cfg)
++
++        # Original test required rejection of [-10,45]. That domain is now legal.
++        cfg=deepcopy(self.cfg)
++        cfg["dx"]["outside_domain_C"]=[-10,45]
++        cfg["fc"]["enabled"]=False
++        extended=Config(cfg)
++        for t in (-10,45):
++            y=self.run1(self.x(to=t),c=extended)
++            self.assertTrue(y["complete"])
++            self.assertEqual(y["mode_end"],"DX")
++            self.assertEqual(y["segments"][0]["T_out_C"],t)
++            self.assertEqual(y["segments"][0]["T_out_eff_C"],max(t,15))
++        for t in (nextafter(-10.,-inf),nextafter(45.,inf)):
++            y=self.run1(self.x(to=t),c=extended)
++            self.assertEqual(y["reason"],"no_valid_mode")
++            self.assertIsNone(y["P_cool_kW"])
++        cfg["dx"]["cop_min_outdoor_C"]=8
++        with self.assertRaises(ValueError):
++            Config(cfg)
+ 
+     def test_physical_units(self):
+         f=self.cfg["fc"]
+--- ../revision_2/tests/probe21.py
++++ tests/history/probe21.py
+@@ -5,9 +5,9 @@
+ from pathlib import Path
+ 
+ import sys
+-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"src"))
++sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"src"))
+ import cooling21,settings21,hashlib
+-assert Path(cooling21.__file__).resolve().parent==Path(__file__).resolve().parents[1]/"src"
++assert Path(cooling21.__file__).resolve().parent==Path(__file__).resolve().parents[2]/"src"
+ print(settings21.VERSION, "src/cooling21.py", hashlib.sha256(Path(cooling21.__file__).read_bytes()).hexdigest())
+ 
+ from settings21 import FreeCooling, PHYSICS, Config, VERSION
+--- ../revision_2/tests/interface21.py
++++ tests/history/interface21.py
+@@ -4,9 +4,9 @@
+ from pathlib import Path
+ 
+ import sys
+-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"src"))
++sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"src"))
+ import cooling21,settings21,hashlib
+-assert Path(cooling21.__file__).resolve().parent==Path(__file__).resolve().parents[1]/"src"
++assert Path(cooling21.__file__).resolve().parent==Path(__file__).resolve().parents[2]/"src"
+ print(settings21.VERSION, "src/cooling21.py", hashlib.sha256(Path(cooling21.__file__).read_bytes()).hexdigest())
+ 
+ from datetime import timedelta
+--- ../revision_2/tests/edges211.py
++++ tests/history/edges212.py
+@@ -1,4 +1,4 @@
+-"""Directed boundary checks of the actual v2.1.1 step, selector and batch endpoints.
++"""Directed boundary checks of the actual v2.1.2 step, selector and batch endpoints.
+ Run in a fresh interpreter. Only the C input and an old serialized state are data
+ dependencies. Every trajectory and its inputs are archived, including failures.
+ """
+@@ -13,7 +13,7 @@
+ import sys
+ import traceback
+ 
+-ROOT = Path(__file__).resolve().parents[1]
++ROOT = Path(__file__).resolve().parents[2]
+ SRC = ROOT / "src"
+ CBASE = ROOT.parent / "revision" / "data" / "C.json"
+ sys.path.insert(0, str(SRC))
+@@ -335,6 +335,9 @@
+     old=read(ROOT.parent/"revision/runs/03/C"/policy/"end_state.json")
+     rejected("actual v2.1.0 state",lambda:call(config(800),old,31536000,5,405),old)
+     verify("old version",old["version"],"cooling21/2.1.0")
++    prior=read(ROOT.parent/"revision_2/runs/02/year/C"/policy/"end_state.json")
++    rejected("actual v2.1.1 state",lambda:call(config(800),prior,31536000,5,405),prior)
++    verify("prior version",prior["version"],"cooling21/2.1.1")
+ 
+ 
+ def verify_parts(full,parts):
+@@ -490,7 +493,7 @@
+     OUT=parser.parse_args().out
+     OUT.mkdir(parents=True,exist_ok=False)
+     sources={Path(a.__file__) for a in (m,settings21,bridge21,sys.modules["years21"])}
+-    if not all(p.resolve().parent==SRC for p in sources) or m.VERSION!="cooling21/2.1.1":
++    if not all(p.resolve().parent==SRC for p in sources) or m.VERSION!="cooling21/2.1.2":
+         raise RuntimeError("production import outside candidate")
+     report=dict(version=m.VERSION,python=sys.version,source={str(p.relative_to(ROOT).as_posix()):sha(p)
+                 for p in sorted(sources|{Path(__file__).resolve()})},C_sha256=sha(CBASE),
+@@ -507,7 +510,7 @@
+                 stats["passed"]=True
+             except Exception as exc:
+                 report["ok"]=False
+-                stats["exception"]=traceback.format_exc().replace(str(ROOT),"<revision_2>")
++                stats["exception"]=traceback.format_exc().replace(str(ROOT),"<revision_3>")
+                 stats.setdefault("first_difference",repr(exc)[:500])
+                 print(case,stats["exception"][-550:],file=sys.stderr)
+             stats.setdefault("first_difference",None)
+--- ../revision_2/tests/seasons211.py
++++ tests/history/seasons212.py
+@@ -1,14 +1,14 @@
+-"""Generate v2.1.1 response for the v2.1.0 72 h drivers in a separate process."""
++"""Generate v2.1.2 response for the v2.1.0 72 h drivers in a separate process."""
+ from argparse import ArgumentParser
+ from collections import Counter
+ from copy import deepcopy
+ import csv
+ import gzip
+ from datetime import timedelta
+-from math import sin, pi, fsum
++import shutil
+ from pathlib import Path
+ import sys
+-SRC=Path(__file__).resolve().parents[1]/"src"
++SRC=Path(__file__).resolve().parents[2]/"src"
+ sys.path.insert(0,str(SRC))
+ from years21 import load_year, save, table, aggregate, export_row
+ import years21, cooling21, settings21
+@@ -18,35 +18,24 @@
+ SEASONS = ("winter","transition","summer")
+ 
+ 
++# Keep archived input bytes, independent of platform-specific trigonometric rounding.
++ARCHIVE = SRC.parent.parent/"revision"/"runs"/"03"/"seasons"/"drivers.csv"
++
++
+ def drivers(season):
+-    edges = sorted(set(range(0,72*3600+1,3600)) | {86400-450,86400+90,172800-45,172800+80}
+-                   | ({"winter":{7200+3300},"summer":{14*3600+300},"transition":set()}[season]))
+-    for t,b in zip(edges, edges[1:]):
+-        h = (t//3600) % 24
+-        it, sun = 500, 600*max(0,sin(pi*(h-6)/12)) if 6 < h < 18 else 0
+-        avail, target, cap, control = 800,24,None,"A"
+-        if season == "winter":
+-            to = -10 if h < 6 else -4
+-            if 7200 <= t < 7200+3300:
+-                it = 15.26
+-        elif season == "transition":
+-            to = [18.1,17,16.01,16,15.9,16.1,16.9,17,17.9,18,17.1,16.6][h%12]
+-            it = 410 if h < 19 else 460
+-        else:
+-            to = 37+6*max(0,sin(pi*(h-6)/12))
+-            if 14*3600 <= t < 14*3600+300:
+-                avail = 300
+-        if 86400-450 <= t < 86400+90:
+-            target,control = 22.5,"C"
+-        elif 172800-45 <= t < 172800+80:
+-            cap,control = {"winter":5,"transition":30,"summer":70}[season],"B"
+-        yield dict(season=season,start_s=t,duration_s=b-t,it_kW=it,T_out_C=to,solar_W_m2=sun,
+-                   available_kW=avail,set_C=target,cap_kW=cap,control_mode=control)
++    with ARCHIVE.open(encoding="utf-8-sig",newline="") as stream:
++        for d in csv.DictReader(stream):
++            if d["season"]==season:
++                for key in ("start_s","duration_s"):
++                    d[key]=int(d[key])
++                for key in ("it_kW","T_out_C","solar_W_m2","available_kW","set_C","cap_kW"):
++                    d[key]=float(d[key]) if d[key]!="" else None
++                yield d
+ 
+ 
+ def run_season(spec,out):
+     out.mkdir(parents=True)
+-    table(out/"drivers.csv",[x for s in SEASONS for x in drivers(s)])
++    shutil.copyfile(ARCHIVE,out/"drivers.csv")
+     stats, windows, events = [], [], []
+     with gzip.open(out/"trace.csv.gz","xt",encoding="utf8",newline="") as trace:
+         writer = None
+@@ -96,7 +85,7 @@
+     for m in (years21,cooling21,settings21):
+         if Path(m.__file__).resolve().parent!=SRC:
+             raise ImportError(m.__name__)
+-    if settings21.VERSION!="cooling21/2.1.1":
++    if settings21.VERSION!="cooling21/2.1.2":
+         raise ImportError(settings21.VERSION)
+     spec,data=load_year(args.data)
+     print("loaded",settings21.VERSION,*(str(Path(m.__file__).resolve().relative_to(SRC.parent))
+--- ../revision_2/tests/native211.py
++++ tests/history/native212.py
+@@ -3,26 +3,24 @@
+ from pathlib import Path
+ from datetime import timedelta
+ 
+-root=Path(__file__).resolve().parents[1]
++root=Path(__file__).resolve().parents[2]
+ runs=Path(sys.argv[1]).resolve()
+-name=sys.argv[2]
+-assert name in ("old","new")
+-model=root.parent/"revision" if name=="old" else root/"src"
++model=root/"src"
+ sys.path.insert(0,str(model))
+ import settings21 as sets, cooling21 as sim
+ assert Path(sim.__file__).resolve().parent==model and Path(sets.__file__).resolve().parent==model
+ original=json.loads((root.parent/"revision/data/C.json").read_text("utf-8-sig"))
+-target=runs/"native_checked"/name
++target=runs/"native"
+ target.mkdir(parents=True)
+ meta=dict(version=sets.VERSION,path=Path(sim.__file__).relative_to(root.parent).as_posix(),
+           sha256=hashlib.sha256(Path(sim.__file__).read_bytes()).hexdigest(),cases={})
+-for tag in sorted(json.loads((runs/name/"checks.json").read_text("utf8"))["results"]):
++assert sets.VERSION=="cooling21/2.1.2"
++for tag in sorted(f"{strategy}_{var}_{limit}_{fraction}" for strategy in ("capacity","fixed")
++        for var in ("T","IT") for limit,fraction in [(800,.005),(400,0.),(400,.001),(400,.005),(400,.01)]):
+     policy,kind,u,b=tag.split("_")
+-    if kind=="150":
+-        continue
+     cfg=json.loads(json.dumps(original))
+     cfg["fc"]["Q_limit_kWth"]=int(u)
+-    if name=="new": cfg["strategies"][policy]["cap_reentry_fraction"]=float(b)
++    cfg["strategies"][policy]["cap_reentry_fraction"]=float(b)
+     model_cfg=sim.Config(cfg,policy)
+     meta["cases"][tag]=dict(config_hash=model_cfg.uid,config=json.loads(json.dumps(cfg)),strategy=policy)
+     state=None
+@@ -40,4 +38,4 @@
+             f.write(json.dumps(dict(step=n,minute=i+1,inputs=x,segment=y["segments"][0],state=state),
+                                ensure_ascii=False,allow_nan=False,separators=(",",":"))+"\n")
+ with (target/"metadata.json").open("x",encoding="utf8")as f:json.dump(meta,f,indent=2,ensure_ascii=False)
+-print(name,len(meta["cases"]),"waves",len(meta["cases"])*744,"native decisions")
++print(sets.VERSION,len(meta["cases"]),"waves",len(meta["cases"])*744,"native decisions")
+--- ../revision_2/tests/history211.py
++++ tests/history/run.py
+@@ -1,44 +1,130 @@
+-"""Retain all old assertions. Resolve the subject by explicit candidate path."""
+-import json, sys, hashlib, subprocess, shutil
++"""History regression for N. Run from N, requiring the previous stages A and B."""
++import argparse, hashlib, json, os, subprocess, sys, difflib, traceback
+ from pathlib import Path
++from concurrent.futures import ThreadPoolExecutor
+ from datetime import datetime
+-root=Path(__file__).resolve().parents[1]
+-prev=root.parent/"revision"
+-src=root/"src"
+-out=Path(sys.argv[1]).resolve()
+-out.mkdir(parents=True)
+-(out/"qa_year").mkdir()
+-shutil.copyfile(prev/"runs/03/qa_year/annual_case.json",out/"qa_year/annual_case.json")
+-def run(name,script,*args,save=None):
+-    cmd=[sys.executable,"-B","-X","utf8",str(script),*map(str,args)]
+-    t=datetime.now().astimezone()
+-    a=subprocess.run(cmd,cwd=root,capture_output=True)
+-    def clean(b):
+-        return b.decode("utf8","replace").replace(str(root.parent),"<step2>")
+-    if save:
+-        with (out/save).open("xb") as f:f.write(a.stdout)
+-    details=dict(when=t.isoformat(),exit=a.returncode,cmd=clean(("python "+" ".join(cmd[1:])).encode()),
+-                 stdout=save or clean(a.stdout),stderr=clean(a.stderr))
+-    with (out/(name+".log.json")).open("x",encoding="utf8") as f:json.dump(details,f,ensure_ascii=False,indent=2)
+-    print(name,a.returncode,details["stderr"][-190:])
+-    a.check_returncode()
+-checks=prev/"kit/checks"
+-for name,stem in (("physics","physics"),("switching","switch")):
+-    run(name+"_input",checks/(name+".py"),"generate",save=stem+"_inputs.json")
+-run("unit",root/"tests/test21.py")
+-run("probe",root/"tests/probe21.py",out)
+-for name,stem in (("physics","physics"),("switching","switch")):
+-    run(name,checks/(name+".py"),"check",out/(stem+"_actual.json"))
+-run("interface_generator",root/"tests/interface21.py",out)
+-run("interfaces",checks/"interfaces.py","check",out/"interfaces_actual.json")
+-meta=json.loads((out/"switch_report.json").read_text("utf8"))
+-assert meta["two_thresholds"]["switches"]==2
+-assert all(meta["single_"+str(j)]["switches"]==60 for j in (16,17,18))
+-for policy in ("fixed","capacity"):
+-    assert [meta[policy+"_cross_H"+str(h)]["switches"] for h in (0,2)]==[59,0]
+-    m=meta[policy+"_forced"]
+-    assert (m["switches"],m["protection_events"])==(59,30)
+-for name in ("unit","probe","interface_generator"):
+-    d=json.loads((out/(name+".log.json")).read_text("utf8"))
+-    assert "cooling21/2.1.1" in d["stdout"]
+-print("All migrated checks passed, including mandatory protective switching.")
++from assess import summarize
++
++D = Path(__file__).resolve().parent
++N = D.parents[1]
++A = N.parent / "revision"
++B = N.parent / "revision_2"
++KIT = A / "kit/checks"
++Q = A / "runs/03/qa_year"
++
++def rel(p):
++    return Path(os.path.relpath(p, N)).as_posix()
++
++def save(p, obj):
++    with p.open("x", encoding="utf8", newline="\n") as out:
++        json.dump(obj, out, indent=2, ensure_ascii=False, allow_nan=False)
++        out.write("\n")
++
++def read(p):
++    return json.loads(p.read_text("utf-8-sig"))
++
++def digest(p):
++    return hashlib.sha256(p.read_bytes()).hexdigest()
++
++def clean(s):
++    return s.replace(str(N.parent),"<step2>").replace(N.parent.as_posix(),"<step2>")
++
++def fingerprint():
++    return {rel(f):digest(f) for name in ("src","configs") for f in sorted((N/name).rglob("*")) 
++            if f.is_file() and "__pycache__" not in f.parts}
++
++def run(tag, script, *args, redirect=None):
++    cmd = ["-B","-X","utf8",rel(script),*(rel(x) if isinstance(x,Path) else x for x in args)]
++    p = subprocess.run([sys.executable,*cmd],cwd=N,capture_output=True,env=env)
++    stdout = clean(p.stdout.decode("utf8","replace"))
++    if redirect and p.returncode == 0:
++        with (O/redirect).open("xb") as f:
++            f.write(p.stdout)
++        stdout = redirect
++    d = dict(command=["python",*cmd], script_sha256=digest(script), exit=p.returncode, stdout=stdout,
++             stderr=clean(p.stderr.decode("utf8","replace")))
++    save(O/(tag+".log.json"),d)
++    print(tag, p.returncode, d["stderr"][-220:] if p.returncode else "",flush=True)
++    p.check_returncode()
++    return d
++
++def interfaces():
++    run("interface_generator", D/"interface21.py", O)
++    run("interfaces", KIT/"interfaces.py", "check", O/"interfaces_actual.json")
++
++def physics():
++    for label,stem in [("physics","physics"),("switching","switch")]:
++        run(label+"_input", KIT/(label+".py"), "generate",redirect=stem+"_inputs.json")
++    run("probe", D/"probe21.py", O)
++    for label,stem in [("physics","physics"),("switching","switch")]:
++        run(label, KIT/(label+".py"), "check", O/(stem+"_actual.json"))
++
++def seasonal():
++    run("seasons",D/"seasons212.py","--root",O,"--data",Q)
++    run("season_check",B/"tests/seasonal211.py","--data",Q,"--run",O/"seasons","--out",O/"season_check.json")
++
++def units():
++    run("old_unit", B/"tests/test21.py")
++    run("old_guard", D/"domain212.py", "revision_2", O/"old_domain.json")
++    run("unit", D/"test21.py")
++    run("new_guard", D/"domain212.py", "revision_3", O/"new_domain.json")
++    run("edges", D/"edges212.py", "--out", O/"edges")
++
++def native():
++    run("native",D/"native212.py",O)
++
++def review():
++    summary["source"]=fingerprint()
++    first=read(F/"summary.json")
++    assert first["ok"] and first["stage"] in ("candidate","release") and first["source"]==summary["source"]
++    before=read(N/"runs/before/summary.json")
++    assert before["ok"] and before["stage"]=="baseline"
++    summary["baseline"]=before["source"]
++    assert all(digest(B/k)==h for k,h in summary["baseline"].items())
++    summary["evidence"]={rel(f):digest(f) for f in (F/"summary.json",F/"legacy/checks.json",
++        F/"first60_corrected.json",A/"data/C.json",A/"examples/manual.json",
++        Q/"annual_case.json",Q.parent/"seasons/drivers.csv",B/"tests/independent211.py",B/"tests/seasonal211.py")}
++    summary["scripts"]={rel(f):digest(f) for f in sorted(D.glob("*.py"))}
++    with (O/"test_changes.diff").open("x",encoding="utf8",newline="\n") as out:
++        for name in ("test21.py","probe21.py","interface21.py","edges211.py","seasons211.py","native211.py","history211.py"):
++            old=B/"tests"/name
++            new=D/("run.py" if name=="history211.py" else name.replace("211.py","212.py"))
++            delta=difflib.unified_diff(*(f.read_text("utf-8-sig").splitlines(True) for f in (old,new)),rel(old),rel(new))
++            out.writelines(delta)
++            summary["evidence"][rel(old)]=digest(old)
++    (O/"qa_year").mkdir()
++    (O/"qa_year/annual_case.json").write_bytes((Q/"annual_case.json").read_bytes())
++    with ThreadPoolExecutor(3) as pool:
++        tasks=[pool.submit(fn) for fn in [interfaces, physics, seasonal, native, units]]
++        for job in tasks:
++            job.result()
++    summary.update(summarize(O,F,N,B))
++    assert summary["source"]==fingerprint()
++    assert all(digest(N/k)==v for group in ("scripts","evidence") for k,v in summary[group].items())
++    summary["ok"]=True
++    
++if __name__=="__main__":
++    if not __debug__:
++        raise SystemExit("Assertions are required. Disable Python optimization.")
++    env=os.environ.copy()
++    for key in ("PYTHONPATH","PYTHONOPTIMIZE"):
++        env.pop(key,None)
++    parser=argparse.ArgumentParser()
++    parser.add_argument("--source",required=True,type=Path,help="successful package candidate run")
++    parser.add_argument("--out",required=True,type=Path,help="fresh runs/history_*")
++    options=parser.parse_args()
++    O,F=options.out.resolve(),options.source.resolve()
++    if O.parent!=N/"runs" or not O.name.startswith("history") or F.parent!=N/"runs":
++        parser.error("Use N/runs/history* for output and an existing run under N/runs for --source")
++    O.mkdir()
++    summary=dict(ok=False, time=datetime.now().astimezone().isoformat(),python=sys.version,
++                 candidate=rel(F),version="cooling21/2.1.2")
++    try:
++        review()
++    except Exception as error:
++        summary.update(first_failure=clean(traceback.format_exc()))
++        print(summary["first_failure"][-800:],file=sys.stderr)
++    finally:
++        save(O/"summary.json",summary)
++    print(summary["ok"],summary.get("passed",{}))
++    sys.exit(int(not summary["ok"]))

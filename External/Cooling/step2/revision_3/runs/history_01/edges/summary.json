@@ -1,0 +1,429 @@
+{
+  "version": "cooling21/2.1.2",
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "source": {
+    "src/bridge21.py": "0a1dd3991dfec9498f7729f74c967bf7ac5857d008159c771b1b2301840f9c0b",
+    "src/cooling21.py": "984891df1e640550dd2f61b24b5a6ac618fc4829ed7e517b91ad707508df602b",
+    "src/settings21.py": "90147028e23fbcfec422c791699f810e2bc4a4efbf0c1e562f3eec34f5d23524",
+    "src/years21.py": "f28b49e8bf484fd50331e6cf8e01e88a9176dc15fa0d8eab193cc8c1a810c17e",
+    "tests/history/edges212.py": "00431391ab51728abb5c0dd54d510c3eeccb7585e75d9d3cf66cf22c5ef17753"
+  },
+  "C_sha256": "c963ca41607ea89d58b5ee5cdab8e735627f3028bc43025cdadbcae838ba9060",
+  "abs_tol": 1e-06,
+  "rel_tol": 1e-09,
+  "exact_states": true,
+  "results": {
+    "fixed_thresholds": {
+      "checks": 32,
+      "rejected": 14,
+      "max_abs": {},
+      "passed": true,
+      "first_difference": null,
+      "trace": "fixed_thresholds.json.gz",
+      "trace_sha256": "b6995e21f310c83a46a38361d9d403fccb9cc91b4145605fca9059872a56be4c"
+    },
+    "fixed_exclusions": {
+      "checks": 63,
+      "rejected": 0,
+      "max_abs": {},
+      "passed": true,
+      "first_difference": null,
+      "trace": "fixed_exclusions.json.gz",
+      "trace_sha256": "034155e544395bc0d0186ec8e215b2bf856d69b3630a26eca3c8c69a51dd596d"
+    },
+    "fixed_protection": {
+      "checks": 79,
+      "rejected": 0,
+      "max_abs": {
+        "399 request": 0
+      },
+      "passed": true,
+      "first_difference": null,
+      "trace": "fixed_protection.json.gz",
+      "trace_sha256": "65f85ac0475a043fb1da2443e5b78cc6c9af2fc5e58aaaca2285d2dff0c35540"
+    },
+    "fixed_holdout": {
+      "checks": 64,
+      "rejected": 0,
+      "max_abs": {
+        "independent request": 5.684341886080802e-14,
+        "independent temperature": 0,
+        "independent output": 5.684341886080802e-14
+      },
+      "passed": true,
+      "hardware_kWth": 317.0,
+      "initial_T_C": 24.3,
+      "requests": [
+        316.95,
+        317.05,
+        316.95,
+        315.3,
+        316.96,
+        317.25,
+        316.7,
+        315.0
+      ],
+      "expected_modes": [
+        "FC",
+        "DX",
+        "DX",
+        "FC",
+        "FC",
+        "DX",
+        "DX",
+        "FC"
+      ],
+      "first_difference": null,
+      "trace": "fixed_holdout.json.gz",
+      "trace_sha256": "f28f6dbc1e8f06b6293b1579d30812071c197628eac5553996db217c2f02e665"
+    },
+    "fixed_exclusions_cold": {
+      "checks": 81,
+      "rejected": 0,
+      "max_abs": {},
+      "passed": true,
+      "first_difference": null,
+      "trace": "fixed_exclusions_cold.json.gz",
+      "trace_sha256": "86ac45b96eaa47bc502ce034c08dbdbbbae7a1086eae02f14412f98f094be06b"
+    },
+    "fixed_contrasts": {
+      "checks": 38,
+      "rejected": 0,
+      "max_abs": {
+        "steady temperature": 0
+      },
+      "passed": true,
+      "contrasts": [
+        {
+          "to": 14.99,
+          "first": 614,
+          "second": 614,
+          "E_cool_kWh": 27.359599748901847,
+          "T1_C": 24.0,
+          "FC_s": 900.0,
+          "DX_s": 0.0,
+          "shortfall_kWh": 0.0,
+          "fc_limited_s": 0.0,
+          "valid_s": 900.0
+        },
+        {
+          "to": 14.99,
+          "first": 150,
+          "second": 600,
+          "E_cool_kWh": 26.68123844619808,
+          "T1_C": 24.000509629031068,
+          "FC_s": 900.0,
+          "DX_s": 0.0,
+          "shortfall_kWh": 0.6537282211309063,
+          "fc_limited_s": 0.0,
+          "valid_s": 900.0
+        },
+        {
+          "to": 15.0,
+          "first": 150,
+          "second": 614,
+          "E_cool_kWh": 14.965266254930027,
+          "T1_C": 24.000557200640355,
+          "FC_s": 5.0,
+          "DX_s": 895.0,
+          "shortfall_kWh": 0.7136703559261173,
+          "fc_limited_s": 0.0,
+          "valid_s": 900.0
+        },
+        {
+          "to": -10.0,
+          "first": 150,
+          "second": 614,
+          "E_cool_kWh": 6.892855663872104,
+          "T1_C": 24.000557200640355,
+          "FC_s": 900.0,
+          "DX_s": 0.0,
+          "shortfall_kWh": 0.7136703559261174,
+          "fc_limited_s": 0.0,
+          "valid_s": 900.0
+        },
+        {
+          "to": -10.1,
+          "first": 150,
+          "second": 614,
+          "stop": "no_valid_mode",
+          "valid_s": 0.0
+        }
+      ],
+      "first_difference": null,
+      "trace": "fixed_contrasts.json.gz",
+      "trace_sha256": "b6773c7f1134985c5dd1420a963106fc2c9886a89a70aa0e604f3c20658d9ff5"
+    },
+    "fixed_integrity": {
+      "checks": 13,
+      "rejected": 13,
+      "max_abs": {},
+      "passed": true,
+      "first_difference": null,
+      "trace": "fixed_integrity.json.gz",
+      "trace_sha256": "9301a972527b1942b3aa16dc86faf4fc9432bbd1b582646d6862452bab376326"
+    },
+    "fixed_restart_lock": {
+      "checks": 239,
+      "rejected": 0,
+      "max_abs": {},
+      "passed": false,
+      "exception": "Traceback (most recent call last):\n  File \"<revision_3>\\tests\\history\\edges212.py\", line 509, in main\n    fn()\n  File \"<revision_3>\\tests\\history\\edges212.py\", line 392, in restart_lock\n    seq=paths(c,None,records)\n        ^^^^^^^^^^^^^^^^^^^^^\n  File \"<revision_3>\\tests\\history\\edges212.py\", line 384, in paths\n    verify(\"batch \"+key,row[key],value)\n                        ~~~^^^^^\nKeyError: 'diagnostics'\n",
+      "first_difference": "KeyError('diagnostics')",
+      "trace": "fixed_restart_lock.json.gz",
+      "trace_sha256": "54ca35719cbcb09d4ce7fa18b825f23a0aeefed228d5cf4ab03ad1c6683d1a31"
+    },
+    "fixed_restart_limited": {
+      "checks": 62,
+      "rejected": 0,
+      "max_abs": {},
+      "passed": false,
+      "exception": "Traceback (most recent call last):\n  File \"<revision_3>\\tests\\history\\edges212.py\", line 509, in main\n    fn()\n  File \"<revision_3>\\tests\\history\\edges212.py\", line 417, in restart_limited\n    rows=paths(c,warm,parts)\n         ^^^^^^^^^^^^^^^^^^^\n  File \"<revision_3>\\tests\\history\\edges212.py\", line 384, in paths\n    verify(\"batch \"+key,row[key],value)\n                        ~~~^^^^^\nKeyError: 'diagnostics'\n",
+      "first_difference": "KeyError('diagnostics')",
+      "trace": "fixed_restart_limited.json.gz",
+      "trace_sha256": "f726b591c3f82247163b10b7409c92adeeb1225e1aa23fe8b1d2ec170a8caece"
+    },
+    "fixed_actions": {
+      "checks": 65,
+      "rejected": 0,
+      "max_abs": {},
+      "passed": false,
+      "exception": "Traceback (most recent call last):\n  File \"<revision_3>\\tests\\history\\edges212.py\", line 509, in main\n    fn()\n  File \"<revision_3>\\tests\\history\\edges212.py\", line 464, in actions\n    seq=paths(c,s,pairs)\n        ^^^^^^^^^^^^^^^^\n  File \"<revision_3>\\tests\\history\\edges212.py\", line 384, in paths\n    verify(\"batch \"+key,row[key],value)\n                        ~~~^^^^^\nKeyError: 'diagnostics'\n",
+      "first_difference": "KeyError('diagnostics')",
+      "trace": "fixed_actions.json.gz",
+      "trace_sha256": "9cb6b9e970469b128bc4a89afd7395503a35dd6a8ed713f5ae5abf4ee9730466"
+    },
+    "fixed_interruptions": {
+      "checks": 50,
+      "rejected": 1,
+      "max_abs": {
+        "valid_s": 0,
+        "known_cool_kWh": 0,
+        "shortfall_kWh": 2.842170943040401e-14,
+        "heat_deficit_kWh": 7.105427357601002e-15,
+        "fc_limited_s": 0,
+        "unmet_s": 0,
+        "out_band_s": 0,
+        "DX_s": 0,
+        "FC_s": 0,
+        "Q_FC_kWh": 0,
+        "Q_DX_kWh": 0,
+        "E_DX_kWh": 0,
+        "E_FC_kWh": 0,
+        "T1_C": 0
+      },
+      "passed": true,
+      "first_difference": null,
+      "trace": "fixed_interruptions.json.gz",
+      "trace_sha256": "4c8b4f0e20d24ad6e1146a9e54d099a2580fea984c12d49bd9bf51e2d9910f11"
+    },
+    "capacity_thresholds": {
+      "checks": 32,
+      "rejected": 14,
+      "max_abs": {},
+      "passed": true,
+      "first_difference": null,
+      "trace": "capacity_thresholds.json.gz",
+      "trace_sha256": "6421cb0ba700c3dde0cbf9501c75e488dd05c13c1d9b1fccd74df081a9c541eb"
+    },
+    "capacity_exclusions": {
+      "checks": 63,
+      "rejected": 0,
+      "max_abs": {},
+      "passed": true,
+      "first_difference": null,
+      "trace": "capacity_exclusions.json.gz",
+      "trace_sha256": "1b62b4b8fd56030754a9ed81ec19cfc4bb0f6ad85c039f04359e4af85d78b730"
+    },
+    "capacity_protection": {
+      "checks": 79,
+      "rejected": 0,
+      "max_abs": {
+        "399 request": 0
+      },
+      "passed": true,
+      "first_difference": null,
+      "trace": "capacity_protection.json.gz",
+      "trace_sha256": "b1a4571548dfc2d7bd929f0725d1350a201c56bc153cfb12e6312276d4414524"
+    },
+    "capacity_holdout": {
+      "checks": 64,
+      "rejected": 0,
+      "max_abs": {
+        "independent request": 5.684341886080802e-14,
+        "independent temperature": 0,
+        "independent output": 5.684341886080802e-14
+      },
+      "passed": true,
+      "hardware_kWth": 317.0,
+      "initial_T_C": 24.3,
+      "requests": [
+        316.95,
+        317.05,
+        316.95,
+        315.3,
+        316.96,
+        317.25,
+        316.7,
+        315.0
+      ],
+      "expected_modes": [
+        "FC",
+        "DX",
+        "DX",
+        "FC",
+        "FC",
+        "DX",
+        "DX",
+        "FC"
+      ],
+      "first_difference": null,
+      "trace": "capacity_holdout.json.gz",
+      "trace_sha256": "5eb72a9ced3879cd566fd1f4fbd744e6faff7e444c1aed052103d7cf9878a242"
+    },
+    "capacity_exclusions_cold": {
+      "checks": 81,
+      "rejected": 0,
+      "max_abs": {},
+      "passed": true,
+      "first_difference": null,
+      "trace": "capacity_exclusions_cold.json.gz",
+      "trace_sha256": "bedc79519d93817383a54f4a8a47ab6c1a88dce078902b33d9e95860ecfc27b0"
+    },
+    "capacity_contrasts": {
+      "checks": 38,
+      "rejected": 0,
+      "max_abs": {
+        "steady temperature": 0
+      },
+      "passed": true,
+      "contrasts": [
+        {
+          "to": 14.99,
+          "first": 614,
+          "second": 614,
+          "E_cool_kWh": 27.359599748901847,
+          "T1_C": 24.0,
+          "FC_s": 900.0,
+          "DX_s": 0.0,
+          "shortfall_kWh": 0.0,
+          "fc_limited_s": 0.0,
+          "valid_s": 900.0
+        },
+        {
+          "to": 14.99,
+          "first": 150,
+          "second": 600,
+          "E_cool_kWh": 26.68123844619808,
+          "T1_C": 24.000509629031068,
+          "FC_s": 900.0,
+          "DX_s": 0.0,
+          "shortfall_kWh": 0.6537282211309063,
+          "fc_limited_s": 0.0,
+          "valid_s": 900.0
+        },
+        {
+          "to": 15.0,
+          "first": 150,
+          "second": 614,
+          "E_cool_kWh": 14.965266254930027,
+          "T1_C": 24.000557200640355,
+          "FC_s": 5.0,
+          "DX_s": 895.0,
+          "shortfall_kWh": 0.7136703559261173,
+          "fc_limited_s": 0.0,
+          "valid_s": 900.0
+        },
+        {
+          "to": -10.0,
+          "first": 150,
+          "second": 614,
+          "E_cool_kWh": 6.892855663872104,
+          "T1_C": 24.000557200640355,
+          "FC_s": 900.0,
+          "DX_s": 0.0,
+          "shortfall_kWh": 0.7136703559261174,
+          "fc_limited_s": 0.0,
+          "valid_s": 900.0
+        },
+        {
+          "to": -10.1,
+          "first": 150,
+          "second": 614,
+          "stop": "no_valid_mode",
+          "valid_s": 0.0
+        }
+      ],
+      "first_difference": null,
+      "trace": "capacity_contrasts.json.gz",
+      "trace_sha256": "ea464819324fab361ea6a4a543fbf255c0e423407cb50ecc5486a2d9b0903f28"
+    },
+    "capacity_integrity": {
+      "checks": 13,
+      "rejected": 13,
+      "max_abs": {},
+      "passed": true,
+      "first_difference": null,
+      "trace": "capacity_integrity.json.gz",
+      "trace_sha256": "b310cadd13a60b78b4c821f5e4af3c3240f817a7b91b40c111c07ddb879ebebe"
+    },
+    "capacity_restart_lock": {
+      "checks": 239,
+      "rejected": 0,
+      "max_abs": {},
+      "passed": false,
+      "exception": "Traceback (most recent call last):\n  File \"<revision_3>\\tests\\history\\edges212.py\", line 509, in main\n    fn()\n  File \"<revision_3>\\tests\\history\\edges212.py\", line 392, in restart_lock\n    seq=paths(c,None,records)\n        ^^^^^^^^^^^^^^^^^^^^^\n  File \"<revision_3>\\tests\\history\\edges212.py\", line 384, in paths\n    verify(\"batch \"+key,row[key],value)\n                        ~~~^^^^^\nKeyError: 'diagnostics'\n",
+      "first_difference": "KeyError('diagnostics')",
+      "trace": "capacity_restart_lock.json.gz",
+      "trace_sha256": "600d83709573fb0b492af67d6474965a6a99c4101e3002cbb168a7738c99b63f"
+    },
+    "capacity_restart_limited": {
+      "checks": 62,
+      "rejected": 0,
+      "max_abs": {},
+      "passed": false,
+      "exception": "Traceback (most recent call last):\n  File \"<revision_3>\\tests\\history\\edges212.py\", line 509, in main\n    fn()\n  File \"<revision_3>\\tests\\history\\edges212.py\", line 417, in restart_limited\n    rows=paths(c,warm,parts)\n         ^^^^^^^^^^^^^^^^^^^\n  File \"<revision_3>\\tests\\history\\edges212.py\", line 384, in paths\n    verify(\"batch \"+key,row[key],value)\n                        ~~~^^^^^\nKeyError: 'diagnostics'\n",
+      "first_difference": "KeyError('diagnostics')",
+      "trace": "capacity_restart_limited.json.gz",
+      "trace_sha256": "bb4b5b25adaca663c725a715d209ab2a3a2b3a9335a9165c7e6f04d34841f95b"
+    },
+    "capacity_actions": {
+      "checks": 65,
+      "rejected": 0,
+      "max_abs": {},
+      "passed": false,
+      "exception": "Traceback (most recent call last):\n  File \"<revision_3>\\tests\\history\\edges212.py\", line 509, in main\n    fn()\n  File \"<revision_3>\\tests\\history\\edges212.py\", line 464, in actions\n    seq=paths(c,s,pairs)\n        ^^^^^^^^^^^^^^^^\n  File \"<revision_3>\\tests\\history\\edges212.py\", line 384, in paths\n    verify(\"batch \"+key,row[key],value)\n                        ~~~^^^^^\nKeyError: 'diagnostics'\n",
+      "first_difference": "KeyError('diagnostics')",
+      "trace": "capacity_actions.json.gz",
+      "trace_sha256": "bd5d41ac01355881f24b4d1578aca0b43696d898b64204982fe66245f2e1fba8"
+    },
+    "capacity_interruptions": {
+      "checks": 50,
+      "rejected": 1,
+      "max_abs": {
+        "valid_s": 0,
+        "known_cool_kWh": 0,
+        "shortfall_kWh": 2.842170943040401e-14,
+        "heat_deficit_kWh": 7.105427357601002e-15,
+        "fc_limited_s": 0,
+        "unmet_s": 0,
+        "out_band_s": 0,
+        "DX_s": 0,
+        "FC_s": 0,
+        "Q_FC_kWh": 0,
+        "Q_DX_kWh": 0,
+        "E_DX_kWh": 0,
+        "E_FC_kWh": 0,
+        "T1_C": 0
+      },
+      "passed": true,
+      "first_difference": null,
+      "trace": "capacity_interruptions.json.gz",
+      "trace_sha256": "f193fd77b8c3bd448f31d96e02dc1d72261c50bc80858292945c9f77e25e5bde"
+    }
+  },
+  "ok": false,
+  "passed": 16,
+  "checks": 1572,
+  "rejections": 56
+}

@@ -1,0 +1,2228 @@
+{
+  "fixed_8s": {
+    "config": {
+      "case_id": "C2R_DRY_3X34",
+      "site_id": "CoolingDemo",
+      "evidence": "synthetic_scenario",
+      "formal": false,
+      "template_note": "3 units, one-side effective air flow specified. No site calibration.",
+      "room": {
+        "length_m": 50,
+        "width_m": 20,
+        "height_m": 5,
+        "wall_exposed_m2": 700,
+        "roof_exposed_m2": 1000,
+        "wall_U_W_m2K": 0.5,
+        "roof_U_W_m2K": 0.5,
+        "solar_area_m2": 1000,
+        "solar_effective_fraction": 0.02,
+        "ach_per_h": 0.2,
+        "light_W_m2": 3,
+        "other_sensible_kW": 1,
+        "it_heat_fraction": 1,
+        "air_volume_m3": 5000,
+        "rho_kg_m3": 1.2,
+        "cp_kJ_kgK": 1.005
+      },
+      "mass": {
+        "mode": "C1",
+        "k_C": 5,
+        "components": null
+      },
+      "dx": {
+        "kind": "equivalent_air_cooled_DX_net_sensible_inclusive",
+        "n_enabled": 8,
+        "q_rated_per_unit_kW": 100,
+        "p_rated_per_unit_kW": 25,
+        "t_in_rated_C": 24,
+        "t_out_rated_C": 35,
+        "evap_gap_K": 12,
+        "cond_gap_K": 10,
+        "room_domain_C": [
+          20,
+          30
+        ],
+        "outside_domain_C": [
+          15,
+          45
+        ],
+        "available_cooling_kW": 800,
+        "auxiliary_included": true,
+        "part_load_factor": 1
+      },
+      "fc": {
+        "kind": "equivalent_dry_indirect_air_net_sensible",
+        "enabled": true,
+        "room_domain_C": [
+          20,
+          30
+        ],
+        "outside_domain_C": [
+          -10,
+          25
+        ],
+        "Q_limit_kWth": 400,
+        "parameter_source": "physical",
+        "profile": "dry_plate_3x34",
+        "unit_m3_s": 34,
+        "n_enabled": 3,
+        "epsilon_net": 0.55,
+        "rho_kg_m3": 1.2,
+        "cp_J_kgK": 1005,
+        "dp_eq_Pa": 700,
+        "eta_eq": 0.65,
+        "Vmax_m3_s": 102
+      },
+      "shared_capacity_kWth": 800,
+      "control": {
+        "initial_C": 24,
+        "normal_target_C": 24,
+        "scenario_band_C": [
+          22,
+          26
+        ],
+        "restore_tau_s": 180,
+        "ramp_kWth_s": 30,
+        "q_initial": 200,
+        "dt_s": 5,
+        "refine_dt_s": 2.5,
+        "recovery_tol_K": 0.1,
+        "recovery_tol_kWe": 1,
+        "hold_s": 300
+      },
+      "control_mode": "A",
+      "initial_preference": "DX",
+      "strategies": {
+        "fixed": {
+          "center_C": 17,
+          "half_band_K": 1,
+          "entry_margin_K": 2,
+          "cap_reentry_fraction": 0.005
+        },
+        "capacity": {
+          "entry_margin_K": 2,
+          "cap_reentry_fraction": 0.005
+        }
+      },
+      "weather_source": "synthetic_hourly_hold",
+      "timezone": "+08:00",
+      "start": "2026-01-01T00:00:00+08:00",
+      "end_exclusive": "2027-01-01T00:00:00+08:00",
+      "it_boundary": "site_IT_AC_input",
+      "annual_it_kWh": 3942000,
+      "parameter_role": "engineering_estimate"
+    },
+    "strategy": "fixed",
+    "records": [
+      [
+        {
+          "start": "2026-01-01T00:00:06+08:00",
+          "duration_s": 2,
+          "site_id": "CoolingDemo",
+          "boundary": "site_IT_AC_input",
+          "it_kW": 405.8725,
+          "T_out_C": 15.5,
+          "solar_W_m2": 0,
+          "source": "synthetic"
+        },
+        {}
+      ]
+    ],
+    "state": {
+      "version": "cooling21/2.1.2",
+      "uid": "ae6d5eb9842851028e41363d04804bf8203e2d5df68d6fa906ce9c1eeb22402b",
+      "site_id": "CoolingDemo",
+      "start": "2026-01-01T00:00:06+08:00",
+      "T_C": 24.008212824765064,
+      "Q_prev_kW": 401.17354676616907,
+      "mode": "DX",
+      "active": true,
+      "started": true,
+      "phase_us": 1000000,
+      "remaining_kW": 98.82645323383093,
+      "hold": {
+        "driver": [
+          405.8725,
+          15.5,
+          0.0,
+          800.0,
+          24.0,
+          null
+        ],
+        "row": {
+          "Q_it_kW": 405.8725,
+          "Q_env_kW": -7.232019900497511,
+          "Q_air_kW": -2.8502666666666663,
+          "Q_solar_kW": 0.0,
+          "Q_light_kW": 3.0,
+          "Q_other_kW": 1,
+          "Q_load_kW": 399.79021343283586,
+          "Q_req_kW": 401.17354676616907,
+          "selected": "DX",
+          "reason": "fc_short_or_invalid",
+          "protection": 0,
+          "delta_K": 8.508258706467661,
+          "DX_status": "available",
+          "FC_status": "available",
+          "both_short": false,
+          "tied": false,
+          "trial_DX_kW": null,
+          "trial_FC_kW": null,
+          "thermal_short": false,
+          "cap_reentry_fraction": 0.005,
+          "fraction_source": "explicit",
+          "reentry_margin_kW": 2.0,
+          "fc_cap_lock_before": true,
+          "fc_reentry_blocked": false,
+          "fc_limited": false,
+          "fc_hardware_clipped": true,
+          "fc_temp_exit": false,
+          "fc_cap_exit_eligible": true,
+          "critical_C": 18.078703470671464,
+          "entry_C": 16,
+          "exit_C": 18,
+          "T_decision_C": 24.00825870646766,
+          "T_out_C": 15.5,
+          "r_K": 2.5787034706714635,
+          "Q_margin_kW": -1.1735467661690677,
+          "Q_unclipped_kW": 575.639856,
+          "shared_kWth": 800,
+          "hardware_kWth": 400,
+          "entry_feasible": true,
+          "DX_valid": true,
+          "FC_valid": true,
+          "Q_DX_max_kW": 800,
+          "Q_FC_max_kW": 400,
+          "T_out_eff_C": 15.5,
+          "fc_cap_lock": true,
+          "fc_lock_set": false,
+          "fc_lock_cleared": false,
+          "fc_limited_entry": false,
+          "fc_limited_takeover": false,
+          "previous_mode": "DX",
+          "mode": "DX",
+          "switched": 0,
+          "event": "",
+          "COP": 9.7840464178065,
+          "Q_act_kW": 401.17354676616907,
+          "V_req_m3_s": 0.0,
+          "P_cool_kW": 41.00282537867484,
+          "forced_jump": false,
+          "ramp_limited": false,
+          "cap_active": false,
+          "cap_missed": false
+        },
+        "anchor": 24.00825870646766,
+        "origin_us": 0
+      },
+      "fc_cap_lock": true,
+      "fc_limited": false,
+      "checksum": "0c97113b50c7e5602cf78ef85b197a8808b6cf977ac10bc3b63f3b842305e0ea"
+    },
+    "reject": false
+  },
+  "fixed_10s": {
+    "config": {
+      "case_id": "C2R_DRY_3X34",
+      "site_id": "CoolingDemo",
+      "evidence": "synthetic_scenario",
+      "formal": false,
+      "template_note": "3 units, one-side effective air flow specified. No site calibration.",
+      "room": {
+        "length_m": 50,
+        "width_m": 20,
+        "height_m": 5,
+        "wall_exposed_m2": 700,
+        "roof_exposed_m2": 1000,
+        "wall_U_W_m2K": 0.5,
+        "roof_U_W_m2K": 0.5,
+        "solar_area_m2": 1000,
+        "solar_effective_fraction": 0.02,
+        "ach_per_h": 0.2,
+        "light_W_m2": 3,
+        "other_sensible_kW": 1,
+        "it_heat_fraction": 1,
+        "air_volume_m3": 5000,
+        "rho_kg_m3": 1.2,
+        "cp_kJ_kgK": 1.005
+      },
+      "mass": {
+        "mode": "C1",
+        "k_C": 5,
+        "components": null
+      },
+      "dx": {
+        "kind": "equivalent_air_cooled_DX_net_sensible_inclusive",
+        "n_enabled": 8,
+        "q_rated_per_unit_kW": 100,
+        "p_rated_per_unit_kW": 25,
+        "t_in_rated_C": 24,
+        "t_out_rated_C": 35,
+        "evap_gap_K": 12,
+        "cond_gap_K": 10,
+        "room_domain_C": [
+          20,
+          30
+        ],
+        "outside_domain_C": [
+          15,
+          45
+        ],
+        "available_cooling_kW": 800,
+        "auxiliary_included": true,
+        "part_load_factor": 1
+      },
+      "fc": {
+        "kind": "equivalent_dry_indirect_air_net_sensible",
+        "enabled": true,
+        "room_domain_C": [
+          20,
+          30
+        ],
+        "outside_domain_C": [
+          -10,
+          25
+        ],
+        "Q_limit_kWth": 400,
+        "parameter_source": "physical",
+        "profile": "dry_plate_3x34",
+        "unit_m3_s": 34,
+        "n_enabled": 3,
+        "epsilon_net": 0.55,
+        "rho_kg_m3": 1.2,
+        "cp_J_kgK": 1005,
+        "dp_eq_Pa": 700,
+        "eta_eq": 0.65,
+        "Vmax_m3_s": 102
+      },
+      "shared_capacity_kWth": 800,
+      "control": {
+        "initial_C": 24,
+        "normal_target_C": 24,
+        "scenario_band_C": [
+          22,
+          26
+        ],
+        "restore_tau_s": 180,
+        "ramp_kWth_s": 30,
+        "q_initial": 200,
+        "dt_s": 5,
+        "refine_dt_s": 2.5,
+        "recovery_tol_K": 0.1,
+        "recovery_tol_kWe": 1,
+        "hold_s": 300
+      },
+      "control_mode": "A",
+      "initial_preference": "DX",
+      "strategies": {
+        "fixed": {
+          "center_C": 17,
+          "half_band_K": 1,
+          "entry_margin_K": 2,
+          "cap_reentry_fraction": 0.005
+        },
+        "capacity": {
+          "entry_margin_K": 2,
+          "cap_reentry_fraction": 0.005
+        }
+      },
+      "weather_source": "synthetic_hourly_hold",
+      "timezone": "+08:00",
+      "start": "2026-01-01T00:00:00+08:00",
+      "end_exclusive": "2027-01-01T00:00:00+08:00",
+      "it_boundary": "site_IT_AC_input",
+      "annual_it_kWh": 3942000,
+      "parameter_role": "engineering_estimate"
+    },
+    "strategy": "fixed",
+    "records": [
+      [
+        {
+          "start": "2026-01-01T00:00:06+08:00",
+          "duration_s": 2,
+          "site_id": "CoolingDemo",
+          "boundary": "site_IT_AC_input",
+          "it_kW": 405.8725,
+          "T_out_C": 15.5,
+          "solar_W_m2": 0,
+          "source": "synthetic"
+        },
+        {}
+      ],
+      [
+        {
+          "start": "2026-01-01T00:00:08+08:00",
+          "duration_s": 2,
+          "site_id": "CoolingDemo",
+          "boundary": "site_IT_AC_input",
+          "it_kW": 405.8725,
+          "T_out_C": 15.5,
+          "solar_W_m2": 0,
+          "source": "synthetic"
+        },
+        {}
+      ]
+    ],
+    "state": {
+      "version": "cooling21/2.1.2",
+      "uid": "ae6d5eb9842851028e41363d04804bf8203e2d5df68d6fa906ce9c1eeb22402b",
+      "site_id": "CoolingDemo",
+      "start": "2026-01-01T00:00:06+08:00",
+      "T_C": 24.008212824765064,
+      "Q_prev_kW": 401.17354676616907,
+      "mode": "DX",
+      "active": true,
+      "started": true,
+      "phase_us": 1000000,
+      "remaining_kW": 98.82645323383093,
+      "hold": {
+        "driver": [
+          405.8725,
+          15.5,
+          0.0,
+          800.0,
+          24.0,
+          null
+        ],
+        "row": {
+          "Q_it_kW": 405.8725,
+          "Q_env_kW": -7.232019900497511,
+          "Q_air_kW": -2.8502666666666663,
+          "Q_solar_kW": 0.0,
+          "Q_light_kW": 3.0,
+          "Q_other_kW": 1,
+          "Q_load_kW": 399.79021343283586,
+          "Q_req_kW": 401.17354676616907,
+          "selected": "DX",
+          "reason": "fc_short_or_invalid",
+          "protection": 0,
+          "delta_K": 8.508258706467661,
+          "DX_status": "available",
+          "FC_status": "available",
+          "both_short": false,
+          "tied": false,
+          "trial_DX_kW": null,
+          "trial_FC_kW": null,
+          "thermal_short": false,
+          "cap_reentry_fraction": 0.005,
+          "fraction_source": "explicit",
+          "reentry_margin_kW": 2.0,
+          "fc_cap_lock_before": true,
+          "fc_reentry_blocked": false,
+          "fc_limited": false,
+          "fc_hardware_clipped": true,
+          "fc_temp_exit": false,
+          "fc_cap_exit_eligible": true,
+          "critical_C": 18.078703470671464,
+          "entry_C": 16,
+          "exit_C": 18,
+          "T_decision_C": 24.00825870646766,
+          "T_out_C": 15.5,
+          "r_K": 2.5787034706714635,
+          "Q_margin_kW": -1.1735467661690677,
+          "Q_unclipped_kW": 575.639856,
+          "shared_kWth": 800,
+          "hardware_kWth": 400,
+          "entry_feasible": true,
+          "DX_valid": true,
+          "FC_valid": true,
+          "Q_DX_max_kW": 800,
+          "Q_FC_max_kW": 400,
+          "T_out_eff_C": 15.5,
+          "fc_cap_lock": true,
+          "fc_lock_set": false,
+          "fc_lock_cleared": false,
+          "fc_limited_entry": false,
+          "fc_limited_takeover": false,
+          "previous_mode": "DX",
+          "mode": "DX",
+          "switched": 0,
+          "event": "",
+          "COP": 9.7840464178065,
+          "Q_act_kW": 401.17354676616907,
+          "V_req_m3_s": 0.0,
+          "P_cool_kW": 41.00282537867484,
+          "forced_jump": false,
+          "ramp_limited": false,
+          "cap_active": false,
+          "cap_missed": false
+        },
+        "anchor": 24.00825870646766,
+        "origin_us": 0
+      },
+      "fc_cap_lock": true,
+      "fc_limited": false,
+      "checksum": "0c97113b50c7e5602cf78ef85b197a8808b6cf977ac10bc3b63f3b842305e0ea"
+    },
+    "reject": false
+  },
+  "fixed_900s": {
+    "config": {
+      "case_id": "C2R_DRY_3X34",
+      "site_id": "CoolingDemo",
+      "evidence": "synthetic_scenario",
+      "formal": false,
+      "template_note": "3 units, one-side effective air flow specified. No site calibration.",
+      "room": {
+        "length_m": 50,
+        "width_m": 20,
+        "height_m": 5,
+        "wall_exposed_m2": 700,
+        "roof_exposed_m2": 1000,
+        "wall_U_W_m2K": 0.5,
+        "roof_U_W_m2K": 0.5,
+        "solar_area_m2": 1000,
+        "solar_effective_fraction": 0.02,
+        "ach_per_h": 0.2,
+        "light_W_m2": 3,
+        "other_sensible_kW": 1,
+        "it_heat_fraction": 1,
+        "air_volume_m3": 5000,
+        "rho_kg_m3": 1.2,
+        "cp_kJ_kgK": 1.005
+      },
+      "mass": {
+        "mode": "C1",
+        "k_C": 5,
+        "components": null
+      },
+      "dx": {
+        "kind": "equivalent_air_cooled_DX_net_sensible_inclusive",
+        "n_enabled": 8,
+        "q_rated_per_unit_kW": 100,
+        "p_rated_per_unit_kW": 25,
+        "t_in_rated_C": 24,
+        "t_out_rated_C": 35,
+        "evap_gap_K": 12,
+        "cond_gap_K": 10,
+        "room_domain_C": [
+          20,
+          30
+        ],
+        "outside_domain_C": [
+          15,
+          45
+        ],
+        "available_cooling_kW": 800,
+        "auxiliary_included": true,
+        "part_load_factor": 1
+      },
+      "fc": {
+        "kind": "equivalent_dry_indirect_air_net_sensible",
+        "enabled": true,
+        "room_domain_C": [
+          20,
+          30
+        ],
+        "outside_domain_C": [
+          -10,
+          25
+        ],
+        "Q_limit_kWth": 800,
+        "parameter_source": "physical",
+        "profile": "dry_plate_3x34",
+        "unit_m3_s": 34,
+        "n_enabled": 3,
+        "epsilon_net": 0.55,
+        "rho_kg_m3": 1.2,
+        "cp_J_kgK": 1005,
+        "dp_eq_Pa": 700,
+        "eta_eq": 0.65,
+        "Vmax_m3_s": 102
+      },
+      "shared_capacity_kWth": 800,
+      "control": {
+        "initial_C": 24,
+        "normal_target_C": 24,
+        "scenario_band_C": [
+          22,
+          26
+        ],
+        "restore_tau_s": 180,
+        "ramp_kWth_s": 30,
+        "q_initial": "balanced",
+        "dt_s": 5,
+        "refine_dt_s": 2.5,
+        "recovery_tol_K": 0.1,
+        "recovery_tol_kWe": 1,
+        "hold_s": 300
+      },
+      "control_mode": "A",
+      "initial_preference": "DX",
+      "strategies": {
+        "fixed": {
+          "center_C": 17,
+          "half_band_K": 1,
+          "entry_margin_K": 2,
+          "cap_reentry_fraction": 0.005
+        },
+        "capacity": {
+          "entry_margin_K": 2,
+          "cap_reentry_fraction": 0.005
+        }
+      },
+      "weather_source": "synthetic_hourly_hold",
+      "timezone": "+08:00",
+      "start": "2026-01-01T00:00:00+08:00",
+      "end_exclusive": "2027-01-01T00:00:00+08:00",
+      "it_boundary": "site_IT_AC_input",
+      "annual_it_kWh": 3942000,
+      "parameter_role": "engineering_estimate"
+    },
+    "strategy": "fixed",
+    "records": [
+      [
+        {
+          "start": "2026-01-01T00:15:07+08:00",
+          "duration_s": 893,
+          "site_id": "CoolingDemo",
+          "boundary": "site_IT_AC_input",
+          "it_kW": 614,
+          "T_out_C": 14.99,
+          "solar_W_m2": 0,
+          "source": "synthetic"
+        },
+        {}
+      ]
+    ],
+    "state": {
+      "version": "cooling21/2.1.2",
+      "uid": "2bf7ceba64d8de3ee9a98ff02681663e174c9a860fcdfe315f4bda8512b7ec21",
+      "site_id": "CoolingDemo",
+      "start": "2026-01-01T00:15:07+08:00",
+      "T_C": 24.06294781383299,
+      "Q_prev_kW": 443.32315,
+      "mode": "FC",
+      "active": true,
+      "started": true,
+      "phase_us": 2000000,
+      "remaining_kW": 0.0,
+      "hold": {
+        "driver": [
+          614.0,
+          14.99,
+          0.0,
+          800.0,
+          24.0,
+          null
+        ],
+        "row": {
+          "Q_it_kW": 614.0,
+          "Q_env_kW": -7.702762023217247,
+          "Q_air_kW": -3.035794444444444,
+          "Q_solar_kW": 0.0,
+          "Q_light_kW": 3.0,
+          "Q_other_kW": 1,
+          "Q_load_kW": 607.2614435323383,
+          "Q_req_kW": 615.9836657545605,
+          "selected": "FC",
+          "reason": "fc_limited_low_ambient",
+          "protection": 0,
+          "delta_K": 9.06207296849088,
+          "DX_status": "outside_domain",
+          "FC_status": "available",
+          "both_short": false,
+          "tied": false,
+          "trial_DX_kW": null,
+          "trial_FC_kW": null,
+          "thermal_short": true,
+          "cap_reentry_fraction": 0.005,
+          "fraction_source": "explicit",
+          "reentry_margin_kW": 4.0,
+          "fc_cap_lock_before": false,
+          "fc_reentry_blocked": false,
+          "fc_limited": true,
+          "fc_hardware_clipped": false,
+          "fc_temp_exit": false,
+          "fc_cap_exit_eligible": false,
+          "critical_C": 14.947511613729327,
+          "entry_C": 12.947511613729327,
+          "exit_C": 18,
+          "T_decision_C": 24.05207296849088,
+          "T_out_C": 14.99,
+          "r_K": -0.04248838627067286,
+          "Q_margin_kW": -2.874619754560399,
+          "Q_unclipped_kW": 613.1090460000001,
+          "shared_kWth": 800,
+          "hardware_kWth": 800,
+          "entry_feasible": false,
+          "DX_valid": false,
+          "FC_valid": true,
+          "Q_DX_max_kW": 0.0,
+          "Q_FC_max_kW": 613.1090460000001,
+          "T_out_eff_C": null,
+          "fc_cap_lock": false,
+          "fc_lock_set": false,
+          "fc_lock_cleared": false,
+          "fc_limited_entry": false,
+          "fc_limited_takeover": false,
+          "previous_mode": "FC",
+          "mode": "FC",
+          "switched": 0,
+          "event": "",
+          "COP": 5.5815249285714295,
+          "Q_act_kW": 443.32315,
+          "V_req_m3_s": 73.75353796362025,
+          "P_cool_kW": 79.42688703774488,
+          "forced_jump": false,
+          "ramp_limited": true,
+          "cap_active": false,
+          "cap_missed": false
+        },
+        "anchor": 24.05207296849088,
+        "origin_us": 0
+      },
+      "fc_cap_lock": false,
+      "fc_limited": true,
+      "checksum": "b1ce5bae3d61611d6fe495517629256c7270cfe99fc195a4c22ce7f84423feb5"
+    },
+    "reject": false
+  },
+  "fixed_midnight": {
+    "config": {
+      "case_id": "C2R_DRY_3X34",
+      "site_id": "CoolingDemo",
+      "evidence": "synthetic_scenario",
+      "formal": false,
+      "template_note": "3 units, one-side effective air flow specified. No site calibration.",
+      "room": {
+        "length_m": 50,
+        "width_m": 20,
+        "height_m": 5,
+        "wall_exposed_m2": 700,
+        "roof_exposed_m2": 1000,
+        "wall_U_W_m2K": 0.5,
+        "roof_U_W_m2K": 0.5,
+        "solar_area_m2": 1000,
+        "solar_effective_fraction": 0.02,
+        "ach_per_h": 0.2,
+        "light_W_m2": 3,
+        "other_sensible_kW": 1,
+        "it_heat_fraction": 1,
+        "air_volume_m3": 5000,
+        "rho_kg_m3": 1.2,
+        "cp_kJ_kgK": 1.005
+      },
+      "mass": {
+        "mode": "C1",
+        "k_C": 5,
+        "components": null
+      },
+      "dx": {
+        "kind": "equivalent_air_cooled_DX_net_sensible_inclusive",
+        "n_enabled": 8,
+        "q_rated_per_unit_kW": 100,
+        "p_rated_per_unit_kW": 25,
+        "t_in_rated_C": 24,
+        "t_out_rated_C": 35,
+        "evap_gap_K": 12,
+        "cond_gap_K": 10,
+        "room_domain_C": [
+          20,
+          30
+        ],
+        "outside_domain_C": [
+          15,
+          45
+        ],
+        "available_cooling_kW": 800,
+        "auxiliary_included": true,
+        "part_load_factor": 1
+      },
+      "fc": {
+        "kind": "equivalent_dry_indirect_air_net_sensible",
+        "enabled": true,
+        "room_domain_C": [
+          20,
+          30
+        ],
+        "outside_domain_C": [
+          -10,
+          25
+        ],
+        "Q_limit_kWth": 800,
+        "parameter_source": "physical",
+        "profile": "dry_plate_3x34",
+        "unit_m3_s": 34,
+        "n_enabled": 3,
+        "epsilon_net": 0.55,
+        "rho_kg_m3": 1.2,
+        "cp_J_kgK": 1005,
+        "dp_eq_Pa": 700,
+        "eta_eq": 0.65,
+        "Vmax_m3_s": 102
+      },
+      "shared_capacity_kWth": 800,
+      "control": {
+        "initial_C": 24,
+        "normal_target_C": 24,
+        "scenario_band_C": [
+          22,
+          26
+        ],
+        "restore_tau_s": 180,
+        "ramp_kWth_s": 30,
+        "q_initial": "balanced",
+        "dt_s": 5,
+        "refine_dt_s": 2.5,
+        "recovery_tol_K": 0.1,
+        "recovery_tol_kWe": 1,
+        "hold_s": 300
+      },
+      "control_mode": "A",
+      "initial_preference": "DX",
+      "strategies": {
+        "fixed": {
+          "center_C": 17,
+          "half_band_K": 1,
+          "entry_margin_K": 2,
+          "cap_reentry_fraction": 0.005
+        },
+        "capacity": {
+          "entry_margin_K": 2,
+          "cap_reentry_fraction": 0.005
+        }
+      },
+      "weather_source": "synthetic_hourly_hold",
+      "timezone": "+08:00",
+      "start": "2026-01-31T23:59:53+08:00",
+      "end_exclusive": "2026-02-01T00:14:53+08:00",
+      "it_boundary": "site_IT_AC_input",
+      "annual_it_kWh": 3942000,
+      "parameter_role": "engineering_estimate"
+    },
+    "strategy": "fixed",
+    "records": [
+      [
+        {
+          "start": "2026-02-01T00:00:00+08:00",
+          "duration_s": 2,
+          "site_id": "CoolingDemo",
+          "boundary": "site_IT_AC_input",
+          "it_kW": 628,
+          "T_out_C": 14.8,
+          "solar_W_m2": 0,
+          "source": "synthetic"
+        },
+        {
+          "control_mode": "B",
+          "cap_kW": 22
+        }
+      ],
+      [
+        {
+          "start": "2026-02-01T00:00:02+08:00",
+          "duration_s": 8,
+          "site_id": "CoolingDemo",
+          "boundary": "site_IT_AC_input",
+          "it_kW": 628,
+          "T_out_C": 14.8,
+          "solar_W_m2": 0,
+          "source": "synthetic"
+        },
+        {
+          "control_mode": "B",
+          "cap_kW": 22
+        }
+      ],
+      [
+        {
+          "start": "2026-02-01T00:00:10+08:00",
+          "duration_s": 3,
+          "site_id": "CoolingDemo",
+          "boundary": "site_IT_AC_input",
+          "it_kW": 525,
+          "T_out_C": 15.2,
+          "solar_W_m2": 0,
+          "source": "synthetic"
+        },
+        {
+          "control_mode": "C",
+          "set_C": 23.7
+        }
+      ],
+      [
+        {
+          "start": "2026-02-01T00:00:13+08:00",
+          "duration_s": 880,
+          "site_id": "CoolingDemo",
+          "boundary": "site_IT_AC_input",
+          "it_kW": 525,
+          "T_out_C": 15.2,
+          "solar_W_m2": 0,
+          "source": "synthetic"
+        },
+        {
+          "control_mode": "C",
+          "set_C": 23.7
+        }
+      ]
+    ],
+    "state": {
+      "version": "cooling21/2.1.2",
+      "uid": "fe20dee7a5955d4343f2bed7c4bfd06b39becd70ea5eca7fea42ab44fcf78ae4",
+      "site_id": "CoolingDemo",
+      "start": "2026-02-01T00:00:00+08:00",
+      "T_C": 24.0,
+      "Q_prev_kW": 153.32315,
+      "mode": "FC",
+      "active": true,
+      "started": true,
+      "phase_us": 2000000,
+      "remaining_kW": 150.0,
+      "hold": {
+        "driver": [
+          160.0,
+          14.99,
+          0.0,
+          800.0,
+          24.0,
+          null
+        ],
+        "row": {
+          "Q_it_kW": 160.0,
+          "Q_env_kW": -7.658499999999999,
+          "Q_air_kW": -3.0183499999999994,
+          "Q_solar_kW": 0.0,
+          "Q_light_kW": 3.0,
+          "Q_other_kW": 1,
+          "Q_load_kW": 153.32315,
+          "Q_req_kW": 153.32315,
+          "selected": "FC",
+          "reason": "fc_hold",
+          "protection": 0,
+          "delta_K": 9.01,
+          "DX_status": "outside_domain",
+          "FC_status": "available",
+          "both_short": false,
+          "tied": false,
+          "trial_DX_kW": null,
+          "trial_FC_kW": null,
+          "thermal_short": false,
+          "cap_reentry_fraction": 0.005,
+          "fraction_source": "explicit",
+          "reentry_margin_kW": 4.0,
+          "fc_cap_lock_before": false,
+          "fc_reentry_blocked": false,
+          "fc_limited": false,
+          "fc_hardware_clipped": false,
+          "fc_temp_exit": false,
+          "fc_cap_exit_eligible": false,
+          "critical_C": 21.733803501801745,
+          "entry_C": 16,
+          "exit_C": 18,
+          "T_decision_C": 24.0,
+          "T_out_C": 14.99,
+          "r_K": 6.743803501801747,
+          "Q_margin_kW": 456.2628160000001,
+          "Q_unclipped_kW": 609.5859660000001,
+          "shared_kWth": 800,
+          "hardware_kWth": 800,
+          "entry_feasible": true,
+          "DX_valid": false,
+          "FC_valid": true,
+          "Q_DX_max_kW": 0.0,
+          "Q_FC_max_kW": 609.5859660000001,
+          "T_out_eff_C": null,
+          "fc_cap_lock": false,
+          "fc_lock_set": false,
+          "fc_lock_cleared": false,
+          "fc_limited_entry": false,
+          "fc_limited_takeover": false,
+          "previous_mode": "FC",
+          "mode": "FC",
+          "switched": 0,
+          "event": "",
+          "COP": 5.549452071428572,
+          "Q_act_kW": 153.32315,
+          "V_req_m3_s": 25.655054696584003,
+          "P_cool_kW": 27.628520442475082,
+          "forced_jump": false,
+          "ramp_limited": false,
+          "cap_active": false,
+          "cap_missed": false
+        },
+        "anchor": 24.0,
+        "origin_us": 0
+      },
+      "fc_cap_lock": false,
+      "fc_limited": false,
+      "checksum": "231733192c5ec0f393230c39cd5415f573570452139f0bad702342fbb89e7367"
+    },
+    "reject": false
+  },
+  "fixed_minute_lock": {
+    "config": {
+      "case_id": "C2R_DRY_3X34",
+      "site_id": "CoolingDemo",
+      "evidence": "synthetic_scenario",
+      "formal": false,
+      "template_note": "3 units, one-side effective air flow specified. No site calibration.",
+      "room": {
+        "length_m": 50,
+        "width_m": 20,
+        "height_m": 5,
+        "wall_exposed_m2": 700,
+        "roof_exposed_m2": 1000,
+        "wall_U_W_m2K": 0.5,
+        "roof_U_W_m2K": 0.5,
+        "solar_area_m2": 1000,
+        "solar_effective_fraction": 0.02,
+        "ach_per_h": 0.2,
+        "light_W_m2": 3,
+        "other_sensible_kW": 1,
+        "it_heat_fraction": 1,
+        "air_volume_m3": 5000,
+        "rho_kg_m3": 1.2,
+        "cp_kJ_kgK": 1.005
+      },
+      "mass": {
+        "mode": "C1",
+        "k_C": 5,
+        "components": null
+      },
+      "dx": {
+        "kind": "equivalent_air_cooled_DX_net_sensible_inclusive",
+        "n_enabled": 8,
+        "q_rated_per_unit_kW": 100,
+        "p_rated_per_unit_kW": 25,
+        "t_in_rated_C": 24,
+        "t_out_rated_C": 35,
+        "evap_gap_K": 12,
+        "cond_gap_K": 10,
+        "room_domain_C": [
+          20,
+          30
+        ],
+        "outside_domain_C": [
+          15,
+          45
+        ],
+        "available_cooling_kW": 800,
+        "auxiliary_included": true,
+        "part_load_factor": 1
+      },
+      "fc": {
+        "kind": "equivalent_dry_indirect_air_net_sensible",
+        "enabled": true,
+        "room_domain_C": [
+          20,
+          30
+        ],
+        "outside_domain_C": [
+          -10,
+          25
+        ],
+        "Q_limit_kWth": 400,
+        "parameter_source": "physical",
+        "profile": "dry_plate_3x34",
+        "unit_m3_s": 34,
+        "n_enabled": 3,
+        "epsilon_net": 0.55,
+        "rho_kg_m3": 1.2,
+        "cp_J_kgK": 1005,
+        "dp_eq_Pa": 700,
+        "eta_eq": 0.65,
+        "Vmax_m3_s": 102
+      },
+      "shared_capacity_kWth": 800,
+      "control": {
+        "initial_C": 24,
+        "normal_target_C": 24,
+        "scenario_band_C": [
+          22,
+          26
+        ],
+        "restore_tau_s": 180,
+        "ramp_kWth_s": 30,
+        "q_initial": "balanced",
+        "dt_s": 5,
+        "refine_dt_s": 2.5,
+        "recovery_tol_K": 0.1,
+        "recovery_tol_kWe": 1,
+        "hold_s": 300
+      },
+      "control_mode": "A",
+      "initial_preference": "DX",
+      "strategies": {
+        "fixed": {
+          "center_C": 17,
+          "half_band_K": 1,
+          "entry_margin_K": 2,
+          "cap_reentry_fraction": 0.005
+        },
+        "capacity": {
+          "entry_margin_K": 2,
+          "cap_reentry_fraction": 0.005
+        }
+      },
+      "weather_source": "synthetic_hourly_hold",
+      "timezone": "+08:00",
+      "start": "2026-01-01T00:00:00+08:00",
+      "end_exclusive": "2027-01-01T00:00:00+08:00",
+      "it_boundary": "site_IT_AC_input",
+      "annual_it_kWh": 3942000,
+      "parameter_role": "engineering_estimate"
+    },
+    "strategy": "fixed",
+    "records": [
+      [
+        {
+          "start": "2026-01-01T00:02:00+08:00",
+          "duration_s": 60,
+          "site_id": "CoolingDemo",
+          "boundary": "site_IT_AC_input",
+          "it_kW": 405.8725,
+          "T_out_C": 15.5,
+          "solar_W_m2": 0,
+          "source": "synthetic"
+        },
+        {}
+      ],
+      [
+        {
+          "start": "2026-01-01T00:03:00+08:00",
+          "duration_s": 60,
+          "site_id": "CoolingDemo",
+          "boundary": "site_IT_AC_input",
+          "it_kW": 403,
+          "T_out_C": 15.5,
+          "solar_W_m2": 0,
+          "source": "synthetic"
+        },
+        {}
+      ]
+    ],
+    "state": {
+      "version": "cooling21/2.1.2",
+      "uid": "38c81ac8eb2650028fcf9eaea1520c3681aba7acf0bfbe0b643d7e83d50870d3",
+      "site_id": "CoolingDemo",
+      "start": "2026-01-01T00:02:00+08:00",
+      "T_C": 24.0,
+      "Q_prev_kW": 400.19999999999993,
+      "mode": "DX",
+      "active": true,
+      "started": true,
+      "phase_us": 0,
+      "remaining_kW": 0,
+      "hold": null,
+      "fc_cap_lock": true,
+      "fc_limited": false,
+      "checksum": "d7c736f8dc8cb93d75e69db6d0c1628750d85c4ec3724ddc08658b3e2a281975"
+    },
+    "reject": false
+  },
+  "capacity_8s": {
+    "config": {
+      "case_id": "C2R_DRY_3X34",
+      "site_id": "CoolingDemo",
+      "evidence": "synthetic_scenario",
+      "formal": false,
+      "template_note": "3 units, one-side effective air flow specified. No site calibration.",
+      "room": {
+        "length_m": 50,
+        "width_m": 20,
+        "height_m": 5,
+        "wall_exposed_m2": 700,
+        "roof_exposed_m2": 1000,
+        "wall_U_W_m2K": 0.5,
+        "roof_U_W_m2K": 0.5,
+        "solar_area_m2": 1000,
+        "solar_effective_fraction": 0.02,
+        "ach_per_h": 0.2,
+        "light_W_m2": 3,
+        "other_sensible_kW": 1,
+        "it_heat_fraction": 1,
+        "air_volume_m3": 5000,
+        "rho_kg_m3": 1.2,
+        "cp_kJ_kgK": 1.005
+      },
+      "mass": {
+        "mode": "C1",
+        "k_C": 5,
+        "components": null
+      },
+      "dx": {
+        "kind": "equivalent_air_cooled_DX_net_sensible_inclusive",
+        "n_enabled": 8,
+        "q_rated_per_unit_kW": 100,
+        "p_rated_per_unit_kW": 25,
+        "t_in_rated_C": 24,
+        "t_out_rated_C": 35,
+        "evap_gap_K": 12,
+        "cond_gap_K": 10,
+        "room_domain_C": [
+          20,
+          30
+        ],
+        "outside_domain_C": [
+          15,
+          45
+        ],
+        "available_cooling_kW": 800,
+        "auxiliary_included": true,
+        "part_load_factor": 1
+      },
+      "fc": {
+        "kind": "equivalent_dry_indirect_air_net_sensible",
+        "enabled": true,
+        "room_domain_C": [
+          20,
+          30
+        ],
+        "outside_domain_C": [
+          -10,
+          25
+        ],
+        "Q_limit_kWth": 400,
+        "parameter_source": "physical",
+        "profile": "dry_plate_3x34",
+        "unit_m3_s": 34,
+        "n_enabled": 3,
+        "epsilon_net": 0.55,
+        "rho_kg_m3": 1.2,
+        "cp_J_kgK": 1005,
+        "dp_eq_Pa": 700,
+        "eta_eq": 0.65,
+        "Vmax_m3_s": 102
+      },
+      "shared_capacity_kWth": 800,
+      "control": {
+        "initial_C": 24,
+        "normal_target_C": 24,
+        "scenario_band_C": [
+          22,
+          26
+        ],
+        "restore_tau_s": 180,
+        "ramp_kWth_s": 30,
+        "q_initial": 200,
+        "dt_s": 5,
+        "refine_dt_s": 2.5,
+        "recovery_tol_K": 0.1,
+        "recovery_tol_kWe": 1,
+        "hold_s": 300
+      },
+      "control_mode": "A",
+      "initial_preference": "DX",
+      "strategies": {
+        "fixed": {
+          "center_C": 17,
+          "half_band_K": 1,
+          "entry_margin_K": 2,
+          "cap_reentry_fraction": 0.005
+        },
+        "capacity": {
+          "entry_margin_K": 2,
+          "cap_reentry_fraction": 0.005
+        }
+      },
+      "weather_source": "synthetic_hourly_hold",
+      "timezone": "+08:00",
+      "start": "2026-01-01T00:00:00+08:00",
+      "end_exclusive": "2027-01-01T00:00:00+08:00",
+      "it_boundary": "site_IT_AC_input",
+      "annual_it_kWh": 3942000,
+      "parameter_role": "engineering_estimate"
+    },
+    "strategy": "capacity",
+    "records": [
+      [
+        {
+          "start": "2026-01-01T00:00:06+08:00",
+          "duration_s": 2,
+          "site_id": "CoolingDemo",
+          "boundary": "site_IT_AC_input",
+          "it_kW": 405.8725,
+          "T_out_C": 15.5,
+          "solar_W_m2": 0,
+          "source": "synthetic"
+        },
+        {}
+      ]
+    ],
+    "state": {
+      "version": "cooling21/2.1.2",
+      "uid": "d5b1b4bc005010db403a8b4bd055e85e466294613c10d0ad82527899242e904c",
+      "site_id": "CoolingDemo",
+      "start": "2026-01-01T00:00:06+08:00",
+      "T_C": 24.008212824765064,
+      "Q_prev_kW": 401.17354676616907,
+      "mode": "DX",
+      "active": true,
+      "started": true,
+      "phase_us": 1000000,
+      "remaining_kW": 98.82645323383093,
+      "hold": {
+        "driver": [
+          405.8725,
+          15.5,
+          0.0,
+          800.0,
+          24.0,
+          null
+        ],
+        "row": {
+          "Q_it_kW": 405.8725,
+          "Q_env_kW": -7.232019900497511,
+          "Q_air_kW": -2.8502666666666663,
+          "Q_solar_kW": 0.0,
+          "Q_light_kW": 3.0,
+          "Q_other_kW": 1,
+          "Q_load_kW": 399.79021343283586,
+          "Q_req_kW": 401.17354676616907,
+          "selected": "DX",
+          "reason": "fc_short_or_invalid",
+          "protection": 0,
+          "delta_K": 8.508258706467661,
+          "DX_status": "available",
+          "FC_status": "available",
+          "both_short": false,
+          "tied": false,
+          "trial_DX_kW": null,
+          "trial_FC_kW": null,
+          "thermal_short": false,
+          "cap_reentry_fraction": 0.005,
+          "fraction_source": "explicit",
+          "reentry_margin_kW": 2.0,
+          "fc_cap_lock_before": true,
+          "fc_reentry_blocked": false,
+          "fc_limited": false,
+          "fc_hardware_clipped": true,
+          "fc_temp_exit": false,
+          "fc_cap_exit_eligible": true,
+          "critical_C": 18.078703470671464,
+          "entry_C": 16.078703470671464,
+          "exit_C": 18.078703470671464,
+          "T_decision_C": 24.00825870646766,
+          "T_out_C": 15.5,
+          "r_K": 2.5787034706714635,
+          "Q_margin_kW": -1.1735467661690677,
+          "Q_unclipped_kW": 575.639856,
+          "shared_kWth": 800,
+          "hardware_kWth": 400,
+          "entry_feasible": true,
+          "DX_valid": true,
+          "FC_valid": true,
+          "Q_DX_max_kW": 800,
+          "Q_FC_max_kW": 400,
+          "T_out_eff_C": 15.5,
+          "fc_cap_lock": true,
+          "fc_lock_set": false,
+          "fc_lock_cleared": false,
+          "fc_limited_entry": false,
+          "fc_limited_takeover": false,
+          "previous_mode": "DX",
+          "mode": "DX",
+          "switched": 0,
+          "event": "",
+          "COP": 9.7840464178065,
+          "Q_act_kW": 401.17354676616907,
+          "V_req_m3_s": 0.0,
+          "P_cool_kW": 41.00282537867484,
+          "forced_jump": false,
+          "ramp_limited": false,
+          "cap_active": false,
+          "cap_missed": false
+        },
+        "anchor": 24.00825870646766,
+        "origin_us": 0
+      },
+      "fc_cap_lock": true,
+      "fc_limited": false,
+      "checksum": "3676f7326fb3f2a4733115407becb55109ac1dcadf5001ba7b53046c1e96dd50"
+    },
+    "reject": false
+  },
+  "capacity_10s": {
+    "config": {
+      "case_id": "C2R_DRY_3X34",
+      "site_id": "CoolingDemo",
+      "evidence": "synthetic_scenario",
+      "formal": false,
+      "template_note": "3 units, one-side effective air flow specified. No site calibration.",
+      "room": {
+        "length_m": 50,
+        "width_m": 20,
+        "height_m": 5,
+        "wall_exposed_m2": 700,
+        "roof_exposed_m2": 1000,
+        "wall_U_W_m2K": 0.5,
+        "roof_U_W_m2K": 0.5,
+        "solar_area_m2": 1000,
+        "solar_effective_fraction": 0.02,
+        "ach_per_h": 0.2,
+        "light_W_m2": 3,
+        "other_sensible_kW": 1,
+        "it_heat_fraction": 1,
+        "air_volume_m3": 5000,
+        "rho_kg_m3": 1.2,
+        "cp_kJ_kgK": 1.005
+      },
+      "mass": {
+        "mode": "C1",
+        "k_C": 5,
+        "components": null
+      },
+      "dx": {
+        "kind": "equivalent_air_cooled_DX_net_sensible_inclusive",
+        "n_enabled": 8,
+        "q_rated_per_unit_kW": 100,
+        "p_rated_per_unit_kW": 25,
+        "t_in_rated_C": 24,
+        "t_out_rated_C": 35,
+        "evap_gap_K": 12,
+        "cond_gap_K": 10,
+        "room_domain_C": [
+          20,
+          30
+        ],
+        "outside_domain_C": [
+          15,
+          45
+        ],
+        "available_cooling_kW": 800,
+        "auxiliary_included": true,
+        "part_load_factor": 1
+      },
+      "fc": {
+        "kind": "equivalent_dry_indirect_air_net_sensible",
+        "enabled": true,
+        "room_domain_C": [
+          20,
+          30
+        ],
+        "outside_domain_C": [
+          -10,
+          25
+        ],
+        "Q_limit_kWth": 400,
+        "parameter_source": "physical",
+        "profile": "dry_plate_3x34",
+        "unit_m3_s": 34,
+        "n_enabled": 3,
+        "epsilon_net": 0.55,
+        "rho_kg_m3": 1.2,
+        "cp_J_kgK": 1005,
+        "dp_eq_Pa": 700,
+        "eta_eq": 0.65,
+        "Vmax_m3_s": 102
+      },
+      "shared_capacity_kWth": 800,
+      "control": {
+        "initial_C": 24,
+        "normal_target_C": 24,
+        "scenario_band_C": [
+          22,
+          26
+        ],
+        "restore_tau_s": 180,
+        "ramp_kWth_s": 30,
+        "q_initial": 200,
+        "dt_s": 5,
+        "refine_dt_s": 2.5,
+        "recovery_tol_K": 0.1,
+        "recovery_tol_kWe": 1,
+        "hold_s": 300
+      },
+      "control_mode": "A",
+      "initial_preference": "DX",
+      "strategies": {
+        "fixed": {
+          "center_C": 17,
+          "half_band_K": 1,
+          "entry_margin_K": 2,
+          "cap_reentry_fraction": 0.005
+        },
+        "capacity": {
+          "entry_margin_K": 2,
+          "cap_reentry_fraction": 0.005
+        }
+      },
+      "weather_source": "synthetic_hourly_hold",
+      "timezone": "+08:00",
+      "start": "2026-01-01T00:00:00+08:00",
+      "end_exclusive": "2027-01-01T00:00:00+08:00",
+      "it_boundary": "site_IT_AC_input",
+      "annual_it_kWh": 3942000,
+      "parameter_role": "engineering_estimate"
+    },
+    "strategy": "capacity",
+    "records": [
+      [
+        {
+          "start": "2026-01-01T00:00:06+08:00",
+          "duration_s": 2,
+          "site_id": "CoolingDemo",
+          "boundary": "site_IT_AC_input",
+          "it_kW": 405.8725,
+          "T_out_C": 15.5,
+          "solar_W_m2": 0,
+          "source": "synthetic"
+        },
+        {}
+      ],
+      [
+        {
+          "start": "2026-01-01T00:00:08+08:00",
+          "duration_s": 2,
+          "site_id": "CoolingDemo",
+          "boundary": "site_IT_AC_input",
+          "it_kW": 405.8725,
+          "T_out_C": 15.5,
+          "solar_W_m2": 0,
+          "source": "synthetic"
+        },
+        {}
+      ]
+    ],
+    "state": {
+      "version": "cooling21/2.1.2",
+      "uid": "d5b1b4bc005010db403a8b4bd055e85e466294613c10d0ad82527899242e904c",
+      "site_id": "CoolingDemo",
+      "start": "2026-01-01T00:00:06+08:00",
+      "T_C": 24.008212824765064,
+      "Q_prev_kW": 401.17354676616907,
+      "mode": "DX",
+      "active": true,
+      "started": true,
+      "phase_us": 1000000,
+      "remaining_kW": 98.82645323383093,
+      "hold": {
+        "driver": [
+          405.8725,
+          15.5,
+          0.0,
+          800.0,
+          24.0,
+          null
+        ],
+        "row": {
+          "Q_it_kW": 405.8725,
+          "Q_env_kW": -7.232019900497511,
+          "Q_air_kW": -2.8502666666666663,
+          "Q_solar_kW": 0.0,
+          "Q_light_kW": 3.0,
+          "Q_other_kW": 1,
+          "Q_load_kW": 399.79021343283586,
+          "Q_req_kW": 401.17354676616907,
+          "selected": "DX",
+          "reason": "fc_short_or_invalid",
+          "protection": 0,
+          "delta_K": 8.508258706467661,
+          "DX_status": "available",
+          "FC_status": "available",
+          "both_short": false,
+          "tied": false,
+          "trial_DX_kW": null,
+          "trial_FC_kW": null,
+          "thermal_short": false,
+          "cap_reentry_fraction": 0.005,
+          "fraction_source": "explicit",
+          "reentry_margin_kW": 2.0,
+          "fc_cap_lock_before": true,
+          "fc_reentry_blocked": false,
+          "fc_limited": false,
+          "fc_hardware_clipped": true,
+          "fc_temp_exit": false,
+          "fc_cap_exit_eligible": true,
+          "critical_C": 18.078703470671464,
+          "entry_C": 16.078703470671464,
+          "exit_C": 18.078703470671464,
+          "T_decision_C": 24.00825870646766,
+          "T_out_C": 15.5,
+          "r_K": 2.5787034706714635,
+          "Q_margin_kW": -1.1735467661690677,
+          "Q_unclipped_kW": 575.639856,
+          "shared_kWth": 800,
+          "hardware_kWth": 400,
+          "entry_feasible": true,
+          "DX_valid": true,
+          "FC_valid": true,
+          "Q_DX_max_kW": 800,
+          "Q_FC_max_kW": 400,
+          "T_out_eff_C": 15.5,
+          "fc_cap_lock": true,
+          "fc_lock_set": false,
+          "fc_lock_cleared": false,
+          "fc_limited_entry": false,
+          "fc_limited_takeover": false,
+          "previous_mode": "DX",
+          "mode": "DX",
+          "switched": 0,
+          "event": "",
+          "COP": 9.7840464178065,
+          "Q_act_kW": 401.17354676616907,
+          "V_req_m3_s": 0.0,
+          "P_cool_kW": 41.00282537867484,
+          "forced_jump": false,
+          "ramp_limited": false,
+          "cap_active": false,
+          "cap_missed": false
+        },
+        "anchor": 24.00825870646766,
+        "origin_us": 0
+      },
+      "fc_cap_lock": true,
+      "fc_limited": false,
+      "checksum": "3676f7326fb3f2a4733115407becb55109ac1dcadf5001ba7b53046c1e96dd50"
+    },
+    "reject": false
+  },
+  "capacity_900s": {
+    "config": {
+      "case_id": "C2R_DRY_3X34",
+      "site_id": "CoolingDemo",
+      "evidence": "synthetic_scenario",
+      "formal": false,
+      "template_note": "3 units, one-side effective air flow specified. No site calibration.",
+      "room": {
+        "length_m": 50,
+        "width_m": 20,
+        "height_m": 5,
+        "wall_exposed_m2": 700,
+        "roof_exposed_m2": 1000,
+        "wall_U_W_m2K": 0.5,
+        "roof_U_W_m2K": 0.5,
+        "solar_area_m2": 1000,
+        "solar_effective_fraction": 0.02,
+        "ach_per_h": 0.2,
+        "light_W_m2": 3,
+        "other_sensible_kW": 1,
+        "it_heat_fraction": 1,
+        "air_volume_m3": 5000,
+        "rho_kg_m3": 1.2,
+        "cp_kJ_kgK": 1.005
+      },
+      "mass": {
+        "mode": "C1",
+        "k_C": 5,
+        "components": null
+      },
+      "dx": {
+        "kind": "equivalent_air_cooled_DX_net_sensible_inclusive",
+        "n_enabled": 8,
+        "q_rated_per_unit_kW": 100,
+        "p_rated_per_unit_kW": 25,
+        "t_in_rated_C": 24,
+        "t_out_rated_C": 35,
+        "evap_gap_K": 12,
+        "cond_gap_K": 10,
+        "room_domain_C": [
+          20,
+          30
+        ],
+        "outside_domain_C": [
+          15,
+          45
+        ],
+        "available_cooling_kW": 800,
+        "auxiliary_included": true,
+        "part_load_factor": 1
+      },
+      "fc": {
+        "kind": "equivalent_dry_indirect_air_net_sensible",
+        "enabled": true,
+        "room_domain_C": [
+          20,
+          30
+        ],
+        "outside_domain_C": [
+          -10,
+          25
+        ],
+        "Q_limit_kWth": 800,
+        "parameter_source": "physical",
+        "profile": "dry_plate_3x34",
+        "unit_m3_s": 34,
+        "n_enabled": 3,
+        "epsilon_net": 0.55,
+        "rho_kg_m3": 1.2,
+        "cp_J_kgK": 1005,
+        "dp_eq_Pa": 700,
+        "eta_eq": 0.65,
+        "Vmax_m3_s": 102
+      },
+      "shared_capacity_kWth": 800,
+      "control": {
+        "initial_C": 24,
+        "normal_target_C": 24,
+        "scenario_band_C": [
+          22,
+          26
+        ],
+        "restore_tau_s": 180,
+        "ramp_kWth_s": 30,
+        "q_initial": "balanced",
+        "dt_s": 5,
+        "refine_dt_s": 2.5,
+        "recovery_tol_K": 0.1,
+        "recovery_tol_kWe": 1,
+        "hold_s": 300
+      },
+      "control_mode": "A",
+      "initial_preference": "DX",
+      "strategies": {
+        "fixed": {
+          "center_C": 17,
+          "half_band_K": 1,
+          "entry_margin_K": 2,
+          "cap_reentry_fraction": 0.005
+        },
+        "capacity": {
+          "entry_margin_K": 2,
+          "cap_reentry_fraction": 0.005
+        }
+      },
+      "weather_source": "synthetic_hourly_hold",
+      "timezone": "+08:00",
+      "start": "2026-01-01T00:00:00+08:00",
+      "end_exclusive": "2027-01-01T00:00:00+08:00",
+      "it_boundary": "site_IT_AC_input",
+      "annual_it_kWh": 3942000,
+      "parameter_role": "engineering_estimate"
+    },
+    "strategy": "capacity",
+    "records": [
+      [
+        {
+          "start": "2026-01-01T00:15:07+08:00",
+          "duration_s": 893,
+          "site_id": "CoolingDemo",
+          "boundary": "site_IT_AC_input",
+          "it_kW": 614,
+          "T_out_C": 14.99,
+          "solar_W_m2": 0,
+          "source": "synthetic"
+        },
+        {}
+      ]
+    ],
+    "state": {
+      "version": "cooling21/2.1.2",
+      "uid": "efec8fb3fdfdda037dde5967c10ae40be5175a1585e23a9a608a7de3ebe8619d",
+      "site_id": "CoolingDemo",
+      "start": "2026-01-01T00:15:07+08:00",
+      "T_C": 24.06294781383299,
+      "Q_prev_kW": 443.32315,
+      "mode": "FC",
+      "active": true,
+      "started": true,
+      "phase_us": 2000000,
+      "remaining_kW": 0.0,
+      "hold": {
+        "driver": [
+          614.0,
+          14.99,
+          0.0,
+          800.0,
+          24.0,
+          null
+        ],
+        "row": {
+          "Q_it_kW": 614.0,
+          "Q_env_kW": -7.702762023217247,
+          "Q_air_kW": -3.035794444444444,
+          "Q_solar_kW": 0.0,
+          "Q_light_kW": 3.0,
+          "Q_other_kW": 1,
+          "Q_load_kW": 607.2614435323383,
+          "Q_req_kW": 615.9836657545605,
+          "selected": "FC",
+          "reason": "fc_limited_low_ambient",
+          "protection": 0,
+          "delta_K": 9.06207296849088,
+          "DX_status": "outside_domain",
+          "FC_status": "available",
+          "both_short": false,
+          "tied": false,
+          "trial_DX_kW": null,
+          "trial_FC_kW": null,
+          "thermal_short": true,
+          "cap_reentry_fraction": 0.005,
+          "fraction_source": "explicit",
+          "reentry_margin_kW": 4.0,
+          "fc_cap_lock_before": false,
+          "fc_reentry_blocked": false,
+          "fc_limited": true,
+          "fc_hardware_clipped": false,
+          "fc_temp_exit": false,
+          "fc_cap_exit_eligible": false,
+          "critical_C": 14.947511613729327,
+          "entry_C": 12.947511613729327,
+          "exit_C": 14.947511613729327,
+          "T_decision_C": 24.05207296849088,
+          "T_out_C": 14.99,
+          "r_K": -0.04248838627067286,
+          "Q_margin_kW": -2.874619754560399,
+          "Q_unclipped_kW": 613.1090460000001,
+          "shared_kWth": 800,
+          "hardware_kWth": 800,
+          "entry_feasible": false,
+          "DX_valid": false,
+          "FC_valid": true,
+          "Q_DX_max_kW": 0.0,
+          "Q_FC_max_kW": 613.1090460000001,
+          "T_out_eff_C": null,
+          "fc_cap_lock": false,
+          "fc_lock_set": false,
+          "fc_lock_cleared": false,
+          "fc_limited_entry": false,
+          "fc_limited_takeover": false,
+          "previous_mode": "FC",
+          "mode": "FC",
+          "switched": 0,
+          "event": "",
+          "COP": 5.5815249285714295,
+          "Q_act_kW": 443.32315,
+          "V_req_m3_s": 73.75353796362025,
+          "P_cool_kW": 79.42688703774488,
+          "forced_jump": false,
+          "ramp_limited": true,
+          "cap_active": false,
+          "cap_missed": false
+        },
+        "anchor": 24.05207296849088,
+        "origin_us": 0
+      },
+      "fc_cap_lock": false,
+      "fc_limited": true,
+      "checksum": "b89a52354f0d6fca07f0ce741af4dbe91d9dd8547c5b26f527be490521358a3d"
+    },
+    "reject": false
+  },
+  "capacity_midnight": {
+    "config": {
+      "case_id": "C2R_DRY_3X34",
+      "site_id": "CoolingDemo",
+      "evidence": "synthetic_scenario",
+      "formal": false,
+      "template_note": "3 units, one-side effective air flow specified. No site calibration.",
+      "room": {
+        "length_m": 50,
+        "width_m": 20,
+        "height_m": 5,
+        "wall_exposed_m2": 700,
+        "roof_exposed_m2": 1000,
+        "wall_U_W_m2K": 0.5,
+        "roof_U_W_m2K": 0.5,
+        "solar_area_m2": 1000,
+        "solar_effective_fraction": 0.02,
+        "ach_per_h": 0.2,
+        "light_W_m2": 3,
+        "other_sensible_kW": 1,
+        "it_heat_fraction": 1,
+        "air_volume_m3": 5000,
+        "rho_kg_m3": 1.2,
+        "cp_kJ_kgK": 1.005
+      },
+      "mass": {
+        "mode": "C1",
+        "k_C": 5,
+        "components": null
+      },
+      "dx": {
+        "kind": "equivalent_air_cooled_DX_net_sensible_inclusive",
+        "n_enabled": 8,
+        "q_rated_per_unit_kW": 100,
+        "p_rated_per_unit_kW": 25,
+        "t_in_rated_C": 24,
+        "t_out_rated_C": 35,
+        "evap_gap_K": 12,
+        "cond_gap_K": 10,
+        "room_domain_C": [
+          20,
+          30
+        ],
+        "outside_domain_C": [
+          15,
+          45
+        ],
+        "available_cooling_kW": 800,
+        "auxiliary_included": true,
+        "part_load_factor": 1
+      },
+      "fc": {
+        "kind": "equivalent_dry_indirect_air_net_sensible",
+        "enabled": true,
+        "room_domain_C": [
+          20,
+          30
+        ],
+        "outside_domain_C": [
+          -10,
+          25
+        ],
+        "Q_limit_kWth": 800,
+        "parameter_source": "physical",
+        "profile": "dry_plate_3x34",
+        "unit_m3_s": 34,
+        "n_enabled": 3,
+        "epsilon_net": 0.55,
+        "rho_kg_m3": 1.2,
+        "cp_J_kgK": 1005,
+        "dp_eq_Pa": 700,
+        "eta_eq": 0.65,
+        "Vmax_m3_s": 102
+      },
+      "shared_capacity_kWth": 800,
+      "control": {
+        "initial_C": 24,
+        "normal_target_C": 24,
+        "scenario_band_C": [
+          22,
+          26
+        ],
+        "restore_tau_s": 180,
+        "ramp_kWth_s": 30,
+        "q_initial": "balanced",
+        "dt_s": 5,
+        "refine_dt_s": 2.5,
+        "recovery_tol_K": 0.1,
+        "recovery_tol_kWe": 1,
+        "hold_s": 300
+      },
+      "control_mode": "A",
+      "initial_preference": "DX",
+      "strategies": {
+        "fixed": {
+          "center_C": 17,
+          "half_band_K": 1,
+          "entry_margin_K": 2,
+          "cap_reentry_fraction": 0.005
+        },
+        "capacity": {
+          "entry_margin_K": 2,
+          "cap_reentry_fraction": 0.005
+        }
+      },
+      "weather_source": "synthetic_hourly_hold",
+      "timezone": "+08:00",
+      "start": "2026-01-31T23:59:53+08:00",
+      "end_exclusive": "2026-02-01T00:14:53+08:00",
+      "it_boundary": "site_IT_AC_input",
+      "annual_it_kWh": 3942000,
+      "parameter_role": "engineering_estimate"
+    },
+    "strategy": "capacity",
+    "records": [
+      [
+        {
+          "start": "2026-02-01T00:00:00+08:00",
+          "duration_s": 2,
+          "site_id": "CoolingDemo",
+          "boundary": "site_IT_AC_input",
+          "it_kW": 628,
+          "T_out_C": 14.8,
+          "solar_W_m2": 0,
+          "source": "synthetic"
+        },
+        {
+          "control_mode": "B",
+          "cap_kW": 22
+        }
+      ],
+      [
+        {
+          "start": "2026-02-01T00:00:02+08:00",
+          "duration_s": 8,
+          "site_id": "CoolingDemo",
+          "boundary": "site_IT_AC_input",
+          "it_kW": 628,
+          "T_out_C": 14.8,
+          "solar_W_m2": 0,
+          "source": "synthetic"
+        },
+        {
+          "control_mode": "B",
+          "cap_kW": 22
+        }
+      ],
+      [
+        {
+          "start": "2026-02-01T00:00:10+08:00",
+          "duration_s": 3,
+          "site_id": "CoolingDemo",
+          "boundary": "site_IT_AC_input",
+          "it_kW": 525,
+          "T_out_C": 15.2,
+          "solar_W_m2": 0,
+          "source": "synthetic"
+        },
+        {
+          "control_mode": "C",
+          "set_C": 23.7
+        }
+      ],
+      [
+        {
+          "start": "2026-02-01T00:00:13+08:00",
+          "duration_s": 880,
+          "site_id": "CoolingDemo",
+          "boundary": "site_IT_AC_input",
+          "it_kW": 525,
+          "T_out_C": 15.2,
+          "solar_W_m2": 0,
+          "source": "synthetic"
+        },
+        {
+          "control_mode": "C",
+          "set_C": 23.7
+        }
+      ]
+    ],
+    "state": {
+      "version": "cooling21/2.1.2",
+      "uid": "e480aeeb06ee8d97c018a56baeee9ffdef78a070b4dcafdb0fc13dd720caaab9",
+      "site_id": "CoolingDemo",
+      "start": "2026-02-01T00:00:00+08:00",
+      "T_C": 24.0,
+      "Q_prev_kW": 153.32315,
+      "mode": "FC",
+      "active": true,
+      "started": true,
+      "phase_us": 2000000,
+      "remaining_kW": 150.0,
+      "hold": {
+        "driver": [
+          160.0,
+          14.99,
+          0.0,
+          800.0,
+          24.0,
+          null
+        ],
+        "row": {
+          "Q_it_kW": 160.0,
+          "Q_env_kW": -7.658499999999999,
+          "Q_air_kW": -3.0183499999999994,
+          "Q_solar_kW": 0.0,
+          "Q_light_kW": 3.0,
+          "Q_other_kW": 1,
+          "Q_load_kW": 153.32315,
+          "Q_req_kW": 153.32315,
+          "selected": "FC",
+          "reason": "fc_hold",
+          "protection": 0,
+          "delta_K": 9.01,
+          "DX_status": "outside_domain",
+          "FC_status": "available",
+          "both_short": false,
+          "tied": false,
+          "trial_DX_kW": null,
+          "trial_FC_kW": null,
+          "thermal_short": false,
+          "cap_reentry_fraction": 0.005,
+          "fraction_source": "explicit",
+          "reentry_margin_kW": 4.0,
+          "fc_cap_lock_before": false,
+          "fc_reentry_blocked": false,
+          "fc_limited": false,
+          "fc_hardware_clipped": false,
+          "fc_temp_exit": false,
+          "fc_cap_exit_eligible": false,
+          "critical_C": 21.733803501801745,
+          "entry_C": 19.733803501801745,
+          "exit_C": 21.733803501801745,
+          "T_decision_C": 24.0,
+          "T_out_C": 14.99,
+          "r_K": 6.743803501801747,
+          "Q_margin_kW": 456.2628160000001,
+          "Q_unclipped_kW": 609.5859660000001,
+          "shared_kWth": 800,
+          "hardware_kWth": 800,
+          "entry_feasible": true,
+          "DX_valid": false,
+          "FC_valid": true,
+          "Q_DX_max_kW": 0.0,
+          "Q_FC_max_kW": 609.5859660000001,
+          "T_out_eff_C": null,
+          "fc_cap_lock": false,
+          "fc_lock_set": false,
+          "fc_lock_cleared": false,
+          "fc_limited_entry": false,
+          "fc_limited_takeover": false,
+          "previous_mode": "FC",
+          "mode": "FC",
+          "switched": 0,
+          "event": "",
+          "COP": 5.549452071428572,
+          "Q_act_kW": 153.32315,
+          "V_req_m3_s": 25.655054696584003,
+          "P_cool_kW": 27.628520442475082,
+          "forced_jump": false,
+          "ramp_limited": false,
+          "cap_active": false,
+          "cap_missed": false
+        },
+        "anchor": 24.0,
+        "origin_us": 0
+      },
+      "fc_cap_lock": false,
+      "fc_limited": false,
+      "checksum": "3a4a37a35ef6529be80f4b456033a2ff9bfbe16d430222f9c8d9c32ca090f93e"
+    },
+    "reject": false
+  },
+  "capacity_minute_lock": {
+    "config": {
+      "case_id": "C2R_DRY_3X34",
+      "site_id": "CoolingDemo",
+      "evidence": "synthetic_scenario",
+      "formal": false,
+      "template_note": "3 units, one-side effective air flow specified. No site calibration.",
+      "room": {
+        "length_m": 50,
+        "width_m": 20,
+        "height_m": 5,
+        "wall_exposed_m2": 700,
+        "roof_exposed_m2": 1000,
+        "wall_U_W_m2K": 0.5,
+        "roof_U_W_m2K": 0.5,
+        "solar_area_m2": 1000,
+        "solar_effective_fraction": 0.02,
+        "ach_per_h": 0.2,
+        "light_W_m2": 3,
+        "other_sensible_kW": 1,
+        "it_heat_fraction": 1,
+        "air_volume_m3": 5000,
+        "rho_kg_m3": 1.2,
+        "cp_kJ_kgK": 1.005
+      },
+      "mass": {
+        "mode": "C1",
+        "k_C": 5,
+        "components": null
+      },
+      "dx": {
+        "kind": "equivalent_air_cooled_DX_net_sensible_inclusive",
+        "n_enabled": 8,
+        "q_rated_per_unit_kW": 100,
+        "p_rated_per_unit_kW": 25,
+        "t_in_rated_C": 24,
+        "t_out_rated_C": 35,
+        "evap_gap_K": 12,
+        "cond_gap_K": 10,
+        "room_domain_C": [
+          20,
+          30
+        ],
+        "outside_domain_C": [
+          15,
+          45
+        ],
+        "available_cooling_kW": 800,
+        "auxiliary_included": true,
+        "part_load_factor": 1
+      },
+      "fc": {
+        "kind": "equivalent_dry_indirect_air_net_sensible",
+        "enabled": true,
+        "room_domain_C": [
+          20,
+          30
+        ],
+        "outside_domain_C": [
+          -10,
+          25
+        ],
+        "Q_limit_kWth": 400,
+        "parameter_source": "physical",
+        "profile": "dry_plate_3x34",
+        "unit_m3_s": 34,
+        "n_enabled": 3,
+        "epsilon_net": 0.55,
+        "rho_kg_m3": 1.2,
+        "cp_J_kgK": 1005,
+        "dp_eq_Pa": 700,
+        "eta_eq": 0.65,
+        "Vmax_m3_s": 102
+      },
+      "shared_capacity_kWth": 800,
+      "control": {
+        "initial_C": 24,
+        "normal_target_C": 24,
+        "scenario_band_C": [
+          22,
+          26
+        ],
+        "restore_tau_s": 180,
+        "ramp_kWth_s": 30,
+        "q_initial": "balanced",
+        "dt_s": 5,
+        "refine_dt_s": 2.5,
+        "recovery_tol_K": 0.1,
+        "recovery_tol_kWe": 1,
+        "hold_s": 300
+      },
+      "control_mode": "A",
+      "initial_preference": "DX",
+      "strategies": {
+        "fixed": {
+          "center_C": 17,
+          "half_band_K": 1,
+          "entry_margin_K": 2,
+          "cap_reentry_fraction": 0.005
+        },
+        "capacity": {
+          "entry_margin_K": 2,
+          "cap_reentry_fraction": 0.005
+        }
+      },
+      "weather_source": "synthetic_hourly_hold",
+      "timezone": "+08:00",
+      "start": "2026-01-01T00:00:00+08:00",
+      "end_exclusive": "2027-01-01T00:00:00+08:00",
+      "it_boundary": "site_IT_AC_input",
+      "annual_it_kWh": 3942000,
+      "parameter_role": "engineering_estimate"
+    },
+    "strategy": "capacity",
+    "records": [
+      [
+        {
+          "start": "2026-01-01T00:02:00+08:00",
+          "duration_s": 60,
+          "site_id": "CoolingDemo",
+          "boundary": "site_IT_AC_input",
+          "it_kW": 405.8725,
+          "T_out_C": 15.5,
+          "solar_W_m2": 0,
+          "source": "synthetic"
+        },
+        {}
+      ],
+      [
+        {
+          "start": "2026-01-01T00:03:00+08:00",
+          "duration_s": 60,
+          "site_id": "CoolingDemo",
+          "boundary": "site_IT_AC_input",
+          "it_kW": 403,
+          "T_out_C": 15.5,
+          "solar_W_m2": 0,
+          "source": "synthetic"
+        },
+        {}
+      ]
+    ],
+    "state": {
+      "version": "cooling21/2.1.2",
+      "uid": "b4145abb526b56ae352cc069b8f192f3cae6b318a48b68e016c55ba1a251ff67",
+      "site_id": "CoolingDemo",
+      "start": "2026-01-01T00:02:00+08:00",
+      "T_C": 24.0,
+      "Q_prev_kW": 400.19999999999993,
+      "mode": "DX",
+      "active": true,
+      "started": true,
+      "phase_us": 0,
+      "remaining_kW": 0,
+      "hold": null,
+      "fc_cap_lock": true,
+      "fc_limited": false,
+      "checksum": "51f148da2c632f3a2e52145d1e185c2e1898fe9262e1dceb603c8bd9cb4af232"
+    },
+    "reject": false
+  }
+}

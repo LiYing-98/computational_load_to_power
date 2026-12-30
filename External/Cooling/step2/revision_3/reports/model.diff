@@ -1,0 +1,592 @@
+--- revision_2/src/bridge21.py
++++ revision_3/src/bridge21.py
+@@ -90,6 +90,12 @@
+         row["set_C"]=a.get("set_C",c.target)
+         row["control_mode"] = a["control_mode"]
+         row["it_kWh"] = x["it_kW"]*x["duration_s"]/3600 if x["it_kW"] is not None else None
++        row["diagnostics"] = c.diagnostics
++        row["uid"] = c.uid
++        row["T_out_eff_C"] = c.effective(x["T_out_C"]) if y["DX_s"]>0 else None
++        row["mode_reasons"] = ",".join(dict.fromkeys(seg["reason"] for seg in y["segments"]))
++        row["cop_floor_C"] = c.cop_min_outdoor_C
++        row["cop_floor_source"] = c.audit["dx.cop_min_outdoor_C"]["source"]
+         yield row, y["next_state"]
+ 
+ 
+@@ -111,7 +117,8 @@
+     for row, state in batch(site,readrows(d/"site/weather.csv"),readrows(d/"it_hourly.csv"),
+                             c,spec["end_exclusive"],readrows(d/"actions.csv") if (d/"actions.csv").exists() else (),
+                             resume):
+-        rows.append(row)
++        rows.append({k:v for k,v in row.items() if k!="diagnostics"})
+     args.out.mkdir(parents=True)
+-    table(args.out/"windows.csv", rows)
++    save(args.out/"diagnostics.json", c.diagnostics)
++    table(args.out/"windows.csv", rows, list(dict.fromkeys(k for row in rows for k in row)))
+     save(args.out/"next_state.json",state)
+--- revision_2/src/cooling21.py
++++ revision_3/src/cooling21.py
+@@ -1,70 +1,101 @@
+ """Dry indirect air / DX. Each decision uses only the current input and carried state."""
+-from math import fsum
++from math import fsum, isclose
+ from datetime import timedelta
+-from settings21 import Config, VERSION, MODES, num, inside, require, stamp, micros, digest
+-
+-
+-def choose(c, last, ti, to, req, available, fc_cap_lock=False):
+-    """Unrounded selector; no COP is evaluated here."""
++from settings21 import Config, VERSION, MODES, num, inside, require, stamp, micros, digest, temperature
++
++
++def feasible(c, mode, ti, to, req, maximum, previous, delta, cap):
++    """Pure single-source trial. No state update, event or ramp debit here."""
++    lower = max(0., previous-delta)
++    raw = min(req,maximum)
++    physical = min(max(raw,lower),previous+delta,maximum)
++    cop = None
++    if physical:
++        cop = c.device.cop(ti-to) if mode=="FC" else c.eta*c.ideal(ti,c.effective(to))
++    actual = physical if cap is None or not physical else min(physical,max(lower,cap*cop))
++    return raw,physical,actual,cop
++
++
++def choose(c, last, ti, to, req, available, fc_cap_lock=False, *,
++           previous=0., delta=float("inf"), cap=None, active=True):
++    """Select on unrounded heat limits. Use delivered heat only for a double shortage."""
+     require(last in MODES, "unknown previous mode")
+-    num(ti, *c.indoor)
+-    num(to, -273.149999)
+-    num(req, 0)
+-    lim = min(c.shared, num(available, 0))
+-    dx_valid = (inside(to, c.outdoor) and to+c.dc > ti-c.de > -273.15)
+-    dx = min(lim, c.dx)
+-    fc_valid,fc = c.device.capacity(ti,to,c.shared,available) if c.enabled else (False,0.)
+-    enough = fc>0 and fc>=req
+-    critical=ti-req/c.K if c.enabled else None
+-    margin=ti-to-req/c.K if c.enabled else None
+-    fixed=c.strategy=="fixed"
+-    entry=critical-c.H if c.enabled else None
++    require(type(fc_cap_lock) is bool, "capacity lock must be boolean")
++    num(ti,*c.indoor)
++    temperature("T_out_C",to)
++    num(req,0)
++    lim = min(c.shared,num(available,0))
++    real_dx = inside(to,c.outdoor)
++    dx_valid = bool(real_dx and c.dx>0 and lim and c.effective(to)+c.dc>ti-c.de>-273.15)
++    dx = min(lim,c.dx) if dx_valid else 0.
++    real_fc,fc = c.device.capacity(ti,to,c.shared,available) if c.enabled else (False,0.)
++    fc_valid = bool(real_fc and fc>0)
++    dx_reason = ("disabled" if not c.dx else "outside_domain" if not real_dx else
++                 "common_off" if not lim else "available" if dx_valid else "invalid_lift")
++    fc_reason = ("disabled" if not c.enabled or not c.fc else "room_domain" if not inside(ti,c.fin)
++                 else "outside_domain" if not inside(to,c.fout) else "nonpositive_delta" if to>=ti
++                 else "common_off" if not lim else "available")
++    enough = fc_valid and fc>=req
++    dx_sufficient = dx_valid and dx>=req
++    critical = ti-req/c.K if c.enabled else None
++    margin = ti-to-req/c.K if c.enabled else None
++    fixed = c.strategy=="fixed"
++    entry = critical-c.H if c.enabled else None
+     if fixed and entry is not None:
+-        entry=min(entry,c.center-c.h)
+-    exit_temp=c.center+c.h if fixed else critical
+-    high=fixed and (to>=exit_temp if c.h else to>exit_temp)
+-    # K > 0. Compare on the heat side: division can move an exact
+-    # equality below H by one ULP. No rounding or tolerance in dispatch.
+-    admit=c.enabled and c.K*(ti-to-c.H)>=req and (not fixed or to<=c.center-c.h)
+-    require(type(fc_cap_lock) is bool, "capacity lock must be boolean")
++        entry = min(entry,c.center-c.h)
++    exit_temp = c.center+c.h if fixed else critical
++    high = fixed and (to>=exit_temp if c.h else to>exit_temp)
++    # Comparing on the heat side preserves exact equalities even when division rounds.
++    admit = c.enabled and c.K*(ti-to-c.H)>=req and (not fixed or to<=c.center-c.h)
+     raw_capacity = c.K*max(0.,ti-to)
+-    clipped = fc_valid and c.hardware is not None and c.hardware <= raw_capacity
+-    dx_sufficient = dx_valid and dx > 0 and dx >= req
+-    # The extra entry rule applies only after an actual capped FC exit.
+-    gated = (fc_cap_lock and last=="DX" and c.hardware is not None and dx_sufficient)
+-    blocked = gated and fc < req + c.reentry_kW
+-    prefer_fc = enough and (not high if last=="FC" else admit and not blocked)
+-    limited = False
+-    protect = False
+-    if not lim or (not dx and not c.enabled):
+-        mode, why = None, "equipment_off"
++    clipped = fc_valid and c.hardware is not None and c.hardware<=raw_capacity
++    gated = fc_cap_lock and last=="DX" and c.hardware is not None and dx_sufficient
++    blocked = gated and fc < req+c.reentry_kW
++    holding_fc = last=="FC" and active
++    prefer_fc = enough and (not high if holding_fc else admit and not blocked)
++    both_short = dx_valid and fc_valid and not (enough or dx_sufficient)
++    protect = limited = tie = False
++    trial_dx = trial_fc = None
++    if not lim or (not c.dx and (not c.enabled or not c.fc)):
++        mode,why = None,"equipment_off"
++    elif not dx_valid and not fc_valid:
++        mode,why = None,"no_valid_mode"
++    elif both_short:
++        trial_dx = feasible(c,"DX",ti,to,req,dx,previous,delta,cap)[2]
++        trial_fc = feasible(c,"FC",ti,to,req,fc,previous,delta,cap)[2]
++        tie = isclose(trial_dx,trial_fc,abs_tol=1e-6,rel_tol=1e-9)
++        if tie:
++            mode = last if active else c.pref
++            why = "short_keep" if active else "short_preference"
++        else:
++            mode = "FC" if trial_fc>trial_dx else "DX"
++            why = "short_max_delivery"
+     elif prefer_fc:
+-        mode, why = "FC", "fc_hold" if last == "FC" else "fc_entry"
+-    elif enough and (not dx_valid or not dx or dx < req):
+-        mode, protect = "FC", True
+-        why = "dx_outside" if not dx_valid else "dx_short"
+-    elif to < c.outdoor[0] and fc_valid and 0 < fc < req:
+-        # The only legal source is real, even when unable to meet the request.
+-        mode, why, limited = "FC", "fc_limited_low_ambient", True
+-    elif dx_valid:
++        mode,why = "FC","fc_hold" if holding_fc else "fc_entry"
++    elif enough and not dx_sufficient:
++        mode,protect = "FC",True
++        why = "dx_outside" if not real_dx else "dx_short"
++    elif not dx_valid:
++        limited = to<c.outdoor[0]
++        mode,why = "FC","fc_limited_low_ambient" if limited else "fc_only_limited"
++    else:
+         mode = "DX"
+-        why = ("dx_short" if dx < req else "fc_exit_temp" if high and last == "FC" else
+-               "fc_short_or_invalid" if not enough else "dx_hold")
+-    else:
+-        mode, why = None, "no_valid_mode"
++        why = ("dx_only_limited" if not dx_sufficient else "fc_exit_temp" if high and last=="FC"
++               else "fc_short_or_invalid" if not enough else "dx_hold")
+     if mode=="DX" and blocked and admit and enough:
+         why = "fc_reentry_blocked"
+     return dict(selected=mode, reason=why, protection=int(protect), delta_K=ti-to,
++                DX_status=dx_reason, FC_status=fc_reason, both_short=both_short, tied=tie,
++                trial_DX_kW=trial_dx,trial_FC_kW=trial_fc, thermal_short=bool(mode and max(dx,fc)<req),
+                 cap_reentry_fraction=c.cap_reentry_fraction, fraction_source=c.fraction_source,
+                 reentry_margin_kW=c.reentry_kW, fc_cap_lock_before=fc_cap_lock,
+                 fc_reentry_blocked=blocked and admit and enough, fc_limited=limited,
+                 fc_hardware_clipped=clipped, fc_temp_exit=(last=="FC" and high),
+-                fc_cap_exit_eligible=(last=="FC" and clipped and c.hardware < req and dx_sufficient),
++                fc_cap_exit_eligible=(last=="FC" and clipped and c.hardware<req and dx_sufficient),
+                 critical_C=critical, entry_C=entry, exit_C=exit_temp, T_decision_C=ti, T_out_C=to,
+                 r_K=margin, Q_margin_kW=fc-req, Q_unclipped_kW=raw_capacity,
+-                shared_kWth=c.shared, hardware_kWth=c.device.audit["hardware_kWth"] if c.enabled else None,
+-                DX_valid=dx_valid, FC_valid=fc_valid, Q_DX_max_kW=dx if dx_valid else 0,
+-                Q_FC_max_kW=fc, Q_req_kW=req)
++                shared_kWth=c.shared, hardware_kWth=c.hardware, entry_feasible=admit,
++                DX_valid=dx_valid, FC_valid=fc_valid,Q_DX_max_kW=dx, Q_FC_max_kW=fc, Q_req_kW=req)
+ 
+ 
+ def heat(c, ti, it, to, sun, target):
+@@ -106,37 +137,32 @@
+     it, to, sun, avail, target, cap = driver
+     if held and held["driver"] == driver:
+         return continuation(held, s), budget
+-    # Preserve the held COP/heat for a new cap on an unconstrained step.
+-    # Changing a binding cap re-evaluates feedback on the remaining budget.
+-    pure_cap = held and held["driver"][:-1] == driver[:-1] and not held["row"]["cap_active"]
++    # A reporting cut never spends ramp budget twice. For a real change of
++    # electrical limit, double shortages must compete again on the residual budget.
++    pure_cap = (held and held["driver"][:-1]==driver[:-1] and
++                not held["row"]["cap_active"] and not held["row"]["both_short"])
++    delta = min(budget,c.ramp*horizon)
++    lower = max(0.,previous-delta)
+     if pure_cap:
+-        a = continuation(held, s)
+-        if cap is None or a["P_cool_kW"] <= cap:
+-            a.update(cap_missed=False, cap_active=False)
+-            return a, budget
+-        mode, cop = a["mode"], a["COP"]
+-        maximum, raw = previous, previous
++        a = continuation(held,s)
++        if cap is None or a["P_cool_kW"]<=cap:
++            a.update(cap_missed=False,cap_active=False)
++            return a,budget
++        mode,cop = a["mode"],a["COP"]
++        maximum = raw = physical = previous
++        actual = min(physical,max(lower,cap*cop))
+     else:
+-        a = heat(c, ti, it, to, sun, target)
++        a = heat(c,ti,it,to,sun,target)
+         req = a["Q_req_kW"]
+-        a.update(choose(c, last, ti, to, req, avail, s["fc_cap_lock"]))
+-        if not req and previous <= min(budget, c.ramp*horizon):
+-            a.update(selected=None, reason="no_request", protection=0)
+-        if a["reason"] == "no_valid_mode":
+-            return a, budget
++        a.update(choose(c,last,ti,to,req,avail,s["fc_cap_lock"],previous=previous,
++                        delta=delta,cap=cap,active=s["active"]))
++        if not req and previous<=delta:
++            a.update(selected=None,reason="no_request",protection=0)
++        if a["reason"]=="no_valid_mode":
++            return a,budget
+         mode = a["selected"]
+         maximum = a["Q_"+mode+"_max_kW"] if mode else 0.
+-        raw = min(req, maximum)
+-        cop = None
+-    delta = min(budget, c.ramp*horizon)
+-    lower = max(0., previous-delta)
+-    physical = min(max(raw, lower), previous+delta, maximum)
+-    actual = physical
+-    if physical:
+-        if not pure_cap:
+-            cop = c.device.cop(ti-to) if mode == "FC" else c.eta*c.ideal(ti, to)
+-        if cap is not None:
+-            actual = min(physical, max(lower, cap*cop))
++        raw,physical,actual,cop = feasible(c,mode,ti,to,req,maximum,previous,delta,cap)
+     volume=0.
+     if mode=="FC":
+         cop,power,volume=c.device.electric(actual,a["delta_K"],a["Q_FC_max_kW"])
+@@ -153,7 +179,7 @@
+     lock_clear = bool(s["fc_cap_lock"] and mode=="FC")
+     lock = (s["fc_cap_lock"] or lock_set) and not lock_clear
+     limited_entry = bool(a["fc_limited"] and active and not s["fc_limited"])
+-    a.update(fc_cap_lock=lock, fc_lock_set=lock_set, fc_lock_cleared=lock_clear,
++    a.update(T_out_eff_C=c.effective(to) if mode=="DX" else None, fc_cap_lock=lock, fc_lock_set=lock_set, fc_lock_cleared=lock_clear,
+              fc_limited_entry=limited_entry,
+              fc_limited_takeover=bool(limited_entry and s["active"] and last=="DX"),
+              previous_mode=last, mode=mode, switched=int(changed), event=event,
+@@ -206,6 +232,8 @@
+                ramp_limited_s=fsum(a["duration_s"] for a in rows if a["ramp_limited"]),
+                capped_s=fsum(a["duration_s"] for a in rows if a["cap_active"]),
+                signed_heat_kWh=fsum((a["Q_load_kW"]-a["Q_act_kW"])*a["duration_s"] for a in rows)/3600)
++    out.update(double_short_s=fsum(a["duration_s"] for a in rows if a["both_short"]),
++               thermal_short_s=fsum(a["duration_s"] for a in rows if a["thermal_short"]))
+     for m in MODES:
+         subset = [a for a in rows if a["mode"] == m]
+         t = fsum(a["duration_s"] for a in subset)
+@@ -247,15 +275,18 @@
+         num(s["Q_prev_kW"], 0, c.shared)
+     else:
+         require(t == c.t0, "independent state required for restart")
+-    for k,lo in (("it_kW",0),("T_out_C",-273.149999),("solar_W_m2",0),("available_kW",0)):
++    for k,lo in (("it_kW",0),("T_out_C",-273.15),("solar_W_m2",0),("available_kW",0)):
+         if inputs.get(k) is not None:
+-            num(inputs[k],lo)
++            if k=="T_out_C":
++                temperature(k,inputs[k])
++            else:
++                num(inputs[k],lo)
+     if (any(inputs.get(k) is None for k in ("it_kW", "T_out_C", "solar_W_m2")) or
+             inputs.get("available_kW",0) is None or action.get("available_kW",0) is None):
+         return dict(totals([], dt_s, "missing_input"), segments=[], next_state=None,
+-                    start=t.isoformat(), failure=None, control_mode=policy, it_kW=inputs.get("it_kW"))
++                    start=t.isoformat(), failure=None, diagnostics=c.diagnostics, control_mode=policy, it_kW=inputs.get("it_kW"))
+     require(isinstance(inputs.get("source"), str) and inputs["source"].strip(), "weather source")
+-    it, to, sun = (num(inputs[k], lo) for k, lo in zip(("it_kW","T_out_C","solar_W_m2"), (0,-273.149999,0)))
++    it, to, sun = (inputs[k] for k in ("it_kW","T_out_C","solar_W_m2"))
+     cap = action.get("cap_kW")
+     if cap is not None:
+         num(cap, 0)
+@@ -321,11 +352,15 @@
+                  fc_cap_lock=a["fc_cap_lock"], fc_limited=a["fc_limited"] and actual>0,
+                  started=s["started"] or actual > 0, phase_us=phase,
+                  remaining_kW=budget if phase else 0,
+-                 hold=dict(driver=driver, row=a, anchor=anchor, origin_us=origin) if phase else None)
++                 hold=None)
++        if phase:
++            # Only the originating report owns the event. Canonicalize immediately
++            # so that reading a checkpoint within this step cannot change its hash.
++            s["hold"] = dict(driver=driver,row=continuation({"row":a},s),anchor=anchor,origin_us=origin)
+         if reason:
+             break
+     s["start"] = (t+timedelta(microseconds=elapsed)).isoformat()
+-    return dict(totals(rows, dt_s, reason), segments=rows, failure=failed, it_kW=it, start=t.isoformat(),
++    return dict(totals(rows, dt_s, reason), segments=rows, diagnostics=c.diagnostics, failure=failed, it_kW=it, start=t.isoformat(),
+                 control_mode=policy, next_state=None if reason else seal(s))
+ 
+ 
+@@ -343,7 +378,7 @@
+             if inputs.get("it_kW") is not None:
+                 num(inputs["it_kW"],0)
+             yield dict(totals([], dt, "no_restart_state"), it_kW=inputs.get("it_kW"),
+-                       start=inputs["start"], segments=[], next_state=None)
++                       start=inputs["start"], segments=[], next_state=None, diagnostics=c.diagnostics)
+             continue
+         out = step(state, inputs, action, dt, c)
+         state = out["next_state"]
+--- revision_2/src/data/compatibility.json
++++ revision_3/src/data/compatibility.json
+@@ -0,0 +1,4 @@
++{
++  "cop_min_outdoor_C": 15,
++  "cap_reentry_fraction": 0.005
++}
+--- revision_2/src/settings21.py
++++ revision_3/src/settings21.py
+@@ -5,7 +5,7 @@
+ import math
+ from pathlib import Path
+ 
+-VERSION = "cooling21/2.1.1"
++VERSION = "cooling21/2.1.2"
+ MODES = ("DX", "FC")
+ 
+ 
+@@ -54,11 +54,19 @@
+ PHYSICS = ("epsilon_net", "rho_kg_m3", "cp_J_kgK", "Vmax_m3_s", "dp_eq_Pa", "eta_eq")
+ 
+ 
+-def resolve(f):
+-    """Explicit SI quantities or a named table plus user overrides. Never infer scale."""
++def validate_fc_keys(f):
+     allowed = set(PHYSICS) | set(("enabled kind room_domain_C outside_domain_C Q_limit_kWth "
+         "parameter_source profile Vmax_m3_h cp_kJ_kgK n_enabled unit_m3_s unit_m3_h").split())
+     require(not set(f)-allowed, "unsupported FC fields: "+str(sorted(set(f)-allowed)))
++    if "Q_limit_kWth" in f:
++        number_at("fc.Q_limit_kWth",f["Q_limit_kWth"],0)
++    if "n_enabled" in f:
++        require(type(f["n_enabled"]) is int and f["n_enabled"]>=0,"fc.n_enabled: nonnegative integer required")
++
++
++def resolve(f):
++    """Explicit SI quantities or a named table plus user overrides. Never infer scale."""
++    validate_fc_keys(f)
+     require(f.get("parameter_source","physical") == "physical", "only physical inputs accepted")
+     profile = f.get("profile")
+     table = {}
+@@ -100,6 +108,41 @@
+     return values,dict(profile=profile,table=table,fields=audit,provided=f)
+ 
+ 
++def number_at(path, v, lower=-math.inf):
++    require(type(v) in (float, int) and math.isfinite(v) and v >= lower,
++            f"{path}: finite number >= {lower} required, received {v!r}")
++    return v
++
++
++def temperature(path, v):
++    require(number_at(path, v) > -273.15, path+": above absolute zero required")
++    return v
++
++
++def domain(path, values):
++    require(isinstance(values,(list,tuple)) and len(values)==2, path+": two endpoints in degC required")
++    low, high = (temperature(path, x) for x in values)
++    require(low < high, path+": strictly increasing endpoints required")
++    return low, high
++
++
++def fields(section, spec, allowed, required=()):
++    require(isinstance(spec, dict), section+": expected object")
++    extra = set(spec)-set(allowed)
++    require(not extra, section+": unsupported field(s) "+str(sorted(extra)))
++    missing = set(required)-spec.keys()
++    require(not missing, section+": missing field(s) "+str(sorted(missing)))
++
++
++def setting(spec, key, value, unit, scope, fallback="compatibility.json"):
++    return dict(input=spec.get(key), effective=value, unit=unit, scope=scope,
++                source="explicit" if key in spec else fallback)
++
++
++def compatibility():
++    return json.loads((Path(__file__).parent/"data"/"compatibility.json").read_text("utf8"))
++
++
+ class FreeCooling:
+     """Net room heat removed, total transport input, single-side reference air flow."""
+     def __init__(self,f):
+@@ -107,9 +150,9 @@
+         eps,rho,cp,self.flow,self.dp,self.eff=(self.params[k] for k in PHYSICS)
+         self.K=pos(eps*rho*cp*self.flow/1000)
+         self.a=pos(eps*rho*cp*self.eff/self.dp)
+-        self.limit=pos(f["Q_limit_kWth"]) if "Q_limit_kWth" in f else math.inf
++        self.limit=number_at("fc.Q_limit_kWth",f["Q_limit_kWth"],0) if "Q_limit_kWth" in f else math.inf
+         self.fin=bounds(f["room_domain_C"],(20,30))
+-        self.fout=bounds(f["outside_domain_C"],(-10,25))
++        self.fout=domain("fc.outside_domain_C",f.get("outside_domain_C"))
+         self.audit.update(K_kW_K=self.K,a_per_K=self.a,hardware_kWth=f.get("Q_limit_kWth"),
+                           limits="hardware,shared,available" if "Q_limit_kWth" in f else "no separate hardware rating declared")
+ 
+@@ -140,7 +183,10 @@
+ class Config:
+     """Static per-run constants. FC coefficients are derived from physical inputs only."""
+     def __init__(self, cfg, strategy=None):
+-        self.strategy = strategy or cfg.get("strategy", "fixed")
++        self.strategy = cfg.get("strategy", "fixed") if strategy is None else strategy
++        require("dx" in cfg and "fc" in cfg and "strategies" in cfg,"dx, fc and strategies required")
++        require(isinstance(cfg["fc"],dict),"fc: object required")
++        require(not any(k.startswith(("cop_min","outside_domain","dx.","fc.","strategies.")) for k in cfg),"dx/fc temperature fields belong under device")
+         require(self.strategy in ("fixed", "capacity") and cfg.get("formal") is False, "scenario only")
+         self.site = cfg["site_id"]
+         require(isinstance(self.site, str) and self.site.strip() and
+@@ -152,24 +198,49 @@
+         reject={"K","a","K_scenario","a_scenario","design_point_unclipped","expected_K_kW_per_K","expected_a_per_K"}
+         require(not reject.intersection(cfg),"obsolete coefficient input")
+         self._building(cfg["room"], cfg["mass"])
++        self.defaults = compatibility()
++        self.audit = {}
+         self._plant(cfg["dx"], cfg["fc"], cfg["shared_capacity_kWth"])
+-        # Always bind the effective default to this checkpoint, including old input files.
+-        for policy in ("fixed", "capacity"):
+-            v = num(cfg["strategies"][policy].get("cap_reentry_fraction", 0.005), 0)
+-            require(v < 1, "cap_reentry_fraction must be in [0,1)")
+-        controls = cfg["strategies"][self.strategy]
+-        self.cap_reentry_fraction = controls.get("cap_reentry_fraction", 0.005)
++        policies = cfg["strategies"]
++        fields("strategies", policies, ("fixed","capacity"), ("fixed","capacity"))
++        f = policies["fixed"]
++        for policy in ("fixed","capacity"):
++            params = policies[policy]
++            prefix = "strategies."+policy+"."
++            names = ["entry_margin_K"]
++            if policy=="fixed":
++                names += ["center_C","half_band_K"]
++            fields(prefix, params, names+["cap_reentry_fraction"], names)
++            for k in names:
++                v = (temperature(prefix+k, params[k]) if k=="center_C" else number_at(prefix+k, params[k], 0))
++                self.audit[prefix+k] = setting(params,k,v,"degC" if k=="center_C" else "K",policy)
++            k = "cap_reentry_fraction"
++            v = number_at(prefix+k, params.get(k,self.defaults[k]), 0)
++            require(v<1,prefix+k+": must be in [0,1)")
++            self.audit[prefix+k] = setting(params,k,v,"1",policy+" FC hardware reentry")
++        controls = policies[self.strategy]
++        self.cap_reentry_fraction = controls.get("cap_reentry_fraction",self.defaults["cap_reentry_fraction"])
+         self.fraction_source = "explicit" if "cap_reentry_fraction" in controls else "trial_default"
+         self.hardware = self.device.audit["hardware_kWth"] if self.enabled else None
+         self.reentry_kW = self.cap_reentry_fraction*self.hardware if self.hardware is not None else None
+-        self.uid = digest([VERSION, self.strategy, cfg, self.device.audit if self.enabled else None,
+-                           self.cap_reentry_fraction, self.fraction_source])
++        self.uid = digest([VERSION, self.strategy, cfg, self.device.audit if self.enabled else None,self.audit])
+         self.pref = cfg.get("initial_preference", "DX")
+         require(self.pref in MODES, "unknown initial preference")
+-        f, a = cfg["strategies"]["fixed"], cfg["strategies"]["capacity"]
+-        self.center = num(f["center_C"])
+-        self.h, self.H = num(f["half_band_K"], 0), num(a["entry_margin_K"], 0)
+-        self.H = num(cfg["strategies"][self.strategy]["entry_margin_K"],0)
++        self.center, self.h, self.H = f["center_C"], f["half_band_K"], controls["entry_margin_K"]
++        self.notices = []
++        if self.enabled:
++            windows = sorted([self.outdoor,self.fout])
++            if self.strategy=="fixed" and self.center-self.h >= min(self.indoor[1],self.fin[1]):
++                self.notices.append("fixed entry outside positive FC temperature difference; FC heat limit overrides")
++            if windows[0][1] < windows[1][0]:
++                self.notices.append(f"outside gap ({windows[0][1]}, {windows[1][0]}) degC")
++            if self.strategy=="fixed":
++                for k,point in (("entry",self.center-self.h),("exit",self.center+self.h)):
++                    for name,interval in (("DX",self.outdoor),("FC",self.fout)):
++                        if not inside(point,interval):
++                            self.notices.append(f"fixed {k} {point} degC outside {name} {interval}; availability overrides")
++        self.diagnostics = dict(version=VERSION, uid=self.uid, strategy=self.strategy, parameters=self.audit,
++                                notices=self.notices, DX_domain=list(self.outdoor), FC_domain=list(self.fout) if self.enabled else None)
+         c = cfg["control"]
+         self.control_us = micros(c["dt_s"])
+         self.ramp = num(c["ramp_kWth_s"], 0)
+@@ -224,20 +295,48 @@
+ 
+     def _plant(self, d, f, shared):
+         self.shared = num(shared, 0)
+-        self.indoor = bounds(d["room_domain_C"], (20, 30))
+-        self.outdoor = bounds(d["outside_domain_C"], (15, 45))
++        keys = ("kind n_enabled q_rated_per_unit_kW p_rated_per_unit_kW t_in_rated_C "
++                "t_out_rated_C evap_gap_K cond_gap_K room_domain_C outside_domain_C "
++                "available_cooling_kW auxiliary_included part_load_factor").split()
++        fields("dx", d, keys+["cop_min_outdoor_C"],keys)
++        self.indoor = bounds(d["room_domain_C"], (20,30))
++        self.outdoor = domain("dx.outside_domain_C",d.get("outside_domain_C"))
++        name = "cop_min_outdoor_C"
++        self.cop_min_outdoor_C = temperature("dx."+name, d.get(name,self.defaults[name]))
++        self.audit["dx."+name] = setting(d,name,self.cop_min_outdoor_C,"degC","DX operating COP only")
++        for name, spec in (("dx",d),("fc",f)):
++            key = "outside_domain_C"
++            if key in spec:
++                pair = domain(name+"."+key,spec[key])
++                self.audit[name+"."+key] = setting(spec,key,list(pair),"degC",name+" inclusive ambient")
+         require(d["kind"] == "equivalent_air_cooled_DX_net_sensible_inclusive"
+                 and d["auxiliary_included"] is True and num(d["part_load_factor"]) == 1,
+                 "DX requires net sensible heat, system electricity and PLF=1")
+-        self.de, self.dc = pos(d["evap_gap_K"]), pos(d["cond_gap_K"])
+-        self.eta = pos(d["q_rated_per_unit_kW"])/pos(d["p_rated_per_unit_kW"])/self.ideal(
+-            num(d["t_in_rated_C"], *self.indoor), num(d["t_out_rated_C"], *self.outdoor))
++        for k in ("evap_gap_K","cond_gap_K","q_rated_per_unit_kW","p_rated_per_unit_kW"):
++            require(number_at("dx."+k,d[k])>0, "dx."+k+": positive value required")
++        self.de, self.dc = d["evap_gap_K"], d["cond_gap_K"]
++        n = d["n_enabled"]
++        require(type(n) is int and n >= 0, "dx.n_enabled: nonnegative integer required")
++        self.dx = number_at("dx.available_cooling_kW",d["available_cooling_kW"],0)
++        require(self.dx <= n*d["q_rated_per_unit_kW"],"dx.available_cooling_kW exceeds enabled rating")
++        # The rating is an independent reference, even outside the configured operating range.
++        tr = temperature("dx.t_in_rated_C",d["t_in_rated_C"])
++        ta = temperature("dx.t_out_rated_C",d["t_out_rated_C"])
++        require(ta+self.dc > tr-self.de > -273.15, "dx.t_in_rated_C/t_out_rated_C: invalid rated lift")
++        if self.dx > 0:
++            require(self.indoor[0]-self.de > -273.15,
++                    "dx.evap_gap_K: minimum evaporating temperature below absolute limit")
++            require(self.effective(self.outdoor[0])+self.dc > self.indoor[1]-self.de,
++                    "dx.cop_min_outdoor_C, dx.outside_domain_C or gaps: nonpositive minimum lift")
++        self.eta = d["q_rated_per_unit_kW"]/d["p_rated_per_unit_kW"]/self.ideal(tr,ta)
+         require(0 < self.eta <= 1, "invalid DX rating")
+-        n = d["n_enabled"]
+-        require(type(n) is int and n >= 0, "invalid unit count")
+-        self.dx = num(d["available_cooling_kW"], 0, n*d["q_rated_per_unit_kW"])
+-        require(type(f["enabled"]) is bool, "invalid FC enable")
+-        self.enabled = f["enabled"]
++        require(type(f.get("enabled")) is bool, "fc.enabled: boolean required")
++        validate_fc_keys(f)
++        self.enabled = f["enabled"] and f.get("n_enabled",1)>0
++        if f.get("n_enabled")==0:
++            for key in ("Vmax_m3_s","Vmax_m3_h"):
++                if key in f:
++                    require(number_at("fc."+key,f[key],0)==0,"fc."+key+": inconsistent flow for zero enabled units")
+         self.K = self.a = self.fc = 0
+         if not self.enabled:
+             return
+@@ -246,6 +345,9 @@
+         self.fin,self.fout = self.device.fin,self.device.fout
+         self.fc,self.K,self.a = self.device.limit,self.device.K,self.device.a
+ 
++    def effective(self,to):
++        return max(to,self.cop_min_outdoor_C)
++
+     def ideal(self, ti, to):
+         te, tc = ti-self.de, to+self.dc
+         require(tc > te > -273.15, "invalid DX temperature lift")
+--- revision_2/src/years21.py
++++ revision_3/src/years21.py
+@@ -65,7 +65,7 @@
+         kw=field(p,"it_kW",0)
+         if kw is not None:
+             require(abs(kw-float(p["it_kWh"]))<=1e-6,"IT energy")
+-        row=dict(site_id=c.site,boundary=cfg["it_boundary"],it_kW=kw,T_out_C=field(w,"T_out_C",-273.149999),
++        row=dict(site_id=c.site,boundary=cfg["it_boundary"],it_kW=kw,T_out_C=field(w,"T_out_C",-273.15),
+                  solar_W_m2=field(w,"solar_W_m2",0),source=w.get("source"),start=t.isoformat(),duration_s=3600)
+         if "available_kW" in w:
+             row["available_kW"]=field(w,"available_kW",0)
+@@ -95,7 +95,7 @@
+ 
+ 
+ def export_row(x, resp):
+-    return {**x, **{k:v for k,v in resp.items() if k not in ("next_state", "failure", "segments")}}
++    return {**x, **{k:v for k,v in resp.items() if k not in ("next_state", "failure", "segments", "diagnostics")}}
+ 
+ 
+ def trajectory(c, data, checkpoint=None):
+@@ -171,7 +171,7 @@
+     folder.mkdir(parents=True)
+     save(folder/"calibration.json",dict(version=VERSION,config_hash=c.uid,policy=c.strategy,H=c.H,h=c.h,
+          cap_reentry_fraction=c.cap_reentry_fraction, fraction_source=c.fraction_source,
+-         reentry_margin_kW=c.reentry_kW, actions="empty", max_dt_s=c.max_dt,G=c.G,C=c.C,fc=c.device.audit if c.enabled else None))
++         reentry_margin_kW=c.reentry_kW, diagnostics=c.diagnostics, actions="empty", max_dt_s=c.max_dt,G=c.G,C=c.C,fc=c.device.audit if c.enabled else None))
+     events,quarters,hours,parts,hashes=[],[],[],[],[]
+     month=defaultdict(list)
+     state=None
+@@ -207,6 +207,12 @@
+             hours.append(h)
+             month[h["start"][:7]].append(h)
+             parts=[]
++    covered = [x["T_out_C"] for x in data if x["T_out_C"] is not None]
++    missing = [t for t in covered if not ((c.dx and c.outdoor[0]<=t<=c.outdoor[1]) or
++               (c.enabled and c.fc and c.fout[0]<=t<=c.fout[1]))]
++    save(folder/"ambient.json",dict(hours=len(data),missing_weather_h=len(data)-len(covered),
++         outside_enabled_ranges_h=len(missing),range_C=[min(missing),max(missing)] if missing else None,
++         first_failure=failure,notices=c.notices))
+     bill=roll(hours)
+     changes=[e for e in events if e["switched"] or e["protection"]]
+     bill.update(event_summary(events,bill["valid_s"]))
+@@ -277,3 +283,4 @@
+             restart(c,data,path,args.out/"restarts"/c.strategy,how)
+     else:
+         annual(c,data,path)
++        save(path/"input_config.json",cfg)

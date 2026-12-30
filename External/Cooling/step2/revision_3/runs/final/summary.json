@@ -1,0 +1,246 @@
+{
+  "ok": true,
+  "stage": "release",
+  "kit": {
+    "CODEX_PROMPT.txt": "exact",
+    "Codex_External_Cooling_step2_v2.1.2_三次专项修正任务书.docx": "exact",
+    "Codex_External_Cooling_step2_v2.1.2_三次专项修正任务书.md": "exact",
+    "EXECUTION.md": "exact",
+    "START_HERE.md": "exact",
+    "checks/annual.py": "exact",
+    "checks/run.py": "exact",
+    "checks/supply.py": "exact",
+    "checks/temperature.py": "exact",
+    "checks/winter.py": "exact",
+    "reference/C_winter_patch.json": "exact",
+    "reference/old_symptoms.json": "exact",
+    "reference/v211.sha256": "exact",
+    "reference/winter_expected.json": "exact",
+    "templates/acceptance.csv": "exact"
+  },
+  "baseline": {
+    "src/settings21.py": "exact",
+    "src/cooling21.py": "exact",
+    "src/bridge21.py": "exact",
+    "src/years21.py": "exact",
+    "src/data/profiles.json": "exact",
+    "configs/B.json": "exact",
+    "configs/C.json": "exact",
+    "runs/02/annual.csv": "exact",
+    "kit/External_Cooling_step2_v2.1.1_二次专项修正执行包/checks/check_cases.py": "exact",
+    "kit/External_Cooling_step2_v2.1.1_二次专项修正执行包/checks/cold_reference.py": "exact"
+  },
+  "source": {
+    "src/bridge21.py": "a79a5449eec78f8effc99780065f05399ed251010efe456fe919f87806c20c06",
+    "src/cooling21.py": "5dc40241c09f188b663d1d0f1bfd4bc392926b4effdc8ad035b65c66f82d9f1f",
+    "src/data/compatibility.json": "e6b15577cbb7a9cde31faa8fe9ee49a04f8e444b02ca0dea97b352c24d48be89",
+    "src/data/profiles.json": "2c1f3794cfb32142bd4f9a3ded91dc394e38b39bf6200ce8d3051f5c81e2f801",
+    "src/settings21.py": "cfe4452c1694ac0898eab26ddd32a02fbd8555d1ed068a094b10c1be10c6d57d",
+    "src/years21.py": "6b039aca6f8e78e2222cbb79cb1b7cb9f9104f9dfde78a2544f360c5c2b2b478",
+    "configs/B.json": "852d833231bad0049c37c59ffc2c5b57fb0431b7a0b0c0579b910ac48c1d510b",
+    "configs/C.json": "0b368c637bd264b2cd936b83b3de6b25e5c1b72aa3aed44b0eaa1678366399da",
+    "configs/C_winter.json": "611afc9e93e28a6ac38015df830918161c06f79e26f29418e7b74928a61087a5"
+  },
+  "checks": {
+    "temperature": true,
+    "supply": true,
+    "legacy36": true
+  },
+  "year": {
+    "tables": 12,
+    "rows": 175248,
+    "details": {
+      "B/fixed/quarter.csv": {
+        "rows": 35040,
+        "legacy_columns": 53,
+        "numeric_text_differences": 0,
+        "max_abs": 0.0
+      },
+      "B/fixed/hourly.csv": {
+        "rows": 8760,
+        "legacy_columns": 52,
+        "numeric_text_differences": 0,
+        "max_abs": 0.0
+      },
+      "B/fixed/monthly.csv": {
+        "rows": 12,
+        "legacy_columns": 43,
+        "numeric_text_differences": 0,
+        "max_abs": 0.0
+      },
+      "B/capacity/quarter.csv": {
+        "rows": 35040,
+        "legacy_columns": 53,
+        "numeric_text_differences": 0,
+        "max_abs": 0.0
+      },
+      "B/capacity/hourly.csv": {
+        "rows": 8760,
+        "legacy_columns": 52,
+        "numeric_text_differences": 0,
+        "max_abs": 0.0
+      },
+      "B/capacity/monthly.csv": {
+        "rows": 12,
+        "legacy_columns": 43,
+        "numeric_text_differences": 0,
+        "max_abs": 0.0
+      },
+      "C/fixed/quarter.csv": {
+        "rows": 35040,
+        "legacy_columns": 53,
+        "numeric_text_differences": 0,
+        "max_abs": 0.0
+      },
+      "C/fixed/hourly.csv": {
+        "rows": 8760,
+        "legacy_columns": 52,
+        "numeric_text_differences": 0,
+        "max_abs": 0.0
+      },
+      "C/fixed/monthly.csv": {
+        "rows": 12,
+        "legacy_columns": 43,
+        "numeric_text_differences": 0,
+        "max_abs": 0.0
+      },
+      "C/capacity/quarter.csv": {
+        "rows": 35040,
+        "legacy_columns": 53,
+        "numeric_text_differences": 0,
+        "max_abs": 0.0
+      },
+      "C/capacity/hourly.csv": {
+        "rows": 8760,
+        "legacy_columns": 52,
+        "numeric_text_differences": 0,
+        "max_abs": 0.0
+      },
+      "C/capacity/monthly.csv": {
+        "rows": 12,
+        "legacy_columns": 43,
+        "numeric_text_differences": 0,
+        "max_abs": 0.0
+      }
+    },
+    "ok": true
+  },
+  "winter": {
+    "fixed": {
+      "hours": 8760,
+      "FC_h": 4080,
+      "switches": 72,
+      "DX_below15_h": 298,
+      "DX_below10_h": 0,
+      "kWh": 545887.2698592908,
+      "first_change": "2026-04-05T14:00:00+08:00"
+    },
+    "capacity": {
+      "hours": 8760,
+      "FC_h": 4582,
+      "switches": 92,
+      "DX_below15_h": 0,
+      "DX_below10_h": 0,
+      "kWh": 563791.522764275,
+      "first_change": null
+    }
+  },
+  "matrix": {
+    "ids": [
+      "H01",
+      "H02",
+      "I01",
+      "I02",
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "R01",
+      "R02",
+      "R03",
+      "R04",
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06",
+      "V01",
+      "V02"
+    ],
+    "evidence": {
+      "preservation.json": "f3b9f0aee05febb1582005958a72187054b69997ac19f17d69ab57a229276d07",
+      "runs/snapshot/revision_2.json": "69a214786eeb3f240e56d787adf5169a3a468133495eded01a132f961f0be4db",
+      "runs/snapshot/revision.json": "7a942386f3893c2056125b34d4ff086a4574649d4b57f2dc084391fc0bf8e25f",
+      "runs/before/summary.json": "33558410ff18f44e5b9f01feadda41b107b29c3a473765661c509bc1f96e6822",
+      "ledger.md": "c04693bfea4e25bc36547a78623b97b0c02b48b392da4b38701fc9dc2f5d605f",
+      "runs/before/temperature.json": "4fcfc13ae0505f1051cc6de0c50521b8b195bf50ad2da62326c1abbef50938be",
+      "runs/before/supply.json": "f333e6d3810fcd665c6f854c6987ad92f8a2b4135b6bc7f65d3b278bab608d7f",
+      "runs/before/legacy/checks.json": "51040031ed11c0557076317322ca5675a750a3758d8f68b4a7ca9dfaab363971",
+      "runs/control/summary.json": "33558410ff18f44e5b9f01feadda41b107b29c3a473765661c509bc1f96e6822",
+      "runs/directed/pairs.json": "8e157a0c829f684abda9a2a6505ad1d1e7ff63f0af5097f48c1f84a32c95f219",
+      "runs/directed/configs.json": "04fdf58f5b17c66fdf9f57a7f728c50829baae7903c12b269bdb09ed61830d66",
+      "src/data/compatibility.json": "e6b15577cbb7a9cde31faa8fe9ee49a04f8e444b02ca0dea97b352c24d48be89",
+      "configs/B.json": "852d833231bad0049c37c59ffc2c5b57fb0431b7a0b0c0579b910ac48c1d510b",
+      "configs/C.json": "0b368c637bd264b2cd936b83b3de6b25e5c1b72aa3aed44b0eaa1678366399da",
+      "configs/C_winter.json": "611afc9e93e28a6ac38015df830918161c06f79e26f29418e7b74928a61087a5",
+      "runs/directed/endpoint.json": "ba1e97708128c26f8b3cc3c23c6c3e46185078d390d7dc6d2aa66b6dbc72a601",
+      "runs/directed/reject.json": "6f682b9b65a5db0395aef03bc621afe31db2a403ca2e47a7158b948a22b5473c",
+      "runs/directed/reinforced.json": "e28ada887e1266588b37f9d432f5f755bdee14111e1b38df367148ff5e2f712b",
+      "runs/candidate2/temperature.json": "34966d47b7469125d8acc8b42753aa7420dfe20d26e4dab014928961d2b595de",
+      "runs/reckon2/pairs.json": "ba0a42509fdf5e28927b69baf11beb05d67ed190ab379a505d67fd7265cdd427",
+      "runs/reckon2/comparison.json": "6f994956a1460438ddfbc63c328e24e08924073412a7f3a80944976b019b3a11",
+      "runs/reckon2/inputs.json": "a24b96039514ff4c4039c528ab5919d999f9919a25e4091dde9b8e4e54a26324",
+      "runs/reckon2/outputs.json": "7de0f5a45eafdd971c5df4001957127b3c73abebd283909bf208d6c0305671e7",
+      "runs/directed/thresholds.json": "da7aa6fbb1e6c6f6ecab7fb68f1886b12cf02de7443045134060fd33df59a986",
+      "runs/directed/trace.jsonl.gz": "87be38843f7e68fed327e08fcb14f739a1fdbfa7b7e6f966cdcc957e650842e4",
+      "runs/history_02/edges/summary.json": "5223bb6d48f3327f5c461a6d20062e92db7fb8e349f41929fe337468dd75c824",
+      "runs/old_wave/summary.json": "2882bd66af0ab6579dacc38f6b7ae14afdab9906d99bd469b61a0c9e56e26c68",
+      "runs/directed/waves.json": "8b5717f6d9cd466d1d279159c044721446edaeab243f79b6093a34cf7bc8e3c5",
+      "runs/candidate2/supply.json": "621b6f65612688e31df5c79ccfecd0edcfa1ba0d9d6769ef10375004d9812438",
+      "runs/joint_05/gaps/summary.json": "7a2384c236b4f27bacf950c82e4bc64e3efeb3dbb4afc214e3f5a7445e2ac5fe",
+      "runs/history_02/first60.csv": "e55521e8b233028e8d737a9bb407168024d242873d67cade2b005e4a9a551300",
+      "runs/joint_05/cuts/summary.json": "04fe00bccf8c20083ec38c333d86aaffeecc4701ce2835bde40bb0ed25036ec9",
+      "runs/half/trace.json": "98ed8cc2cb52d21437e831645a34893212b5a0dff941bc4a590f499ff3dfaabf",
+      "runs/half_confirm/trace.json": "98ed8cc2cb52d21437e831645a34893212b5a0dff941bc4a590f499ff3dfaabf",
+      "runs/directed/recap.json": "6d6e387c487361b591fd28f1c54a92e47ed361cada4a09f745b52ea67b8a02fe",
+      "runs/joint_05/routes/summary.json": "ce7032b4b16a34e9607a40f7b8b60ca443f3f38ce5244a1693eac87a8b646535",
+      "runs/winter/fixed/input_config.json": "0ed7dcc3c6132464ee0c8eee2ebeb5c1510bda416a6ebd341a0bcc436e50746a",
+      "runs/annual_audit/summary.json": "c07047139dbe466e82208f41bddfb1a4a0d6ed16f060c06b682d273ed4d093c9",
+      "runs/joint_05/mismatches/summary.json": "aae773056bb3e5083d8d0bcf22818082571dd34c466db6d52494c22c17e323ce",
+      "runs/joint_05/example/port.json": "284aa5fd1e5d65e4225ee3b96c2700a6ee35b810320305d93abf69ba5eba8905",
+      "reports/history.md": "62ca30aa18db1102d092e55ad55647d721419f7535ee27a0cef2100c94c443e8",
+      "runs/history_02/summary.json": "c83c36989cf15e89f7d6533a1bf9dbbcd7286372f4022a1cb5e633e5e7d41308",
+      "runs/history_02/mapping.csv": "9352be48a5ffc5f2c00028873f703e48ebe104fefb70d3f17795d5b02a9bac89",
+      "runs/history_02/transient.csv": "133217caae53db2035bc888381fde2b2fdd13f6031c233f1afd375ffbd1a3f90",
+      "runs/history_02/season_check.json": "534473f74b000991001c373bd51a7a12e0b51f66f839006d08321073100d07c3",
+      "runs/annual_audit/legacy_tables.json": "3e38f75f4bfae04e3b02c63ced0bd19d437ab4278951a2ae5d19df09506c62ef",
+      "runs/annual_logs/completed.json": "151a192de30b7e41f2f85ba62678b5f3f72c01d605f55f4f147f2487286ddeeb",
+      "runs/annual_logs/inputs.json": "d9ac165d92a9bafe6c8ca4df7206205669fb251e8570b72e2f6f18d5a817510a",
+      "runs/year/B/restarts/fixed/daily/comparison.json": "59b5740936ab80452737be8cf704bfbaaeae534d084cf90b66d73610f756eb75",
+      "runs/year/B/restarts/fixed/monthly/comparison.json": "872afe83a4cedfa24c1723f10a72123959ca3f51ec0b25662fd812ed47108ea7",
+      "runs/year/B/restarts/capacity/daily/comparison.json": "59b5740936ab80452737be8cf704bfbaaeae534d084cf90b66d73610f756eb75",
+      "runs/year/B/restarts/capacity/monthly/comparison.json": "872afe83a4cedfa24c1723f10a72123959ca3f51ec0b25662fd812ed47108ea7",
+      "runs/year/C/restarts/fixed/daily/comparison.json": "59b5740936ab80452737be8cf704bfbaaeae534d084cf90b66d73610f756eb75",
+      "runs/year/C/restarts/fixed/monthly/comparison.json": "872afe83a4cedfa24c1723f10a72123959ca3f51ec0b25662fd812ed47108ea7",
+      "runs/year/C/restarts/capacity/daily/comparison.json": "59b5740936ab80452737be8cf704bfbaaeae534d084cf90b66d73610f756eb75",
+      "runs/year/C/restarts/capacity/monthly/comparison.json": "872afe83a4cedfa24c1723f10a72123959ca3f51ec0b25662fd812ed47108ea7",
+      "runs/annual_audit/hourly_oracle.json": "45a38a4402917c95ab49c64194dcb0176919ff13184f1cc3df4c6ee818ae12c0",
+      "runs/annual_audit/bands.csv": "2c4cf4a676266cb7ae8dee0a9f7ca6cae031c66f73ea15677a3d13cbaad30ded",
+      "runs/annual_audit/winter_fixed_changes.csv": "5b72e13f9d11f389f82f00f6d1e0bab7ae012abc8f1c438d04911a7b8c557ed2",
+      "runs/winter/fixed/summary.json": "a0c6cf78066bef28315c0e9a648ae47468909b7cc3ced805d5f786602cd76266",
+      "runs/winter/capacity/summary.json": "7b61845cc1c8335d8b0a96ea4d46ca25802fa4b2d381dc753fcda5b4a5c21328",
+      "reports/reckon.md": "656506cf606ea82e30d4726a0ced09276fb20d808a6578b976b0fccac89c6e51",
+      "runs/reckon2/summary.json": "58c95922ecc22f46f64b155cd1aa4d15214f3d672a9000dc42d9ed607461fdbf",
+      "runs/reckon2/comparison.steps.json": "10cfbe74249200d1fef4f6e85559cf6edb9b13066740cdfff7820d2e58deb01f",
+      "handoff/API.md": "7f2f29040e49a0258bd27b0b435feaf05d4b4e6fd5b12250a1243eecc261c8ec",
+      "handoff/example.py": "64fb4a9c1ecb3aaf7541a8fed5318feacdad989fa5f7056f43ed0cc3a60dd8c4",
+      "runs/joint_05/archive/summary.json": "7ceb2e18d2822177abe112896e1f622898d6758a2d6361a39cd175ca2655c82a",
+      "runs/candidate2/summary.json": "8b50951fbf7a5a483d0c587509cc54b74000f7432a565ef41441745bc555d927",
+      "runs/confirm/summary.json": "d0164f486c8d2f702c893ab2275872811cd2c1a25aeb9efe8737afd4387bcf32",
+      "runs/preflight.json": "062f63351082956591c37a8f0ad9920e4e68d9b55e749456eb7f5db29ba2c03f",
+      "runs/history_01/edges/summary.json": "5d069639cfc084bcb10f9c4f6065fb8fb059dd4f4be244147c8ae755cfaebb98",
+      "report.md": "de9718d38dc249243d36496fd2e5bf902159315977cb7ccc7ebb44909d8f166f"
+    }
+  }
+}

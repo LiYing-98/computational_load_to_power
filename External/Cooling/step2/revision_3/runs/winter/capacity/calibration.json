@@ -1,0 +1,215 @@
+{
+  "version": "cooling21/2.1.2",
+  "config_hash": "88694deff96143151fb212ba361ec21fc303da6fa7cca1fa8d469fc7914ea13e",
+  "policy": "capacity",
+  "H": 2,
+  "h": 1,
+  "cap_reentry_fraction": 0.005,
+  "fraction_source": "explicit",
+  "reentry_margin_kW": 4.0,
+  "diagnostics": {
+    "version": "cooling21/2.1.2",
+    "uid": "88694deff96143151fb212ba361ec21fc303da6fa7cca1fa8d469fc7914ea13e",
+    "strategy": "capacity",
+    "parameters": {
+      "dx.cop_min_outdoor_C": {
+        "input": 10,
+        "effective": 10,
+        "unit": "degC",
+        "scope": "DX operating COP only",
+        "source": "explicit"
+      },
+      "dx.outside_domain_C": {
+        "input": [
+          -10,
+          45
+        ],
+        "effective": [
+          -10,
+          45
+        ],
+        "unit": "degC",
+        "scope": "dx inclusive ambient",
+        "source": "explicit"
+      },
+      "fc.outside_domain_C": {
+        "input": [
+          -10,
+          25
+        ],
+        "effective": [
+          -10,
+          25
+        ],
+        "unit": "degC",
+        "scope": "fc inclusive ambient",
+        "source": "explicit"
+      },
+      "strategies.fixed.entry_margin_K": {
+        "input": 2,
+        "effective": 2,
+        "unit": "K",
+        "scope": "fixed",
+        "source": "explicit"
+      },
+      "strategies.fixed.center_C": {
+        "input": 13,
+        "effective": 13,
+        "unit": "degC",
+        "scope": "fixed",
+        "source": "explicit"
+      },
+      "strategies.fixed.half_band_K": {
+        "input": 1,
+        "effective": 1,
+        "unit": "K",
+        "scope": "fixed",
+        "source": "explicit"
+      },
+      "strategies.fixed.cap_reentry_fraction": {
+        "input": 0.005,
+        "effective": 0.005,
+        "unit": "1",
+        "scope": "fixed FC hardware reentry",
+        "source": "explicit"
+      },
+      "strategies.capacity.entry_margin_K": {
+        "input": 2,
+        "effective": 2,
+        "unit": "K",
+        "scope": "capacity",
+        "source": "explicit"
+      },
+      "strategies.capacity.cap_reentry_fraction": {
+        "input": 0.005,
+        "effective": 0.005,
+        "unit": "1",
+        "scope": "capacity FC hardware reentry",
+        "source": "explicit"
+      }
+    },
+    "notices": [],
+    "DX_domain": [
+      -10,
+      45
+    ],
+    "FC_domain": [
+      -10,
+      25
+    ]
+  },
+  "actions": "empty",
+  "max_dt_s": 30.0,
+  "G": 1.185,
+  "C": 30149.999999999996,
+  "fc": {
+    "profile": "dry_plate_3x34",
+    "table": {
+      "values": {
+        "epsilon_net": 0.55,
+        "rho_kg_m3": 1.2,
+        "cp_J_kgK": 1005,
+        "dp_eq_Pa": 700,
+        "eta_eq": 0.65
+      },
+      "scope": "Dry plate, near sea level, no minimum load or frost correction. Supply explicitly sized one-side air flow.",
+      "status": "engineering_estimate_only",
+      "evidence": "evidence.md"
+    },
+    "fields": {
+      "epsilon_net": {
+        "value": 0.55,
+        "original": [
+          "epsilon_net",
+          0.55,
+          1
+        ],
+        "source": "manual",
+        "profile_value": 0.55,
+        "overridden": true
+      },
+      "rho_kg_m3": {
+        "value": 1.2,
+        "original": [
+          "rho_kg_m3",
+          1.2,
+          1
+        ],
+        "source": "manual",
+        "profile_value": 1.2,
+        "overridden": true
+      },
+      "cp_J_kgK": {
+        "value": 1005,
+        "original": [
+          "cp_J_kgK",
+          1005,
+          1
+        ],
+        "source": "manual",
+        "profile_value": 1005,
+        "overridden": true
+      },
+      "Vmax_m3_s": {
+        "value": 102,
+        "original": [
+          "Vmax_m3_s",
+          102,
+          1
+        ],
+        "source": "manual",
+        "profile_value": null,
+        "overridden": false
+      },
+      "dp_eq_Pa": {
+        "value": 700,
+        "original": [
+          "dp_eq_Pa",
+          700,
+          1
+        ],
+        "source": "manual",
+        "profile_value": 700,
+        "overridden": true
+      },
+      "eta_eq": {
+        "value": 0.65,
+        "original": [
+          "eta_eq",
+          0.65,
+          1
+        ],
+        "source": "manual",
+        "profile_value": 0.65,
+        "overridden": true
+      }
+    },
+    "provided": {
+      "kind": "equivalent_dry_indirect_air_net_sensible",
+      "enabled": true,
+      "room_domain_C": [
+        20,
+        30
+      ],
+      "outside_domain_C": [
+        -10,
+        25
+      ],
+      "Q_limit_kWth": 800,
+      "parameter_source": "physical",
+      "profile": "dry_plate_3x34",
+      "unit_m3_s": 34,
+      "n_enabled": 3,
+      "epsilon_net": 0.55,
+      "rho_kg_m3": 1.2,
+      "cp_J_kgK": 1005,
+      "dp_eq_Pa": 700,
+      "eta_eq": 0.65,
+      "Vmax_m3_s": 102
+    },
+    "K_kW_K": 67.65660000000001,
+    "a_per_K": 0.6159214285714286,
+    "hardware_kWth": 800,
+    "limits": "hardware,shared,available"
+  }
+}

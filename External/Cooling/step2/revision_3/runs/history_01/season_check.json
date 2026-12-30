@@ -1,0 +1,6897 @@
+{
+  "ok": true,
+  "scenarios": {
+    "winter_fixed": {
+      "ok": true,
+      "strategy": "fixed",
+      "scope": "winter 72 h / synthetic B / 5 s",
+      "python": "3.12.14",
+      "tolerance": {
+        "absolute": 1e-06,
+        "relative": 1e-09,
+        "exact": [
+          "DX_s",
+          "FC_s",
+          "duration_s",
+          "fc_cap_lock",
+          "fc_limited",
+          "fc_limited_entries",
+          "fc_limited_entry",
+          "fc_limited_s",
+          "fc_limited_takeover",
+          "fc_limited_takeovers",
+          "fc_lock_cleared",
+          "fc_lock_clears",
+          "fc_lock_set",
+          "fc_lock_sets",
+          "off_s",
+          "protection",
+          "protections",
+          "start_s",
+          "switched",
+          "switches",
+          "unmet_s",
+          "valid_s"
+        ],
+        "numeric": "max(1e-6, 1e-9*max(abs(x),abs(y)))",
+        "heat": "kJ per step: compare storage and net heat. Cumulative scale: sum absolute inputs and removals (kJ)"
+      },
+      "comparisons": {
+        "duration": 50403,
+        "segment_clock": 50403,
+        "steps": 51840,
+        "carry": 51840,
+        "step_heat_replay": 51840,
+        "step_heat_segments": 51840,
+        "step_heat_independent_load_vs_reported_removal": 51840,
+        "outside_seconds": 50403,
+        "events": 3,
+        "window": 77,
+        "segments_to_window": 77,
+        "summary": 1,
+        "windows_to_summary": 1,
+        "cumulative_replay": 1,
+        "cumulative_segments": 1,
+        "cumulative_independent_load_vs_reported_removal": 1
+      },
+      "max_abs": {
+        "duration": {
+          "duration_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          }
+        },
+        "segment_clock": {
+          "first_out_s": {
+            "abs": 8.881784197001252e-16,
+            "at_s": 10120,
+            "tolerance": 1e-06
+          },
+          "window_first_out_s": {
+            "abs": 0.0,
+            "at_s": 10120,
+            "tolerance": 2.924810815167383e-06
+          }
+        },
+        "steps": {
+          "T0_C": {
+            "abs": 3.552713678800501e-15,
+            "at_s": 86025,
+            "tolerance": 1e-06
+          },
+          "T1_C": {
+            "abs": 3.552713678800501e-15,
+            "at_s": 86020,
+            "tolerance": 1e-06
+          },
+          "Q_load_kW": {
+            "abs": 5.684341886080802e-14,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "Q_req_kW": {
+            "abs": 6.821210263296962e-13,
+            "at_s": 86040,
+            "tolerance": 1e-06
+          },
+          "Q_act_kW": {
+            "abs": 6.821210263296962e-13,
+            "at_s": 86040,
+            "tolerance": 1e-06
+          },
+          "Q_FC_max_kW": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "COP": {
+            "abs": 1.4210854715202004e-14,
+            "at_s": 173175,
+            "tolerance": 1e-06
+          },
+          "P_cool_kW": {
+            "abs": 2.1316282072803006e-14,
+            "at_s": 86120,
+            "tolerance": 1e-06
+          },
+          "protection": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "switched": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "V_req_m3_s": {
+            "abs": 2.842170943040401e-14,
+            "at_s": 86120,
+            "tolerance": 1e-06
+          },
+          "r_K": {
+            "abs": 1.0658141036401503e-14,
+            "at_s": 173135,
+            "tolerance": 1e-06
+          },
+          "Q_margin_kW": {
+            "abs": 6.821210263296962e-13,
+            "at_s": 86040,
+            "tolerance": 1e-06
+          },
+          "fc_cap_lock": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_set": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_cleared": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_entry": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_takeover": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          }
+        },
+        "carry": {
+          "T0_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          }
+        },
+        "step_heat_replay": {
+          "residual_kJ": {
+            "abs": 5.356071142159635e-11,
+            "at_s": 173275,
+            "tolerance": 4.751339080894005e-06
+          }
+        },
+        "step_heat_segments": {
+          "residual_kJ": {
+            "abs": 5.356071142159635e-11,
+            "at_s": 173275,
+            "tolerance": 4.751339080894005e-06
+          }
+        },
+        "step_heat_independent_load_vs_reported_removal": {
+          "residual_kJ": {
+            "abs": 5.382716494750639e-11,
+            "at_s": 11265,
+            "tolerance": 4.612363894018183e-06
+          }
+        },
+        "outside_seconds": {
+          "out_band_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          }
+        },
+        "events": {
+          "start_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "switched": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "protection": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "Q_req_kW": {
+            "abs": 5.684341886080802e-14,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "Q_FC_max_kW": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          }
+        },
+        "window": {
+          "duration_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "valid_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "P_cool_kW": {
+            "abs": 3.552713678800501e-15,
+            "at_s": 28800,
+            "tolerance": 1e-06
+          },
+          "Q_cool_kW": {
+            "abs": 1.1368683772161603e-13,
+            "at_s": 21600,
+            "tolerance": 1e-06
+          },
+          "E_cool_kWh": {
+            "abs": 3.552713678800501e-15,
+            "at_s": 28800,
+            "tolerance": 1e-06
+          },
+          "Q_cool_kWh": {
+            "abs": 1.1368683772161603e-13,
+            "at_s": 21600,
+            "tolerance": 1e-06
+          },
+          "cooling_kW": {
+            "abs": 3.552713678800501e-15,
+            "at_s": 28800,
+            "tolerance": 1e-06
+          },
+          "cooling_kWh": {
+            "abs": 3.552713678800501e-15,
+            "at_s": 28800,
+            "tolerance": 1e-06
+          },
+          "known_cool_kWh": {
+            "abs": 3.552713678800501e-15,
+            "at_s": 28800,
+            "tolerance": 1e-06
+          },
+          "T0_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T1_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T_min_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T_max_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "switches": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "protections": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "out_band_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "shortfall_kWh": {
+            "abs": 1.1102230246251565e-16,
+            "at_s": 172880,
+            "tolerance": 1e-06
+          },
+          "heat_deficit_kWh": {
+            "abs": 3.552713678800501e-15,
+            "at_s": 10500,
+            "tolerance": 1e-06
+          },
+          "fc_limited_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_entries": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_takeovers": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_sets": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_clears": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "unmet_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "DX_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "Q_DX_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "E_DX_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "FC_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "Q_FC_kWh": {
+            "abs": 1.1368683772161603e-13,
+            "at_s": 21600,
+            "tolerance": 1e-06
+          },
+          "E_FC_kWh": {
+            "abs": 3.552713678800501e-15,
+            "at_s": 28800,
+            "tolerance": 1e-06
+          },
+          "it_kW": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T_out_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "solar_W_m2": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "start_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "first_out_s": {
+            "abs": 0.0,
+            "at_s": 7200,
+            "tolerance": 2.924810815167383e-06
+          }
+        },
+        "segments_to_window": {
+          "duration_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "valid_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "P_cool_kW": {
+            "abs": 3.552713678800501e-15,
+            "at_s": 39600,
+            "tolerance": 1e-06
+          },
+          "Q_cool_kW": {
+            "abs": 1.1368683772161603e-13,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "E_cool_kWh": {
+            "abs": 3.552713678800501e-15,
+            "at_s": 39600,
+            "tolerance": 1e-06
+          },
+          "Q_cool_kWh": {
+            "abs": 1.1368683772161603e-13,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "cooling_kW": {
+            "abs": 3.552713678800501e-15,
+            "at_s": 39600,
+            "tolerance": 1e-06
+          },
+          "cooling_kWh": {
+            "abs": 3.552713678800501e-15,
+            "at_s": 39600,
+            "tolerance": 1e-06
+          },
+          "known_cool_kWh": {
+            "abs": 3.552713678800501e-15,
+            "at_s": 39600,
+            "tolerance": 1e-06
+          },
+          "T0_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T1_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T_min_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T_max_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "switches": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "protections": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "out_band_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "shortfall_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "heat_deficit_kWh": {
+            "abs": 1.7763568394002505e-15,
+            "at_s": 172800,
+            "tolerance": 1e-06
+          },
+          "fc_limited_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_entries": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_takeovers": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_sets": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_clears": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "unmet_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "DX_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "Q_DX_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "E_DX_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "FC_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "Q_FC_kWh": {
+            "abs": 1.1368683772161603e-13,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "E_FC_kWh": {
+            "abs": 3.552713678800501e-15,
+            "at_s": 39600,
+            "tolerance": 1e-06
+          },
+          "first_out_s": {
+            "abs": 0.0,
+            "at_s": 7200,
+            "tolerance": 2.924810815167383e-06
+          }
+        },
+        "summary": {
+          "E_cool_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1.0901798459053283e-06
+          },
+          "Q_cool_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 3.360174051740223e-05
+          },
+          "E_DX_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "E_FC_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1.0901798459053283e-06
+          },
+          "Q_DX_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "Q_FC_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 3.360174051740223e-05
+          },
+          "DX_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "FC_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "switches": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "protections": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "out_band_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "valid_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "shortfall_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "heat_deficit_kWh": {
+            "abs": 7.105427357601002e-15,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "fc_limited_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_entries": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_takeovers": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_sets": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_clears": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "unmet_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "T0_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T1_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T_min_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T_max_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "IT_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 3.5555655e-05
+          },
+          "COP_FC": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "COP_cool": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "first_out_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1.0124810815167382e-05
+          },
+          "off_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          }
+        },
+        "windows_to_summary": {
+          "E_cool_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1.0901798459053283e-06
+          },
+          "Q_cool_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 3.360174051740223e-05
+          },
+          "E_DX_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "E_FC_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1.0901798459053283e-06
+          },
+          "Q_DX_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "Q_FC_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 3.360174051740223e-05
+          },
+          "DX_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "FC_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "switches": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "protections": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "out_band_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "valid_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "shortfall_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "heat_deficit_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "fc_limited_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_entries": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_takeovers": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_sets": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_clears": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "unmet_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "T0_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T1_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T_min_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T_max_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          }
+        },
+        "cumulative_replay": {
+          "residual_kJ": {
+            "abs": 7.431300019788978e-07,
+            "at_s": 0,
+            "tolerance": 0.24206212110890826
+          },
+          "signed_sum_kJ": {
+            "abs": 7.491117951669191e-07,
+            "at_s": 0,
+            "tolerance": 0.24206212110890826
+          },
+          "abs_sum_kJ": {
+            "abs": 2.583420320582159e-06,
+            "at_s": 0,
+            "tolerance": 0.24206212110890826
+          }
+        },
+        "cumulative_segments": {
+          "residual_kJ": {
+            "abs": 7.431300019788978e-07,
+            "at_s": 0,
+            "tolerance": 0.24206212110890826
+          },
+          "signed_sum_kJ": {
+            "abs": 7.492587638263838e-07,
+            "at_s": 0,
+            "tolerance": 0.24206212110890826
+          },
+          "abs_sum_kJ": {
+            "abs": 2.583409094006934e-06,
+            "at_s": 0,
+            "tolerance": 0.24206212110890826
+          }
+        },
+        "cumulative_independent_load_vs_reported_removal": {
+          "residual_kJ": {
+            "abs": 7.431300019788978e-07,
+            "at_s": 0,
+            "tolerance": 0.24206212110890826
+          },
+          "signed_sum_kJ": {
+            "abs": 7.475402167439649e-07,
+            "at_s": 0,
+            "tolerance": 0.24206212110890826
+          },
+          "abs_sum_kJ": {
+            "abs": 2.583419547870511e-06,
+            "at_s": 0,
+            "tolerance": 0.24206212110890826
+          }
+        }
+      },
+      "first_difference": {
+        "group": "steps",
+        "start_s": 0,
+        "field": "Q_load_kW",
+        "independent": 463.71,
+        "observed": 463.71000000000004,
+        "abs": 5.684341886080802e-14,
+        "tolerance": 1e-06
+      },
+      "first_difference_by_group": {
+        "steps": {
+          "group": "steps",
+          "start_s": 0,
+          "field": "Q_load_kW",
+          "independent": 463.71,
+          "observed": 463.71000000000004,
+          "abs": 5.684341886080802e-14,
+          "tolerance": 1e-06
+        },
+        "step_heat_independent_load_vs_reported_removal": {
+          "group": "step_heat_independent_load_vs_reported_removal",
+          "start_s": 0,
+          "field": "residual_kJ",
+          "independent": 0.0,
+          "observed": 2.8421709430404007e-13,
+          "abs": 2.8421709430404007e-13,
+          "tolerance": 4.637100000000001e-06
+        },
+        "events": {
+          "group": "events",
+          "start_s": 0,
+          "field": "Q_req_kW",
+          "independent": 463.71,
+          "observed": 463.71000000000004,
+          "abs": 5.684341886080802e-14,
+          "tolerance": 1e-06
+        },
+        "window": {
+          "group": "window",
+          "start_s": 0,
+          "field": "Q_cool_kW",
+          "independent": 463.71,
+          "observed": 463.71000000000004,
+          "abs": 5.684341886080802e-14,
+          "tolerance": 1e-06
+        },
+        "segments_to_window": {
+          "group": "segments_to_window",
+          "start_s": 0,
+          "field": "Q_cool_kW",
+          "independent": 463.71000000000015,
+          "observed": 463.71000000000004,
+          "abs": 1.1368683772161603e-13,
+          "tolerance": 1e-06
+        },
+        "segment_clock": {
+          "group": "segment_clock",
+          "start_s": 10120,
+          "field": "first_out_s",
+          "independent": 4.810815167382693,
+          "observed": 4.810815167382694,
+          "abs": 8.881784197001252e-16,
+          "tolerance": 1e-06
+        },
+        "step_heat_replay": {
+          "group": "step_heat_replay",
+          "start_s": 7200,
+          "field": "residual_kJ",
+          "independent": 0.0,
+          "observed": -4.6838977141305804e-11,
+          "abs": 4.6838977141305804e-11,
+          "tolerance": 1.6737000000000002e-06
+        },
+        "step_heat_segments": {
+          "group": "step_heat_segments",
+          "start_s": 7200,
+          "field": "residual_kJ",
+          "independent": 0.0,
+          "observed": -4.6838977141305804e-11,
+          "abs": 4.6838977141305804e-11,
+          "tolerance": 1.6737000000000002e-06
+        },
+        "summary": {
+          "group": "summary",
+          "start_s": 0,
+          "field": "heat_deficit_kWh",
+          "independent": 40.76817418181488,
+          "observed": 40.768174181814885,
+          "abs": 7.105427357601002e-15,
+          "tolerance": 1e-06
+        },
+        "cumulative_replay": {
+          "group": "cumulative_replay",
+          "start_s": 0,
+          "field": "residual_kJ",
+          "independent": 0.0,
+          "observed": -7.431300019788978e-07,
+          "abs": 7.431300019788978e-07,
+          "tolerance": 0.24206212110890826
+        },
+        "cumulative_segments": {
+          "group": "cumulative_segments",
+          "start_s": 0,
+          "field": "residual_kJ",
+          "independent": 0.0,
+          "observed": -7.431300019788978e-07,
+          "abs": 7.431300019788978e-07,
+          "tolerance": 0.24206212110890826
+        },
+        "cumulative_independent_load_vs_reported_removal": {
+          "group": "cumulative_independent_load_vs_reported_removal",
+          "start_s": 0,
+          "field": "residual_kJ",
+          "independent": 0.0,
+          "observed": -7.431300019788978e-07,
+          "abs": 7.431300019788978e-07,
+          "tolerance": 0.24206212110890826
+        }
+      },
+      "first_failure": null,
+      "failure_samples": [],
+      "failed_comparisons": 0,
+      "counts": {
+        "steps": 51840,
+        "compressed_rows": 50403,
+        "fc_steps": 51183,
+        "locked_steps": 0.0,
+        "lock_set": 0.0,
+        "lock_cleared": 0.0,
+        "fc_limited_steps": 0.0
+      },
+      "first_new_branch": null,
+      "airflow_max_m3_s": 30.39949912118023,
+      "heat": {
+        "replay": {
+          "max_abs_step_kJ": 5.356071142159635e-11,
+          "signed_sum_kJ": -7.491117951669191e-07,
+          "abs_sum_kJ": 2.583420320582159e-06,
+          "load_kWh": 33601.74051740244,
+          "removed_kWh": 33601.74051740223,
+          "storage_kWh": 5.355715870791754e-13,
+          "residual_kWh": -2.0642500054969382e-10,
+          "tolerance_kWh": 6.723947808580785e-05,
+          "residual_kJ": -7.431300019788978e-07,
+          "relative_heat": 3.0699970675897277e-15,
+          "tolerance_kJ": 0.24206212110890826
+        },
+        "segments": {
+          "max_abs_step_kJ": 5.356071142159635e-11,
+          "signed_sum_kJ": -7.492587638263838e-07,
+          "abs_sum_kJ": 2.583409094006934e-06,
+          "load_kWh": 33601.74051740244,
+          "removed_kWh": 33601.74051740223,
+          "storage_kWh": 5.355715870791754e-13,
+          "residual_kWh": -2.0642500054969382e-10,
+          "tolerance_kWh": 6.723947808580785e-05,
+          "residual_kJ": -7.431300019788978e-07,
+          "relative_heat": 3.0699970675897277e-15,
+          "tolerance_kJ": 0.24206212110890826
+        },
+        "independent_load_vs_reported_removal": {
+          "max_abs_step_kJ": 5.382716494750639e-11,
+          "signed_sum_kJ": -7.475402167439649e-07,
+          "abs_sum_kJ": 2.583419547870511e-06,
+          "load_kWh": 33601.74051740244,
+          "removed_kWh": 33601.74051740223,
+          "storage_kWh": 5.355715870791754e-13,
+          "residual_kWh": -2.0642500054969382e-10,
+          "tolerance_kWh": 6.723947808580785e-05,
+          "residual_kJ": -7.431300019788978e-07,
+          "relative_heat": 3.0699970675897277e-15,
+          "tolerance_kJ": 0.24206212110890826
+        }
+      },
+      "replayed": {
+        "E_cool_kWh": 1090.1798459053282,
+        "Q_cool_kWh": 33601.74051740223,
+        "E_DX_kWh": 0.0,
+        "E_FC_kWh": 1090.1798459053282,
+        "Q_DX_kWh": 0.0,
+        "Q_FC_kWh": 33601.74051740223,
+        "DX_s": 0.0,
+        "FC_s": 255915.0,
+        "switches": 0.0,
+        "protections": 0.0,
+        "out_band_s": 394.55918922199373,
+        "valid_s": 259200.0,
+        "shortfall_kWh": 14.189728696543051,
+        "heat_deficit_kWh": 40.76817418181488,
+        "fc_limited_s": 0.0,
+        "fc_limited_entries": 0.0,
+        "fc_limited_takeovers": 0.0,
+        "fc_lock_sets": 0.0,
+        "fc_lock_clears": 0.0,
+        "unmet_s": 145.0,
+        "T0_C": 24.0,
+        "T1_C": 24.000000000000064,
+        "T_min_C": 21.76947456697445,
+        "T_max_C": 25.2097167999822,
+        "IT_kWh": 35555.655,
+        "COP_DX": null,
+        "COP_FC": 30.82219933124706,
+        "COP_cool": 30.82219933124706,
+        "season": "winter",
+        "strategy": "fixed",
+        "first_out_s": 10124.810815167382,
+        "off_s": 3285.0
+      },
+      "events": [
+        {
+          "start_s": 0,
+          "previous_mode": "DX",
+          "mode": "FC",
+          "event": "init",
+          "switched": 0,
+          "protection": 0,
+          "Q_req_kW": 463.71,
+          "Q_FC_max_kW": 800,
+          "season": "winter",
+          "strategy": "fixed"
+        },
+        {
+          "start_s": 7215,
+          "previous_mode": "FC",
+          "mode": "",
+          "event": "off",
+          "switched": 0,
+          "protection": 0,
+          "Q_req_kW": 0.0,
+          "Q_FC_max_kW": 800,
+          "season": "winter",
+          "strategy": "fixed"
+        },
+        {
+          "start_s": 10500,
+          "previous_mode": "FC",
+          "mode": "FC",
+          "event": "resume",
+          "switched": 0,
+          "protection": 0,
+          "Q_req_kW": 92.74016260635545,
+          "Q_FC_max_kW": 800,
+          "season": "winter",
+          "strategy": "fixed"
+        }
+      ],
+      "windows": 77
+    },
+    "winter_capacity": {
+      "ok": true,
+      "strategy": "capacity",
+      "scope": "winter 72 h / synthetic B / 5 s",
+      "python": "3.12.14",
+      "tolerance": {
+        "absolute": 1e-06,
+        "relative": 1e-09,
+        "exact": [
+          "DX_s",
+          "FC_s",
+          "duration_s",
+          "fc_cap_lock",
+          "fc_limited",
+          "fc_limited_entries",
+          "fc_limited_entry",
+          "fc_limited_s",
+          "fc_limited_takeover",
+          "fc_limited_takeovers",
+          "fc_lock_cleared",
+          "fc_lock_clears",
+          "fc_lock_set",
+          "fc_lock_sets",
+          "off_s",
+          "protection",
+          "protections",
+          "start_s",
+          "switched",
+          "switches",
+          "unmet_s",
+          "valid_s"
+        ],
+        "numeric": "max(1e-6, 1e-9*max(abs(x),abs(y)))",
+        "heat": "kJ per step: compare storage and net heat. Cumulative scale: sum absolute inputs and removals (kJ)"
+      },
+      "comparisons": {
+        "duration": 50403,
+        "segment_clock": 50403,
+        "steps": 51840,
+        "carry": 51840,
+        "step_heat_replay": 51840,
+        "step_heat_segments": 51840,
+        "step_heat_independent_load_vs_reported_removal": 51840,
+        "outside_seconds": 50403,
+        "events": 3,
+        "window": 77,
+        "segments_to_window": 77,
+        "summary": 1,
+        "windows_to_summary": 1,
+        "cumulative_replay": 1,
+        "cumulative_segments": 1,
+        "cumulative_independent_load_vs_reported_removal": 1
+      },
+      "max_abs": {
+        "duration": {
+          "duration_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          }
+        },
+        "segment_clock": {
+          "first_out_s": {
+            "abs": 8.881784197001252e-16,
+            "at_s": 10120,
+            "tolerance": 1e-06
+          },
+          "window_first_out_s": {
+            "abs": 0.0,
+            "at_s": 10120,
+            "tolerance": 2.924810815167383e-06
+          }
+        },
+        "steps": {
+          "T0_C": {
+            "abs": 3.552713678800501e-15,
+            "at_s": 86025,
+            "tolerance": 1e-06
+          },
+          "T1_C": {
+            "abs": 3.552713678800501e-15,
+            "at_s": 86020,
+            "tolerance": 1e-06
+          },
+          "Q_load_kW": {
+            "abs": 5.684341886080802e-14,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "Q_req_kW": {
+            "abs": 6.821210263296962e-13,
+            "at_s": 86040,
+            "tolerance": 1e-06
+          },
+          "Q_act_kW": {
+            "abs": 6.821210263296962e-13,
+            "at_s": 86040,
+            "tolerance": 1e-06
+          },
+          "Q_FC_max_kW": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "COP": {
+            "abs": 1.4210854715202004e-14,
+            "at_s": 173175,
+            "tolerance": 1e-06
+          },
+          "P_cool_kW": {
+            "abs": 2.1316282072803006e-14,
+            "at_s": 86120,
+            "tolerance": 1e-06
+          },
+          "protection": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "switched": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "V_req_m3_s": {
+            "abs": 2.842170943040401e-14,
+            "at_s": 86120,
+            "tolerance": 1e-06
+          },
+          "r_K": {
+            "abs": 1.0658141036401503e-14,
+            "at_s": 173135,
+            "tolerance": 1e-06
+          },
+          "Q_margin_kW": {
+            "abs": 6.821210263296962e-13,
+            "at_s": 86040,
+            "tolerance": 1e-06
+          },
+          "fc_cap_lock": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_set": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_cleared": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_entry": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_takeover": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          }
+        },
+        "carry": {
+          "T0_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          }
+        },
+        "step_heat_replay": {
+          "residual_kJ": {
+            "abs": 5.356071142159635e-11,
+            "at_s": 173275,
+            "tolerance": 4.751339080894005e-06
+          }
+        },
+        "step_heat_segments": {
+          "residual_kJ": {
+            "abs": 5.356071142159635e-11,
+            "at_s": 173275,
+            "tolerance": 4.751339080894005e-06
+          }
+        },
+        "step_heat_independent_load_vs_reported_removal": {
+          "residual_kJ": {
+            "abs": 5.382716494750639e-11,
+            "at_s": 11265,
+            "tolerance": 4.612363894018183e-06
+          }
+        },
+        "outside_seconds": {
+          "out_band_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          }
+        },
+        "events": {
+          "start_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "switched": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "protection": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "Q_req_kW": {
+            "abs": 5.684341886080802e-14,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "Q_FC_max_kW": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          }
+        },
+        "window": {
+          "duration_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "valid_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "P_cool_kW": {
+            "abs": 3.552713678800501e-15,
+            "at_s": 28800,
+            "tolerance": 1e-06
+          },
+          "Q_cool_kW": {
+            "abs": 1.1368683772161603e-13,
+            "at_s": 21600,
+            "tolerance": 1e-06
+          },
+          "E_cool_kWh": {
+            "abs": 3.552713678800501e-15,
+            "at_s": 28800,
+            "tolerance": 1e-06
+          },
+          "Q_cool_kWh": {
+            "abs": 1.1368683772161603e-13,
+            "at_s": 21600,
+            "tolerance": 1e-06
+          },
+          "cooling_kW": {
+            "abs": 3.552713678800501e-15,
+            "at_s": 28800,
+            "tolerance": 1e-06
+          },
+          "cooling_kWh": {
+            "abs": 3.552713678800501e-15,
+            "at_s": 28800,
+            "tolerance": 1e-06
+          },
+          "known_cool_kWh": {
+            "abs": 3.552713678800501e-15,
+            "at_s": 28800,
+            "tolerance": 1e-06
+          },
+          "T0_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T1_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T_min_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T_max_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "switches": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "protections": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "out_band_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "shortfall_kWh": {
+            "abs": 1.1102230246251565e-16,
+            "at_s": 172880,
+            "tolerance": 1e-06
+          },
+          "heat_deficit_kWh": {
+            "abs": 3.552713678800501e-15,
+            "at_s": 10500,
+            "tolerance": 1e-06
+          },
+          "fc_limited_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_entries": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_takeovers": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_sets": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_clears": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "unmet_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "DX_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "Q_DX_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "E_DX_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "FC_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "Q_FC_kWh": {
+            "abs": 1.1368683772161603e-13,
+            "at_s": 21600,
+            "tolerance": 1e-06
+          },
+          "E_FC_kWh": {
+            "abs": 3.552713678800501e-15,
+            "at_s": 28800,
+            "tolerance": 1e-06
+          },
+          "it_kW": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T_out_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "solar_W_m2": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "start_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "first_out_s": {
+            "abs": 0.0,
+            "at_s": 7200,
+            "tolerance": 2.924810815167383e-06
+          }
+        },
+        "segments_to_window": {
+          "duration_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "valid_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "P_cool_kW": {
+            "abs": 3.552713678800501e-15,
+            "at_s": 39600,
+            "tolerance": 1e-06
+          },
+          "Q_cool_kW": {
+            "abs": 1.1368683772161603e-13,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "E_cool_kWh": {
+            "abs": 3.552713678800501e-15,
+            "at_s": 39600,
+            "tolerance": 1e-06
+          },
+          "Q_cool_kWh": {
+            "abs": 1.1368683772161603e-13,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "cooling_kW": {
+            "abs": 3.552713678800501e-15,
+            "at_s": 39600,
+            "tolerance": 1e-06
+          },
+          "cooling_kWh": {
+            "abs": 3.552713678800501e-15,
+            "at_s": 39600,
+            "tolerance": 1e-06
+          },
+          "known_cool_kWh": {
+            "abs": 3.552713678800501e-15,
+            "at_s": 39600,
+            "tolerance": 1e-06
+          },
+          "T0_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T1_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T_min_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T_max_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "switches": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "protections": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "out_band_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "shortfall_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "heat_deficit_kWh": {
+            "abs": 1.7763568394002505e-15,
+            "at_s": 172800,
+            "tolerance": 1e-06
+          },
+          "fc_limited_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_entries": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_takeovers": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_sets": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_clears": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "unmet_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "DX_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "Q_DX_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "E_DX_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "FC_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "Q_FC_kWh": {
+            "abs": 1.1368683772161603e-13,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "E_FC_kWh": {
+            "abs": 3.552713678800501e-15,
+            "at_s": 39600,
+            "tolerance": 1e-06
+          },
+          "first_out_s": {
+            "abs": 0.0,
+            "at_s": 7200,
+            "tolerance": 2.924810815167383e-06
+          }
+        },
+        "summary": {
+          "E_cool_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1.0901798459053283e-06
+          },
+          "Q_cool_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 3.360174051740223e-05
+          },
+          "E_DX_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "E_FC_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1.0901798459053283e-06
+          },
+          "Q_DX_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "Q_FC_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 3.360174051740223e-05
+          },
+          "DX_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "FC_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "switches": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "protections": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "out_band_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "valid_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "shortfall_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "heat_deficit_kWh": {
+            "abs": 7.105427357601002e-15,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "fc_limited_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_entries": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_takeovers": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_sets": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_clears": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "unmet_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "T0_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T1_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T_min_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T_max_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "IT_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 3.5555655e-05
+          },
+          "COP_FC": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "COP_cool": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "first_out_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1.0124810815167382e-05
+          },
+          "off_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          }
+        },
+        "windows_to_summary": {
+          "E_cool_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1.0901798459053283e-06
+          },
+          "Q_cool_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 3.360174051740223e-05
+          },
+          "E_DX_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "E_FC_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1.0901798459053283e-06
+          },
+          "Q_DX_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "Q_FC_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 3.360174051740223e-05
+          },
+          "DX_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "FC_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "switches": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "protections": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "out_band_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "valid_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "shortfall_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "heat_deficit_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "fc_limited_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_entries": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_takeovers": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_sets": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_clears": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "unmet_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "T0_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T1_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T_min_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T_max_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          }
+        },
+        "cumulative_replay": {
+          "residual_kJ": {
+            "abs": 7.431300019788978e-07,
+            "at_s": 0,
+            "tolerance": 0.24206212110890826
+          },
+          "signed_sum_kJ": {
+            "abs": 7.491117951669191e-07,
+            "at_s": 0,
+            "tolerance": 0.24206212110890826
+          },
+          "abs_sum_kJ": {
+            "abs": 2.583420320582159e-06,
+            "at_s": 0,
+            "tolerance": 0.24206212110890826
+          }
+        },
+        "cumulative_segments": {
+          "residual_kJ": {
+            "abs": 7.431300019788978e-07,
+            "at_s": 0,
+            "tolerance": 0.24206212110890826
+          },
+          "signed_sum_kJ": {
+            "abs": 7.492587638263838e-07,
+            "at_s": 0,
+            "tolerance": 0.24206212110890826
+          },
+          "abs_sum_kJ": {
+            "abs": 2.583409094006934e-06,
+            "at_s": 0,
+            "tolerance": 0.24206212110890826
+          }
+        },
+        "cumulative_independent_load_vs_reported_removal": {
+          "residual_kJ": {
+            "abs": 7.431300019788978e-07,
+            "at_s": 0,
+            "tolerance": 0.24206212110890826
+          },
+          "signed_sum_kJ": {
+            "abs": 7.475402167439649e-07,
+            "at_s": 0,
+            "tolerance": 0.24206212110890826
+          },
+          "abs_sum_kJ": {
+            "abs": 2.583419547870511e-06,
+            "at_s": 0,
+            "tolerance": 0.24206212110890826
+          }
+        }
+      },
+      "first_difference": {
+        "group": "steps",
+        "start_s": 0,
+        "field": "Q_load_kW",
+        "independent": 463.71,
+        "observed": 463.71000000000004,
+        "abs": 5.684341886080802e-14,
+        "tolerance": 1e-06
+      },
+      "first_difference_by_group": {
+        "steps": {
+          "group": "steps",
+          "start_s": 0,
+          "field": "Q_load_kW",
+          "independent": 463.71,
+          "observed": 463.71000000000004,
+          "abs": 5.684341886080802e-14,
+          "tolerance": 1e-06
+        },
+        "step_heat_independent_load_vs_reported_removal": {
+          "group": "step_heat_independent_load_vs_reported_removal",
+          "start_s": 0,
+          "field": "residual_kJ",
+          "independent": 0.0,
+          "observed": 2.8421709430404007e-13,
+          "abs": 2.8421709430404007e-13,
+          "tolerance": 4.637100000000001e-06
+        },
+        "events": {
+          "group": "events",
+          "start_s": 0,
+          "field": "Q_req_kW",
+          "independent": 463.71,
+          "observed": 463.71000000000004,
+          "abs": 5.684341886080802e-14,
+          "tolerance": 1e-06
+        },
+        "window": {
+          "group": "window",
+          "start_s": 0,
+          "field": "Q_cool_kW",
+          "independent": 463.71,
+          "observed": 463.71000000000004,
+          "abs": 5.684341886080802e-14,
+          "tolerance": 1e-06
+        },
+        "segments_to_window": {
+          "group": "segments_to_window",
+          "start_s": 0,
+          "field": "Q_cool_kW",
+          "independent": 463.71000000000015,
+          "observed": 463.71000000000004,
+          "abs": 1.1368683772161603e-13,
+          "tolerance": 1e-06
+        },
+        "segment_clock": {
+          "group": "segment_clock",
+          "start_s": 10120,
+          "field": "first_out_s",
+          "independent": 4.810815167382693,
+          "observed": 4.810815167382694,
+          "abs": 8.881784197001252e-16,
+          "tolerance": 1e-06
+        },
+        "step_heat_replay": {
+          "group": "step_heat_replay",
+          "start_s": 7200,
+          "field": "residual_kJ",
+          "independent": 0.0,
+          "observed": -4.6838977141305804e-11,
+          "abs": 4.6838977141305804e-11,
+          "tolerance": 1.6737000000000002e-06
+        },
+        "step_heat_segments": {
+          "group": "step_heat_segments",
+          "start_s": 7200,
+          "field": "residual_kJ",
+          "independent": 0.0,
+          "observed": -4.6838977141305804e-11,
+          "abs": 4.6838977141305804e-11,
+          "tolerance": 1.6737000000000002e-06
+        },
+        "summary": {
+          "group": "summary",
+          "start_s": 0,
+          "field": "heat_deficit_kWh",
+          "independent": 40.76817418181488,
+          "observed": 40.768174181814885,
+          "abs": 7.105427357601002e-15,
+          "tolerance": 1e-06
+        },
+        "cumulative_replay": {
+          "group": "cumulative_replay",
+          "start_s": 0,
+          "field": "residual_kJ",
+          "independent": 0.0,
+          "observed": -7.431300019788978e-07,
+          "abs": 7.431300019788978e-07,
+          "tolerance": 0.24206212110890826
+        },
+        "cumulative_segments": {
+          "group": "cumulative_segments",
+          "start_s": 0,
+          "field": "residual_kJ",
+          "independent": 0.0,
+          "observed": -7.431300019788978e-07,
+          "abs": 7.431300019788978e-07,
+          "tolerance": 0.24206212110890826
+        },
+        "cumulative_independent_load_vs_reported_removal": {
+          "group": "cumulative_independent_load_vs_reported_removal",
+          "start_s": 0,
+          "field": "residual_kJ",
+          "independent": 0.0,
+          "observed": -7.431300019788978e-07,
+          "abs": 7.431300019788978e-07,
+          "tolerance": 0.24206212110890826
+        }
+      },
+      "first_failure": null,
+      "failure_samples": [],
+      "failed_comparisons": 0,
+      "counts": {
+        "steps": 51840,
+        "compressed_rows": 50403,
+        "fc_steps": 51183,
+        "locked_steps": 0.0,
+        "lock_set": 0.0,
+        "lock_cleared": 0.0,
+        "fc_limited_steps": 0.0
+      },
+      "first_new_branch": null,
+      "airflow_max_m3_s": 30.39949912118023,
+      "heat": {
+        "replay": {
+          "max_abs_step_kJ": 5.356071142159635e-11,
+          "signed_sum_kJ": -7.491117951669191e-07,
+          "abs_sum_kJ": 2.583420320582159e-06,
+          "load_kWh": 33601.74051740244,
+          "removed_kWh": 33601.74051740223,
+          "storage_kWh": 5.355715870791754e-13,
+          "residual_kWh": -2.0642500054969382e-10,
+          "tolerance_kWh": 6.723947808580785e-05,
+          "residual_kJ": -7.431300019788978e-07,
+          "relative_heat": 3.0699970675897277e-15,
+          "tolerance_kJ": 0.24206212110890826
+        },
+        "segments": {
+          "max_abs_step_kJ": 5.356071142159635e-11,
+          "signed_sum_kJ": -7.492587638263838e-07,
+          "abs_sum_kJ": 2.583409094006934e-06,
+          "load_kWh": 33601.74051740244,
+          "removed_kWh": 33601.74051740223,
+          "storage_kWh": 5.355715870791754e-13,
+          "residual_kWh": -2.0642500054969382e-10,
+          "tolerance_kWh": 6.723947808580785e-05,
+          "residual_kJ": -7.431300019788978e-07,
+          "relative_heat": 3.0699970675897277e-15,
+          "tolerance_kJ": 0.24206212110890826
+        },
+        "independent_load_vs_reported_removal": {
+          "max_abs_step_kJ": 5.382716494750639e-11,
+          "signed_sum_kJ": -7.475402167439649e-07,
+          "abs_sum_kJ": 2.583419547870511e-06,
+          "load_kWh": 33601.74051740244,
+          "removed_kWh": 33601.74051740223,
+          "storage_kWh": 5.355715870791754e-13,
+          "residual_kWh": -2.0642500054969382e-10,
+          "tolerance_kWh": 6.723947808580785e-05,
+          "residual_kJ": -7.431300019788978e-07,
+          "relative_heat": 3.0699970675897277e-15,
+          "tolerance_kJ": 0.24206212110890826
+        }
+      },
+      "replayed": {
+        "E_cool_kWh": 1090.1798459053282,
+        "Q_cool_kWh": 33601.74051740223,
+        "E_DX_kWh": 0.0,
+        "E_FC_kWh": 1090.1798459053282,
+        "Q_DX_kWh": 0.0,
+        "Q_FC_kWh": 33601.74051740223,
+        "DX_s": 0.0,
+        "FC_s": 255915.0,
+        "switches": 0.0,
+        "protections": 0.0,
+        "out_band_s": 394.55918922199373,
+        "valid_s": 259200.0,
+        "shortfall_kWh": 14.189728696543051,
+        "heat_deficit_kWh": 40.76817418181488,
+        "fc_limited_s": 0.0,
+        "fc_limited_entries": 0.0,
+        "fc_limited_takeovers": 0.0,
+        "fc_lock_sets": 0.0,
+        "fc_lock_clears": 0.0,
+        "unmet_s": 145.0,
+        "T0_C": 24.0,
+        "T1_C": 24.000000000000064,
+        "T_min_C": 21.76947456697445,
+        "T_max_C": 25.2097167999822,
+        "IT_kWh": 35555.655,
+        "COP_DX": null,
+        "COP_FC": 30.82219933124706,
+        "COP_cool": 30.82219933124706,
+        "season": "winter",
+        "strategy": "capacity",
+        "first_out_s": 10124.810815167382,
+        "off_s": 3285.0
+      },
+      "events": [
+        {
+          "start_s": 0,
+          "previous_mode": "DX",
+          "mode": "FC",
+          "event": "init",
+          "switched": 0,
+          "protection": 0,
+          "Q_req_kW": 463.71,
+          "Q_FC_max_kW": 800,
+          "season": "winter",
+          "strategy": "capacity"
+        },
+        {
+          "start_s": 7215,
+          "previous_mode": "FC",
+          "mode": "",
+          "event": "off",
+          "switched": 0,
+          "protection": 0,
+          "Q_req_kW": 0.0,
+          "Q_FC_max_kW": 800,
+          "season": "winter",
+          "strategy": "capacity"
+        },
+        {
+          "start_s": 10500,
+          "previous_mode": "FC",
+          "mode": "FC",
+          "event": "resume",
+          "switched": 0,
+          "protection": 0,
+          "Q_req_kW": 92.74016260635545,
+          "Q_FC_max_kW": 800,
+          "season": "winter",
+          "strategy": "capacity"
+        }
+      ],
+      "windows": 77
+    },
+    "transition_fixed": {
+      "ok": true,
+      "strategy": "fixed",
+      "scope": "transition 72 h / synthetic B / 5 s",
+      "python": "3.12.14",
+      "tolerance": {
+        "absolute": 1e-06,
+        "relative": 1e-09,
+        "exact": [
+          "DX_s",
+          "FC_s",
+          "duration_s",
+          "fc_cap_lock",
+          "fc_limited",
+          "fc_limited_entries",
+          "fc_limited_entry",
+          "fc_limited_s",
+          "fc_limited_takeover",
+          "fc_limited_takeovers",
+          "fc_lock_cleared",
+          "fc_lock_clears",
+          "fc_lock_set",
+          "fc_lock_sets",
+          "off_s",
+          "protection",
+          "protections",
+          "start_s",
+          "switched",
+          "switches",
+          "unmet_s",
+          "valid_s"
+        ],
+        "numeric": "max(1e-6, 1e-9*max(abs(x),abs(y)))",
+        "heat": "kJ per step: compare storage and net heat. Cumulative scale: sum absolute inputs and removals (kJ)"
+      },
+      "comparisons": {
+        "duration": 34698,
+        "segment_clock": 34698,
+        "steps": 51840,
+        "carry": 51840,
+        "step_heat_replay": 51840,
+        "step_heat_segments": 51840,
+        "step_heat_independent_load_vs_reported_removal": 51840,
+        "outside_seconds": 34698,
+        "events": 13,
+        "window": 76,
+        "segments_to_window": 76,
+        "summary": 1,
+        "windows_to_summary": 1,
+        "cumulative_replay": 1,
+        "cumulative_segments": 1,
+        "cumulative_independent_load_vs_reported_removal": 1
+      },
+      "max_abs": {
+        "duration": {
+          "duration_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          }
+        },
+        "segment_clock": {},
+        "steps": {
+          "T0_C": {
+            "abs": 3.552713678800501e-15,
+            "at_s": 173115,
+            "tolerance": 1e-06
+          },
+          "T1_C": {
+            "abs": 3.552713678800501e-15,
+            "at_s": 173110,
+            "tolerance": 1e-06
+          },
+          "Q_load_kW": {
+            "abs": 5.684341886080802e-14,
+            "at_s": 36000,
+            "tolerance": 1e-06
+          },
+          "Q_req_kW": {
+            "abs": 6.252776074688882e-13,
+            "at_s": 173135,
+            "tolerance": 1e-06
+          },
+          "Q_act_kW": {
+            "abs": 6.252776074688882e-13,
+            "at_s": 173135,
+            "tolerance": 1e-06
+          },
+          "Q_FC_max_kW": {
+            "abs": 2.8421709430404007e-13,
+            "at_s": 173120,
+            "tolerance": 1e-06
+          },
+          "COP": {
+            "abs": 3.552713678800501e-15,
+            "at_s": 173120,
+            "tolerance": 1e-06
+          },
+          "P_cool_kW": {
+            "abs": 6.394884621840902e-14,
+            "at_s": 173135,
+            "tolerance": 1e-06
+          },
+          "protection": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "switched": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "V_req_m3_s": {
+            "abs": 1.4210854715202004e-14,
+            "at_s": 25200,
+            "tolerance": 1e-06
+          },
+          "r_K": {
+            "abs": 4.440892098500626e-15,
+            "at_s": 173115,
+            "tolerance": 1e-06
+          },
+          "Q_margin_kW": {
+            "abs": 3.979039320256561e-13,
+            "at_s": 173140,
+            "tolerance": 1e-06
+          },
+          "fc_cap_lock": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_set": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_cleared": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_entry": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_takeover": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          }
+        },
+        "carry": {
+          "T0_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          }
+        },
+        "step_heat_replay": {
+          "residual_kJ": {
+            "abs": 5.354650056688115e-11,
+            "at_s": 86880,
+            "tolerance": 3.937542587183916e-06
+          }
+        },
+        "step_heat_segments": {
+          "residual_kJ": {
+            "abs": 5.354650056688115e-11,
+            "at_s": 86880,
+            "tolerance": 3.937542587183916e-06
+          }
+        },
+        "step_heat_independent_load_vs_reported_removal": {
+          "residual_kJ": {
+            "abs": 5.381650680646999e-11,
+            "at_s": 87130,
+            "tolerance": 4.03767850574777e-06
+          }
+        },
+        "outside_seconds": {
+          "out_band_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          }
+        },
+        "events": {
+          "start_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "switched": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "protection": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "Q_req_kW": {
+            "abs": 5.684341886080802e-14,
+            "at_s": 118800,
+            "tolerance": 1e-06
+          },
+          "Q_FC_max_kW": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          }
+        },
+        "window": {
+          "duration_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "valid_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "P_cool_kW": {
+            "abs": 2.1316282072803006e-14,
+            "at_s": 108000,
+            "tolerance": 1e-06
+          },
+          "Q_cool_kW": {
+            "abs": 1.1368683772161603e-13,
+            "at_s": 61200,
+            "tolerance": 1e-06
+          },
+          "E_cool_kWh": {
+            "abs": 2.1316282072803006e-14,
+            "at_s": 108000,
+            "tolerance": 1e-06
+          },
+          "Q_cool_kWh": {
+            "abs": 1.1368683772161603e-13,
+            "at_s": 61200,
+            "tolerance": 1e-06
+          },
+          "cooling_kW": {
+            "abs": 2.1316282072803006e-14,
+            "at_s": 108000,
+            "tolerance": 1e-06
+          },
+          "cooling_kWh": {
+            "abs": 2.1316282072803006e-14,
+            "at_s": 108000,
+            "tolerance": 1e-06
+          },
+          "known_cool_kWh": {
+            "abs": 2.1316282072803006e-14,
+            "at_s": 108000,
+            "tolerance": 1e-06
+          },
+          "T0_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T1_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T_min_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T_max_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "switches": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "protections": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "out_band_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "shortfall_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "heat_deficit_kWh": {
+            "abs": 1.7763568394002505e-15,
+            "at_s": 86490,
+            "tolerance": 1e-06
+          },
+          "fc_limited_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_entries": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_takeovers": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_sets": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_clears": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "unmet_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "DX_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "Q_DX_kWh": {
+            "abs": 1.1368683772161603e-13,
+            "at_s": 133200,
+            "tolerance": 1e-06
+          },
+          "E_DX_kWh": {
+            "abs": 2.1316282072803006e-14,
+            "at_s": 162000,
+            "tolerance": 1e-06
+          },
+          "FC_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "Q_FC_kWh": {
+            "abs": 1.1368683772161603e-13,
+            "at_s": 61200,
+            "tolerance": 1e-06
+          },
+          "E_FC_kWh": {
+            "abs": 2.1316282072803006e-14,
+            "at_s": 108000,
+            "tolerance": 1e-06
+          },
+          "it_kW": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T_out_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "solar_W_m2": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "start_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          }
+        },
+        "segments_to_window": {
+          "duration_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "valid_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "P_cool_kW": {
+            "abs": 1.4210854715202004e-14,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "Q_cool_kW": {
+            "abs": 1.1368683772161603e-13,
+            "at_s": 61200,
+            "tolerance": 1e-06
+          },
+          "E_cool_kWh": {
+            "abs": 1.4210854715202004e-14,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "Q_cool_kWh": {
+            "abs": 1.1368683772161603e-13,
+            "at_s": 61200,
+            "tolerance": 1e-06
+          },
+          "cooling_kW": {
+            "abs": 1.4210854715202004e-14,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "cooling_kWh": {
+            "abs": 1.4210854715202004e-14,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "known_cool_kWh": {
+            "abs": 1.4210854715202004e-14,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T0_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T1_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T_min_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T_max_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "switches": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "protections": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "out_band_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "shortfall_kWh": {
+            "abs": 4.440892098500626e-16,
+            "at_s": 172755,
+            "tolerance": 1e-06
+          },
+          "heat_deficit_kWh": {
+            "abs": 4.440892098500626e-16,
+            "at_s": 172755,
+            "tolerance": 1e-06
+          },
+          "fc_limited_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_entries": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_takeovers": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_sets": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_clears": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "unmet_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "DX_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "Q_DX_kWh": {
+            "abs": 1.1368683772161603e-13,
+            "at_s": 133200,
+            "tolerance": 1e-06
+          },
+          "E_DX_kWh": {
+            "abs": 1.4210854715202004e-14,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "FC_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "Q_FC_kWh": {
+            "abs": 1.1368683772161603e-13,
+            "at_s": 61200,
+            "tolerance": 1e-06
+          },
+          "E_FC_kWh": {
+            "abs": 1.4210854715202004e-14,
+            "at_s": 21600,
+            "tolerance": 1e-06
+          }
+        },
+        "summary": {
+          "E_cool_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 3.700114970483256e-06
+          },
+          "Q_cool_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 3.022453625983245e-05
+          },
+          "E_DX_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1.7501024477049706e-06
+          },
+          "E_FC_kWh": {
+            "abs": 4.547473508864641e-13,
+            "at_s": 0,
+            "tolerance": 1.9500125227782855e-06
+          },
+          "Q_DX_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1.5254707444462349e-05
+          },
+          "Q_FC_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1.4969828815370099e-05
+          },
+          "DX_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "FC_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "switches": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "protections": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "out_band_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "valid_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "shortfall_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "heat_deficit_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "fc_limited_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_entries": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_takeovers": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_sets": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_clears": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "unmet_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "T0_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T1_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T_min_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T_max_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "IT_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 3.0270000000000003e-05
+          },
+          "COP_DX": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "COP_FC": {
+            "abs": 1.7763568394002505e-15,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "COP_cool": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "off_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          }
+        },
+        "windows_to_summary": {
+          "E_cool_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 3.700114970483256e-06
+          },
+          "Q_cool_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 3.022453625983245e-05
+          },
+          "E_DX_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1.7501024477049706e-06
+          },
+          "E_FC_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1.9500125227782855e-06
+          },
+          "Q_DX_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1.5254707444462349e-05
+          },
+          "Q_FC_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1.4969828815370099e-05
+          },
+          "DX_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "FC_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "switches": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "protections": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "out_band_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "valid_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "shortfall_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "heat_deficit_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "fc_limited_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_entries": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_takeovers": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_sets": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_clears": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "unmet_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "T0_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T1_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T_min_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T_max_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          }
+        },
+        "cumulative_replay": {
+          "residual_kJ": {
+            "abs": 1.9280577134850314e-09,
+            "at_s": 0,
+            "tolerance": 0.2176166610707936
+          },
+          "signed_sum_kJ": {
+            "abs": 1.3604003589511647e-10,
+            "at_s": 0,
+            "tolerance": 0.2176166610707936
+          },
+          "abs_sum_kJ": {
+            "abs": 1.79074689099742e-06,
+            "at_s": 0,
+            "tolerance": 0.2176166610707936
+          }
+        },
+        "cumulative_segments": {
+          "residual_kJ": {
+            "abs": 1.9280577134850314e-09,
+            "at_s": 0,
+            "tolerance": 0.2176166610707936
+          },
+          "signed_sum_kJ": {
+            "abs": 1.0770359159300366e-10,
+            "at_s": 0,
+            "tolerance": 0.2176166610707936
+          },
+          "abs_sum_kJ": {
+            "abs": 1.7907423719456205e-06,
+            "at_s": 0,
+            "tolerance": 0.2176166610707936
+          }
+        },
+        "cumulative_independent_load_vs_reported_removal": {
+          "residual_kJ": {
+            "abs": 1.9280577134850314e-09,
+            "at_s": 0,
+            "tolerance": 0.2176166610707936
+          },
+          "signed_sum_kJ": {
+            "abs": 9.111010046492584e-10,
+            "at_s": 0,
+            "tolerance": 0.2176166610707936
+          },
+          "abs_sum_kJ": {
+            "abs": 1.7909434058027167e-06,
+            "at_s": 0,
+            "tolerance": 0.2176166610707936
+          }
+        }
+      },
+      "first_difference": {
+        "group": "window",
+        "start_s": 0,
+        "field": "P_cool_kW",
+        "independent": 49.64270340909091,
+        "observed": 49.64270340909093,
+        "abs": 1.4210854715202004e-14,
+        "tolerance": 1e-06
+      },
+      "first_difference_by_group": {
+        "window": {
+          "group": "window",
+          "start_s": 0,
+          "field": "P_cool_kW",
+          "independent": 49.64270340909091,
+          "observed": 49.64270340909093,
+          "abs": 1.4210854715202004e-14,
+          "tolerance": 1e-06
+        },
+        "segments_to_window": {
+          "group": "segments_to_window",
+          "start_s": 0,
+          "field": "P_cool_kW",
+          "independent": 49.64270340909091,
+          "observed": 49.64270340909093,
+          "abs": 1.4210854715202004e-14,
+          "tolerance": 1e-06
+        },
+        "steps": {
+          "group": "steps",
+          "start_s": 10800,
+          "field": "P_cool_kW",
+          "independent": 47.917555081734186,
+          "observed": 47.91755508173419,
+          "abs": 7.105427357601002e-15,
+          "tolerance": 1e-06
+        },
+        "step_heat_independent_load_vs_reported_removal": {
+          "group": "step_heat_independent_load_vs_reported_removal",
+          "start_s": 36000,
+          "field": "residual_kJ",
+          "independent": 0.0,
+          "observed": -2.8421709430404007e-13,
+          "abs": 2.8421709430404007e-13,
+          "tolerance": 4.1621580484541325e-06
+        },
+        "step_heat_replay": {
+          "group": "step_heat_replay",
+          "start_s": 85950,
+          "field": "residual_kJ",
+          "independent": 0.0,
+          "observed": -1.318767317570746e-11,
+          "abs": 1.318767317570746e-11,
+          "tolerance": 5.30231e-06
+        },
+        "step_heat_segments": {
+          "group": "step_heat_segments",
+          "start_s": 85950,
+          "field": "residual_kJ",
+          "independent": 0.0,
+          "observed": -1.318767317570746e-11,
+          "abs": 1.318767317570746e-11,
+          "tolerance": 5.30231e-06
+        },
+        "events": {
+          "group": "events",
+          "start_s": 118800,
+          "field": "Q_req_kW",
+          "independent": 415.375281374228,
+          "observed": 415.37528137422794,
+          "abs": 5.684341886080802e-14,
+          "tolerance": 1e-06
+        },
+        "summary": {
+          "group": "summary",
+          "start_s": 0,
+          "field": "E_FC_kWh",
+          "independent": 1950.0125227782848,
+          "observed": 1950.0125227782853,
+          "abs": 4.547473508864641e-13,
+          "tolerance": 1.9500125227782855e-06
+        },
+        "cumulative_replay": {
+          "group": "cumulative_replay",
+          "start_s": 0,
+          "field": "residual_kJ",
+          "independent": 0.0,
+          "observed": 1.9280577134850314e-09,
+          "abs": 1.9280577134850314e-09,
+          "tolerance": 0.2176166610707936
+        },
+        "cumulative_segments": {
+          "group": "cumulative_segments",
+          "start_s": 0,
+          "field": "residual_kJ",
+          "independent": 0.0,
+          "observed": 1.9280577134850314e-09,
+          "abs": 1.9280577134850314e-09,
+          "tolerance": 0.2176166610707936
+        },
+        "cumulative_independent_load_vs_reported_removal": {
+          "group": "cumulative_independent_load_vs_reported_removal",
+          "start_s": 0,
+          "field": "residual_kJ",
+          "independent": 0.0,
+          "observed": 1.9280577134850314e-09,
+          "abs": 1.9280577134850314e-09,
+          "tolerance": 0.2176166610707936
+        }
+      },
+      "first_failure": null,
+      "failure_samples": [],
+      "failed_comparisons": 0,
+      "counts": {
+        "steps": 51840,
+        "compressed_rows": 34698,
+        "fc_steps": 25920,
+        "locked_steps": 0.0,
+        "lock_set": 0.0,
+        "lock_cleared": 0.0,
+        "fc_limited_steps": 0.0
+      },
+      "first_new_branch": null,
+      "airflow_max_m3_s": 88.70004000295279,
+      "heat": {
+        "replay": {
+          "max_abs_step_kJ": 5.354650056688115e-11,
+          "signed_sum_kJ": 1.3604003589511647e-10,
+          "abs_sum_kJ": 1.79074689099742e-06,
+          "load_kWh": 30224.536259832443,
+          "removed_kWh": 30224.536259832443,
+          "storage_kWh": 5.355715870791754e-13,
+          "residual_kWh": 5.355715870791754e-13,
+          "tolerance_kWh": 6.044907251966489e-05,
+          "residual_kJ": 1.9280577134850314e-09,
+          "relative_heat": 8.859880966824543e-18,
+          "tolerance_kJ": 0.2176166610707936
+        },
+        "segments": {
+          "max_abs_step_kJ": 5.354650056688115e-11,
+          "signed_sum_kJ": 1.0770359159300366e-10,
+          "abs_sum_kJ": 1.7907423719456205e-06,
+          "load_kWh": 30224.536259832443,
+          "removed_kWh": 30224.536259832443,
+          "storage_kWh": 5.355715870791754e-13,
+          "residual_kWh": 5.355715870791754e-13,
+          "tolerance_kWh": 6.044907251966489e-05,
+          "residual_kJ": 1.9280577134850314e-09,
+          "relative_heat": 8.859880966824543e-18,
+          "tolerance_kJ": 0.2176166610707936
+        },
+        "independent_load_vs_reported_removal": {
+          "max_abs_step_kJ": 5.381650680646999e-11,
+          "signed_sum_kJ": -9.111010046492584e-10,
+          "abs_sum_kJ": 1.7909434058027167e-06,
+          "load_kWh": 30224.536259832443,
+          "removed_kWh": 30224.536259832443,
+          "storage_kWh": 5.355715870791754e-13,
+          "residual_kWh": 5.355715870791754e-13,
+          "tolerance_kWh": 6.044907251966489e-05,
+          "residual_kJ": 1.9280577134850314e-09,
+          "relative_heat": 8.859880966824543e-18,
+          "tolerance_kJ": 0.2176166610707936
+        }
+      },
+      "replayed": {
+        "E_cool_kWh": 3700.1149704832555,
+        "Q_cool_kWh": 30224.536259832446,
+        "E_DX_kWh": 1750.1024477049705,
+        "E_FC_kWh": 1950.0125227782848,
+        "Q_DX_kWh": 15254.707444462349,
+        "Q_FC_kWh": 14969.828815370098,
+        "DX_s": 129600.0,
+        "FC_s": 129600.0,
+        "switches": 12.0,
+        "protections": 0.0,
+        "out_band_s": 0.0,
+        "valid_s": 259200.0,
+        "shortfall_kWh": 7.860693797943897,
+        "heat_deficit_kWh": 17.576172664108014,
+        "fc_limited_s": 0.0,
+        "fc_limited_entries": 0.0,
+        "fc_limited_takeovers": 0.0,
+        "fc_lock_sets": 0.0,
+        "fc_lock_clears": 0.0,
+        "unmet_s": 135.0,
+        "T0_C": 24.0,
+        "T1_C": 24.000000000000064,
+        "T_min_C": 22.572400539710177,
+        "T_max_C": 24.671048021963074,
+        "IT_kWh": 30270.0,
+        "COP_DX": 8.716465407191958,
+        "COP_FC": 7.676785990092925,
+        "COP_cool": 8.16853976185636,
+        "season": "transition",
+        "strategy": "fixed",
+        "first_out_s": null,
+        "off_s": 0.0
+      },
+      "events": [
+        {
+          "start_s": 0,
+          "previous_mode": "DX",
+          "mode": "DX",
+          "event": "init",
+          "switched": 0,
+          "protection": 0,
+          "Q_req_kW": 407.0085,
+          "Q_FC_max_kW": 448.2701999999999,
+          "season": "transition",
+          "strategy": "fixed"
+        },
+        {
+          "start_s": 10800,
+          "previous_mode": "DX",
+          "mode": "FC",
+          "event": "switch",
+          "switched": 1,
+          "protection": 0,
+          "Q_req_kW": 404.52,
+          "Q_FC_max_kW": 607.824,
+          "season": "transition",
+          "strategy": "fixed"
+        },
+        {
+          "start_s": 32400,
+          "previous_mode": "FC",
+          "mode": "DX",
+          "event": "switch",
+          "switched": 1,
+          "protection": 0,
+          "Q_req_kW": 415.37528137423857,
+          "Q_FC_max_kW": 455.86799999999994,
+          "season": "transition",
+          "strategy": "fixed"
+        },
+        {
+          "start_s": 54000,
+          "previous_mode": "DX",
+          "mode": "FC",
+          "event": "switch",
+          "switched": 1,
+          "protection": 0,
+          "Q_req_kW": 413.00528137423856,
+          "Q_FC_max_kW": 607.824,
+          "season": "transition",
+          "strategy": "fixed"
+        },
+        {
+          "start_s": 75600,
+          "previous_mode": "FC",
+          "mode": "DX",
+          "event": "switch",
+          "switched": 1,
+          "protection": 0,
+          "Q_req_kW": 456.89,
+          "Q_FC_max_kW": 455.86799999999994,
+          "season": "transition",
+          "strategy": "fixed"
+        },
+        {
+          "start_s": 97200,
+          "previous_mode": "DX",
+          "mode": "FC",
+          "event": "switch",
+          "switched": 1,
+          "protection": 0,
+          "Q_req_kW": 404.5199999999894,
+          "Q_FC_max_kW": 607.8239999999951,
+          "season": "transition",
+          "strategy": "fixed"
+        },
+        {
+          "start_s": 118800,
+          "previous_mode": "FC",
+          "mode": "DX",
+          "event": "switch",
+          "switched": 1,
+          "protection": 0,
+          "Q_req_kW": 415.375281374228,
+          "Q_FC_max_kW": 455.8679999999951,
+          "season": "transition",
+          "strategy": "fixed"
+        },
+        {
+          "start_s": 140400,
+          "previous_mode": "DX",
+          "mode": "FC",
+          "event": "switch",
+          "switched": 1,
+          "protection": 0,
+          "Q_req_kW": 413.005281374228,
+          "Q_FC_max_kW": 607.8239999999951,
+          "season": "transition",
+          "strategy": "fixed"
+        },
+        {
+          "start_s": 162000,
+          "previous_mode": "FC",
+          "mode": "DX",
+          "event": "switch",
+          "switched": 1,
+          "protection": 0,
+          "Q_req_kW": 456.8899999999894,
+          "Q_FC_max_kW": 455.8679999999951,
+          "season": "transition",
+          "strategy": "fixed"
+        },
+        {
+          "start_s": 183600,
+          "previous_mode": "DX",
+          "mode": "FC",
+          "event": "switch",
+          "switched": 1,
+          "protection": 0,
+          "Q_req_kW": 404.5200000000106,
+          "Q_FC_max_kW": 607.8240000000048,
+          "season": "transition",
+          "strategy": "fixed"
+        },
+        {
+          "start_s": 205200,
+          "previous_mode": "FC",
+          "mode": "DX",
+          "event": "switch",
+          "switched": 1,
+          "protection": 0,
+          "Q_req_kW": 415.3752813742492,
+          "Q_FC_max_kW": 455.8680000000048,
+          "season": "transition",
+          "strategy": "fixed"
+        },
+        {
+          "start_s": 226800,
+          "previous_mode": "DX",
+          "mode": "FC",
+          "event": "switch",
+          "switched": 1,
+          "protection": 0,
+          "Q_req_kW": 413.0052813742492,
+          "Q_FC_max_kW": 607.8240000000048,
+          "season": "transition",
+          "strategy": "fixed"
+        },
+        {
+          "start_s": 248400,
+          "previous_mode": "FC",
+          "mode": "DX",
+          "event": "switch",
+          "switched": 1,
+          "protection": 0,
+          "Q_req_kW": 456.8900000000106,
+          "Q_FC_max_kW": 455.8680000000048,
+          "season": "transition",
+          "strategy": "fixed"
+        }
+      ],
+      "windows": 76
+    },
+    "transition_capacity": {
+      "ok": true,
+      "strategy": "capacity",
+      "scope": "transition 72 h / synthetic B / 5 s",
+      "python": "3.12.14",
+      "tolerance": {
+        "absolute": 1e-06,
+        "relative": 1e-09,
+        "exact": [
+          "DX_s",
+          "FC_s",
+          "duration_s",
+          "fc_cap_lock",
+          "fc_limited",
+          "fc_limited_entries",
+          "fc_limited_entry",
+          "fc_limited_s",
+          "fc_limited_takeover",
+          "fc_limited_takeovers",
+          "fc_lock_cleared",
+          "fc_lock_clears",
+          "fc_lock_set",
+          "fc_lock_sets",
+          "off_s",
+          "protection",
+          "protections",
+          "start_s",
+          "switched",
+          "switches",
+          "unmet_s",
+          "valid_s"
+        ],
+        "numeric": "max(1e-6, 1e-9*max(abs(x),abs(y)))",
+        "heat": "kJ per step: compare storage and net heat. Cumulative scale: sum absolute inputs and removals (kJ)"
+      },
+      "comparisons": {
+        "duration": 34698,
+        "segment_clock": 34698,
+        "steps": 51840,
+        "carry": 51840,
+        "step_heat_replay": 51840,
+        "step_heat_segments": 51840,
+        "step_heat_independent_load_vs_reported_removal": 51840,
+        "outside_seconds": 34698,
+        "events": 7,
+        "window": 76,
+        "segments_to_window": 76,
+        "summary": 1,
+        "windows_to_summary": 1,
+        "cumulative_replay": 1,
+        "cumulative_segments": 1,
+        "cumulative_independent_load_vs_reported_removal": 1
+      },
+      "max_abs": {
+        "duration": {
+          "duration_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          }
+        },
+        "segment_clock": {},
+        "steps": {
+          "T0_C": {
+            "abs": 3.552713678800501e-15,
+            "at_s": 173115,
+            "tolerance": 1e-06
+          },
+          "T1_C": {
+            "abs": 3.552713678800501e-15,
+            "at_s": 173110,
+            "tolerance": 1e-06
+          },
+          "Q_load_kW": {
+            "abs": 5.684341886080802e-14,
+            "at_s": 36000,
+            "tolerance": 1e-06
+          },
+          "Q_req_kW": {
+            "abs": 6.252776074688882e-13,
+            "at_s": 173135,
+            "tolerance": 1e-06
+          },
+          "Q_act_kW": {
+            "abs": 6.252776074688882e-13,
+            "at_s": 173135,
+            "tolerance": 1e-06
+          },
+          "Q_FC_max_kW": {
+            "abs": 2.8421709430404007e-13,
+            "at_s": 173120,
+            "tolerance": 1e-06
+          },
+          "COP": {
+            "abs": 3.552713678800501e-15,
+            "at_s": 173120,
+            "tolerance": 1e-06
+          },
+          "P_cool_kW": {
+            "abs": 6.394884621840902e-14,
+            "at_s": 173135,
+            "tolerance": 1e-06
+          },
+          "protection": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "switched": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "V_req_m3_s": {
+            "abs": 2.842170943040401e-14,
+            "at_s": 86660,
+            "tolerance": 1e-06
+          },
+          "r_K": {
+            "abs": 4.440892098500626e-15,
+            "at_s": 173115,
+            "tolerance": 1e-06
+          },
+          "Q_margin_kW": {
+            "abs": 3.979039320256561e-13,
+            "at_s": 173140,
+            "tolerance": 1e-06
+          },
+          "fc_cap_lock": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_set": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_cleared": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_entry": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_takeover": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          }
+        },
+        "carry": {
+          "T0_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          }
+        },
+        "step_heat_replay": {
+          "residual_kJ": {
+            "abs": 5.354650056688115e-11,
+            "at_s": 86880,
+            "tolerance": 3.937542587183916e-06
+          }
+        },
+        "step_heat_segments": {
+          "residual_kJ": {
+            "abs": 5.354650056688115e-11,
+            "at_s": 86880,
+            "tolerance": 3.937542587183916e-06
+          }
+        },
+        "step_heat_independent_load_vs_reported_removal": {
+          "residual_kJ": {
+            "abs": 5.381650680646999e-11,
+            "at_s": 87130,
+            "tolerance": 4.03767850574777e-06
+          }
+        },
+        "outside_seconds": {
+          "out_band_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          }
+        },
+        "events": {
+          "start_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "switched": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "protection": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "Q_req_kW": {
+            "abs": 5.684341886080802e-14,
+            "at_s": 162000,
+            "tolerance": 1e-06
+          },
+          "Q_FC_max_kW": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          }
+        },
+        "window": {
+          "duration_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "valid_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "P_cool_kW": {
+            "abs": 2.842170943040401e-14,
+            "at_s": 32400,
+            "tolerance": 1e-06
+          },
+          "Q_cool_kW": {
+            "abs": 1.1368683772161603e-13,
+            "at_s": 61200,
+            "tolerance": 1e-06
+          },
+          "E_cool_kWh": {
+            "abs": 2.842170943040401e-14,
+            "at_s": 32400,
+            "tolerance": 1e-06
+          },
+          "Q_cool_kWh": {
+            "abs": 1.1368683772161603e-13,
+            "at_s": 61200,
+            "tolerance": 1e-06
+          },
+          "cooling_kW": {
+            "abs": 2.842170943040401e-14,
+            "at_s": 32400,
+            "tolerance": 1e-06
+          },
+          "cooling_kWh": {
+            "abs": 2.842170943040401e-14,
+            "at_s": 32400,
+            "tolerance": 1e-06
+          },
+          "known_cool_kWh": {
+            "abs": 2.842170943040401e-14,
+            "at_s": 32400,
+            "tolerance": 1e-06
+          },
+          "T0_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T1_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T_min_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T_max_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "switches": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "protections": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "out_band_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "shortfall_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "heat_deficit_kWh": {
+            "abs": 1.7763568394002505e-15,
+            "at_s": 86490,
+            "tolerance": 1e-06
+          },
+          "fc_limited_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_entries": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_takeovers": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_sets": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_clears": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "unmet_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "DX_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "Q_DX_kWh": {
+            "abs": 1.1368683772161603e-13,
+            "at_s": 162000,
+            "tolerance": 1e-06
+          },
+          "E_DX_kWh": {
+            "abs": 2.1316282072803006e-14,
+            "at_s": 162000,
+            "tolerance": 1e-06
+          },
+          "FC_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "Q_FC_kWh": {
+            "abs": 1.1368683772161603e-13,
+            "at_s": 61200,
+            "tolerance": 1e-06
+          },
+          "E_FC_kWh": {
+            "abs": 2.842170943040401e-14,
+            "at_s": 32400,
+            "tolerance": 1e-06
+          },
+          "it_kW": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T_out_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "solar_W_m2": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "start_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          }
+        },
+        "segments_to_window": {
+          "duration_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "valid_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "P_cool_kW": {
+            "abs": 1.4210854715202004e-14,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "Q_cool_kW": {
+            "abs": 1.1368683772161603e-13,
+            "at_s": 61200,
+            "tolerance": 1e-06
+          },
+          "E_cool_kWh": {
+            "abs": 1.4210854715202004e-14,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "Q_cool_kWh": {
+            "abs": 1.1368683772161603e-13,
+            "at_s": 61200,
+            "tolerance": 1e-06
+          },
+          "cooling_kW": {
+            "abs": 1.4210854715202004e-14,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "cooling_kWh": {
+            "abs": 1.4210854715202004e-14,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "known_cool_kWh": {
+            "abs": 1.4210854715202004e-14,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T0_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T1_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T_min_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T_max_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "switches": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "protections": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "out_band_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "shortfall_kWh": {
+            "abs": 4.440892098500626e-16,
+            "at_s": 172755,
+            "tolerance": 1e-06
+          },
+          "heat_deficit_kWh": {
+            "abs": 4.440892098500626e-16,
+            "at_s": 172755,
+            "tolerance": 1e-06
+          },
+          "fc_limited_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_entries": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_takeovers": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_sets": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_clears": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "unmet_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "DX_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "Q_DX_kWh": {
+            "abs": 1.1368683772161603e-13,
+            "at_s": 252000,
+            "tolerance": 1e-06
+          },
+          "E_DX_kWh": {
+            "abs": 1.4210854715202004e-14,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "FC_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "Q_FC_kWh": {
+            "abs": 1.1368683772161603e-13,
+            "at_s": 61200,
+            "tolerance": 1e-06
+          },
+          "E_FC_kWh": {
+            "abs": 1.4210854715202004e-14,
+            "at_s": 21600,
+            "tolerance": 1e-06
+          }
+        },
+        "summary": {
+          "E_cool_kWh": {
+            "abs": 4.547473508864641e-13,
+            "at_s": 0,
+            "tolerance": 3.926977545703329e-06
+          },
+          "Q_cool_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 3.022453625983245e-05
+          },
+          "E_DX_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "E_FC_kWh": {
+            "abs": 4.547473508864641e-13,
+            "at_s": 0,
+            "tolerance": 3.2587923168162676e-06
+          },
+          "Q_DX_kWh": {
+            "abs": 9.094947017729282e-13,
+            "at_s": 0,
+            "tolerance": 5.7515182862363836e-06
+          },
+          "Q_FC_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 2.4473017973596066e-05
+          },
+          "DX_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "FC_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "switches": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "protections": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "out_band_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "valid_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "shortfall_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "heat_deficit_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "fc_limited_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_entries": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_takeovers": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_sets": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_clears": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "unmet_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "T0_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T1_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T_min_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T_max_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "IT_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 3.0270000000000003e-05
+          },
+          "COP_DX": {
+            "abs": 1.7763568394002505e-15,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "COP_FC": {
+            "abs": 8.881784197001252e-16,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "COP_cool": {
+            "abs": 8.881784197001252e-16,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "off_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          }
+        },
+        "windows_to_summary": {
+          "E_cool_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 3.926977545703329e-06
+          },
+          "Q_cool_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 3.022453625983245e-05
+          },
+          "E_DX_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "E_FC_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 3.2587923168162676e-06
+          },
+          "Q_DX_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 5.751518286236383e-06
+          },
+          "Q_FC_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 2.4473017973596066e-05
+          },
+          "DX_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "FC_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "switches": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "protections": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "out_band_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "valid_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "shortfall_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "heat_deficit_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "fc_limited_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_entries": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_takeovers": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_sets": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_clears": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "unmet_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "T0_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T1_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T_min_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T_max_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          }
+        },
+        "cumulative_replay": {
+          "residual_kJ": {
+            "abs": 1.9280577134850314e-09,
+            "at_s": 0,
+            "tolerance": 0.2176166610707936
+          },
+          "signed_sum_kJ": {
+            "abs": 1.3604003589511647e-10,
+            "at_s": 0,
+            "tolerance": 0.2176166610707936
+          },
+          "abs_sum_kJ": {
+            "abs": 1.79074689099742e-06,
+            "at_s": 0,
+            "tolerance": 0.2176166610707936
+          }
+        },
+        "cumulative_segments": {
+          "residual_kJ": {
+            "abs": 1.9280577134850314e-09,
+            "at_s": 0,
+            "tolerance": 0.2176166610707936
+          },
+          "signed_sum_kJ": {
+            "abs": 1.0770359159300366e-10,
+            "at_s": 0,
+            "tolerance": 0.2176166610707936
+          },
+          "abs_sum_kJ": {
+            "abs": 1.7907423719456205e-06,
+            "at_s": 0,
+            "tolerance": 0.2176166610707936
+          }
+        },
+        "cumulative_independent_load_vs_reported_removal": {
+          "residual_kJ": {
+            "abs": 1.9280577134850314e-09,
+            "at_s": 0,
+            "tolerance": 0.2176166610707936
+          },
+          "signed_sum_kJ": {
+            "abs": 9.111010046492584e-10,
+            "at_s": 0,
+            "tolerance": 0.2176166610707936
+          },
+          "abs_sum_kJ": {
+            "abs": 1.7909434058027167e-06,
+            "at_s": 0,
+            "tolerance": 0.2176166610707936
+          }
+        }
+      },
+      "first_difference": {
+        "group": "window",
+        "start_s": 0,
+        "field": "P_cool_kW",
+        "independent": 49.64270340909091,
+        "observed": 49.64270340909093,
+        "abs": 1.4210854715202004e-14,
+        "tolerance": 1e-06
+      },
+      "first_difference_by_group": {
+        "window": {
+          "group": "window",
+          "start_s": 0,
+          "field": "P_cool_kW",
+          "independent": 49.64270340909091,
+          "observed": 49.64270340909093,
+          "abs": 1.4210854715202004e-14,
+          "tolerance": 1e-06
+        },
+        "segments_to_window": {
+          "group": "segments_to_window",
+          "start_s": 0,
+          "field": "P_cool_kW",
+          "independent": 49.64270340909091,
+          "observed": 49.64270340909093,
+          "abs": 1.4210854715202004e-14,
+          "tolerance": 1e-06
+        },
+        "steps": {
+          "group": "steps",
+          "start_s": 7200,
+          "field": "P_cool_kW",
+          "independent": 47.97893244309475,
+          "observed": 47.978932443094756,
+          "abs": 7.105427357601002e-15,
+          "tolerance": 1e-06
+        },
+        "step_heat_independent_load_vs_reported_removal": {
+          "group": "step_heat_independent_load_vs_reported_removal",
+          "start_s": 36000,
+          "field": "residual_kJ",
+          "independent": 0.0,
+          "observed": -2.8421709430404007e-13,
+          "abs": 2.8421709430404007e-13,
+          "tolerance": 4.1621580484541325e-06
+        },
+        "step_heat_replay": {
+          "group": "step_heat_replay",
+          "start_s": 85950,
+          "field": "residual_kJ",
+          "independent": 0.0,
+          "observed": -1.318767317570746e-11,
+          "abs": 1.318767317570746e-11,
+          "tolerance": 5.30231e-06
+        },
+        "step_heat_segments": {
+          "group": "step_heat_segments",
+          "start_s": 85950,
+          "field": "residual_kJ",
+          "independent": 0.0,
+          "observed": -1.318767317570746e-11,
+          "abs": 1.318767317570746e-11,
+          "tolerance": 5.30231e-06
+        },
+        "events": {
+          "group": "events",
+          "start_s": 86490,
+          "field": "Q_req_kW",
+          "independent": 169.5772957618981,
+          "observed": 169.57729576189809,
+          "abs": 2.842170943040401e-14,
+          "tolerance": 1e-06
+        },
+        "summary": {
+          "group": "summary",
+          "start_s": 0,
+          "field": "E_cool_kWh",
+          "independent": 3926.9775457033284,
+          "observed": 3926.977545703329,
+          "abs": 4.547473508864641e-13,
+          "tolerance": 3.926977545703329e-06
+        },
+        "cumulative_replay": {
+          "group": "cumulative_replay",
+          "start_s": 0,
+          "field": "residual_kJ",
+          "independent": 0.0,
+          "observed": 1.9280577134850314e-09,
+          "abs": 1.9280577134850314e-09,
+          "tolerance": 0.2176166610707936
+        },
+        "cumulative_segments": {
+          "group": "cumulative_segments",
+          "start_s": 0,
+          "field": "residual_kJ",
+          "independent": 0.0,
+          "observed": 1.9280577134850314e-09,
+          "abs": 1.9280577134850314e-09,
+          "tolerance": 0.2176166610707936
+        },
+        "cumulative_independent_load_vs_reported_removal": {
+          "group": "cumulative_independent_load_vs_reported_removal",
+          "start_s": 0,
+          "field": "residual_kJ",
+          "independent": 0.0,
+          "observed": 1.9280577134850314e-09,
+          "abs": 1.9280577134850314e-09,
+          "tolerance": 0.2176166610707936
+        }
+      },
+      "first_failure": null,
+      "failure_samples": [],
+      "failed_comparisons": 0,
+      "counts": {
+        "steps": 51840,
+        "compressed_rows": 34698,
+        "fc_steps": 42462,
+        "locked_steps": 0.0,
+        "lock_set": 0.0,
+        "lock_cleared": 0.0,
+        "fc_limited_steps": 0.0
+      },
+      "first_new_branch": null,
+      "airflow_max_m3_s": 88.70004000295279,
+      "heat": {
+        "replay": {
+          "max_abs_step_kJ": 5.354650056688115e-11,
+          "signed_sum_kJ": 1.3604003589511647e-10,
+          "abs_sum_kJ": 1.79074689099742e-06,
+          "load_kWh": 30224.536259832443,
+          "removed_kWh": 30224.536259832443,
+          "storage_kWh": 5.355715870791754e-13,
+          "residual_kWh": 5.355715870791754e-13,
+          "tolerance_kWh": 6.044907251966489e-05,
+          "residual_kJ": 1.9280577134850314e-09,
+          "relative_heat": 8.859880966824543e-18,
+          "tolerance_kJ": 0.2176166610707936
+        },
+        "segments": {
+          "max_abs_step_kJ": 5.354650056688115e-11,
+          "signed_sum_kJ": 1.0770359159300366e-10,
+          "abs_sum_kJ": 1.7907423719456205e-06,
+          "load_kWh": 30224.536259832443,
+          "removed_kWh": 30224.536259832443,
+          "storage_kWh": 5.355715870791754e-13,
+          "residual_kWh": 5.355715870791754e-13,
+          "tolerance_kWh": 6.044907251966489e-05,
+          "residual_kJ": 1.9280577134850314e-09,
+          "relative_heat": 8.859880966824543e-18,
+          "tolerance_kJ": 0.2176166610707936
+        },
+        "independent_load_vs_reported_removal": {
+          "max_abs_step_kJ": 5.381650680646999e-11,
+          "signed_sum_kJ": -9.111010046492584e-10,
+          "abs_sum_kJ": 1.7909434058027167e-06,
+          "load_kWh": 30224.536259832443,
+          "removed_kWh": 30224.536259832443,
+          "storage_kWh": 5.355715870791754e-13,
+          "residual_kWh": 5.355715870791754e-13,
+          "tolerance_kWh": 6.044907251966489e-05,
+          "residual_kJ": 1.9280577134850314e-09,
+          "relative_heat": 8.859880966824543e-18,
+          "tolerance_kJ": 0.2176166610707936
+        }
+      },
+      "replayed": {
+        "E_cool_kWh": 3926.9775457033284,
+        "Q_cool_kWh": 30224.536259832446,
+        "E_DX_kWh": 668.1852288870615,
+        "E_FC_kWh": 3258.792316816267,
+        "Q_DX_kWh": 5751.518286236384,
+        "Q_FC_kWh": 24473.017973596063,
+        "DX_s": 46890.0,
+        "FC_s": 212310.0,
+        "switches": 6.0,
+        "protections": 0.0,
+        "out_band_s": 0.0,
+        "valid_s": 259200.0,
+        "shortfall_kWh": 7.860693797943897,
+        "heat_deficit_kWh": 17.576172664108014,
+        "fc_limited_s": 0.0,
+        "fc_limited_entries": 0.0,
+        "fc_limited_takeovers": 0.0,
+        "fc_lock_sets": 0.0,
+        "fc_lock_clears": 0.0,
+        "unmet_s": 135.0,
+        "T0_C": 24.0,
+        "T1_C": 24.000000000000064,
+        "T_min_C": 22.572400539710177,
+        "T_max_C": 24.671048021963074,
+        "IT_kWh": 30270.0,
+        "COP_DX": 8.607670504503956,
+        "COP_FC": 7.5098427866386395,
+        "COP_cool": 7.696640968294404,
+        "season": "transition",
+        "strategy": "capacity",
+        "first_out_s": null,
+        "off_s": 0.0
+      },
+      "events": [
+        {
+          "start_s": 0,
+          "previous_mode": "DX",
+          "mode": "DX",
+          "event": "init",
+          "switched": 0,
+          "protection": 0,
+          "Q_req_kW": 407.0085,
+          "Q_FC_max_kW": 448.2701999999999,
+          "season": "transition",
+          "strategy": "capacity"
+        },
+        {
+          "start_s": 7200,
+          "previous_mode": "DX",
+          "mode": "FC",
+          "event": "switch",
+          "switched": 1,
+          "protection": 0,
+          "Q_req_kW": 404.53185,
+          "Q_FC_max_kW": 607.0642199999999,
+          "season": "transition",
+          "strategy": "capacity"
+        },
+        {
+          "start_s": 75600,
+          "previous_mode": "FC",
+          "mode": "DX",
+          "event": "switch",
+          "switched": 1,
+          "protection": 0,
+          "Q_req_kW": 456.89,
+          "Q_FC_max_kW": 455.86799999999994,
+          "season": "transition",
+          "strategy": "capacity"
+        },
+        {
+          "start_s": 86490,
+          "previous_mode": "DX",
+          "mode": "FC",
+          "event": "switch",
+          "switched": 1,
+          "protection": 0,
+          "Q_req_kW": 169.5772957618981,
+          "Q_FC_max_kW": 339.8040482060997,
+          "season": "transition",
+          "strategy": "capacity"
+        },
+        {
+          "start_s": 162000,
+          "previous_mode": "FC",
+          "mode": "DX",
+          "event": "switch",
+          "switched": 1,
+          "protection": 0,
+          "Q_req_kW": 456.8899999999894,
+          "Q_FC_max_kW": 455.8679999999951,
+          "season": "transition",
+          "strategy": "capacity"
+        },
+        {
+          "start_s": 180000,
+          "previous_mode": "DX",
+          "mode": "FC",
+          "event": "switch",
+          "switched": 1,
+          "protection": 0,
+          "Q_req_kW": 404.5318500000106,
+          "Q_FC_max_kW": 607.0642200000046,
+          "season": "transition",
+          "strategy": "capacity"
+        },
+        {
+          "start_s": 248400,
+          "previous_mode": "FC",
+          "mode": "DX",
+          "event": "switch",
+          "switched": 1,
+          "protection": 0,
+          "Q_req_kW": 456.8900000000106,
+          "Q_FC_max_kW": 455.8680000000048,
+          "season": "transition",
+          "strategy": "capacity"
+        }
+      ],
+      "windows": 76
+    },
+    "summer_fixed": {
+      "ok": true,
+      "strategy": "fixed",
+      "scope": "summer 72 h / synthetic B / 5 s",
+      "python": "3.12.14",
+      "tolerance": {
+        "absolute": 1e-06,
+        "relative": 1e-09,
+        "exact": [
+          "DX_s",
+          "FC_s",
+          "duration_s",
+          "fc_cap_lock",
+          "fc_limited",
+          "fc_limited_entries",
+          "fc_limited_entry",
+          "fc_limited_s",
+          "fc_limited_takeover",
+          "fc_limited_takeovers",
+          "fc_lock_cleared",
+          "fc_lock_clears",
+          "fc_lock_set",
+          "fc_lock_sets",
+          "off_s",
+          "protection",
+          "protections",
+          "start_s",
+          "switched",
+          "switches",
+          "unmet_s",
+          "valid_s"
+        ],
+        "numeric": "max(1e-6, 1e-9*max(abs(x),abs(y)))",
+        "heat": "kJ per step: compare storage and net heat. Cumulative scale: sum absolute inputs and removals (kJ)"
+      },
+      "comparisons": {
+        "duration": 41782,
+        "segment_clock": 41782,
+        "steps": 51840,
+        "carry": 51840,
+        "step_heat_replay": 51840,
+        "step_heat_segments": 51840,
+        "step_heat_independent_load_vs_reported_removal": 51840,
+        "outside_seconds": 41782,
+        "events": 1,
+        "window": 77,
+        "segments_to_window": 77,
+        "summary": 1,
+        "windows_to_summary": 1,
+        "cumulative_replay": 1,
+        "cumulative_segments": 1,
+        "cumulative_independent_load_vs_reported_removal": 1
+      },
+      "max_abs": {
+        "duration": {
+          "duration_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          }
+        },
+        "segment_clock": {
+          "first_out_s": {
+            "abs": 2.220446049250313e-16,
+            "at_s": 50655,
+            "tolerance": 1e-06
+          },
+          "window_first_out_s": {
+            "abs": 0.0,
+            "at_s": 50655,
+            "tolerance": 1e-06
+          }
+        },
+        "steps": {
+          "T0_C": {
+            "abs": 3.552713678800501e-15,
+            "at_s": 85990,
+            "tolerance": 1e-06
+          },
+          "T1_C": {
+            "abs": 3.552713678800501e-15,
+            "at_s": 85985,
+            "tolerance": 1e-06
+          },
+          "Q_load_kW": {
+            "abs": 1.1368683772161603e-13,
+            "at_s": 25200,
+            "tolerance": 1e-06
+          },
+          "Q_req_kW": {
+            "abs": 7.958078640513122e-13,
+            "at_s": 86055,
+            "tolerance": 1e-06
+          },
+          "Q_act_kW": {
+            "abs": 7.958078640513122e-13,
+            "at_s": 86055,
+            "tolerance": 1e-06
+          },
+          "Q_FC_max_kW": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "COP": {
+            "abs": 1.3322676295501878e-15,
+            "at_s": 86030,
+            "tolerance": 1e-06
+          },
+          "P_cool_kW": {
+            "abs": 2.2737367544323206e-13,
+            "at_s": 86195,
+            "tolerance": 1e-06
+          },
+          "protection": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "switched": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "V_req_m3_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "r_K": {
+            "abs": 7.105427357601002e-15,
+            "at_s": 85990,
+            "tolerance": 1e-06
+          },
+          "Q_margin_kW": {
+            "abs": 7.958078640513122e-13,
+            "at_s": 86055,
+            "tolerance": 1e-06
+          },
+          "fc_cap_lock": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_set": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_cleared": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_entry": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_takeover": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          }
+        },
+        "carry": {
+          "T0_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          }
+        },
+        "step_heat_replay": {
+          "residual_kJ": {
+            "abs": 5.354650056688115e-11,
+            "at_s": 86880,
+            "tolerance": 5.061507587183915e-06
+          }
+        },
+        "step_heat_segments": {
+          "residual_kJ": {
+            "abs": 5.3660187404602766e-11,
+            "at_s": 86505,
+            "tolerance": 4.097725540448477e-06
+          }
+        },
+        "step_heat_independent_load_vs_reported_removal": {
+          "residual_kJ": {
+            "abs": 5.403855141139502e-11,
+            "at_s": 51645,
+            "tolerance": 5.370500400905938e-06
+          }
+        },
+        "outside_seconds": {
+          "out_band_s": {
+            "abs": 8.881784197001252e-16,
+            "at_s": 50745,
+            "tolerance": 1e-06
+          }
+        },
+        "events": {
+          "start_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "switched": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "protection": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "Q_req_kW": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "Q_FC_max_kW": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          }
+        },
+        "window": {
+          "duration_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "valid_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "P_cool_kW": {
+            "abs": 8.526512829121202e-14,
+            "at_s": 85950,
+            "tolerance": 1e-06
+          },
+          "Q_cool_kW": {
+            "abs": 4.547473508864641e-13,
+            "at_s": 85950,
+            "tolerance": 1e-06
+          },
+          "E_cool_kWh": {
+            "abs": 5.684341886080802e-14,
+            "at_s": 64800,
+            "tolerance": 1e-06
+          },
+          "Q_cool_kWh": {
+            "abs": 1.1368683772161603e-13,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "cooling_kW": {
+            "abs": 8.526512829121202e-14,
+            "at_s": 85950,
+            "tolerance": 1e-06
+          },
+          "cooling_kWh": {
+            "abs": 5.684341886080802e-14,
+            "at_s": 64800,
+            "tolerance": 1e-06
+          },
+          "known_cool_kWh": {
+            "abs": 5.684341886080802e-14,
+            "at_s": 64800,
+            "tolerance": 1e-06
+          },
+          "T0_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T1_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T_min_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T_max_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "switches": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "protections": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "out_band_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "shortfall_kWh": {
+            "abs": 7.105427357601002e-15,
+            "at_s": 50400,
+            "tolerance": 1e-06
+          },
+          "heat_deficit_kWh": {
+            "abs": 8.881784197001252e-15,
+            "at_s": 86490,
+            "tolerance": 1e-06
+          },
+          "fc_limited_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_entries": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_takeovers": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_sets": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_clears": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "unmet_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "DX_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "Q_DX_kWh": {
+            "abs": 1.1368683772161603e-13,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "E_DX_kWh": {
+            "abs": 5.684341886080802e-14,
+            "at_s": 64800,
+            "tolerance": 1e-06
+          },
+          "FC_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "Q_FC_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "E_FC_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "it_kW": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T_out_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "solar_W_m2": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "start_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "first_out_s": {
+            "abs": 0.0,
+            "at_s": 50400,
+            "tolerance": 1e-06
+          }
+        },
+        "segments_to_window": {
+          "duration_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "valid_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "P_cool_kW": {
+            "abs": 5.684341886080802e-14,
+            "at_s": 169200,
+            "tolerance": 1e-06
+          },
+          "Q_cool_kW": {
+            "abs": 1.1368683772161603e-13,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "E_cool_kWh": {
+            "abs": 2.842170943040401e-14,
+            "at_s": 57600,
+            "tolerance": 1e-06
+          },
+          "Q_cool_kWh": {
+            "abs": 1.1368683772161603e-13,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "cooling_kW": {
+            "abs": 5.684341886080802e-14,
+            "at_s": 169200,
+            "tolerance": 1e-06
+          },
+          "cooling_kWh": {
+            "abs": 2.842170943040401e-14,
+            "at_s": 57600,
+            "tolerance": 1e-06
+          },
+          "known_cool_kWh": {
+            "abs": 2.842170943040401e-14,
+            "at_s": 57600,
+            "tolerance": 1e-06
+          },
+          "T0_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T1_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T_min_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T_max_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "switches": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "protections": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "out_band_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "shortfall_kWh": {
+            "abs": 7.105427357601002e-15,
+            "at_s": 50400,
+            "tolerance": 1e-06
+          },
+          "heat_deficit_kWh": {
+            "abs": 1.7763568394002505e-15,
+            "at_s": 86490,
+            "tolerance": 1e-06
+          },
+          "fc_limited_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_entries": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_takeovers": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_sets": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_clears": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "unmet_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "DX_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "Q_DX_kWh": {
+            "abs": 1.1368683772161603e-13,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "E_DX_kWh": {
+            "abs": 2.842170943040401e-14,
+            "at_s": 57600,
+            "tolerance": 1e-06
+          },
+          "FC_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "Q_FC_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "E_FC_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "first_out_s": {
+            "abs": 0.0,
+            "at_s": 50400,
+            "tolerance": 1e-06
+          }
+        },
+        "summary": {
+          "E_cool_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1.0584594765974505e-05
+          },
+          "Q_cool_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 3.783253546457885e-05
+          },
+          "E_DX_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1.0584594765974505e-05
+          },
+          "E_FC_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "Q_DX_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 3.783253546457885e-05
+          },
+          "Q_FC_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "DX_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "FC_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "switches": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "protections": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "out_band_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "valid_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "shortfall_kWh": {
+            "abs": 7.105427357601002e-15,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "heat_deficit_kWh": {
+            "abs": 1.4210854715202004e-14,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "fc_limited_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_entries": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_takeovers": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_sets": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_clears": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "unmet_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "T0_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T1_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T_min_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T_max_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "IT_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 3.6e-05
+          },
+          "COP_DX": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "COP_cool": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "first_out_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 5.065682446206259e-05
+          },
+          "off_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          }
+        },
+        "windows_to_summary": {
+          "E_cool_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1.0584594765974505e-05
+          },
+          "Q_cool_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 3.783253546457885e-05
+          },
+          "E_DX_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1.0584594765974505e-05
+          },
+          "E_FC_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "Q_DX_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 3.783253546457885e-05
+          },
+          "Q_FC_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "DX_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "FC_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "switches": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "protections": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "out_band_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "valid_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "shortfall_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "heat_deficit_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "fc_limited_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_entries": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_takeovers": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_sets": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_clears": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "unmet_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "T0_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T1_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T_min_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T_max_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          }
+        },
+        "cumulative_replay": {
+          "residual_kJ": {
+            "abs": 2.9995128159043816e-07,
+            "at_s": 0,
+            "tolerance": 0.27239425534496736
+          },
+          "signed_sum_kJ": {
+            "abs": 3.16418725368204e-07,
+            "at_s": 0,
+            "tolerance": 0.27239425534496736
+          },
+          "abs_sum_kJ": {
+            "abs": 2.139174452003533e-06,
+            "at_s": 0,
+            "tolerance": 0.27239425534496736
+          }
+        },
+        "cumulative_segments": {
+          "residual_kJ": {
+            "abs": 2.9995128159043816e-07,
+            "at_s": 0,
+            "tolerance": 0.27239425534496736
+          },
+          "signed_sum_kJ": {
+            "abs": 3.162891507949108e-07,
+            "at_s": 0,
+            "tolerance": 0.27239425534496736
+          },
+          "abs_sum_kJ": {
+            "abs": 2.1392446820475354e-06,
+            "at_s": 0,
+            "tolerance": 0.27239425534496736
+          }
+        },
+        "cumulative_independent_load_vs_reported_removal": {
+          "residual_kJ": {
+            "abs": 2.9995128159043816e-07,
+            "at_s": 0,
+            "tolerance": 0.27239425534496736
+          },
+          "signed_sum_kJ": {
+            "abs": 3.1629153821850295e-07,
+            "at_s": 0,
+            "tolerance": 0.27239425534496736
+          },
+          "abs_sum_kJ": {
+            "abs": 2.1408773667000494e-06,
+            "at_s": 0,
+            "tolerance": 0.27239425534496736
+          }
+        }
+      },
+      "first_difference": {
+        "group": "steps",
+        "start_s": 0,
+        "field": "COP",
+        "independent": 3.7714285714285714,
+        "observed": 3.771428571428572,
+        "abs": 4.440892098500626e-16,
+        "tolerance": 1e-06
+      },
+      "first_difference_by_group": {
+        "steps": {
+          "group": "steps",
+          "start_s": 0,
+          "field": "COP",
+          "independent": 3.7714285714285714,
+          "observed": 3.771428571428572,
+          "abs": 4.440892098500626e-16,
+          "tolerance": 1e-06
+        },
+        "window": {
+          "group": "window",
+          "start_s": 0,
+          "field": "P_cool_kW",
+          "independent": 137.72102272727273,
+          "observed": 137.7210227272727,
+          "abs": 2.842170943040401e-14,
+          "tolerance": 1e-06
+        },
+        "segments_to_window": {
+          "group": "segments_to_window",
+          "start_s": 0,
+          "field": "Q_cool_kW",
+          "independent": 519.4050000000001,
+          "observed": 519.405,
+          "abs": 1.1368683772161603e-13,
+          "tolerance": 1e-06
+        },
+        "step_heat_independent_load_vs_reported_removal": {
+          "group": "step_heat_independent_load_vs_reported_removal",
+          "start_s": 25200,
+          "field": "residual_kJ",
+          "independent": 0.0,
+          "observed": 5.684341886080801e-13,
+          "abs": 5.684341886080801e-13,
+          "tolerance": 5.243510319519092e-06
+        },
+        "segment_clock": {
+          "group": "segment_clock",
+          "start_s": 50655,
+          "field": "first_out_s",
+          "independent": 1.824462062581365,
+          "observed": 1.8244620625813648,
+          "abs": 2.220446049250313e-16,
+          "tolerance": 1e-06
+        },
+        "step_heat_replay": {
+          "group": "step_heat_replay",
+          "start_s": 50400,
+          "field": "residual_kJ",
+          "independent": 0.0,
+          "observed": -4.501998773775995e-11,
+          "abs": 4.501998773775995e-11,
+          "tolerance": 4.1797737273316035e-06
+        },
+        "step_heat_segments": {
+          "group": "step_heat_segments",
+          "start_s": 50400,
+          "field": "residual_kJ",
+          "independent": 0.0,
+          "observed": -4.501998773775995e-11,
+          "abs": 4.501998773775995e-11,
+          "tolerance": 4.1797737273316035e-06
+        },
+        "outside_seconds": {
+          "group": "outside_seconds",
+          "start_s": 50745,
+          "field": "out_band_s",
+          "independent": 4.038599734413092,
+          "observed": 4.038599734413091,
+          "abs": 8.881784197001252e-16,
+          "tolerance": 1e-06
+        },
+        "summary": {
+          "group": "summary",
+          "start_s": 0,
+          "field": "shortfall_kWh",
+          "independent": 50.42555040895154,
+          "observed": 50.425550408951544,
+          "abs": 7.105427357601002e-15,
+          "tolerance": 1e-06
+        },
+        "cumulative_replay": {
+          "group": "cumulative_replay",
+          "start_s": 0,
+          "field": "residual_kJ",
+          "independent": 0.0,
+          "observed": 2.9995128159043816e-07,
+          "abs": 2.9995128159043816e-07,
+          "tolerance": 0.27239425534496736
+        },
+        "cumulative_segments": {
+          "group": "cumulative_segments",
+          "start_s": 0,
+          "field": "residual_kJ",
+          "independent": 0.0,
+          "observed": 2.9995128159043816e-07,
+          "abs": 2.9995128159043816e-07,
+          "tolerance": 0.27239425534496736
+        },
+        "cumulative_independent_load_vs_reported_removal": {
+          "group": "cumulative_independent_load_vs_reported_removal",
+          "start_s": 0,
+          "field": "residual_kJ",
+          "independent": 0.0,
+          "observed": 2.9995128159043816e-07,
+          "abs": 2.9995128159043816e-07,
+          "tolerance": 0.27239425534496736
+        }
+      },
+      "first_failure": null,
+      "failure_samples": [],
+      "failed_comparisons": 0,
+      "counts": {
+        "steps": 51840,
+        "compressed_rows": 41782,
+        "fc_steps": 0,
+        "locked_steps": 0.0,
+        "lock_set": 0.0,
+        "lock_cleared": 0.0,
+        "fc_limited_steps": 0.0
+      },
+      "first_new_branch": null,
+      "airflow_max_m3_s": 0.0,
+      "heat": {
+        "replay": {
+          "max_abs_step_kJ": 5.354650056688115e-11,
+          "signed_sum_kJ": 3.16418725368204e-07,
+          "abs_sum_kJ": 2.139174452003533e-06,
+          "load_kWh": 37832.53546457876,
+          "removed_kWh": 37832.53546457884,
+          "storage_kWh": 5.355715870791754e-13,
+          "residual_kWh": 8.331980044178838e-11,
+          "tolerance_kWh": 7.56650709291576e-05,
+          "residual_kJ": 2.9995128159043816e-07,
+          "relative_heat": 1.101165959651285e-15,
+          "tolerance_kJ": 0.27239425534496736
+        },
+        "segments": {
+          "max_abs_step_kJ": 5.3660187404602766e-11,
+          "signed_sum_kJ": 3.162891507949108e-07,
+          "abs_sum_kJ": 2.1392446820475354e-06,
+          "load_kWh": 37832.53546457876,
+          "removed_kWh": 37832.53546457884,
+          "storage_kWh": 5.355715870791754e-13,
+          "residual_kWh": 8.331980044178838e-11,
+          "tolerance_kWh": 7.56650709291576e-05,
+          "residual_kJ": 2.9995128159043816e-07,
+          "relative_heat": 1.101165959651285e-15,
+          "tolerance_kJ": 0.27239425534496736
+        },
+        "independent_load_vs_reported_removal": {
+          "max_abs_step_kJ": 5.403855141139502e-11,
+          "signed_sum_kJ": 3.1629153821850295e-07,
+          "abs_sum_kJ": 2.1408773667000494e-06,
+          "load_kWh": 37832.53546457876,
+          "removed_kWh": 37832.53546457884,
+          "storage_kWh": 5.355715870791754e-13,
+          "residual_kWh": 8.331980044178838e-11,
+          "tolerance_kWh": 7.56650709291576e-05,
+          "residual_kJ": 2.9995128159043816e-07,
+          "relative_heat": 1.101165959651285e-15,
+          "tolerance_kJ": 0.27239425534496736
+        }
+      },
+      "replayed": {
+        "E_cool_kWh": 10584.594765974505,
+        "Q_cool_kWh": 37832.53546457885,
+        "E_DX_kWh": 10584.594765974505,
+        "E_FC_kWh": 0.0,
+        "Q_DX_kWh": 37832.53546457885,
+        "Q_FC_kWh": 0.0,
+        "DX_s": 259200.0,
+        "FC_s": 0.0,
+        "switches": 0.0,
+        "protections": 0.0,
+        "out_band_s": 92.21413767183174,
+        "valid_s": 259200.0,
+        "shortfall_kWh": 50.42555040895154,
+        "heat_deficit_kWh": 40.31015792166624,
+        "fc_limited_s": 0.0,
+        "fc_limited_entries": 0.0,
+        "fc_limited_takeovers": 0.0,
+        "fc_lock_sets": 0.0,
+        "fc_lock_clears": 0.0,
+        "unmet_s": 540.0,
+        "T0_C": 24.0,
+        "T1_C": 24.000000000000064,
+        "T_min_C": 22.57240053971018,
+        "T_max_C": 26.348044913641214,
+        "IT_kWh": 36000.0,
+        "COP_DX": 3.5743017376722093,
+        "COP_FC": null,
+        "COP_cool": 3.5743017376722093,
+        "season": "summer",
+        "strategy": "fixed",
+        "first_out_s": 50656.824462062585,
+        "off_s": 0.0
+      },
+      "events": [
+        {
+          "start_s": 0,
+          "previous_mode": "DX",
+          "mode": "DX",
+          "event": "init",
+          "switched": 0,
+          "protection": 0,
+          "Q_req_kW": 519.405,
+          "Q_FC_max_kW": 0.0,
+          "season": "summer",
+          "strategy": "fixed"
+        }
+      ],
+      "windows": 77
+    },
+    "summer_capacity": {
+      "ok": true,
+      "strategy": "capacity",
+      "scope": "summer 72 h / synthetic B / 5 s",
+      "python": "3.12.14",
+      "tolerance": {
+        "absolute": 1e-06,
+        "relative": 1e-09,
+        "exact": [
+          "DX_s",
+          "FC_s",
+          "duration_s",
+          "fc_cap_lock",
+          "fc_limited",
+          "fc_limited_entries",
+          "fc_limited_entry",
+          "fc_limited_s",
+          "fc_limited_takeover",
+          "fc_limited_takeovers",
+          "fc_lock_cleared",
+          "fc_lock_clears",
+          "fc_lock_set",
+          "fc_lock_sets",
+          "off_s",
+          "protection",
+          "protections",
+          "start_s",
+          "switched",
+          "switches",
+          "unmet_s",
+          "valid_s"
+        ],
+        "numeric": "max(1e-6, 1e-9*max(abs(x),abs(y)))",
+        "heat": "kJ per step: compare storage and net heat. Cumulative scale: sum absolute inputs and removals (kJ)"
+      },
+      "comparisons": {
+        "duration": 41782,
+        "segment_clock": 41782,
+        "steps": 51840,
+        "carry": 51840,
+        "step_heat_replay": 51840,
+        "step_heat_segments": 51840,
+        "step_heat_independent_load_vs_reported_removal": 51840,
+        "outside_seconds": 41782,
+        "events": 1,
+        "window": 77,
+        "segments_to_window": 77,
+        "summary": 1,
+        "windows_to_summary": 1,
+        "cumulative_replay": 1,
+        "cumulative_segments": 1,
+        "cumulative_independent_load_vs_reported_removal": 1
+      },
+      "max_abs": {
+        "duration": {
+          "duration_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          }
+        },
+        "segment_clock": {
+          "first_out_s": {
+            "abs": 2.220446049250313e-16,
+            "at_s": 50655,
+            "tolerance": 1e-06
+          },
+          "window_first_out_s": {
+            "abs": 0.0,
+            "at_s": 50655,
+            "tolerance": 1e-06
+          }
+        },
+        "steps": {
+          "T0_C": {
+            "abs": 3.552713678800501e-15,
+            "at_s": 85990,
+            "tolerance": 1e-06
+          },
+          "T1_C": {
+            "abs": 3.552713678800501e-15,
+            "at_s": 85985,
+            "tolerance": 1e-06
+          },
+          "Q_load_kW": {
+            "abs": 1.1368683772161603e-13,
+            "at_s": 25200,
+            "tolerance": 1e-06
+          },
+          "Q_req_kW": {
+            "abs": 7.958078640513122e-13,
+            "at_s": 86055,
+            "tolerance": 1e-06
+          },
+          "Q_act_kW": {
+            "abs": 7.958078640513122e-13,
+            "at_s": 86055,
+            "tolerance": 1e-06
+          },
+          "Q_FC_max_kW": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "COP": {
+            "abs": 1.3322676295501878e-15,
+            "at_s": 86030,
+            "tolerance": 1e-06
+          },
+          "P_cool_kW": {
+            "abs": 2.2737367544323206e-13,
+            "at_s": 86195,
+            "tolerance": 1e-06
+          },
+          "protection": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "switched": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "V_req_m3_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "r_K": {
+            "abs": 7.105427357601002e-15,
+            "at_s": 85990,
+            "tolerance": 1e-06
+          },
+          "Q_margin_kW": {
+            "abs": 7.958078640513122e-13,
+            "at_s": 86055,
+            "tolerance": 1e-06
+          },
+          "fc_cap_lock": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_set": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_cleared": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_entry": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_takeover": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          }
+        },
+        "carry": {
+          "T0_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          }
+        },
+        "step_heat_replay": {
+          "residual_kJ": {
+            "abs": 5.354650056688115e-11,
+            "at_s": 86880,
+            "tolerance": 5.061507587183915e-06
+          }
+        },
+        "step_heat_segments": {
+          "residual_kJ": {
+            "abs": 5.3660187404602766e-11,
+            "at_s": 86505,
+            "tolerance": 4.097725540448477e-06
+          }
+        },
+        "step_heat_independent_load_vs_reported_removal": {
+          "residual_kJ": {
+            "abs": 5.403855141139502e-11,
+            "at_s": 51645,
+            "tolerance": 5.370500400905938e-06
+          }
+        },
+        "outside_seconds": {
+          "out_band_s": {
+            "abs": 8.881784197001252e-16,
+            "at_s": 50745,
+            "tolerance": 1e-06
+          }
+        },
+        "events": {
+          "start_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "switched": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "protection": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "Q_req_kW": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "Q_FC_max_kW": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          }
+        },
+        "window": {
+          "duration_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "valid_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "P_cool_kW": {
+            "abs": 8.526512829121202e-14,
+            "at_s": 85950,
+            "tolerance": 1e-06
+          },
+          "Q_cool_kW": {
+            "abs": 4.547473508864641e-13,
+            "at_s": 85950,
+            "tolerance": 1e-06
+          },
+          "E_cool_kWh": {
+            "abs": 5.684341886080802e-14,
+            "at_s": 64800,
+            "tolerance": 1e-06
+          },
+          "Q_cool_kWh": {
+            "abs": 1.1368683772161603e-13,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "cooling_kW": {
+            "abs": 8.526512829121202e-14,
+            "at_s": 85950,
+            "tolerance": 1e-06
+          },
+          "cooling_kWh": {
+            "abs": 5.684341886080802e-14,
+            "at_s": 64800,
+            "tolerance": 1e-06
+          },
+          "known_cool_kWh": {
+            "abs": 5.684341886080802e-14,
+            "at_s": 64800,
+            "tolerance": 1e-06
+          },
+          "T0_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T1_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T_min_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T_max_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "switches": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "protections": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "out_band_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "shortfall_kWh": {
+            "abs": 7.105427357601002e-15,
+            "at_s": 50400,
+            "tolerance": 1e-06
+          },
+          "heat_deficit_kWh": {
+            "abs": 8.881784197001252e-15,
+            "at_s": 86490,
+            "tolerance": 1e-06
+          },
+          "fc_limited_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_entries": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_takeovers": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_sets": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_clears": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "unmet_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "DX_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "Q_DX_kWh": {
+            "abs": 1.1368683772161603e-13,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "E_DX_kWh": {
+            "abs": 5.684341886080802e-14,
+            "at_s": 64800,
+            "tolerance": 1e-06
+          },
+          "FC_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "Q_FC_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "E_FC_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "it_kW": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T_out_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "solar_W_m2": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "start_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "first_out_s": {
+            "abs": 0.0,
+            "at_s": 50400,
+            "tolerance": 1e-06
+          }
+        },
+        "segments_to_window": {
+          "duration_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "valid_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "P_cool_kW": {
+            "abs": 5.684341886080802e-14,
+            "at_s": 169200,
+            "tolerance": 1e-06
+          },
+          "Q_cool_kW": {
+            "abs": 1.1368683772161603e-13,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "E_cool_kWh": {
+            "abs": 2.842170943040401e-14,
+            "at_s": 57600,
+            "tolerance": 1e-06
+          },
+          "Q_cool_kWh": {
+            "abs": 1.1368683772161603e-13,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "cooling_kW": {
+            "abs": 5.684341886080802e-14,
+            "at_s": 169200,
+            "tolerance": 1e-06
+          },
+          "cooling_kWh": {
+            "abs": 2.842170943040401e-14,
+            "at_s": 57600,
+            "tolerance": 1e-06
+          },
+          "known_cool_kWh": {
+            "abs": 2.842170943040401e-14,
+            "at_s": 57600,
+            "tolerance": 1e-06
+          },
+          "T0_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T1_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T_min_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T_max_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "switches": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "protections": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "out_band_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "shortfall_kWh": {
+            "abs": 7.105427357601002e-15,
+            "at_s": 50400,
+            "tolerance": 1e-06
+          },
+          "heat_deficit_kWh": {
+            "abs": 1.7763568394002505e-15,
+            "at_s": 86490,
+            "tolerance": 1e-06
+          },
+          "fc_limited_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_entries": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_takeovers": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_sets": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_clears": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "unmet_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "DX_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "Q_DX_kWh": {
+            "abs": 1.1368683772161603e-13,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "E_DX_kWh": {
+            "abs": 2.842170943040401e-14,
+            "at_s": 57600,
+            "tolerance": 1e-06
+          },
+          "FC_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "Q_FC_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "E_FC_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "first_out_s": {
+            "abs": 0.0,
+            "at_s": 50400,
+            "tolerance": 1e-06
+          }
+        },
+        "summary": {
+          "E_cool_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1.0584594765974505e-05
+          },
+          "Q_cool_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 3.783253546457885e-05
+          },
+          "E_DX_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1.0584594765974505e-05
+          },
+          "E_FC_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "Q_DX_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 3.783253546457885e-05
+          },
+          "Q_FC_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "DX_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "FC_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "switches": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "protections": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "out_band_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "valid_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "shortfall_kWh": {
+            "abs": 7.105427357601002e-15,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "heat_deficit_kWh": {
+            "abs": 1.4210854715202004e-14,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "fc_limited_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_entries": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_takeovers": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_sets": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_clears": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "unmet_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "T0_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T1_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T_min_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T_max_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "IT_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 3.6e-05
+          },
+          "COP_DX": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "COP_cool": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "first_out_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 5.065682446206259e-05
+          },
+          "off_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          }
+        },
+        "windows_to_summary": {
+          "E_cool_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1.0584594765974505e-05
+          },
+          "Q_cool_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 3.783253546457885e-05
+          },
+          "E_DX_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1.0584594765974505e-05
+          },
+          "E_FC_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "Q_DX_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 3.783253546457885e-05
+          },
+          "Q_FC_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "DX_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "FC_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "switches": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "protections": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "out_band_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "valid_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "shortfall_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "heat_deficit_kWh": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "fc_limited_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_entries": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_limited_takeovers": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_sets": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "fc_lock_clears": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "unmet_s": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 0.0
+          },
+          "T0_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T1_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T_min_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          },
+          "T_max_C": {
+            "abs": 0.0,
+            "at_s": 0,
+            "tolerance": 1e-06
+          }
+        },
+        "cumulative_replay": {
+          "residual_kJ": {
+            "abs": 2.9995128159043816e-07,
+            "at_s": 0,
+            "tolerance": 0.27239425534496736
+          },
+          "signed_sum_kJ": {
+            "abs": 3.16418725368204e-07,
+            "at_s": 0,
+            "tolerance": 0.27239425534496736
+          },
+          "abs_sum_kJ": {
+            "abs": 2.139174452003533e-06,
+            "at_s": 0,
+            "tolerance": 0.27239425534496736
+          }
+        },
+        "cumulative_segments": {
+          "residual_kJ": {
+            "abs": 2.9995128159043816e-07,
+            "at_s": 0,
+            "tolerance": 0.27239425534496736
+          },
+          "signed_sum_kJ": {
+            "abs": 3.162891507949108e-07,
+            "at_s": 0,
+            "tolerance": 0.27239425534496736
+          },
+          "abs_sum_kJ": {
+            "abs": 2.1392446820475354e-06,
+            "at_s": 0,
+            "tolerance": 0.27239425534496736
+          }
+        },
+        "cumulative_independent_load_vs_reported_removal": {
+          "residual_kJ": {
+            "abs": 2.9995128159043816e-07,
+            "at_s": 0,
+            "tolerance": 0.27239425534496736
+          },
+          "signed_sum_kJ": {
+            "abs": 3.1629153821850295e-07,
+            "at_s": 0,
+            "tolerance": 0.27239425534496736
+          },
+          "abs_sum_kJ": {
+            "abs": 2.1408773667000494e-06,
+            "at_s": 0,
+            "tolerance": 0.27239425534496736
+          }
+        }
+      },
+      "first_difference": {
+        "group": "steps",
+        "start_s": 0,
+        "field": "COP",
+        "independent": 3.7714285714285714,
+        "observed": 3.771428571428572,
+        "abs": 4.440892098500626e-16,
+        "tolerance": 1e-06
+      },
+      "first_difference_by_group": {
+        "steps": {
+          "group": "steps",
+          "start_s": 0,
+          "field": "COP",
+          "independent": 3.7714285714285714,
+          "observed": 3.771428571428572,
+          "abs": 4.440892098500626e-16,
+          "tolerance": 1e-06
+        },
+        "window": {
+          "group": "window",
+          "start_s": 0,
+          "field": "P_cool_kW",
+          "independent": 137.72102272727273,
+          "observed": 137.7210227272727,
+          "abs": 2.842170943040401e-14,
+          "tolerance": 1e-06
+        },
+        "segments_to_window": {
+          "group": "segments_to_window",
+          "start_s": 0,
+          "field": "Q_cool_kW",
+          "independent": 519.4050000000001,
+          "observed": 519.405,
+          "abs": 1.1368683772161603e-13,
+          "tolerance": 1e-06
+        },
+        "step_heat_independent_load_vs_reported_removal": {
+          "group": "step_heat_independent_load_vs_reported_removal",
+          "start_s": 25200,
+          "field": "residual_kJ",
+          "independent": 0.0,
+          "observed": 5.684341886080801e-13,
+          "abs": 5.684341886080801e-13,
+          "tolerance": 5.243510319519092e-06
+        },
+        "segment_clock": {
+          "group": "segment_clock",
+          "start_s": 50655,
+          "field": "first_out_s",
+          "independent": 1.824462062581365,
+          "observed": 1.8244620625813648,
+          "abs": 2.220446049250313e-16,
+          "tolerance": 1e-06
+        },
+        "step_heat_replay": {
+          "group": "step_heat_replay",
+          "start_s": 50400,
+          "field": "residual_kJ",
+          "independent": 0.0,
+          "observed": -4.501998773775995e-11,
+          "abs": 4.501998773775995e-11,
+          "tolerance": 4.1797737273316035e-06
+        },
+        "step_heat_segments": {
+          "group": "step_heat_segments",
+          "start_s": 50400,
+          "field": "residual_kJ",
+          "independent": 0.0,
+          "observed": -4.501998773775995e-11,
+          "abs": 4.501998773775995e-11,
+          "tolerance": 4.1797737273316035e-06
+        },
+        "outside_seconds": {
+          "group": "outside_seconds",
+          "start_s": 50745,
+          "field": "out_band_s",
+          "independent": 4.038599734413092,
+          "observed": 4.038599734413091,
+          "abs": 8.881784197001252e-16,
+          "tolerance": 1e-06
+        },
+        "summary": {
+          "group": "summary",
+          "start_s": 0,
+          "field": "shortfall_kWh",
+          "independent": 50.42555040895154,
+          "observed": 50.425550408951544,
+          "abs": 7.105427357601002e-15,
+          "tolerance": 1e-06
+        },
+        "cumulative_replay": {
+          "group": "cumulative_replay",
+          "start_s": 0,
+          "field": "residual_kJ",
+          "independent": 0.0,
+          "observed": 2.9995128159043816e-07,
+          "abs": 2.9995128159043816e-07,
+          "tolerance": 0.27239425534496736
+        },
+        "cumulative_segments": {
+          "group": "cumulative_segments",
+          "start_s": 0,
+          "field": "residual_kJ",
+          "independent": 0.0,
+          "observed": 2.9995128159043816e-07,
+          "abs": 2.9995128159043816e-07,
+          "tolerance": 0.27239425534496736
+        },
+        "cumulative_independent_load_vs_reported_removal": {
+          "group": "cumulative_independent_load_vs_reported_removal",
+          "start_s": 0,
+          "field": "residual_kJ",
+          "independent": 0.0,
+          "observed": 2.9995128159043816e-07,
+          "abs": 2.9995128159043816e-07,
+          "tolerance": 0.27239425534496736
+        }
+      },
+      "first_failure": null,
+      "failure_samples": [],
+      "failed_comparisons": 0,
+      "counts": {
+        "steps": 51840,
+        "compressed_rows": 41782,
+        "fc_steps": 0,
+        "locked_steps": 0.0,
+        "lock_set": 0.0,
+        "lock_cleared": 0.0,
+        "fc_limited_steps": 0.0
+      },
+      "first_new_branch": null,
+      "airflow_max_m3_s": 0.0,
+      "heat": {
+        "replay": {
+          "max_abs_step_kJ": 5.354650056688115e-11,
+          "signed_sum_kJ": 3.16418725368204e-07,
+          "abs_sum_kJ": 2.139174452003533e-06,
+          "load_kWh": 37832.53546457876,
+          "removed_kWh": 37832.53546457884,
+          "storage_kWh": 5.355715870791754e-13,
+          "residual_kWh": 8.331980044178838e-11,
+          "tolerance_kWh": 7.56650709291576e-05,
+          "residual_kJ": 2.9995128159043816e-07,
+          "relative_heat": 1.101165959651285e-15,
+          "tolerance_kJ": 0.27239425534496736
+        },
+        "segments": {
+          "max_abs_step_kJ": 5.3660187404602766e-11,
+          "signed_sum_kJ": 3.162891507949108e-07,
+          "abs_sum_kJ": 2.1392446820475354e-06,
+          "load_kWh": 37832.53546457876,
+          "removed_kWh": 37832.53546457884,
+          "storage_kWh": 5.355715870791754e-13,
+          "residual_kWh": 8.331980044178838e-11,
+          "tolerance_kWh": 7.56650709291576e-05,
+          "residual_kJ": 2.9995128159043816e-07,
+          "relative_heat": 1.101165959651285e-15,
+          "tolerance_kJ": 0.27239425534496736
+        },
+        "independent_load_vs_reported_removal": {
+          "max_abs_step_kJ": 5.403855141139502e-11,
+          "signed_sum_kJ": 3.1629153821850295e-07,
+          "abs_sum_kJ": 2.1408773667000494e-06,
+          "load_kWh": 37832.53546457876,
+          "removed_kWh": 37832.53546457884,
+          "storage_kWh": 5.355715870791754e-13,
+          "residual_kWh": 8.331980044178838e-11,
+          "tolerance_kWh": 7.56650709291576e-05,
+          "residual_kJ": 2.9995128159043816e-07,
+          "relative_heat": 1.101165959651285e-15,
+          "tolerance_kJ": 0.27239425534496736
+        }
+      },
+      "replayed": {
+        "E_cool_kWh": 10584.594765974505,
+        "Q_cool_kWh": 37832.53546457885,
+        "E_DX_kWh": 10584.594765974505,
+        "E_FC_kWh": 0.0,
+        "Q_DX_kWh": 37832.53546457885,
+        "Q_FC_kWh": 0.0,
+        "DX_s": 259200.0,
+        "FC_s": 0.0,
+        "switches": 0.0,
+        "protections": 0.0,
+        "out_band_s": 92.21413767183174,
+        "valid_s": 259200.0,
+        "shortfall_kWh": 50.42555040895154,
+        "heat_deficit_kWh": 40.31015792166624,
+        "fc_limited_s": 0.0,
+        "fc_limited_entries": 0.0,
+        "fc_limited_takeovers": 0.0,
+        "fc_lock_sets": 0.0,
+        "fc_lock_clears": 0.0,
+        "unmet_s": 540.0,
+        "T0_C": 24.0,
+        "T1_C": 24.000000000000064,
+        "T_min_C": 22.57240053971018,
+        "T_max_C": 26.348044913641214,
+        "IT_kWh": 36000.0,
+        "COP_DX": 3.5743017376722093,
+        "COP_FC": null,
+        "COP_cool": 3.5743017376722093,
+        "season": "summer",
+        "strategy": "capacity",
+        "first_out_s": 50656.824462062585,
+        "off_s": 0.0
+      },
+      "events": [
+        {
+          "start_s": 0,
+          "previous_mode": "DX",
+          "mode": "DX",
+          "event": "init",
+          "switched": 0,
+          "protection": 0,
+          "Q_req_kW": 519.405,
+          "Q_FC_max_kW": 0.0,
+          "season": "summer",
+          "strategy": "capacity"
+        }
+      ],
+      "windows": 77
+    }
+  },
+  "production_imports": [],
+  "derived": {
+    "C_kJ_K": 30149.999999999996,
+    "H_air_kW_K": 0.33499999999999996,
+    "H_wall_roof_kW_K": 0.85,
+    "solar_kW_per_W_m2": 0.02,
+    "internal_kW": 4.0,
+    "capacity_per_flow": 0.8442,
+    "electric_per_flow": 0.8,
+    "K_kW_K": 75.978,
+    "a_per_K": 1.0552499999999998,
+    "Vmax_m3_s": 90.0,
+    "DX_COP_r": 4.0,
+    "DX_lift_r_K": 33,
+    "DX_evap_r_K": 285.15
+  },
+  "input_sha256": {
+    "configuration": "282d208802d82566f4a84b0f2a2599701ad859e5914fa25126e3422c57d27ad8",
+    "drivers": "d7946d4a727def74cbbbfad7307d2f4700a7a425e58810de7f01c4f63e6058ba",
+    "original_drivers": "d7946d4a727def74cbbbfad7307d2f4700a7a425e58810de7f01c4f63e6058ba"
+  },
+  "steps": 311040
+}

@@ -1,0 +1,5824 @@
+{
+  "version": "cooling21/2.1.2",
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "source_sha256": {
+    "src/cooling21.py": "984891df1e640550dd2f61b24b5a6ac618fc4829ed7e517b91ad707508df602b",
+    "src/settings21.py": "90147028e23fbcfec422c791699f810e2bc4a4efbf0c1e562f3eec34f5d23524",
+    "src/bridge21.py": "0a1dd3991dfec9498f7729f74c967bf7ac5857d008159c771b1b2301840f9c0b",
+    "src/years21.py": "f28b49e8bf484fd50331e6cf8e01e88a9176dc15fa0d8eab193cc8c1a810c17e"
+  },
+  "test_sha256": "efa1ee1fa5fbefd09321a7d74774f8ab0e435a31aec19df2abb6cada9a89587b",
+  "fixture_sha256": "3fe7dc742544771f9f62d509458e1445b63b5da49ec8232eb3bb4589cfa537bd",
+  "archive_inventory_sha256": "4d1a35b76972fe8ef4eb009164f610c8e0d291fc31e04773aaac561298231c37",
+  "archive_input_sha256": {
+    "cases/artifact/site/site.json": "e8a50d2d384c2188ffc7204cec29b060146034a11e7d5d956bcf3e209ef214cd",
+    "cases/artifact/site/weather.csv": "fb9116f361193e3c05e2b760c517c98403275d3948af390b13e93366d9290092",
+    "cases/mixed/site/site.json": "e8a50d2d384c2188ffc7204cec29b060146034a11e7d5d956bcf3e209ef214cd",
+    "cases/mixed/site/weather.csv": "8934b6f243cae87cf2caae64bfcd597cdcfb11dd0d23a812ad42274aea809ee7",
+    "cases/weather_gap/site/site.json": "e8a50d2d384c2188ffc7204cec29b060146034a11e7d5d956bcf3e209ef214cd",
+    "cases/weather_gap/site/weather.csv": "82aac3eb30e1367d5d3f59adf7d9106f1d2390e94828075dcee1d2237fbf2386",
+    "results/batch_A/artifact/segments.csv": "936a75d6913d9d121443b1b258409558ef2c09040db0c4dcc0a696a22a832730",
+    "results/batch_A/mixed/segments.csv": "7ac62998e5a0125941860ab6802f9f4546d946909523f08b1bb8911c7a4b34a8",
+    "results/batch_A/weather_gap/segments.csv": "069aa264f0f9a3fb60cff22d33333794be47fe226c4eb1f918225d4175a4a097"
+  },
+  "current": {
+    "source": "JointPower/step1/revision_1_1",
+    "manifest": "51dd7ed4e12ccd28ce880b8f82c9a441c5adb1f1041ff2ad0d72857fecfb1013",
+    "checked": {
+      "cases/mixed/site/site.json": "e8a50d2d384c2188ffc7204cec29b060146034a11e7d5d956bcf3e209ef214cd",
+      "cases/mixed/site/weather.csv": "8934b6f243cae87cf2caae64bfcd597cdcfb11dd0d23a812ad42274aea809ee7",
+      "results/new_A/mixed/segments.csv": "0304bba7f53decb24ba901be41a7437341c29f4a81319b333ca6df24ea353f01",
+      "results/new_B/mixed/segments.csv": "0304bba7f53decb24ba901be41a7437341c29f4a81319b333ca6df24ea353f01",
+      "results/new_A/mixed/summary.json": "c539592c45e0e13a6705423bd5d988fd0f539f29f7b471906c7486d3b13bfb9d",
+      "results/new_A/mixed/integration.json": "dc6613cb522225ce4a68c81d33ab99a9e069a6c6c026de7078551eb842d49332",
+      "cases/weather_gap/site/site.json": "e8a50d2d384c2188ffc7204cec29b060146034a11e7d5d956bcf3e209ef214cd",
+      "cases/weather_gap/site/weather.csv": "82aac3eb30e1367d5d3f59adf7d9106f1d2390e94828075dcee1d2237fbf2386",
+      "results/new_A/weather_gap/segments.csv": "4f939aa9ef857e8b420f7f5fed9fe18fdea1d69f449e9cb67635b922b66c66ab",
+      "results/new_B/weather_gap/segments.csv": "4f939aa9ef857e8b420f7f5fed9fe18fdea1d69f449e9cb67635b922b66c66ab",
+      "results/new_A/weather_gap/summary.json": "d642502b98ec8e40d79e3aabb0ca14fd5ea7878ddf418686b339693d891aa697",
+      "results/new_A/weather_gap/integration.json": "1ec5b6a3f86973b340d924fa2efd8707524727bd73de6d89ca551ce7b0a4dfa9",
+      "cases/artifact/site/site.json": "e8a50d2d384c2188ffc7204cec29b060146034a11e7d5d956bcf3e209ef214cd",
+      "cases/artifact/site/weather.csv": "fb9116f361193e3c05e2b760c517c98403275d3948af390b13e93366d9290092",
+      "results/new_A/artifact/segments.csv": "6e57b77b829990592e91f3c57befb9574fc45c3e48c8987f079c7c0a830291d0",
+      "results/new_B/artifact/segments.csv": "6e57b77b829990592e91f3c57befb9574fc45c3e48c8987f079c7c0a830291d0",
+      "results/new_A/artifact/summary.json": "cb1fd1f6df03a9e2fe83be1795f200c9d9a31e9680f5a5eae68c0802e63cc5c5",
+      "results/new_A/artifact/integration.json": "a804c22dbc483ea3f87aafb6393f858879b5118542e6b724290af327481cf7f9"
+    },
+    "rule": "JP-rho-2/planning_continuous_v1",
+    "matching_A_B": true
+  },
+  "formal": false,
+  "abs_tol": 1e-06,
+  "rel_tol": 1e-09,
+  "passed": true,
+  "B": {
+    "config_sha256": "852d833231bad0049c37c59ffc2c5b57fb0431b7a0b0c0579b910ac48c1d510b",
+    "config": "configs/B.json",
+    "fixed": {
+      "archive": {
+        "artifact": {
+          "n": 10,
+          "uid": "538eb399d0b9bbec5f523b483fb25daba8fba4dddffdec85d1fd930d4f21955b",
+          "it_kWh": 33.18887369119252,
+          "metrics": {
+            "requested_s": 7200.0,
+            "valid_s": 7200.0,
+            "unknown_s": 0.0,
+            "coverage": 1.0,
+            "band_s": 7200.0,
+            "band_fraction_valid": 1.0,
+            "known_cool_kWh": 10.380681443852714,
+            "E_cool_kWh": 10.380681443852714,
+            "complete": true,
+            "first_gap": null,
+            "reason": null,
+            "shortfall_kWh": 0.0,
+            "heat_deficit_kWh": 0.0,
+            "fc_limited_s": 0.0,
+            "fc_limited_entries": 0.0,
+            "fc_limited_takeovers": 0.0,
+            "unmet_s": 0.0,
+            "protections": 0.0,
+            "switches": 0.0
+          },
+          "batch_state_matches": 10,
+          "comparable": 10,
+          "comparable_s": 7200.0,
+          "comparable_kWh": 10.380681443852714,
+          "total_kWh": 10.380681443852714,
+          "first_noncomparable": null,
+          "valid_s": 7200.0,
+          "DX_s": 7200.0,
+          "FC_s": 0.0,
+          "switches": 0.0,
+          "protections": 0.0,
+          "max_abs": {
+            "IT_scope_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "T_out_C": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "solar_W_m2": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "P_cool_kW": {
+              "error": 8.881784197001252e-16,
+              "at": "2026-01-01T12:00:00+08:00"
+            },
+            "E_cool_kWh": {
+              "error": 2.220446049250313e-16,
+              "at": "2026-01-01T11:50:00+08:00"
+            },
+            "T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "Q_cool_kW": {
+              "error": 7.105427357601002e-15,
+              "at": "2026-01-01T12:15:00+08:00"
+            },
+            "Q_last_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_P_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_E_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_valid_s": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_T0_C": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_Q_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_known_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_FC_s": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_DX_s": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            }
+          },
+          "samples": {
+            "IT_scope_kW": 10,
+            "T_out_C": 10,
+            "solar_W_m2": 10,
+            "P_cool_kW": 10,
+            "E_cool_kWh": 10,
+            "T1_C": 10,
+            "Q_cool_kW": 10,
+            "Q_last_kW": 10,
+            "batch_P_cool_kW": 10,
+            "batch_E_cool_kWh": 10,
+            "batch_valid_s": 10,
+            "batch_T0_C": 10,
+            "batch_T1_C": 10,
+            "batch_Q_cool_kW": 10,
+            "batch_known_cool_kWh": 10,
+            "batch_FC_s": 10,
+            "batch_DX_s": 10
+          },
+          "failures": [],
+          "first_difference": {
+            "start": "2026-01-01T11:15:00+08:00",
+            "field": "Q_cool_kW",
+            "observed": 23.965529524974944,
+            "reference": "23.96552952497494",
+            "abs": 3.552713678800501e-15
+          }
+        },
+        "mixed": {
+          "n": 98,
+          "uid": "7d9c65d91f23e016719e3792a9782bcd17a82ce5e859846404f4c1afe92ee50d",
+          "it_kWh": 367.00813711936144,
+          "metrics": {
+            "requested_s": 86400.0,
+            "valid_s": 86400.0,
+            "unknown_s": 0.0,
+            "coverage": 1.0,
+            "band_s": 86400.0,
+            "band_fraction_valid": 1.0,
+            "known_cool_kWh": 174.31686078664293,
+            "E_cool_kWh": 174.31686078664293,
+            "complete": true,
+            "first_gap": null,
+            "reason": null,
+            "shortfall_kWh": 0.0,
+            "heat_deficit_kWh": 0.0,
+            "fc_limited_s": 0.0,
+            "fc_limited_entries": 0.0,
+            "fc_limited_takeovers": 0.0,
+            "unmet_s": 0.0,
+            "protections": 0.0,
+            "switches": 0.0
+          },
+          "batch_state_matches": 98,
+          "comparable": 98,
+          "comparable_s": 86400.0,
+          "comparable_kWh": 174.31686078664293,
+          "total_kWh": 174.31686078664293,
+          "first_noncomparable": null,
+          "valid_s": 86400.0,
+          "DX_s": 86400.0,
+          "FC_s": 0.0,
+          "switches": 0.0,
+          "protections": 0.0,
+          "max_abs": {
+            "IT_scope_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "T_out_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "solar_W_m2": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "P_cool_kW": {
+              "error": 3.552713678800501e-15,
+              "at": "2026-01-01T12:00:00+08:00"
+            },
+            "E_cool_kWh": {
+              "error": 8.881784197001252e-16,
+              "at": "2026-01-01T12:00:00+08:00"
+            },
+            "T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "Q_cool_kW": {
+              "error": 7.105427357601002e-15,
+              "at": "2026-01-01T14:00:00+08:00"
+            },
+            "Q_last_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_P_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_E_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_valid_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_T0_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_Q_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_known_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_FC_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_DX_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            }
+          },
+          "samples": {
+            "IT_scope_kW": 98,
+            "T_out_C": 98,
+            "solar_W_m2": 98,
+            "P_cool_kW": 98,
+            "E_cool_kWh": 98,
+            "T1_C": 98,
+            "Q_cool_kW": 98,
+            "Q_last_kW": 98,
+            "batch_P_cool_kW": 98,
+            "batch_E_cool_kWh": 98,
+            "batch_valid_s": 98,
+            "batch_T0_C": 98,
+            "batch_T1_C": 98,
+            "batch_Q_cool_kW": 98,
+            "batch_known_cool_kWh": 98,
+            "batch_FC_s": 98,
+            "batch_DX_s": 98
+          },
+          "failures": [],
+          "first_difference": {
+            "start": "2026-01-01T00:30:00+08:00",
+            "field": "Q_cool_kW",
+            "observed": 22.822152945758646,
+            "reference": "22.822152945758642",
+            "abs": 3.552713678800501e-15
+          }
+        },
+        "weather_gap": {
+          "n": 98,
+          "uid": "7d9c65d91f23e016719e3792a9782bcd17a82ce5e859846404f4c1afe92ee50d",
+          "it_kWh": 367.00813711936144,
+          "metrics": {
+            "requested_s": 86400.0,
+            "valid_s": 86400.0,
+            "unknown_s": 0.0,
+            "coverage": 1.0,
+            "band_s": 86400.0,
+            "band_fraction_valid": 1.0,
+            "known_cool_kWh": 168.99873113573295,
+            "E_cool_kWh": 168.99873113573295,
+            "complete": true,
+            "first_gap": null,
+            "reason": null,
+            "shortfall_kWh": 0.0,
+            "heat_deficit_kWh": 0.0,
+            "fc_limited_s": 0.0,
+            "fc_limited_entries": 0.0,
+            "fc_limited_takeovers": 0.0,
+            "unmet_s": 0.0,
+            "protections": 0.0,
+            "switches": 2.0
+          },
+          "batch_state_matches": 98,
+          "comparable": 32,
+          "comparable_s": 28800.0,
+          "comparable_kWh": 34.94461482497316,
+          "total_kWh": 168.99873113573295,
+          "first_noncomparable": "2026-01-01T08:00:00+08:00",
+          "valid_s": 86400.0,
+          "DX_s": 82800.0,
+          "FC_s": 3600.0,
+          "switches": 2.0,
+          "protections": 0.0,
+          "max_abs": {
+            "IT_scope_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "T_out_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "solar_W_m2": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "P_cool_kW": {
+              "error": 8.881784197001252e-16,
+              "at": "2026-01-01T00:45:00+08:00"
+            },
+            "E_cool_kWh": {
+              "error": 2.220446049250313e-16,
+              "at": "2026-01-01T00:45:00+08:00"
+            },
+            "T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "Q_cool_kW": {
+              "error": 3.552713678800501e-15,
+              "at": "2026-01-01T00:30:00+08:00"
+            },
+            "Q_last_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_P_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_E_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_valid_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_T0_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_Q_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_known_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_FC_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_DX_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            }
+          },
+          "samples": {
+            "IT_scope_kW": 98,
+            "T_out_C": 98,
+            "solar_W_m2": 98,
+            "P_cool_kW": 32,
+            "E_cool_kWh": 32,
+            "T1_C": 32,
+            "Q_cool_kW": 32,
+            "Q_last_kW": 32,
+            "batch_P_cool_kW": 98,
+            "batch_E_cool_kWh": 98,
+            "batch_valid_s": 98,
+            "batch_T0_C": 98,
+            "batch_T1_C": 98,
+            "batch_Q_cool_kW": 98,
+            "batch_known_cool_kWh": 98,
+            "batch_FC_s": 98,
+            "batch_DX_s": 98
+          },
+          "failures": [],
+          "first_difference": {
+            "start": "2026-01-01T00:30:00+08:00",
+            "field": "Q_cool_kW",
+            "observed": 22.822152945758646,
+            "reference": "22.822152945758642",
+            "abs": 3.552713678800501e-15
+          }
+        }
+      },
+      "JP_1_1": {
+        "artifact": {
+          "n": 10,
+          "uid": "538eb399d0b9bbec5f523b483fb25daba8fba4dddffdec85d1fd930d4f21955b",
+          "it_kWh": 33.16493149785919,
+          "metrics": {
+            "requested_s": 7200.0,
+            "valid_s": 7200.0,
+            "unknown_s": 0.0,
+            "coverage": 1.0,
+            "band_s": 7200.0,
+            "band_fraction_valid": 1.0,
+            "known_cool_kWh": 10.376062692579218,
+            "E_cool_kWh": 10.376062692579218,
+            "complete": true,
+            "first_gap": null,
+            "reason": null,
+            "shortfall_kWh": 0.0,
+            "heat_deficit_kWh": 0.0,
+            "fc_limited_s": 0.0,
+            "fc_limited_entries": 0.0,
+            "fc_limited_takeovers": 0.0,
+            "unmet_s": 0.0,
+            "protections": 0.0,
+            "switches": 0.0
+          },
+          "batch_state_matches": 10,
+          "comparable": 10,
+          "comparable_s": 7200.0,
+          "comparable_kWh": 10.376062692579218,
+          "total_kWh": 10.376062692579218,
+          "first_noncomparable": null,
+          "valid_s": 7200.0,
+          "DX_s": 7200.0,
+          "FC_s": 0.0,
+          "switches": 0.0,
+          "protections": 0.0,
+          "max_abs": {
+            "IT_scope_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "T_out_C": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "solar_W_m2": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "P_cool_kW": {
+              "error": 8.881784197001252e-16,
+              "at": "2026-01-01T12:00:00+08:00"
+            },
+            "E_cool_kWh": {
+              "error": 2.220446049250313e-16,
+              "at": "2026-01-01T11:50:00+08:00"
+            },
+            "T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "Q_cool_kW": {
+              "error": 3.552713678800501e-15,
+              "at": "2026-01-01T11:15:00+08:00"
+            },
+            "Q_last_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_P_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_E_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_valid_s": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_T0_C": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_Q_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_known_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_FC_s": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_DX_s": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "it_kWh": {
+              "error": 0.0,
+              "at": "case"
+            }
+          },
+          "samples": {
+            "IT_scope_kW": 10,
+            "T_out_C": 10,
+            "solar_W_m2": 10,
+            "P_cool_kW": 10,
+            "E_cool_kWh": 10,
+            "T1_C": 10,
+            "Q_cool_kW": 10,
+            "Q_last_kW": 10,
+            "batch_P_cool_kW": 10,
+            "batch_E_cool_kWh": 10,
+            "batch_valid_s": 10,
+            "batch_T0_C": 10,
+            "batch_T1_C": 10,
+            "batch_Q_cool_kW": 10,
+            "batch_known_cool_kWh": 10,
+            "batch_FC_s": 10,
+            "batch_DX_s": 10,
+            "it_kWh": 1
+          },
+          "failures": [],
+          "first_difference": {
+            "start": "2026-01-01T11:15:00+08:00",
+            "field": "Q_cool_kW",
+            "observed": 23.965529524974944,
+            "reference": "23.96552952497494",
+            "abs": 3.552713678800501e-15
+          }
+        },
+        "mixed": {
+          "n": 98,
+          "uid": "7d9c65d91f23e016719e3792a9782bcd17a82ce5e859846404f4c1afe92ee50d",
+          "it_kWh": 366.9618973606805,
+          "metrics": {
+            "requested_s": 86400.0,
+            "valid_s": 86400.0,
+            "unknown_s": 0.0,
+            "coverage": 1.0,
+            "band_s": 86400.0,
+            "band_fraction_valid": 1.0,
+            "known_cool_kWh": 174.3067020517812,
+            "E_cool_kWh": 174.3067020517812,
+            "complete": true,
+            "first_gap": null,
+            "reason": null,
+            "shortfall_kWh": 0.0,
+            "heat_deficit_kWh": 0.0,
+            "fc_limited_s": 0.0,
+            "fc_limited_entries": 0.0,
+            "fc_limited_takeovers": 0.0,
+            "unmet_s": 0.0,
+            "protections": 0.0,
+            "switches": 0.0
+          },
+          "batch_state_matches": 98,
+          "comparable": 98,
+          "comparable_s": 86400.0,
+          "comparable_kWh": 174.3067020517812,
+          "total_kWh": 174.3067020517812,
+          "first_noncomparable": null,
+          "valid_s": 86400.0,
+          "DX_s": 86400.0,
+          "FC_s": 0.0,
+          "switches": 0.0,
+          "protections": 0.0,
+          "max_abs": {
+            "IT_scope_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "T_out_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "solar_W_m2": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "P_cool_kW": {
+              "error": 3.552713678800501e-15,
+              "at": "2026-01-01T12:00:00+08:00"
+            },
+            "E_cool_kWh": {
+              "error": 8.881784197001252e-16,
+              "at": "2026-01-01T12:00:00+08:00"
+            },
+            "T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "Q_cool_kW": {
+              "error": 7.105427357601002e-15,
+              "at": "2026-01-01T14:00:00+08:00"
+            },
+            "Q_last_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_P_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_E_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_valid_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_T0_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_Q_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_known_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_FC_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_DX_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "it_kWh": {
+              "error": 0.0,
+              "at": "case"
+            }
+          },
+          "samples": {
+            "IT_scope_kW": 98,
+            "T_out_C": 98,
+            "solar_W_m2": 98,
+            "P_cool_kW": 98,
+            "E_cool_kWh": 98,
+            "T1_C": 98,
+            "Q_cool_kW": 98,
+            "Q_last_kW": 98,
+            "batch_P_cool_kW": 98,
+            "batch_E_cool_kWh": 98,
+            "batch_valid_s": 98,
+            "batch_T0_C": 98,
+            "batch_T1_C": 98,
+            "batch_Q_cool_kW": 98,
+            "batch_known_cool_kWh": 98,
+            "batch_FC_s": 98,
+            "batch_DX_s": 98,
+            "it_kWh": 1
+          },
+          "failures": [],
+          "first_difference": {
+            "start": "2026-01-01T00:30:00+08:00",
+            "field": "Q_cool_kW",
+            "observed": 22.822152945758646,
+            "reference": "22.822152945758642",
+            "abs": 3.552713678800501e-15
+          }
+        },
+        "weather_gap": {
+          "n": 98,
+          "uid": "7d9c65d91f23e016719e3792a9782bcd17a82ce5e859846404f4c1afe92ee50d",
+          "it_kWh": 366.9618973606805,
+          "metrics": {
+            "requested_s": 86400.0,
+            "valid_s": 86400.0,
+            "unknown_s": 0.0,
+            "coverage": 1.0,
+            "band_s": 86400.0,
+            "band_fraction_valid": 1.0,
+            "known_cool_kWh": 168.9884055419809,
+            "E_cool_kWh": 168.9884055419809,
+            "complete": true,
+            "first_gap": null,
+            "reason": null,
+            "shortfall_kWh": 0.0,
+            "heat_deficit_kWh": 0.0,
+            "fc_limited_s": 0.0,
+            "fc_limited_entries": 0.0,
+            "fc_limited_takeovers": 0.0,
+            "unmet_s": 0.0,
+            "protections": 0.0,
+            "switches": 2.0
+          },
+          "batch_state_matches": 98,
+          "comparable": 32,
+          "comparable_s": 28800.0,
+          "comparable_kWh": 34.93999327591868,
+          "total_kWh": 168.9884055419809,
+          "first_noncomparable": "2026-01-01T08:00:00+08:00",
+          "valid_s": 86400.0,
+          "DX_s": 82800.0,
+          "FC_s": 3600.0,
+          "switches": 2.0,
+          "protections": 0.0,
+          "max_abs": {
+            "IT_scope_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "T_out_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "solar_W_m2": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "P_cool_kW": {
+              "error": 8.881784197001252e-16,
+              "at": "2026-01-01T00:45:00+08:00"
+            },
+            "E_cool_kWh": {
+              "error": 2.220446049250313e-16,
+              "at": "2026-01-01T00:45:00+08:00"
+            },
+            "T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "Q_cool_kW": {
+              "error": 3.552713678800501e-15,
+              "at": "2026-01-01T00:30:00+08:00"
+            },
+            "Q_last_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_P_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_E_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_valid_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_T0_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_Q_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_known_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_FC_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_DX_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "it_kWh": {
+              "error": 0.0,
+              "at": "case"
+            }
+          },
+          "samples": {
+            "IT_scope_kW": 98,
+            "T_out_C": 98,
+            "solar_W_m2": 98,
+            "P_cool_kW": 32,
+            "E_cool_kWh": 32,
+            "T1_C": 32,
+            "Q_cool_kW": 32,
+            "Q_last_kW": 32,
+            "batch_P_cool_kW": 98,
+            "batch_E_cool_kWh": 98,
+            "batch_valid_s": 98,
+            "batch_T0_C": 98,
+            "batch_T1_C": 98,
+            "batch_Q_cool_kW": 98,
+            "batch_known_cool_kWh": 98,
+            "batch_FC_s": 98,
+            "batch_DX_s": 98,
+            "it_kWh": 1
+          },
+          "failures": [],
+          "first_difference": {
+            "start": "2026-01-01T00:30:00+08:00",
+            "field": "Q_cool_kW",
+            "observed": 22.822152945758646,
+            "reference": "22.822152945758642",
+            "abs": 3.552713678800501e-15
+          }
+        }
+      },
+      "JP72": {
+        "uid": "4332b110fb10a8a71b9ed353992169b2b5e56500a3623e84e038857a25a1acfe",
+        "metrics": {
+          "requested_s": 259200,
+          "valid_s": 259200.0,
+          "unknown_s": 0.0,
+          "coverage": 1.0,
+          "band_s": 259200.0,
+          "band_fraction_valid": 1.0,
+          "known_cool_kWh": 521.0966295698878,
+          "E_cool_kWh": 521.0966295698878,
+          "complete": true,
+          "first_gap": null,
+          "reason": null,
+          "shortfall_kWh": 0.0,
+          "heat_deficit_kWh": 0.0,
+          "fc_limited_s": 0.0,
+          "fc_limited_entries": 0.0,
+          "fc_limited_takeovers": 0.0,
+          "unmet_s": 0.0,
+          "protections": 0.0,
+          "switches": 0.0
+        },
+        "segments": 290,
+        "windows": 288,
+        "all_segment_and_window_sha256": "15e9de40e87cf6c4479bc73e799d56b6f592613dd6b01ac16dd138f1de018795",
+        "it_kWh": 1098.6759798695093,
+        "E_cool_kWh": 521.0966295698878,
+        "max_abs": {
+          "it_kWh": {
+            "error": 0.0,
+            "at": "2026-01-01T00:00:00+08:00"
+          },
+          "cooling_kWh": {
+            "error": 8.881784197001252e-16,
+            "at": "2026-01-01T13:00:00+08:00"
+          },
+          "T_end_C": {
+            "error": 0.0,
+            "at": "2026-01-01T00:00:00+08:00"
+          },
+          "Q_prev_end_kWth": {
+            "error": 0.0,
+            "at": "2026-01-01T00:00:00+08:00"
+          }
+        },
+        "samples": {
+          "it_kWh": 288,
+          "cooling_kWh": 288,
+          "T_end_C": 288,
+          "Q_prev_end_kWth": 288
+        },
+        "failures": [],
+        "first_difference": {
+          "start": "2026-01-01T00:45:00+08:00",
+          "field": "cooling_kWh",
+          "observed": 1.1006547287355095,
+          "reference": "1.1006547287355093",
+          "abs": 2.220446049250313e-16
+        },
+        "restarts": 2,
+        "full_replay_match": true
+      },
+      "cold_JP72": {
+        "uid": "4332b110fb10a8a71b9ed353992169b2b5e56500a3623e84e038857a25a1acfe",
+        "metrics": {
+          "requested_s": 259200,
+          "valid_s": 6610.937764102465,
+          "unknown_s": 252589.06223589752,
+          "coverage": 0.02550516112693852,
+          "band_s": 3257.6476269812615,
+          "band_fraction_valid": 0.4927663431760557,
+          "known_cool_kWh": 0.008379453586162383,
+          "E_cool_kWh": null,
+          "complete": false,
+          "first_gap": "2026-01-01T01:50:10.937764+08:00",
+          "reason": "room_outside",
+          "shortfall_kWh": 0.0,
+          "heat_deficit_kWh": 0.0,
+          "fc_limited_s": 0.0,
+          "fc_limited_entries": 0.0,
+          "fc_limited_takeovers": 0.0,
+          "unmet_s": 0.0,
+          "protections": 0.0,
+          "switches": 1.0
+        },
+        "first_out_s": 3257.647626981262,
+        "stop_s": 6610.937764102465,
+        "reason": "room_outside",
+        "last_C": 20,
+        "known_kWh": 0.008379453586162383,
+        "valid_s": 6610.937764102465,
+        "gap_s": 252589.06223589752,
+        "coverage": 0.02550516112693852,
+        "full_kWh": null
+      },
+      "actions": {
+        "uid": "bcb81da1f20e45e248d72f994215db7e2fa344cc0ab59afac28cde7f0cd2b787",
+        "merged": 6,
+        "split": 10,
+        "batch_and_step_state_matches": 10,
+        "totals": {
+          "requested_s": 1800,
+          "valid_s": 1800.0,
+          "unknown_s": 0.0,
+          "coverage": 1.0,
+          "band_s": 1800.0,
+          "band_fraction_valid": 1.0,
+          "known_cool_kWh": 20.656684575024755,
+          "E_cool_kWh": 20.656684575024755,
+          "complete": true,
+          "first_gap": null,
+          "reason": null,
+          "shortfall_kWh": 27.891452212727007,
+          "heat_deficit_kWh": 14.60755799430131,
+          "fc_limited_s": 260.0,
+          "fc_limited_entries": 1.0,
+          "fc_limited_takeovers": 0.0,
+          "unmet_s": 332.0,
+          "protections": 0.0,
+          "switches": 1.0
+        },
+        "gap": {
+          "requested_s": 1800,
+          "valid_s": 903.0,
+          "unknown_s": 897.0,
+          "coverage": 0.5016666666666667,
+          "band_s": 903.0,
+          "band_fraction_valid": 1.0,
+          "known_cool_kWh": 3.9949610443363963,
+          "E_cool_kWh": null,
+          "complete": false,
+          "first_gap": "2026-01-01T00:15:03+08:00",
+          "reason": "missing_input",
+          "shortfall_kWh": 17.894944593331655,
+          "heat_deficit_kWh": 13.774635808575553,
+          "fc_limited_s": 53.0,
+          "fc_limited_entries": 1.0,
+          "fc_limited_takeovers": 0.0,
+          "unmet_s": 125.0,
+          "protections": 0.0,
+          "switches": 0.0
+        },
+        "merged_kWh": 20.656684575024755,
+        "max_abs": {
+          "duration_s": {
+            "error": 0.0,
+            "at": "2026-01-01T00:00:00+08:00"
+          },
+          "valid_s": {
+            "error": 0.0,
+            "at": "2026-01-01T00:00:00+08:00"
+          },
+          "E_cool_kWh": {
+            "error": 1.1102230246251565e-16,
+            "at": "2026-01-01T00:15:05+08:00"
+          },
+          "Q_cool_kWh": {
+            "error": 1.4210854715202004e-14,
+            "at": "2026-01-01T00:18:30+08:00"
+          },
+          "shortfall_kWh": {
+            "error": 1.7763568394002505e-15,
+            "at": "2026-01-01T00:15:05+08:00"
+          },
+          "heat_deficit_kWh": {
+            "error": 0.0,
+            "at": "2026-01-01T00:00:00+08:00"
+          },
+          "out_band_s": {
+            "error": 0.0,
+            "at": "2026-01-01T00:00:00+08:00"
+          },
+          "unmet_s": {
+            "error": 0.0,
+            "at": "2026-01-01T00:00:00+08:00"
+          },
+          "fc_limited_s": {
+            "error": 0.0,
+            "at": "2026-01-01T00:00:00+08:00"
+          }
+        },
+        "samples": {
+          "duration_s": 6,
+          "valid_s": 6,
+          "E_cool_kWh": 6,
+          "Q_cool_kWh": 6,
+          "shortfall_kWh": 6,
+          "heat_deficit_kWh": 6,
+          "out_band_s": 6,
+          "unmet_s": 6,
+          "fc_limited_s": 6
+        },
+        "failures": [],
+        "first_difference": {
+          "start": "2026-01-01T00:13:11+08:00",
+          "field": "Q_cool_kWh",
+          "observed": 5.909576135668086,
+          "reference": 5.909576135668087,
+          "abs": 8.881784197001252e-16
+        }
+      }
+    },
+    "capacity": {
+      "archive": {
+        "artifact": {
+          "n": 10,
+          "uid": "339dca3579fc5a8051fac1f9873fa794f66a78d046b3cdfb51288612cef800bb",
+          "it_kWh": 33.18887369119252,
+          "metrics": {
+            "requested_s": 7200.0,
+            "valid_s": 7200.0,
+            "unknown_s": 0.0,
+            "coverage": 1.0,
+            "band_s": 7200.0,
+            "band_fraction_valid": 1.0,
+            "known_cool_kWh": 10.380681443852714,
+            "E_cool_kWh": 10.380681443852714,
+            "complete": true,
+            "first_gap": null,
+            "reason": null,
+            "shortfall_kWh": 0.0,
+            "heat_deficit_kWh": 0.0,
+            "fc_limited_s": 0.0,
+            "fc_limited_entries": 0.0,
+            "fc_limited_takeovers": 0.0,
+            "unmet_s": 0.0,
+            "protections": 0.0,
+            "switches": 0.0
+          },
+          "batch_state_matches": 10,
+          "comparable": 10,
+          "comparable_s": 7200.0,
+          "comparable_kWh": 10.380681443852714,
+          "total_kWh": 10.380681443852714,
+          "first_noncomparable": null,
+          "valid_s": 7200.0,
+          "DX_s": 7200.0,
+          "FC_s": 0.0,
+          "switches": 0.0,
+          "protections": 0.0,
+          "max_abs": {
+            "IT_scope_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "T_out_C": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "solar_W_m2": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "P_cool_kW": {
+              "error": 8.881784197001252e-16,
+              "at": "2026-01-01T12:00:00+08:00"
+            },
+            "E_cool_kWh": {
+              "error": 2.220446049250313e-16,
+              "at": "2026-01-01T11:50:00+08:00"
+            },
+            "T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "Q_cool_kW": {
+              "error": 7.105427357601002e-15,
+              "at": "2026-01-01T12:15:00+08:00"
+            },
+            "Q_last_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_P_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_E_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_valid_s": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_T0_C": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_Q_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_known_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_FC_s": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_DX_s": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            }
+          },
+          "samples": {
+            "IT_scope_kW": 10,
+            "T_out_C": 10,
+            "solar_W_m2": 10,
+            "P_cool_kW": 10,
+            "E_cool_kWh": 10,
+            "T1_C": 10,
+            "Q_cool_kW": 10,
+            "Q_last_kW": 10,
+            "batch_P_cool_kW": 10,
+            "batch_E_cool_kWh": 10,
+            "batch_valid_s": 10,
+            "batch_T0_C": 10,
+            "batch_T1_C": 10,
+            "batch_Q_cool_kW": 10,
+            "batch_known_cool_kWh": 10,
+            "batch_FC_s": 10,
+            "batch_DX_s": 10
+          },
+          "failures": [],
+          "first_difference": {
+            "start": "2026-01-01T11:15:00+08:00",
+            "field": "Q_cool_kW",
+            "observed": 23.965529524974944,
+            "reference": "23.96552952497494",
+            "abs": 3.552713678800501e-15
+          }
+        },
+        "mixed": {
+          "n": 98,
+          "uid": "6ba33864f86a6def497ed9ed671d20da7cbc6bce340b6ec216dfe1f073655113",
+          "it_kWh": 367.00813711936144,
+          "metrics": {
+            "requested_s": 86400.0,
+            "valid_s": 86400.0,
+            "unknown_s": 0.0,
+            "coverage": 1.0,
+            "band_s": 86400.0,
+            "band_fraction_valid": 1.0,
+            "known_cool_kWh": 174.31686078664293,
+            "E_cool_kWh": 174.31686078664293,
+            "complete": true,
+            "first_gap": null,
+            "reason": null,
+            "shortfall_kWh": 0.0,
+            "heat_deficit_kWh": 0.0,
+            "fc_limited_s": 0.0,
+            "fc_limited_entries": 0.0,
+            "fc_limited_takeovers": 0.0,
+            "unmet_s": 0.0,
+            "protections": 0.0,
+            "switches": 0.0
+          },
+          "batch_state_matches": 98,
+          "comparable": 98,
+          "comparable_s": 86400.0,
+          "comparable_kWh": 174.31686078664293,
+          "total_kWh": 174.31686078664293,
+          "first_noncomparable": null,
+          "valid_s": 86400.0,
+          "DX_s": 86400.0,
+          "FC_s": 0.0,
+          "switches": 0.0,
+          "protections": 0.0,
+          "max_abs": {
+            "IT_scope_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "T_out_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "solar_W_m2": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "P_cool_kW": {
+              "error": 3.552713678800501e-15,
+              "at": "2026-01-01T12:00:00+08:00"
+            },
+            "E_cool_kWh": {
+              "error": 8.881784197001252e-16,
+              "at": "2026-01-01T12:00:00+08:00"
+            },
+            "T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "Q_cool_kW": {
+              "error": 7.105427357601002e-15,
+              "at": "2026-01-01T14:00:00+08:00"
+            },
+            "Q_last_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_P_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_E_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_valid_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_T0_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_Q_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_known_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_FC_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_DX_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            }
+          },
+          "samples": {
+            "IT_scope_kW": 98,
+            "T_out_C": 98,
+            "solar_W_m2": 98,
+            "P_cool_kW": 98,
+            "E_cool_kWh": 98,
+            "T1_C": 98,
+            "Q_cool_kW": 98,
+            "Q_last_kW": 98,
+            "batch_P_cool_kW": 98,
+            "batch_E_cool_kWh": 98,
+            "batch_valid_s": 98,
+            "batch_T0_C": 98,
+            "batch_T1_C": 98,
+            "batch_Q_cool_kW": 98,
+            "batch_known_cool_kWh": 98,
+            "batch_FC_s": 98,
+            "batch_DX_s": 98
+          },
+          "failures": [],
+          "first_difference": {
+            "start": "2026-01-01T00:30:00+08:00",
+            "field": "Q_cool_kW",
+            "observed": 22.822152945758646,
+            "reference": "22.822152945758642",
+            "abs": 3.552713678800501e-15
+          }
+        },
+        "weather_gap": {
+          "n": 98,
+          "uid": "6ba33864f86a6def497ed9ed671d20da7cbc6bce340b6ec216dfe1f073655113",
+          "it_kWh": 367.00813711936144,
+          "metrics": {
+            "requested_s": 86400.0,
+            "valid_s": 86400.0,
+            "unknown_s": 0.0,
+            "coverage": 1.0,
+            "band_s": 86400.0,
+            "band_fraction_valid": 1.0,
+            "known_cool_kWh": 168.99873113573295,
+            "E_cool_kWh": 168.99873113573295,
+            "complete": true,
+            "first_gap": null,
+            "reason": null,
+            "shortfall_kWh": 0.0,
+            "heat_deficit_kWh": 0.0,
+            "fc_limited_s": 0.0,
+            "fc_limited_entries": 0.0,
+            "fc_limited_takeovers": 0.0,
+            "unmet_s": 0.0,
+            "protections": 0.0,
+            "switches": 2.0
+          },
+          "batch_state_matches": 98,
+          "comparable": 32,
+          "comparable_s": 28800.0,
+          "comparable_kWh": 34.94461482497316,
+          "total_kWh": 168.99873113573295,
+          "first_noncomparable": "2026-01-01T08:00:00+08:00",
+          "valid_s": 86400.0,
+          "DX_s": 82800.0,
+          "FC_s": 3600.0,
+          "switches": 2.0,
+          "protections": 0.0,
+          "max_abs": {
+            "IT_scope_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "T_out_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "solar_W_m2": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "P_cool_kW": {
+              "error": 8.881784197001252e-16,
+              "at": "2026-01-01T00:45:00+08:00"
+            },
+            "E_cool_kWh": {
+              "error": 2.220446049250313e-16,
+              "at": "2026-01-01T00:45:00+08:00"
+            },
+            "T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "Q_cool_kW": {
+              "error": 3.552713678800501e-15,
+              "at": "2026-01-01T00:30:00+08:00"
+            },
+            "Q_last_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_P_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_E_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_valid_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_T0_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_Q_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_known_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_FC_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_DX_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            }
+          },
+          "samples": {
+            "IT_scope_kW": 98,
+            "T_out_C": 98,
+            "solar_W_m2": 98,
+            "P_cool_kW": 32,
+            "E_cool_kWh": 32,
+            "T1_C": 32,
+            "Q_cool_kW": 32,
+            "Q_last_kW": 32,
+            "batch_P_cool_kW": 98,
+            "batch_E_cool_kWh": 98,
+            "batch_valid_s": 98,
+            "batch_T0_C": 98,
+            "batch_T1_C": 98,
+            "batch_Q_cool_kW": 98,
+            "batch_known_cool_kWh": 98,
+            "batch_FC_s": 98,
+            "batch_DX_s": 98
+          },
+          "failures": [],
+          "first_difference": {
+            "start": "2026-01-01T00:30:00+08:00",
+            "field": "Q_cool_kW",
+            "observed": 22.822152945758646,
+            "reference": "22.822152945758642",
+            "abs": 3.552713678800501e-15
+          }
+        }
+      },
+      "JP_1_1": {
+        "artifact": {
+          "n": 10,
+          "uid": "339dca3579fc5a8051fac1f9873fa794f66a78d046b3cdfb51288612cef800bb",
+          "it_kWh": 33.16493149785919,
+          "metrics": {
+            "requested_s": 7200.0,
+            "valid_s": 7200.0,
+            "unknown_s": 0.0,
+            "coverage": 1.0,
+            "band_s": 7200.0,
+            "band_fraction_valid": 1.0,
+            "known_cool_kWh": 10.376062692579218,
+            "E_cool_kWh": 10.376062692579218,
+            "complete": true,
+            "first_gap": null,
+            "reason": null,
+            "shortfall_kWh": 0.0,
+            "heat_deficit_kWh": 0.0,
+            "fc_limited_s": 0.0,
+            "fc_limited_entries": 0.0,
+            "fc_limited_takeovers": 0.0,
+            "unmet_s": 0.0,
+            "protections": 0.0,
+            "switches": 0.0
+          },
+          "batch_state_matches": 10,
+          "comparable": 10,
+          "comparable_s": 7200.0,
+          "comparable_kWh": 10.376062692579218,
+          "total_kWh": 10.376062692579218,
+          "first_noncomparable": null,
+          "valid_s": 7200.0,
+          "DX_s": 7200.0,
+          "FC_s": 0.0,
+          "switches": 0.0,
+          "protections": 0.0,
+          "max_abs": {
+            "IT_scope_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "T_out_C": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "solar_W_m2": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "P_cool_kW": {
+              "error": 8.881784197001252e-16,
+              "at": "2026-01-01T12:00:00+08:00"
+            },
+            "E_cool_kWh": {
+              "error": 2.220446049250313e-16,
+              "at": "2026-01-01T11:50:00+08:00"
+            },
+            "T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "Q_cool_kW": {
+              "error": 3.552713678800501e-15,
+              "at": "2026-01-01T11:15:00+08:00"
+            },
+            "Q_last_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_P_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_E_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_valid_s": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_T0_C": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_Q_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_known_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_FC_s": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_DX_s": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "it_kWh": {
+              "error": 0.0,
+              "at": "case"
+            }
+          },
+          "samples": {
+            "IT_scope_kW": 10,
+            "T_out_C": 10,
+            "solar_W_m2": 10,
+            "P_cool_kW": 10,
+            "E_cool_kWh": 10,
+            "T1_C": 10,
+            "Q_cool_kW": 10,
+            "Q_last_kW": 10,
+            "batch_P_cool_kW": 10,
+            "batch_E_cool_kWh": 10,
+            "batch_valid_s": 10,
+            "batch_T0_C": 10,
+            "batch_T1_C": 10,
+            "batch_Q_cool_kW": 10,
+            "batch_known_cool_kWh": 10,
+            "batch_FC_s": 10,
+            "batch_DX_s": 10,
+            "it_kWh": 1
+          },
+          "failures": [],
+          "first_difference": {
+            "start": "2026-01-01T11:15:00+08:00",
+            "field": "Q_cool_kW",
+            "observed": 23.965529524974944,
+            "reference": "23.96552952497494",
+            "abs": 3.552713678800501e-15
+          }
+        },
+        "mixed": {
+          "n": 98,
+          "uid": "6ba33864f86a6def497ed9ed671d20da7cbc6bce340b6ec216dfe1f073655113",
+          "it_kWh": 366.9618973606805,
+          "metrics": {
+            "requested_s": 86400.0,
+            "valid_s": 86400.0,
+            "unknown_s": 0.0,
+            "coverage": 1.0,
+            "band_s": 86400.0,
+            "band_fraction_valid": 1.0,
+            "known_cool_kWh": 174.3067020517812,
+            "E_cool_kWh": 174.3067020517812,
+            "complete": true,
+            "first_gap": null,
+            "reason": null,
+            "shortfall_kWh": 0.0,
+            "heat_deficit_kWh": 0.0,
+            "fc_limited_s": 0.0,
+            "fc_limited_entries": 0.0,
+            "fc_limited_takeovers": 0.0,
+            "unmet_s": 0.0,
+            "protections": 0.0,
+            "switches": 0.0
+          },
+          "batch_state_matches": 98,
+          "comparable": 98,
+          "comparable_s": 86400.0,
+          "comparable_kWh": 174.3067020517812,
+          "total_kWh": 174.3067020517812,
+          "first_noncomparable": null,
+          "valid_s": 86400.0,
+          "DX_s": 86400.0,
+          "FC_s": 0.0,
+          "switches": 0.0,
+          "protections": 0.0,
+          "max_abs": {
+            "IT_scope_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "T_out_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "solar_W_m2": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "P_cool_kW": {
+              "error": 3.552713678800501e-15,
+              "at": "2026-01-01T12:00:00+08:00"
+            },
+            "E_cool_kWh": {
+              "error": 8.881784197001252e-16,
+              "at": "2026-01-01T12:00:00+08:00"
+            },
+            "T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "Q_cool_kW": {
+              "error": 7.105427357601002e-15,
+              "at": "2026-01-01T14:00:00+08:00"
+            },
+            "Q_last_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_P_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_E_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_valid_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_T0_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_Q_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_known_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_FC_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_DX_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "it_kWh": {
+              "error": 0.0,
+              "at": "case"
+            }
+          },
+          "samples": {
+            "IT_scope_kW": 98,
+            "T_out_C": 98,
+            "solar_W_m2": 98,
+            "P_cool_kW": 98,
+            "E_cool_kWh": 98,
+            "T1_C": 98,
+            "Q_cool_kW": 98,
+            "Q_last_kW": 98,
+            "batch_P_cool_kW": 98,
+            "batch_E_cool_kWh": 98,
+            "batch_valid_s": 98,
+            "batch_T0_C": 98,
+            "batch_T1_C": 98,
+            "batch_Q_cool_kW": 98,
+            "batch_known_cool_kWh": 98,
+            "batch_FC_s": 98,
+            "batch_DX_s": 98,
+            "it_kWh": 1
+          },
+          "failures": [],
+          "first_difference": {
+            "start": "2026-01-01T00:30:00+08:00",
+            "field": "Q_cool_kW",
+            "observed": 22.822152945758646,
+            "reference": "22.822152945758642",
+            "abs": 3.552713678800501e-15
+          }
+        },
+        "weather_gap": {
+          "n": 98,
+          "uid": "6ba33864f86a6def497ed9ed671d20da7cbc6bce340b6ec216dfe1f073655113",
+          "it_kWh": 366.9618973606805,
+          "metrics": {
+            "requested_s": 86400.0,
+            "valid_s": 86400.0,
+            "unknown_s": 0.0,
+            "coverage": 1.0,
+            "band_s": 86400.0,
+            "band_fraction_valid": 1.0,
+            "known_cool_kWh": 168.9884055419809,
+            "E_cool_kWh": 168.9884055419809,
+            "complete": true,
+            "first_gap": null,
+            "reason": null,
+            "shortfall_kWh": 0.0,
+            "heat_deficit_kWh": 0.0,
+            "fc_limited_s": 0.0,
+            "fc_limited_entries": 0.0,
+            "fc_limited_takeovers": 0.0,
+            "unmet_s": 0.0,
+            "protections": 0.0,
+            "switches": 2.0
+          },
+          "batch_state_matches": 98,
+          "comparable": 32,
+          "comparable_s": 28800.0,
+          "comparable_kWh": 34.93999327591868,
+          "total_kWh": 168.9884055419809,
+          "first_noncomparable": "2026-01-01T08:00:00+08:00",
+          "valid_s": 86400.0,
+          "DX_s": 82800.0,
+          "FC_s": 3600.0,
+          "switches": 2.0,
+          "protections": 0.0,
+          "max_abs": {
+            "IT_scope_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "T_out_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "solar_W_m2": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "P_cool_kW": {
+              "error": 8.881784197001252e-16,
+              "at": "2026-01-01T00:45:00+08:00"
+            },
+            "E_cool_kWh": {
+              "error": 2.220446049250313e-16,
+              "at": "2026-01-01T00:45:00+08:00"
+            },
+            "T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "Q_cool_kW": {
+              "error": 3.552713678800501e-15,
+              "at": "2026-01-01T00:30:00+08:00"
+            },
+            "Q_last_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_P_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_E_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_valid_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_T0_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_Q_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_known_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_FC_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_DX_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "it_kWh": {
+              "error": 0.0,
+              "at": "case"
+            }
+          },
+          "samples": {
+            "IT_scope_kW": 98,
+            "T_out_C": 98,
+            "solar_W_m2": 98,
+            "P_cool_kW": 32,
+            "E_cool_kWh": 32,
+            "T1_C": 32,
+            "Q_cool_kW": 32,
+            "Q_last_kW": 32,
+            "batch_P_cool_kW": 98,
+            "batch_E_cool_kWh": 98,
+            "batch_valid_s": 98,
+            "batch_T0_C": 98,
+            "batch_T1_C": 98,
+            "batch_Q_cool_kW": 98,
+            "batch_known_cool_kWh": 98,
+            "batch_FC_s": 98,
+            "batch_DX_s": 98,
+            "it_kWh": 1
+          },
+          "failures": [],
+          "first_difference": {
+            "start": "2026-01-01T00:30:00+08:00",
+            "field": "Q_cool_kW",
+            "observed": 22.822152945758646,
+            "reference": "22.822152945758642",
+            "abs": 3.552713678800501e-15
+          }
+        }
+      },
+      "JP72": {
+        "uid": "481d343a62d84f8a3856cf93b64a6bb236a4a5037f1695513701c3155fe4597e",
+        "metrics": {
+          "requested_s": 259200,
+          "valid_s": 259200.0,
+          "unknown_s": 0.0,
+          "coverage": 1.0,
+          "band_s": 259200.0,
+          "band_fraction_valid": 1.0,
+          "known_cool_kWh": 521.0966295698878,
+          "E_cool_kWh": 521.0966295698878,
+          "complete": true,
+          "first_gap": null,
+          "reason": null,
+          "shortfall_kWh": 0.0,
+          "heat_deficit_kWh": 0.0,
+          "fc_limited_s": 0.0,
+          "fc_limited_entries": 0.0,
+          "fc_limited_takeovers": 0.0,
+          "unmet_s": 0.0,
+          "protections": 0.0,
+          "switches": 0.0
+        },
+        "segments": 290,
+        "windows": 288,
+        "all_segment_and_window_sha256": "96225d0bd89266e7b06f23490fe477e10d03851b52a2e237defcb8ecc04445d9",
+        "it_kWh": 1098.6759798695093,
+        "E_cool_kWh": 521.0966295698878,
+        "max_abs": {
+          "it_kWh": {
+            "error": 0.0,
+            "at": "2026-01-01T00:00:00+08:00"
+          },
+          "cooling_kWh": {
+            "error": 8.881784197001252e-16,
+            "at": "2026-01-01T13:00:00+08:00"
+          },
+          "T_end_C": {
+            "error": 0.0,
+            "at": "2026-01-01T00:00:00+08:00"
+          },
+          "Q_prev_end_kWth": {
+            "error": 0.0,
+            "at": "2026-01-01T00:00:00+08:00"
+          }
+        },
+        "samples": {
+          "it_kWh": 288,
+          "cooling_kWh": 288,
+          "T_end_C": 288,
+          "Q_prev_end_kWth": 288
+        },
+        "failures": [],
+        "first_difference": {
+          "start": "2026-01-01T00:45:00+08:00",
+          "field": "cooling_kWh",
+          "observed": 1.1006547287355095,
+          "reference": "1.1006547287355093",
+          "abs": 2.220446049250313e-16
+        },
+        "restarts": 2,
+        "full_replay_match": true
+      },
+      "cold_JP72": {
+        "uid": "481d343a62d84f8a3856cf93b64a6bb236a4a5037f1695513701c3155fe4597e",
+        "metrics": {
+          "requested_s": 259200,
+          "valid_s": 6610.937764102465,
+          "unknown_s": 252589.06223589752,
+          "coverage": 0.02550516112693852,
+          "band_s": 3257.6476269812615,
+          "band_fraction_valid": 0.4927663431760557,
+          "known_cool_kWh": 0.008379453586162383,
+          "E_cool_kWh": null,
+          "complete": false,
+          "first_gap": "2026-01-01T01:50:10.937764+08:00",
+          "reason": "room_outside",
+          "shortfall_kWh": 0.0,
+          "heat_deficit_kWh": 0.0,
+          "fc_limited_s": 0.0,
+          "fc_limited_entries": 0.0,
+          "fc_limited_takeovers": 0.0,
+          "unmet_s": 0.0,
+          "protections": 0.0,
+          "switches": 1.0
+        },
+        "first_out_s": 3257.647626981262,
+        "stop_s": 6610.937764102465,
+        "reason": "room_outside",
+        "last_C": 20,
+        "known_kWh": 0.008379453586162383,
+        "valid_s": 6610.937764102465,
+        "gap_s": 252589.06223589752,
+        "coverage": 0.02550516112693852,
+        "full_kWh": null
+      },
+      "actions": {
+        "uid": "a878e8cdbf34bd365bdbd326c14df44bd4926555b890f41c180a430d1e5d4eb6",
+        "merged": 6,
+        "split": 10,
+        "batch_and_step_state_matches": 10,
+        "totals": {
+          "requested_s": 1800,
+          "valid_s": 1800.0,
+          "unknown_s": 0.0,
+          "coverage": 1.0,
+          "band_s": 1800.0,
+          "band_fraction_valid": 1.0,
+          "known_cool_kWh": 20.656684575024755,
+          "E_cool_kWh": 20.656684575024755,
+          "complete": true,
+          "first_gap": null,
+          "reason": null,
+          "shortfall_kWh": 27.891452212727007,
+          "heat_deficit_kWh": 14.60755799430131,
+          "fc_limited_s": 260.0,
+          "fc_limited_entries": 1.0,
+          "fc_limited_takeovers": 0.0,
+          "unmet_s": 332.0,
+          "protections": 0.0,
+          "switches": 1.0
+        },
+        "gap": {
+          "requested_s": 1800,
+          "valid_s": 903.0,
+          "unknown_s": 897.0,
+          "coverage": 0.5016666666666667,
+          "band_s": 903.0,
+          "band_fraction_valid": 1.0,
+          "known_cool_kWh": 3.9949610443363963,
+          "E_cool_kWh": null,
+          "complete": false,
+          "first_gap": "2026-01-01T00:15:03+08:00",
+          "reason": "missing_input",
+          "shortfall_kWh": 17.894944593331655,
+          "heat_deficit_kWh": 13.774635808575553,
+          "fc_limited_s": 53.0,
+          "fc_limited_entries": 1.0,
+          "fc_limited_takeovers": 0.0,
+          "unmet_s": 125.0,
+          "protections": 0.0,
+          "switches": 0.0
+        },
+        "merged_kWh": 20.656684575024755,
+        "max_abs": {
+          "duration_s": {
+            "error": 0.0,
+            "at": "2026-01-01T00:00:00+08:00"
+          },
+          "valid_s": {
+            "error": 0.0,
+            "at": "2026-01-01T00:00:00+08:00"
+          },
+          "E_cool_kWh": {
+            "error": 1.1102230246251565e-16,
+            "at": "2026-01-01T00:15:05+08:00"
+          },
+          "Q_cool_kWh": {
+            "error": 1.4210854715202004e-14,
+            "at": "2026-01-01T00:18:30+08:00"
+          },
+          "shortfall_kWh": {
+            "error": 1.7763568394002505e-15,
+            "at": "2026-01-01T00:15:05+08:00"
+          },
+          "heat_deficit_kWh": {
+            "error": 0.0,
+            "at": "2026-01-01T00:00:00+08:00"
+          },
+          "out_band_s": {
+            "error": 0.0,
+            "at": "2026-01-01T00:00:00+08:00"
+          },
+          "unmet_s": {
+            "error": 0.0,
+            "at": "2026-01-01T00:00:00+08:00"
+          },
+          "fc_limited_s": {
+            "error": 0.0,
+            "at": "2026-01-01T00:00:00+08:00"
+          }
+        },
+        "samples": {
+          "duration_s": 6,
+          "valid_s": 6,
+          "E_cool_kWh": 6,
+          "Q_cool_kWh": 6,
+          "shortfall_kWh": 6,
+          "heat_deficit_kWh": 6,
+          "out_band_s": 6,
+          "unmet_s": 6,
+          "fc_limited_s": 6
+        },
+        "failures": [],
+        "first_difference": {
+          "start": "2026-01-01T00:13:11+08:00",
+          "field": "Q_cool_kWh",
+          "observed": 5.909576135668086,
+          "reference": 5.909576135668087,
+          "abs": 8.881784197001252e-16
+        }
+      }
+    }
+  },
+  "C": {
+    "config_sha256": "0b368c637bd264b2cd936b83b3de6b25e5c1b72aa3aed44b0eaa1678366399da",
+    "config": "configs/C.json",
+    "fixed": {
+      "archive": {
+        "artifact": {
+          "n": 10,
+          "uid": "2f94e579d6c93433f110fe64cd7ba9cbdbd916de818d1e41121d651906eba97f",
+          "it_kWh": 33.18887369119252,
+          "metrics": {
+            "requested_s": 7200.0,
+            "valid_s": 7200.0,
+            "unknown_s": 0.0,
+            "coverage": 1.0,
+            "band_s": 7200.0,
+            "band_fraction_valid": 1.0,
+            "known_cool_kWh": 10.380681443852714,
+            "E_cool_kWh": 10.380681443852714,
+            "complete": true,
+            "first_gap": null,
+            "reason": null,
+            "shortfall_kWh": 0.0,
+            "heat_deficit_kWh": 0.0,
+            "fc_limited_s": 0.0,
+            "fc_limited_entries": 0.0,
+            "fc_limited_takeovers": 0.0,
+            "unmet_s": 0.0,
+            "protections": 0.0,
+            "switches": 0.0
+          },
+          "batch_state_matches": 10,
+          "comparable": 10,
+          "comparable_s": 7200.0,
+          "comparable_kWh": 10.380681443852714,
+          "total_kWh": 10.380681443852714,
+          "first_noncomparable": null,
+          "valid_s": 7200.0,
+          "DX_s": 7200.0,
+          "FC_s": 0.0,
+          "switches": 0.0,
+          "protections": 0.0,
+          "max_abs": {
+            "IT_scope_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "T_out_C": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "solar_W_m2": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "P_cool_kW": {
+              "error": 8.881784197001252e-16,
+              "at": "2026-01-01T12:00:00+08:00"
+            },
+            "E_cool_kWh": {
+              "error": 2.220446049250313e-16,
+              "at": "2026-01-01T11:50:00+08:00"
+            },
+            "T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "Q_cool_kW": {
+              "error": 7.105427357601002e-15,
+              "at": "2026-01-01T12:15:00+08:00"
+            },
+            "Q_last_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_P_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_E_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_valid_s": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_T0_C": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_Q_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_known_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_FC_s": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_DX_s": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            }
+          },
+          "samples": {
+            "IT_scope_kW": 10,
+            "T_out_C": 10,
+            "solar_W_m2": 10,
+            "P_cool_kW": 10,
+            "E_cool_kWh": 10,
+            "T1_C": 10,
+            "Q_cool_kW": 10,
+            "Q_last_kW": 10,
+            "batch_P_cool_kW": 10,
+            "batch_E_cool_kWh": 10,
+            "batch_valid_s": 10,
+            "batch_T0_C": 10,
+            "batch_T1_C": 10,
+            "batch_Q_cool_kW": 10,
+            "batch_known_cool_kWh": 10,
+            "batch_FC_s": 10,
+            "batch_DX_s": 10
+          },
+          "failures": [],
+          "first_difference": {
+            "start": "2026-01-01T11:15:00+08:00",
+            "field": "Q_cool_kW",
+            "observed": 23.965529524974944,
+            "reference": "23.96552952497494",
+            "abs": 3.552713678800501e-15
+          }
+        },
+        "mixed": {
+          "n": 98,
+          "uid": "c05082e136403d65d5fd314b4e932ae7491bb08abbe49f1a5101fc7e72c669d4",
+          "it_kWh": 367.00813711936144,
+          "metrics": {
+            "requested_s": 86400.0,
+            "valid_s": 86400.0,
+            "unknown_s": 0.0,
+            "coverage": 1.0,
+            "band_s": 86400.0,
+            "band_fraction_valid": 1.0,
+            "known_cool_kWh": 174.31686078664293,
+            "E_cool_kWh": 174.31686078664293,
+            "complete": true,
+            "first_gap": null,
+            "reason": null,
+            "shortfall_kWh": 0.0,
+            "heat_deficit_kWh": 0.0,
+            "fc_limited_s": 0.0,
+            "fc_limited_entries": 0.0,
+            "fc_limited_takeovers": 0.0,
+            "unmet_s": 0.0,
+            "protections": 0.0,
+            "switches": 0.0
+          },
+          "batch_state_matches": 98,
+          "comparable": 98,
+          "comparable_s": 86400.0,
+          "comparable_kWh": 174.31686078664293,
+          "total_kWh": 174.31686078664293,
+          "first_noncomparable": null,
+          "valid_s": 86400.0,
+          "DX_s": 86400.0,
+          "FC_s": 0.0,
+          "switches": 0.0,
+          "protections": 0.0,
+          "max_abs": {
+            "IT_scope_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "T_out_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "solar_W_m2": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "P_cool_kW": {
+              "error": 3.552713678800501e-15,
+              "at": "2026-01-01T12:00:00+08:00"
+            },
+            "E_cool_kWh": {
+              "error": 8.881784197001252e-16,
+              "at": "2026-01-01T12:00:00+08:00"
+            },
+            "T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "Q_cool_kW": {
+              "error": 7.105427357601002e-15,
+              "at": "2026-01-01T14:00:00+08:00"
+            },
+            "Q_last_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_P_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_E_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_valid_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_T0_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_Q_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_known_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_FC_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_DX_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            }
+          },
+          "samples": {
+            "IT_scope_kW": 98,
+            "T_out_C": 98,
+            "solar_W_m2": 98,
+            "P_cool_kW": 98,
+            "E_cool_kWh": 98,
+            "T1_C": 98,
+            "Q_cool_kW": 98,
+            "Q_last_kW": 98,
+            "batch_P_cool_kW": 98,
+            "batch_E_cool_kWh": 98,
+            "batch_valid_s": 98,
+            "batch_T0_C": 98,
+            "batch_T1_C": 98,
+            "batch_Q_cool_kW": 98,
+            "batch_known_cool_kWh": 98,
+            "batch_FC_s": 98,
+            "batch_DX_s": 98
+          },
+          "failures": [],
+          "first_difference": {
+            "start": "2026-01-01T00:30:00+08:00",
+            "field": "Q_cool_kW",
+            "observed": 22.822152945758646,
+            "reference": "22.822152945758642",
+            "abs": 3.552713678800501e-15
+          }
+        },
+        "weather_gap": {
+          "n": 98,
+          "uid": "c05082e136403d65d5fd314b4e932ae7491bb08abbe49f1a5101fc7e72c669d4",
+          "it_kWh": 367.00813711936144,
+          "metrics": {
+            "requested_s": 86400.0,
+            "valid_s": 86400.0,
+            "unknown_s": 0.0,
+            "coverage": 1.0,
+            "band_s": 86400.0,
+            "band_fraction_valid": 1.0,
+            "known_cool_kWh": 170.18651542780327,
+            "E_cool_kWh": 170.18651542780327,
+            "complete": true,
+            "first_gap": null,
+            "reason": null,
+            "shortfall_kWh": 0.0,
+            "heat_deficit_kWh": 0.0,
+            "fc_limited_s": 0.0,
+            "fc_limited_entries": 0.0,
+            "fc_limited_takeovers": 0.0,
+            "unmet_s": 0.0,
+            "protections": 0.0,
+            "switches": 2.0
+          },
+          "batch_state_matches": 98,
+          "comparable": 32,
+          "comparable_s": 28800.0,
+          "comparable_kWh": 34.94461482497316,
+          "total_kWh": 170.18651542780327,
+          "first_noncomparable": "2026-01-01T08:00:00+08:00",
+          "valid_s": 86400.0,
+          "DX_s": 82800.0,
+          "FC_s": 3600.0,
+          "switches": 2.0,
+          "protections": 0.0,
+          "max_abs": {
+            "IT_scope_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "T_out_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "solar_W_m2": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "P_cool_kW": {
+              "error": 8.881784197001252e-16,
+              "at": "2026-01-01T00:45:00+08:00"
+            },
+            "E_cool_kWh": {
+              "error": 2.220446049250313e-16,
+              "at": "2026-01-01T00:45:00+08:00"
+            },
+            "T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "Q_cool_kW": {
+              "error": 3.552713678800501e-15,
+              "at": "2026-01-01T00:30:00+08:00"
+            },
+            "Q_last_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_P_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_E_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_valid_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_T0_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_Q_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_known_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_FC_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_DX_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            }
+          },
+          "samples": {
+            "IT_scope_kW": 98,
+            "T_out_C": 98,
+            "solar_W_m2": 98,
+            "P_cool_kW": 32,
+            "E_cool_kWh": 32,
+            "T1_C": 32,
+            "Q_cool_kW": 32,
+            "Q_last_kW": 32,
+            "batch_P_cool_kW": 98,
+            "batch_E_cool_kWh": 98,
+            "batch_valid_s": 98,
+            "batch_T0_C": 98,
+            "batch_T1_C": 98,
+            "batch_Q_cool_kW": 98,
+            "batch_known_cool_kWh": 98,
+            "batch_FC_s": 98,
+            "batch_DX_s": 98
+          },
+          "failures": [],
+          "first_difference": {
+            "start": "2026-01-01T00:30:00+08:00",
+            "field": "Q_cool_kW",
+            "observed": 22.822152945758646,
+            "reference": "22.822152945758642",
+            "abs": 3.552713678800501e-15
+          }
+        }
+      },
+      "JP_1_1": {
+        "artifact": {
+          "n": 10,
+          "uid": "2f94e579d6c93433f110fe64cd7ba9cbdbd916de818d1e41121d651906eba97f",
+          "it_kWh": 33.16493149785919,
+          "metrics": {
+            "requested_s": 7200.0,
+            "valid_s": 7200.0,
+            "unknown_s": 0.0,
+            "coverage": 1.0,
+            "band_s": 7200.0,
+            "band_fraction_valid": 1.0,
+            "known_cool_kWh": 10.376062692579218,
+            "E_cool_kWh": 10.376062692579218,
+            "complete": true,
+            "first_gap": null,
+            "reason": null,
+            "shortfall_kWh": 0.0,
+            "heat_deficit_kWh": 0.0,
+            "fc_limited_s": 0.0,
+            "fc_limited_entries": 0.0,
+            "fc_limited_takeovers": 0.0,
+            "unmet_s": 0.0,
+            "protections": 0.0,
+            "switches": 0.0
+          },
+          "batch_state_matches": 10,
+          "comparable": 10,
+          "comparable_s": 7200.0,
+          "comparable_kWh": 10.376062692579218,
+          "total_kWh": 10.376062692579218,
+          "first_noncomparable": null,
+          "valid_s": 7200.0,
+          "DX_s": 7200.0,
+          "FC_s": 0.0,
+          "switches": 0.0,
+          "protections": 0.0,
+          "max_abs": {
+            "IT_scope_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "T_out_C": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "solar_W_m2": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "P_cool_kW": {
+              "error": 8.881784197001252e-16,
+              "at": "2026-01-01T12:00:00+08:00"
+            },
+            "E_cool_kWh": {
+              "error": 2.220446049250313e-16,
+              "at": "2026-01-01T11:50:00+08:00"
+            },
+            "T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "Q_cool_kW": {
+              "error": 3.552713678800501e-15,
+              "at": "2026-01-01T11:15:00+08:00"
+            },
+            "Q_last_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_P_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_E_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_valid_s": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_T0_C": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_Q_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_known_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_FC_s": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_DX_s": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "it_kWh": {
+              "error": 0.0,
+              "at": "case"
+            }
+          },
+          "samples": {
+            "IT_scope_kW": 10,
+            "T_out_C": 10,
+            "solar_W_m2": 10,
+            "P_cool_kW": 10,
+            "E_cool_kWh": 10,
+            "T1_C": 10,
+            "Q_cool_kW": 10,
+            "Q_last_kW": 10,
+            "batch_P_cool_kW": 10,
+            "batch_E_cool_kWh": 10,
+            "batch_valid_s": 10,
+            "batch_T0_C": 10,
+            "batch_T1_C": 10,
+            "batch_Q_cool_kW": 10,
+            "batch_known_cool_kWh": 10,
+            "batch_FC_s": 10,
+            "batch_DX_s": 10,
+            "it_kWh": 1
+          },
+          "failures": [],
+          "first_difference": {
+            "start": "2026-01-01T11:15:00+08:00",
+            "field": "Q_cool_kW",
+            "observed": 23.965529524974944,
+            "reference": "23.96552952497494",
+            "abs": 3.552713678800501e-15
+          }
+        },
+        "mixed": {
+          "n": 98,
+          "uid": "c05082e136403d65d5fd314b4e932ae7491bb08abbe49f1a5101fc7e72c669d4",
+          "it_kWh": 366.9618973606805,
+          "metrics": {
+            "requested_s": 86400.0,
+            "valid_s": 86400.0,
+            "unknown_s": 0.0,
+            "coverage": 1.0,
+            "band_s": 86400.0,
+            "band_fraction_valid": 1.0,
+            "known_cool_kWh": 174.3067020517812,
+            "E_cool_kWh": 174.3067020517812,
+            "complete": true,
+            "first_gap": null,
+            "reason": null,
+            "shortfall_kWh": 0.0,
+            "heat_deficit_kWh": 0.0,
+            "fc_limited_s": 0.0,
+            "fc_limited_entries": 0.0,
+            "fc_limited_takeovers": 0.0,
+            "unmet_s": 0.0,
+            "protections": 0.0,
+            "switches": 0.0
+          },
+          "batch_state_matches": 98,
+          "comparable": 98,
+          "comparable_s": 86400.0,
+          "comparable_kWh": 174.3067020517812,
+          "total_kWh": 174.3067020517812,
+          "first_noncomparable": null,
+          "valid_s": 86400.0,
+          "DX_s": 86400.0,
+          "FC_s": 0.0,
+          "switches": 0.0,
+          "protections": 0.0,
+          "max_abs": {
+            "IT_scope_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "T_out_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "solar_W_m2": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "P_cool_kW": {
+              "error": 3.552713678800501e-15,
+              "at": "2026-01-01T12:00:00+08:00"
+            },
+            "E_cool_kWh": {
+              "error": 8.881784197001252e-16,
+              "at": "2026-01-01T12:00:00+08:00"
+            },
+            "T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "Q_cool_kW": {
+              "error": 7.105427357601002e-15,
+              "at": "2026-01-01T14:00:00+08:00"
+            },
+            "Q_last_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_P_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_E_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_valid_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_T0_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_Q_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_known_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_FC_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_DX_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "it_kWh": {
+              "error": 0.0,
+              "at": "case"
+            }
+          },
+          "samples": {
+            "IT_scope_kW": 98,
+            "T_out_C": 98,
+            "solar_W_m2": 98,
+            "P_cool_kW": 98,
+            "E_cool_kWh": 98,
+            "T1_C": 98,
+            "Q_cool_kW": 98,
+            "Q_last_kW": 98,
+            "batch_P_cool_kW": 98,
+            "batch_E_cool_kWh": 98,
+            "batch_valid_s": 98,
+            "batch_T0_C": 98,
+            "batch_T1_C": 98,
+            "batch_Q_cool_kW": 98,
+            "batch_known_cool_kWh": 98,
+            "batch_FC_s": 98,
+            "batch_DX_s": 98,
+            "it_kWh": 1
+          },
+          "failures": [],
+          "first_difference": {
+            "start": "2026-01-01T00:30:00+08:00",
+            "field": "Q_cool_kW",
+            "observed": 22.822152945758646,
+            "reference": "22.822152945758642",
+            "abs": 3.552713678800501e-15
+          }
+        },
+        "weather_gap": {
+          "n": 98,
+          "uid": "c05082e136403d65d5fd314b4e932ae7491bb08abbe49f1a5101fc7e72c669d4",
+          "it_kWh": 366.9618973606805,
+          "metrics": {
+            "requested_s": 86400.0,
+            "valid_s": 86400.0,
+            "unknown_s": 0.0,
+            "coverage": 1.0,
+            "band_s": 86400.0,
+            "band_fraction_valid": 1.0,
+            "known_cool_kWh": 170.1763093754802,
+            "E_cool_kWh": 170.1763093754802,
+            "complete": true,
+            "first_gap": null,
+            "reason": null,
+            "shortfall_kWh": 0.0,
+            "heat_deficit_kWh": 0.0,
+            "fc_limited_s": 0.0,
+            "fc_limited_entries": 0.0,
+            "fc_limited_takeovers": 0.0,
+            "unmet_s": 0.0,
+            "protections": 0.0,
+            "switches": 2.0
+          },
+          "batch_state_matches": 98,
+          "comparable": 32,
+          "comparable_s": 28800.0,
+          "comparable_kWh": 34.93999327591868,
+          "total_kWh": 170.1763093754802,
+          "first_noncomparable": "2026-01-01T08:00:00+08:00",
+          "valid_s": 86400.0,
+          "DX_s": 82800.0,
+          "FC_s": 3600.0,
+          "switches": 2.0,
+          "protections": 0.0,
+          "max_abs": {
+            "IT_scope_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "T_out_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "solar_W_m2": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "P_cool_kW": {
+              "error": 8.881784197001252e-16,
+              "at": "2026-01-01T00:45:00+08:00"
+            },
+            "E_cool_kWh": {
+              "error": 2.220446049250313e-16,
+              "at": "2026-01-01T00:45:00+08:00"
+            },
+            "T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "Q_cool_kW": {
+              "error": 3.552713678800501e-15,
+              "at": "2026-01-01T00:30:00+08:00"
+            },
+            "Q_last_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_P_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_E_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_valid_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_T0_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_Q_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_known_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_FC_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_DX_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "it_kWh": {
+              "error": 0.0,
+              "at": "case"
+            }
+          },
+          "samples": {
+            "IT_scope_kW": 98,
+            "T_out_C": 98,
+            "solar_W_m2": 98,
+            "P_cool_kW": 32,
+            "E_cool_kWh": 32,
+            "T1_C": 32,
+            "Q_cool_kW": 32,
+            "Q_last_kW": 32,
+            "batch_P_cool_kW": 98,
+            "batch_E_cool_kWh": 98,
+            "batch_valid_s": 98,
+            "batch_T0_C": 98,
+            "batch_T1_C": 98,
+            "batch_Q_cool_kW": 98,
+            "batch_known_cool_kWh": 98,
+            "batch_FC_s": 98,
+            "batch_DX_s": 98,
+            "it_kWh": 1
+          },
+          "failures": [],
+          "first_difference": {
+            "start": "2026-01-01T00:30:00+08:00",
+            "field": "Q_cool_kW",
+            "observed": 22.822152945758646,
+            "reference": "22.822152945758642",
+            "abs": 3.552713678800501e-15
+          }
+        }
+      },
+      "JP72": {
+        "uid": "c20e282b414fce7abb10315a7f5b20fb0ac2dd341bfa66f9f3beebc39d9b6415",
+        "metrics": {
+          "requested_s": 259200,
+          "valid_s": 259200.0,
+          "unknown_s": 0.0,
+          "coverage": 1.0,
+          "band_s": 259200.0,
+          "band_fraction_valid": 1.0,
+          "known_cool_kWh": 521.0966295698878,
+          "E_cool_kWh": 521.0966295698878,
+          "complete": true,
+          "first_gap": null,
+          "reason": null,
+          "shortfall_kWh": 0.0,
+          "heat_deficit_kWh": 0.0,
+          "fc_limited_s": 0.0,
+          "fc_limited_entries": 0.0,
+          "fc_limited_takeovers": 0.0,
+          "unmet_s": 0.0,
+          "protections": 0.0,
+          "switches": 0.0
+        },
+        "segments": 290,
+        "windows": 288,
+        "all_segment_and_window_sha256": "da8a769e36c842a032dd02d03510a21448a34a8b43ce161044b06b94953a8c10",
+        "it_kWh": 1098.6759798695093,
+        "E_cool_kWh": 521.0966295698878,
+        "max_abs": {
+          "it_kWh": {
+            "error": 0.0,
+            "at": "2026-01-01T00:00:00+08:00"
+          },
+          "cooling_kWh": {
+            "error": 8.881784197001252e-16,
+            "at": "2026-01-01T13:00:00+08:00"
+          },
+          "T_end_C": {
+            "error": 0.0,
+            "at": "2026-01-01T00:00:00+08:00"
+          },
+          "Q_prev_end_kWth": {
+            "error": 0.0,
+            "at": "2026-01-01T00:00:00+08:00"
+          }
+        },
+        "samples": {
+          "it_kWh": 288,
+          "cooling_kWh": 288,
+          "T_end_C": 288,
+          "Q_prev_end_kWth": 288
+        },
+        "failures": [],
+        "first_difference": {
+          "start": "2026-01-01T00:45:00+08:00",
+          "field": "cooling_kWh",
+          "observed": 1.1006547287355095,
+          "reference": "1.1006547287355093",
+          "abs": 2.220446049250313e-16
+        },
+        "restarts": 2,
+        "full_replay_match": true
+      },
+      "cold_JP72": {
+        "uid": "c20e282b414fce7abb10315a7f5b20fb0ac2dd341bfa66f9f3beebc39d9b6415",
+        "metrics": {
+          "requested_s": 259200,
+          "valid_s": 6610.937764102465,
+          "unknown_s": 252589.06223589752,
+          "coverage": 0.02550516112693852,
+          "band_s": 3257.6476269812615,
+          "band_fraction_valid": 0.4927663431760557,
+          "known_cool_kWh": 0.014356406493774707,
+          "E_cool_kWh": null,
+          "complete": false,
+          "first_gap": "2026-01-01T01:50:10.937764+08:00",
+          "reason": "room_outside",
+          "shortfall_kWh": 0.0,
+          "heat_deficit_kWh": 0.0,
+          "fc_limited_s": 0.0,
+          "fc_limited_entries": 0.0,
+          "fc_limited_takeovers": 0.0,
+          "unmet_s": 0.0,
+          "protections": 0.0,
+          "switches": 1.0
+        },
+        "first_out_s": 3257.647626981262,
+        "stop_s": 6610.937764102465,
+        "reason": "room_outside",
+        "last_C": 20,
+        "known_kWh": 0.014356406493774707,
+        "valid_s": 6610.937764102465,
+        "gap_s": 252589.06223589752,
+        "coverage": 0.02550516112693852,
+        "full_kWh": null
+      },
+      "actions": {
+        "uid": "2bf7ceba64d8de3ee9a98ff02681663e174c9a860fcdfe315f4bda8512b7ec21",
+        "merged": 6,
+        "split": 10,
+        "batch_and_step_state_matches": 10,
+        "totals": {
+          "requested_s": 1800,
+          "valid_s": 1800.0,
+          "unknown_s": 0.0,
+          "coverage": 1.0,
+          "band_s": 1800.0,
+          "band_fraction_valid": 1.0,
+          "known_cool_kWh": 25.577178845245832,
+          "E_cool_kWh": 25.577178845245832,
+          "complete": true,
+          "first_gap": null,
+          "reason": null,
+          "shortfall_kWh": 36.19053180021623,
+          "heat_deficit_kWh": 16.687376594931774,
+          "fc_limited_s": 330.0,
+          "fc_limited_entries": 1.0,
+          "fc_limited_takeovers": 0.0,
+          "unmet_s": 373.0,
+          "protections": 0.0,
+          "switches": 1.0
+        },
+        "gap": {
+          "requested_s": 1800,
+          "valid_s": 903.0,
+          "unknown_s": 897.0,
+          "coverage": 0.5016666666666667,
+          "band_s": 903.0,
+          "band_fraction_valid": 1.0,
+          "known_cool_kWh": 6.547273146148792,
+          "E_cool_kWh": null,
+          "complete": false,
+          "first_gap": "2026-01-01T00:15:03+08:00",
+          "reason": "missing_input",
+          "shortfall_kWh": 20.136255455935235,
+          "heat_deficit_kWh": 15.552130169093834,
+          "fc_limited_s": 123.0,
+          "fc_limited_entries": 1.0,
+          "fc_limited_takeovers": 0.0,
+          "unmet_s": 126.0,
+          "protections": 0.0,
+          "switches": 0.0
+        },
+        "merged_kWh": 25.577178845245832,
+        "max_abs": {
+          "duration_s": {
+            "error": 0.0,
+            "at": "2026-01-01T00:00:00+08:00"
+          },
+          "valid_s": {
+            "error": 0.0,
+            "at": "2026-01-01T00:00:00+08:00"
+          },
+          "E_cool_kWh": {
+            "error": 0.0,
+            "at": "2026-01-01T00:00:00+08:00"
+          },
+          "Q_cool_kWh": {
+            "error": 1.7763568394002505e-15,
+            "at": "2026-01-01T00:15:05+08:00"
+          },
+          "shortfall_kWh": {
+            "error": 1.7763568394002505e-15,
+            "at": "2026-01-01T00:15:05+08:00"
+          },
+          "heat_deficit_kWh": {
+            "error": 1.7763568394002505e-15,
+            "at": "2026-01-01T00:13:11+08:00"
+          },
+          "out_band_s": {
+            "error": 0.0,
+            "at": "2026-01-01T00:00:00+08:00"
+          },
+          "unmet_s": {
+            "error": 0.0,
+            "at": "2026-01-01T00:00:00+08:00"
+          },
+          "fc_limited_s": {
+            "error": 0.0,
+            "at": "2026-01-01T00:00:00+08:00"
+          }
+        },
+        "samples": {
+          "duration_s": 6,
+          "valid_s": 6,
+          "E_cool_kWh": 6,
+          "Q_cool_kWh": 6,
+          "shortfall_kWh": 6,
+          "heat_deficit_kWh": 6,
+          "out_band_s": 6,
+          "unmet_s": 6,
+          "fc_limited_s": 6
+        },
+        "failures": [],
+        "first_difference": {
+          "start": "2026-01-01T00:13:11+08:00",
+          "field": "Q_cool_kWh",
+          "observed": 4.091021984615911,
+          "reference": 4.09102198461591,
+          "abs": 8.881784197001252e-16
+        }
+      }
+    },
+    "capacity": {
+      "archive": {
+        "artifact": {
+          "n": 10,
+          "uid": "31b959a60cbe403102583d5c64297302729711e7a3778b6f2d0667936fadc75e",
+          "it_kWh": 33.18887369119252,
+          "metrics": {
+            "requested_s": 7200.0,
+            "valid_s": 7200.0,
+            "unknown_s": 0.0,
+            "coverage": 1.0,
+            "band_s": 7200.0,
+            "band_fraction_valid": 1.0,
+            "known_cool_kWh": 10.380681443852714,
+            "E_cool_kWh": 10.380681443852714,
+            "complete": true,
+            "first_gap": null,
+            "reason": null,
+            "shortfall_kWh": 0.0,
+            "heat_deficit_kWh": 0.0,
+            "fc_limited_s": 0.0,
+            "fc_limited_entries": 0.0,
+            "fc_limited_takeovers": 0.0,
+            "unmet_s": 0.0,
+            "protections": 0.0,
+            "switches": 0.0
+          },
+          "batch_state_matches": 10,
+          "comparable": 10,
+          "comparable_s": 7200.0,
+          "comparable_kWh": 10.380681443852714,
+          "total_kWh": 10.380681443852714,
+          "first_noncomparable": null,
+          "valid_s": 7200.0,
+          "DX_s": 7200.0,
+          "FC_s": 0.0,
+          "switches": 0.0,
+          "protections": 0.0,
+          "max_abs": {
+            "IT_scope_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "T_out_C": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "solar_W_m2": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "P_cool_kW": {
+              "error": 8.881784197001252e-16,
+              "at": "2026-01-01T12:00:00+08:00"
+            },
+            "E_cool_kWh": {
+              "error": 2.220446049250313e-16,
+              "at": "2026-01-01T11:50:00+08:00"
+            },
+            "T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "Q_cool_kW": {
+              "error": 7.105427357601002e-15,
+              "at": "2026-01-01T12:15:00+08:00"
+            },
+            "Q_last_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_P_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_E_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_valid_s": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_T0_C": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_Q_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_known_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_FC_s": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_DX_s": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            }
+          },
+          "samples": {
+            "IT_scope_kW": 10,
+            "T_out_C": 10,
+            "solar_W_m2": 10,
+            "P_cool_kW": 10,
+            "E_cool_kWh": 10,
+            "T1_C": 10,
+            "Q_cool_kW": 10,
+            "Q_last_kW": 10,
+            "batch_P_cool_kW": 10,
+            "batch_E_cool_kWh": 10,
+            "batch_valid_s": 10,
+            "batch_T0_C": 10,
+            "batch_T1_C": 10,
+            "batch_Q_cool_kW": 10,
+            "batch_known_cool_kWh": 10,
+            "batch_FC_s": 10,
+            "batch_DX_s": 10
+          },
+          "failures": [],
+          "first_difference": {
+            "start": "2026-01-01T11:15:00+08:00",
+            "field": "Q_cool_kW",
+            "observed": 23.965529524974944,
+            "reference": "23.96552952497494",
+            "abs": 3.552713678800501e-15
+          }
+        },
+        "mixed": {
+          "n": 98,
+          "uid": "829431f6837a219a8b39aa49692d9b279b19f26b5d527b41a65fcf598c70b700",
+          "it_kWh": 367.00813711936144,
+          "metrics": {
+            "requested_s": 86400.0,
+            "valid_s": 86400.0,
+            "unknown_s": 0.0,
+            "coverage": 1.0,
+            "band_s": 86400.0,
+            "band_fraction_valid": 1.0,
+            "known_cool_kWh": 174.31686078664293,
+            "E_cool_kWh": 174.31686078664293,
+            "complete": true,
+            "first_gap": null,
+            "reason": null,
+            "shortfall_kWh": 0.0,
+            "heat_deficit_kWh": 0.0,
+            "fc_limited_s": 0.0,
+            "fc_limited_entries": 0.0,
+            "fc_limited_takeovers": 0.0,
+            "unmet_s": 0.0,
+            "protections": 0.0,
+            "switches": 0.0
+          },
+          "batch_state_matches": 98,
+          "comparable": 98,
+          "comparable_s": 86400.0,
+          "comparable_kWh": 174.31686078664293,
+          "total_kWh": 174.31686078664293,
+          "first_noncomparable": null,
+          "valid_s": 86400.0,
+          "DX_s": 86400.0,
+          "FC_s": 0.0,
+          "switches": 0.0,
+          "protections": 0.0,
+          "max_abs": {
+            "IT_scope_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "T_out_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "solar_W_m2": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "P_cool_kW": {
+              "error": 3.552713678800501e-15,
+              "at": "2026-01-01T12:00:00+08:00"
+            },
+            "E_cool_kWh": {
+              "error": 8.881784197001252e-16,
+              "at": "2026-01-01T12:00:00+08:00"
+            },
+            "T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "Q_cool_kW": {
+              "error": 7.105427357601002e-15,
+              "at": "2026-01-01T14:00:00+08:00"
+            },
+            "Q_last_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_P_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_E_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_valid_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_T0_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_Q_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_known_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_FC_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_DX_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            }
+          },
+          "samples": {
+            "IT_scope_kW": 98,
+            "T_out_C": 98,
+            "solar_W_m2": 98,
+            "P_cool_kW": 98,
+            "E_cool_kWh": 98,
+            "T1_C": 98,
+            "Q_cool_kW": 98,
+            "Q_last_kW": 98,
+            "batch_P_cool_kW": 98,
+            "batch_E_cool_kWh": 98,
+            "batch_valid_s": 98,
+            "batch_T0_C": 98,
+            "batch_T1_C": 98,
+            "batch_Q_cool_kW": 98,
+            "batch_known_cool_kWh": 98,
+            "batch_FC_s": 98,
+            "batch_DX_s": 98
+          },
+          "failures": [],
+          "first_difference": {
+            "start": "2026-01-01T00:30:00+08:00",
+            "field": "Q_cool_kW",
+            "observed": 22.822152945758646,
+            "reference": "22.822152945758642",
+            "abs": 3.552713678800501e-15
+          }
+        },
+        "weather_gap": {
+          "n": 98,
+          "uid": "829431f6837a219a8b39aa49692d9b279b19f26b5d527b41a65fcf598c70b700",
+          "it_kWh": 367.00813711936144,
+          "metrics": {
+            "requested_s": 86400.0,
+            "valid_s": 86400.0,
+            "unknown_s": 0.0,
+            "coverage": 1.0,
+            "band_s": 86400.0,
+            "band_fraction_valid": 1.0,
+            "known_cool_kWh": 170.18651542780327,
+            "E_cool_kWh": 170.18651542780327,
+            "complete": true,
+            "first_gap": null,
+            "reason": null,
+            "shortfall_kWh": 0.0,
+            "heat_deficit_kWh": 0.0,
+            "fc_limited_s": 0.0,
+            "fc_limited_entries": 0.0,
+            "fc_limited_takeovers": 0.0,
+            "unmet_s": 0.0,
+            "protections": 0.0,
+            "switches": 2.0
+          },
+          "batch_state_matches": 98,
+          "comparable": 32,
+          "comparable_s": 28800.0,
+          "comparable_kWh": 34.94461482497316,
+          "total_kWh": 170.18651542780327,
+          "first_noncomparable": "2026-01-01T08:00:00+08:00",
+          "valid_s": 86400.0,
+          "DX_s": 82800.0,
+          "FC_s": 3600.0,
+          "switches": 2.0,
+          "protections": 0.0,
+          "max_abs": {
+            "IT_scope_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "T_out_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "solar_W_m2": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "P_cool_kW": {
+              "error": 8.881784197001252e-16,
+              "at": "2026-01-01T00:45:00+08:00"
+            },
+            "E_cool_kWh": {
+              "error": 2.220446049250313e-16,
+              "at": "2026-01-01T00:45:00+08:00"
+            },
+            "T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "Q_cool_kW": {
+              "error": 3.552713678800501e-15,
+              "at": "2026-01-01T00:30:00+08:00"
+            },
+            "Q_last_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_P_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_E_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_valid_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_T0_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_Q_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_known_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_FC_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_DX_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            }
+          },
+          "samples": {
+            "IT_scope_kW": 98,
+            "T_out_C": 98,
+            "solar_W_m2": 98,
+            "P_cool_kW": 32,
+            "E_cool_kWh": 32,
+            "T1_C": 32,
+            "Q_cool_kW": 32,
+            "Q_last_kW": 32,
+            "batch_P_cool_kW": 98,
+            "batch_E_cool_kWh": 98,
+            "batch_valid_s": 98,
+            "batch_T0_C": 98,
+            "batch_T1_C": 98,
+            "batch_Q_cool_kW": 98,
+            "batch_known_cool_kWh": 98,
+            "batch_FC_s": 98,
+            "batch_DX_s": 98
+          },
+          "failures": [],
+          "first_difference": {
+            "start": "2026-01-01T00:30:00+08:00",
+            "field": "Q_cool_kW",
+            "observed": 22.822152945758646,
+            "reference": "22.822152945758642",
+            "abs": 3.552713678800501e-15
+          }
+        }
+      },
+      "JP_1_1": {
+        "artifact": {
+          "n": 10,
+          "uid": "31b959a60cbe403102583d5c64297302729711e7a3778b6f2d0667936fadc75e",
+          "it_kWh": 33.16493149785919,
+          "metrics": {
+            "requested_s": 7200.0,
+            "valid_s": 7200.0,
+            "unknown_s": 0.0,
+            "coverage": 1.0,
+            "band_s": 7200.0,
+            "band_fraction_valid": 1.0,
+            "known_cool_kWh": 10.376062692579218,
+            "E_cool_kWh": 10.376062692579218,
+            "complete": true,
+            "first_gap": null,
+            "reason": null,
+            "shortfall_kWh": 0.0,
+            "heat_deficit_kWh": 0.0,
+            "fc_limited_s": 0.0,
+            "fc_limited_entries": 0.0,
+            "fc_limited_takeovers": 0.0,
+            "unmet_s": 0.0,
+            "protections": 0.0,
+            "switches": 0.0
+          },
+          "batch_state_matches": 10,
+          "comparable": 10,
+          "comparable_s": 7200.0,
+          "comparable_kWh": 10.376062692579218,
+          "total_kWh": 10.376062692579218,
+          "first_noncomparable": null,
+          "valid_s": 7200.0,
+          "DX_s": 7200.0,
+          "FC_s": 0.0,
+          "switches": 0.0,
+          "protections": 0.0,
+          "max_abs": {
+            "IT_scope_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "T_out_C": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "solar_W_m2": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "P_cool_kW": {
+              "error": 8.881784197001252e-16,
+              "at": "2026-01-01T12:00:00+08:00"
+            },
+            "E_cool_kWh": {
+              "error": 2.220446049250313e-16,
+              "at": "2026-01-01T11:50:00+08:00"
+            },
+            "T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "Q_cool_kW": {
+              "error": 3.552713678800501e-15,
+              "at": "2026-01-01T11:15:00+08:00"
+            },
+            "Q_last_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_P_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_E_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_valid_s": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_T0_C": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_Q_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_known_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_FC_s": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_DX_s": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "it_kWh": {
+              "error": 0.0,
+              "at": "case"
+            }
+          },
+          "samples": {
+            "IT_scope_kW": 10,
+            "T_out_C": 10,
+            "solar_W_m2": 10,
+            "P_cool_kW": 10,
+            "E_cool_kWh": 10,
+            "T1_C": 10,
+            "Q_cool_kW": 10,
+            "Q_last_kW": 10,
+            "batch_P_cool_kW": 10,
+            "batch_E_cool_kWh": 10,
+            "batch_valid_s": 10,
+            "batch_T0_C": 10,
+            "batch_T1_C": 10,
+            "batch_Q_cool_kW": 10,
+            "batch_known_cool_kWh": 10,
+            "batch_FC_s": 10,
+            "batch_DX_s": 10,
+            "it_kWh": 1
+          },
+          "failures": [],
+          "first_difference": {
+            "start": "2026-01-01T11:15:00+08:00",
+            "field": "Q_cool_kW",
+            "observed": 23.965529524974944,
+            "reference": "23.96552952497494",
+            "abs": 3.552713678800501e-15
+          }
+        },
+        "mixed": {
+          "n": 98,
+          "uid": "829431f6837a219a8b39aa49692d9b279b19f26b5d527b41a65fcf598c70b700",
+          "it_kWh": 366.9618973606805,
+          "metrics": {
+            "requested_s": 86400.0,
+            "valid_s": 86400.0,
+            "unknown_s": 0.0,
+            "coverage": 1.0,
+            "band_s": 86400.0,
+            "band_fraction_valid": 1.0,
+            "known_cool_kWh": 174.3067020517812,
+            "E_cool_kWh": 174.3067020517812,
+            "complete": true,
+            "first_gap": null,
+            "reason": null,
+            "shortfall_kWh": 0.0,
+            "heat_deficit_kWh": 0.0,
+            "fc_limited_s": 0.0,
+            "fc_limited_entries": 0.0,
+            "fc_limited_takeovers": 0.0,
+            "unmet_s": 0.0,
+            "protections": 0.0,
+            "switches": 0.0
+          },
+          "batch_state_matches": 98,
+          "comparable": 98,
+          "comparable_s": 86400.0,
+          "comparable_kWh": 174.3067020517812,
+          "total_kWh": 174.3067020517812,
+          "first_noncomparable": null,
+          "valid_s": 86400.0,
+          "DX_s": 86400.0,
+          "FC_s": 0.0,
+          "switches": 0.0,
+          "protections": 0.0,
+          "max_abs": {
+            "IT_scope_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "T_out_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "solar_W_m2": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "P_cool_kW": {
+              "error": 3.552713678800501e-15,
+              "at": "2026-01-01T12:00:00+08:00"
+            },
+            "E_cool_kWh": {
+              "error": 8.881784197001252e-16,
+              "at": "2026-01-01T12:00:00+08:00"
+            },
+            "T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "Q_cool_kW": {
+              "error": 7.105427357601002e-15,
+              "at": "2026-01-01T14:00:00+08:00"
+            },
+            "Q_last_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_P_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_E_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_valid_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_T0_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_Q_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_known_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_FC_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_DX_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "it_kWh": {
+              "error": 0.0,
+              "at": "case"
+            }
+          },
+          "samples": {
+            "IT_scope_kW": 98,
+            "T_out_C": 98,
+            "solar_W_m2": 98,
+            "P_cool_kW": 98,
+            "E_cool_kWh": 98,
+            "T1_C": 98,
+            "Q_cool_kW": 98,
+            "Q_last_kW": 98,
+            "batch_P_cool_kW": 98,
+            "batch_E_cool_kWh": 98,
+            "batch_valid_s": 98,
+            "batch_T0_C": 98,
+            "batch_T1_C": 98,
+            "batch_Q_cool_kW": 98,
+            "batch_known_cool_kWh": 98,
+            "batch_FC_s": 98,
+            "batch_DX_s": 98,
+            "it_kWh": 1
+          },
+          "failures": [],
+          "first_difference": {
+            "start": "2026-01-01T00:30:00+08:00",
+            "field": "Q_cool_kW",
+            "observed": 22.822152945758646,
+            "reference": "22.822152945758642",
+            "abs": 3.552713678800501e-15
+          }
+        },
+        "weather_gap": {
+          "n": 98,
+          "uid": "829431f6837a219a8b39aa49692d9b279b19f26b5d527b41a65fcf598c70b700",
+          "it_kWh": 366.9618973606805,
+          "metrics": {
+            "requested_s": 86400.0,
+            "valid_s": 86400.0,
+            "unknown_s": 0.0,
+            "coverage": 1.0,
+            "band_s": 86400.0,
+            "band_fraction_valid": 1.0,
+            "known_cool_kWh": 170.1763093754802,
+            "E_cool_kWh": 170.1763093754802,
+            "complete": true,
+            "first_gap": null,
+            "reason": null,
+            "shortfall_kWh": 0.0,
+            "heat_deficit_kWh": 0.0,
+            "fc_limited_s": 0.0,
+            "fc_limited_entries": 0.0,
+            "fc_limited_takeovers": 0.0,
+            "unmet_s": 0.0,
+            "protections": 0.0,
+            "switches": 2.0
+          },
+          "batch_state_matches": 98,
+          "comparable": 32,
+          "comparable_s": 28800.0,
+          "comparable_kWh": 34.93999327591868,
+          "total_kWh": 170.1763093754802,
+          "first_noncomparable": "2026-01-01T08:00:00+08:00",
+          "valid_s": 86400.0,
+          "DX_s": 82800.0,
+          "FC_s": 3600.0,
+          "switches": 2.0,
+          "protections": 0.0,
+          "max_abs": {
+            "IT_scope_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "T_out_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "solar_W_m2": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "P_cool_kW": {
+              "error": 8.881784197001252e-16,
+              "at": "2026-01-01T00:45:00+08:00"
+            },
+            "E_cool_kWh": {
+              "error": 2.220446049250313e-16,
+              "at": "2026-01-01T00:45:00+08:00"
+            },
+            "T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "Q_cool_kW": {
+              "error": 3.552713678800501e-15,
+              "at": "2026-01-01T00:30:00+08:00"
+            },
+            "Q_last_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_P_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_E_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_valid_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_T0_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_Q_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_known_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_FC_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_DX_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "it_kWh": {
+              "error": 0.0,
+              "at": "case"
+            }
+          },
+          "samples": {
+            "IT_scope_kW": 98,
+            "T_out_C": 98,
+            "solar_W_m2": 98,
+            "P_cool_kW": 32,
+            "E_cool_kWh": 32,
+            "T1_C": 32,
+            "Q_cool_kW": 32,
+            "Q_last_kW": 32,
+            "batch_P_cool_kW": 98,
+            "batch_E_cool_kWh": 98,
+            "batch_valid_s": 98,
+            "batch_T0_C": 98,
+            "batch_T1_C": 98,
+            "batch_Q_cool_kW": 98,
+            "batch_known_cool_kWh": 98,
+            "batch_FC_s": 98,
+            "batch_DX_s": 98,
+            "it_kWh": 1
+          },
+          "failures": [],
+          "first_difference": {
+            "start": "2026-01-01T00:30:00+08:00",
+            "field": "Q_cool_kW",
+            "observed": 22.822152945758646,
+            "reference": "22.822152945758642",
+            "abs": 3.552713678800501e-15
+          }
+        }
+      },
+      "JP72": {
+        "uid": "33d014b5ad539e5242b4cc48e256dabfe79206490e7dcfaf6c40287101676487",
+        "metrics": {
+          "requested_s": 259200,
+          "valid_s": 259200.0,
+          "unknown_s": 0.0,
+          "coverage": 1.0,
+          "band_s": 259200.0,
+          "band_fraction_valid": 1.0,
+          "known_cool_kWh": 521.0966295698878,
+          "E_cool_kWh": 521.0966295698878,
+          "complete": true,
+          "first_gap": null,
+          "reason": null,
+          "shortfall_kWh": 0.0,
+          "heat_deficit_kWh": 0.0,
+          "fc_limited_s": 0.0,
+          "fc_limited_entries": 0.0,
+          "fc_limited_takeovers": 0.0,
+          "unmet_s": 0.0,
+          "protections": 0.0,
+          "switches": 0.0
+        },
+        "segments": 290,
+        "windows": 288,
+        "all_segment_and_window_sha256": "982f17822d474ce6f125f5b579a0b5ab9df34e407284deb1ab9d44065de457fb",
+        "it_kWh": 1098.6759798695093,
+        "E_cool_kWh": 521.0966295698878,
+        "max_abs": {
+          "it_kWh": {
+            "error": 0.0,
+            "at": "2026-01-01T00:00:00+08:00"
+          },
+          "cooling_kWh": {
+            "error": 8.881784197001252e-16,
+            "at": "2026-01-01T13:00:00+08:00"
+          },
+          "T_end_C": {
+            "error": 0.0,
+            "at": "2026-01-01T00:00:00+08:00"
+          },
+          "Q_prev_end_kWth": {
+            "error": 0.0,
+            "at": "2026-01-01T00:00:00+08:00"
+          }
+        },
+        "samples": {
+          "it_kWh": 288,
+          "cooling_kWh": 288,
+          "T_end_C": 288,
+          "Q_prev_end_kWth": 288
+        },
+        "failures": [],
+        "first_difference": {
+          "start": "2026-01-01T00:45:00+08:00",
+          "field": "cooling_kWh",
+          "observed": 1.1006547287355095,
+          "reference": "1.1006547287355093",
+          "abs": 2.220446049250313e-16
+        },
+        "restarts": 2,
+        "full_replay_match": true
+      },
+      "cold_JP72": {
+        "uid": "33d014b5ad539e5242b4cc48e256dabfe79206490e7dcfaf6c40287101676487",
+        "metrics": {
+          "requested_s": 259200,
+          "valid_s": 6610.937764102465,
+          "unknown_s": 252589.06223589752,
+          "coverage": 0.02550516112693852,
+          "band_s": 3257.6476269812615,
+          "band_fraction_valid": 0.4927663431760557,
+          "known_cool_kWh": 0.014356406493774707,
+          "E_cool_kWh": null,
+          "complete": false,
+          "first_gap": "2026-01-01T01:50:10.937764+08:00",
+          "reason": "room_outside",
+          "shortfall_kWh": 0.0,
+          "heat_deficit_kWh": 0.0,
+          "fc_limited_s": 0.0,
+          "fc_limited_entries": 0.0,
+          "fc_limited_takeovers": 0.0,
+          "unmet_s": 0.0,
+          "protections": 0.0,
+          "switches": 1.0
+        },
+        "first_out_s": 3257.647626981262,
+        "stop_s": 6610.937764102465,
+        "reason": "room_outside",
+        "last_C": 20,
+        "known_kWh": 0.014356406493774707,
+        "valid_s": 6610.937764102465,
+        "gap_s": 252589.06223589752,
+        "coverage": 0.02550516112693852,
+        "full_kWh": null
+      },
+      "actions": {
+        "uid": "efec8fb3fdfdda037dde5967c10ae40be5175a1585e23a9a608a7de3ebe8619d",
+        "merged": 6,
+        "split": 10,
+        "batch_and_step_state_matches": 10,
+        "totals": {
+          "requested_s": 1800,
+          "valid_s": 1800.0,
+          "unknown_s": 0.0,
+          "coverage": 1.0,
+          "band_s": 1800.0,
+          "band_fraction_valid": 1.0,
+          "known_cool_kWh": 25.577178845245832,
+          "E_cool_kWh": 25.577178845245832,
+          "complete": true,
+          "first_gap": null,
+          "reason": null,
+          "shortfall_kWh": 36.19053180021623,
+          "heat_deficit_kWh": 16.687376594931774,
+          "fc_limited_s": 330.0,
+          "fc_limited_entries": 1.0,
+          "fc_limited_takeovers": 0.0,
+          "unmet_s": 373.0,
+          "protections": 0.0,
+          "switches": 1.0
+        },
+        "gap": {
+          "requested_s": 1800,
+          "valid_s": 903.0,
+          "unknown_s": 897.0,
+          "coverage": 0.5016666666666667,
+          "band_s": 903.0,
+          "band_fraction_valid": 1.0,
+          "known_cool_kWh": 6.547273146148792,
+          "E_cool_kWh": null,
+          "complete": false,
+          "first_gap": "2026-01-01T00:15:03+08:00",
+          "reason": "missing_input",
+          "shortfall_kWh": 20.136255455935235,
+          "heat_deficit_kWh": 15.552130169093834,
+          "fc_limited_s": 123.0,
+          "fc_limited_entries": 1.0,
+          "fc_limited_takeovers": 0.0,
+          "unmet_s": 126.0,
+          "protections": 0.0,
+          "switches": 0.0
+        },
+        "merged_kWh": 25.577178845245832,
+        "max_abs": {
+          "duration_s": {
+            "error": 0.0,
+            "at": "2026-01-01T00:00:00+08:00"
+          },
+          "valid_s": {
+            "error": 0.0,
+            "at": "2026-01-01T00:00:00+08:00"
+          },
+          "E_cool_kWh": {
+            "error": 0.0,
+            "at": "2026-01-01T00:00:00+08:00"
+          },
+          "Q_cool_kWh": {
+            "error": 1.7763568394002505e-15,
+            "at": "2026-01-01T00:15:05+08:00"
+          },
+          "shortfall_kWh": {
+            "error": 1.7763568394002505e-15,
+            "at": "2026-01-01T00:15:05+08:00"
+          },
+          "heat_deficit_kWh": {
+            "error": 1.7763568394002505e-15,
+            "at": "2026-01-01T00:13:11+08:00"
+          },
+          "out_band_s": {
+            "error": 0.0,
+            "at": "2026-01-01T00:00:00+08:00"
+          },
+          "unmet_s": {
+            "error": 0.0,
+            "at": "2026-01-01T00:00:00+08:00"
+          },
+          "fc_limited_s": {
+            "error": 0.0,
+            "at": "2026-01-01T00:00:00+08:00"
+          }
+        },
+        "samples": {
+          "duration_s": 6,
+          "valid_s": 6,
+          "E_cool_kWh": 6,
+          "Q_cool_kWh": 6,
+          "shortfall_kWh": 6,
+          "heat_deficit_kWh": 6,
+          "out_band_s": 6,
+          "unmet_s": 6,
+          "fc_limited_s": 6
+        },
+        "failures": [],
+        "first_difference": {
+          "start": "2026-01-01T00:13:11+08:00",
+          "field": "Q_cool_kWh",
+          "observed": 4.091021984615911,
+          "reference": 4.09102198461591,
+          "abs": 8.881784197001252e-16
+        }
+      }
+    }
+  },
+  "C_winter": {
+    "config_sha256": "611afc9e93e28a6ac38015df830918161c06f79e26f29418e7b74928a61087a5",
+    "config": "configs/C_winter.json",
+    "fixed": {
+      "archive": {
+        "artifact": {
+          "n": 10,
+          "uid": "ee1ce7faaa197bfa6d16b6a1cf83a8c680e32334b9ff9974fb0caa7e8b837cb0",
+          "it_kWh": 33.18887369119252,
+          "metrics": {
+            "requested_s": 7200.0,
+            "valid_s": 7200.0,
+            "unknown_s": 0.0,
+            "coverage": 1.0,
+            "band_s": 7200.0,
+            "band_fraction_valid": 1.0,
+            "known_cool_kWh": 10.380681443852714,
+            "E_cool_kWh": 10.380681443852714,
+            "complete": true,
+            "first_gap": null,
+            "reason": null,
+            "shortfall_kWh": 0.0,
+            "heat_deficit_kWh": 0.0,
+            "fc_limited_s": 0.0,
+            "fc_limited_entries": 0.0,
+            "fc_limited_takeovers": 0.0,
+            "unmet_s": 0.0,
+            "protections": 0.0,
+            "switches": 0.0
+          },
+          "batch_state_matches": 10,
+          "comparable": 10,
+          "comparable_s": 7200.0,
+          "comparable_kWh": 10.380681443852714,
+          "total_kWh": 10.380681443852714,
+          "first_noncomparable": null,
+          "valid_s": 7200.0,
+          "DX_s": 7200.0,
+          "FC_s": 0.0,
+          "switches": 0.0,
+          "protections": 0.0,
+          "max_abs": {
+            "IT_scope_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "T_out_C": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "solar_W_m2": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "P_cool_kW": {
+              "error": 8.881784197001252e-16,
+              "at": "2026-01-01T12:00:00+08:00"
+            },
+            "E_cool_kWh": {
+              "error": 2.220446049250313e-16,
+              "at": "2026-01-01T11:50:00+08:00"
+            },
+            "T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "Q_cool_kW": {
+              "error": 7.105427357601002e-15,
+              "at": "2026-01-01T12:15:00+08:00"
+            },
+            "Q_last_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_P_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_E_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_valid_s": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_T0_C": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_Q_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_known_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_FC_s": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_DX_s": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            }
+          },
+          "samples": {
+            "IT_scope_kW": 10,
+            "T_out_C": 10,
+            "solar_W_m2": 10,
+            "P_cool_kW": 10,
+            "E_cool_kWh": 10,
+            "T1_C": 10,
+            "Q_cool_kW": 10,
+            "Q_last_kW": 10,
+            "batch_P_cool_kW": 10,
+            "batch_E_cool_kWh": 10,
+            "batch_valid_s": 10,
+            "batch_T0_C": 10,
+            "batch_T1_C": 10,
+            "batch_Q_cool_kW": 10,
+            "batch_known_cool_kWh": 10,
+            "batch_FC_s": 10,
+            "batch_DX_s": 10
+          },
+          "failures": [],
+          "first_difference": {
+            "start": "2026-01-01T11:15:00+08:00",
+            "field": "Q_cool_kW",
+            "observed": 23.965529524974944,
+            "reference": "23.96552952497494",
+            "abs": 3.552713678800501e-15
+          }
+        },
+        "mixed": {
+          "n": 98,
+          "uid": "e007153f16cd33de99336c270e62be1a46c97fb9893ef128d900e94170f97afd",
+          "it_kWh": 367.00813711936144,
+          "metrics": {
+            "requested_s": 86400.0,
+            "valid_s": 86400.0,
+            "unknown_s": 0.0,
+            "coverage": 1.0,
+            "band_s": 86400.0,
+            "band_fraction_valid": 1.0,
+            "known_cool_kWh": 174.31686078664293,
+            "E_cool_kWh": 174.31686078664293,
+            "complete": true,
+            "first_gap": null,
+            "reason": null,
+            "shortfall_kWh": 0.0,
+            "heat_deficit_kWh": 0.0,
+            "fc_limited_s": 0.0,
+            "fc_limited_entries": 0.0,
+            "fc_limited_takeovers": 0.0,
+            "unmet_s": 0.0,
+            "protections": 0.0,
+            "switches": 0.0
+          },
+          "batch_state_matches": 98,
+          "comparable": 98,
+          "comparable_s": 86400.0,
+          "comparable_kWh": 174.31686078664293,
+          "total_kWh": 174.31686078664293,
+          "first_noncomparable": null,
+          "valid_s": 86400.0,
+          "DX_s": 86400.0,
+          "FC_s": 0.0,
+          "switches": 0.0,
+          "protections": 0.0,
+          "max_abs": {
+            "IT_scope_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "T_out_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "solar_W_m2": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "P_cool_kW": {
+              "error": 3.552713678800501e-15,
+              "at": "2026-01-01T12:00:00+08:00"
+            },
+            "E_cool_kWh": {
+              "error": 8.881784197001252e-16,
+              "at": "2026-01-01T12:00:00+08:00"
+            },
+            "T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "Q_cool_kW": {
+              "error": 7.105427357601002e-15,
+              "at": "2026-01-01T14:00:00+08:00"
+            },
+            "Q_last_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_P_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_E_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_valid_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_T0_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_Q_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_known_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_FC_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_DX_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            }
+          },
+          "samples": {
+            "IT_scope_kW": 98,
+            "T_out_C": 98,
+            "solar_W_m2": 98,
+            "P_cool_kW": 98,
+            "E_cool_kWh": 98,
+            "T1_C": 98,
+            "Q_cool_kW": 98,
+            "Q_last_kW": 98,
+            "batch_P_cool_kW": 98,
+            "batch_E_cool_kWh": 98,
+            "batch_valid_s": 98,
+            "batch_T0_C": 98,
+            "batch_T1_C": 98,
+            "batch_Q_cool_kW": 98,
+            "batch_known_cool_kWh": 98,
+            "batch_FC_s": 98,
+            "batch_DX_s": 98
+          },
+          "failures": [],
+          "first_difference": {
+            "start": "2026-01-01T00:30:00+08:00",
+            "field": "Q_cool_kW",
+            "observed": 22.822152945758646,
+            "reference": "22.822152945758642",
+            "abs": 3.552713678800501e-15
+          }
+        },
+        "weather_gap": {
+          "n": 98,
+          "uid": "e007153f16cd33de99336c270e62be1a46c97fb9893ef128d900e94170f97afd",
+          "it_kWh": 367.00813711936144,
+          "metrics": {
+            "requested_s": 86400.0,
+            "valid_s": 86400.0,
+            "unknown_s": 0.0,
+            "coverage": 1.0,
+            "band_s": 86400.0,
+            "band_fraction_valid": 1.0,
+            "known_cool_kWh": 168.89158077333008,
+            "E_cool_kWh": 168.89158077333008,
+            "complete": true,
+            "first_gap": null,
+            "reason": null,
+            "shortfall_kWh": 0.0,
+            "heat_deficit_kWh": 0.0,
+            "fc_limited_s": 0.0,
+            "fc_limited_entries": 0.0,
+            "fc_limited_takeovers": 0.0,
+            "unmet_s": 0.0,
+            "protections": 0.0,
+            "switches": 0.0
+          },
+          "batch_state_matches": 98,
+          "comparable": 32,
+          "comparable_s": 28800.0,
+          "comparable_kWh": 34.94461482497316,
+          "total_kWh": 168.89158077333008,
+          "first_noncomparable": "2026-01-01T08:00:00+08:00",
+          "valid_s": 86400.0,
+          "DX_s": 86400.0,
+          "FC_s": 0.0,
+          "switches": 0.0,
+          "protections": 0.0,
+          "max_abs": {
+            "IT_scope_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "T_out_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "solar_W_m2": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "P_cool_kW": {
+              "error": 8.881784197001252e-16,
+              "at": "2026-01-01T00:45:00+08:00"
+            },
+            "E_cool_kWh": {
+              "error": 2.220446049250313e-16,
+              "at": "2026-01-01T00:45:00+08:00"
+            },
+            "T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "Q_cool_kW": {
+              "error": 3.552713678800501e-15,
+              "at": "2026-01-01T00:30:00+08:00"
+            },
+            "Q_last_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_P_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_E_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_valid_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_T0_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_Q_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_known_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_FC_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_DX_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            }
+          },
+          "samples": {
+            "IT_scope_kW": 98,
+            "T_out_C": 98,
+            "solar_W_m2": 98,
+            "P_cool_kW": 32,
+            "E_cool_kWh": 32,
+            "T1_C": 32,
+            "Q_cool_kW": 32,
+            "Q_last_kW": 32,
+            "batch_P_cool_kW": 98,
+            "batch_E_cool_kWh": 98,
+            "batch_valid_s": 98,
+            "batch_T0_C": 98,
+            "batch_T1_C": 98,
+            "batch_Q_cool_kW": 98,
+            "batch_known_cool_kWh": 98,
+            "batch_FC_s": 98,
+            "batch_DX_s": 98
+          },
+          "failures": [],
+          "first_difference": {
+            "start": "2026-01-01T00:30:00+08:00",
+            "field": "Q_cool_kW",
+            "observed": 22.822152945758646,
+            "reference": "22.822152945758642",
+            "abs": 3.552713678800501e-15
+          }
+        }
+      },
+      "JP_1_1": {
+        "artifact": {
+          "n": 10,
+          "uid": "ee1ce7faaa197bfa6d16b6a1cf83a8c680e32334b9ff9974fb0caa7e8b837cb0",
+          "it_kWh": 33.16493149785919,
+          "metrics": {
+            "requested_s": 7200.0,
+            "valid_s": 7200.0,
+            "unknown_s": 0.0,
+            "coverage": 1.0,
+            "band_s": 7200.0,
+            "band_fraction_valid": 1.0,
+            "known_cool_kWh": 10.376062692579218,
+            "E_cool_kWh": 10.376062692579218,
+            "complete": true,
+            "first_gap": null,
+            "reason": null,
+            "shortfall_kWh": 0.0,
+            "heat_deficit_kWh": 0.0,
+            "fc_limited_s": 0.0,
+            "fc_limited_entries": 0.0,
+            "fc_limited_takeovers": 0.0,
+            "unmet_s": 0.0,
+            "protections": 0.0,
+            "switches": 0.0
+          },
+          "batch_state_matches": 10,
+          "comparable": 10,
+          "comparable_s": 7200.0,
+          "comparable_kWh": 10.376062692579218,
+          "total_kWh": 10.376062692579218,
+          "first_noncomparable": null,
+          "valid_s": 7200.0,
+          "DX_s": 7200.0,
+          "FC_s": 0.0,
+          "switches": 0.0,
+          "protections": 0.0,
+          "max_abs": {
+            "IT_scope_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "T_out_C": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "solar_W_m2": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "P_cool_kW": {
+              "error": 8.881784197001252e-16,
+              "at": "2026-01-01T12:00:00+08:00"
+            },
+            "E_cool_kWh": {
+              "error": 2.220446049250313e-16,
+              "at": "2026-01-01T11:50:00+08:00"
+            },
+            "T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "Q_cool_kW": {
+              "error": 3.552713678800501e-15,
+              "at": "2026-01-01T11:15:00+08:00"
+            },
+            "Q_last_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_P_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_E_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_valid_s": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_T0_C": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_Q_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_known_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_FC_s": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_DX_s": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "it_kWh": {
+              "error": 0.0,
+              "at": "case"
+            }
+          },
+          "samples": {
+            "IT_scope_kW": 10,
+            "T_out_C": 10,
+            "solar_W_m2": 10,
+            "P_cool_kW": 10,
+            "E_cool_kWh": 10,
+            "T1_C": 10,
+            "Q_cool_kW": 10,
+            "Q_last_kW": 10,
+            "batch_P_cool_kW": 10,
+            "batch_E_cool_kWh": 10,
+            "batch_valid_s": 10,
+            "batch_T0_C": 10,
+            "batch_T1_C": 10,
+            "batch_Q_cool_kW": 10,
+            "batch_known_cool_kWh": 10,
+            "batch_FC_s": 10,
+            "batch_DX_s": 10,
+            "it_kWh": 1
+          },
+          "failures": [],
+          "first_difference": {
+            "start": "2026-01-01T11:15:00+08:00",
+            "field": "Q_cool_kW",
+            "observed": 23.965529524974944,
+            "reference": "23.96552952497494",
+            "abs": 3.552713678800501e-15
+          }
+        },
+        "mixed": {
+          "n": 98,
+          "uid": "e007153f16cd33de99336c270e62be1a46c97fb9893ef128d900e94170f97afd",
+          "it_kWh": 366.9618973606805,
+          "metrics": {
+            "requested_s": 86400.0,
+            "valid_s": 86400.0,
+            "unknown_s": 0.0,
+            "coverage": 1.0,
+            "band_s": 86400.0,
+            "band_fraction_valid": 1.0,
+            "known_cool_kWh": 174.3067020517812,
+            "E_cool_kWh": 174.3067020517812,
+            "complete": true,
+            "first_gap": null,
+            "reason": null,
+            "shortfall_kWh": 0.0,
+            "heat_deficit_kWh": 0.0,
+            "fc_limited_s": 0.0,
+            "fc_limited_entries": 0.0,
+            "fc_limited_takeovers": 0.0,
+            "unmet_s": 0.0,
+            "protections": 0.0,
+            "switches": 0.0
+          },
+          "batch_state_matches": 98,
+          "comparable": 98,
+          "comparable_s": 86400.0,
+          "comparable_kWh": 174.3067020517812,
+          "total_kWh": 174.3067020517812,
+          "first_noncomparable": null,
+          "valid_s": 86400.0,
+          "DX_s": 86400.0,
+          "FC_s": 0.0,
+          "switches": 0.0,
+          "protections": 0.0,
+          "max_abs": {
+            "IT_scope_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "T_out_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "solar_W_m2": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "P_cool_kW": {
+              "error": 3.552713678800501e-15,
+              "at": "2026-01-01T12:00:00+08:00"
+            },
+            "E_cool_kWh": {
+              "error": 8.881784197001252e-16,
+              "at": "2026-01-01T12:00:00+08:00"
+            },
+            "T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "Q_cool_kW": {
+              "error": 7.105427357601002e-15,
+              "at": "2026-01-01T14:00:00+08:00"
+            },
+            "Q_last_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_P_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_E_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_valid_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_T0_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_Q_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_known_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_FC_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_DX_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "it_kWh": {
+              "error": 0.0,
+              "at": "case"
+            }
+          },
+          "samples": {
+            "IT_scope_kW": 98,
+            "T_out_C": 98,
+            "solar_W_m2": 98,
+            "P_cool_kW": 98,
+            "E_cool_kWh": 98,
+            "T1_C": 98,
+            "Q_cool_kW": 98,
+            "Q_last_kW": 98,
+            "batch_P_cool_kW": 98,
+            "batch_E_cool_kWh": 98,
+            "batch_valid_s": 98,
+            "batch_T0_C": 98,
+            "batch_T1_C": 98,
+            "batch_Q_cool_kW": 98,
+            "batch_known_cool_kWh": 98,
+            "batch_FC_s": 98,
+            "batch_DX_s": 98,
+            "it_kWh": 1
+          },
+          "failures": [],
+          "first_difference": {
+            "start": "2026-01-01T00:30:00+08:00",
+            "field": "Q_cool_kW",
+            "observed": 22.822152945758646,
+            "reference": "22.822152945758642",
+            "abs": 3.552713678800501e-15
+          }
+        },
+        "weather_gap": {
+          "n": 98,
+          "uid": "e007153f16cd33de99336c270e62be1a46c97fb9893ef128d900e94170f97afd",
+          "it_kWh": 366.9618973606805,
+          "metrics": {
+            "requested_s": 86400.0,
+            "valid_s": 86400.0,
+            "unknown_s": 0.0,
+            "coverage": 1.0,
+            "band_s": 86400.0,
+            "band_fraction_valid": 1.0,
+            "known_cool_kWh": 168.88124439571138,
+            "E_cool_kWh": 168.88124439571138,
+            "complete": true,
+            "first_gap": null,
+            "reason": null,
+            "shortfall_kWh": 0.0,
+            "heat_deficit_kWh": 0.0,
+            "fc_limited_s": 0.0,
+            "fc_limited_entries": 0.0,
+            "fc_limited_takeovers": 0.0,
+            "unmet_s": 0.0,
+            "protections": 0.0,
+            "switches": 0.0
+          },
+          "batch_state_matches": 98,
+          "comparable": 32,
+          "comparable_s": 28800.0,
+          "comparable_kWh": 34.93999327591868,
+          "total_kWh": 168.88124439571138,
+          "first_noncomparable": "2026-01-01T08:00:00+08:00",
+          "valid_s": 86400.0,
+          "DX_s": 86400.0,
+          "FC_s": 0.0,
+          "switches": 0.0,
+          "protections": 0.0,
+          "max_abs": {
+            "IT_scope_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "T_out_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "solar_W_m2": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "P_cool_kW": {
+              "error": 8.881784197001252e-16,
+              "at": "2026-01-01T00:45:00+08:00"
+            },
+            "E_cool_kWh": {
+              "error": 2.220446049250313e-16,
+              "at": "2026-01-01T00:45:00+08:00"
+            },
+            "T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "Q_cool_kW": {
+              "error": 3.552713678800501e-15,
+              "at": "2026-01-01T00:30:00+08:00"
+            },
+            "Q_last_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_P_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_E_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_valid_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_T0_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_Q_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_known_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_FC_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_DX_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "it_kWh": {
+              "error": 0.0,
+              "at": "case"
+            }
+          },
+          "samples": {
+            "IT_scope_kW": 98,
+            "T_out_C": 98,
+            "solar_W_m2": 98,
+            "P_cool_kW": 32,
+            "E_cool_kWh": 32,
+            "T1_C": 32,
+            "Q_cool_kW": 32,
+            "Q_last_kW": 32,
+            "batch_P_cool_kW": 98,
+            "batch_E_cool_kWh": 98,
+            "batch_valid_s": 98,
+            "batch_T0_C": 98,
+            "batch_T1_C": 98,
+            "batch_Q_cool_kW": 98,
+            "batch_known_cool_kWh": 98,
+            "batch_FC_s": 98,
+            "batch_DX_s": 98,
+            "it_kWh": 1
+          },
+          "failures": [],
+          "first_difference": {
+            "start": "2026-01-01T00:30:00+08:00",
+            "field": "Q_cool_kW",
+            "observed": 22.822152945758646,
+            "reference": "22.822152945758642",
+            "abs": 3.552713678800501e-15
+          }
+        }
+      }
+    },
+    "capacity": {
+      "archive": {
+        "artifact": {
+          "n": 10,
+          "uid": "d8f7cdfee4c770d771852c9ddb8f00d57e0dd346d6e1a88f4a4cae30144f3423",
+          "it_kWh": 33.18887369119252,
+          "metrics": {
+            "requested_s": 7200.0,
+            "valid_s": 7200.0,
+            "unknown_s": 0.0,
+            "coverage": 1.0,
+            "band_s": 7200.0,
+            "band_fraction_valid": 1.0,
+            "known_cool_kWh": 10.380681443852714,
+            "E_cool_kWh": 10.380681443852714,
+            "complete": true,
+            "first_gap": null,
+            "reason": null,
+            "shortfall_kWh": 0.0,
+            "heat_deficit_kWh": 0.0,
+            "fc_limited_s": 0.0,
+            "fc_limited_entries": 0.0,
+            "fc_limited_takeovers": 0.0,
+            "unmet_s": 0.0,
+            "protections": 0.0,
+            "switches": 0.0
+          },
+          "batch_state_matches": 10,
+          "comparable": 10,
+          "comparable_s": 7200.0,
+          "comparable_kWh": 10.380681443852714,
+          "total_kWh": 10.380681443852714,
+          "first_noncomparable": null,
+          "valid_s": 7200.0,
+          "DX_s": 7200.0,
+          "FC_s": 0.0,
+          "switches": 0.0,
+          "protections": 0.0,
+          "max_abs": {
+            "IT_scope_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "T_out_C": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "solar_W_m2": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "P_cool_kW": {
+              "error": 8.881784197001252e-16,
+              "at": "2026-01-01T12:00:00+08:00"
+            },
+            "E_cool_kWh": {
+              "error": 2.220446049250313e-16,
+              "at": "2026-01-01T11:50:00+08:00"
+            },
+            "T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "Q_cool_kW": {
+              "error": 7.105427357601002e-15,
+              "at": "2026-01-01T12:15:00+08:00"
+            },
+            "Q_last_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_P_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_E_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_valid_s": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_T0_C": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_Q_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_known_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_FC_s": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_DX_s": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            }
+          },
+          "samples": {
+            "IT_scope_kW": 10,
+            "T_out_C": 10,
+            "solar_W_m2": 10,
+            "P_cool_kW": 10,
+            "E_cool_kWh": 10,
+            "T1_C": 10,
+            "Q_cool_kW": 10,
+            "Q_last_kW": 10,
+            "batch_P_cool_kW": 10,
+            "batch_E_cool_kWh": 10,
+            "batch_valid_s": 10,
+            "batch_T0_C": 10,
+            "batch_T1_C": 10,
+            "batch_Q_cool_kW": 10,
+            "batch_known_cool_kWh": 10,
+            "batch_FC_s": 10,
+            "batch_DX_s": 10
+          },
+          "failures": [],
+          "first_difference": {
+            "start": "2026-01-01T11:15:00+08:00",
+            "field": "Q_cool_kW",
+            "observed": 23.965529524974944,
+            "reference": "23.96552952497494",
+            "abs": 3.552713678800501e-15
+          }
+        },
+        "mixed": {
+          "n": 98,
+          "uid": "ea1763badc806bc86e60f560aecd959165fb4fff47b442271a957903f4e4af40",
+          "it_kWh": 367.00813711936144,
+          "metrics": {
+            "requested_s": 86400.0,
+            "valid_s": 86400.0,
+            "unknown_s": 0.0,
+            "coverage": 1.0,
+            "band_s": 86400.0,
+            "band_fraction_valid": 1.0,
+            "known_cool_kWh": 174.31686078664293,
+            "E_cool_kWh": 174.31686078664293,
+            "complete": true,
+            "first_gap": null,
+            "reason": null,
+            "shortfall_kWh": 0.0,
+            "heat_deficit_kWh": 0.0,
+            "fc_limited_s": 0.0,
+            "fc_limited_entries": 0.0,
+            "fc_limited_takeovers": 0.0,
+            "unmet_s": 0.0,
+            "protections": 0.0,
+            "switches": 0.0
+          },
+          "batch_state_matches": 98,
+          "comparable": 98,
+          "comparable_s": 86400.0,
+          "comparable_kWh": 174.31686078664293,
+          "total_kWh": 174.31686078664293,
+          "first_noncomparable": null,
+          "valid_s": 86400.0,
+          "DX_s": 86400.0,
+          "FC_s": 0.0,
+          "switches": 0.0,
+          "protections": 0.0,
+          "max_abs": {
+            "IT_scope_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "T_out_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "solar_W_m2": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "P_cool_kW": {
+              "error": 3.552713678800501e-15,
+              "at": "2026-01-01T12:00:00+08:00"
+            },
+            "E_cool_kWh": {
+              "error": 8.881784197001252e-16,
+              "at": "2026-01-01T12:00:00+08:00"
+            },
+            "T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "Q_cool_kW": {
+              "error": 7.105427357601002e-15,
+              "at": "2026-01-01T14:00:00+08:00"
+            },
+            "Q_last_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_P_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_E_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_valid_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_T0_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_Q_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_known_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_FC_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_DX_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            }
+          },
+          "samples": {
+            "IT_scope_kW": 98,
+            "T_out_C": 98,
+            "solar_W_m2": 98,
+            "P_cool_kW": 98,
+            "E_cool_kWh": 98,
+            "T1_C": 98,
+            "Q_cool_kW": 98,
+            "Q_last_kW": 98,
+            "batch_P_cool_kW": 98,
+            "batch_E_cool_kWh": 98,
+            "batch_valid_s": 98,
+            "batch_T0_C": 98,
+            "batch_T1_C": 98,
+            "batch_Q_cool_kW": 98,
+            "batch_known_cool_kWh": 98,
+            "batch_FC_s": 98,
+            "batch_DX_s": 98
+          },
+          "failures": [],
+          "first_difference": {
+            "start": "2026-01-01T00:30:00+08:00",
+            "field": "Q_cool_kW",
+            "observed": 22.822152945758646,
+            "reference": "22.822152945758642",
+            "abs": 3.552713678800501e-15
+          }
+        },
+        "weather_gap": {
+          "n": 98,
+          "uid": "ea1763badc806bc86e60f560aecd959165fb4fff47b442271a957903f4e4af40",
+          "it_kWh": 367.00813711936144,
+          "metrics": {
+            "requested_s": 86400.0,
+            "valid_s": 86400.0,
+            "unknown_s": 0.0,
+            "coverage": 1.0,
+            "band_s": 86400.0,
+            "band_fraction_valid": 1.0,
+            "known_cool_kWh": 170.18651542780327,
+            "E_cool_kWh": 170.18651542780327,
+            "complete": true,
+            "first_gap": null,
+            "reason": null,
+            "shortfall_kWh": 0.0,
+            "heat_deficit_kWh": 0.0,
+            "fc_limited_s": 0.0,
+            "fc_limited_entries": 0.0,
+            "fc_limited_takeovers": 0.0,
+            "unmet_s": 0.0,
+            "protections": 0.0,
+            "switches": 2.0
+          },
+          "batch_state_matches": 98,
+          "comparable": 32,
+          "comparable_s": 28800.0,
+          "comparable_kWh": 34.94461482497316,
+          "total_kWh": 170.18651542780327,
+          "first_noncomparable": "2026-01-01T08:00:00+08:00",
+          "valid_s": 86400.0,
+          "DX_s": 82800.0,
+          "FC_s": 3600.0,
+          "switches": 2.0,
+          "protections": 0.0,
+          "max_abs": {
+            "IT_scope_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "T_out_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "solar_W_m2": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "P_cool_kW": {
+              "error": 8.881784197001252e-16,
+              "at": "2026-01-01T00:45:00+08:00"
+            },
+            "E_cool_kWh": {
+              "error": 2.220446049250313e-16,
+              "at": "2026-01-01T00:45:00+08:00"
+            },
+            "T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "Q_cool_kW": {
+              "error": 3.552713678800501e-15,
+              "at": "2026-01-01T00:30:00+08:00"
+            },
+            "Q_last_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_P_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_E_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_valid_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_T0_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_Q_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_known_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_FC_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_DX_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            }
+          },
+          "samples": {
+            "IT_scope_kW": 98,
+            "T_out_C": 98,
+            "solar_W_m2": 98,
+            "P_cool_kW": 32,
+            "E_cool_kWh": 32,
+            "T1_C": 32,
+            "Q_cool_kW": 32,
+            "Q_last_kW": 32,
+            "batch_P_cool_kW": 98,
+            "batch_E_cool_kWh": 98,
+            "batch_valid_s": 98,
+            "batch_T0_C": 98,
+            "batch_T1_C": 98,
+            "batch_Q_cool_kW": 98,
+            "batch_known_cool_kWh": 98,
+            "batch_FC_s": 98,
+            "batch_DX_s": 98
+          },
+          "failures": [],
+          "first_difference": {
+            "start": "2026-01-01T00:30:00+08:00",
+            "field": "Q_cool_kW",
+            "observed": 22.822152945758646,
+            "reference": "22.822152945758642",
+            "abs": 3.552713678800501e-15
+          }
+        }
+      },
+      "JP_1_1": {
+        "artifact": {
+          "n": 10,
+          "uid": "d8f7cdfee4c770d771852c9ddb8f00d57e0dd346d6e1a88f4a4cae30144f3423",
+          "it_kWh": 33.16493149785919,
+          "metrics": {
+            "requested_s": 7200.0,
+            "valid_s": 7200.0,
+            "unknown_s": 0.0,
+            "coverage": 1.0,
+            "band_s": 7200.0,
+            "band_fraction_valid": 1.0,
+            "known_cool_kWh": 10.376062692579218,
+            "E_cool_kWh": 10.376062692579218,
+            "complete": true,
+            "first_gap": null,
+            "reason": null,
+            "shortfall_kWh": 0.0,
+            "heat_deficit_kWh": 0.0,
+            "fc_limited_s": 0.0,
+            "fc_limited_entries": 0.0,
+            "fc_limited_takeovers": 0.0,
+            "unmet_s": 0.0,
+            "protections": 0.0,
+            "switches": 0.0
+          },
+          "batch_state_matches": 10,
+          "comparable": 10,
+          "comparable_s": 7200.0,
+          "comparable_kWh": 10.376062692579218,
+          "total_kWh": 10.376062692579218,
+          "first_noncomparable": null,
+          "valid_s": 7200.0,
+          "DX_s": 7200.0,
+          "FC_s": 0.0,
+          "switches": 0.0,
+          "protections": 0.0,
+          "max_abs": {
+            "IT_scope_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "T_out_C": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "solar_W_m2": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "P_cool_kW": {
+              "error": 8.881784197001252e-16,
+              "at": "2026-01-01T12:00:00+08:00"
+            },
+            "E_cool_kWh": {
+              "error": 2.220446049250313e-16,
+              "at": "2026-01-01T11:50:00+08:00"
+            },
+            "T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "Q_cool_kW": {
+              "error": 3.552713678800501e-15,
+              "at": "2026-01-01T11:15:00+08:00"
+            },
+            "Q_last_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_P_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_E_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_valid_s": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_T0_C": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_Q_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_known_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_FC_s": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "batch_DX_s": {
+              "error": 0.0,
+              "at": "2026-01-01T11:00:00+08:00"
+            },
+            "it_kWh": {
+              "error": 0.0,
+              "at": "case"
+            }
+          },
+          "samples": {
+            "IT_scope_kW": 10,
+            "T_out_C": 10,
+            "solar_W_m2": 10,
+            "P_cool_kW": 10,
+            "E_cool_kWh": 10,
+            "T1_C": 10,
+            "Q_cool_kW": 10,
+            "Q_last_kW": 10,
+            "batch_P_cool_kW": 10,
+            "batch_E_cool_kWh": 10,
+            "batch_valid_s": 10,
+            "batch_T0_C": 10,
+            "batch_T1_C": 10,
+            "batch_Q_cool_kW": 10,
+            "batch_known_cool_kWh": 10,
+            "batch_FC_s": 10,
+            "batch_DX_s": 10,
+            "it_kWh": 1
+          },
+          "failures": [],
+          "first_difference": {
+            "start": "2026-01-01T11:15:00+08:00",
+            "field": "Q_cool_kW",
+            "observed": 23.965529524974944,
+            "reference": "23.96552952497494",
+            "abs": 3.552713678800501e-15
+          }
+        },
+        "mixed": {
+          "n": 98,
+          "uid": "ea1763badc806bc86e60f560aecd959165fb4fff47b442271a957903f4e4af40",
+          "it_kWh": 366.9618973606805,
+          "metrics": {
+            "requested_s": 86400.0,
+            "valid_s": 86400.0,
+            "unknown_s": 0.0,
+            "coverage": 1.0,
+            "band_s": 86400.0,
+            "band_fraction_valid": 1.0,
+            "known_cool_kWh": 174.3067020517812,
+            "E_cool_kWh": 174.3067020517812,
+            "complete": true,
+            "first_gap": null,
+            "reason": null,
+            "shortfall_kWh": 0.0,
+            "heat_deficit_kWh": 0.0,
+            "fc_limited_s": 0.0,
+            "fc_limited_entries": 0.0,
+            "fc_limited_takeovers": 0.0,
+            "unmet_s": 0.0,
+            "protections": 0.0,
+            "switches": 0.0
+          },
+          "batch_state_matches": 98,
+          "comparable": 98,
+          "comparable_s": 86400.0,
+          "comparable_kWh": 174.3067020517812,
+          "total_kWh": 174.3067020517812,
+          "first_noncomparable": null,
+          "valid_s": 86400.0,
+          "DX_s": 86400.0,
+          "FC_s": 0.0,
+          "switches": 0.0,
+          "protections": 0.0,
+          "max_abs": {
+            "IT_scope_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "T_out_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "solar_W_m2": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "P_cool_kW": {
+              "error": 3.552713678800501e-15,
+              "at": "2026-01-01T12:00:00+08:00"
+            },
+            "E_cool_kWh": {
+              "error": 8.881784197001252e-16,
+              "at": "2026-01-01T12:00:00+08:00"
+            },
+            "T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "Q_cool_kW": {
+              "error": 7.105427357601002e-15,
+              "at": "2026-01-01T14:00:00+08:00"
+            },
+            "Q_last_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_P_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_E_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_valid_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_T0_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_Q_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_known_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_FC_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_DX_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "it_kWh": {
+              "error": 0.0,
+              "at": "case"
+            }
+          },
+          "samples": {
+            "IT_scope_kW": 98,
+            "T_out_C": 98,
+            "solar_W_m2": 98,
+            "P_cool_kW": 98,
+            "E_cool_kWh": 98,
+            "T1_C": 98,
+            "Q_cool_kW": 98,
+            "Q_last_kW": 98,
+            "batch_P_cool_kW": 98,
+            "batch_E_cool_kWh": 98,
+            "batch_valid_s": 98,
+            "batch_T0_C": 98,
+            "batch_T1_C": 98,
+            "batch_Q_cool_kW": 98,
+            "batch_known_cool_kWh": 98,
+            "batch_FC_s": 98,
+            "batch_DX_s": 98,
+            "it_kWh": 1
+          },
+          "failures": [],
+          "first_difference": {
+            "start": "2026-01-01T00:30:00+08:00",
+            "field": "Q_cool_kW",
+            "observed": 22.822152945758646,
+            "reference": "22.822152945758642",
+            "abs": 3.552713678800501e-15
+          }
+        },
+        "weather_gap": {
+          "n": 98,
+          "uid": "ea1763badc806bc86e60f560aecd959165fb4fff47b442271a957903f4e4af40",
+          "it_kWh": 366.9618973606805,
+          "metrics": {
+            "requested_s": 86400.0,
+            "valid_s": 86400.0,
+            "unknown_s": 0.0,
+            "coverage": 1.0,
+            "band_s": 86400.0,
+            "band_fraction_valid": 1.0,
+            "known_cool_kWh": 170.1763093754802,
+            "E_cool_kWh": 170.1763093754802,
+            "complete": true,
+            "first_gap": null,
+            "reason": null,
+            "shortfall_kWh": 0.0,
+            "heat_deficit_kWh": 0.0,
+            "fc_limited_s": 0.0,
+            "fc_limited_entries": 0.0,
+            "fc_limited_takeovers": 0.0,
+            "unmet_s": 0.0,
+            "protections": 0.0,
+            "switches": 2.0
+          },
+          "batch_state_matches": 98,
+          "comparable": 32,
+          "comparable_s": 28800.0,
+          "comparable_kWh": 34.93999327591868,
+          "total_kWh": 170.1763093754802,
+          "first_noncomparable": "2026-01-01T08:00:00+08:00",
+          "valid_s": 86400.0,
+          "DX_s": 82800.0,
+          "FC_s": 3600.0,
+          "switches": 2.0,
+          "protections": 0.0,
+          "max_abs": {
+            "IT_scope_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "T_out_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "solar_W_m2": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "P_cool_kW": {
+              "error": 8.881784197001252e-16,
+              "at": "2026-01-01T00:45:00+08:00"
+            },
+            "E_cool_kWh": {
+              "error": 2.220446049250313e-16,
+              "at": "2026-01-01T00:45:00+08:00"
+            },
+            "T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "Q_cool_kW": {
+              "error": 3.552713678800501e-15,
+              "at": "2026-01-01T00:30:00+08:00"
+            },
+            "Q_last_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_P_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_E_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_valid_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_T0_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_T1_C": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_Q_cool_kW": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_known_cool_kWh": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_FC_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "batch_DX_s": {
+              "error": 0.0,
+              "at": "2026-01-01T00:00:00+08:00"
+            },
+            "it_kWh": {
+              "error": 0.0,
+              "at": "case"
+            }
+          },
+          "samples": {
+            "IT_scope_kW": 98,
+            "T_out_C": 98,
+            "solar_W_m2": 98,
+            "P_cool_kW": 32,
+            "E_cool_kWh": 32,
+            "T1_C": 32,
+            "Q_cool_kW": 32,
+            "Q_last_kW": 32,
+            "batch_P_cool_kW": 98,
+            "batch_E_cool_kWh": 98,
+            "batch_valid_s": 98,
+            "batch_T0_C": 98,
+            "batch_T1_C": 98,
+            "batch_Q_cool_kW": 98,
+            "batch_known_cool_kWh": 98,
+            "batch_FC_s": 98,
+            "batch_DX_s": 98,
+            "it_kWh": 1
+          },
+          "failures": [],
+          "first_difference": {
+            "start": "2026-01-01T00:30:00+08:00",
+            "field": "Q_cool_kW",
+            "observed": 22.822152945758646,
+            "reference": "22.822152945758642",
+            "abs": 3.552713678800501e-15
+          }
+        }
+      }
+    }
+  }
+}
