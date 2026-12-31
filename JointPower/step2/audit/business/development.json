@@ -1,0 +1,25 @@
+{
+ "scope":"Failures of test expectations only, resolved without altering the production adapter, the upstream files or control values.",
+ "issues":[
+  {
+   "id":"queue-before-report",
+   "command":"python -I -S -B -X utf8 JointPower/step2/tests/business_recheck.py",
+   "initial_exit_code":1,
+   "initial_failure":"ValueError: ledger missing job T2025-98-0033869",
+   "diagnosis":"A contains warm-up ledger jobs whose end <= report start. The example was accepted but its simulated relative seconds were [-63068460,-63068261).",
+   "resolution":"Independently check all 77818 such jobs are absent from business and have zero report-period card and host seconds. Preserve distinct classifications for the prehistory, rejected and unstarted jobs.",
+   "retest_exit_code":0,
+   "evidence":"A_baseline_2025/verification.json"
+  },
+  {
+   "id":"repeated-header-detection",
+   "command":"python -B -X utf8 JointPower/step2/tests/business_negative.py",
+   "initial_exit_code":1,
+   "initial_failure":"ValueError: duplicate_header: expected duplicate header, got card coverage H01 2027-01-01T00:00:00+08:00 training mask 0/15",
+   "diagnosis":"The leading duplicate training header interrupts the stream's host match. The physical validator rejects the resulting missing assignment at the first host and interval. It does not diagnose this as a duplicate header specifically.",
+   "resolution":"Retain the exact first host, timestamp, state and observed versus required mask as the expected physical rejection. Separately test a repeated inference load header, which is detected in CSV parsing. No production code or original acceptance checks changed.",
+   "retest_exit_code":0,
+   "evidence":"negative.json"
+  }
+ ]
+}

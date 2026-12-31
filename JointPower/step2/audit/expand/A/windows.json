@@ -1,0 +1,50 @@
+{
+ "rule": {
+  "revision": "JP2-expand-1",
+  "timezone": "Asia/Shanghai",
+  "width_s": 900,
+  "AB": [
+   "first",
+   "last",
+   "February_last",
+   "March_first",
+   "July_15_12",
+   "April_1_12",
+   "first_non_grid_job_event",
+   "first_full_peak",
+   "first_minimum"
+  ],
+  "A_extra": [
+   "top5_by_mean_then_earliest"
+  ],
+  "D": [
+   "first",
+   "first_non_grid_job_event"
+  ],
+  "C": [
+   "first",
+   "first_non_grid_job_event",
+   "last_non_grid_job_event",
+   "resident_online_zero"
+  ],
+  "boundary": "Include every segment intersecting each quarter. First event is the earliest positive non-grid job start OR end. Rank by complete center kWh, then earliest quarter.",
+  "scope": "Actual entire station server boundary, grouped homogeneous L/B professional prediction only, then each physical slot and each host; no extrapolation to the annual total."
+ },
+ "rule_sha256": "aa15fe049746075e3f57f9272c5e2ae41e8e95fe615bc7959716a6ccafdf0bf9",
+ "windows": {
+  "first": "2025-01-01T00:00:00+08:00",
+  "last": "2025-12-31T23:45:00+08:00",
+  "February_last": "2025-02-28T23:45:00+08:00",
+  "March_first": "2025-03-01T00:00:00+08:00",
+  "July_15_12": "2025-07-15T12:00:00+08:00",
+  "April_1_12": "2025-04-01T12:00:00+08:00",
+  "first_non_grid_job_event": "2025-01-01T00:00:00+08:00",
+  "first_full_peak": "2025-07-29T14:45:00+08:00",
+  "first_minimum": "2025-01-04T01:00:00+08:00",
+  "peak_1": "2025-07-29T14:45:00+08:00",
+  "peak_2": "2025-07-29T15:00:00+08:00",
+  "peak_3": "2025-07-29T15:15:00+08:00",
+  "peak_4": "2025-07-29T15:30:00+08:00",
+  "peak_5": "2025-07-29T15:45:00+08:00"
+ }
+}

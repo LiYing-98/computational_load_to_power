@@ -1,0 +1,19 @@
+{
+ "scope":"Business interface and direct expanded server measurements in synthetic planning only",
+ "formal":false,
+ "working_directory":"repository root",
+ "python":"step4/.venv/Scripts/python.exe",
+ "previous_failures":"development.json",
+ "commands":[
+  {"arguments":"-B -X utf8 JointPower/step2/tests/business_index.py","exit_code":0,"evidence":"<scenario>/input.json, <scenario>/sealed.json"},
+  {"arguments":"-I -S -B -X utf8 JointPower/step2/tests/business_recheck.py","exit_code":0,"stdout":["C_crossday PASS 288 72 3 0 0","B_leap_2040 PASS 35136 8784 4863 0 0","custom_example PASS 35040 8760 727 189 0","A_baseline_2025 PASS 35040 8760 38930 0 147"]},
+  {"arguments":"-B -X utf8 JointPower/step2/tests/business_negative.py","exit_code":0,"stdout":["PASS 21 rejections, 130 part hashes"]},
+  {"arguments":"-I -S -B -X utf8 JointPower/step2/tests/business_queue.py","exit_code":0,"evidence":"<scenario>/queue.json"},
+  {"arguments":"-I -S -B -X utf8 JointPower/step2/tests/business_scope.py --case C D A","exit_code":0,"evidence":"<scenario>/metered_scope.json"},
+  {"arguments":"-I -S -B -X utf8 JointPower/step2/tests/business_scope.py --case B","exit_code":0,"evidence":"B_leap_2040/metered_scope.json"},
+  {"arguments":"-B -X utf8 JointPower/step2/tests/expand.py --case C D","exit_code":0,"evidence":"../expand/<code>/verification.json"},
+  {"arguments":"-B -X utf8 JointPower/step2/tests/expand.py --case A","exit_code":0,"evidence":"../expand/A/verification.json"},
+  {"arguments":"-B -X utf8 JointPower/step2/tests/expand.py --case B","exit_code":0,"evidence":"../expand/B/verification.json"},
+  {"arguments":"-I -S -B -X utf8 JointPower/step2/tests/business_offline.py","exit_code":0,"stdout":["C PASS 4 quarters 6 segments 92 active slot rows 3 full-source allocations","D PASS 2 quarters 3 segments 116 active slot rows 727 full-source allocations","B PASS 9 quarters 12 segments 4096 active slot rows 4863 full-source allocations","A PASS 12 quarters 28 segments 482816 active slot rows 38930 full-source allocations"]}
+ ]
+}

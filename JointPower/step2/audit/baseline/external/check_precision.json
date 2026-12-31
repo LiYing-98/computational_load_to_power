@@ -1,0 +1,751 @@
+{
+  "revision": "1.3.2",
+  "scope": "static_precision_and_eligibility",
+  "module": "JointPower/step1/revision_1_3_2/src/gpu.py",
+  "tested": 22,
+  "passed": 22,
+  "failed_ids": [],
+  "expected_rejections": 8,
+  "pass_all": true,
+  "rows": [
+    {
+      "id": "fp32_wrong_16",
+      "request_sha256": "a73835fa555d25fa9a7f2ca90f7326d9bc6ea87a97bb41edfd1d1e27c75dbf71",
+      "expected": {
+        "reject": "precision_bits"
+      },
+      "status": "rejected",
+      "reason": "precision conflict F3 x_model_benchmark_weight_precision vs F8 x_p5_precision_bits {'precision': [{'value': 'fp32', 'source': 'supplied', 'dependencies': [], 'record_key': 'x_model_benchmark_weight_precision'}], 'bits': [{'value': 16, 'source': 'supplied', 'dependencies': [], 'record_key': 'x_p5_precision_bits'}], 'expected_bits': 32, 'format': 'fp32', 'rule': 'JP1.3.2/static.3'}",
+      "met": true
+    },
+    {
+      "id": "fp32_wrong_8",
+      "request_sha256": "a5bf8cc4e7750ee4c62b36ff39ac4caafd857965fc34862135bf752ebdc82c18",
+      "expected": {
+        "reject": "precision_bits"
+      },
+      "status": "rejected",
+      "reason": "precision conflict F3 x_model_benchmark_weight_precision vs F8 x_p5_precision_bits {'precision': [{'value': 'fp32', 'source': 'supplied', 'dependencies': [], 'record_key': 'x_model_benchmark_weight_precision'}], 'bits': [{'value': 8, 'source': 'supplied', 'dependencies': [], 'record_key': 'x_p5_precision_bits'}], 'expected_bits': 32, 'format': 'fp32', 'rule': 'JP1.3.2/static.3'}",
+      "met": true
+    },
+    {
+      "id": "fp32_wrong_4",
+      "request_sha256": "302b1326046abc088ba792c89835d7725c9d7ae902d4d4e6dee0e13207493940",
+      "expected": {
+        "reject": "precision_bits"
+      },
+      "status": "rejected",
+      "reason": "precision conflict F3 x_model_benchmark_weight_precision vs F8 x_p5_precision_bits {'precision': [{'value': 'fp32', 'source': 'supplied', 'dependencies': [], 'record_key': 'x_model_benchmark_weight_precision'}], 'bits': [{'value': 4, 'source': 'supplied', 'dependencies': [], 'record_key': 'x_p5_precision_bits'}], 'expected_bits': 32, 'format': 'fp32', 'rule': 'JP1.3.2/static.3'}",
+      "met": true
+    },
+    {
+      "id": "fp32_missing_peak",
+      "request_sha256": "c15cb06aa2e4e8a96c99f3bd5d3116dad8b1ad3420f3273161c8ae07298eec10",
+      "expected": {
+        "available": false,
+        "pairs": [],
+        "prompts": [
+          "x_hardware_precision_matched_peak_compute_tflops"
+        ],
+        "missing": [
+          "x_hardware_precision_matched_peak_compute_tflops"
+        ],
+        "units": [
+          "TFLOP/s/GPU"
+        ],
+        "bits": 32,
+        "total_bytes": 500000000000,
+        "absent_peak": true
+      },
+      "status": "returned",
+      "actual": {
+        "available": false,
+        "pairs": [],
+        "pair_count": 0,
+        "prompts": [
+          "x_hardware_precision_matched_peak_compute_tflops"
+        ],
+        "units": [
+          "TFLOP/s/GPU"
+        ],
+        "missing": [
+          "x_hardware_precision_matched_peak_compute_tflops"
+        ],
+        "absent_peak": true,
+        "bits": 32.0,
+        "total_bytes": 500000000000.0
+      },
+      "different": [],
+      "met": true
+    },
+    {
+      "id": "fp32_peak_null",
+      "request_sha256": "e32452679c03582b7f04916949327d48b263804f944e0073bc0120bbafb22354",
+      "expected": {
+        "available": true,
+        "pairs": [
+          "L0+B0",
+          "L0+B1"
+        ],
+        "prompts": [],
+        "bits": 32,
+        "total_bytes": 500000000000,
+        "peak": null
+      },
+      "status": "returned",
+      "actual": {
+        "available": true,
+        "pairs": [
+          "L0+B0",
+          "L0+B1"
+        ],
+        "pair_count": 2,
+        "prompts": [],
+        "units": [],
+        "missing": [],
+        "absent_peak": false,
+        "bits": 32.0,
+        "total_bytes": 500000000000.0,
+        "peak": null
+      },
+      "different": [],
+      "met": true
+    },
+    {
+      "id": "fp32_peak_value",
+      "request_sha256": "f13f81e588457ec5beb027bcd2fa28e564575043953ed3d686e9dc6d3d63fcb3",
+      "expected": {
+        "available": true,
+        "pairs": [
+          "L0+B0",
+          "L0+B1"
+        ],
+        "prompts": [],
+        "bits": 32,
+        "total_bytes": 500000000000,
+        "peak": 77.5
+      },
+      "status": "returned",
+      "actual": {
+        "available": true,
+        "pairs": [
+          "L0+B0",
+          "L0+B1"
+        ],
+        "pair_count": 2,
+        "prompts": [],
+        "units": [],
+        "missing": [],
+        "absent_peak": false,
+        "bits": 32.0,
+        "total_bytes": 500000000000.0,
+        "peak": 77.5
+      },
+      "different": [],
+      "met": true
+    },
+    {
+      "id": "fp32_peak_zero",
+      "request_sha256": "831d85a0d3c4ced52da80b22aa7fb3f7ba515b9c831a3a332fa8c7f2d9660a50",
+      "expected": {
+        "reject": "peak"
+      },
+      "status": "rejected",
+      "reason": "invalid sign x_hardware_precision_matched_peak_compute_tflops",
+      "met": true
+    },
+    {
+      "id": "fp32_peak_bool",
+      "request_sha256": "4341cc3d3cc72f3e8c9237f7f52ba2553a39a36b5b88d8873d08bec24425d2be",
+      "expected": {
+        "reject": "peak"
+      },
+      "status": "rejected",
+      "reason": "invalid number x_hardware_precision_matched_peak_compute_tflops",
+      "met": true
+    },
+    {
+      "id": "bfloat16_derived",
+      "request_sha256": "1bb8a34a120c26aef2ca6314dd455decc748ec18ce9d4523af57e222b4d96a4c",
+      "expected": {
+        "available": true,
+        "pairs": [
+          "L0+B0",
+          "L0+B1"
+        ],
+        "prompts": [],
+        "bits": 16,
+        "total_bytes": 250000000000,
+        "peak": 2250
+      },
+      "status": "returned",
+      "actual": {
+        "available": true,
+        "pairs": [
+          "L0+B0",
+          "L0+B1"
+        ],
+        "pair_count": 2,
+        "prompts": [],
+        "units": [],
+        "missing": [],
+        "absent_peak": false,
+        "bits": 16.0,
+        "total_bytes": 250000000000.0,
+        "peak": 2250.0
+      },
+      "different": [],
+      "met": true
+    },
+    {
+      "id": "bfloat16_wrong",
+      "request_sha256": "67a25641c12a70397f9e3be6517cab674947ad7c486685b1c84d13601be38f85",
+      "expected": {
+        "reject": "precision_bits"
+      },
+      "status": "rejected",
+      "reason": "precision conflict F3 x_model_benchmark_weight_precision vs F8 x_p5_precision_bits {'precision': [{'value': 'bfloat16', 'source': 'supplied', 'dependencies': [], 'record_key': 'x_model_benchmark_weight_precision'}], 'bits': [{'value': 8, 'source': 'supplied', 'dependencies': [], 'record_key': 'x_p5_precision_bits'}], 'expected_bits': 16, 'format': 'bfloat16', 'rule': 'JP1.3.2/static.3'}",
+      "met": true
+    },
+    {
+      "id": "fp8_derived",
+      "request_sha256": "f43c28fc41f9444a8a4a6be270a3539a18c0d634f9bdc35cecc77ca795f89905",
+      "expected": {
+        "available": true,
+        "pairs": [
+          "L0+B0",
+          "L0+B1"
+        ],
+        "prompts": [],
+        "bits": 8,
+        "total_bytes": 125000000000,
+        "peak": 4500
+      },
+      "status": "returned",
+      "actual": {
+        "available": true,
+        "pairs": [
+          "L0+B0",
+          "L0+B1"
+        ],
+        "pair_count": 2,
+        "prompts": [],
+        "units": [],
+        "missing": [],
+        "absent_peak": false,
+        "bits": 8.0,
+        "total_bytes": 125000000000.0,
+        "peak": 4500.0
+      },
+      "different": [],
+      "met": true
+    },
+    {
+      "id": "fp8_wrong",
+      "request_sha256": "085ad2517b92c824376102478c56d68cfb2bd0bcd56705e46a10b4e92602deea",
+      "expected": {
+        "reject": "precision_bits"
+      },
+      "status": "rejected",
+      "reason": "precision conflict F3 x_model_benchmark_weight_precision vs F8 x_p5_precision_bits {'precision': [{'value': 'fp8', 'source': 'supplied', 'dependencies': [], 'record_key': 'x_model_benchmark_weight_precision'}], 'bits': [{'value': 16, 'source': 'supplied', 'dependencies': [], 'record_key': 'x_p5_precision_bits'}], 'expected_bits': 8, 'format': 'fp8', 'rule': 'JP1.3.2/static.3'}",
+      "met": true
+    },
+    {
+      "id": "mxfp4_derived",
+      "request_sha256": "ec82ca6a91059a2c3f7015c0c7906f17c0108f1a72a4d540b210b2e4d86d4835",
+      "expected": {
+        "available": true,
+        "pairs": [
+          "L0+B0",
+          "L0+B1"
+        ],
+        "prompts": [],
+        "bits": 4,
+        "total_bytes": 62500000000,
+        "peak": 9000
+      },
+      "status": "returned",
+      "actual": {
+        "available": true,
+        "pairs": [
+          "L0+B0",
+          "L0+B1"
+        ],
+        "pair_count": 2,
+        "prompts": [],
+        "units": [],
+        "missing": [],
+        "absent_peak": false,
+        "bits": 4.0,
+        "total_bytes": 62500000000.0,
+        "peak": 9000.0
+      },
+      "different": [],
+      "met": true
+    },
+    {
+      "id": "mxfp4_wrong",
+      "request_sha256": "6ae1218ede014669ec8c8542f373f76304421e2d7059e3cdcf7b3f6ebea74b8a",
+      "expected": {
+        "reject": "precision_bits"
+      },
+      "status": "rejected",
+      "reason": "precision conflict F3 x_model_benchmark_weight_precision vs F8 x_p5_precision_bits {'precision': [{'value': 'mxfp4', 'source': 'supplied', 'dependencies': [], 'record_key': 'x_model_benchmark_weight_precision'}], 'bits': [{'value': 8, 'source': 'supplied', 'dependencies': [], 'record_key': 'x_p5_precision_bits'}], 'expected_bits': 4, 'format': 'mxfp4', 'rule': 'JP1.3.2/static.3'}",
+      "met": true
+    },
+    {
+      "id": "H100_mxfp4",
+      "request_sha256": "9db94a8c6c952971ba4835aa3d67484c5b081456aa937b8df9b51b29bc31b78e",
+      "expected": {
+        "available": true,
+        "pair_count": 30,
+        "prompts": [],
+        "peak": null,
+        "bits": 4
+      },
+      "status": "returned",
+      "actual": {
+        "available": true,
+        "pairs": [
+          "L0+B0",
+          "L0+B1",
+          "L0+B2",
+          "L0+B3",
+          "L0+B4",
+          "L0+B5",
+          "L0A+B0",
+          "L0A+B1",
+          "L0A+B2",
+          "L0A+B3",
+          "L0A+B4",
+          "L0A+B5",
+          "L1+B0",
+          "L1+B1",
+          "L1+B2",
+          "L1+B3",
+          "L1+B4",
+          "L1+B5",
+          "L2+B0",
+          "L2+B1",
+          "L2+B2",
+          "L2+B3",
+          "L2+B4",
+          "L2+B5",
+          "L3+B0",
+          "L3+B1",
+          "L3+B2",
+          "L3+B3",
+          "L3+B4",
+          "L3+B5"
+        ],
+        "pair_count": 30,
+        "prompts": [],
+        "units": [],
+        "missing": [],
+        "absent_peak": false,
+        "bits": 4.0,
+        "total_bytes": 58500000000.0,
+        "peak": null
+      },
+      "different": [],
+      "met": true
+    },
+    {
+      "id": "missing_p90",
+      "request_sha256": "1a9438f1f860ca64cb9c53d01f034aef877b031e178de205b928e522992c7c9c",
+      "expected": {
+        "available": false,
+        "pair_count": 20,
+        "prompts": [
+          "x_workload_benchmark_input_tokens_p90"
+        ]
+      },
+      "status": "returned",
+      "actual": {
+        "available": false,
+        "pairs": [
+          "L0+B0",
+          "L0+B1",
+          "L0+B2",
+          "L0+B3",
+          "L0+B4",
+          "L0A+B0",
+          "L0A+B1",
+          "L0A+B2",
+          "L0A+B3",
+          "L0A+B4",
+          "L1+B0",
+          "L1+B1",
+          "L1+B2",
+          "L1+B3",
+          "L1+B4",
+          "L2+B0",
+          "L2+B1",
+          "L2+B2",
+          "L2+B3",
+          "L2+B4"
+        ],
+        "pair_count": 20,
+        "prompts": [
+          "x_workload_benchmark_input_tokens_p90"
+        ],
+        "units": [
+          "tokens/request"
+        ],
+        "missing": [
+          "x_workload_benchmark_input_tokens_p90"
+        ],
+        "absent_peak": false,
+        "bits": 16.0,
+        "total_bytes": 470000000000.0,
+        "peak": 2250.0
+      },
+      "different": [],
+      "met": true
+    },
+    {
+      "id": "explicit_null_p90",
+      "request_sha256": "81cd85c1b1937083812b6cb510e45a5afe9685c1f87bf5479386e7cf3bbf7240",
+      "expected": {
+        "available": true,
+        "pair_count": 24,
+        "prompts": []
+      },
+      "status": "returned",
+      "actual": {
+        "available": true,
+        "pairs": [
+          "L0+B0",
+          "L0+B1",
+          "L0+B2",
+          "L0+B3",
+          "L0+B4",
+          "L0+B5",
+          "L0A+B0",
+          "L0A+B1",
+          "L0A+B2",
+          "L0A+B3",
+          "L0A+B4",
+          "L0A+B5",
+          "L1+B0",
+          "L1+B1",
+          "L1+B2",
+          "L1+B3",
+          "L1+B4",
+          "L1+B5",
+          "L2+B0",
+          "L2+B1",
+          "L2+B2",
+          "L2+B3",
+          "L2+B4",
+          "L2+B5"
+        ],
+        "pair_count": 24,
+        "prompts": [],
+        "units": [],
+        "missing": [],
+        "absent_peak": false,
+        "bits": 16.0,
+        "total_bytes": 470000000000.0,
+        "peak": 2250.0
+      },
+      "different": [],
+      "met": true
+    },
+    {
+      "id": "no_KV",
+      "request_sha256": "c3e4732998d2ff2442300cae1cb1b9371a639ca04cfc1c7b01eaa98aaf1d318d",
+      "expected": {
+        "available": true,
+        "pair_count": 30,
+        "prompts": []
+      },
+      "status": "returned",
+      "actual": {
+        "available": true,
+        "pairs": [
+          "L0+B0",
+          "L0+B1",
+          "L0+B2",
+          "L0+B3",
+          "L0+B4",
+          "L0+B5",
+          "L0A+B0",
+          "L0A+B1",
+          "L0A+B2",
+          "L0A+B3",
+          "L0A+B4",
+          "L0A+B5",
+          "L1+B0",
+          "L1+B1",
+          "L1+B2",
+          "L1+B3",
+          "L1+B4",
+          "L1+B5",
+          "L2+B0",
+          "L2+B1",
+          "L2+B2",
+          "L2+B3",
+          "L2+B4",
+          "L2+B5",
+          "L3+B0",
+          "L3+B1",
+          "L3+B2",
+          "L3+B3",
+          "L3+B4",
+          "L3+B5"
+        ],
+        "pair_count": 30,
+        "prompts": [],
+        "units": [],
+        "missing": [],
+        "absent_peak": false,
+        "bits": 16.0,
+        "total_bytes": 470000000000.0,
+        "peak": 2250.0
+      },
+      "different": [],
+      "met": true
+    },
+    {
+      "id": "no_expert_basis",
+      "request_sha256": "510d690eb38a580378d723724687fbf514b9fc15821e6ce8f4050f9b541cd1fe",
+      "expected": {
+        "available": true,
+        "pair_count": 30,
+        "prompts": []
+      },
+      "status": "returned",
+      "actual": {
+        "available": true,
+        "pairs": [
+          "L0+B0",
+          "L0+B1",
+          "L0+B2",
+          "L0+B3",
+          "L0+B4",
+          "L0+B5",
+          "L0A+B0",
+          "L0A+B1",
+          "L0A+B2",
+          "L0A+B3",
+          "L0A+B4",
+          "L0A+B5",
+          "L1+B0",
+          "L1+B1",
+          "L1+B2",
+          "L1+B3",
+          "L1+B4",
+          "L1+B5",
+          "L2+B0",
+          "L2+B1",
+          "L2+B2",
+          "L2+B3",
+          "L2+B4",
+          "L2+B5",
+          "L3+B0",
+          "L3+B1",
+          "L3+B2",
+          "L3+B3",
+          "L3+B4",
+          "L3+B5"
+        ],
+        "pair_count": 30,
+        "prompts": [],
+        "units": [],
+        "missing": [],
+        "absent_peak": false,
+        "bits": 16.0,
+        "total_bytes": 470000000000.0,
+        "peak": 2250.0
+      },
+      "different": [],
+      "met": true
+    },
+    {
+      "id": "strip_six",
+      "request_sha256": "5a5b5858a253ebe758a8683ec5882efefa5ad2a1f932379d28da37e6c5d8aafd",
+      "expected": {
+        "available": true,
+        "pair_count": 36,
+        "prompts": []
+      },
+      "status": "returned",
+      "actual": {
+        "available": true,
+        "pairs": [
+          "L0+B0",
+          "L0+B1",
+          "L0+B2",
+          "L0+B3",
+          "L0+B4",
+          "L0+B5",
+          "L0A+B0",
+          "L0A+B1",
+          "L0A+B2",
+          "L0A+B3",
+          "L0A+B4",
+          "L0A+B5",
+          "L1+B0",
+          "L1+B1",
+          "L1+B2",
+          "L1+B3",
+          "L1+B4",
+          "L1+B5",
+          "L2+B0",
+          "L2+B1",
+          "L2+B2",
+          "L2+B3",
+          "L2+B4",
+          "L2+B5",
+          "L3+B0",
+          "L3+B1",
+          "L3+B2",
+          "L3+B3",
+          "L3+B4",
+          "L3+B5",
+          "L4+B0",
+          "L4+B1",
+          "L4+B2",
+          "L4+B3",
+          "L4+B4",
+          "L4+B5"
+        ],
+        "pair_count": 36,
+        "prompts": [],
+        "units": [],
+        "missing": [],
+        "absent_peak": false,
+        "bits": 16.0,
+        "total_bytes": 470000000000.0,
+        "peak": 2250.0
+      },
+      "different": [],
+      "met": true
+    },
+    {
+      "id": "pending_L0",
+      "request_sha256": "173e373fcef6b4f29b59a8bd9ab12f30742ab3ef57a42cf1a85addb97100ae6d",
+      "expected": {
+        "available": true,
+        "pair_count": 30,
+        "prompts": []
+      },
+      "status": "returned",
+      "actual": {
+        "available": true,
+        "pairs": [
+          "L0+B0",
+          "L0+B1",
+          "L0+B2",
+          "L0+B3",
+          "L0+B4",
+          "L0+B5",
+          "L0A+B0",
+          "L0A+B1",
+          "L0A+B2",
+          "L0A+B3",
+          "L0A+B4",
+          "L0A+B5",
+          "L1+B0",
+          "L1+B1",
+          "L1+B2",
+          "L1+B3",
+          "L1+B4",
+          "L1+B5",
+          "L2+B0",
+          "L2+B1",
+          "L2+B2",
+          "L2+B3",
+          "L2+B4",
+          "L2+B5",
+          "L3+B0",
+          "L3+B1",
+          "L3+B2",
+          "L3+B3",
+          "L3+B4",
+          "L3+B5"
+        ],
+        "pair_count": 30,
+        "prompts": [],
+        "units": [],
+        "missing": [],
+        "absent_peak": false,
+        "bits": 16.0,
+        "total_bytes": 470000000000.0,
+        "peak": 2250.0
+      },
+      "different": [],
+      "met": true
+    },
+    {
+      "id": "pending_L4",
+      "request_sha256": "b2ff025db98625f3c4638b2d6ba23b5efda18fd33677bb09abe48e3f2c2f5554",
+      "expected": {
+        "available": false,
+        "pair_count": 30,
+        "prompts": [
+          "context.model_type"
+        ]
+      },
+      "status": "returned",
+      "actual": {
+        "available": false,
+        "pairs": [
+          "L0+B0",
+          "L0+B1",
+          "L0+B2",
+          "L0+B3",
+          "L0+B4",
+          "L0+B5",
+          "L0A+B0",
+          "L0A+B1",
+          "L0A+B2",
+          "L0A+B3",
+          "L0A+B4",
+          "L0A+B5",
+          "L1+B0",
+          "L1+B1",
+          "L1+B2",
+          "L1+B3",
+          "L1+B4",
+          "L1+B5",
+          "L2+B0",
+          "L2+B1",
+          "L2+B2",
+          "L2+B3",
+          "L2+B4",
+          "L2+B5",
+          "L3+B0",
+          "L3+B1",
+          "L3+B2",
+          "L3+B3",
+          "L3+B4",
+          "L3+B5"
+        ],
+        "pair_count": 30,
+        "prompts": [
+          "context.model_type"
+        ],
+        "units": [
+          "category"
+        ],
+        "missing": [
+          "x_p5_decode_one_token_flop_mean_context",
+          "x_p5_kv_max_request_bytes",
+          "x_p5_kv_mean_request_bytes",
+          "x_p5_kv_p95_request_bytes",
+          "x_p5_prefill_attention_flop_per_request",
+          "x_p5_prefill_mlp_flop_per_request",
+          "x_p5_prefill_projection_flop_per_request"
+        ],
+        "absent_peak": false,
+        "bits": 16.0,
+        "total_bytes": 470000000000.0,
+        "peak": 2250.0
+      },
+      "different": [],
+      "met": true
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+id,criterion,status,tested,passed,expected_rejections,max_diff,unit,evidence_type,evidence_path
+J01.01,只读保护件初末 SHA-256,PASS,44922,44922,0,0,项,摘要与本地发布回读,audit/baseline/preservation.json
+J01.02,精度 22、断点 19、跨机正例 10 与拒绝 7,PASS,58,58,7,0,项,专业实调,audit/baseline/external/external.json
+J01.03,98 例既有输出归档比较,PASS,98,98,0,7.105427357601002e-15,数值,原件离线,audit/baseline/external/compare_98.json
+J01.04,1940 摘要与封存证据独立核算,PASS,1940,1940,0,0,项,原件离线,logs/old_offline.log
+J02.01,A 原始文件、日历与精确比例,PASS,9,9,0,0,项,随包检查器,audit/baseline/input_A.json
+J02.02,A 原始物理槽位核对,PASS,9527920,9527920,0,0,项,原件独立算术,audit/business/A_baseline_2025/verification.json
+J02.03,B 原始文件、日历与精确比例,PASS,9,9,0,0,项,随包检查器,audit/baseline/input_B.json
+J02.04,B 原始物理槽位核对,PASS,1219036,1219036,0,0,项,原件独立算术,audit/business/B_leap_2040/verification.json
+J02.05,C 原始文件、日历与精确比例,PASS,9,9,0,0,项,随包检查器,audit/baseline/input_C.json
+J02.06,C 原始物理槽位核对,PASS,22,22,0,0,项,原件独立算术,audit/business/C_crossday/verification.json
+J02.07,D 原始文件、日历与精确比例,PASS,9,9,0,0,项,随包检查器,audit/baseline/input_D.json
+J02.08,D 原始物理槽位核对,PASS,84356,84356,0,0,项,原件独立算术,audit/business/custom_example/verification.json
+J02.09,缺块、重复、混版与原始输入反例,PASS,21,21,21,0,项,拒绝实测,audit/business/negative.json
+J03.01,原样、绑定和错配拒绝,PASS,24,24,18,0,项,实调与反例,audit/choices/check.json
+J04.01,36 对 × 5 比例、词表和执行量,PASS,212,212,23,0,项,实调与反例,audit/choices/check.json
+J05.01,跨机逐卡、缓存与分项变体,PASS,27,27,14,3.637978807091713e-12,W,实调与篡改,audit/hosts/check.json
+J06.01,原生与扩展 84、均值对照 17、空表与反例,PASS,136,136,34,0,项,专业实调,audit/hosts/check.json
+J06.02,C 设备派生、无任务与换卡,PASS,11,11,1,0,项,派生实调,audit/hosts/variants.csv
+J07.01,全链和原 290 段功率与热态,PASS,290,290,0,1.7763568394002505e-15,kW,公开接口与年度对照,audit/independent_C_base.json
+J07.02,C 全期逐刻、逐小时交换和业务占用,PASS,360,360,0,0,项,外部验收,logs/external_C.json
+J08.01,C 连续与多进程对账,PASS,587,587,0,0,kWh,整算与重启,audit/equal_C.json
+J11.01,B 全期逐刻、逐小时交换和业务占用,PASS,43920,43920,0,0,项,外部验收,logs/external_B.json
+J11.02,B 连续与多进程对账,PASS,15,15,0,0,kWh,整算与重启,audit/equal_B.json
+J12.01,A 全期逐刻、逐小时交换和业务占用,PASS,43800,43800,0,0,项,外部验收,logs/external_A.json
+J12.02,A 连续与多进程对账,PASS,15,15,0,0,kWh,整算与重启,audit/equal_A.json
+J08.02,未完积分窗、未来气象与断点变更,PASS,16,16,14,0,项,进程实调,audit/state/proof.json
+J09.01,天气、控制、前缀失效与修复,PASS,42,42,13,0,项,冻结实调,audit/plant/core/summary.json
+J09.02,气象映射、原控制子步与短缺回放,PASS,135370,135370,0,3.637978807091713e-12,kW,逐段独立复算,audit/plant/check.json
+J10.01,A 样窗逐卡、整机独立展开,PASS,28,28,0,3.637978807091713e-12,kW,真实实体展开,audit/expand/A/verification.json
+J10.02,B 样窗逐卡、整机独立展开,PASS,12,12,0,1.1368683772161603e-13,kW,真实实体展开,audit/expand/B/verification.json
+J10.03,C 样窗逐卡、整机独立展开,PASS,6,6,0,0.0,kW,真实实体展开,audit/expand/C/verification.json
+J10.04,D 样窗逐卡、整机独立展开,PASS,3,3,0,0.0,kW,真实实体展开,audit/expand/D/verification.json
+J10.05,部署、主机、槽和原始分配追查,PASS,4,4,0,0,项,接口实调,audit/traces.json.gz
+J13.01,D 运行与未运行计量核对,PASS,916,916,0,0,项,年度结构、三日实调,audit/business/custom_example/metered_scope.json
+J14.01,A_baseline_2025/base 全事件、汇总及4项篡改,PASS,87780,87780,4,1.6242265701293945e-06,kWh,无权重独立算术,audit/independent_A_base.json
+J14.02,A_baseline_2025/high 全事件、汇总及4项篡改,PASS,87780,87780,4,1.6242265701293945e-06,kWh,无权重独立算术,audit/independent_A_high.json
+J14.03,A_baseline_2025/low 全事件、汇总及4项篡改,PASS,87780,87780,4,1.7434358596801758e-06,kWh,无权重独立算术,audit/independent_A_low.json
+J14.04,A_baseline_2025/restart 全事件、汇总及4项篡改,PASS,87780,87780,4,1.6242265701293945e-06,kWh,无权重独立算术,audit/independent_A_restart.json
+J14.05,B_leap_2040/base 全事件、汇总及4项篡改,PASS,41571,41571,4,3.902241587638855e-07,kWh,无权重独立算术,audit/independent_B_base.json
+J14.06,B_leap_2040/high 全事件、汇总及4项篡改,PASS,41571,41571,4,6.640329957008362e-07,kWh,无权重独立算术,audit/independent_B_high.json
+J14.07,B_leap_2040/low 全事件、汇总及4项篡改,PASS,41571,41571,4,1.0337680578231812e-07,kWh,无权重独立算术,audit/independent_B_low.json
+J14.08,B_leap_2040/restart 全事件、汇总及4项篡改,PASS,41571,41571,4,3.902241587638855e-07,kWh,无权重独立算术,audit/independent_B_restart.json
+J14.09,C_crossday/base 全事件、汇总及4项篡改,PASS,294,294,4,5.5706550483591855e-12,kWh,无权重独立算术,audit/independent_C_base.json
+J14.10,custom_example/base 全事件、汇总及4项篡改,PASS,308,308,4,2.2737367544323206e-11,kWh,无权重独立算术,audit/independent_D_base.json
+J15.01,A 全年原始、低、高压力轨迹,PASS,263328,263328,0,4.209578037261963e-07,kWh,原模型和独立算术,audit/stress/check.json
+J15.02,B 全年原始、低、高压力轨迹,PASS,124701,124701,0,1.210719347000122e-08,kWh,原模型和独立算术,audit/stress/check.json
+J16.01,新路径无权重复核,PASS,15,15,0,0,项,新目录独立执行,audit/delivery/independent.json
+J16.02,交付载荷分卷、复原与损坏检出,PASS,757,757,3,0,项,预打包回读，正式包见包外 receipt,audit/delivery/roundtrip.json
