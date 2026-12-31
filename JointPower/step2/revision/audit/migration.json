@@ -1,0 +1,1309 @@
+{
+ "status": "PASS",
+ "cases": [
+  {
+   "id": "migrate.C.preserve",
+   "criterion": "R3.12",
+   "expected": "matches published template except file names",
+   "actual": {
+    "version": "JP2R-migration-1",
+    "status": "VALIDATED_TEMPLATE",
+    "policy": "preserve",
+    "scope": "static migration only",
+    "formal": false,
+    "scenario_id": "C_crossday",
+    "source": {
+     "binding": {
+      "file": "C.json",
+      "sha256": "3fcd5494f80f411498b6eaf042b25a25dbf6ef3d0160b0507799fca4bc936f13"
+     },
+     "hardware": {
+      "file": "hosts_C.json",
+      "sha256": "5f920642191b624985309c6f32bdc6a051d50db890af740de99f1e2882d4501a"
+     },
+     "site": {
+      "file": "site_C.json",
+      "sha256": "2a2b5827fce3d02f0d50f03f11face5031fe79b7b8d578277632a765fc469d52"
+     }
+    },
+    "workload": {
+     "business/manifest.json": "33a59d17f26c0423d60396273eccbcc9092fc84a71c669a05c2261e44922a08d",
+     "binding.json": "7f17afeb45050f18ed3f7caf6e3e4c25f0f27ce5efdb62ce7149be53dc6eab8c",
+     "business/inference_groups.csv": "7e79f7aa6ae02824f97972ac90c57fd162a1eaea4a32e064d617842272a458f6",
+     "inventory.csv": "0aa26b80ab7e3226191ca47a6d73b8fb69ee483622642832a8316fb264064890"
+    },
+    "changes": [
+     {
+      "path": "spec.control.initial_C",
+      "raw": 24,
+      "source": "initial.T_C",
+      "status": "derived"
+     },
+     {
+      "path": "spec.control.q_initial",
+      "raw": 0,
+      "source": "initial.Q_prev_kW",
+      "status": "derived"
+     },
+     {
+      "path": "spec.control.hold_s",
+      "raw": 300,
+      "status": "retired",
+      "reason": "unused by cooling21/2.1.2"
+     },
+     {
+      "path": "spec.control.recovery_tol_K",
+      "raw": 0.1,
+      "status": "retired",
+      "reason": "unused by cooling21/2.1.2"
+     },
+     {
+      "path": "spec.control.recovery_tol_kWe",
+      "raw": 1,
+      "status": "retired",
+      "reason": "unused by cooling21/2.1.2"
+     },
+     {
+      "path": "hardware",
+      "raw": "hosts_C.json",
+      "effective": "device.json",
+      "status": "renamed"
+     },
+     {
+      "path": "site",
+      "raw": "site_C.json",
+      "effective": "plant.json",
+      "status": "renamed"
+     },
+     {
+      "path": "stress.json",
+      "status": "not_copied",
+      "reason": "no experiment selected during migration; supply validated revision design separately"
+     },
+     {
+      "path": "precision.json",
+      "status": "not_copied",
+      "reason": "revision uses its pinned professional vocabulary and aliases"
+     },
+     {
+      "path": "runtime",
+      "status": "not_copied",
+      "reason": "set run name, duration, recovery cuts, detail and cache explicitly on the new run"
+     }
+    ],
+    "before": {
+     "origin": "explicit",
+     "source": "actual_limit",
+     "effective_W": 750,
+     "label": "explicit → actual_limit 750 W/card; no performance feedback"
+    },
+    "after": {
+     "origin": "explicit",
+     "source": "actual_limit",
+     "effective_W": 750,
+     "label": "explicit → actual_limit 750 W/card; no performance feedback"
+    },
+    "inputs": [
+     "scenario.json",
+     "device.json",
+     "plant.json"
+    ],
+    "sha256": {
+     "device.json": "cba36d10100e139f5544a69729ff6d5dcb01b8d8db8daf83294bd975b53cace4",
+     "plant.json": "d0bdb281c4ee35c4e38ca31fe12b957a362c940dbfa1bbd10fddf26edf72cd7c",
+     "scenario.json": "3b3fbad208fa6fd5bcefc1981e0f4f01d3fb5d2700f62d31debad05ed798fbbf"
+    }
+   },
+   "status": "PASS",
+   "negative": false,
+   "error": null,
+   "command": "python -B -X utf8 tests/migration.py",
+   "layer": "converter"
+  },
+  {
+   "id": "migrate.C.rated",
+   "criterion": "R3.12",
+   "expected": "matches published template except file names",
+   "actual": {
+    "version": "JP2R-migration-1",
+    "status": "VALIDATED_TEMPLATE",
+    "policy": "rated",
+    "scope": "static migration only",
+    "formal": false,
+    "scenario_id": "C_crossday",
+    "source": {
+     "binding": {
+      "file": "C.json",
+      "sha256": "3fcd5494f80f411498b6eaf042b25a25dbf6ef3d0160b0507799fca4bc936f13"
+     },
+     "hardware": {
+      "file": "hosts_C.json",
+      "sha256": "5f920642191b624985309c6f32bdc6a051d50db890af740de99f1e2882d4501a"
+     },
+     "site": {
+      "file": "site_C.json",
+      "sha256": "2a2b5827fce3d02f0d50f03f11face5031fe79b7b8d578277632a765fc469d52"
+     }
+    },
+    "workload": {
+     "business/manifest.json": "33a59d17f26c0423d60396273eccbcc9092fc84a71c669a05c2261e44922a08d",
+     "binding.json": "7f17afeb45050f18ed3f7caf6e3e4c25f0f27ce5efdb62ce7149be53dc6eab8c",
+     "business/inference_groups.csv": "7e79f7aa6ae02824f97972ac90c57fd162a1eaea4a32e064d617842272a458f6",
+     "inventory.csv": "0aa26b80ab7e3226191ca47a6d73b8fb69ee483622642832a8316fb264064890"
+    },
+    "changes": [
+     {
+      "path": "spec.control.initial_C",
+      "raw": 24,
+      "source": "initial.T_C",
+      "status": "derived"
+     },
+     {
+      "path": "spec.control.q_initial",
+      "raw": 0,
+      "source": "initial.Q_prev_kW",
+      "status": "derived"
+     },
+     {
+      "path": "spec.control.hold_s",
+      "raw": 300,
+      "status": "retired",
+      "reason": "unused by cooling21/2.1.2"
+     },
+     {
+      "path": "spec.control.recovery_tol_K",
+      "raw": 0.1,
+      "status": "retired",
+      "reason": "unused by cooling21/2.1.2"
+     },
+     {
+      "path": "spec.control.recovery_tol_kWe",
+      "raw": 1,
+      "status": "retired",
+      "reason": "unused by cooling21/2.1.2"
+     },
+     {
+      "path": "hardware.limit_W",
+      "status": "removed",
+      "raw": 750,
+      "reason": "rated explicitly selected; use target per-card TDP"
+     },
+     {
+      "path": "hardware.limit_basis",
+      "status": "removed",
+      "raw": "Synthetic power-cap experiment only: 75% of target TDP, not supplied by Workload. No performance feedback.",
+      "reason": "rated explicitly selected; use target per-card TDP"
+     },
+     {
+      "path": "hardware",
+      "raw": "hosts_C.json",
+      "effective": "device.json",
+      "status": "renamed"
+     },
+     {
+      "path": "site",
+      "raw": "site_C.json",
+      "effective": "plant.json",
+      "status": "renamed"
+     },
+     {
+      "path": "stress.json",
+      "status": "not_copied",
+      "reason": "no experiment selected during migration; supply validated revision design separately"
+     },
+     {
+      "path": "precision.json",
+      "status": "not_copied",
+      "reason": "revision uses its pinned professional vocabulary and aliases"
+     },
+     {
+      "path": "runtime",
+      "status": "not_copied",
+      "reason": "set run name, duration, recovery cuts, detail and cache explicitly on the new run"
+     }
+    ],
+    "before": {
+     "origin": "explicit",
+     "source": "actual_limit",
+     "effective_W": 750,
+     "label": "explicit → actual_limit 750 W/card; no performance feedback"
+    },
+    "after": {
+     "origin": "omitted",
+     "source": "TDP",
+     "effective_W": 1000,
+     "label": "omitted → TDP 1000 W/card; no performance feedback"
+    },
+    "inputs": [
+     "scenario.json",
+     "device.json",
+     "plant.json"
+    ],
+    "sha256": {
+     "device.json": "86b64893158daf484a83462ac496ae03d74515da4c6a924f10d259900d007a00",
+     "plant.json": "d0bdb281c4ee35c4e38ca31fe12b957a362c940dbfa1bbd10fddf26edf72cd7c",
+     "scenario.json": "3b3fbad208fa6fd5bcefc1981e0f4f01d3fb5d2700f62d31debad05ed798fbbf"
+    }
+   },
+   "status": "PASS",
+   "negative": false,
+   "error": null,
+   "command": "python -B -X utf8 tests/migration.py",
+   "layer": "converter"
+  },
+  {
+   "id": "migrate.D.preserve",
+   "criterion": "R3.12",
+   "expected": "matches published template except file names",
+   "actual": {
+    "version": "JP2R-migration-1",
+    "status": "VALIDATED_TEMPLATE",
+    "policy": "preserve",
+    "scope": "static migration only",
+    "formal": false,
+    "scenario_id": "custom_example",
+    "source": {
+     "binding": {
+      "file": "D.json",
+      "sha256": "e8311be9918d2b2c55fb23f865d1779ebd4b2103cacd253576f52580cedcda2f"
+     },
+     "hardware": {
+      "file": "hosts_D.json",
+      "sha256": "2f1f0365bb11e183b7c61e17bb8b213e43be1cb693aef473458085dd28320163"
+     },
+     "site": {
+      "file": "site_D.json",
+      "sha256": "504c52632dd93c1478224b5f24e5de1abb36de7f39c34914cf2756650becc5e7"
+     }
+    },
+    "workload": {
+     "business/manifest.json": "7dce992a0141859732c91a3002d119fde742d15acca4e18975eabfd133b7ac75",
+     "binding.json": "712f5986fab5a2d8a727d3afb7962f7f35fe2b60ded804d67aa08aa6318f9e59",
+     "business/inference_groups.csv": "d0cc6a994e4ab2a4db844b9d321f7c1f3c49fa11e0e2b49328633ff9ead23638",
+     "inventory.csv": "fcb9fa1414e11899de04f5ae4edd1d8a15d3a311fe80b56ad517d2b8ab8ad971"
+    },
+    "changes": [
+     {
+      "path": "spec.control.initial_C",
+      "raw": 24,
+      "source": "initial.T_C",
+      "status": "derived"
+     },
+     {
+      "path": "spec.control.q_initial",
+      "raw": 0,
+      "source": "initial.Q_prev_kW",
+      "status": "derived"
+     },
+     {
+      "path": "spec.control.hold_s",
+      "raw": 300,
+      "status": "retired",
+      "reason": "unused by cooling21/2.1.2"
+     },
+     {
+      "path": "spec.control.recovery_tol_K",
+      "raw": 0.1,
+      "status": "retired",
+      "reason": "unused by cooling21/2.1.2"
+     },
+     {
+      "path": "spec.control.recovery_tol_kWe",
+      "raw": 1,
+      "status": "retired",
+      "reason": "unused by cooling21/2.1.2"
+     },
+     {
+      "path": "hardware",
+      "raw": "hosts_D.json",
+      "effective": "device.json",
+      "status": "renamed"
+     },
+     {
+      "path": "site",
+      "raw": "site_D.json",
+      "effective": "plant.json",
+      "status": "renamed"
+     },
+     {
+      "path": "stress.json",
+      "status": "not_copied",
+      "reason": "no experiment selected during migration; supply validated revision design separately"
+     },
+     {
+      "path": "precision.json",
+      "status": "not_copied",
+      "reason": "revision uses its pinned professional vocabulary and aliases"
+     },
+     {
+      "path": "runtime",
+      "status": "not_copied",
+      "reason": "set run name, duration, recovery cuts, detail and cache explicitly on the new run"
+     }
+    ],
+    "before": {
+     "origin": "explicit",
+     "source": "actual_limit",
+     "effective_W": 750,
+     "label": "explicit → actual_limit 750 W/card; no performance feedback"
+    },
+    "after": {
+     "origin": "explicit",
+     "source": "actual_limit",
+     "effective_W": 750,
+     "label": "explicit → actual_limit 750 W/card; no performance feedback"
+    },
+    "inputs": [
+     "scenario.json",
+     "device.json",
+     "plant.json"
+    ],
+    "sha256": {
+     "device.json": "9ca32bfcde9fac72bc49f2198c380a99e32a91bd41a2b9155c981359de28be02",
+     "plant.json": "d6040bc87bd0b26963e03bb604da96ec7a2edf34e8a58e2de51b7ee5bf1f29c8",
+     "scenario.json": "9fb567ba41247fbe45aa28aec85a6c76dd47842c3b00e681b21f4638dadea7ad"
+    }
+   },
+   "status": "PASS",
+   "negative": false,
+   "error": null,
+   "command": "python -B -X utf8 tests/migration.py",
+   "layer": "converter"
+  },
+  {
+   "id": "migrate.D.rated",
+   "criterion": "R3.12",
+   "expected": "matches published template except file names",
+   "actual": {
+    "version": "JP2R-migration-1",
+    "status": "VALIDATED_TEMPLATE",
+    "policy": "rated",
+    "scope": "static migration only",
+    "formal": false,
+    "scenario_id": "custom_example",
+    "source": {
+     "binding": {
+      "file": "D.json",
+      "sha256": "e8311be9918d2b2c55fb23f865d1779ebd4b2103cacd253576f52580cedcda2f"
+     },
+     "hardware": {
+      "file": "hosts_D.json",
+      "sha256": "2f1f0365bb11e183b7c61e17bb8b213e43be1cb693aef473458085dd28320163"
+     },
+     "site": {
+      "file": "site_D.json",
+      "sha256": "504c52632dd93c1478224b5f24e5de1abb36de7f39c34914cf2756650becc5e7"
+     }
+    },
+    "workload": {
+     "business/manifest.json": "7dce992a0141859732c91a3002d119fde742d15acca4e18975eabfd133b7ac75",
+     "binding.json": "712f5986fab5a2d8a727d3afb7962f7f35fe2b60ded804d67aa08aa6318f9e59",
+     "business/inference_groups.csv": "d0cc6a994e4ab2a4db844b9d321f7c1f3c49fa11e0e2b49328633ff9ead23638",
+     "inventory.csv": "fcb9fa1414e11899de04f5ae4edd1d8a15d3a311fe80b56ad517d2b8ab8ad971"
+    },
+    "changes": [
+     {
+      "path": "spec.control.initial_C",
+      "raw": 24,
+      "source": "initial.T_C",
+      "status": "derived"
+     },
+     {
+      "path": "spec.control.q_initial",
+      "raw": 0,
+      "source": "initial.Q_prev_kW",
+      "status": "derived"
+     },
+     {
+      "path": "spec.control.hold_s",
+      "raw": 300,
+      "status": "retired",
+      "reason": "unused by cooling21/2.1.2"
+     },
+     {
+      "path": "spec.control.recovery_tol_K",
+      "raw": 0.1,
+      "status": "retired",
+      "reason": "unused by cooling21/2.1.2"
+     },
+     {
+      "path": "spec.control.recovery_tol_kWe",
+      "raw": 1,
+      "status": "retired",
+      "reason": "unused by cooling21/2.1.2"
+     },
+     {
+      "path": "hardware.limit_W",
+      "status": "removed",
+      "raw": 750,
+      "reason": "rated explicitly selected; use target per-card TDP"
+     },
+     {
+      "path": "hardware.limit_basis",
+      "status": "removed",
+      "raw": "Synthetic power-cap experiment only: 75% of target TDP, not supplied by Workload. No performance feedback.",
+      "reason": "rated explicitly selected; use target per-card TDP"
+     },
+     {
+      "path": "hardware",
+      "raw": "hosts_D.json",
+      "effective": "device.json",
+      "status": "renamed"
+     },
+     {
+      "path": "site",
+      "raw": "site_D.json",
+      "effective": "plant.json",
+      "status": "renamed"
+     },
+     {
+      "path": "stress.json",
+      "status": "not_copied",
+      "reason": "no experiment selected during migration; supply validated revision design separately"
+     },
+     {
+      "path": "precision.json",
+      "status": "not_copied",
+      "reason": "revision uses its pinned professional vocabulary and aliases"
+     },
+     {
+      "path": "runtime",
+      "status": "not_copied",
+      "reason": "set run name, duration, recovery cuts, detail and cache explicitly on the new run"
+     }
+    ],
+    "before": {
+     "origin": "explicit",
+     "source": "actual_limit",
+     "effective_W": 750,
+     "label": "explicit → actual_limit 750 W/card; no performance feedback"
+    },
+    "after": {
+     "origin": "omitted",
+     "source": "TDP",
+     "effective_W": 1000,
+     "label": "omitted → TDP 1000 W/card; no performance feedback"
+    },
+    "inputs": [
+     "scenario.json",
+     "device.json",
+     "plant.json"
+    ],
+    "sha256": {
+     "device.json": "b36a52522681bd3f49cb7faa694dccaedada487d1dff32fbd5bc8e49375edbb1",
+     "plant.json": "d6040bc87bd0b26963e03bb604da96ec7a2edf34e8a58e2de51b7ee5bf1f29c8",
+     "scenario.json": "9fb567ba41247fbe45aa28aec85a6c76dd47842c3b00e681b21f4638dadea7ad"
+    }
+   },
+   "status": "PASS",
+   "negative": false,
+   "error": null,
+   "command": "python -B -X utf8 tests/migration.py",
+   "layer": "converter"
+  },
+  {
+   "id": "migrate.A.preserve",
+   "criterion": "R3.12",
+   "expected": "matches published template except file names",
+   "actual": {
+    "version": "JP2R-migration-1",
+    "status": "VALIDATED_TEMPLATE",
+    "policy": "preserve",
+    "scope": "static migration only",
+    "formal": false,
+    "scenario_id": "A_baseline_2025",
+    "source": {
+     "binding": {
+      "file": "A.json",
+      "sha256": "0ba016111f14c54a8cf68bd4b15f713704cbb3211836ab44c242167fd0bbc6dc"
+     },
+     "hardware": {
+      "file": "hosts_A.json",
+      "sha256": "a3904dfbf93af16382e127e81528558e77b75c73cb757d7a3aad03a39796b611"
+     },
+     "site": {
+      "file": "site_A.json",
+      "sha256": "820beab44223a69d985471e148e0257360fec098d732a42d33ebb7166fc06416"
+     }
+    },
+    "workload": {
+     "business/manifest.json": "a72b68b6e39d5c5bf3466d837fcc03f1875fbeee779ca735d23a78d2b4548207",
+     "binding.json": "700d416106fe05d461a623a64d1859e1b7cbb88cf14fab4bac5cdd8739cd1286",
+     "business/inference_groups.csv": "ab456bca3393402737786278bca90c91722e1ae1eaea8dcdcdedf10eb98f8b31",
+     "inventory.csv": "7a5e8e40e1892bd01d507fd9f3854e26afcdb21d37324db9cbf9dc579998e772"
+    },
+    "changes": [
+     {
+      "path": "spec.control.initial_C",
+      "raw": 24,
+      "source": "initial.T_C",
+      "status": "derived"
+     },
+     {
+      "path": "spec.control.q_initial",
+      "raw": 0,
+      "source": "initial.Q_prev_kW",
+      "status": "derived"
+     },
+     {
+      "path": "spec.control.hold_s",
+      "raw": 300,
+      "status": "retired",
+      "reason": "unused by cooling21/2.1.2"
+     },
+     {
+      "path": "spec.control.recovery_tol_K",
+      "raw": 0.1,
+      "status": "retired",
+      "reason": "unused by cooling21/2.1.2"
+     },
+     {
+      "path": "spec.control.recovery_tol_kWe",
+      "raw": 1,
+      "status": "retired",
+      "reason": "unused by cooling21/2.1.2"
+     },
+     {
+      "path": "hardware",
+      "raw": "hosts_A.json",
+      "effective": "device.json",
+      "status": "renamed"
+     },
+     {
+      "path": "site",
+      "raw": "site_A.json",
+      "effective": "plant.json",
+      "status": "renamed"
+     },
+     {
+      "path": "stress.json",
+      "status": "not_copied",
+      "reason": "no experiment selected during migration; supply validated revision design separately"
+     },
+     {
+      "path": "precision.json",
+      "status": "not_copied",
+      "reason": "revision uses its pinned professional vocabulary and aliases"
+     },
+     {
+      "path": "runtime",
+      "status": "not_copied",
+      "reason": "set run name, duration, recovery cuts, detail and cache explicitly on the new run"
+     }
+    ],
+    "before": {
+     "origin": "explicit",
+     "source": "actual_limit",
+     "effective_W": 750,
+     "label": "explicit → actual_limit 750 W/card; no performance feedback"
+    },
+    "after": {
+     "origin": "explicit",
+     "source": "actual_limit",
+     "effective_W": 750,
+     "label": "explicit → actual_limit 750 W/card; no performance feedback"
+    },
+    "inputs": [
+     "scenario.json",
+     "device.json",
+     "plant.json"
+    ],
+    "sha256": {
+     "device.json": "854c8ebcc77911c34879344dea64ec8c9aeab93f87a1b3feaa74ee76d1301df5",
+     "plant.json": "f0c3a8e98e1f0a7c277749b35b2c14f7e7f36f7764839fd61f59a53bb10b3bd0",
+     "scenario.json": "eaf31992c78914178f4786df2ce8a3d6daba32aad61dc070a7ab9ddb7e080ec6"
+    }
+   },
+   "status": "PASS",
+   "negative": false,
+   "error": null,
+   "command": "python -B -X utf8 tests/migration.py",
+   "layer": "converter"
+  },
+  {
+   "id": "migrate.A.rated",
+   "criterion": "R3.12",
+   "expected": "matches published template except file names",
+   "actual": {
+    "version": "JP2R-migration-1",
+    "status": "VALIDATED_TEMPLATE",
+    "policy": "rated",
+    "scope": "static migration only",
+    "formal": false,
+    "scenario_id": "A_baseline_2025",
+    "source": {
+     "binding": {
+      "file": "A.json",
+      "sha256": "0ba016111f14c54a8cf68bd4b15f713704cbb3211836ab44c242167fd0bbc6dc"
+     },
+     "hardware": {
+      "file": "hosts_A.json",
+      "sha256": "a3904dfbf93af16382e127e81528558e77b75c73cb757d7a3aad03a39796b611"
+     },
+     "site": {
+      "file": "site_A.json",
+      "sha256": "820beab44223a69d985471e148e0257360fec098d732a42d33ebb7166fc06416"
+     }
+    },
+    "workload": {
+     "business/manifest.json": "a72b68b6e39d5c5bf3466d837fcc03f1875fbeee779ca735d23a78d2b4548207",
+     "binding.json": "700d416106fe05d461a623a64d1859e1b7cbb88cf14fab4bac5cdd8739cd1286",
+     "business/inference_groups.csv": "ab456bca3393402737786278bca90c91722e1ae1eaea8dcdcdedf10eb98f8b31",
+     "inventory.csv": "7a5e8e40e1892bd01d507fd9f3854e26afcdb21d37324db9cbf9dc579998e772"
+    },
+    "changes": [
+     {
+      "path": "spec.control.initial_C",
+      "raw": 24,
+      "source": "initial.T_C",
+      "status": "derived"
+     },
+     {
+      "path": "spec.control.q_initial",
+      "raw": 0,
+      "source": "initial.Q_prev_kW",
+      "status": "derived"
+     },
+     {
+      "path": "spec.control.hold_s",
+      "raw": 300,
+      "status": "retired",
+      "reason": "unused by cooling21/2.1.2"
+     },
+     {
+      "path": "spec.control.recovery_tol_K",
+      "raw": 0.1,
+      "status": "retired",
+      "reason": "unused by cooling21/2.1.2"
+     },
+     {
+      "path": "spec.control.recovery_tol_kWe",
+      "raw": 1,
+      "status": "retired",
+      "reason": "unused by cooling21/2.1.2"
+     },
+     {
+      "path": "hardware.limit_W",
+      "status": "removed",
+      "raw": 750,
+      "reason": "rated explicitly selected; use target per-card TDP"
+     },
+     {
+      "path": "hardware.limit_basis",
+      "status": "removed",
+      "raw": "Synthetic power-cap experiment only: 75% of target TDP, not supplied by Workload. No performance feedback.",
+      "reason": "rated explicitly selected; use target per-card TDP"
+     },
+     {
+      "path": "hardware",
+      "raw": "hosts_A.json",
+      "effective": "device.json",
+      "status": "renamed"
+     },
+     {
+      "path": "site",
+      "raw": "site_A.json",
+      "effective": "plant.json",
+      "status": "renamed"
+     },
+     {
+      "path": "stress.json",
+      "status": "not_copied",
+      "reason": "no experiment selected during migration; supply validated revision design separately"
+     },
+     {
+      "path": "precision.json",
+      "status": "not_copied",
+      "reason": "revision uses its pinned professional vocabulary and aliases"
+     },
+     {
+      "path": "runtime",
+      "status": "not_copied",
+      "reason": "set run name, duration, recovery cuts, detail and cache explicitly on the new run"
+     }
+    ],
+    "before": {
+     "origin": "explicit",
+     "source": "actual_limit",
+     "effective_W": 750,
+     "label": "explicit → actual_limit 750 W/card; no performance feedback"
+    },
+    "after": {
+     "origin": "omitted",
+     "source": "TDP",
+     "effective_W": 1000,
+     "label": "omitted → TDP 1000 W/card; no performance feedback"
+    },
+    "inputs": [
+     "scenario.json",
+     "device.json",
+     "plant.json"
+    ],
+    "sha256": {
+     "device.json": "202633acc6b4b8e87152a1f2536b4db7c45acdb2dd13ca22aff4b1d06eac8b75",
+     "plant.json": "f0c3a8e98e1f0a7c277749b35b2c14f7e7f36f7764839fd61f59a53bb10b3bd0",
+     "scenario.json": "eaf31992c78914178f4786df2ce8a3d6daba32aad61dc070a7ab9ddb7e080ec6"
+    }
+   },
+   "status": "PASS",
+   "negative": false,
+   "error": null,
+   "command": "python -B -X utf8 tests/migration.py",
+   "layer": "converter"
+  },
+  {
+   "id": "migrate.B.preserve",
+   "criterion": "R3.12",
+   "expected": "matches published template except file names",
+   "actual": {
+    "version": "JP2R-migration-1",
+    "status": "VALIDATED_TEMPLATE",
+    "policy": "preserve",
+    "scope": "static migration only",
+    "formal": false,
+    "scenario_id": "B_leap_2040",
+    "source": {
+     "binding": {
+      "file": "B.json",
+      "sha256": "fc6a4df5ee3d95737e10adb758d7418ee488d93093640aee1fb94438b464614f"
+     },
+     "hardware": {
+      "file": "hosts_B.json",
+      "sha256": "5eddbb3a774fab8d906d2d4f2a261f3cc129aaaa9073582ff49f03962fae2bdf"
+     },
+     "site": {
+      "file": "site_B.json",
+      "sha256": "3ecee6d6e6214f0291a64d28a81bebbde74a434b930b296fc13fbf4c293397e9"
+     }
+    },
+    "workload": {
+     "business/manifest.json": "34f2b7f6dc808c23b185393a35258a59d0eb9d22604f5338cbdf120ddca1141a",
+     "binding.json": "ca654b1c80ec410be78007a5e80c2dcae2da9d2a886ab0e76b595ddf1cb2b1b2",
+     "business/inference_groups.csv": "6e9aa630984ecf9dc457c95cf86d0e24b208d56ffdbcb31599b3496aaac090fe",
+     "inventory.csv": "cffa00dfdebf832700e98d699e8a5f271e43b74165a27725d4f7110b30b4d77a"
+    },
+    "changes": [
+     {
+      "path": "spec.control.initial_C",
+      "raw": 24,
+      "source": "initial.T_C",
+      "status": "derived"
+     },
+     {
+      "path": "spec.control.q_initial",
+      "raw": 0,
+      "source": "initial.Q_prev_kW",
+      "status": "derived"
+     },
+     {
+      "path": "spec.control.hold_s",
+      "raw": 300,
+      "status": "retired",
+      "reason": "unused by cooling21/2.1.2"
+     },
+     {
+      "path": "spec.control.recovery_tol_K",
+      "raw": 0.1,
+      "status": "retired",
+      "reason": "unused by cooling21/2.1.2"
+     },
+     {
+      "path": "spec.control.recovery_tol_kWe",
+      "raw": 1,
+      "status": "retired",
+      "reason": "unused by cooling21/2.1.2"
+     },
+     {
+      "path": "hardware",
+      "raw": "hosts_B.json",
+      "effective": "device.json",
+      "status": "renamed"
+     },
+     {
+      "path": "site",
+      "raw": "site_B.json",
+      "effective": "plant.json",
+      "status": "renamed"
+     },
+     {
+      "path": "stress.json",
+      "status": "not_copied",
+      "reason": "no experiment selected during migration; supply validated revision design separately"
+     },
+     {
+      "path": "precision.json",
+      "status": "not_copied",
+      "reason": "revision uses its pinned professional vocabulary and aliases"
+     },
+     {
+      "path": "runtime",
+      "status": "not_copied",
+      "reason": "set run name, duration, recovery cuts, detail and cache explicitly on the new run"
+     }
+    ],
+    "before": {
+     "origin": "explicit",
+     "source": "actual_limit",
+     "effective_W": 750,
+     "label": "explicit → actual_limit 750 W/card; no performance feedback"
+    },
+    "after": {
+     "origin": "explicit",
+     "source": "actual_limit",
+     "effective_W": 750,
+     "label": "explicit → actual_limit 750 W/card; no performance feedback"
+    },
+    "inputs": [
+     "scenario.json",
+     "device.json",
+     "plant.json"
+    ],
+    "sha256": {
+     "device.json": "5b9e6ec92e10aaaf45b28a36d536ada9361df0b374a23fff4de09ac0b98fc2ca",
+     "plant.json": "5fb290614828aac6a92180010cf7dc4360a83a9cc3ae6c57c5f84d6b9f31c46d",
+     "scenario.json": "3dc05e12e8826d8bd19de444d0e747c48e406ae57942e57eaca1290cba2965dc"
+    }
+   },
+   "status": "PASS",
+   "negative": false,
+   "error": null,
+   "command": "python -B -X utf8 tests/migration.py",
+   "layer": "converter"
+  },
+  {
+   "id": "migrate.B.rated",
+   "criterion": "R3.12",
+   "expected": "matches published template except file names",
+   "actual": {
+    "version": "JP2R-migration-1",
+    "status": "VALIDATED_TEMPLATE",
+    "policy": "rated",
+    "scope": "static migration only",
+    "formal": false,
+    "scenario_id": "B_leap_2040",
+    "source": {
+     "binding": {
+      "file": "B.json",
+      "sha256": "fc6a4df5ee3d95737e10adb758d7418ee488d93093640aee1fb94438b464614f"
+     },
+     "hardware": {
+      "file": "hosts_B.json",
+      "sha256": "5eddbb3a774fab8d906d2d4f2a261f3cc129aaaa9073582ff49f03962fae2bdf"
+     },
+     "site": {
+      "file": "site_B.json",
+      "sha256": "3ecee6d6e6214f0291a64d28a81bebbde74a434b930b296fc13fbf4c293397e9"
+     }
+    },
+    "workload": {
+     "business/manifest.json": "34f2b7f6dc808c23b185393a35258a59d0eb9d22604f5338cbdf120ddca1141a",
+     "binding.json": "ca654b1c80ec410be78007a5e80c2dcae2da9d2a886ab0e76b595ddf1cb2b1b2",
+     "business/inference_groups.csv": "6e9aa630984ecf9dc457c95cf86d0e24b208d56ffdbcb31599b3496aaac090fe",
+     "inventory.csv": "cffa00dfdebf832700e98d699e8a5f271e43b74165a27725d4f7110b30b4d77a"
+    },
+    "changes": [
+     {
+      "path": "spec.control.initial_C",
+      "raw": 24,
+      "source": "initial.T_C",
+      "status": "derived"
+     },
+     {
+      "path": "spec.control.q_initial",
+      "raw": 0,
+      "source": "initial.Q_prev_kW",
+      "status": "derived"
+     },
+     {
+      "path": "spec.control.hold_s",
+      "raw": 300,
+      "status": "retired",
+      "reason": "unused by cooling21/2.1.2"
+     },
+     {
+      "path": "spec.control.recovery_tol_K",
+      "raw": 0.1,
+      "status": "retired",
+      "reason": "unused by cooling21/2.1.2"
+     },
+     {
+      "path": "spec.control.recovery_tol_kWe",
+      "raw": 1,
+      "status": "retired",
+      "reason": "unused by cooling21/2.1.2"
+     },
+     {
+      "path": "hardware.limit_W",
+      "status": "removed",
+      "raw": 750,
+      "reason": "rated explicitly selected; use target per-card TDP"
+     },
+     {
+      "path": "hardware.limit_basis",
+      "status": "removed",
+      "raw": "Synthetic power-cap experiment only: 75% of target TDP, not supplied by Workload. No performance feedback.",
+      "reason": "rated explicitly selected; use target per-card TDP"
+     },
+     {
+      "path": "hardware",
+      "raw": "hosts_B.json",
+      "effective": "device.json",
+      "status": "renamed"
+     },
+     {
+      "path": "site",
+      "raw": "site_B.json",
+      "effective": "plant.json",
+      "status": "renamed"
+     },
+     {
+      "path": "stress.json",
+      "status": "not_copied",
+      "reason": "no experiment selected during migration; supply validated revision design separately"
+     },
+     {
+      "path": "precision.json",
+      "status": "not_copied",
+      "reason": "revision uses its pinned professional vocabulary and aliases"
+     },
+     {
+      "path": "runtime",
+      "status": "not_copied",
+      "reason": "set run name, duration, recovery cuts, detail and cache explicitly on the new run"
+     }
+    ],
+    "before": {
+     "origin": "explicit",
+     "source": "actual_limit",
+     "effective_W": 750,
+     "label": "explicit → actual_limit 750 W/card; no performance feedback"
+    },
+    "after": {
+     "origin": "omitted",
+     "source": "TDP",
+     "effective_W": 1000,
+     "label": "omitted → TDP 1000 W/card; no performance feedback"
+    },
+    "inputs": [
+     "scenario.json",
+     "device.json",
+     "plant.json"
+    ],
+    "sha256": {
+     "device.json": "df033e978a22e1de9bba722bbeb1455ad1592eaf406fbdd05ed5537faf3dda17",
+     "plant.json": "5fb290614828aac6a92180010cf7dc4360a83a9cc3ae6c57c5f84d6b9f31c46d",
+     "scenario.json": "3dc05e12e8826d8bd19de444d0e747c48e406ae57942e57eaca1290cba2965dc"
+    }
+   },
+   "status": "PASS",
+   "negative": false,
+   "error": null,
+   "command": "python -B -X utf8 tests/migration.py",
+   "layer": "converter"
+  },
+  {
+   "id": "migrate.omitted.preserve",
+   "criterion": "R2.05",
+   "expected": "omitted",
+   "actual": {
+    "origin": "omitted",
+    "source": "TDP",
+    "effective_W": 850,
+    "label": "omitted → TDP 850 W/card; no performance feedback"
+   },
+   "status": "PASS",
+   "negative": false,
+   "error": null,
+   "command": "python -B -X utf8 tests/migration.py",
+   "layer": "converter"
+  },
+  {
+   "id": "migrate.null.preserve",
+   "criterion": "R2.05",
+   "expected": "null",
+   "actual": {
+    "origin": "null",
+    "source": "TDP",
+    "effective_W": 850,
+    "label": "null → TDP 850 W/card; no performance feedback"
+   },
+   "status": "PASS",
+   "negative": false,
+   "error": null,
+   "command": "python -B -X utf8 tests/migration.py",
+   "layer": "converter"
+  },
+  {
+   "id": "migrate.explicit.preserve",
+   "criterion": "R2.05",
+   "expected": "explicit",
+   "actual": {
+    "origin": "explicit",
+    "source": "actual_limit",
+    "effective_W": 650,
+    "label": "explicit → actual_limit 650 W/card; no performance feedback"
+   },
+   "status": "PASS",
+   "negative": false,
+   "error": null,
+   "command": "python -B -X utf8 tests/migration.py",
+   "layer": "converter"
+  },
+  {
+   "id": "migrate.reject.bad_limit.preserve",
+   "criterion": "R2.05",
+   "expected": "hardware.limit_W",
+   "actual": "hardware.limit_W=0 expected finite positive W",
+   "status": "PASS",
+   "negative": true,
+   "error": "hardware.limit_W",
+   "command": "python -B -X utf8 tests/migration.py",
+   "layer": "converter"
+  },
+  {
+   "id": "migrate.reject.conflict_initial_C.preserve",
+   "criterion": "R3.12",
+   "expected": "spec.control.initial_C",
+   "actual": "site.spec.control.initial_C got 25, expected same as initial.T_C",
+   "status": "PASS",
+   "negative": true,
+   "error": "spec.control.initial_C",
+   "command": "python -B -X utf8 tests/migration.py",
+   "layer": "converter"
+  },
+  {
+   "id": "migrate.reject.conflict_q_initial.preserve",
+   "criterion": "R3.12",
+   "expected": "spec.control.q_initial",
+   "actual": "site.spec.control.q_initial got 1, expected same as initial.Q_prev_kW",
+   "status": "PASS",
+   "negative": true,
+   "error": "spec.control.q_initial",
+   "command": "python -B -X utf8 tests/migration.py",
+   "layer": "converter"
+  },
+  {
+   "id": "migrate.omitted.rated",
+   "criterion": "R2.05",
+   "expected": "omitted",
+   "actual": {
+    "origin": "omitted",
+    "source": "TDP",
+    "effective_W": 850,
+    "label": "omitted → TDP 850 W/card; no performance feedback"
+   },
+   "status": "PASS",
+   "negative": false,
+   "error": null,
+   "command": "python -B -X utf8 tests/migration.py",
+   "layer": "converter"
+  },
+  {
+   "id": "migrate.null.rated",
+   "criterion": "R2.05",
+   "expected": "omitted",
+   "actual": {
+    "origin": "omitted",
+    "source": "TDP",
+    "effective_W": 850,
+    "label": "omitted → TDP 850 W/card; no performance feedback"
+   },
+   "status": "PASS",
+   "negative": false,
+   "error": null,
+   "command": "python -B -X utf8 tests/migration.py",
+   "layer": "converter"
+  },
+  {
+   "id": "migrate.explicit.rated",
+   "criterion": "R2.05",
+   "expected": "omitted",
+   "actual": {
+    "origin": "omitted",
+    "source": "TDP",
+    "effective_W": 850,
+    "label": "omitted → TDP 850 W/card; no performance feedback"
+   },
+   "status": "PASS",
+   "negative": false,
+   "error": null,
+   "command": "python -B -X utf8 tests/migration.py",
+   "layer": "converter"
+  },
+  {
+   "id": "migrate.reject.bad_limit.rated",
+   "criterion": "R2.05",
+   "expected": "hardware.limit_W",
+   "actual": "hardware.limit_W=0 expected finite positive W",
+   "status": "PASS",
+   "negative": true,
+   "error": "hardware.limit_W",
+   "command": "python -B -X utf8 tests/migration.py",
+   "layer": "converter"
+  },
+  {
+   "id": "migrate.reject.conflict_initial_C.rated",
+   "criterion": "R3.12",
+   "expected": "spec.control.initial_C",
+   "actual": "site.spec.control.initial_C got 25, expected same as initial.T_C",
+   "status": "PASS",
+   "negative": true,
+   "error": "spec.control.initial_C",
+   "command": "python -B -X utf8 tests/migration.py",
+   "layer": "converter"
+  },
+  {
+   "id": "migrate.reject.conflict_q_initial.rated",
+   "criterion": "R3.12",
+   "expected": "spec.control.q_initial",
+   "actual": "site.spec.control.q_initial got 1, expected same as initial.Q_prev_kW",
+   "status": "PASS",
+   "negative": true,
+   "error": "spec.control.q_initial",
+   "command": "python -B -X utf8 tests/migration.py",
+   "layer": "converter"
+  },
+  {
+   "id": "migrate.reject.existing.preserve",
+   "criterion": "R3.01",
+   "expected": "output already exists",
+   "actual": "output already exists; choose a new folder",
+   "status": "PASS",
+   "negative": true,
+   "error": "output already exists",
+   "command": "python -B -X utf8 tests/migration.py",
+   "layer": "converter"
+  },
+  {
+   "id": "migrate.reject.empty.preserve",
+   "criterion": "R3.01",
+   "expected": "output already exists",
+   "actual": "output already exists; choose a new folder",
+   "status": "PASS",
+   "negative": true,
+   "error": "output already exists",
+   "command": "python -B -X utf8 tests/migration.py",
+   "layer": "converter"
+  },
+  {
+   "id": "migrate.reject.protected.preserve",
+   "criterion": "R3.01",
+   "expected": "protected output subtree",
+   "actual": "protected output subtree; choose a new scenario folder",
+   "status": "PASS",
+   "negative": true,
+   "error": "protected output subtree",
+   "command": "python -B -X utf8 tests/migration.py",
+   "layer": "converter"
+  },
+  {
+   "id": "migrate.reject.missing.rated",
+   "criterion": "R3.01",
+   "expected": "required for missing limit_W",
+   "actual": "hardware.gpu_tdp_W required for missing limit_W",
+   "status": "PASS",
+   "negative": true,
+   "error": "required for missing limit_W",
+   "command": "python -B -X utf8 tests/migration.py",
+   "layer": "converter"
+  },
+  {
+   "id": "migrate.reject.manual_residual.preserve",
+   "criterion": "R3.01",
+   "expected": "hardware.Rp_W",
+   "actual": "hardware.Rp_W=70 unknown or misplaced; use ['business_version', 'cards', 'cooling', 'cpu_model', 'cpu_tdps_W', 'formal', 'gpu_model', 'gpu_tdp_W', 'hardware_id', 'hardware_source', 'inference', 'limit_W', 'limit_basis', 'platform', 'power_profile_id', 'residual', 'scenario', 'sockets_placeholder', 'source', 'states_W', 'states_source', 'training', 'version']",
+   "status": "PASS",
+   "negative": true,
+   "error": "hardware.Rp_W",
+   "command": "python -B -X utf8 tests/migration.py",
+   "layer": "converter"
+  },
+  {
+   "id": "migrate.reject.path.preserve",
+   "criterion": "R3.01",
+   "expected": "scenario_id",
+   "actual": "scenario_id must identify a registered workload",
+   "status": "PASS",
+   "negative": true,
+   "error": "scenario_id",
+   "command": "python -B -X utf8 tests/migration.py",
+   "layer": "converter"
+  },
+  {
+   "id": "migrate.reject.wrong_layer.preserve",
+   "criterion": "R3.01",
+   "expected": "hours",
+   "actual": "demo.hours=0 unknown field, correction: --hours",
+   "status": "PASS",
+   "negative": true,
+   "error": "hours",
+   "command": "python -B -X utf8 tests/migration.py",
+   "layer": "converter"
+  },
+  {
+   "id": "migrate.reject.outside.preserve",
+   "criterion": "R3.01",
+   "expected": "local relative JSON",
+   "actual": "template reference must be a local relative JSON file: ../unsafe.json",
+   "status": "PASS",
+   "negative": true,
+   "error": "local relative JSON",
+   "command": "python -B -X utf8 tests/migration.py",
+   "layer": "converter"
+  },
+  {
+   "id": "migrate.reject.version.preserve",
+   "criterion": "R3.01",
+   "expected": "binding business_version",
+   "actual": "binding business_version",
+   "status": "PASS",
+   "negative": true,
+   "error": "binding business_version",
+   "command": "python -B -X utf8 tests/migration.py",
+   "layer": "converter"
+  },
+  {
+   "id": "migrate.reject.policy.auto",
+   "criterion": "R3.01",
+   "expected": "policy must be",
+   "actual": "policy must be preserve or rated",
+   "status": "PASS",
+   "negative": true,
+   "error": "policy must be",
+   "command": "python -B -X utf8 tests/migration.py",
+   "layer": "converter"
+  },
+  {
+   "id": "migrate.reject.duplicate.preserve",
+   "criterion": "R3.01",
+   "expected": "duplicate JSON key",
+   "actual": "duplicate JSON key",
+   "status": "PASS",
+   "negative": true,
+   "error": "duplicate JSON key",
+   "command": "python -B -X utf8 tests/migration.py",
+   "layer": "converter"
+  }
+ ],
+ "negative": 17,
+ "tests": 31,
+ "source_sha256": {
+  "A.json": "0ba016111f14c54a8cf68bd4b15f713704cbb3211836ab44c242167fd0bbc6dc",
+  "B.json": "fc6a4df5ee3d95737e10adb758d7418ee488d93093640aee1fb94438b464614f",
+  "C.json": "3fcd5494f80f411498b6eaf042b25a25dbf6ef3d0160b0507799fca4bc936f13",
+  "D.json": "e8311be9918d2b2c55fb23f865d1779ebd4b2103cacd253576f52580cedcda2f",
+  "hosts_A.json": "a3904dfbf93af16382e127e81528558e77b75c73cb757d7a3aad03a39796b611",
+  "hosts_B.json": "5eddbb3a774fab8d906d2d4f2a261f3cc129aaaa9073582ff49f03962fae2bdf",
+  "hosts_C.json": "5f920642191b624985309c6f32bdc6a051d50db890af740de99f1e2882d4501a",
+  "hosts_D.json": "2f1f0365bb11e183b7c61e17bb8b213e43be1cb693aef473458085dd28320163",
+  "precision.json": "81b63d2cdacf0a61044432be66cc4cde0b0f8e476add8f01a603830f9e865239",
+  "site_A.json": "820beab44223a69d985471e148e0257360fec098d732a42d33ebb7166fc06416",
+  "site_B.json": "3ecee6d6e6214f0291a64d28a81bebbde74a434b930b296fc13fbf4c293397e9",
+  "site_C.json": "2a2b5827fce3d02f0d50f03f11face5031fe79b7b8d578277632a765fc469d52",
+  "site_D.json": "504c52632dd93c1478224b5f24e5de1abb36de7f39c34914cf2756650becc5e7",
+  "stress.json": "b97c897c80e52afb83e1fce91c4d25e8bcc5816232af42dbcc627a37755d01c6"
+ },
+ "converter": "d0d9d8f8ab6dc4dd4bb9e44c4fa51562a09cd43336f0e4af890e2a0c9a86f3b1",
+ "test": "05a61996b59c5af1c907085d72340962d0b86c0fe60347e652c0db6bf78e517b",
+ "no_forecast": true
+}

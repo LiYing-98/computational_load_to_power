@@ -1,0 +1,60 @@
+{
+ "scenario_id": "C_crossday",
+ "version": "JP2.0-planning-1",
+ "business_version": "wl2_499059c07199d10e93e49eb6",
+ "layout_version": "layout_7485f62ca44609635832",
+ "site": "site_C.json",
+ "hardware": "hosts_C_rated.json",
+ "source": "step8_exp_1_2/01_data/reference_features.parquet",
+ "sha256": "c58ef613f1a82d33b84511c9be1f5a34e849ba955d5f225f687fd85ac8d89281",
+ "groups": {
+  "Mixed": {
+   "profile": "P0399",
+   "L": "L1",
+   "B": "B3",
+   "features_key": "pending_features_Mixed",
+   "ref_id": "scenario_ref_Mixed",
+   "deployment_id": "deploy_Mixed",
+   "service_id": "service_Mixed",
+   "pool_mode": "shared"
+  },
+  "Live": {
+   "profile": "P0399",
+   "L": "L1",
+   "B": "B3",
+   "features_key": "pending_features_Live",
+   "ref_id": "scenario_ref_Live",
+   "deployment_id": "deploy_Live",
+   "service_id": "service_Live",
+   "pool_mode": "online_only"
+  },
+  "Batch": {
+   "profile": "P0399",
+   "L": "L1",
+   "B": "B3",
+   "features_key": "pending_features_Batch",
+   "ref_id": "scenario_ref_Batch",
+   "deployment_id": "deploy_Batch",
+   "service_id": "service_Batch",
+   "pool_mode": "batch_only"
+  }
+ },
+ "profiles": {
+  "P0399": {
+   "features": {
+    "diag_architecture_class": "Dense Transformer",
+    "x_model_benchmark_weight_precision": "bfloat16",
+    "x_model_benchmark_total_params_billions": 70.0,
+    "x_model_benchmark_activated_params_billions": 70.0,
+    "x_deployment_max_num_seqs": 128,
+    "x_deployment_tensor_parallel": 2,
+    "x_deployment_data_parallel": 1,
+    "x_deployment_expert_parallel": 1,
+    "x_workload_max_output_tokens": 4096
+   },
+   "gpu_profile_id": "nvidia_b200_sxm6_180gb_reference_proxy",
+   "cards": 2
+  }
+ },
+ "basis": "Same profile, parallelism, nominal service and concurrency for every instance in group. Synthetic capacity reference."
+}

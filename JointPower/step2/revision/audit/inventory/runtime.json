@@ -1,0 +1,3137 @@
+{
+ "__init__.py": {
+  "sha256": "9adb4ad477193ef3ddd0f21dd0ccfdf67f3da4326801f04cc68ec927f5ff0c0a",
+  "policy": "五个入口按需导入新版模块，外部模型身份不随加载顺序改变",
+  "candidates": [
+   [
+    1,
+    "route or strategy",
+    "'Planning only. No predictor imported until a public method is used.'"
+   ],
+   [
+    2,
+    "default inspect_inputs",
+    "None"
+   ],
+   [
+    5,
+    "default resolve_bindings",
+    "None"
+   ],
+   [
+    14,
+    "default query_window",
+    "900"
+   ],
+   [
+    14,
+    "number",
+    "900"
+   ]
+  ],
+  "definitions": [
+   "inspect_inputs",
+   "resolve_bindings",
+   "simulate_annual",
+   "resume_annual",
+   "query_window"
+  ],
+  "api": {
+   "inspect_inputs": [
+    "source",
+    "cache"
+   ],
+   "resolve_bindings": [
+    "source",
+    "config",
+    "cache"
+   ],
+   "simulate_annual": [
+    "source",
+    "config",
+    "out"
+   ],
+   "resume_annual": [
+    "checkpoint",
+    "source",
+    "config",
+    "out"
+   ],
+   "query_window": [
+    "source",
+    "config",
+    "out",
+    "start",
+    "seconds"
+   ]
+  },
+  "retired": []
+ },
+ "run.py": {
+  "sha256": "7e2266758f7466aa65e7b125fe94fec7c1bce9423de1fdac61ab25cb0380f517",
+  "policy": "参数解析及进程线程数。CLI 选项进入对应函数，不接入设备物理常数",
+  "candidates": [
+   [
+    4,
+    "number",
+    "3"
+   ],
+   [
+    13,
+    "registration",
+    "p.add_argument('--cache')"
+   ],
+   [
+    13,
+    "registration",
+    "p.add_argument('--config', required=name != 'inspect')"
+   ],
+   [
+    13,
+    "registration",
+    "p.add_argument('--source', required=name == 'inspect')"
+   ],
+   [
+    15,
+    "condition",
+    "None if name == 'query' else 'base'"
+   ],
+   [
+    15,
+    "registration",
+    "p.add_argument('--out', required=True)"
+   ],
+   [
+    15,
+    "registration",
+    "p.add_argument('--run', default=None if name == 'query' else 'base')"
+   ],
+   [
+    16,
+    "registration",
+    "p.add_argument('--design')"
+   ],
+   [
+    16,
+    "registration",
+    "p.add_argument('--stress', choices=['low', 'high'])"
+   ],
+   [
+    18,
+    "registration",
+    "p.add_argument('--' + k)"
+   ],
+   [
+    19,
+    "number",
+    "900"
+   ],
+   [
+    19,
+    "registration",
+    "p.add_argument('--seconds', type=int, default=900)"
+   ],
+   [
+    19,
+    "registration",
+    "p.add_argument('--slot', type=int)"
+   ],
+   [
+    19,
+    "registration",
+    "p.add_argument('--start', required=True)"
+   ],
+   [
+    20,
+    "registration",
+    "p.add_argument('--diagnostic', action='store_true')"
+   ],
+   [
+    22,
+    "registration",
+    "p.add_argument('--cuts', type=int, nargs='+', default=[])"
+   ],
+   [
+    22,
+    "registration",
+    "p.add_argument('--hours', type=int)"
+   ],
+   [
+    23,
+    "registration",
+    "p.add_argument('--emit-host-power', action='store_true')"
+   ],
+   [
+    23,
+    "registration",
+    "p.add_argument('--stop', type=int)"
+   ],
+   [
+    24,
+    "registration",
+    "p.add_argument('--checkpoint', required=True)"
+   ],
+   [
+    35,
+    "condition",
+    "sys.argv[sys.argv.index('--config') + 1] if '--config' in sys.argv else None"
+   ]
+  ],
+  "definitions": [
+   "main"
+  ],
+  "api": {},
+  "retired": []
+ },
+ "migrate.py": {
+  "sha256": "d0d9d8f8ab6dc4dd4bb9e44c4fa51562a09cd43336f0e4af890e2a0c9a86f3b1",
+  "policy": "单次转换旧模板及字段来源，独立审核迁移策略，不进入年度计算路径",
+  "candidates": [
+   [
+    8,
+    "module constant or alias",
+    "REV = Path(__file__).resolve().parent"
+   ],
+   [
+    9,
+    "number",
+    "2"
+   ],
+   [
+    13,
+    "module constant or alias",
+    "VERSION = 'JP2R-migration-1'"
+   ],
+   [
+    13,
+    "route or strategy",
+    "'JP2R-migration-1'"
+   ],
+   [
+    14,
+    "module constant or alias",
+    "ROUTES = ('preserve', 'rated')"
+   ],
+   [
+    36,
+    "number",
+    "2"
+   ],
+   [
+    40,
+    "number",
+    "3"
+   ],
+   [
+    78,
+    "route or strategy",
+    "'no experiment selected during migration; supply validated revision design separately'"
+   ],
+   [
+    78,
+    "route or strategy",
+    "'stress.json'"
+   ],
+   [
+    80,
+    "route or strategy",
+    "'set run name, duration, recovery cuts, detail and cache explicitly on the new run'"
+   ],
+   [
+    85,
+    "route or strategy",
+    "'static migration only'"
+   ],
+   [
+    89,
+    "number",
+    "2"
+   ],
+   [
+    96,
+    "number",
+    "2"
+   ],
+   [
+    96,
+    "route or strategy",
+    "'migration.json'"
+   ],
+   [
+    99,
+    "default main",
+    "None"
+   ],
+   [
+    101,
+    "registration",
+    "p.add_argument('--source', required=True, type=Path)"
+   ],
+   [
+    102,
+    "registration",
+    "p.add_argument('--out', required=True, type=Path)"
+   ],
+   [
+    103,
+    "registration",
+    "p.add_argument('--policy', required=True, choices=ROUTES)"
+   ],
+   [
+    104,
+    "condition",
+    "sys.argv[1:] if args is None else args"
+   ]
+  ],
+  "definitions": [
+   "child",
+   "audit_inputs",
+   "migrate",
+   "main",
+   "limit"
+  ],
+  "api": {
+   "migrate": [
+    "source",
+    "out",
+    "policy"
+   ]
+  },
+  "retired": []
+ },
+ "src/bridge.py": {
+  "sha256": "613bce1657768e7ef5f05392781cb9ed6a271b1f93a58186a6bbeeac2c52f444",
+  "policy": "关联业务身份、显式主机/站点、分组选型和档案版本。源文件和摘要固定为输入契约",
+  "candidates": [
+   [
+    1,
+    "route or strategy",
+    "'Binding of immutable synthetic execution facts to explicit design views.'"
+   ],
+   [
+    7,
+    "module constant or alias",
+    "N = Path(__file__).resolve().parents[1]"
+   ],
+   [
+    7,
+    "number",
+    "2"
+   ],
+   [
+    8,
+    "module constant or alias",
+    "need = jp.need"
+   ],
+   [
+    17,
+    "number",
+    "3"
+   ],
+   [
+    23,
+    "registration",
+    "schema.read(Path(p))"
+   ],
+   [
+    25,
+    "condition",
+    "gzip.open(p, 'wt', encoding='utf8', newline='', compresslevel=2) if p.suffix == '.gz' else p.open('w', encoding='utf8', newline='')"
+   ],
+   [
+    25,
+    "number",
+    "2"
+   ],
+   [
+    32,
+    "condition",
+    "N / 'configs' / f'{token}.json' if token in [f.stem for f in (N / 'configs').glob('*.json') if not f.name.startswith(('hosts_', 'site_', 'precision', 'stress'))"
+   ],
+   [
+    32,
+    "registration",
+    "(N / 'configs').glob('*.json')"
+   ],
+   [
+    32,
+    "route or strategy",
+    "'stress'"
+   ],
+   [
+    36,
+    "route or strategy",
+    "'configuration object expected'"
+   ],
+   [
+    37,
+    "fallback",
+    "hints.get(k, 'remove or use notes')"
+   ],
+   [
+    40,
+    "route or strategy",
+    "'JP2.0-planning-1'"
+   ],
+   [
+    44,
+    "default inspect_inputs",
+    "None"
+   ],
+   [
+    47,
+    "fallback",
+    "book['aliases'].get(raw.strip().lower(), raw)"
+   ],
+   [
+    53,
+    "registration",
+    "hosts.read(p.parent / cfg['hardware'])"
+   ],
+   [
+    59,
+    "truth fallback or logical test",
+    "b.meta[k].startswith('pending') or S[k] == b.meta[k]"
+   ],
+   [
+    73,
+    "default data",
+    "None"
+   ],
+   [
+    73,
+    "default data",
+    "None"
+   ],
+   [
+    75,
+    "condition",
+    "Path(source) if source is not None else W / cfg['scenario_id']"
+   ],
+   [
+    78,
+    "default section",
+    "None"
+   ],
+   [
+    78,
+    "default section",
+    "None"
+   ],
+   [
+    82,
+    "default case",
+    "None"
+   ],
+   [
+    82,
+    "default case",
+    "None"
+   ],
+   [
+    82,
+    "default case",
+    "None"
+   ],
+   [
+    82,
+    "default case",
+    "None"
+   ],
+   [
+    85,
+    "default resolve_bindings",
+    "None"
+   ]
+  ],
+  "definitions": [
+   "sha",
+   "sig",
+   "dump",
+   "save",
+   "read",
+   "write",
+   "opt",
+   "inspect_inputs",
+   "native",
+   "view",
+   "data",
+   "section",
+   "case",
+   "resolve_bindings"
+  ],
+  "api": {
+   "inspect_inputs": [
+    "source",
+    "cache"
+   ],
+   "resolve_bindings": [
+    "source",
+    "config",
+    "cache"
+   ]
+  },
+  "retired": []
+ },
+ "src/business.py": {
+  "sha256": "2022e69186cd7cc7dec496c8d3ae529f4181614166526a89b6d5413e8a654155",
+  "policy": "续7协议窗口和整小时时钟、紧凑槽位编码、状态枚举、模型路径和余卡映射",
+  "candidates": [
+   [
+    20,
+    "module constant or alias",
+    "HEAD = {'hosts.csv': 'host_id,hardware_id,gpu_model,installed_gpus,cpu_model,sockets,cooling,power_profile_id', 'host_states.csv': 'host_id,start,end,state,sour"
+   ],
+   [
+    23,
+    "route or strategy",
+    "'job_id,template_id,template_source,submit,start,end,allocated_gpus,source_nodes,source_gpus_per_node,sampled_duration_s'"
+   ],
+   [
+    27,
+    "route or strategy",
+    "'group_id,start,duration_s,rho_online_exec,rho_batch_exec,rho_exec'"
+   ],
+   [
+    28,
+    "route or strategy",
+    "'host_id,slot,start,end,state,power_key'"
+   ],
+   [
+    30,
+    "module constant or alias",
+    "INDEX = 'file,rows,bytes,sha256,business_version'"
+   ],
+   [
+    31,
+    "module constant or alias",
+    "INVENTORY = 'host_id,pool,hardware_id,gpu_model,cpu_model,sockets,cooling,power_profile_id,installed_gpus'"
+   ],
+   [
+    32,
+    "module constant or alias",
+    "STATES = ('training', 'inference', 'idle', 'standby', 'off')"
+   ],
+   [
+    33,
+    "module constant or alias",
+    "KEYS = (*STATES, 'bare', 'inactive', 'train_gpu', 'infer_gpu', 'whole_gpu')"
+   ],
+   [
+    34,
+    "module constant or alias",
+    "PROTOCOL = dict(timezone='Asia/Shanghai', source='synthetic', mode='planning', schema_version='JP-annual-1.0', policy_version='JP-rho-1', window_s=900, resoluti"
+   ],
+   [
+    34,
+    "route or strategy",
+    "'JP-annual-1.0'"
+   ],
+   [
+    34,
+    "route or strategy",
+    "'planning'"
+   ],
+   [
+    34,
+    "route or strategy",
+    "'synthetic'"
+   ],
+   [
+    35,
+    "number",
+    "900"
+   ],
+   [
+    35,
+    "route or strategy",
+    "'JP-rho-1'"
+   ],
+   [
+    40,
+    "module constant or alias",
+    "MODEL_ROUTES = {'artifact': 'S8R2.1 + raw_ratio_v2'}"
+   ],
+   [
+    40,
+    "route or strategy",
+    "'S8R2.1 + raw_ratio_v2'"
+   ],
+   [
+    40,
+    "route or strategy",
+    "'artifact'"
+   ],
+   [
+    41,
+    "module constant or alias",
+    "CARD_ROUTES = {'pending_bare': 'bare', 'pending_inactive': 'inactive'}"
+   ],
+   [
+    41,
+    "route or strategy",
+    "'pending_bare'"
+   ],
+   [
+    41,
+    "route or strategy",
+    "'pending_inactive'"
+   ],
+   [
+    42,
+    "module constant or alias",
+    "GROUP_FACTS = ('features_key', 'ref_id', 'deployment_id', 'service_id', 'pool_mode')"
+   ],
+   [
+    43,
+    "module constant or alias",
+    "GROUP_KEYS = (*GROUP_FACTS, 'profile', 'L', 'B')"
+   ],
+   [
+    44,
+    "module constant or alias",
+    "L_LEVELS = ('L0', 'L0A', 'L1', 'L2', 'L3', 'L4')"
+   ],
+   [
+    44,
+    "route or strategy",
+    "'L0'"
+   ],
+   [
+    44,
+    "route or strategy",
+    "'L0A'"
+   ],
+   [
+    44,
+    "route or strategy",
+    "'L1'"
+   ],
+   [
+    44,
+    "route or strategy",
+    "'L2'"
+   ],
+   [
+    44,
+    "route or strategy",
+    "'L3'"
+   ],
+   [
+    44,
+    "route or strategy",
+    "'L4'"
+   ],
+   [
+    45,
+    "module constant or alias",
+    "B_LEVELS = ('B0', 'B1', 'B2', 'B3', 'B4', 'B5')"
+   ],
+   [
+    45,
+    "route or strategy",
+    "'B0'"
+   ],
+   [
+    45,
+    "route or strategy",
+    "'B1'"
+   ],
+   [
+    45,
+    "route or strategy",
+    "'B2'"
+   ],
+   [
+    45,
+    "route or strategy",
+    "'B3'"
+   ],
+   [
+    45,
+    "route or strategy",
+    "'B4'"
+   ],
+   [
+    45,
+    "route or strategy",
+    "'B5'"
+   ],
+   [
+    92,
+    "default table",
+    "None"
+   ],
+   [
+    92,
+    "default table",
+    "None"
+   ],
+   [
+    94,
+    "truth fallback or logical test",
+    "header or HEAD[p.name]"
+   ],
+   [
+    99,
+    "truth fallback or logical test",
+    "len(row) != len(cols) or row == cols or (not all(row))"
+   ],
+   [
+    124,
+    "route or strategy",
+    "'binding.status requires pending planning mapping'"
+   ],
+   [
+    142,
+    "number",
+    "3600"
+   ],
+   [
+    142,
+    "number",
+    "3600"
+   ],
+   [
+    165,
+    "fallback",
+    "delivery.get(name, {})"
+   ],
+   [
+    187,
+    "number",
+    "65535"
+   ],
+   [
+    193,
+    "number",
+    "65536"
+   ],
+   [
+    201,
+    "route or strategy",
+    "'sampled_duration_s'"
+   ],
+   [
+    203,
+    "route or strategy",
+    "'; require pending_training_'"
+   ],
+   [
+    203,
+    "route or strategy",
+    "'pending_training_'"
+   ],
+   [
+    204,
+    "route or strategy",
+    "'scenario'"
+   ],
+   [
+    219,
+    "number",
+    "3600"
+   ],
+   [
+    226,
+    "fallback",
+    "inst.setdefault(i, (g, h))"
+   ],
+   [
+    227,
+    "fallback",
+    "self.instances[g].setdefault(i, [])"
+   ],
+   [
+    235,
+    "number",
+    "3600"
+   ],
+   [
+    235,
+    "route or strategy",
+    "'duration_s'"
+   ],
+   [
+    236,
+    "number",
+    "3600"
+   ],
+   [
+    237,
+    "number",
+    "3600"
+   ],
+   [
+    237,
+    "number",
+    "3600"
+   ],
+   [
+    241,
+    "truth fallback or logical test",
+    "mode != 'online_only' or Decimal(row['rho_batch_exec']) == 0"
+   ],
+   [
+    242,
+    "truth fallback or logical test",
+    "mode != 'batch_only' or Decimal(row['rho_online_exec']) == 0"
+   ],
+   [
+    245,
+    "number",
+    "3600"
+   ],
+   [
+    254,
+    "route or strategy",
+    "'power_key'"
+   ],
+   [
+    255,
+    "route or strategy",
+    "'; require pending_'"
+   ],
+   [
+    255,
+    "route or strategy",
+    "'].power_key='"
+   ],
+   [
+    255,
+    "route or strategy",
+    "'power_key'"
+   ],
+   [
+    260,
+    "route or strategy",
+    "'power_key'"
+   ],
+   [
+    260,
+    "route or strategy",
+    "'power_key'"
+   ],
+   [
+    261,
+    "route or strategy",
+    "'pending_training_<N> -> S01 F B0 + C0 via hardware.training'"
+   ],
+   [
+    268,
+    "condition",
+    "t if type(t) is int else stamp(t) - self.origin"
+   ],
+   [
+    274,
+    "number",
+    "16"
+   ],
+   [
+    274,
+    "number",
+    "65535"
+   ],
+   [
+    288,
+    "fallback",
+    "self._infer.get(host_id, {})"
+   ],
+   [
+    293,
+    "number",
+    "16"
+   ],
+   [
+    293,
+    "number",
+    "65535"
+   ],
+   [
+    300,
+    "fallback",
+    "rest.get(i, state)"
+   ],
+   [
+    302,
+    "default schedule",
+    "None"
+   ],
+   [
+    302,
+    "default schedule",
+    "None"
+   ],
+   [
+    304,
+    "condition",
+    "self.offset(start) if start is not None else 0"
+   ],
+   [
+    305,
+    "condition",
+    "self.offset(end) if end is not None else self.seconds"
+   ],
+   [
+    319,
+    "condition",
+    "template(dict(r)) if callable(template) else template"
+   ],
+   [
+    326,
+    "number",
+    "3599"
+   ],
+   [
+    326,
+    "number",
+    "3600"
+   ],
+   [
+    326,
+    "number",
+    "3600"
+   ],
+   [
+    354,
+    "number",
+    "16"
+   ],
+   [
+    357,
+    "number",
+    "5"
+   ],
+   [
+    361,
+    "truth fallback or logical test",
+    "not job or job['start'] != left or job['end'] != right or (pool != 'training') or (not 0 <= slot < n)"
+   ],
+   [
+    364,
+    "fallback",
+    "jobs.get(j, 0)"
+   ],
+   [
+    375,
+    "number",
+    "5"
+   ],
+   [
+    378,
+    "number",
+    "2"
+   ],
+   [
+    378,
+    "truth fallback or logical test",
+    "x != cursor or y <= x or y > self.seconds or (state not in enum) or (state in STATES[:2] and state != pool)"
+   ],
+   [
+    391,
+    "number",
+    "2"
+   ],
+   [
+    392,
+    "number",
+    "9"
+   ],
+   [
+    393,
+    "number",
+    "9"
+   ],
+   [
+    394,
+    "number",
+    "9"
+   ],
+   [
+    406,
+    "truth fallback or logical test",
+    "x < prev or any(modes[lo:hi])"
+   ],
+   [
+    413,
+    "number",
+    "7"
+   ],
+   [
+    414,
+    "number",
+    "7"
+   ],
+   [
+    415,
+    "number",
+    "7"
+   ],
+   [
+    421,
+    "number",
+    "8"
+   ],
+   [
+    422,
+    "number",
+    "8"
+   ],
+   [
+    423,
+    "number",
+    "8"
+   ],
+   [
+    425,
+    "number",
+    "7"
+   ],
+   [
+    425,
+    "number",
+    "8"
+   ],
+   [
+    425,
+    "number",
+    "9"
+   ],
+   [
+    425,
+    "truth fallback or logical test",
+    "idle.get(h) or totals[7] + totals[8] + totals[9] != self.seconds * n"
+   ],
+   [
+    451,
+    "condition",
+    "occupied == full and work > 0 if mode < 2 else not occupied"
+   ],
+   [
+    451,
+    "number",
+    "2"
+   ],
+   [
+    453,
+    "number",
+    "5"
+   ],
+   [
+    472,
+    "number",
+    "5"
+   ],
+   [
+    472,
+    "number",
+    "5"
+   ],
+   [
+    482,
+    "number",
+    "3"
+   ],
+   [
+    500,
+    "number",
+    "8"
+   ],
+   [
+    514,
+    "number",
+    "8"
+   ],
+   [
+    514,
+    "registration",
+    "inp.read(8)"
+   ],
+   [
+    514,
+    "registration",
+    "inp.read(int.from_bytes(inp.read(8), 'little'))"
+   ],
+   [
+    531,
+    "registration",
+    "inp.read(1)"
+   ],
+   [
+    534,
+    "default load",
+    "None"
+   ],
+   [
+    541,
+    "condition",
+    "Path(cache) if cache is not None else None"
+   ],
+   [
+    543,
+    "route or strategy",
+    "'JP2R-slot-2'"
+   ],
+   [
+    603,
+    "condition",
+    "body if count else data"
+   ]
+  ],
+  "definitions": [
+   "strict_fields",
+   "validate_groups",
+   "sha",
+   "digest",
+   "table",
+   "keyed",
+   "identify",
+   "load",
+   "restore_parts",
+   "__init__",
+   "rows",
+   "offset",
+   "iso",
+   "slots",
+   "job_hosts",
+   "bare",
+   "host",
+   "schedule",
+   "build",
+   "events",
+   "state",
+   "job_trace",
+   "host_trace",
+   "_write",
+   "_read",
+   "write_segment",
+   "read_segment",
+   "seq"
+  ],
+  "api": {},
+  "retired": []
+ },
+ "src/engine.py": {
+  "sha256": "bd956e1de11d646e3289d793b32eba4a40973209423465d9f343f05a1c5262cf",
+  "policy": "按事件积分，小时天气、900秒窗口、自动检查点与单位换算；无外部动作请求",
+  "candidates": [
+   [
+    1,
+    "route or strategy",
+    "'Calendar-ordered integration with content-addressed JP2R-state-2 history.'"
+   ],
+   [
+    7,
+    "module constant or alias",
+    "clock = time.perf_counter"
+   ],
+   [
+    12,
+    "route or strategy",
+    "'JP2R-state-2'"
+   ],
+   [
+    18,
+    "registration",
+    "z.read(part['bytes'])"
+   ],
+   [
+    25,
+    "number",
+    "3600"
+   ],
+   [
+    38,
+    "number",
+    "1000"
+   ],
+   [
+    38,
+    "number",
+    "7"
+   ],
+   [
+    40,
+    "number",
+    "1000"
+   ],
+   [
+    44,
+    "number",
+    "8"
+   ],
+   [
+    55,
+    "default simulate_annual",
+    "'base'"
+   ],
+   [
+    55,
+    "default simulate_annual",
+    "()"
+   ],
+   [
+    55,
+    "default simulate_annual",
+    "False"
+   ],
+   [
+    55,
+    "default simulate_annual",
+    "None"
+   ],
+   [
+    55,
+    "default simulate_annual",
+    "None"
+   ],
+   [
+    55,
+    "default simulate_annual",
+    "None"
+   ],
+   [
+    55,
+    "default simulate_annual",
+    "None"
+   ],
+   [
+    55,
+    "default simulate_annual",
+    "None"
+   ],
+   [
+    55,
+    "default simulate_annual",
+    "None"
+   ],
+   [
+    56,
+    "condition",
+    "Path(cache) if cache is not None else None"
+   ],
+   [
+    57,
+    "truth fallback or logical test",
+    "hours is None or (type(hours) == int and hours > 0)"
+   ],
+   [
+    60,
+    "truth fallback or logical test",
+    "stop is None or (type(stop) == int and stop > 0)"
+   ],
+   [
+    62,
+    "condition",
+    "exp['factor'] if exp else 1.0"
+   ],
+   [
+    63,
+    "condition",
+    "read(resume) if resume is not None else None"
+   ],
+   [
+    70,
+    "condition",
+    "hours * 3600 if hours is not None else b.seconds"
+   ],
+   [
+    70,
+    "number",
+    "3600"
+   ],
+   [
+    71,
+    "number",
+    "3600"
+   ],
+   [
+    80,
+    "route or strategy",
+    "'annual fast path requires explicit common B0 policy'"
+   ],
+   [
+    80,
+    "route or strategy",
+    "'pending_training_'"
+   ],
+   [
+    86,
+    "number",
+    "3600"
+   ],
+   [
+    89,
+    "registration",
+    "guard.dependencies(groups)"
+   ],
+   [
+    91,
+    "number",
+    "10"
+   ],
+   [
+    91,
+    "number",
+    "8"
+   ],
+   [
+    91,
+    "number",
+    "86400"
+   ],
+   [
+    91,
+    "number",
+    "86400"
+   ],
+   [
+    92,
+    "number",
+    "259200"
+   ],
+   [
+    92,
+    "number",
+    "604800"
+   ],
+   [
+    97,
+    "condition",
+    "cp['lock']['id'] if cp else guard.uuid.uuid4().hex"
+   ],
+   [
+    104,
+    "truth fallback or logical test",
+    "not stop or stop > cursor"
+   ],
+   [
+    109,
+    "number",
+    "900"
+   ],
+   [
+    109,
+    "number",
+    "900"
+   ],
+   [
+    137,
+    "number",
+    "900"
+   ],
+   [
+    137,
+    "truth fallback or logical test",
+    "stop or end"
+   ],
+   [
+    156,
+    "condition",
+    "T[b.jobs[job]['N']]['Cp_W'] + rates['Rp_W'] if job else rates['C_W'] + rates['R_W']"
+   ],
+   [
+    161,
+    "number",
+    "3600"
+   ],
+   [
+    161,
+    "number",
+    "3600"
+   ],
+   [
+    163,
+    "number",
+    "1000"
+   ],
+   [
+    163,
+    "number",
+    "1e-06"
+   ],
+   [
+    163,
+    "number",
+    "1e-09"
+   ],
+   [
+    167,
+    "number",
+    "900"
+   ],
+   [
+    169,
+    "number",
+    "3600"
+   ],
+   [
+    175,
+    "number",
+    "2"
+   ],
+   [
+    182,
+    "condition",
+    "b.state(u) if u < end else (active, counts)"
+   ],
+   [
+    184,
+    "registration",
+    "(out / 'checkpoints').glob('*.json')"
+   ],
+   [
+    185,
+    "route or strategy",
+    "'JP2R-state-2'"
+   ],
+   [
+    194,
+    "condition",
+    "chk.stat().st_size if chk.exists() else 0"
+   ],
+   [
+    196,
+    "number",
+    "2"
+   ],
+   [
+    200,
+    "registration",
+    "guard.dependencies(groups)"
+   ],
+   [
+    201,
+    "number",
+    "2"
+   ],
+   [
+    212,
+    "number",
+    "900"
+   ],
+   [
+    212,
+    "route or strategy",
+    "'duration_s'"
+   ],
+   [
+    213,
+    "number",
+    "1e-06"
+   ],
+   [
+    213,
+    "number",
+    "1e-09"
+   ]
+  ],
+  "definitions": [
+   "rss",
+   "check_cp",
+   "active_ref",
+   "dispatch",
+   "simulate_annual",
+   "resume_annual"
+  ],
+  "api": {
+   "simulate_annual": [
+    "source",
+    "config",
+    "out",
+    "hours",
+    "run",
+    "resume",
+    "stop",
+    "cuts",
+    "cache",
+    "stress",
+    "design",
+    "emit_host_power"
+   ],
+   "resume_annual": [
+    "checkpoint",
+    "source",
+    "config",
+    "out"
+   ]
+  },
+  "retired": []
+ },
+ "src/guard.py": {
+  "sha256": "a9bd915203be9639a73178b1f056eb4b8cfe221f013793f53fccae9e5c1a7f9d",
+  "policy": "身份、试验隔离、已采用参数出处、静态及增量完整性约束",
+  "candidates": [
+   [
+    4,
+    "module constant or alias",
+    "STATIC = 'binding.json input.json binding_ledger.csv effective.json selection.json.gz deployments.json.gz training.json training.csv.gz inference.csv.gz weather"
+   ],
+   [
+    15,
+    "registration",
+    "jp.dependencies()"
+   ],
+   [
+    16,
+    "registration",
+    "(N / 'src').glob('*.py')"
+   ],
+   [
+    22,
+    "number",
+    "128"
+   ],
+   [
+    25,
+    "route or strategy",
+    "'stress_high750'"
+   ],
+   [
+    25,
+    "route or strategy",
+    "'stress_low750'"
+   ],
+   [
+    27,
+    "route or strategy",
+    "'stress tier conflict'"
+   ],
+   [
+    27,
+    "route or strategy",
+    "'stress_high750'"
+   ],
+   [
+    27,
+    "route or strategy",
+    "'stress_low750'"
+   ],
+   [
+    27,
+    "truth fallback or logical test",
+    "run not in ('low', 'high', 'stress_low750', 'stress_high750') or stress in run"
+   ],
+   [
+    28,
+    "condition",
+    "Path(design) if design is not None else N / 'configs/stress.json'"
+   ],
+   [
+    37,
+    "default one",
+    "'binding.json'"
+   ],
+   [
+    37,
+    "default one",
+    "'selected'"
+   ],
+   [
+    37,
+    "default one",
+    "'used'"
+   ],
+   [
+    44,
+    "condition",
+    "'group selection' if chosen else 'upstream fact'"
+   ],
+   [
+    44,
+    "condition",
+    "'profiles.estimate' if chosen else 'business.validate_groups'"
+   ],
+   [
+    44,
+    "condition",
+    "'used' if chosen else 'validated'"
+   ],
+   [
+    45,
+    "truth fallback or logical test",
+    "k == 'basis' or k.startswith('notes.')"
+   ],
+   [
+    46,
+    "condition",
+    "'used' if k in ('hardware', 'site', 'source') else 'validated'"
+   ],
+   [
+    47,
+    "route or strategy",
+    "'scenario'"
+   ],
+   [
+    51,
+    "condition",
+    "'profiles.train_profile' if k == experiment['tier'] else 'hosts.stress'"
+   ],
+   [
+    51,
+    "condition",
+    "'used' if k == experiment['tier'] else 'validated'"
+   ],
+   [
+    51,
+    "route or strategy",
+    "'stress.'"
+   ],
+   [
+    53,
+    "condition",
+    "'clipped' if q['scenario_capped'] else 'used'"
+   ],
+   [
+    61,
+    "fallback",
+    "x.setdefault('evidence', 'binding.json')"
+   ],
+   [
+    61,
+    "fallback",
+    "x.setdefault('scope', 'site')"
+   ],
+   [
+    61,
+    "fallback",
+    "x.setdefault('version', cfg['version'])"
+   ],
+   [
+    84,
+    "default sealed",
+    "False"
+   ],
+   [
+    94,
+    "truth fallback or logical test",
+    "diagnostic or receipt['energy_complete']"
+   ]
+  ],
+  "definitions": [
+   "hashes",
+   "verify",
+   "dependencies",
+   "options",
+   "inputs",
+   "effective",
+   "seal_static",
+   "static",
+   "pending",
+   "finish",
+   "sealed",
+   "one"
+  ],
+  "api": {},
+  "retired": []
+ },
+ "src/hosts.py": {
+  "sha256": "1146fbb4a48de2acd2b7f25820edbc9c343b12b4fa274ec013e540b7fe290e52",
+  "policy": "同质限值、TDP、状态、训练迁移、特征投影和显式压力设计。上界读取训练表",
+  "candidates": [
+   [
+    7,
+    "module constant or alias",
+    "BASE = Path(__file__).resolve().parents[1]"
+   ],
+   [
+    8,
+    "module constant or alias",
+    "need = schema.need"
+   ],
+   [
+    9,
+    "module constant or alias",
+    "KEYS = ('hardware_id', 'cards', 'platform', 'gpu_model', 'gpu_tdp_W', 'limit_W', 'cpu_model', 'cpu_tdps_W', 'states_W', 'states_source')"
+   ],
+   [
+    11,
+    "module constant or alias",
+    "PLACEHOLDER = {'hardware_id': 'scenario_host', 'cpu_model': 'scenario_cpu', 'gpu_model': 'scenario_gpu', 'power_profile_id': 'pending_profile'}"
+   ],
+   [
+    12,
+    "route or strategy",
+    "'pending_profile'"
+   ],
+   [
+    19,
+    "module constant or alias",
+    "UPPER = max(train.BANDS['B0'])"
+   ],
+   [
+    19,
+    "route or strategy",
+    "'B0'"
+   ],
+   [
+    20,
+    "module constant or alias",
+    "REF = 'step8_exp_1_2/01_data/reference_features.parquet'"
+   ],
+   [
+    21,
+    "module constant or alias",
+    "REF_SHA = 'c58ef613f1a82d33b84511c9be1f5a34e849ba955d5f225f687fd85ac8d89281'"
+   ],
+   [
+    22,
+    "module constant or alias",
+    "HOST_KEYS = {*KEYS, 'version', 'source', 'formal', 'scenario', 'business_version', 'cooling', 'hardware_source', 'power_profile_id', 'limit_basis', 'sockets_pla"
+   ],
+   [
+    22,
+    "route or strategy",
+    "'scenario'"
+   ],
+   [
+    27,
+    "default _fields",
+    "()"
+   ],
+   [
+    43,
+    "default _num",
+    "True"
+   ],
+   [
+    44,
+    "condition",
+    "'positive' if positive else 'nonnegative'"
+   ],
+   [
+    48,
+    "route or strategy",
+    "'stress tier='"
+   ],
+   [
+    49,
+    "registration",
+    "schema.read(Path(path))"
+   ],
+   [
+    50,
+    "route or strategy",
+    "'stress'"
+   ],
+   [
+    51,
+    "route or strategy",
+    "'JP2-stress-1'"
+   ],
+   [
+    51,
+    "route or strategy",
+    "'stress.version='"
+   ],
+   [
+    52,
+    "route or strategy",
+    "'stress.method='"
+   ],
+   [
+    54,
+    "route or strategy",
+    "'stress.only_above='"
+   ],
+   [
+    57,
+    "condition",
+    "0 < v < 1 if k == 'low' else 1 < v < 2"
+   ],
+   [
+    57,
+    "number",
+    "2"
+   ],
+   [
+    58,
+    "route or strategy",
+    "'stress.'"
+   ],
+   [
+    66,
+    "condition",
+    "'null' if p['limit_W'] is None else 'explicit'"
+   ],
+   [
+    66,
+    "condition",
+    "'omitted' if 'limit_W' not in p else 'null' if p['limit_W'] is None else 'explicit'"
+   ],
+   [
+    68,
+    "fallback",
+    "p.setdefault('limit_W', None)"
+   ],
+   [
+    69,
+    "fallback",
+    "p.setdefault('gpu_tdp_W', None)"
+   ],
+   [
+    81,
+    "registration",
+    "schema.read(f)"
+   ],
+   [
+    89,
+    "route or strategy",
+    "'JP2-host-1'"
+   ],
+   [
+    89,
+    "route or strategy",
+    "'synthetic'"
+   ],
+   [
+    91,
+    "route or strategy",
+    "'scenario'"
+   ],
+   [
+    112,
+    "route or strategy",
+    "'B0'"
+   ],
+   [
+    114,
+    "route or strategy",
+    "' expected keep or ratio'"
+   ],
+   [
+    114,
+    "route or strategy",
+    "'keep'"
+   ],
+   [
+    114,
+    "route or strategy",
+    "'ratio'"
+   ],
+   [
+    115,
+    "route or strategy",
+    "'ratio'"
+   ],
+   [
+    116,
+    "route or strategy",
+    "'hardware.gpu_tdp_W required for training GPU ratio independently of limit_W'"
+   ],
+   [
+    117,
+    "route or strategy",
+    "'hardware.training.source_gpu_tdp_W required for GPU ratio'"
+   ],
+   [
+    118,
+    "route or strategy",
+    "'ratio'"
+   ],
+   [
+    119,
+    "route or strategy",
+    "'hardware.training.source_cpu_tdps_W required for CPU ratio'"
+   ],
+   [
+    123,
+    "number",
+    "2"
+   ],
+   [
+    130,
+    "registration",
+    "gpu.pd.read_parquet(io.BytesIO(raw), columns=['paper_row_id'])"
+   ],
+   [
+    134,
+    "registration",
+    "gpu.pd.read_parquet(io.BytesIO(raw), columns=cols + allowed)"
+   ],
+   [
+    142,
+    "fallback",
+    "cfg['profiles'][profile].get('source_row', profile)"
+   ],
+   [
+    144,
+    "condition",
+    "None if gpu.pd.isna(x) else x.item() if hasattr(x, 'item') else x"
+   ],
+   [
+    144,
+    "condition",
+    "x.item() if hasattr(x, 'item') else x"
+   ],
+   [
+    158,
+    "registration",
+    "schema.read(BASE / 'configs/precision.json')"
+   ],
+   [
+    159,
+    "route or strategy",
+    "'JP2-precision-1'"
+   ],
+   [
+    163,
+    "fallback",
+    "book['aliases'].get(f[gpu.PREC].strip().lower(), f[gpu.PREC])"
+   ],
+   [
+    178,
+    "default job",
+    "None"
+   ],
+   [
+    181,
+    "route or strategy",
+    "'pending_training_'"
+   ],
+   [
+    182,
+    "condition",
+    "key if template_id is None else template_id"
+   ],
+   [
+    183,
+    "truth fallback or logical test",
+    "tid == key or tid in ('SD', 'LoRA')"
+   ],
+   [
+    245,
+    "condition",
+    "'explicit' if p.get('limit_W') is not None else 'null'"
+   ],
+   [
+    245,
+    "fallback",
+    "p.get('limit_origin', 'explicit' if p.get('limit_W') is not None else 'null')"
+   ],
+   [
+    248,
+    "default table",
+    "None"
+   ],
+   [
+    263,
+    "route or strategy",
+    "'pending_training_'"
+   ],
+   [
+    265,
+    "fallback",
+    "samples.setdefault(row['N'], jid)"
+   ],
+   [
+    286,
+    "route or strategy",
+    "'B0'"
+   ],
+   [
+    289,
+    "route or strategy",
+    "'cpu_ratio'"
+   ],
+   [
+    289,
+    "route or strategy",
+    "'gpu_ratio'"
+   ],
+   [
+    303,
+    "default leaves",
+    "''"
+   ],
+   [
+    305,
+    "condition",
+    "obj.items() if isinstance(obj, dict) else enumerate(obj)"
+   ],
+   [
+    306,
+    "condition",
+    "prefix + '.' if prefix else ''"
+   ],
+   [
+    310,
+    "default ledger",
+    "None"
+   ],
+   [
+    310,
+    "default ledger",
+    "None"
+   ],
+   [
+    319,
+    "condition",
+    "b.seconds if end is None else end"
+   ],
+   [
+    330,
+    "condition",
+    "'W' if '_W' in name else '1'"
+   ],
+   [
+    332,
+    "route or strategy",
+    "'scenario'"
+   ],
+   [
+    345,
+    "condition",
+    "'card s' if state in ('bare', 'inactive') else 'host s'"
+   ],
+   [
+    346,
+    "condition",
+    "'used' if exp[state] else 'not_triggered'"
+   ],
+   [
+    352,
+    "truth fallback or logical test",
+    "name.startswith(('cpu_tdps_W.', 'training.')) or name == 'gpu_tdp_W'"
+   ],
+   [
+    357,
+    "route or strategy",
+    "'keep'"
+   ],
+   [
+    357,
+    "route or strategy",
+    "'keep'"
+   ],
+   [
+    357,
+    "truth fallback or logical test",
+    "'source_gpu_tdp_W' in name and t['gpu_policy'] == 'keep' or ('cpu_tdps_W.' in name and t['cpu_policy'] == 'keep') or (name == 'gpu_tdp_W' and t['gpu_policy'] =="
+   ],
+   [
+    358,
+    "route or strategy",
+    "'keep'"
+   ],
+   [
+    361,
+    "route or strategy",
+    "'scenario'"
+   ],
+   [
+    373,
+    "fallback",
+    "q['ledger'].get(k, {})"
+   ],
+   [
+    373,
+    "fallback",
+    "q['ledger'].get(k, {}).get('dependencies', ())"
+   ],
+   [
+    387,
+    "fallback",
+    "raw.get('hardware_mode', 'reference_proxy')"
+   ],
+   [
+    393,
+    "fallback",
+    "q['ledger'].get(k, {})"
+   ],
+   [
+    397,
+    "truth fallback or logical test",
+    "k not in base or base[k] != user"
+   ],
+   [
+    398,
+    "condition",
+    "'missing' if k not in q['values'] else 'used' if k in relevant else 'not_triggered'"
+   ],
+   [
+    398,
+    "condition",
+    "'used' if k in relevant else 'not_triggered'"
+   ],
+   [
+    400,
+    "fallback",
+    "z.get('source', 'withheld')"
+   ],
+   [
+    401,
+    "condition",
+    "'scenario_override' if override else 'source_projection'"
+   ],
+   [
+    402,
+    "truth fallback or logical test",
+    "' / '.join(used_by) or 'features.resolve_source'"
+   ],
+   [
+    403,
+    "fallback",
+    "gpu.DICT.get(k, {})"
+   ],
+   [
+    403,
+    "fallback",
+    "gpu.DICT.get(k, {}).get('canonical_unit', '1')"
+   ],
+   [
+    403,
+    "fallback",
+    "z.get('unit', gpu.DICT.get(k, {}).get('canonical_unit', '1'))"
+   ],
+   [
+    403,
+    "truth fallback or logical test",
+    "z.get('unit', gpu.DICT.get(k, {}).get('canonical_unit', '1')) or '1'"
+   ],
+   [
+    404,
+    "condition",
+    "REF + '#' + provenance + '/' + k if k in base else key + 'features.' + k"
+   ],
+   [
+    407,
+    "fallback",
+    "z.get('dependencies', [])"
+   ]
+  ],
+  "definitions": [
+   "_fields",
+   "_text",
+   "_num",
+   "stress",
+   "normalize",
+   "read",
+   "_validate",
+   "_rows",
+   "source_row",
+   "deployment",
+   "job",
+   "_hw",
+   "_donors",
+   "_power",
+   "bind",
+   "rates",
+   "table",
+   "leaves",
+   "ledger",
+   "add"
+  ],
+  "api": {},
+  "retired": []
+ },
+ "src/partial.py": {
+  "sha256": "aed698fe771aa8b0c392c596b379212142d5c91e059756074071e6bef049138d",
+  "policy": "各类有效前缀、已知子项、首缺原因和完整秒合并",
+  "candidates": [
+   [
+    1,
+    "route or strategy",
+    "'JP132 receipts -> simultaneous valid intervals. Arithmetic is additive per event,\\nnever inferred by taking the minimum of aggregated child coverages.'"
+   ],
+   [
+    6,
+    "module constant or alias",
+    "METER = ('server', 'shared', 'it', 'cooling', 'aux', 'loss', 'center')"
+   ],
+   [
+    8,
+    "condition",
+    "json.dumps(d, ensure_ascii=False, allow_nan=False, separators=(',', ':')) if d else ''"
+   ],
+   [
+    12,
+    "route or strategy",
+    "'duration_s'"
+   ],
+   [
+    14,
+    "route or strategy",
+    "'annual path requires a resolved server'"
+   ],
+   [
+    17,
+    "condition",
+    "y['valid_s'] if aux is not None and sh is not None else 0"
+   ],
+   [
+    22,
+    "condition",
+    "n if v is not None else y['valid_s'] if k == 'cooling' else y['center_valid_s'] if k in ('loss', 'center') else 0"
+   ],
+   [
+    22,
+    "condition",
+    "y['center_valid_s'] if k in ('loss', 'center') else 0"
+   ],
+   [
+    22,
+    "condition",
+    "y['valid_s'] if k == 'cooling' else y['center_valid_s'] if k in ('loss', 'center') else 0"
+   ],
+   [
+    23,
+    "condition",
+    "v * n / 3600 if v is not None else (ext['known_shared_kW'] or 0.0) * n / 3600 if k == 'shared' else r['known_server_kWh'] + r['known_shared_kWh'] if k == 'it' e"
+   ],
+   [
+    23,
+    "number",
+    "3600"
+   ],
+   [
+    24,
+    "condition",
+    "(ext['known_shared_kW'] or 0.0) * n / 3600 if k == 'shared' else r['known_server_kWh'] + r['known_shared_kWh'] if k == 'it' else y.get('known_' + k + '_kWh')"
+   ],
+   [
+    24,
+    "number",
+    "3600"
+   ],
+   [
+    24,
+    "truth fallback or logical test",
+    "ext['known_shared_kW'] or 0.0"
+   ],
+   [
+    25,
+    "condition",
+    "r['known_server_kWh'] + r['known_shared_kWh'] if k == 'it' else y.get('known_' + k + '_kWh')"
+   ],
+   [
+    29,
+    "condition",
+    "known if sec == n else None"
+   ],
+   [
+    32,
+    "condition",
+    "'aux_missing' if k == 'aux' else y['reason']"
+   ],
+   [
+    32,
+    "condition",
+    "ext['reason'] if k in ('shared', 'it') else 'aux_missing' if k == 'aux' else y['reason']"
+   ],
+   [
+    35,
+    "truth fallback or logical test",
+    "reason or 'unresolved'"
+   ],
+   [
+    50,
+    "number",
+    "4"
+   ],
+   [
+    51,
+    "number",
+    "2"
+   ],
+   [
+    51,
+    "number",
+    "2"
+   ],
+   [
+    51,
+    "number",
+    "3"
+   ],
+   [
+    51,
+    "number",
+    "3"
+   ],
+   [
+    51,
+    "truth fallback or logical test",
+    "name not in gaps or (v[2], v[3]) < (gaps[name][2], gaps[name][3])"
+   ],
+   [
+    58,
+    "route or strategy",
+    "'duration_s'"
+   ]
+  ],
+  "definitions": [
+   "encode",
+   "annotate",
+   "add_gaps",
+   "first",
+   "describe"
+  ],
+  "api": {},
+  "retired": []
+ },
+ "src/plant.py": {
+  "sha256": "17a83f8728781d59894b37eaff32d67f8ee58d1217ca753a64fc23517b422a8d",
+  "policy": "气象锁定、整时映射、状态初值和续4调用。策略由档案选，动作仅支持 A",
+  "candidates": [
+   [
+    1,
+    "route or strategy",
+    "'Synthetic calendar adapter. Electrical and thermal solvers are unchanged JP-1.3.2 functions.'"
+   ],
+   [
+    13,
+    "module constant or alias",
+    "NEW = Path(__file__).resolve().parents[1]"
+   ],
+   [
+    14,
+    "module constant or alias",
+    "SOURCE = NEW.parents[2] / 'External/Cooling/step2/data/year_2026_01/site/weather.csv'"
+   ],
+   [
+    14,
+    "number",
+    "2"
+   ],
+   [
+    15,
+    "module constant or alias",
+    "SHA256 = '0556cecfc7454778cdb0cb54d9fbaaf55ec59bc54c0578fdac5ac73014169c00'"
+   ],
+   [
+    16,
+    "module constant or alias",
+    "initial, point, validate = (_f.initial, _f.point, _f.validate)"
+   ],
+   [
+    17,
+    "module constant or alias",
+    "HOUR = timedelta(hours=1)"
+   ],
+   [
+    24,
+    "module constant or alias",
+    "RETIRED = ('hold_s', 'recovery_tol_K', 'recovery_tol_kWe')"
+   ],
+   [
+    25,
+    "module constant or alias",
+    "ALIASES = {'initial_C': 'T_C', 'q_initial': 'Q_prev_kW'}"
+   ],
+   [
+    26,
+    "module constant or alias",
+    "WEATHER_POLICY = dict(source='synthetic_hourly_hold', path=SOURCE.relative_to(_f.ROOT).as_posix(), sha256=SHA256, calendar='month_day_hour', leap='mean_feb28_ma"
+   ],
+   [
+    26,
+    "route or strategy",
+    "'synthetic_hourly_hold'"
+   ],
+   [
+    28,
+    "number",
+    "2026"
+   ],
+   [
+    32,
+    "default keys",
+    "''"
+   ],
+   [
+    60,
+    "default normalize",
+    "None"
+   ],
+   [
+    70,
+    "route or strategy",
+    "'A'"
+   ],
+   [
+    86,
+    "fallback",
+    "fc.get('n_enabled', 1)"
+   ],
+   [
+    87,
+    "fallback",
+    "fc.get('profile', 'ok')"
+   ],
+   [
+    99,
+    "default site",
+    "None"
+   ],
+   [
+    100,
+    "condition",
+    "NEW / 'configs' / f'site_{code_or_path}.json' if code_or_path in ('A', 'B', 'C', 'D') else Path(code_or_path)"
+   ],
+   [
+    100,
+    "route or strategy",
+    "'A'"
+   ],
+   [
+    102,
+    "registration",
+    "_f.external.read_json(path)"
+   ],
+   [
+    107,
+    "default leaves",
+    "''"
+   ],
+   [
+    109,
+    "condition",
+    "x.items() if isinstance(x, dict) else enumerate(x)"
+   ],
+   [
+    110,
+    "condition",
+    "p + '.' if p else ''"
+   ],
+   [
+    114,
+    "condition",
+    "-1 if not path.split('.')[-1].isdigit() else -2"
+   ],
+   [
+    114,
+    "number",
+    "2"
+   ],
+   [
+    128,
+    "route or strategy",
+    "'facility.validate / site registration'"
+   ],
+   [
+    133,
+    "number",
+    "2"
+   ],
+   [
+    135,
+    "fallback",
+    "values.setdefault(k, v)"
+   ],
+   [
+    142,
+    "condition",
+    "item['source'] if p in raw or item['source'] != 'manual' else 'converted or unit × count'"
+   ],
+   [
+    142,
+    "truth fallback or logical test",
+    "p in raw or item['source'] != 'manual'"
+   ],
+   [
+    149,
+    "fallback",
+    "sources.get(p, 'explicit')"
+   ],
+   [
+    150,
+    "route or strategy",
+    "'locked synthetic calendar'"
+   ],
+   [
+    154,
+    "number",
+    "2"
+   ],
+   [
+    157,
+    "route or strategy",
+    "'registration, safety or solver contract'"
+   ],
+   [
+    160,
+    "truth fallback or logical test",
+    "p.startswith('plan.') or p == 'aux_kW'"
+   ],
+   [
+    161,
+    "condition",
+    "evidence if p.startswith('spec.') else None"
+   ],
+   [
+    161,
+    "condition",
+    "ext['trace'] if p.startswith('plan.') else evidence if p.startswith('spec.') else None"
+   ],
+   [
+    162,
+    "condition",
+    "raw.get(p) if not src.startswith('initial.') else None"
+   ],
+   [
+    169,
+    "route or strategy",
+    "'weather source SHA-256 differs from pinned synthetic calendar'"
+   ],
+   [
+    171,
+    "route or strategy",
+    "'duration_s'"
+   ],
+   [
+    173,
+    "route or strategy",
+    "'2026-01-01T00:00:00+08:00'"
+   ],
+   [
+    175,
+    "number",
+    "2"
+   ],
+   [
+    176,
+    "route or strategy",
+    "'duration_s'"
+   ],
+   [
+    176,
+    "truth fallback or logical test",
+    "row['start'] != dt.isoformat() or row['duration_s'] != '3600' or row['source'] != 'synthetic_hourly_hold' or (None in row)"
+   ],
+   [
+    177,
+    "route or strategy",
+    "'synthetic_hourly_hold'"
+   ],
+   [
+    180,
+    "number",
+    "273.15"
+   ],
+   [
+    189,
+    "default mapping",
+    "'mean'"
+   ],
+   [
+    191,
+    "truth fallback or logical test",
+    "leap != 'mean' or site['spec']['weather_source'] != WEATHER_POLICY['source']"
+   ],
+   [
+    194,
+    "truth fallback or logical test",
+    "a >= b or site['timezone'] != '+08:00'"
+   ],
+   [
+    202,
+    "number",
+    "2"
+   ],
+   [
+    202,
+    "number",
+    "29"
+   ],
+   [
+    203,
+    "number",
+    "2"
+   ],
+   [
+    203,
+    "number",
+    "28"
+   ],
+   [
+    204,
+    "number",
+    "3"
+   ],
+   [
+    210,
+    "route or strategy",
+    "'synthetic_hourly_hold'"
+   ],
+   [
+    211,
+    "condition",
+    "(src[2] + src2[2]) / 2 if src2 else src[2]"
+   ],
+   [
+    211,
+    "number",
+    "2"
+   ],
+   [
+    211,
+    "number",
+    "2"
+   ],
+   [
+    211,
+    "number",
+    "2"
+   ],
+   [
+    211,
+    "number",
+    "2"
+   ],
+   [
+    212,
+    "condition",
+    "(src[3] + src2[3]) / 2 if src2 else src[3]"
+   ],
+   [
+    212,
+    "number",
+    "2"
+   ],
+   [
+    212,
+    "number",
+    "3"
+   ],
+   [
+    212,
+    "number",
+    "3"
+   ],
+   [
+    212,
+    "number",
+    "3"
+   ],
+   [
+    214,
+    "condition",
+    "src2[0] if src2 else None"
+   ],
+   [
+    214,
+    "condition",
+    "src2[1] if src2 else None"
+   ],
+   [
+    220,
+    "default weather",
+    "'mean'"
+   ],
+   [
+    273,
+    "route or strategy",
+    "'plant site or planning assumptions changed'"
+   ]
+  ],
+  "definitions": [
+   "insist",
+   "keys",
+   "migrate",
+   "ext_probe",
+   "normalize",
+   "site",
+   "leaves",
+   "unit",
+   "consumer",
+   "ledger",
+   "_source",
+   "mapping",
+   "weather",
+   "bind",
+   "local",
+   "check_sources",
+   "validated",
+   "lookup",
+   "bound"
+  ],
+  "api": {},
+  "retired": [
+   [
+    24,
+    "hold_s"
+   ],
+   [
+    24,
+    "recovery_tol_K"
+   ],
+   [
+    24,
+    "recovery_tol_kWe"
+   ]
+  ]
+ },
+ "src/profiles.py": {
+  "sha256": "63e5910ec9fd069309cef25b4d13c70cff043f73a3c52a886801bbc814bbbd86",
+  "policy": "专业 L/B 端点与逐卡计量、超档压力和统计分组。W·s 到 kWh 除以 3600000",
+  "candidates": [
+   [
+    6,
+    "route or strategy",
+    "'annual ratio unit'"
+   ],
+   [
+    10,
+    "fallback",
+    "r.get('start', '')"
+   ],
+   [
+    10,
+    "truth fallback or logical test",
+    "mode != pool or Decimal(r[key]) == 0"
+   ],
+   [
+    13,
+    "number",
+    "4"
+   ],
+   [
+    35,
+    "route or strategy",
+    "'raw_ratio_v2'"
+   ],
+   [
+    46,
+    "number",
+    "2"
+   ],
+   [
+    49,
+    "condition",
+    "factor if x['N'] > threshold and x['method'] == 'above' else 1.0"
+   ],
+   [
+    61,
+    "number",
+    "3600000.0"
+   ],
+   [
+    61,
+    "number",
+    "3600000.0"
+   ],
+   [
+    62,
+    "number",
+    "3600000.0"
+   ],
+   [
+    63,
+    "condition",
+    "f'N>{hosts.UPPER}' if n > hosts.UPPER else f'N<={hosts.UPPER}'"
+   ],
+   [
+    71,
+    "default add",
+    "False"
+   ],
+   [
+    74,
+    "fallback",
+    "{'aux_kW': 'kW', 'n_hosts': '台', 'n_cards': '卡', 'light_kW': 'kW'}.get(k, 'SI / key')"
+   ],
+   [
+    74,
+    "route or strategy",
+    "'single equivalent zone, synthetic calendar'"
+   ],
+   [
+    82,
+    "condition",
+    "'projection' if k in base and base[k] == v else 'scenario'"
+   ],
+   [
+    82,
+    "condition",
+    "cfg['source'] + '#' + row + '/' + k if k in base else 'groups.' + g + '.' + k"
+   ],
+   [
+    82,
+    "route or strategy",
+    "'scenario'"
+   ],
+   [
+    84,
+    "route or strategy",
+    "'pending_training_'"
+   ]
+  ],
+  "definitions": [
+   "checked",
+   "estimate",
+   "train_profile",
+   "train_statistics",
+   "ledger",
+   "add"
+  ],
+  "api": {},
+  "retired": []
+ },
+ "src/trace.py": {
+  "sha256": "3bcad19301f5472bdfb2004b730140e6525d0ad96ddd118a979f3a6bc4ee27fe",
+  "policy": "按运行身份校验、时间与槽位筛选、原始分段追溯",
+  "candidates": [
+   [
+    12,
+    "route or strategy",
+    "'duration_s'"
+   ],
+   [
+    16,
+    "truth fallback or logical test",
+    "z['end'] <= left or z['start'] >= right"
+   ],
+   [
+    18,
+    "registration",
+    "f.read(z['bytes'])"
+   ],
+   [
+    20,
+    "condition",
+    "None if not j else head(out)"
+   ],
+   [
+    25,
+    "default query_window",
+    "900"
+   ],
+   [
+    25,
+    "default query_window",
+    "False"
+   ],
+   [
+    25,
+    "default query_window",
+    "None"
+   ],
+   [
+    25,
+    "default query_window",
+    "None"
+   ],
+   [
+    25,
+    "default query_window",
+    "None"
+   ],
+   [
+    25,
+    "default query_window",
+    "None"
+   ],
+   [
+    25,
+    "default query_window",
+    "None"
+   ],
+   [
+    25,
+    "default query_window",
+    "None"
+   ],
+   [
+    25,
+    "default query_window",
+    "None"
+   ],
+   [
+    25,
+    "default query_window",
+    "None"
+   ],
+   [
+    25,
+    "default query_window",
+    "None"
+   ],
+   [
+    25,
+    "number",
+    "900"
+   ],
+   [
+    31,
+    "truth fallback or logical test",
+    "run is None or run == lock['run']"
+   ],
+   [
+    32,
+    "route or strategy",
+    "'stress identity'"
+   ],
+   [
+    34,
+    "registration",
+    "guard.dependencies(read(out / 'deployments.json.gz'))"
+   ],
+   [
+    56,
+    "condition",
+    "b.host_trace(t, host) if host else None"
+   ],
+   [
+    57,
+    "condition",
+    "{x['owner'] for x in a['slots'] if slot is None or x['slot'] == slot} if a else set()"
+   ],
+   [
+    57,
+    "truth fallback or logical test",
+    "slot is None or x['slot'] == slot"
+   ],
+   [
+    58,
+    "truth fallback or logical test",
+    "instance and instance not in ids or (job and job not in ids)"
+   ],
+   [
+    59,
+    "condition",
+    "a and a['job_id'] if slot is None or (a and a['job_id'] in ids) else None"
+   ],
+   [
+    59,
+    "truth fallback or logical test",
+    "job or (a and a['job_id'] if slot is None or (a and a['job_id'] in ids) else None)"
+   ],
+   [
+    59,
+    "truth fallback or logical test",
+    "slot is None or (a and a['job_id'] in ids)"
+   ],
+   [
+    61,
+    "condition",
+    "[instance] if instance else sorted((v for v in ids if v in lookup))"
+   ],
+   [
+    67,
+    "condition",
+    "dict(**b.job_trace(train), age_s=b.offset(max(t, start)) - b.offset(b.jobs[train]['start']), receipt=table[str(b.jobs[train]['N'])]) if train else None"
+   ]
+  ],
+  "definitions": [
+   "parts",
+   "head",
+   "query_window"
+  ],
+  "api": {
+   "query_window": [
+    "source",
+    "config",
+    "out",
+    "start",
+    "seconds",
+    "host",
+    "slot",
+    "job",
+    "instance",
+    "cache",
+    "version",
+    "run",
+    "stress",
+    "design",
+    "diagnostic"
+   ]
+  },
+  "retired": []
+ },
+ "src/windows.py": {
+  "sha256": "fe0009d1f4ddc4b085f3ea26d4ba20ba5874c810b265beb8b893728f642e7027",
+  "policy": "时间粒度与单位换算，分项及窗口核算",
+  "candidates": [
+   [
+    5,
+    "module constant or alias",
+    "COMP = 'infer_gpu train_gpu bare cpu_split residual_split direct whole server shared it cooling aux loss center'.split()"
+   ],
+   [
+    6,
+    "module constant or alias",
+    "EXTRA = 'infer_pre train_pre infer_model train_cpu train_residual infer_cpu infer_residual'.split()"
+   ],
+   [
+    7,
+    "module constant or alias",
+    "COUNTS = 'active_node_s active_gpu_s unused_gpu_s inference_gpu_s whole_gpu_s train_capped_s infer_capped_s standby_s idle_s off_s'.split()"
+   ],
+   [
+    8,
+    "module constant or alias",
+    "THERM = 'center_valid_s valid_s unmet_s out_band_s DX_s FC_s switches shortfall_kWh heat_deficit_kWh'.split()"
+   ],
+   [
+    12,
+    "route or strategy",
+    "'duration_s'"
+   ],
+   [
+    19,
+    "condition",
+    "0.0 if v is None else v"
+   ],
+   [
+    21,
+    "number",
+    "3600"
+   ],
+   [
+    29,
+    "route or strategy",
+    "'duration_s'"
+   ],
+   [
+    33,
+    "truth fallback or logical test",
+    "not batch or any((l['end'] != r['start'] for l, r in zip(batch, batch[1:])))"
+   ],
+   [
+    34,
+    "route or strategy",
+    "'duration_s'"
+   ],
+   [
+    36,
+    "fallback",
+    "q.get('known_' + k + '_kWh', q[k + '_kWh'])"
+   ],
+   [
+    47,
+    "number",
+    "10"
+   ],
+   [
+    47,
+    "number",
+    "13"
+   ],
+   [
+    47,
+    "number",
+    "7"
+   ],
+   [
+    51,
+    "route or strategy",
+    "'duration_s'"
+   ],
+   [
+    52,
+    "route or strategy",
+    "'planning'"
+   ],
+   [
+    52,
+    "route or strategy",
+    "'synthetic'"
+   ],
+   [
+    55,
+    "condition",
+    "z['center_kWh'] / z['it_kWh'] if z['it_kWh'] > 0 else None"
+   ],
+   [
+    56,
+    "number",
+    "3600"
+   ],
+   [
+    56,
+    "route or strategy",
+    "'duration_s'"
+   ],
+   [
+    57,
+    "number",
+    "4"
+   ],
+   [
+    61,
+    "number",
+    "100"
+   ],
+   [
+    61,
+    "number",
+    "50"
+   ],
+   [
+    61,
+    "number",
+    "95"
+   ],
+   [
+    61,
+    "number",
+    "99"
+   ],
+   [
+    62,
+    "condition",
+    "z['mean_kW'] / z['peak_15m_kW'] if z['peak_15m_kW'] else None"
+   ],
+   [
+    63,
+    "condition",
+    "'incomplete' if not complete else 'zero_IT' if not z['it_kWh'] else 'complete'"
+   ],
+   [
+    63,
+    "condition",
+    "'zero_IT' if not z['it_kWh'] else 'complete'"
+   ],
+   [
+    64,
+    "route or strategy",
+    "'duration_s'"
+   ],
+   [
+    64,
+    "route or strategy",
+    "'duration_s'"
+   ],
+   [
+    65,
+    "condition",
+    "False if z['unmet_s'] else True if z['valid_s'] == z['duration_s'] else None"
+   ],
+   [
+    65,
+    "condition",
+    "True if z['valid_s'] == z['duration_s'] else None"
+   ],
+   [
+    65,
+    "route or strategy",
+    "'duration_s'"
+   ],
+   [
+    66,
+    "condition",
+    "False if z['out_band_s'] else True if z['valid_s'] == z['duration_s'] else None"
+   ],
+   [
+    66,
+    "condition",
+    "True if z['valid_s'] == z['duration_s'] else None"
+   ],
+   [
+    66,
+    "route or strategy",
+    "'duration_s'"
+   ]
+  ],
+  "definitions": [
+   "integrate",
+   "window",
+   "combine",
+   "quant",
+   "generate"
+  ],
+  "api": {},
+  "retired": []
+ }
+}

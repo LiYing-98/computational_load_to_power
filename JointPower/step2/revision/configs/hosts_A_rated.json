@@ -1,0 +1,49 @@
+{
+ "version": "JP2-host-1",
+ "source": "synthetic",
+ "formal": false,
+ "scenario": "A",
+ "business_version": "wl2_db697ce45a26cdc422184915",
+ "hardware_id": "JP2-B200x8-9554x2",
+ "cards": 8,
+ "gpu_model": "B200",
+ "gpu_tdp_W": 1000,
+ "cpu_model": "EPYC9554",
+ "cpu_tdps_W": [
+  360,
+  360
+ ],
+ "cooling": "air",
+ "platform": "scenario",
+ "power_profile_id": "JP2-split-A",
+ "sockets_placeholder": true,
+ "hardware_source": "JointPower/step1/revision_1_3_2/cases/engineering.json#T8 plus JointPower/step1/revision_1_3_2/cases/engineering.json#Kestrel CPU. Composite design, not observed system.",
+ "states_W": {
+  "idle": 300,
+  "standby": 170,
+  "off": 0,
+  "bare": 60,
+  "inactive": 60
+ },
+ "states_source": "JointPower/step1/revision_1_3_2/cases/cross.json#H1.states_W. Inactive on an active training host assumed powered like bare. Whole off is disconnected. Scenario transfer across chassis.",
+ "inference": {
+  "C_W": 320,
+  "R_W": 280,
+  "source": "JointPower/step1/revision_1_3_2/cases/engineering.json#catalog/P_H1. Scenario AC split transferred to explicit dual socket configuration, not observed."
+ },
+ "residual": {
+  "donor": "inference",
+  "difference": "Inference R subtracts C, training uses RAPL_top0+2_proxy. Same target hardware, different workload, fan speed, PSU operating point and proxy boundary, no measured transfer."
+ },
+ "training": {
+  "template": "B0",
+  "gpu_policy": "ratio",
+  "cpu_policy": "ratio",
+  "source_gpu_tdp_W": 700,
+  "source_cpu_tdps_W": [
+   360,
+   360
+  ],
+  "basis": "S01 F pooled B0 + C0. Unclassified jobs, fixed duration scenario. Source TDP from JointPower/step1/revision_1_3_2/cases/engineering.json#Kestrel. No task type inferred."
+ }
+}

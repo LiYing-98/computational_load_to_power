@@ -1,0 +1,14 @@
+{
+  "status": "FAIL",
+  "phase": "unpacked offline verification",
+  "live_queries": "PASS",
+  "live_recovery": "PASS",
+  "command": "python -I -S -B -X utf8 tests/compare.py",
+  "exit": 1,
+  "failed_at": "JointPower_step2_revision_执行包/prior/energy/checkpoint_audit.py:9",
+  "exception": "IndexError: list index out of range",
+  "cause": "base = Path(sys.argv[1])",
+  "first_archive": "21d0e2cae5a7ffa0f48daa1334d795344ac7c891b21a34dc2f70a0cca51e8ad9",
+  "compare": "e7dd937d4a159c0374d5ab97a0497430ded001464f3cc51f6b5df4ef6e56fa73",
+  "fix": "supply package root only to the imported audit script and restore caller arguments"
+}

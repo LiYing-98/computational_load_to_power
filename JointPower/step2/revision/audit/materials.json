@@ -1,0 +1,1189 @@
+{
+ "revision/JointPower_step2_revision_执行包/Codex_JointPower_step2_revision_专项修订任务书.md": {
+  "sha256": "d36f0f075608b65d166aaeb699a77b238cc7088d8859c168585607b4b297b0a8",
+  "chars": 17933,
+  "outline": [
+   "# JointPower_step2_revision 专项修订任务书",
+   "## 年度联合功率模型的参数生效、分项计量与可复核性",
+   "## 一、执行顺序与保护边界",
+   "### 1.1 先读、先核对，再动手",
+   "### 1.2 继续遵守的研究原则",
+   "### 1.3 验收编号用法",
+   "## 二、R1　全包情景参数清查与生效台账",
+   "### 2.1 如何发现遗漏",
+   "### 2.2 两份不同的交付表",
+   "## 三、R2　基准计算、实际限功与试验参数隔离",
+   "## 四、R3　从用户输入到实际调用逐项修正",
+   "### 4.1 入口、业务与推理档案",
+   "### 4.2 主机、训练与状态",
+   "### 4.3 机外共享、制冷、辅助和供配电",
+   "## 五、R4　缺项时保留可核定电量，逐层传播完整性",
+   "## 六、R5　查询、断点与计算身份的一致性",
+   "## 七、R6　让验收结论由实测证据产生",
+   "## 八、R7　新旧情景实算和年度研究结果",
+   "### 8.1 正式运行矩阵",
+   "### 8.2 复算参照值",
+   "### 8.3 独立复核",
+   "## 九、交付目录与冻结复审条件",
+   "### 9.1 交付内容",
+   "### 9.2 报告必须回答的问题",
+   "### 9.3 最后一道检查"
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/README.md": {
+  "sha256": "85a4c8bb1b733121f470ae053f410af857a86729b12e690689d0e2624d3c5da4",
+  "chars": 2838,
+  "outline": [
+   "# JointPower_step2_revision 本地执行包",
+   "## 可直接发给本地 Codex",
+   "## 目录",
+   "## 执行方法",
+   "### 第一步　确认执行包与基线",
+   "### 第二步　按根目录任务书实施",
+   "### 第三步　独立核对新导出"
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/SHA256SUMS": {
+  "sha256": "ffdba5ceff32b18bbdfe8fc6ac604459fb3080edf26045cf5af4b11992be5c49",
+  "chars": 7537,
+  "outline": 77
+ },
+ "revision/JointPower_step2_revision_执行包/verify_kit.py": {
+  "sha256": "40a480f9de05e4fd0eb32a71112e96619d56c7c7c5dd248b4dfe1e195c035ffc",
+  "chars": 1810,
+  "outline": [
+   "need",
+   "rows",
+   "main"
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/controls/check_coverage.py": {
+  "sha256": "ea2f0c7c256eb7afd9b7f06d68e41180ce29153120fb7e57688e587b0a212ae9",
+  "chars": 3427,
+  "outline": [
+   "require",
+   "unique",
+   "reject",
+   "read",
+   "flatten",
+   "exact",
+   "validate",
+   "main"
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/controls/check_partial.py": {
+  "sha256": "2817d8b624ee2616742caf76f08a533b916927bbb303707c048277683604db67",
+  "chars": 8743,
+  "outline": [
+   "require",
+   "unique",
+   "reject_literal",
+   "numeric",
+   "check_num",
+   "expected",
+   "check_row",
+   "totals",
+   "verify",
+   "self_test",
+   "main",
+   "check_failure",
+   "row"
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/controls/check_runs.py": {
+  "sha256": "e82bfb3d9f4103fb1d7d6c2fb72fcd603fce97ee54e00d5f0b118dfb35d08f75",
+  "chars": 8006,
+  "outline": [
+   "need",
+   "unique",
+   "fail",
+   "load",
+   "scan",
+   "numeric",
+   "close",
+   "same",
+   "values",
+   "verify",
+   "main"
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/controls/partial_contract.md": {
+  "sha256": "38c8f840c9b4c45da6180f299fd17a03a01ebfccb62140fc4ab41936a2f0d073",
+  "chars": 2192,
+  "outline": [
+   "# R4　缺项与有效前缀的外部核验",
+   "## 共同条件",
+   "## 导出格式",
+   "## 命令"
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/JointPower_step2_情景参数审查与字段台账.html": {
+  "sha256": "8c1797853f18094361843549a634926b1d0cb1251e8c93b2813ac62b2684f545",
+  "chars": 312768,
+  "outline": [
+   "用户改了参数，模型实际采用了什么？",
+   "审查范围",
+   "基准情景会不会被压力试验改变",
+   "12 项需要处理或说明的发现",
+   "全局 stress.json 介入每次计算",
+   "写错位置可能仍成功运行",
+   "两处初始温度只采纳一处",
+   "2026 合成天气被固定",
+   "年度入口固定无附加动作",
+   "保留字段不参与当前求解",
+   "精度在推导前被强取",
+   "覆盖值被当成源值",
+   "场景策略只能在指定范围内选择",
+   "物理 TDP 与推理输入各有来源",
+   "部分标识没有驱动参数选择",
+   "空值和数值零共用默认分支",
+   "建议纳入 Step2 专项修订的验收条款",
+   "配置文件逐项查询"
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/JointPower_step2_独立审查报告.html": {
+  "sha256": "9f7b7aa46b237bb9c61fcf4deb4a1560ae2bdcab1ab641f0b96ff2dd6981fce1",
+  "chars": 30653,
+  "outline": [
+   "年度联合功率计算已贯通，通用接口仍需三项修订",
+   "01两个年度的入口电量可以复算",
+   "电量从哪里来",
+   "02电量最大的分项，是否也主导负荷变化？",
+   "最高负荷时刻的组成",
+   "为什么 B 的年 PUE 更高",
+   "03模型调用与年度结果的适用范围",
+   "推理按综合执行量调用，训练按执行卡时积分",
+   "连续可调用与实测准确度要分别看",
+   "年度快速计算有明确前提",
+   "04约九成训练卡时依赖 64 卡档位",
+   "独立补测　只改变单卡功率上限",
+   "05连续计算、气象映射与制冷响应",
+   "跨日、跨年和断点",
+   "入口计量完整，B 仍有 40 秒冷量请求没有满足",
+   "06冻结前建议完成的三项修订",
+   "1　缺项传播　最高优先级",
+   "2　查询不能混用不同版本的结果",
+   "3　验收结论必须随底层证据变化",
+   "07按任务书逐项判定",
+   "本地运行和复核边界"
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/reference/anchors.json": {
+  "sha256": "2ececde92a69467b126578fba2fb73f6d5c5ce7912fd64da5730d3334fbf460d",
+  "chars": 26173,
+  "outline": [
+   4,
+   [
+    "commit",
+    "scope",
+    "legacy",
+    "short_rated"
+   ]
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/reference/review_map.csv": {
+  "sha256": "b48693d841252daa12581b9cf4befdcbd602d84c11b7696f9f0df215057ccd4b",
+  "chars": 1481,
+  "outline": [
+   18,
+   [
+    "问题索引",
+    "既有审查主题",
+    "原验收项",
+    "本次要求",
+    "原始证据示例"
+   ]
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/reference/tracks.csv": {
+  "sha256": "c6fde7715b28f0b7d02fd81f2522bc92951e44d74efddcba41e2cf963f78f3ee",
+  "chars": 846,
+  "outline": [
+   17,
+   [
+    "case",
+    "track",
+    "hours",
+    "cap_input",
+    "experiment",
+    "execution",
+    "cut_seconds"
+   ]
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/templates/acceptance_template.csv": {
+  "sha256": "d6506db59fb89a59935df2e20481db17f128dcd3ea7785843a3b0f9735fb4521",
+  "chars": 9983,
+  "outline": [
+   65,
+   [
+    "id",
+    "scope",
+    "criterion",
+    "status",
+    "tested",
+    "passed",
+    "expected_rejections",
+    "failed",
+    "blocked",
+    "not_run",
+    "evidence_type",
+    "max_diff",
+    "unit",
+    "evidence_path",
+    "notes"
+   ]
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/templates/parameter_index.md": {
+  "sha256": "203d2e2cc62e1f7c86cc441fa9c2f0e1a56e66cbda66e7b019bc6bcc0feec099",
+  "chars": 1096,
+  "outline": [
+   "# 参数清点文件约定"
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/energy/cap_scenarios.py": {
+  "sha256": "f651cf25ec0e7e685de6b71b8543929aff3f20ff0885fb9c5a47a7a6a879d480",
+  "chars": 3187,
+  "outline": [
+   "rows",
+   "run"
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/energy/changes.py": {
+  "sha256": "ec125792941a95c0b47a3f285eb5e0e851cb89c872e9559e3aea116587fa7609",
+  "chars": 1690,
+  "outline": [
+   "audit",
+   "diff",
+   "at"
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/energy/checkpoint_audit.py": {
+  "sha256": "c6f6bc28302a97e3db420118a431c09beb9004ca429b1cf5aff563c0a532483c",
+  "chars": 3135,
+  "outline": [
+   "sec",
+   "read",
+   "audit"
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/energy/independent_gpu.py": {
+  "sha256": "f895ee338c77b62ed1a16e7c53d135febbd0ce623f369d6895df1377dabf1928",
+  "chars": 6218,
+  "outline": [
+   "src",
+   "jp",
+   "read",
+   "tab",
+   "require",
+   "stamp",
+   "choice",
+   "base",
+   "audit",
+   "integrate"
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/energy/independent_models.py": {
+  "sha256": "18726735c0abaa17835a5e642088a6f01481c27afd0fd3baa66fcb496ac55e75",
+  "chars": 6355,
+  "outline": [
+   "require",
+   "check",
+   "source",
+   "jp",
+   "context",
+   "audit"
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/energy/matrix_guard.py": {
+  "sha256": "515e977bc3995f139657ef55fc548b81f52a8108445a2d8e5e6128aa68f54a3e",
+  "chars": 2150,
+  "outline": [
+   "probe",
+   "mutate"
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/energy/merge_site.py": {
+  "sha256": "51155f6ce185149301febfc93b0463b72a8cf73af47a3476d908cf3511f2bbc7",
+  "chars": 1238,
+  "outline": []
+ },
+ "revision/JointPower_step2_revision_执行包/prior/energy/metrics.py": {
+  "sha256": "353f072de50d93963d6a2f1e17f1f53a4b4f323dc36957416ed33041515659d0",
+  "chars": 3481,
+  "outline": [
+   "digest",
+   "group",
+   "profile"
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/energy/probe_missing.py": {
+  "sha256": "e4c0582e7b00f90b8b9800f4f52465ba4e2179b2057e5e9fd47f9d30e93b4ef0",
+  "chars": 3293,
+  "outline": [
+   "probe"
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/energy/README.md": {
+  "sha256": "b4efb9d92560fd7dcdf6a636ca26c2a3e41c14cda9e364ef06e0831de288b8b2",
+  "chars": 2377,
+  "outline": [
+   "# JointPower_step2 独立复核与补测",
+   "## 先看结果",
+   "## 运行方法"
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/energy/replay_site.py": {
+  "sha256": "d80b8ec5bdfb9c0a1b781b6501b7b13aaab166f030ccf05632825d79d1921889",
+  "chars": 6323,
+  "outline": [
+   "check"
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/energy/SHA256SUMS": {
+  "sha256": "fab872b96e06f43cf17162eb10eebfd57e3274b3303f6f2f9adbb9d6d13d9430",
+  "chars": 2861,
+  "outline": 33
+ },
+ "revision/JointPower_step2_revision_执行包/prior/energy/trace_guard.py": {
+  "sha256": "b8b41adbff479641e081a8f40959660548a543691ff73ebfc0d197a3eb1518f1",
+  "chars": 4295,
+  "outline": [
+   "source",
+   "data",
+   "weather"
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/energy/weather_examples.py": {
+  "sha256": "e51249e50f964ade8286266ceb15106b01314747769619edc7e7918e8af2cf9f",
+  "chars": 2560,
+  "outline": [
+   "replay"
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/pa_business/audit_binding.py": {
+  "sha256": "837c2ff85f2afc9b6a867749bb9e5f11272a35c5b84df69689865dc987e70ce0",
+  "chars": 9050,
+  "outline": [
+   "catch",
+   "ratio_call",
+   "selection",
+   "changed"
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/pa_business/binding_checks.json": {
+  "sha256": "0b322352d90653c3b3543f1710bea22f6fbef1a5ecc8721331e7a14657589507",
+  "chars": 6317,
+  "outline": [
+   15,
+   [
+    "scope",
+    "archived_static_levels",
+    "source_originals",
+    "profile_change",
+    "group_explicit",
+    "profile_extra_selectors",
+    "binding_conflict_control",
+    "unknown_top_keys",
+    "power_key",
+    "single_side_model_path",
+    "model_path",
+    "query_api_0",
+    "query_cli_0",
+    "query_extra_run",
+    "spans"
+   ]
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/pa_business/业务与档案核查.md": {
+  "sha256": "135bc02f13a4182b30ac36f4499ea8b66f56c751c38acbe4546002cda117915a",
+  "chars": 2339,
+  "outline": [
+   "# 业务、推理档案及调用入口参数审计",
+   "## 应优先修订",
+   "## 正常参数、协议与未来扩展",
+   "## 复算说明"
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/pa_core/fields.json": {
+  "sha256": "e41cbab54f447f68bf6ef9467836aeb0fb6c21b648375118003fb73e91505de6",
+  "chars": 175630,
+  "outline": [
+   763,
+   "records"
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/pa_core/findings.json": {
+  "sha256": "6cc1f3567d50bfc4f3922173bdd7edb0205a042b9bce862c7eedd6b80ff95cbf",
+  "chars": 4183,
+  "outline": [
+   12,
+   "records"
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/pa_core/inventory.py": {
+  "sha256": "0ac76d3443d958d9663187f4b21b146ddb396adf9f68d9b059767dcb702ecfa4",
+  "chars": 7680,
+  "outline": [
+   "dump",
+   "flatten",
+   "classify",
+   "inspect_file"
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/pa_core/profile_entry.json": {
+  "sha256": "e0398e55f4b944b025acc6e47b10e0ed444643cd6f44a1e3def898d0a8a45c18",
+  "chars": 9249,
+  "outline": [
+   13,
+   [
+    "C_original",
+    "levels_L0_B0",
+    "levels_L4_B5",
+    "override_feature",
+    "wrong_group_override",
+    "conflict_derived",
+    "actual_tdp",
+    "omit_cap",
+    "explicit_null_cap",
+    "unknown_key",
+    "Qwen_JP132",
+    "Qwen_auto_precision",
+    "Qwen_explicit_precision"
+   ]
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/pa_core/profile_entry.py": {
+  "sha256": "14dd3643e188143fc719f173a10de43d14e3bfe3f3799e77b46183823dc1e739",
+  "chars": 3596,
+  "outline": [
+   "brief",
+   "query"
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/pa_core/README.md": {
+  "sha256": "1a5fbc64ed05fb88a3952e40c3c26aed7a2f9909914de23e45b129020f2c73e2",
+  "chars": 2000,
+  "outline": [
+   "# JointPower_step2 情景参数补测与证据索引",
+   "## 结果索引",
+   "## 复算",
+   "## 供后续 Codex 落地"
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/pa_core/sources.json": {
+  "sha256": "1734c4c9cc2c70f423872cfc4715010163c85b8fe0e9bdb2600315559476d415",
+  "chars": 197183,
+  "outline": [
+   89,
+   "records"
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/pa_core/stress_replay.json": {
+  "sha256": "ed22564ad25717dda8e875f87895f5aad41383a8f6b8a2ec72402edfe6559957",
+  "chars": 3029,
+  "outline": [
+   2,
+   [
+    "A",
+    "B"
+   ]
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/pa_core/stress_replay.py": {
+  "sha256": "526148b49e933aca44b983cec66f331b94188b4800899238dc1f69f0a2b2a708",
+  "chars": 2515,
+  "outline": [
+   "get",
+   "need",
+   "isolate",
+   "compile_nodes",
+   "select",
+   "read"
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/pa_host/host_controls.json": {
+  "sha256": "b3742b10195f81f9fddc2c959998c48661b673c7a1a01c4d8b1ecb3c4f979a68",
+  "chars": 19656,
+  "outline": [
+   5,
+   [
+    "commit",
+    "scope",
+    "counts",
+    "events",
+    "stress"
+   ]
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/pa_host/host_controls.py": {
+  "sha256": "6275b9868b33fc0a436796a1a263edcfed8b2c684afedddfb8d24f7f42c27876",
+  "chars": 7347,
+  "outline": [
+   "take",
+   "read_rows",
+   "modify",
+   "event",
+   "stress_test",
+   "read"
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/pa_host/服务器与训练参数复核.md": {
+  "sha256": "7637343eb0b488e3735bc1faccace6d688a711b337891d9f8c0824d7fdb0bb1d",
+  "chars": 3568,
+  "outline": [
+   "# 服务器、训练与 GPU 限功的参数核验",
+   "## 最重要的两个反例",
+   "## C 首个 900 秒的参数传递",
+   "## 需要公开的适用范围",
+   "## 如何独立复算"
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/pa_site/probe_site.py": {
+  "sha256": "0e55bec45010a195fe615e454d3994924d9f91a34de7581cfb841c2f9426081b",
+  "chars": 5566,
+  "outline": [
+   "run"
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/pa_site/README.md": {
+  "sha256": "4ddfc0ce98fb389e300cbb8625a6396b2d58ddb48f8e45700cb7ea0124ec8fff",
+  "chars": 2980,
+  "outline": [
+   "# 设施参数现场核对记录",
+   "## 输入与证据",
+   "## 应先修正的配置歧义",
+   "## 不应误改的项目",
+   "## 复算"
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/pa_site/site_checks.json": {
+  "sha256": "faf4e1f39524e96f128b71cec1ae090ff91015a92141cd8181172ac4e0676647",
+  "chars": 59634,
+  "outline": [
+   9,
+   [
+    "source_commit",
+    "scope",
+    "start",
+    "duration_s",
+    "server_kW",
+    "n",
+    "tests",
+    "alternative_file_rejected",
+    "leap_comparison"
+   ]
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/pa_site/site_fields.csv": {
+  "sha256": "42ecb429a46d0ccec860ea23a3d2420462319b4c30460a2d08c20d94273b971c",
+  "chars": 15929,
+  "outline": [
+   111,
+   [
+    "path",
+    "A",
+    "B",
+    "C",
+    "D",
+    "status",
+    "effective",
+    "evidence",
+    "probe"
+   ]
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/pa_site/site_ledger.py": {
+  "sha256": "6eeb0bd5bcc1e03932d8b0ece98cef6f5b3c9888fb736f9e0a032907adc49645",
+  "chars": 5158,
+  "outline": [
+   "flatten",
+   "rule"
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/step2_task/acceptance_template.csv": {
+  "sha256": "7c866589e46a2c507d488c39a3d5aae0d0a2870f1fa442816c086422da315255",
+  "chars": 1485,
+  "outline": [
+   17,
+   [
+    "id",
+    "scope",
+    "criterion",
+    "status",
+    "tested",
+    "passed",
+    "expected_rejections",
+    "failed",
+    "blocked",
+    "not_run",
+    "evidence_type",
+    "max_diff",
+    "unit",
+    "evidence_path",
+    "notes"
+   ]
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/step2_task/Codex_JointPower_step2_研究任务书.md": {
+  "sha256": "f7ea5199ba66f9fdea5029f4735292169e0b127416704cd6029cb08f8445c5f5",
+  "chars": 20199,
+  "outline": [
+   "# JointPower_step2 研究任务书",
+   "## 年度算力业务驱动的算力中心连续功率预测与联合验证",
+   "## 一、研究要回答的问题",
+   "### 1.1 分工与范围",
+   "### 1.2 先读资料及环境保护",
+   "## 二、固定业务输入及研究次序",
+   "### 2.1 输入原件与缺失处理",
+   "### 2.2 八张业务表如何接入",
+   "## 三、先解决资料绑定，再开展功率计算",
+   "### 3.1 同一份业务的两条路径",
+   "### 3.2 推理模型调用与精度别名",
+   "### 3.3 训练、CPU、Residual 与主机状态",
+   "## 四、站点气象与续4设施接入",
+   "### 4.1 气象选取与日历",
+   "### 4.2 计算与覆盖",
+   "## 五、第一道验收　C 跨日联调及独立边界试验",
+   "### 5.1 原始 C 的强制核对点",
+   "### 5.2 同切点整算与恢复",
+   "### 5.3 进入年度前的条件",
+   "## 六、第二道验收　年度连续计算与性能",
+   "### 6.1 先证明算法可扩展",
+   "### 6.2 年度算例与对账锚点",
+   "### 6.3 年度指标和研究分析",
+   "### 6.4 超 64 卡作业必须做敏感性分析",
+   "## 七、可交付后端、输出与独立验收",
+   "### 7.1 后端功能",
+   "### 7.2 结果文件",
+   "### 7.3 随包独立检查器的固定交换格式",
+   "### 7.4 必须执行的验收矩阵",
+   "## 八、停点与最终回复"
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/step2_task/README.md": {
+  "sha256": "8d0f27965bf723ce740c2b06374ae111deffce19b66bae5e05a892bf34991ca3",
+  "chars": 2090,
+  "outline": [
+   "# JointPower_step2 本地执行包",
+   "## 使用次序",
+   "## PowerShell 示例",
+   "# 生成各正式结果并封存后再运行后续命令。按实际导出目录替换 $export。",
+   "## 文件用途"
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/step2_task/SHA256SUMS.txt": {
+  "sha256": "85aa091d1e38a55d59a7b925e030916826c0ac4c558f0fcdc4a681a42852a6a6",
+  "chars": 704,
+  "outline": 8
+ },
+ "revision/JointPower_step2_revision_执行包/prior/step2_task/verify_kit.py": {
+  "sha256": "0466783a6d48ace999d7d0bd5e672fb60d5fb0c62c37ee744a54787c4e2405db",
+  "chars": 988,
+  "outline": []
+ },
+ "revision/JointPower_step2_revision_执行包/prior/energy/data/caps.json": {
+  "sha256": "9942615646c43a98142cb30051b816a7d065d5c47fedf1c93ffb073aef3b3072",
+  "chars": 2043,
+  "outline": [
+   3,
+   [
+    "scope",
+    "C",
+    "D"
+   ]
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/energy/data/changes.json": {
+  "sha256": "a02f2c608e761ab65c0451644e3565eeec46ec4caffd5154dfa936b8d260b127",
+  "chars": 2351,
+  "outline": [
+   2,
+   [
+    "A",
+    "B"
+   ]
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/energy/data/files.json": {
+  "sha256": "6690c2d3b05b1f934fc04744dd96219695729b4879d070dc0102adc01121ecf2",
+  "chars": 588,
+  "outline": [
+   11,
+   [
+    "commit",
+    "git_blobs",
+    "read",
+    "skipped",
+    "git_mismatch",
+    "manifest_count",
+    "manifest_mismatch",
+    "not_found_in_manifest_inputs",
+    "original_kit_sha256",
+    "original_kit_match",
+    "index_sha256"
+   ]
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/energy/data/metrics.json": {
+  "sha256": "d328c860b73ebedb395a0b205a5a1842e21de413c48d2b2176016a4242dd1abd",
+  "chars": 43001,
+  "outline": [
+   4,
+   [
+    "A",
+    "B",
+    "C",
+    "D"
+   ]
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/energy/data/offline.json": {
+  "sha256": "953d6f4bea33d004d0348db6593a9d96b71b4da6719cb7ca9d22dbe1397aa634",
+  "chars": 3291,
+  "outline": [
+   3,
+   [
+    "status",
+    "weights",
+    "tests"
+   ]
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/energy/data/verdicts.csv": {
+  "sha256": "07e5580284376c466713e4263a713d1e6518e44e5326c7318604ed87e9bb6c8b",
+  "chars": 804,
+  "outline": [
+   17,
+   [
+    "任务",
+    "复核意见",
+    "证据与边界"
+   ]
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/energy/data/checker/A.json": {
+  "sha256": "f3755606ba420c00c29c2794e4b5e4bfec3652cd06195b3176a18c32355286b1",
+  "chars": 278,
+  "outline": [
+   9,
+   [
+    "status",
+    "case",
+    "quarters",
+    "hours",
+    "calendar_s",
+    "center_kWh",
+    "pue",
+    "peak_15m_kW",
+    "scope"
+   ]
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/energy/data/checker/B.json": {
+  "sha256": "ea67b3e0dc7223140f39a6c780fd38ce8e2107e6651e0da9b1578a82e8187ce5",
+  "chars": 278,
+  "outline": [
+   9,
+   [
+    "status",
+    "case",
+    "quarters",
+    "hours",
+    "calendar_s",
+    "center_kWh",
+    "pue",
+    "peak_15m_kW",
+    "scope"
+   ]
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/energy/data/checker/C.json": {
+  "sha256": "02500927476dab0320f9c034fc8b14815cb1b76a93bb3a2669dbcd5399fafb24",
+  "chars": 274,
+  "outline": [
+   9,
+   [
+    "status",
+    "case",
+    "quarters",
+    "hours",
+    "calendar_s",
+    "center_kWh",
+    "pue",
+    "peak_15m_kW",
+    "scope"
+   ]
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/energy/data/facility/A.json": {
+  "sha256": "a75b41cb8bc55ee2ad40a1193184e944a1e18a640dbab079deeade3e8a6374aa",
+  "chars": 1323,
+  "outline": [
+   16,
+   [
+    "case",
+    "stride",
+    "residue",
+    "weather_checked",
+    "segments",
+    "point_replays",
+    "state_connections",
+    "observed",
+    "min_C",
+    "max_C",
+    "worst_short_kWth",
+    "energies",
+    "max_abs_error",
+    "all_segments_replayed",
+    "scope",
+    "partitions"
+   ]
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/energy/data/facility/B.json": {
+  "sha256": "75bac6ea7cfb078fec8999bc787fe0dfe19aff52c1859a829c9643738e6c8c3f",
+  "chars": 1328,
+  "outline": [
+   13,
+   [
+    "case",
+    "weather_checked",
+    "segments",
+    "point_replays",
+    "state_connections",
+    "observed",
+    "min_C",
+    "max_C",
+    "worst_short_kWth",
+    "energies",
+    "max_abs_error",
+    "all_segments_replayed",
+    "scope"
+   ]
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/energy/data/facility/C.json": {
+  "sha256": "a8d6be485ad77c0b2f538118847bcd5443a4ca22153ead240364085bccbdb97e",
+  "chars": 1239,
+  "outline": [
+   13,
+   [
+    "case",
+    "weather_checked",
+    "segments",
+    "point_replays",
+    "state_connections",
+    "observed",
+    "min_C",
+    "max_C",
+    "worst_short_kWth",
+    "energies",
+    "max_abs_error",
+    "all_segments_replayed",
+    "scope"
+   ]
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/energy/data/facility/D.json": {
+  "sha256": "0a68776043c2cfaf971534077e29ffc60f5fa3f9aab903f6c8467deacd956f74",
+  "chars": 1222,
+  "outline": [
+   13,
+   [
+    "case",
+    "weather_checked",
+    "segments",
+    "point_replays",
+    "state_connections",
+    "observed",
+    "min_C",
+    "max_C",
+    "worst_short_kWth",
+    "energies",
+    "max_abs_error",
+    "all_segments_replayed",
+    "scope"
+   ]
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/energy/data/facility/probe_missing.json": {
+  "sha256": "f962e0406afd51bc9430d266da22f727f1877b5f3579d3de5e5c3e2ad9d880bf",
+  "chars": 2841,
+  "outline": [
+   2,
+   [
+    "scope",
+    "cases"
+   ]
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/energy/data/facility/weather_examples.json": {
+  "sha256": "f74475b9584cbf9321fe94567f5d3a8909175d6f56a745bf8efed045a0affb7a",
+  "chars": 1851,
+  "outline": [
+   3,
+   [
+    "A10-01",
+    "B10-01",
+    "B02-29"
+   ]
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/energy/data/power/independent_gpu.json": {
+  "sha256": "5392fe67d4ae2a270d4e9c6a090558f576b829bd79e96a5130786b925a86b1f7",
+  "chars": 5377,
+  "outline": [
+   3,
+   [
+    "source",
+    "scope",
+    "results"
+   ]
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/energy/data/power/independent_models.json": {
+  "sha256": "1185a9d0fa849cd1102f30c6252f7f5b1111edffc257f8c6b7e3fd3b08df5da4",
+  "chars": 10871,
+  "outline": [
+   6,
+   [
+    "commit",
+    "scope",
+    "B3_total",
+    "max_k_error",
+    "L_archived_rows",
+    "results"
+   ]
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/energy/data/replay/checkpoint_audit.json": {
+  "sha256": "a13c0ba80ad5368f81c48c001126ceebceca5b46c3e6cbed64cb96ddd79d2108",
+  "chars": 1994,
+  "outline": [
+   11,
+   [
+    "results/A/base",
+    "results/A/high",
+    "results/A/low",
+    "results/A/restart",
+    "results/B/base",
+    "results/B/high",
+    "results/B/low",
+    "results/B/restart",
+    "results/C/base",
+    "results/D/base",
+    "audit/state/resume"
+   ]
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/energy/data/replay/matrix_guard.json": {
+  "sha256": "5ccc73bbd5b417c5ec9cb0dcde3f1ec197133b0983294e2e5e5e044c26a3a49d",
+  "chars": 2593,
+  "outline": [
+   7,
+   [
+    "original",
+    "state",
+    "traces",
+    "negatives",
+    "old",
+    "conflicts",
+    "control_failure"
+   ]
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/energy/data/replay/trace_guard.json": {
+  "sha256": "58635a2684a819174d47cb595d3b2d250981cc5527811b7b07e6d91efeb63166",
+  "chars": 325,
+  "outline": [
+   3,
+   [
+    "training",
+    "inference",
+    "segment_protected"
+   ]
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/step2_task/controls/check_inputs.py": {
+  "sha256": "179881c40127ebfd22bd2139505bb3ff7cb1257c577050bfcd3aebe039ae9d2a",
+  "chars": 4650,
+  "outline": [
+   "need",
+   "obj",
+   "get",
+   "stamp",
+   "scan",
+   "file_info",
+   "summary_jobs",
+   "check_rho",
+   "run",
+   "unambiguous",
+   "reject"
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/step2_task/controls/check_results.py": {
+  "sha256": "5f2fd8d509c4b1338b3a75e6b83d72c9582d9c2b1f67ff5f8a9c78481057a38d",
+  "chars": 5284,
+  "outline": [
+   "close",
+   "number",
+   "integer",
+   "energy",
+   "row",
+   "run"
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/step2_task/controls/reference.json": {
+  "sha256": "c39e29cecd213023e7a1be7b067a7aae6bf98ede2f97e0290943c651722edbeb",
+  "chars": 13802,
+  "outline": [
+   4,
+   [
+    "commit",
+    "source",
+    "note",
+    "scenarios"
+   ]
+  ]
+ },
+ "revision/JointPower_step2_revision_执行包/prior/step2_task/controls/selftest.py": {
+  "sha256": "a454ab3b71dd91cae9f041132e7601a81dcf3a99d5ccb4ff655547bdadb472f4",
+  "chars": 3442,
+  "outline": [
+   "save",
+   "generate",
+   "main",
+   "acc",
+   "run"
+  ]
+ },
+ "contracts/api.md": {
+  "sha256": "129c9c4f867a487f0110706f076ddcf89251f3c09da79bf2d91e2d7cc4cd24dd",
+  "chars": 4293,
+  "outline": [
+   "# 后端调用和结果字典",
+   "## 实际入口",
+   "## 计算对应与复核",
+   "## 数据字典"
+  ]
+ },
+ "contracts/business.md": {
+  "sha256": "29f1ca8a4faf6a2d635f839352c1be31294cbbe8705a32b7a5f354af144f2615",
+  "chars": 6221,
+  "outline": [
+   "# 续7业务接入、物理复核与逐槽查账",
+   "## 接入顺序",
+   "## 输入字段及去向",
+   "## 业务索引与物理证据",
+   "## 服务器加速路径抽验",
+   "## 复跑示例"
+  ]
+ },
+ "contracts/choices.md": {
+  "sha256": "97e9bcd9d39d9e4a09d8b46932b83cc8f8ee610df201467a26888aa705d72d38",
+  "chars": 2700,
+  "outline": [
+   "# 业务绑定、专业层选择与精度类别",
+   "## 原样诊断与生效绑定",
+   "## 36 对输入与实调",
+   "## P0010 在 5% 下的别名复验",
+   "## 共享与专用比例",
+   "## 单独复验"
+  ]
+ },
+ "contracts/hosts.md": {
+  "sha256": "be73b5c86e125a7926f67d3a69fab4a9fbe43c3e626ca5cfeb33abe97df970ac",
+  "chars": 4129,
+  "outline": [
+   "# 服务器档案、训练与卡位计算",
+   "## 业务条件和决策",
+   "## 调用",
+   "## 重跑与复查",
+   "## 实调观察"
+  ]
+ },
+ "contracts/plant.md": {
+  "sha256": "f2637086f85863857cfddd61b272aabb15f67df0147f36d3a28776218b90b701",
+  "chars": 9919,
+  "outline": [
+   "# 联合功率 Step2 站点、热态与供配电接口",
+   "## 1　原件和映射",
+   "## 2　配置依据与热设计检查",
+   "## 3　真实模型、状态和计量",
+   "## 4　运行入口和速度对照",
+   "## 5　故障试验与复算",
+   "## 6　C、D 补充全段直调与边界复验",
+   "## 7　年度切换、独立重放及局部气象扰动"
+  ]
+ },
+ "contracts/stress.md": {
+  "sha256": "fce3e3dae0e515da7ab89c8de00c9f1a9dba1b7fdadbefe62265aa28015bd22d",
+  "chars": 4021,
+  "outline": [
+   "# 超档训练作业的年度压力试验",
+   "## 选择与固定项",
+   "## 暴露口径",
+   "## 两种年度场景",
+   "## 三种差异",
+   "## 独立判据与复现"
+  ]
+ },
+ "reports/issues.md": {
+  "sha256": "2ba0229218bee1e3ff0edbef18875b1c77b5a732fd626bc27557de945d3e1775",
+  "chars": 1966,
+  "outline": [
+   "# 适用边界、问题与交接",
+   "## 专业结论",
+   "## 实施与复现限制"
+  ]
+ },
+ "README.md": {
+  "sha256": "d5cf56742e4348315665d0d0668ff095755288d8ca169a208a72de4aa0c922c6",
+  "chars": 4278,
+  "outline": [
+   "# JointPower Step2　年度连续功率预测与联合验证",
+   "## 离线复核",
+   "## 原工程带权重实调",
+   "## 研究阅览顺序"
+  ]
+ },
+ "acceptance_matrix.csv": {
+  "sha256": "95bd17118c874bf9ccf06c132f36b2615b16c926de4db90c558cbb6cb9572e11",
+  "chars": 4575,
+  "outline": [
+   17,
+   [
+    "id",
+    "scope",
+    "criterion",
+    "status",
+    "tested",
+    "passed",
+    "expected_rejections",
+    "failed",
+    "blocked",
+    "not_run",
+    "evidence_type",
+    "max_diff",
+    "unit",
+    "evidence_path",
+    "notes"
+   ]
+  ]
+ },
+ "tests/matrix.py": {
+  "sha256": "ef4382c70ecae00ced11091729208c041795e5aad47a2e270bfe933bb7cacdb0",
+  "chars": 6667,
+  "outline": [
+   "read",
+   "audit",
+   "sha",
+   "save",
+   "write",
+   "main",
+   "proof"
+  ]
+ }
+}

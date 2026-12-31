@@ -1,0 +1,17 @@
+{
+ "command": [
+  "python",
+  "-B",
+  "-X",
+  "utf8",
+  "tests/biz_features.py"
+ ],
+ "script_sha256": "d1c394a1ffa0c9cf30166a8e2a9a7021ba7dcde0a3e5864120fbfdb67bd057a4",
+ "cwd": "REV",
+ "utc_start": 1798688142.4004598,
+ "elapsed_s": 71.49576830863953,
+ "exit": 1,
+ "stdout": "",
+ "stderr": "Traceback (most recent call last):\r\n  File \"ROOT\\JointPower\\step2\\revision\\src\\hosts.py\", line 165, in deployment\r\n    v=features.resolve_source(dict(d,L=choice['L'],B=choice['B'],reuse={gpu.GPU:P['gpu_model'],gpu.NG:cards}))\r\n      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"ROOT\\JointPower\\step1\\revision_1_3_2\\src\\features.py\", line 518, in resolve_source\r\n    return _resolve_source(source)\r\n           ^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"ROOT\\JointPower\\step1\\revision_1_3_2\\src\\features.py\", line 610, in _resolve_source\r\n    resolve_dtype(ctx,config,x,aux)\r\n  File \"ROOT\\JointPower\\step1\\revision_1_3_2\\src\\catalog.py\", line 197, in resolve_dtype\r\n    raise ValueError('unknown static_deployment')\r\nValueError: unknown static_deployment\r\n\r\nThe above exception was the direct cause of the following exception:\r\n\r\nTraceback (most recent call last):\r\n  File \"ROOT\\JointPower\\step2\\revision\\tests\\biz_features.py\", line 122, in <module>\r\n    if __name__=='__main__':main()\r\n                            ^^^^^^\r\n  File \"ROOT\\JointPower\\step2\\revision\\tests\\biz_features.py\", line 101, in main\r\n    four('static_deployment',m,('deployment_gpqa--Qwen--Qwen3-235B-A22B-Thinking-2507--B200.yaml',\r\n  File \"ROOT\\JointPower\\step2\\revision\\tests\\biz_features.py\", line 80, in four\r\n    result=resolve(q);out=witness(result,parent)\r\n           ^^^^^^^^^^\r\n  File \"ROOT\\JointPower\\step2\\revision\\tests\\biz_features.py\", line 18, in resolve\r\n    z=h.deployment(dict(cfg,profiles={choice['profile']:p}),choice,'G01',hardware,p['cards'])\r\n      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"ROOT\\JointPower\\step2\\revision\\src\\hosts.py\", line 167, in deployment\r\n    raise ValueError(f'{path} check features/context for {g}: {e}') from e\r\nValueError: profiles.P0010 check features/context for G01: unknown static_deployment\r\n",
+ "version": "3.12.14"
+}

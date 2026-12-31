@@ -1,0 +1,20 @@
+{
+ "command": [
+  "python",
+  "-B",
+  "-X",
+  "utf8",
+  "ROOT/JointPower/step2/revision/tests/core.py",
+  "user",
+  "isolation"
+ ],
+ "cwd": "ROOT/JointPower/step2/revision",
+ "version": "3.12.14",
+ "script_sha256": "9695e6cfd3f3b32a145926de87139d29da55be252d0fc8557d36bf1fac84cb0e",
+ "time": "2026-12-31T11:35:15.841953+08:00",
+ "pid": 23436,
+ "elapsed": 84.9696993001271,
+ "exit": 1,
+ "stdout": "reference C_crossday 3600 4 6.23\r\nreference 15.005264378628858\r\nlimit C_crossday 3600 4 3.35\r\nlimit 13.564987048881298\r\nnil C_crossday 3600 4 3.18\r\nnil 17.166489009663753\r\nomit C_crossday 3600 4 3.21\r\nomit 17.166489009663753\r\nexplicit C_crossday 3600 4 3.44\r\nexplicit 17.166489009663753\r\nR C_crossday 3600 4 3.44\r\nR 15.448426633935798\r\nCPU C_crossday 3600 4 2.74\r\nCPU 15.093896829690246\r\nkeepGPU C_crossday 3600 4 2.46\r\nkeepGPU 14.244473943220752\r\nkeepCPU C_crossday 3600 4 1.91\r\nkeepCPU 15.005264378628858\r\nstates C_crossday 3600 4 2.65\r\nstates 15.184745092028168\r\ninitial C_crossday 3600 4 3.03\r\ninitial 15.045965083937269\r\nnetwork C_crossday 3600 4 1.42\r\nnetwork 16.18377684322299\r\neff C_crossday 3600 4 1.46\r\neff 15.514484035103703\r\ncombined C_crossday 450 1 2.39\r\ncombined C_crossday 3600 4 2.34\r\n完全重算 C_crossday 450 1 4.17\r\n完全重算 C_crossday 3600 5 4.78\r\ncombined 15.844555461374423",
+ "stderr": "Traceback (most recent call last):\r\n  File \"ROOT/JointPower/step2/revision/tests/core.py\", line 127, in <module>\r\n    globals()[f]();save(DEST/(f+'_cases.json'),cases);cases.clear()\r\n    ^^^^^^^^^^^^^^\r\n  File \"ROOT/JointPower/step2/revision/tests/core.py\", line 77, in user\r\n    record('R3.16' if v not in ('limit','nil','omit','explicit') else 'R2.05','user.'+v,'first segment delta or exact branch as defined in user()',r,ok,changes=repr(changes))\r\n  File \"ROOT/JointPower/step2/revision/tests/core.py\", line 17, in record\r\n    if not ok:raise AssertionError((key,target,actual))\r\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: ('user.combined', 'first segment delta or exact branch as defined in user()', {'server': 10.755537339945322, 'center': 15.844555461374423, 'it': 13.579597339945323, 'shared': 2.8240600000000002, 'train': 3.0633075515367008, 'infer': 5.2, 'train_cpu': 0.5002297884086218, 'train_R': 0.5, 'infer_cpu': 0.48, 'infer_R': 0.5, 'unused': 0.309, 'whole': 0.203, 'limit': 650, 'origin': 'explicit', 'hits': 8.0, 'input': {'binding': 'f46e3be8a2f0ece1e477ba9f20e43e7dd8f427a84d69729323832ec434058d79', 'hardware': 'df216f77d86faa3eda1a83a7374f92a08d220d2f31cb17435936e5f72ff36769', 'site': 'b2ccfc200b2b192877e5903cd8ecc5958e7698da2415a44d2e3d3debbe7a8b51'}, 'quarter_sha': 'aa6b390755525e140e95dd08d9f1f56784b7a24c177ca5824faaa3a5a4f86d9e', 'n': 187})"
+}

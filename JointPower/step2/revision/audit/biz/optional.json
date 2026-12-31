@@ -1,0 +1,4415 @@
+{
+ "status": "PASS",
+ "cases": [
+  {
+   "id": "feature.F1.explicit",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "B200",
+   "actual": "B200",
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "candidates": [
+    {
+     "value": "B200",
+     "source": "supplied",
+     "dependencies": [],
+     "record_key": "x_hardware_gpu_model"
+    },
+    {
+     "value": "B200",
+     "source": "configuration_reuse",
+     "dependencies": [],
+     "record_key": "x_hardware_gpu_model"
+    }
+   ],
+   "field": "x_hardware_gpu_model"
+  },
+  {
+   "id": "feature.F1.conflict",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "rejected",
+   "actual": "rejected",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "profiles.P0010 check features/context for G01: conflict x_hardware_gpu_model {'original': [{'value': 'A100', 'source': 'supplied', 'dependencies': [], 'record_key': 'x_hardware_gpu_model'}], 'candidate': {'value': 'B200', 'source': 'configuration_reuse', 'dependencies': [], 'record_key': 'x_hardware_gpu_model'}}",
+   "injected": "A100"
+  },
+  {
+   "id": "feature.F6.explicit",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": 4.0,
+   "actual": 4.0,
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "candidates": [
+    {
+     "value": 4.0,
+     "source": "supplied",
+     "dependencies": [],
+     "record_key": "x_hardware_num_gpus"
+    },
+    {
+     "value": 4,
+     "source": "configuration_reuse",
+     "dependencies": [],
+     "record_key": "x_hardware_num_gpus"
+    },
+    {
+     "value": 4,
+     "source": "deployment.cards",
+     "dependencies": [],
+     "record_key": "cards"
+    }
+   ],
+   "field": "x_hardware_num_gpus"
+  },
+  {
+   "id": "feature.F6.conflict",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "rejected",
+   "actual": "rejected",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "profiles.P0010 check features/context for G01: conflict x_hardware_num_gpus {'original': [{'value': 5.0, 'source': 'supplied', 'dependencies': [], 'record_key': 'x_hardware_num_gpus'}], 'candidate': {'value': 4, 'source': 'configuration_reuse', 'dependencies': [], 'record_key': 'x_hardware_num_gpus'}}",
+   "injected": 5.0
+  },
+  {
+   "id": "feature.F8.explicit",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": 16.0,
+   "actual": 16.0,
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "candidates": [
+    {
+     "value": 16.0,
+     "source": "supplied",
+     "dependencies": [],
+     "record_key": "x_p5_precision_bits"
+    },
+    {
+     "value": 16,
+     "source": "derived",
+     "dependencies": [
+      "x_model_benchmark_weight_precision"
+     ],
+     "record_key": "x_p5_precision_bits"
+    }
+   ],
+   "field": "x_p5_precision_bits"
+  },
+  {
+   "id": "feature.F8.conflict",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "rejected",
+   "actual": "rejected",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "profiles.P0010 check features/context for G01: precision conflict F3 x_model_benchmark_weight_precision vs F8 x_p5_precision_bits {'precision': [{'value': 'bfloat16', 'source': 'supplied', 'dependencies': [], 'record_key': 'x_model_benchmark_weight_precision'}], 'bits': [{'value': 17.0, 'source': 'supplied', 'dependencies': [], 'record_key': 'x_p5_precision_bits'}], 'expected_bits': 16, 'format': 'bfloat16', 'rule': 'JP1.3.2/static.3'}",
+   "injected": 17.0
+  },
+  {
+   "id": "feature.F9.explicit",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": 470000000000.0,
+   "actual": 470000000000.0,
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "candidates": [
+    {
+     "value": 470000000000.0,
+     "source": "supplied",
+     "dependencies": [],
+     "record_key": "x_p5_weight_bytes_total"
+    },
+    {
+     "value": 470000000000.0,
+     "source": "derived",
+     "dependencies": [
+      "x_model_benchmark_total_params_billions",
+      "x_p5_precision_bits"
+     ],
+     "record_key": "x_p5_weight_bytes_total"
+    }
+   ],
+   "field": "x_p5_weight_bytes_total"
+  },
+  {
+   "id": "feature.F9.conflict",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "rejected",
+   "actual": "rejected",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "profiles.P0010 check features/context for G01: conflict x_p5_weight_bytes_total {'original': [{'value': 517000000000.0, 'source': 'supplied', 'dependencies': [], 'record_key': 'x_p5_weight_bytes_total'}], 'candidate': {'value': 470000000000.0, 'source': 'derived', 'dependencies': ['x_model_benchmark_total_params_billions', 'x_p5_precision_bits'], 'record_key': 'x_p5_weight_bytes_total'}}",
+   "injected": 517000000000.0
+  },
+  {
+   "id": "feature.F10.explicit",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": 1000.0,
+   "actual": 1000.0,
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "candidates": [
+    {
+     "value": 1000.0,
+     "source": "supplied",
+     "dependencies": [],
+     "record_key": "x_hardware_rated_power_w"
+    },
+    {
+     "value": 1000.0,
+     "source": "Step8.reference_profile",
+     "dependencies": [
+      "x_hardware_gpu_model",
+      "gpu_profile_id"
+     ],
+     "record_key": "rated_power_w"
+    }
+   ],
+   "field": "x_hardware_rated_power_w"
+  },
+  {
+   "id": "feature.F10.conflict",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "rejected",
+   "actual": "rejected",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "profiles.P0010 check features/context for G01: conflict x_hardware_rated_power_w {'original': [{'value': 1100.0, 'source': 'supplied', 'dependencies': [], 'record_key': 'x_hardware_rated_power_w'}], 'candidate': {'value': 1000.0, 'source': 'Step8.reference_profile', 'dependencies': ['x_hardware_gpu_model', 'gpu_profile_id'], 'record_key': 'rated_power_w'}}",
+   "injected": 1100.0
+  },
+  {
+   "id": "feature.F11.explicit",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": 4000.0,
+   "actual": 4000.0,
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "candidates": [
+    {
+     "value": 4000.0,
+     "source": "supplied",
+     "dependencies": [],
+     "record_key": "x_hardware_aggregate_rated_power_w"
+    },
+    {
+     "value": 4000.0,
+     "source": "derived",
+     "dependencies": [
+      "x_hardware_num_gpus",
+      "x_hardware_rated_power_w"
+     ],
+     "record_key": "x_hardware_aggregate_rated_power_w"
+    }
+   ],
+   "field": "x_hardware_aggregate_rated_power_w"
+  },
+  {
+   "id": "feature.F11.conflict",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "rejected",
+   "actual": "rejected",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "profiles.P0010 check features/context for G01: conflict x_hardware_aggregate_rated_power_w {'original': [{'value': 4400.0, 'source': 'supplied', 'dependencies': [], 'record_key': 'x_hardware_aggregate_rated_power_w'}], 'candidate': {'value': 4000.0, 'source': 'derived', 'dependencies': ['x_hardware_num_gpus', 'x_hardware_rated_power_w'], 'record_key': 'x_hardware_aggregate_rated_power_w'}}",
+   "injected": 4400.0
+  },
+  {
+   "id": "feature.F12.explicit",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": 180.0,
+   "actual": 180.0,
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "candidates": [
+    {
+     "value": 180.0,
+     "source": "supplied",
+     "dependencies": [],
+     "record_key": "x_hardware_hbm_capacity_gb"
+    },
+    {
+     "value": 180.0,
+     "source": "Step8.reference_profile",
+     "dependencies": [
+      "x_hardware_gpu_model",
+      "gpu_profile_id"
+     ],
+     "record_key": "hbm_capacity_gb"
+    }
+   ],
+   "field": "x_hardware_hbm_capacity_gb"
+  },
+  {
+   "id": "feature.F12.conflict",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "rejected",
+   "actual": "rejected",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "profiles.P0010 check features/context for G01: conflict x_hardware_hbm_capacity_gb {'original': [{'value': 198.0, 'source': 'supplied', 'dependencies': [], 'record_key': 'x_hardware_hbm_capacity_gb'}], 'candidate': {'value': 180.0, 'source': 'Step8.reference_profile', 'dependencies': ['x_hardware_gpu_model', 'gpu_profile_id'], 'record_key': 'hbm_capacity_gb'}}",
+   "injected": 198.0
+  },
+  {
+   "id": "feature.F13.explicit",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": 8000.0,
+   "actual": 8000.0,
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "candidates": [
+    {
+     "value": 8000.0,
+     "source": "supplied",
+     "dependencies": [],
+     "record_key": "x_hardware_hbm_bandwidth_gbps"
+    },
+    {
+     "value": 8000.0,
+     "source": "Step8.reference_profile",
+     "dependencies": [
+      "x_hardware_gpu_model",
+      "gpu_profile_id"
+     ],
+     "record_key": "hbm_bandwidth_gbps"
+    }
+   ],
+   "field": "x_hardware_hbm_bandwidth_gbps"
+  },
+  {
+   "id": "feature.F13.conflict",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "rejected",
+   "actual": "rejected",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "profiles.P0010 check features/context for G01: conflict x_hardware_hbm_bandwidth_gbps {'original': [{'value': 8800.0, 'source': 'supplied', 'dependencies': [], 'record_key': 'x_hardware_hbm_bandwidth_gbps'}], 'candidate': {'value': 8000.0, 'source': 'Step8.reference_profile', 'dependencies': ['x_hardware_gpu_model', 'gpu_profile_id'], 'record_key': 'hbm_bandwidth_gbps'}}",
+   "injected": 8800.0
+  },
+  {
+   "id": "feature.F14.explicit",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": 2250.0,
+   "actual": 2250.0,
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "candidates": [
+    {
+     "value": 2250.0,
+     "source": "supplied",
+     "dependencies": [],
+     "record_key": "x_hardware_precision_matched_peak_compute_tflops"
+    },
+    {
+     "value": 2250.0,
+     "source": "Step8.reference_profile",
+     "dependencies": [
+      "x_hardware_gpu_model",
+      "x_model_benchmark_weight_precision",
+      "x_p5_precision_bits",
+      "gpu_profile_id"
+     ],
+     "record_key": "peak_compute_bf16_dense_tflops"
+    }
+   ],
+   "field": "x_hardware_precision_matched_peak_compute_tflops"
+  },
+  {
+   "id": "feature.F14.conflict",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "rejected",
+   "actual": "rejected",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "profiles.P0010 check features/context for G01: conflict x_hardware_precision_matched_peak_compute_tflops {'original': [{'value': 2475.0, 'source': 'supplied', 'dependencies': [], 'record_key': 'x_hardware_precision_matched_peak_compute_tflops'}], 'candidate': {'value': 2250.0, 'source': 'Step8.reference_profile', 'dependencies': ['x_hardware_gpu_model', 'x_model_benchmark_weight_precision', 'x_p5_precision_bits', 'gpu_profile_id'], 'record_key': 'peak_compute_bf16_dense_tflops'}}",
+   "injected": 2475.0
+  },
+  {
+   "id": "feature.F15.explicit",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": 1800.0,
+   "actual": 1800.0,
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "candidates": [
+    {
+     "value": 1800.0,
+     "source": "supplied",
+     "dependencies": [],
+     "record_key": "x_hardware_interconnect_bandwidth_gbps"
+    },
+    {
+     "value": 1800.0,
+     "source": "Step8.reference_profile",
+     "dependencies": [
+      "x_hardware_gpu_model",
+      "gpu_profile_id"
+     ],
+     "record_key": "interconnect_bandwidth_gbps"
+    }
+   ],
+   "field": "x_hardware_interconnect_bandwidth_gbps"
+  },
+  {
+   "id": "feature.F15.conflict",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "rejected",
+   "actual": "rejected",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "profiles.P0010 check features/context for G01: conflict x_hardware_interconnect_bandwidth_gbps {'original': [{'value': 1980.0, 'source': 'supplied', 'dependencies': [], 'record_key': 'x_hardware_interconnect_bandwidth_gbps'}], 'candidate': {'value': 1800.0, 'source': 'Step8.reference_profile', 'dependencies': ['x_hardware_gpu_model', 'gpu_profile_id'], 'record_key': 'interconnect_bandwidth_gbps'}}",
+   "injected": 1980.0
+  },
+  {
+   "id": "feature.F17.explicit",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": 0.09361702127659574,
+   "actual": 0.09361702127659574,
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "candidates": [
+    {
+     "value": 0.09361702127659574,
+     "source": "supplied",
+     "dependencies": [],
+     "record_key": "x_p5_active_param_ratio"
+    },
+    {
+     "value": 0.09361702127659574,
+     "source": "derived",
+     "dependencies": [
+      "x_model_benchmark_activated_params_billions",
+      "x_model_benchmark_total_params_billions"
+     ],
+     "record_key": "x_p5_active_param_ratio"
+    }
+   ],
+   "field": "x_p5_active_param_ratio"
+  },
+  {
+   "id": "feature.F17.conflict",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "rejected",
+   "actual": "rejected",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "profiles.P0010 check features/context for G01: invalid fraction x_p5_active_param_ratio",
+   "injected": 1.0936170212765957
+  },
+  {
+   "id": "feature.F18.explicit",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": 44000000000.0,
+   "actual": 44000000000.0,
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "candidates": [
+    {
+     "value": 44000000000.0,
+     "source": "supplied",
+     "dependencies": [],
+     "record_key": "x_p5_active_weight_bytes_total"
+    },
+    {
+     "value": 44000000000.0,
+     "source": "derived",
+     "dependencies": [
+      "x_model_benchmark_activated_params_billions",
+      "x_p5_precision_bits"
+     ],
+     "record_key": "x_p5_active_weight_bytes_total"
+    }
+   ],
+   "field": "x_p5_active_weight_bytes_total"
+  },
+  {
+   "id": "feature.F18.conflict",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "rejected",
+   "actual": "rejected",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "profiles.P0010 check features/context for G01: conflict x_p5_active_weight_bytes_total {'original': [{'value': 48400000000.0, 'source': 'supplied', 'dependencies': [], 'record_key': 'x_p5_active_weight_bytes_total'}], 'candidate': {'value': 44000000000.0, 'source': 'derived', 'dependencies': ['x_model_benchmark_activated_params_billions', 'x_p5_precision_bits'], 'record_key': 'x_p5_active_weight_bytes_total'}}",
+   "injected": 48400000000.0
+  },
+  {
+   "id": "feature.F23.explicit",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": 4.0,
+   "actual": 4.0,
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "candidates": [
+    {
+     "value": 4.0,
+     "source": "supplied",
+     "dependencies": [],
+     "record_key": "x_p5_model_parallel_gpus_per_replica"
+    },
+    {
+     "value": 4.0,
+     "source": "derived",
+     "dependencies": [
+      "x_hardware_num_gpus",
+      "x_deployment_data_parallel"
+     ],
+     "record_key": "x_p5_model_parallel_gpus_per_replica"
+    }
+   ],
+   "field": "x_p5_model_parallel_gpus_per_replica"
+  },
+  {
+   "id": "feature.F23.conflict",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "rejected",
+   "actual": "rejected",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "profiles.P0010 check features/context for G01: conflict x_p5_model_parallel_gpus_per_replica {'original': [{'value': 5.0, 'source': 'supplied', 'dependencies': [], 'record_key': 'x_p5_model_parallel_gpus_per_replica'}], 'candidate': {'value': 4.0, 'source': 'derived', 'dependencies': ['x_hardware_num_gpus', 'x_deployment_data_parallel'], 'record_key': 'x_p5_model_parallel_gpus_per_replica'}}",
+   "injected": 5.0
+  },
+  {
+   "id": "feature.F24.explicit",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": 32.0,
+   "actual": 32.0,
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "candidates": [
+    {
+     "value": 32.0,
+     "source": "supplied",
+     "dependencies": [],
+     "record_key": "x_p5_max_num_seqs_per_gpu"
+    },
+    {
+     "value": 32.0,
+     "source": "derived",
+     "dependencies": [
+      "x_deployment_max_num_seqs",
+      "x_hardware_num_gpus"
+     ],
+     "record_key": "x_p5_max_num_seqs_per_gpu"
+    }
+   ],
+   "field": "x_p5_max_num_seqs_per_gpu"
+  },
+  {
+   "id": "feature.F24.conflict",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "rejected",
+   "actual": "rejected",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "profiles.P0010 check features/context for G01: conflict x_p5_max_num_seqs_per_gpu {'original': [{'value': 35.0, 'source': 'supplied', 'dependencies': [], 'record_key': 'x_p5_max_num_seqs_per_gpu'}], 'candidate': {'value': 32.0, 'source': 'derived', 'dependencies': ['x_deployment_max_num_seqs', 'x_hardware_num_gpus'], 'record_key': 'x_p5_max_num_seqs_per_gpu'}}",
+   "injected": 35.0
+  },
+  {
+   "id": "feature.F25.explicit",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": 117500000000.0,
+   "actual": 117500000000.0,
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "candidates": [
+    {
+     "value": 117500000000.0,
+     "source": "supplied",
+     "dependencies": [],
+     "record_key": "x_p5_weight_bytes_per_model_parallel_gpu"
+    },
+    {
+     "value": 117500000000.0,
+     "source": "derived",
+     "dependencies": [
+      "x_p5_weight_bytes_total",
+      "x_p5_model_parallel_gpus_per_replica"
+     ],
+     "record_key": "x_p5_weight_bytes_per_model_parallel_gpu"
+    }
+   ],
+   "field": "x_p5_weight_bytes_per_model_parallel_gpu"
+  },
+  {
+   "id": "feature.F25.conflict",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "rejected",
+   "actual": "rejected",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "profiles.P0010 check features/context for G01: conflict x_p5_weight_bytes_per_model_parallel_gpu {'original': [{'value': 129250000000.0, 'source': 'supplied', 'dependencies': [], 'record_key': 'x_p5_weight_bytes_per_model_parallel_gpu'}], 'candidate': {'value': 117500000000.0, 'source': 'derived', 'dependencies': ['x_p5_weight_bytes_total', 'x_p5_model_parallel_gpus_per_replica'], 'record_key': 'x_p5_weight_bytes_per_model_parallel_gpu'}}",
+   "injected": 129250000000.0
+  },
+  {
+   "id": "feature.F26.explicit",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": 11000000000.0,
+   "actual": 11000000000.0,
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "candidates": [
+    {
+     "value": 11000000000.0,
+     "source": "supplied",
+     "dependencies": [],
+     "record_key": "x_p5_active_weight_bytes_per_model_parallel_gpu"
+    },
+    {
+     "value": 11000000000.0,
+     "source": "derived",
+     "dependencies": [
+      "x_p5_active_weight_bytes_total",
+      "x_p5_model_parallel_gpus_per_replica"
+     ],
+     "record_key": "x_p5_active_weight_bytes_per_model_parallel_gpu"
+    }
+   ],
+   "field": "x_p5_active_weight_bytes_per_model_parallel_gpu"
+  },
+  {
+   "id": "feature.F26.conflict",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "rejected",
+   "actual": "rejected",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "profiles.P0010 check features/context for G01: conflict x_p5_active_weight_bytes_per_model_parallel_gpu {'original': [{'value': 12100000000.0, 'source': 'supplied', 'dependencies': [], 'record_key': 'x_p5_active_weight_bytes_per_model_parallel_gpu'}], 'candidate': {'value': 11000000000.0, 'source': 'derived', 'dependencies': ['x_p5_active_weight_bytes_total', 'x_p5_model_parallel_gpus_per_replica'], 'record_key': 'x_p5_active_weight_bytes_per_model_parallel_gpu'}}",
+   "injected": 12100000000.0
+  },
+  {
+   "id": "feature.F27.explicit",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": 0.6527777777777778,
+   "actual": 0.6527777777777778,
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "candidates": [
+    {
+     "value": 0.6527777777777778,
+     "source": "supplied",
+     "dependencies": [],
+     "record_key": "x_p5_weight_hbm_ratio"
+    },
+    {
+     "value": 0.6527777777777778,
+     "source": "derived",
+     "dependencies": [
+      "x_p5_weight_bytes_per_model_parallel_gpu",
+      "x_hardware_hbm_capacity_gb"
+     ],
+     "record_key": "x_p5_weight_hbm_ratio"
+    }
+   ],
+   "field": "x_p5_weight_hbm_ratio"
+  },
+  {
+   "id": "feature.F27.conflict",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "rejected",
+   "actual": "rejected",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "profiles.P0010 check features/context for G01: conflict x_p5_weight_hbm_ratio {'original': [{'value': 1.6527777777777777, 'source': 'supplied', 'dependencies': [], 'record_key': 'x_p5_weight_hbm_ratio'}], 'candidate': {'value': 0.6527777777777778, 'source': 'derived', 'dependencies': ['x_p5_weight_bytes_per_model_parallel_gpu', 'x_hardware_hbm_capacity_gb'], 'record_key': 'x_p5_weight_hbm_ratio'}}",
+   "injected": 1.6527777777777777
+  },
+  {
+   "id": "feature.F28.explicit",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": 0.06111111111111111,
+   "actual": 0.06111111111111111,
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "candidates": [
+    {
+     "value": 0.06111111111111111,
+     "source": "supplied",
+     "dependencies": [],
+     "record_key": "x_p5_active_weight_hbm_ratio"
+    },
+    {
+     "value": 0.06111111111111111,
+     "source": "derived",
+     "dependencies": [
+      "x_p5_active_weight_bytes_per_model_parallel_gpu",
+      "x_hardware_hbm_capacity_gb"
+     ],
+     "record_key": "x_p5_active_weight_hbm_ratio"
+    }
+   ],
+   "field": "x_p5_active_weight_hbm_ratio"
+  },
+  {
+   "id": "feature.F28.conflict",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "rejected",
+   "actual": "rejected",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "profiles.P0010 check features/context for G01: conflict x_p5_active_weight_hbm_ratio {'original': [{'value': 1.0611111111111111, 'source': 'supplied', 'dependencies': [], 'record_key': 'x_p5_active_weight_hbm_ratio'}], 'candidate': {'value': 0.06111111111111111, 'source': 'derived', 'dependencies': ['x_p5_active_weight_bytes_per_model_parallel_gpu', 'x_hardware_hbm_capacity_gb'], 'record_key': 'x_p5_active_weight_hbm_ratio'}}",
+   "injected": 1.0611111111111111
+  },
+  {
+   "id": "feature.F38.explicit",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": 3.0,
+   "actual": 3.0,
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "candidates": [
+    {
+     "value": 3.0,
+     "source": "supplied",
+     "dependencies": [],
+     "record_key": "x_p5_ffn_expansion_ratio"
+    },
+    {
+     "value": 3.0,
+     "source": "Step8.derive_static",
+     "dependencies": [
+      "x_model_intermediate_size",
+      "x_model_hidden_size"
+     ],
+     "record_key": "x_p5_ffn_expansion_ratio"
+    }
+   ],
+   "field": "x_p5_ffn_expansion_ratio"
+  },
+  {
+   "id": "feature.F38.conflict",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "rejected",
+   "actual": "rejected",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "profiles.P0010 check features/context for G01: conflict x_p5_ffn_expansion_ratio {'original': [{'value': 4.0, 'source': 'supplied', 'dependencies': [], 'record_key': 'x_p5_ffn_expansion_ratio'}], 'candidate': {'value': 3.0, 'source': 'Step8.derive_static', 'dependencies': ['x_model_intermediate_size', 'x_model_hidden_size'], 'record_key': 'x_p5_ffn_expansion_ratio'}}",
+   "injected": 4.0
+  },
+  {
+   "id": "feature.F39.explicit",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": 16.0,
+   "actual": 16.0,
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "candidates": [
+    {
+     "value": 16.0,
+     "source": "supplied",
+     "dependencies": [],
+     "record_key": "x_p5_gqa_ratio"
+    },
+    {
+     "value": 16.0,
+     "source": "Step8.derive_static",
+     "dependencies": [
+      "x_model_attention_variant",
+      "x_model_num_attention_heads",
+      "x_model_num_key_value_heads"
+     ],
+     "record_key": "x_p5_gqa_ratio"
+    }
+   ],
+   "field": "x_p5_gqa_ratio"
+  },
+  {
+   "id": "feature.F39.conflict",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "rejected",
+   "actual": "rejected",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "profiles.P0010 check features/context for G01: conflict x_p5_gqa_ratio {'original': [{'value': 17.0, 'source': 'supplied', 'dependencies': [], 'record_key': 'x_p5_gqa_ratio'}], 'candidate': {'value': 16.0, 'source': 'Step8.derive_static', 'dependencies': ['x_model_attention_variant', 'x_model_num_attention_heads', 'x_model_num_key_value_heads'], 'record_key': 'x_p5_gqa_ratio'}}",
+   "injected": 17.0
+  },
+  {
+   "id": "feature.F40.explicit",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": 1.0,
+   "actual": 1.0,
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "candidates": [
+    {
+     "value": 1.0,
+     "source": "supplied",
+     "dependencies": [],
+     "record_key": "x_p5_gqa_ratio_applicable"
+    },
+    {
+     "value": 1.0,
+     "source": "Step8.derive_static",
+     "dependencies": [
+      "x_model_attention_variant"
+     ],
+     "record_key": "x_p5_gqa_ratio_applicable"
+    }
+   ],
+   "field": "x_p5_gqa_ratio_applicable"
+  },
+  {
+   "id": "feature.F40.conflict",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "rejected",
+   "actual": "rejected",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "profiles.P0010 check features/context for G01: conflict x_p5_gqa_ratio_applicable {'original': [{'value': 0, 'source': 'supplied', 'dependencies': [], 'record_key': 'x_p5_gqa_ratio_applicable'}], 'candidate': {'value': 1.0, 'source': 'Step8.derive_static', 'dependencies': ['x_model_attention_variant'], 'record_key': 'x_p5_gqa_ratio_applicable'}}",
+   "injected": 0
+  },
+  {
+   "id": "feature.F41.explicit",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": 1.0,
+   "actual": 1.0,
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "candidates": [
+    {
+     "value": 1.0,
+     "source": "supplied",
+     "dependencies": [],
+     "record_key": "x_p5_transformer_composition_applicable"
+    },
+    {
+     "value": 1.0,
+     "source": "Step8.derive_static",
+     "dependencies": [
+      "x_model_num_layers",
+      "x_model_dense_layer_count",
+      "x_model_moe_layer_count"
+     ],
+     "record_key": "x_p5_transformer_composition_applicable"
+    }
+   ],
+   "field": "x_p5_transformer_composition_applicable"
+  },
+  {
+   "id": "feature.F41.conflict",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "rejected",
+   "actual": "rejected",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "profiles.P0010 check features/context for G01: conflict x_p5_transformer_composition_applicable {'original': [{'value': 0, 'source': 'supplied', 'dependencies': [], 'record_key': 'x_p5_transformer_composition_applicable'}], 'candidate': {'value': 1.0, 'source': 'Step8.derive_static', 'dependencies': ['x_model_num_layers', 'x_model_dense_layer_count', 'x_model_moe_layer_count'], 'record_key': 'x_p5_transformer_composition_applicable'}}",
+   "injected": 0
+  },
+  {
+   "id": "feature.F42.explicit",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": 1.0,
+   "actual": 1.0,
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "candidates": [
+    {
+     "value": 1.0,
+     "source": "supplied",
+     "dependencies": [],
+     "record_key": "x_p5_moe_layer_fraction"
+    },
+    {
+     "value": 1.0,
+     "source": "Step8.derive_static",
+     "dependencies": [
+      "x_model_num_layers",
+      "x_model_dense_layer_count",
+      "x_model_moe_layer_count"
+     ],
+     "record_key": "x_p5_moe_layer_fraction"
+    }
+   ],
+   "field": "x_p5_moe_layer_fraction"
+  },
+  {
+   "id": "feature.F42.conflict",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "rejected",
+   "actual": "rejected",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "profiles.P0010 check features/context for G01: invalid fraction x_p5_moe_layer_fraction",
+   "injected": 2.0
+  },
+  {
+   "id": "feature.F43.explicit",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": 0.0,
+   "actual": 0.0,
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "candidates": [
+    {
+     "value": 0.0,
+     "source": "supplied",
+     "dependencies": [],
+     "record_key": "x_p5_dense_layer_fraction"
+    },
+    {
+     "value": 0.0,
+     "source": "Step8.derive_static",
+     "dependencies": [
+      "x_model_num_layers",
+      "x_model_dense_layer_count",
+      "x_model_moe_layer_count"
+     ],
+     "record_key": "x_p5_dense_layer_fraction"
+    }
+   ],
+   "field": "x_p5_dense_layer_fraction"
+  },
+  {
+   "id": "feature.F43.conflict",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "rejected",
+   "actual": "rejected",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "profiles.P0010 check features/context for G01: conflict x_p5_dense_layer_fraction {'original': [{'value': 1.0, 'source': 'supplied', 'dependencies': [], 'record_key': 'x_p5_dense_layer_fraction'}], 'candidate': {'value': 0.0, 'source': 'Step8.derive_static', 'dependencies': ['x_model_num_layers', 'x_model_dense_layer_count', 'x_model_moe_layer_count'], 'record_key': 'x_p5_dense_layer_fraction'}}",
+   "injected": 1.0
+  },
+  {
+   "id": "feature.F44.explicit",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": 2.5,
+   "actual": 2.5,
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "candidates": [
+    {
+     "value": 2.5,
+     "source": "supplied",
+     "dependencies": [],
+     "record_key": "x_p5_params_per_layer"
+    },
+    {
+     "value": 2.5,
+     "source": "Step8.derive_static",
+     "dependencies": [
+      "x_model_benchmark_total_params_billions",
+      "x_model_num_layers"
+     ],
+     "record_key": "x_p5_params_per_layer"
+    }
+   ],
+   "field": "x_p5_params_per_layer"
+  },
+  {
+   "id": "feature.F44.conflict",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "rejected",
+   "actual": "rejected",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "profiles.P0010 check features/context for G01: conflict x_p5_params_per_layer {'original': [{'value': 3.5, 'source': 'supplied', 'dependencies': [], 'record_key': 'x_p5_params_per_layer'}], 'candidate': {'value': 2.5, 'source': 'Step8.derive_static', 'dependencies': ['x_model_benchmark_total_params_billions', 'x_model_num_layers'], 'record_key': 'x_p5_params_per_layer'}}",
+   "injected": 3.5
+  },
+  {
+   "id": "feature.F45.explicit",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": 0.23404255319148937,
+   "actual": 0.23404255319148937,
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "candidates": [
+    {
+     "value": 0.23404255319148937,
+     "source": "supplied",
+     "dependencies": [],
+     "record_key": "x_p5_active_params_per_layer"
+    },
+    {
+     "value": 0.23404255319148937,
+     "source": "Step8.derive_static",
+     "dependencies": [
+      "x_model_benchmark_activated_params_billions",
+      "x_model_num_layers"
+     ],
+     "record_key": "x_p5_active_params_per_layer"
+    }
+   ],
+   "field": "x_p5_active_params_per_layer"
+  },
+  {
+   "id": "feature.F45.conflict",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "rejected",
+   "actual": "rejected",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "profiles.P0010 check features/context for G01: conflict x_p5_active_params_per_layer {'original': [{'value': 1.2340425531914894, 'source': 'supplied', 'dependencies': [], 'record_key': 'x_p5_active_params_per_layer'}], 'candidate': {'value': 0.23404255319148937, 'source': 'Step8.derive_static', 'dependencies': ['x_model_benchmark_activated_params_billions', 'x_model_num_layers'], 'record_key': 'x_p5_active_params_per_layer'}}",
+   "injected": 1.2340425531914894
+  },
+  {
+   "id": "feature.F54.explicit",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": 96407.94444444444,
+   "actual": 96407.94444444444,
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "candidates": [
+    {
+     "value": 96407.94444444444,
+     "source": "supplied",
+     "dependencies": [],
+     "record_key": "x_workload_benchmark_input_tokens_second_moment"
+    },
+    {
+     "value": 96407.94444444444,
+     "source": "derived",
+     "dependencies": [
+      "x_workload_benchmark_input_tokens_mean",
+      "x_workload_benchmark_input_tokens_std"
+     ],
+     "record_key": "x_workload_benchmark_input_tokens_second_moment"
+    }
+   ],
+   "field": "x_workload_benchmark_input_tokens_second_moment"
+  },
+  {
+   "id": "feature.F54.conflict",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "rejected",
+   "actual": "rejected",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "profiles.P0010 check features/context for G01: conflict x_workload_benchmark_input_tokens_second_moment {'original': [{'value': 106047.94444444444, 'source': 'supplied', 'dependencies': [], 'record_key': 'x_workload_benchmark_input_tokens_second_moment'}], 'candidate': {'value': 96407.94444444444, 'source': 'derived', 'dependencies': ['x_workload_benchmark_input_tokens_mean', 'x_workload_benchmark_input_tokens_std'], 'record_key': 'x_workload_benchmark_input_tokens_second_moment'}}",
+   "injected": 106047.94444444444
+  },
+  {
+   "id": "feature.F55.explicit",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": 310.4962873279557,
+   "actual": 310.4962873279557,
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "candidates": [
+    {
+     "value": 310.4962873279557,
+     "source": "supplied",
+     "dependencies": [],
+     "record_key": "x_workload_benchmark_input_tokens_rms"
+    },
+    {
+     "value": 310.4962873279557,
+     "source": "derived",
+     "dependencies": [
+      "x_workload_benchmark_input_tokens_second_moment"
+     ],
+     "record_key": "x_workload_benchmark_input_tokens_rms"
+    }
+   ],
+   "field": "x_workload_benchmark_input_tokens_rms"
+  },
+  {
+   "id": "feature.F55.conflict",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "rejected",
+   "actual": "rejected",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "profiles.P0010 check features/context for G01: conflict x_workload_benchmark_input_tokens_rms {'original': [{'value': 341.4962873279557, 'source': 'supplied', 'dependencies': [], 'record_key': 'x_workload_benchmark_input_tokens_rms'}], 'candidate': {'value': 310.4962873279557, 'source': 'derived', 'dependencies': ['x_workload_benchmark_input_tokens_second_moment'], 'record_key': 'x_workload_benchmark_input_tokens_rms'}}",
+   "injected": 341.4962873279557
+  },
+  {
+   "id": "feature.F56.explicit",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": 0.9544393737570098,
+   "actual": 0.9544393737570098,
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "candidates": [
+    {
+     "value": 0.9544393737570098,
+     "source": "supplied",
+     "dependencies": [],
+     "record_key": "x_workload_benchmark_input_tokens_cv"
+    },
+    {
+     "value": 0.9544393737570098,
+     "source": "derived",
+     "dependencies": [
+      "x_workload_benchmark_input_tokens_std",
+      "x_workload_benchmark_input_tokens_mean"
+     ],
+     "record_key": "x_workload_benchmark_input_tokens_cv"
+    }
+   ],
+   "field": "x_workload_benchmark_input_tokens_cv"
+  },
+  {
+   "id": "feature.F56.conflict",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "rejected",
+   "actual": "rejected",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "profiles.P0010 check features/context for G01: conflict x_workload_benchmark_input_tokens_cv {'original': [{'value': 1.9544393737570098, 'source': 'supplied', 'dependencies': [], 'record_key': 'x_workload_benchmark_input_tokens_cv'}], 'candidate': {'value': 0.9544393737570098, 'source': 'derived', 'dependencies': ['x_workload_benchmark_input_tokens_std', 'x_workload_benchmark_input_tokens_mean'], 'record_key': 'x_workload_benchmark_input_tokens_cv'}}",
+   "injected": 1.9544393737570098
+  },
+  {
+   "id": "feature.F57.explicit",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": 3010910952561.778,
+   "actual": 3010910952561.778,
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "candidates": [
+    {
+     "value": 3010910952561.778,
+     "source": "supplied",
+     "dependencies": [],
+     "record_key": "x_p5_prefill_projection_flop_per_request"
+    },
+    {
+     "value": 3010910952561.778,
+     "source": "Step8.compact_physics",
+     "dependencies": [
+      "x_model_attention_variant",
+      "x_model_mlp_structure",
+      "x_model_num_layers",
+      "x_model_hidden_size",
+      "x_model_intermediate_size",
+      "x_model_head_dim",
+      "x_model_num_attention_heads",
+      "x_model_num_key_value_heads",
+      "x_model_dense_layer_count",
+      "x_model_moe_layer_count",
+      "x_workload_benchmark_input_tokens_mean",
+      "x_workload_benchmark_input_tokens_p95",
+      "x_workload_benchmark_input_tokens_max",
+      "x_workload_benchmark_input_tokens_second_moment",
+      "context.deployment_dtype",
+      "context.model_type",
+      "context.moe_intermediate_size",
+      "context.active_expert_count",
+      "context.shared_absence_basis"
+     ],
+     "record_key": "x_p5_prefill_projection_flop_per_request"
+    }
+   ],
+   "field": "x_p5_prefill_projection_flop_per_request"
+  },
+  {
+   "id": "feature.F57.conflict",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "rejected",
+   "actual": "rejected",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "profiles.P0010 check features/context for G01: conflict x_p5_prefill_projection_flop_per_request {'original': [{'value': 3312002047817.778, 'source': 'supplied', 'dependencies': [], 'record_key': 'x_p5_prefill_projection_flop_per_request'}], 'candidate': {'value': 3010910952561.778, 'source': 'Step8.compact_physics', 'dependencies': ['x_model_attention_variant', 'x_model_mlp_structure', 'x_model_num_layers', 'x_model_hidden_size', 'x_model_intermediate_size', 'x_model_head_dim', 'x_model_num_attention_heads', 'x_model_num_key_value_heads', 'x_model_dense_layer_count', 'x_model_moe_layer_count', 'x_workload_benchmark_input_tokens_mean', 'x_workload_benchmark_input_tokens_p95', 'x_workload_benchmark_input_tokens_max', 'x_workload_benchmark_input_tokens_second_moment', 'context.deployment_dtype', 'context.model_type', 'context.moe_intermediate_size', 'context.active_expert_count', 'context.shared_absence_basis'], 'record_key': 'x_p5_prefill_projection_flop_per_request'}}",
+   "injected": 3312002047817.778
+  },
+  {
+   "id": "feature.F58.explicit",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": 296954979214.2222,
+   "actual": 296954979214.2222,
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "candidates": [
+    {
+     "value": 296954979214.2222,
+     "source": "supplied",
+     "dependencies": [],
+     "record_key": "x_p5_prefill_attention_flop_per_request"
+    },
+    {
+     "value": 296954979214.2222,
+     "source": "Step8.compact_physics",
+     "dependencies": [
+      "x_model_attention_variant",
+      "x_model_mlp_structure",
+      "x_model_num_layers",
+      "x_model_hidden_size",
+      "x_model_intermediate_size",
+      "x_model_head_dim",
+      "x_model_num_attention_heads",
+      "x_model_num_key_value_heads",
+      "x_model_dense_layer_count",
+      "x_model_moe_layer_count",
+      "x_workload_benchmark_input_tokens_mean",
+      "x_workload_benchmark_input_tokens_p95",
+      "x_workload_benchmark_input_tokens_max",
+      "x_workload_benchmark_input_tokens_second_moment",
+      "context.deployment_dtype",
+      "context.model_type",
+      "context.moe_intermediate_size",
+      "context.active_expert_count",
+      "context.shared_absence_basis"
+     ],
+     "record_key": "x_p5_prefill_attention_flop_per_request"
+    }
+   ],
+   "field": "x_p5_prefill_attention_flop_per_request"
+  },
+  {
+   "id": "feature.F58.conflict",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "rejected",
+   "actual": "rejected",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "profiles.P0010 check features/context for G01: conflict x_p5_prefill_attention_flop_per_request {'original': [{'value': 326650477135.2222, 'source': 'supplied', 'dependencies': [], 'record_key': 'x_p5_prefill_attention_flop_per_request'}], 'candidate': {'value': 296954979214.2222, 'source': 'Step8.compact_physics', 'dependencies': ['x_model_attention_variant', 'x_model_mlp_structure', 'x_model_num_layers', 'x_model_hidden_size', 'x_model_intermediate_size', 'x_model_head_dim', 'x_model_num_attention_heads', 'x_model_num_key_value_heads', 'x_model_dense_layer_count', 'x_model_moe_layer_count', 'x_workload_benchmark_input_tokens_mean', 'x_workload_benchmark_input_tokens_p95', 'x_workload_benchmark_input_tokens_max', 'x_workload_benchmark_input_tokens_second_moment', 'context.deployment_dtype', 'context.model_type', 'context.moe_intermediate_size', 'context.active_expert_count', 'context.shared_absence_basis'], 'record_key': 'x_p5_prefill_attention_flop_per_request'}}",
+   "injected": 326650477135.2222
+  },
+  {
+   "id": "feature.F59.explicit",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": 6376046723072.0,
+   "actual": 6376046723072.0,
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "candidates": [
+    {
+     "value": 6376046723072.0,
+     "source": "supplied",
+     "dependencies": [],
+     "record_key": "x_p5_prefill_mlp_flop_per_request"
+    },
+    {
+     "value": 6376046723072.0,
+     "source": "Step8.compact_physics",
+     "dependencies": [
+      "x_model_attention_variant",
+      "x_model_mlp_structure",
+      "x_model_num_layers",
+      "x_model_hidden_size",
+      "x_model_intermediate_size",
+      "x_model_head_dim",
+      "x_model_num_attention_heads",
+      "x_model_num_key_value_heads",
+      "x_model_dense_layer_count",
+      "x_model_moe_layer_count",
+      "x_workload_benchmark_input_tokens_mean",
+      "x_workload_benchmark_input_tokens_p95",
+      "x_workload_benchmark_input_tokens_max",
+      "x_workload_benchmark_input_tokens_second_moment",
+      "context.deployment_dtype",
+      "context.model_type",
+      "context.moe_intermediate_size",
+      "context.active_expert_count",
+      "context.shared_absence_basis"
+     ],
+     "record_key": "x_p5_prefill_mlp_flop_per_request"
+    }
+   ],
+   "field": "x_p5_prefill_mlp_flop_per_request"
+  },
+  {
+   "id": "feature.F59.conflict",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "rejected",
+   "actual": "rejected",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "profiles.P0010 check features/context for G01: conflict x_p5_prefill_mlp_flop_per_request {'original': [{'value': 7013651395379.0, 'source': 'supplied', 'dependencies': [], 'record_key': 'x_p5_prefill_mlp_flop_per_request'}], 'candidate': {'value': 6376046723072.0, 'source': 'Step8.compact_physics', 'dependencies': ['x_model_attention_variant', 'x_model_mlp_structure', 'x_model_num_layers', 'x_model_hidden_size', 'x_model_intermediate_size', 'x_model_head_dim', 'x_model_num_attention_heads', 'x_model_num_key_value_heads', 'x_model_dense_layer_count', 'x_model_moe_layer_count', 'x_workload_benchmark_input_tokens_mean', 'x_workload_benchmark_input_tokens_p95', 'x_workload_benchmark_input_tokens_max', 'x_workload_benchmark_input_tokens_second_moment', 'context.deployment_dtype', 'context.model_type', 'context.moe_intermediate_size', 'context.active_expert_count', 'context.shared_absence_basis'], 'record_key': 'x_p5_prefill_mlp_flop_per_request'}}",
+   "injected": 7013651395379.0
+  },
+  {
+   "id": "feature.F60.explicit",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": 43240334.222222224,
+   "actual": 43240334.222222224,
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "candidates": [
+    {
+     "value": 43240334.222222224,
+     "source": "supplied",
+     "dependencies": [],
+     "record_key": "x_p5_kv_mean_request_bytes"
+    },
+    {
+     "value": 43240334.222222224,
+     "source": "Step8.compact_physics",
+     "dependencies": [
+      "x_model_attention_variant",
+      "x_model_mlp_structure",
+      "x_model_num_layers",
+      "x_model_hidden_size",
+      "x_model_intermediate_size",
+      "x_model_head_dim",
+      "x_model_num_attention_heads",
+      "x_model_num_key_value_heads",
+      "x_model_dense_layer_count",
+      "x_model_moe_layer_count",
+      "x_workload_benchmark_input_tokens_mean",
+      "x_workload_benchmark_input_tokens_p95",
+      "x_workload_benchmark_input_tokens_max",
+      "x_workload_benchmark_input_tokens_second_moment",
+      "context.deployment_dtype",
+      "context.model_type",
+      "context.moe_intermediate_size",
+      "context.active_expert_count",
+      "context.shared_absence_basis"
+     ],
+     "record_key": "x_p5_kv_mean_request_bytes"
+    }
+   ],
+   "field": "x_p5_kv_mean_request_bytes"
+  },
+  {
+   "id": "feature.F60.conflict",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "rejected",
+   "actual": "rejected",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "profiles.P0010 check features/context for G01: conflict x_p5_kv_mean_request_bytes {'original': [{'value': 47564367.222222224, 'source': 'supplied', 'dependencies': [], 'record_key': 'x_p5_kv_mean_request_bytes'}], 'candidate': {'value': 43240334.222222224, 'source': 'Step8.compact_physics', 'dependencies': ['x_model_attention_variant', 'x_model_mlp_structure', 'x_model_num_layers', 'x_model_hidden_size', 'x_model_intermediate_size', 'x_model_head_dim', 'x_model_num_attention_heads', 'x_model_num_key_value_heads', 'x_model_dense_layer_count', 'x_model_moe_layer_count', 'x_workload_benchmark_input_tokens_mean', 'x_workload_benchmark_input_tokens_p95', 'x_workload_benchmark_input_tokens_max', 'x_workload_benchmark_input_tokens_second_moment', 'context.deployment_dtype', 'context.model_type', 'context.moe_intermediate_size', 'context.active_expert_count', 'context.shared_absence_basis'], 'record_key': 'x_p5_kv_mean_request_bytes'}}",
+   "injected": 47564367.222222224
+  },
+  {
+   "id": "feature.F61.explicit",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": 83579084.8,
+   "actual": 83579084.8,
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "candidates": [
+    {
+     "value": 83579084.8,
+     "source": "supplied",
+     "dependencies": [],
+     "record_key": "x_p5_kv_p95_request_bytes"
+    },
+    {
+     "value": 83579084.8,
+     "source": "Step8.compact_physics",
+     "dependencies": [
+      "x_model_attention_variant",
+      "x_model_mlp_structure",
+      "x_model_num_layers",
+      "x_model_hidden_size",
+      "x_model_intermediate_size",
+      "x_model_head_dim",
+      "x_model_num_attention_heads",
+      "x_model_num_key_value_heads",
+      "x_model_dense_layer_count",
+      "x_model_moe_layer_count",
+      "x_workload_benchmark_input_tokens_mean",
+      "x_workload_benchmark_input_tokens_p95",
+      "x_workload_benchmark_input_tokens_max",
+      "x_workload_benchmark_input_tokens_second_moment",
+      "context.deployment_dtype",
+      "context.model_type",
+      "context.moe_intermediate_size",
+      "context.active_expert_count",
+      "context.shared_absence_basis"
+     ],
+     "record_key": "x_p5_kv_p95_request_bytes"
+    }
+   ],
+   "field": "x_p5_kv_p95_request_bytes"
+  },
+  {
+   "id": "feature.F61.conflict",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "rejected",
+   "actual": "rejected",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "profiles.P0010 check features/context for G01: conflict x_p5_kv_p95_request_bytes {'original': [{'value': 91936992.8, 'source': 'supplied', 'dependencies': [], 'record_key': 'x_p5_kv_p95_request_bytes'}], 'candidate': {'value': 83579084.8, 'source': 'Step8.compact_physics', 'dependencies': ['x_model_attention_variant', 'x_model_mlp_structure', 'x_model_num_layers', 'x_model_hidden_size', 'x_model_intermediate_size', 'x_model_head_dim', 'x_model_num_attention_heads', 'x_model_num_key_value_heads', 'x_model_dense_layer_count', 'x_model_moe_layer_count', 'x_workload_benchmark_input_tokens_mean', 'x_workload_benchmark_input_tokens_p95', 'x_workload_benchmark_input_tokens_max', 'x_workload_benchmark_input_tokens_second_moment', 'context.deployment_dtype', 'context.model_type', 'context.moe_intermediate_size', 'context.active_expert_count', 'context.shared_absence_basis'], 'record_key': 'x_p5_kv_p95_request_bytes'}}",
+   "injected": 91936992.8
+  },
+  {
+   "id": "feature.F62.explicit",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": 534605824.0,
+   "actual": 534605824.0,
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "candidates": [
+    {
+     "value": 534605824.0,
+     "source": "supplied",
+     "dependencies": [],
+     "record_key": "x_p5_kv_max_request_bytes"
+    },
+    {
+     "value": 534605824.0,
+     "source": "Step8.compact_physics",
+     "dependencies": [
+      "x_model_attention_variant",
+      "x_model_mlp_structure",
+      "x_model_num_layers",
+      "x_model_hidden_size",
+      "x_model_intermediate_size",
+      "x_model_head_dim",
+      "x_model_num_attention_heads",
+      "x_model_num_key_value_heads",
+      "x_model_dense_layer_count",
+      "x_model_moe_layer_count",
+      "x_workload_benchmark_input_tokens_mean",
+      "x_workload_benchmark_input_tokens_p95",
+      "x_workload_benchmark_input_tokens_max",
+      "x_workload_benchmark_input_tokens_second_moment",
+      "context.deployment_dtype",
+      "context.model_type",
+      "context.moe_intermediate_size",
+      "context.active_expert_count",
+      "context.shared_absence_basis"
+     ],
+     "record_key": "x_p5_kv_max_request_bytes"
+    }
+   ],
+   "field": "x_p5_kv_max_request_bytes"
+  },
+  {
+   "id": "feature.F62.conflict",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "rejected",
+   "actual": "rejected",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "profiles.P0010 check features/context for G01: conflict x_p5_kv_max_request_bytes {'original': [{'value': 588066406.0, 'source': 'supplied', 'dependencies': [], 'record_key': 'x_p5_kv_max_request_bytes'}], 'candidate': {'value': 534605824.0, 'source': 'Step8.compact_physics', 'dependencies': ['x_model_attention_variant', 'x_model_mlp_structure', 'x_model_num_layers', 'x_model_hidden_size', 'x_model_intermediate_size', 'x_model_head_dim', 'x_model_num_attention_heads', 'x_model_num_key_value_heads', 'x_model_dense_layer_count', 'x_model_moe_layer_count', 'x_workload_benchmark_input_tokens_mean', 'x_workload_benchmark_input_tokens_p95', 'x_workload_benchmark_input_tokens_max', 'x_workload_benchmark_input_tokens_second_moment', 'context.deployment_dtype', 'context.model_type', 'context.moe_intermediate_size', 'context.active_expert_count', 'context.shared_absence_basis'], 'record_key': 'x_p5_kv_max_request_bytes'}}",
+   "injected": 588066406.0
+  },
+  {
+   "id": "feature.F63.explicit",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": 42486970595.55556,
+   "actual": 42486970595.55556,
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "candidates": [
+    {
+     "value": 42486970595.55556,
+     "source": "supplied",
+     "dependencies": [],
+     "record_key": "x_p5_decode_one_token_flop_mean_context"
+    },
+    {
+     "value": 42486970595.55556,
+     "source": "Step8.compact_physics",
+     "dependencies": [
+      "x_model_attention_variant",
+      "x_model_mlp_structure",
+      "x_model_num_layers",
+      "x_model_hidden_size",
+      "x_model_intermediate_size",
+      "x_model_head_dim",
+      "x_model_num_attention_heads",
+      "x_model_num_key_value_heads",
+      "x_model_dense_layer_count",
+      "x_model_moe_layer_count",
+      "x_workload_benchmark_input_tokens_mean",
+      "x_workload_benchmark_input_tokens_p95",
+      "x_workload_benchmark_input_tokens_max",
+      "x_workload_benchmark_input_tokens_second_moment",
+      "context.deployment_dtype",
+      "context.model_type",
+      "context.moe_intermediate_size",
+      "context.active_expert_count",
+      "context.shared_absence_basis"
+     ],
+     "record_key": "x_p5_decode_one_token_flop_mean_context"
+    }
+   ],
+   "field": "x_p5_decode_one_token_flop_mean_context"
+  },
+  {
+   "id": "feature.F63.conflict",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "rejected",
+   "actual": "rejected",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "profiles.P0010 check features/context for G01: conflict x_p5_decode_one_token_flop_mean_context {'original': [{'value': 46735667654.55556, 'source': 'supplied', 'dependencies': [], 'record_key': 'x_p5_decode_one_token_flop_mean_context'}], 'candidate': {'value': 42486970595.55556, 'source': 'Step8.compact_physics', 'dependencies': ['x_model_attention_variant', 'x_model_mlp_structure', 'x_model_num_layers', 'x_model_hidden_size', 'x_model_intermediate_size', 'x_model_head_dim', 'x_model_num_attention_heads', 'x_model_num_key_value_heads', 'x_model_dense_layer_count', 'x_model_moe_layer_count', 'x_workload_benchmark_input_tokens_mean', 'x_workload_benchmark_input_tokens_p95', 'x_workload_benchmark_input_tokens_max', 'x_workload_benchmark_input_tokens_second_moment', 'context.deployment_dtype', 'context.model_type', 'context.moe_intermediate_size', 'context.active_expert_count', 'context.shared_absence_basis'], 'record_key': 'x_p5_decode_one_token_flop_mean_context'}}",
+   "injected": 46735667654.55556
+  },
+  {
+   "id": "feature.context.planned_lengths.baseline",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": {
+    "planned_lengths": [
+     3,
+     8
+    ]
+   },
+   "actual": {
+    "planned_lengths": [
+     3,
+     8
+    ]
+   },
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "effect": {
+    "source": [
+     3,
+     8
+    ],
+    "available": false,
+    "kv_bytes": null,
+    "mean": 5.5,
+    "mlp": null,
+    "query": null,
+    "kv_source": "missing_deployment",
+    "requests": 2
+   }
+  },
+  {
+   "id": "feature.context.planned_lengths.change",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": {
+    "planned_lengths": [
+     9,
+     9
+    ]
+   },
+   "actual": {
+    "planned_lengths": [
+     9,
+     9
+    ]
+   },
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "effect": {
+    "source": [
+     9,
+     9
+    ],
+    "available": false,
+    "kv_bytes": null,
+    "mean": 9.0,
+    "mlp": null,
+    "query": null,
+    "kv_source": "missing_deployment",
+    "requests": 2
+   }
+  },
+  {
+   "id": "feature.context.planned_lengths.omitted",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": {},
+   "actual": {},
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "effect": {
+    "source": null,
+    "available": false,
+    "kv_bytes": null,
+    "mean": null,
+    "mlp": null,
+    "query": null,
+    "kv_source": "missing_deployment"
+   }
+  },
+  {
+   "id": "feature.context.planned_lengths.invalid",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "reject planned_lengths",
+   "actual": "reject planned_lengths",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "profiles.P0010 check features/context for G01: positive integer planned_lengths and repeat_count required"
+  },
+  {
+   "id": "feature.context.repeat_count.baseline",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": {
+    "planned_lengths": [
+     5,
+     8
+    ],
+    "repeat_count": 2
+   },
+   "actual": {
+    "planned_lengths": [
+     5,
+     8
+    ],
+    "repeat_count": 2
+   },
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "effect": {
+    "source": 2,
+    "available": false,
+    "kv_bytes": null,
+    "mean": 6.5,
+    "mlp": null,
+    "query": null,
+    "kv_source": "missing_deployment",
+    "requests": 4
+   }
+  },
+  {
+   "id": "feature.context.repeat_count.change",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": {
+    "planned_lengths": [
+     5,
+     8
+    ],
+    "repeat_count": 3
+   },
+   "actual": {
+    "planned_lengths": [
+     5,
+     8
+    ],
+    "repeat_count": 3
+   },
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "effect": {
+    "source": 3,
+    "available": false,
+    "kv_bytes": null,
+    "mean": 6.5,
+    "mlp": null,
+    "query": null,
+    "kv_source": "missing_deployment",
+    "requests": 6
+   }
+  },
+  {
+   "id": "feature.context.repeat_count.omitted",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": {
+    "planned_lengths": [
+     5,
+     8
+    ]
+   },
+   "actual": {
+    "planned_lengths": [
+     5,
+     8
+    ]
+   },
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "effect": {
+    "source": null,
+    "available": false,
+    "kv_bytes": null,
+    "mean": 6.5,
+    "mlp": null,
+    "query": null,
+    "kv_source": "missing_deployment",
+    "requests": 2
+   }
+  },
+  {
+   "id": "feature.context.repeat_count.invalid",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "reject repeat_count",
+   "actual": "reject repeat_count",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "profiles.P0010 check features/context for G01: positive integer planned_lengths and repeat_count required"
+  },
+  {
+   "id": "feature.context.length_summary_basis.baseline",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": {
+    "model_profile": {
+     "model_id": "Qwen/Qwen3-235B-A22B-Thinking-2507",
+     "config_revision": "6cbffae6d8e28b986a6b17bd36f42f9fa0f1f0a5"
+    },
+    "deployment_dtype": {
+     "kv-cache-dtype": "auto",
+     "dtype": "bfloat16"
+    },
+    "length_summary_basis": "exact"
+   },
+   "actual": {
+    "model_profile": {
+     "model_id": "Qwen/Qwen3-235B-A22B-Thinking-2507",
+     "config_revision": "6cbffae6d8e28b986a6b17bd36f42f9fa0f1f0a5"
+    },
+    "deployment_dtype": {
+     "kv-cache-dtype": "auto",
+     "dtype": "bfloat16"
+    },
+    "length_summary_basis": "exact"
+   },
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "effect": {
+    "source": "exact",
+    "available": true,
+    "kv_bytes": 2,
+    "mean": 224.61111111111111,
+    "mlp": 6376046723072.0,
+    "query": 43240334.222222224,
+    "kv_source": "dtype"
+   }
+  },
+  {
+   "id": "feature.context.length_summary_basis.change",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": {
+    "model_profile": {
+     "model_id": "Qwen/Qwen3-235B-A22B-Thinking-2507",
+     "config_revision": "6cbffae6d8e28b986a6b17bd36f42f9fa0f1f0a5"
+    },
+    "deployment_dtype": {
+     "kv-cache-dtype": "auto",
+     "dtype": "bfloat16"
+    },
+    "length_summary_basis": "approximate"
+   },
+   "actual": {
+    "model_profile": {
+     "model_id": "Qwen/Qwen3-235B-A22B-Thinking-2507",
+     "config_revision": "6cbffae6d8e28b986a6b17bd36f42f9fa0f1f0a5"
+    },
+    "deployment_dtype": {
+     "kv-cache-dtype": "auto",
+     "dtype": "bfloat16"
+    },
+    "length_summary_basis": "approximate"
+   },
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "effect": {
+    "source": "approximate",
+    "available": false,
+    "kv_bytes": 2,
+    "mean": null,
+    "mlp": null,
+    "query": null,
+    "kv_source": "dtype",
+    "withheld": 7
+   }
+  },
+  {
+   "id": "feature.context.length_summary_basis.omitted",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": {
+    "model_profile": {
+     "model_id": "Qwen/Qwen3-235B-A22B-Thinking-2507",
+     "config_revision": "6cbffae6d8e28b986a6b17bd36f42f9fa0f1f0a5"
+    },
+    "deployment_dtype": {
+     "kv-cache-dtype": "auto",
+     "dtype": "bfloat16"
+    }
+   },
+   "actual": {
+    "model_profile": {
+     "model_id": "Qwen/Qwen3-235B-A22B-Thinking-2507",
+     "config_revision": "6cbffae6d8e28b986a6b17bd36f42f9fa0f1f0a5"
+    },
+    "deployment_dtype": {
+     "kv-cache-dtype": "auto",
+     "dtype": "bfloat16"
+    }
+   },
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "effect": {
+    "source": null,
+    "available": true,
+    "kv_bytes": 2,
+    "mean": 224.61111111111111,
+    "mlp": 6376046723072.0,
+    "query": 43240334.222222224,
+    "kv_source": "dtype"
+   }
+  },
+  {
+   "id": "feature.context.length_summary_basis.invalid",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "reject length_summary_basis",
+   "actual": "reject length_summary_basis",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "profiles.P0010 check features/context for G01: length_summary_basis requires exact, approximate or different_population"
+  },
+  {
+   "id": "feature.context.length_unit.guard",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": 6.5,
+   "actual": 6.5,
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "raw": "token"
+  },
+  {
+   "id": "feature.context.length_unit.conflict",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "reject length_unit",
+   "actual": "reject length_unit",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "profiles.P0010 check features/context for G01: length_unit must be token"
+  },
+  {
+   "id": "feature.context.std_ddof.guard",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": 6.5,
+   "actual": 6.5,
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "raw": 0
+  },
+  {
+   "id": "feature.context.std_ddof.conflict",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "reject std_ddof",
+   "actual": "reject std_ddof",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "profiles.P0010 check features/context for G01: require population std_ddof=0"
+  },
+  {
+   "id": "feature.context.scope.guard",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": 6.5,
+   "actual": 6.5,
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "raw": "instance"
+  },
+  {
+   "id": "feature.context.scope.conflict",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "reject instance",
+   "actual": "reject instance",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "profiles.P0010 check features/context for G01: per-instance pre-execution data only"
+  },
+  {
+   "id": "feature.context.units.baseline",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": {
+    "model_profile": {
+     "model_id": "Qwen/Qwen3-235B-A22B-Thinking-2507",
+     "config_revision": "6cbffae6d8e28b986a6b17bd36f42f9fa0f1f0a5"
+    },
+    "deployment_dtype": {
+     "kv-cache-dtype": "auto",
+     "dtype": "bfloat16"
+    },
+    "units": {
+     "x_hardware_gpu_model": "category"
+    }
+   },
+   "actual": {
+    "model_profile": {
+     "model_id": "Qwen/Qwen3-235B-A22B-Thinking-2507",
+     "config_revision": "6cbffae6d8e28b986a6b17bd36f42f9fa0f1f0a5"
+    },
+    "deployment_dtype": {
+     "kv-cache-dtype": "auto",
+     "dtype": "bfloat16"
+    },
+    "units": {
+     "x_hardware_gpu_model": "category"
+    }
+   },
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "effect": {
+    "source": {
+     "x_hardware_gpu_model": "category"
+    },
+    "available": true,
+    "kv_bytes": 2,
+    "mean": 224.61111111111111,
+    "mlp": 6376046723072.0,
+    "query": 43240334.222222224,
+    "kv_source": "dtype"
+   }
+  },
+  {
+   "id": "feature.context.units.change",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": {
+    "model_profile": {
+     "model_id": "Qwen/Qwen3-235B-A22B-Thinking-2507",
+     "config_revision": "6cbffae6d8e28b986a6b17bd36f42f9fa0f1f0a5"
+    },
+    "deployment_dtype": {
+     "kv-cache-dtype": "auto",
+     "dtype": "bfloat16"
+    },
+    "units": {
+     "x_workload_benchmark_input_tokens_mean": "tokens/request"
+    }
+   },
+   "actual": {
+    "model_profile": {
+     "model_id": "Qwen/Qwen3-235B-A22B-Thinking-2507",
+     "config_revision": "6cbffae6d8e28b986a6b17bd36f42f9fa0f1f0a5"
+    },
+    "deployment_dtype": {
+     "kv-cache-dtype": "auto",
+     "dtype": "bfloat16"
+    },
+    "units": {
+     "x_workload_benchmark_input_tokens_mean": "tokens/request"
+    }
+   },
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "effect": {
+    "source": {
+     "x_workload_benchmark_input_tokens_mean": "tokens/request"
+    },
+    "available": true,
+    "kv_bytes": 2,
+    "mean": 224.61111111111111,
+    "mlp": 6376046723072.0,
+    "query": 43240334.222222224,
+    "kv_source": "dtype"
+   }
+  },
+  {
+   "id": "feature.context.units.omitted",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": {
+    "model_profile": {
+     "model_id": "Qwen/Qwen3-235B-A22B-Thinking-2507",
+     "config_revision": "6cbffae6d8e28b986a6b17bd36f42f9fa0f1f0a5"
+    },
+    "deployment_dtype": {
+     "kv-cache-dtype": "auto",
+     "dtype": "bfloat16"
+    }
+   },
+   "actual": {
+    "model_profile": {
+     "model_id": "Qwen/Qwen3-235B-A22B-Thinking-2507",
+     "config_revision": "6cbffae6d8e28b986a6b17bd36f42f9fa0f1f0a5"
+    },
+    "deployment_dtype": {
+     "kv-cache-dtype": "auto",
+     "dtype": "bfloat16"
+    }
+   },
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "effect": {
+    "source": null,
+    "available": true,
+    "kv_bytes": 2,
+    "mean": 224.61111111111111,
+    "mlp": 6376046723072.0,
+    "query": 43240334.222222224,
+    "kv_source": "dtype"
+   }
+  },
+  {
+   "id": "feature.context.units.invalid",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "reject invalid unit",
+   "actual": "reject invalid unit",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "profiles.P0010 check features/context for G01: invalid unit for x_model_benchmark_total_params_billions"
+  },
+  {
+   "id": "feature.context.as_of.baseline",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": {
+    "as_of": "2026-01-01T12:00:00+08:00",
+    "prediction_time": "2026-01-01T12:00:20+08:00"
+   },
+   "actual": {
+    "as_of": "2026-01-01T12:00:00+08:00",
+    "prediction_time": "2026-01-01T12:00:20+08:00"
+   },
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "effect": {
+    "source": "2026-01-01T12:00:00+08:00",
+    "available": false,
+    "kv_bytes": null,
+    "mean": null,
+    "mlp": null,
+    "query": null,
+    "kv_source": "missing_deployment"
+   }
+  },
+  {
+   "id": "feature.context.as_of.change",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": {
+    "as_of": "2026-01-01T12:00:10+08:00",
+    "prediction_time": "2026-01-01T12:00:20+08:00"
+   },
+   "actual": {
+    "as_of": "2026-01-01T12:00:10+08:00",
+    "prediction_time": "2026-01-01T12:00:20+08:00"
+   },
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "effect": {
+    "source": "2026-01-01T12:00:10+08:00",
+    "available": false,
+    "kv_bytes": null,
+    "mean": null,
+    "mlp": null,
+    "query": null,
+    "kv_source": "missing_deployment"
+   }
+  },
+  {
+   "id": "feature.context.as_of.omitted",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": {},
+   "actual": {},
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "effect": {
+    "source": null,
+    "available": false,
+    "kv_bytes": null,
+    "mean": null,
+    "mlp": null,
+    "query": null,
+    "kv_source": "missing_deployment"
+   }
+  },
+  {
+   "id": "feature.context.as_of.invalid",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "reject precede",
+   "actual": "reject precede",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "profiles.P0010 check features/context for G01: as_of must precede prediction_time with timezone"
+  },
+  {
+   "id": "feature.context.prediction_time.baseline",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": {
+    "as_of": "2026-01-01T12:00:00+08:00",
+    "prediction_time": "2026-01-01T12:00:20+08:00"
+   },
+   "actual": {
+    "as_of": "2026-01-01T12:00:00+08:00",
+    "prediction_time": "2026-01-01T12:00:20+08:00"
+   },
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "effect": {
+    "source": "2026-01-01T12:00:20+08:00",
+    "available": false,
+    "kv_bytes": null,
+    "mean": null,
+    "mlp": null,
+    "query": null,
+    "kv_source": "missing_deployment"
+   }
+  },
+  {
+   "id": "feature.context.prediction_time.change",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": {
+    "as_of": "2026-01-01T12:00:00+08:00",
+    "prediction_time": "2026-01-01T12:00:10+08:00"
+   },
+   "actual": {
+    "as_of": "2026-01-01T12:00:00+08:00",
+    "prediction_time": "2026-01-01T12:00:10+08:00"
+   },
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "effect": {
+    "source": "2026-01-01T12:00:10+08:00",
+    "available": false,
+    "kv_bytes": null,
+    "mean": null,
+    "mlp": null,
+    "query": null,
+    "kv_source": "missing_deployment"
+   }
+  },
+  {
+   "id": "feature.context.prediction_time.omitted",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": {},
+   "actual": {},
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "effect": {
+    "source": null,
+    "available": false,
+    "kv_bytes": null,
+    "mean": null,
+    "mlp": null,
+    "query": null,
+    "kv_source": "missing_deployment"
+   }
+  },
+  {
+   "id": "feature.context.prediction_time.invalid",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "reject precede",
+   "actual": "reject precede",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "profiles.P0010 check features/context for G01: as_of must precede prediction_time with timezone"
+  },
+  {
+   "id": "feature.context.static_deployment.baseline",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": {
+    "model_profile": {
+     "model_id": "Qwen/Qwen3-14B",
+     "config_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18"
+    },
+    "static_deployment": "deployment_gpqa--Qwen--Qwen3-14B--B200.yaml"
+   },
+   "actual": {
+    "model_profile": {
+     "model_id": "Qwen/Qwen3-14B",
+     "config_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18"
+    },
+    "static_deployment": "deployment_gpqa--Qwen--Qwen3-14B--B200.yaml"
+   },
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "effect": {
+    "source": "deployment_gpqa--Qwen--Qwen3-14B--B200.yaml",
+    "available": false,
+    "kv_bytes": 2,
+    "mean": null,
+    "mlp": null,
+    "query": null,
+    "kv_source": "dtype",
+    "static_deployment": {
+     "id": "deployment_gpqa--Qwen--Qwen3-14B--B200",
+     "snapshot_path": "01_data/01_source_snapshot/method_evidence/deployment_gpqa--Qwen--Qwen3-14B--B200.yaml",
+     "sha256": "3b7f2538eeaa39bfe509550864b96e28f33296759cdbe8696744efe594a65815",
+     "revision": "c1d6557fbf7c7c495749b0fcf649f71774eabde9"
+    }
+   }
+  },
+  {
+   "id": "feature.context.static_deployment.change",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": {
+    "model_profile": {
+     "model_id": "Qwen/Qwen3-14B",
+     "config_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18"
+    },
+    "static_deployment": "deployment_lm-arena-chat--Qwen--Qwen3-14B--B200.yaml"
+   },
+   "actual": {
+    "model_profile": {
+     "model_id": "Qwen/Qwen3-14B",
+     "config_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18"
+    },
+    "static_deployment": "deployment_lm-arena-chat--Qwen--Qwen3-14B--B200.yaml"
+   },
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "effect": {
+    "source": "deployment_lm-arena-chat--Qwen--Qwen3-14B--B200.yaml",
+    "available": false,
+    "kv_bytes": 2,
+    "mean": null,
+    "mlp": null,
+    "query": null,
+    "kv_source": "dtype",
+    "static_deployment": {
+     "id": "deployment_lm-arena-chat--Qwen--Qwen3-14B--B200",
+     "snapshot_path": "01_data/01_source_snapshot/method_evidence/deployment_lm-arena-chat--Qwen--Qwen3-14B--B200.yaml",
+     "sha256": "ad4dd365e92a7131fc5042a3e4633ece1b69b7e3c411fb8f4bbe541625c90648",
+     "revision": "c1d6557fbf7c7c495749b0fcf649f71774eabde9"
+    }
+   }
+  },
+  {
+   "id": "feature.context.static_deployment.omitted",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": {
+    "model_profile": {
+     "model_id": "Qwen/Qwen3-14B",
+     "config_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18"
+    }
+   },
+   "actual": {
+    "model_profile": {
+     "model_id": "Qwen/Qwen3-14B",
+     "config_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18"
+    }
+   },
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "effect": {
+    "source": null,
+    "available": false,
+    "kv_bytes": null,
+    "mean": null,
+    "mlp": null,
+    "query": null,
+    "kv_source": "missing_deployment"
+   }
+  },
+  {
+   "id": "feature.context.static_deployment.invalid",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "reject unknown static_deployment",
+   "actual": "reject unknown static_deployment",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "profiles.P0010 check features/context for G01: unknown static_deployment"
+  },
+  {
+   "id": "feature.context.deployment_dtype.dtype.baseline",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": {
+    "model_profile": {
+     "model_id": "Qwen/Qwen3-235B-A22B-Thinking-2507",
+     "config_revision": "6cbffae6d8e28b986a6b17bd36f42f9fa0f1f0a5"
+    },
+    "deployment_dtype": {
+     "kv-cache-dtype": "auto",
+     "dtype": "bfloat16"
+    }
+   },
+   "actual": {
+    "model_profile": {
+     "model_id": "Qwen/Qwen3-235B-A22B-Thinking-2507",
+     "config_revision": "6cbffae6d8e28b986a6b17bd36f42f9fa0f1f0a5"
+    },
+    "deployment_dtype": {
+     "kv-cache-dtype": "auto",
+     "dtype": "bfloat16"
+    }
+   },
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "effect": {
+    "source": {
+     "kv-cache-dtype": "auto",
+     "dtype": "bfloat16"
+    },
+    "available": true,
+    "kv_bytes": 2,
+    "mean": 224.61111111111111,
+    "mlp": 6376046723072.0,
+    "query": 43240334.222222224,
+    "kv_source": "dtype"
+   }
+  },
+  {
+   "id": "feature.context.deployment_dtype.dtype.change",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": {
+    "model_profile": {
+     "model_id": "Qwen/Qwen3-235B-A22B-Thinking-2507",
+     "config_revision": "6cbffae6d8e28b986a6b17bd36f42f9fa0f1f0a5"
+    },
+    "deployment_dtype": {
+     "kv-cache-dtype": "auto",
+     "dtype": "fp8"
+    }
+   },
+   "actual": {
+    "model_profile": {
+     "model_id": "Qwen/Qwen3-235B-A22B-Thinking-2507",
+     "config_revision": "6cbffae6d8e28b986a6b17bd36f42f9fa0f1f0a5"
+    },
+    "deployment_dtype": {
+     "kv-cache-dtype": "auto",
+     "dtype": "fp8"
+    }
+   },
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "effect": {
+    "source": {
+     "kv-cache-dtype": "auto",
+     "dtype": "fp8"
+    },
+    "available": true,
+    "kv_bytes": 1,
+    "mean": 224.61111111111111,
+    "mlp": 6376046723072.0,
+    "query": 21620167.111111112,
+    "kv_source": "dtype"
+   }
+  },
+  {
+   "id": "feature.context.deployment_dtype.dtype.omitted",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": {
+    "model_profile": {
+     "model_id": "Qwen/Qwen3-235B-A22B-Thinking-2507",
+     "config_revision": "6cbffae6d8e28b986a6b17bd36f42f9fa0f1f0a5"
+    },
+    "deployment_dtype": {
+     "kv-cache-dtype": "auto"
+    }
+   },
+   "actual": {
+    "model_profile": {
+     "model_id": "Qwen/Qwen3-235B-A22B-Thinking-2507",
+     "config_revision": "6cbffae6d8e28b986a6b17bd36f42f9fa0f1f0a5"
+    },
+    "deployment_dtype": {
+     "kv-cache-dtype": "auto"
+    }
+   },
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "effect": {
+    "source": {
+     "kv-cache-dtype": "auto"
+    },
+    "available": true,
+    "kv_bytes": 2,
+    "mean": 224.61111111111111,
+    "mlp": 6376046723072.0,
+    "query": 43240334.222222224,
+    "kv_source": "torch_dtype"
+   }
+  },
+  {
+   "id": "feature.context.deployment_dtype.dtype.invalid",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "reject deployment_dtype",
+   "actual": "reject deployment_dtype",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "profiles.P0010 check features/context for G01: deployment_dtype requires explicit dtype or kv-cache-dtype (auto if intended)"
+  },
+  {
+   "id": "feature.context.deployment_dtype.kv-cache-dtype.baseline",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": {
+    "model_profile": {
+     "model_id": "Qwen/Qwen3-235B-A22B-Thinking-2507",
+     "config_revision": "6cbffae6d8e28b986a6b17bd36f42f9fa0f1f0a5"
+    },
+    "deployment_dtype": {
+     "kv-cache-dtype": "bfloat16",
+     "dtype": "bfloat16"
+    }
+   },
+   "actual": {
+    "model_profile": {
+     "model_id": "Qwen/Qwen3-235B-A22B-Thinking-2507",
+     "config_revision": "6cbffae6d8e28b986a6b17bd36f42f9fa0f1f0a5"
+    },
+    "deployment_dtype": {
+     "kv-cache-dtype": "bfloat16",
+     "dtype": "bfloat16"
+    }
+   },
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "effect": {
+    "source": {
+     "kv-cache-dtype": "bfloat16",
+     "dtype": "bfloat16"
+    },
+    "available": true,
+    "kv_bytes": 2,
+    "mean": 224.61111111111111,
+    "mlp": 6376046723072.0,
+    "query": 43240334.222222224,
+    "kv_source": "kv-cache-dtype"
+   }
+  },
+  {
+   "id": "feature.context.deployment_dtype.kv-cache-dtype.change",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": {
+    "model_profile": {
+     "model_id": "Qwen/Qwen3-235B-A22B-Thinking-2507",
+     "config_revision": "6cbffae6d8e28b986a6b17bd36f42f9fa0f1f0a5"
+    },
+    "deployment_dtype": {
+     "kv-cache-dtype": "fp8",
+     "dtype": "bfloat16"
+    }
+   },
+   "actual": {
+    "model_profile": {
+     "model_id": "Qwen/Qwen3-235B-A22B-Thinking-2507",
+     "config_revision": "6cbffae6d8e28b986a6b17bd36f42f9fa0f1f0a5"
+    },
+    "deployment_dtype": {
+     "kv-cache-dtype": "fp8",
+     "dtype": "bfloat16"
+    }
+   },
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "effect": {
+    "source": {
+     "kv-cache-dtype": "fp8",
+     "dtype": "bfloat16"
+    },
+    "available": true,
+    "kv_bytes": 1,
+    "mean": 224.61111111111111,
+    "mlp": 6376046723072.0,
+    "query": 21620167.111111112,
+    "kv_source": "kv-cache-dtype"
+   }
+  },
+  {
+   "id": "feature.context.deployment_dtype.kv-cache-dtype.omitted",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": {
+    "model_profile": {
+     "model_id": "Qwen/Qwen3-235B-A22B-Thinking-2507",
+     "config_revision": "6cbffae6d8e28b986a6b17bd36f42f9fa0f1f0a5"
+    },
+    "deployment_dtype": {
+     "dtype": "bfloat16"
+    }
+   },
+   "actual": {
+    "model_profile": {
+     "model_id": "Qwen/Qwen3-235B-A22B-Thinking-2507",
+     "config_revision": "6cbffae6d8e28b986a6b17bd36f42f9fa0f1f0a5"
+    },
+    "deployment_dtype": {
+     "dtype": "bfloat16"
+    }
+   },
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "effect": {
+    "source": {
+     "dtype": "bfloat16"
+    },
+    "available": true,
+    "kv_bytes": 2,
+    "mean": 224.61111111111111,
+    "mlp": 6376046723072.0,
+    "query": 43240334.222222224,
+    "kv_source": "dtype"
+   }
+  },
+  {
+   "id": "feature.context.deployment_dtype.kv-cache-dtype.invalid",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "reject deployment_dtype",
+   "actual": "reject deployment_dtype",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "profiles.P0010 check features/context for G01: deployment_dtype requires explicit dtype or kv-cache-dtype (auto if intended)"
+  },
+  {
+   "id": "feature.context.moe_intermediate_size.baseline",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": {
+    "planned_lengths": [
+     3,
+     6
+    ],
+    "deployment_dtype": {
+     "dtype": "bfloat16"
+    },
+    "model_type": "qwen3_moe",
+    "moe_intermediate_size": 1536.0,
+    "active_expert_count": 8.0,
+    "shared_absence_basis": "transformers4571_modeling_qwen3_moe"
+   },
+   "actual": {
+    "planned_lengths": [
+     3,
+     6
+    ],
+    "deployment_dtype": {
+     "dtype": "bfloat16"
+    },
+    "model_type": "qwen3_moe",
+    "moe_intermediate_size": 1536.0,
+    "active_expert_count": 8.0,
+    "shared_absence_basis": "transformers4571_modeling_qwen3_moe"
+   },
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "effect": {
+    "source": 1536.0,
+    "available": true,
+    "kv_bytes": 2,
+    "mean": 4.5,
+    "mlp": 127741722624.0,
+    "query": 866304.0,
+    "kv_source": "dtype",
+    "requests": 2
+   }
+  },
+  {
+   "id": "feature.context.moe_intermediate_size.change",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": {
+    "planned_lengths": [
+     3,
+     6
+    ],
+    "deployment_dtype": {
+     "dtype": "bfloat16"
+    },
+    "model_type": "qwen3_moe",
+    "moe_intermediate_size": 1537.0,
+    "active_expert_count": 8.0,
+    "shared_absence_basis": "transformers4571_modeling_qwen3_moe"
+   },
+   "actual": {
+    "planned_lengths": [
+     3,
+     6
+    ],
+    "deployment_dtype": {
+     "dtype": "bfloat16"
+    },
+    "model_type": "qwen3_moe",
+    "moe_intermediate_size": 1537.0,
+    "active_expert_count": 8.0,
+    "shared_absence_basis": "transformers4571_modeling_qwen3_moe"
+   },
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "effect": {
+    "source": 1537.0,
+    "available": true,
+    "kv_bytes": 2,
+    "mean": 4.5,
+    "mlp": 127824887808.0,
+    "query": 866304.0,
+    "kv_source": "dtype",
+    "requests": 2
+   }
+  },
+  {
+   "id": "feature.context.moe_intermediate_size.omitted",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": {
+    "planned_lengths": [
+     3,
+     6
+    ],
+    "deployment_dtype": {
+     "dtype": "bfloat16"
+    },
+    "model_type": "qwen3_moe",
+    "active_expert_count": 8.0,
+    "shared_absence_basis": "transformers4571_modeling_qwen3_moe"
+   },
+   "actual": {
+    "planned_lengths": [
+     3,
+     6
+    ],
+    "deployment_dtype": {
+     "dtype": "bfloat16"
+    },
+    "model_type": "qwen3_moe",
+    "active_expert_count": 8.0,
+    "shared_absence_basis": "transformers4571_modeling_qwen3_moe"
+   },
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "effect": {
+    "source": null,
+    "available": false,
+    "kv_bytes": 2,
+    "mean": 4.5,
+    "mlp": null,
+    "query": null,
+    "kv_source": "dtype",
+    "requests": 2
+   }
+  },
+  {
+   "id": "feature.context.moe_intermediate_size.invalid",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "reject expected positive integer",
+   "actual": "reject expected positive integer",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "profiles.P0010 check features/context for G01: expected positive integer moe_intermediate_size"
+  },
+  {
+   "id": "feature.context.active_expert_count.baseline",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": {
+    "planned_lengths": [
+     3,
+     6
+    ],
+    "deployment_dtype": {
+     "dtype": "bfloat16"
+    },
+    "model_type": "qwen3_moe",
+    "moe_intermediate_size": 1536.0,
+    "active_expert_count": 8.0,
+    "shared_absence_basis": "transformers4571_modeling_qwen3_moe"
+   },
+   "actual": {
+    "planned_lengths": [
+     3,
+     6
+    ],
+    "deployment_dtype": {
+     "dtype": "bfloat16"
+    },
+    "model_type": "qwen3_moe",
+    "moe_intermediate_size": 1536.0,
+    "active_expert_count": 8.0,
+    "shared_absence_basis": "transformers4571_modeling_qwen3_moe"
+   },
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "effect": {
+    "source": 8.0,
+    "available": true,
+    "kv_bytes": 2,
+    "mean": 4.5,
+    "mlp": 127741722624.0,
+    "query": 866304.0,
+    "kv_source": "dtype",
+    "requests": 2
+   }
+  },
+  {
+   "id": "feature.context.active_expert_count.change",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": {
+    "planned_lengths": [
+     3,
+     6
+    ],
+    "deployment_dtype": {
+     "dtype": "bfloat16"
+    },
+    "model_type": "qwen3_moe",
+    "moe_intermediate_size": 1536.0,
+    "active_expert_count": 9.0,
+    "shared_absence_basis": "transformers4571_modeling_qwen3_moe"
+   },
+   "actual": {
+    "planned_lengths": [
+     3,
+     6
+    ],
+    "deployment_dtype": {
+     "dtype": "bfloat16"
+    },
+    "model_type": "qwen3_moe",
+    "moe_intermediate_size": 1536.0,
+    "active_expert_count": 9.0,
+    "shared_absence_basis": "transformers4571_modeling_qwen3_moe"
+   },
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "effect": {
+    "source": 9.0,
+    "available": true,
+    "kv_bytes": 2,
+    "mean": 4.5,
+    "mlp": 143709437952.0,
+    "query": 866304.0,
+    "kv_source": "dtype",
+    "requests": 2
+   }
+  },
+  {
+   "id": "feature.context.active_expert_count.omitted",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": {
+    "planned_lengths": [
+     3,
+     6
+    ],
+    "deployment_dtype": {
+     "dtype": "bfloat16"
+    },
+    "model_type": "qwen3_moe",
+    "moe_intermediate_size": 1536.0,
+    "shared_absence_basis": "transformers4571_modeling_qwen3_moe"
+   },
+   "actual": {
+    "planned_lengths": [
+     3,
+     6
+    ],
+    "deployment_dtype": {
+     "dtype": "bfloat16"
+    },
+    "model_type": "qwen3_moe",
+    "moe_intermediate_size": 1536.0,
+    "shared_absence_basis": "transformers4571_modeling_qwen3_moe"
+   },
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "effect": {
+    "source": null,
+    "available": false,
+    "kv_bytes": 2,
+    "mean": 4.5,
+    "mlp": null,
+    "query": null,
+    "kv_source": "dtype",
+    "requests": 2
+   }
+  },
+  {
+   "id": "feature.context.active_expert_count.invalid",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "reject expected positive integer",
+   "actual": "reject expected positive integer",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "profiles.P0010 check features/context for G01: expected positive integer active_expert_count"
+  },
+  {
+   "id": "feature.context.model_type.baseline",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": {
+    "planned_lengths": [
+     3,
+     6
+    ],
+    "deployment_dtype": {
+     "dtype": "bfloat16"
+    },
+    "model_type": "qwen3_moe",
+    "moe_intermediate_size": 1536.0,
+    "active_expert_count": 8.0
+   },
+   "actual": {
+    "planned_lengths": [
+     3,
+     6
+    ],
+    "deployment_dtype": {
+     "dtype": "bfloat16"
+    },
+    "model_type": "qwen3_moe",
+    "moe_intermediate_size": 1536.0,
+    "active_expert_count": 8.0
+   },
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "effect": {
+    "source": "qwen3_moe",
+    "available": false,
+    "kv_bytes": 2,
+    "mean": 4.5,
+    "mlp": null,
+    "query": null,
+    "kv_source": "dtype",
+    "requests": 2
+   }
+  },
+  {
+   "id": "feature.context.model_type.change",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": {
+    "planned_lengths": [
+     3,
+     6
+    ],
+    "deployment_dtype": {
+     "dtype": "bfloat16"
+    },
+    "model_type": "other",
+    "moe_intermediate_size": 1536.0,
+    "active_expert_count": 8.0
+   },
+   "actual": {
+    "planned_lengths": [
+     3,
+     6
+    ],
+    "deployment_dtype": {
+     "dtype": "bfloat16"
+    },
+    "model_type": "other",
+    "moe_intermediate_size": 1536.0,
+    "active_expert_count": 8.0
+   },
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "effect": {
+    "source": "other",
+    "available": false,
+    "kv_bytes": 2,
+    "mean": 4.5,
+    "mlp": null,
+    "query": null,
+    "kv_source": "dtype",
+    "requests": 2
+   }
+  },
+  {
+   "id": "feature.context.model_type.omitted",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": {
+    "planned_lengths": [
+     3,
+     6
+    ],
+    "deployment_dtype": {
+     "dtype": "bfloat16"
+    },
+    "moe_intermediate_size": 1536.0,
+    "active_expert_count": 8.0
+   },
+   "actual": {
+    "planned_lengths": [
+     3,
+     6
+    ],
+    "deployment_dtype": {
+     "dtype": "bfloat16"
+    },
+    "moe_intermediate_size": 1536.0,
+    "active_expert_count": 8.0
+   },
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "effect": {
+    "source": null,
+    "available": false,
+    "kv_bytes": 2,
+    "mean": 4.5,
+    "mlp": null,
+    "query": null,
+    "kv_source": "dtype",
+    "requests": 2
+   }
+  },
+  {
+   "id": "feature.context.model_type.invalid",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "reject invalid auxiliary field",
+   "actual": "reject invalid auxiliary field",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "profiles.P0010 check features/context for G01: invalid auxiliary field model_type"
+  },
+  {
+   "id": "feature.context.shared_absence_basis.baseline",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": {
+    "planned_lengths": [
+     3,
+     6
+    ],
+    "deployment_dtype": {
+     "dtype": "bfloat16"
+    },
+    "model_type": "qwen3_moe",
+    "moe_intermediate_size": 1536.0,
+    "active_expert_count": 8.0,
+    "shared_absence_basis": "transformers4571_modeling_qwen3_moe"
+   },
+   "actual": {
+    "planned_lengths": [
+     3,
+     6
+    ],
+    "deployment_dtype": {
+     "dtype": "bfloat16"
+    },
+    "model_type": "qwen3_moe",
+    "moe_intermediate_size": 1536.0,
+    "active_expert_count": 8.0,
+    "shared_absence_basis": "transformers4571_modeling_qwen3_moe"
+   },
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "effect": {
+    "source": "transformers4571_modeling_qwen3_moe",
+    "available": true,
+    "kv_bytes": 2,
+    "mean": 4.5,
+    "mlp": 127741722624.0,
+    "query": 866304.0,
+    "kv_source": "dtype",
+    "requests": 2
+   }
+  },
+  {
+   "id": "feature.context.shared_absence_basis.change",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": {
+    "planned_lengths": [
+     3,
+     6
+    ],
+    "deployment_dtype": {
+     "dtype": "bfloat16"
+    },
+    "model_type": "qwen3_moe",
+    "moe_intermediate_size": 1536.0,
+    "active_expert_count": 8.0,
+    "shared_absence_basis": "other"
+   },
+   "actual": {
+    "planned_lengths": [
+     3,
+     6
+    ],
+    "deployment_dtype": {
+     "dtype": "bfloat16"
+    },
+    "model_type": "qwen3_moe",
+    "moe_intermediate_size": 1536.0,
+    "active_expert_count": 8.0,
+    "shared_absence_basis": "other"
+   },
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "effect": {
+    "source": "other",
+    "available": false,
+    "kv_bytes": 2,
+    "mean": 4.5,
+    "mlp": null,
+    "query": null,
+    "kv_source": "dtype",
+    "requests": 2
+   }
+  },
+  {
+   "id": "feature.context.shared_absence_basis.omitted",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": {
+    "planned_lengths": [
+     3,
+     6
+    ],
+    "deployment_dtype": {
+     "dtype": "bfloat16"
+    },
+    "model_type": "qwen3_moe",
+    "moe_intermediate_size": 1536.0,
+    "active_expert_count": 8.0
+   },
+   "actual": {
+    "planned_lengths": [
+     3,
+     6
+    ],
+    "deployment_dtype": {
+     "dtype": "bfloat16"
+    },
+    "model_type": "qwen3_moe",
+    "moe_intermediate_size": 1536.0,
+    "active_expert_count": 8.0
+   },
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "effect": {
+    "source": null,
+    "available": false,
+    "kv_bytes": 2,
+    "mean": 4.5,
+    "mlp": null,
+    "query": null,
+    "kv_source": "dtype",
+    "requests": 2
+   }
+  },
+  {
+   "id": "feature.context.shared_absence_basis.invalid",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "reject invalid auxiliary field",
+   "actual": "reject invalid auxiliary field",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "profiles.P0010 check features/context for G01: invalid auxiliary field shared_absence_basis"
+  },
+  {
+   "id": "feature.unsupported.adjacent",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "rejected",
+   "actual": "rejected",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "site.spec.room.adjacent got [{'id': 'wall', 'U_W_m2K': 0.1, 'area_m2': 25, 'T_C': 18}], expected supported keys ['ach_per_h', 'air_volume_m3', 'cp_kJ_kgK', 'height_m', 'it_heat_fraction', 'length_m', 'light_W_m2', 'other_sensible_kW', 'rho_kg_m3', 'roof_U_W_m2K', 'roof_exposed_m2', 'solar_area_m2', 'solar_effective_fraction', 'wall_U_W_m2K', 'wall_exposed_m2', 'width_m']",
+   "request": [
+    {
+     "id": "wall",
+     "U_W_m2K": 0.1,
+     "area_m2": 25,
+     "T_C": 18
+    }
+   ]
+  },
+  {
+   "id": "feature.unsupported.solar_in_boundary",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "rejected",
+   "actual": "rejected",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "site.spec.room.solar_in_boundary got True, expected supported keys ['ach_per_h', 'air_volume_m3', 'cp_kJ_kgK', 'height_m', 'it_heat_fraction', 'length_m', 'light_W_m2', 'other_sensible_kW', 'rho_kg_m3', 'roof_U_W_m2K', 'roof_exposed_m2', 'solar_area_m2', 'solar_effective_fraction', 'wall_U_W_m2K', 'wall_exposed_m2', 'width_m']",
+   "request": true
+  },
+  {
+   "id": "feature.unsupported.zone_shares",
+   "criterion": "R1.03",
+   "status": "PASS",
+   "expected": "rejected",
+   "actual": "rejected",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_features.py",
+   "error": "site.spec.room.zone_shares got {'zone2': 0.4}, expected supported keys ['ach_per_h', 'air_volume_m3', 'cp_kJ_kgK', 'height_m', 'it_heat_fraction', 'length_m', 'light_W_m2', 'other_sensible_kW', 'rho_kg_m3', 'roof_U_W_m2K', 'roof_exposed_m2', 'solar_area_m2', 'solar_effective_fraction', 'wall_U_W_m2K', 'wall_exposed_m2', 'width_m']",
+   "request": {
+    "zone2": 0.4
+   }
+  }
+ ],
+ "level": "revision profile resolution + frozen Step1, static only",
+ "fields": {
+  "x_hardware_gpu_model": {
+   "id": 1,
+   "name": "GPU型号",
+   "unit": "category",
+   "kind": "categorical",
+   "formula": "identity from published pre-run benchmark configuration",
+   "deps": [],
+   "source": "configuration_reuse",
+   "actual": "B200",
+   "consumers": [
+    "L0",
+    "L0A",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "B3",
+    "B4",
+    "B5"
+   ]
+  },
+  "diag_architecture_class": {
+   "id": 2,
+   "name": "架构大类",
+   "unit": "category",
+   "kind": "categorical",
+   "formula": "alias for broad public Dense/MoE/Hybrid taxonomy, not HF architecture class or concrete identity",
+   "deps": [],
+   "source": "supplied",
+   "actual": "MoE",
+   "consumers": [
+    "L0",
+    "L0A",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "B3",
+    "B4",
+    "B5"
+   ]
+  },
+  "x_model_benchmark_weight_precision": {
+   "id": 3,
+   "name": "权重精度",
+   "unit": "category",
+   "kind": "categorical",
+   "formula": "identity from published pre-run benchmark configuration",
+   "deps": [],
+   "source": "supplied",
+   "actual": "bfloat16",
+   "consumers": [
+    "L0",
+    "L0A",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "B3",
+    "B4",
+    "B5"
+   ]
+  },
+  "x_model_attention_variant": {
+   "id": 4,
+   "name": "注意力类型",
+   "unit": "category",
+   "kind": "categorical",
+   "formula": "identity from frozen canonical architecture with raw-field mapping",
+   "deps": [
+    "context.model_profile"
+   ],
+   "source": "Step8.architecture",
+   "actual": "gqa",
+   "consumers": [
+    "L2",
+    "L3",
+    "L4",
+    "B5"
+   ]
+  },
+  "x_model_mlp_structure": {
+   "id": 5,
+   "name": "MLP结构",
+   "unit": "category",
+   "kind": "categorical",
+   "formula": "identity from frozen canonical architecture with raw-field mapping",
+   "deps": [
+    "context.model_profile"
+   ],
+   "source": "Step8.architecture",
+   "actual": "gated",
+   "consumers": [
+    "L2",
+    "L3",
+    "L4",
+    "B5"
+   ]
+  },
+  "x_hardware_num_gpus": {
+   "id": 6,
+   "name": "单实例GPU数",
+   "unit": "count",
+   "kind": "numeric",
+   "formula": "identity from published pre-run benchmark configuration",
+   "deps": [],
+   "source": "configuration_reuse",
+   "actual": 4.0,
+   "consumers": [
+    "L0",
+    "L0A",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "B3",
+    "B4",
+    "B5"
+   ]
+  },
+  "x_model_benchmark_total_params_billions": {
+   "id": 7,
+   "name": "总参数量",
+   "unit": "billion parameters",
+   "kind": "numeric",
+   "formula": "identity from published pre-run benchmark configuration",
+   "deps": [],
+   "source": "supplied",
+   "actual": 235.0,
+   "consumers": [
+    "L0",
+    "L0A",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "B3",
+    "B4",
+    "B5"
+   ]
+  },
+  "x_p5_precision_bits": {
+   "id": 8,
+   "name": "每参数位数",
+   "unit": "bits/parameter",
+   "kind": "numeric",
+   "formula": "bfloat16=16; fp8=8; mxfp4=4",
+   "deps": [
+    "x_model_benchmark_weight_precision"
+   ],
+   "source": "derived",
+   "actual": 16.0,
+   "consumers": [
+    "L0",
+    "L0A",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "B4",
+    "B5"
+   ]
+  },
+  "x_p5_weight_bytes_total": {
+   "id": 9,
+   "name": "总权重字节",
+   "unit": "bytes",
+   "kind": "numeric",
+   "formula": "params_billions*1e9*bits/8",
+   "deps": [
+    "x_model_benchmark_total_params_billions",
+    "x_p5_precision_bits"
+   ],
+   "source": "derived",
+   "actual": 470000000000.0,
+   "consumers": [
+    "L0",
+    "L0A",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "B4",
+    "B5"
+   ]
+  },
+  "x_hardware_rated_power_w": {
+   "id": 10,
+   "name": "单卡参考额定功率",
+   "unit": "W/GPU",
+   "kind": "numeric",
+   "formula": "frozen reference GPU profile lookup",
+   "deps": [
+    "x_hardware_gpu_model",
+    "gpu_profile_id"
+   ],
+   "source": "Step8.reference_profile",
+   "actual": 1000.0,
+   "consumers": [
+    "L0",
+    "L0A",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "B4",
+    "B5"
+   ]
+  },
+  "x_hardware_aggregate_rated_power_w": {
+   "id": 11,
+   "name": "实例参考额定功率",
+   "unit": "W",
+   "kind": "numeric",
+   "formula": "reference per-GPU rated power*N_GPU",
+   "deps": [
+    "x_hardware_num_gpus",
+    "x_hardware_rated_power_w"
+   ],
+   "source": "derived",
+   "actual": 4000.0,
+   "consumers": [
+    "L0",
+    "L0A",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "B4",
+    "B5"
+   ]
+  },
+  "x_hardware_hbm_capacity_gb": {
+   "id": 12,
+   "name": "单卡显存容量",
+   "unit": "decimal GB/GPU",
+   "kind": "numeric",
+   "formula": "frozen reference GPU profile lookup",
+   "deps": [
+    "x_hardware_gpu_model",
+    "gpu_profile_id"
+   ],
+   "source": "Step8.reference_profile",
+   "actual": 180.0,
+   "consumers": [
+    "L0",
+    "L0A",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "B4",
+    "B5"
+   ]
+  },
+  "x_hardware_hbm_bandwidth_gbps": {
+   "id": 13,
+   "name": "显存带宽",
+   "unit": "decimal GB/s/GPU",
+   "kind": "numeric",
+   "formula": "frozen reference GPU profile lookup",
+   "deps": [
+    "x_hardware_gpu_model",
+    "gpu_profile_id"
+   ],
+   "source": "Step8.reference_profile",
+   "actual": 8000.0,
+   "consumers": [
+    "L0",
+    "L0A",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "B4",
+    "B5"
+   ]
+  },
+  "x_hardware_precision_matched_peak_compute_tflops": {
+   "id": 14,
+   "name": "同精度稠密计算峰值",
+   "unit": "TFLOP/s/GPU",
+   "kind": "numeric",
+   "formula": "reference dense tensor-core peak selected by benchmark weight bits; unsupported combination=NaN",
+   "deps": [
+    "x_hardware_gpu_model",
+    "x_model_benchmark_weight_precision",
+    "x_p5_precision_bits",
+    "gpu_profile_id"
+   ],
+   "source": "Step8.reference_profile",
+   "actual": 2250.0,
+   "consumers": [
+    "L0",
+    "L0A",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "B4",
+    "B5"
+   ]
+  },
+  "x_hardware_interconnect_bandwidth_gbps": {
+   "id": 15,
+   "name": "双向互连带宽",
+   "unit": "bidirectional decimal GB/s/GPU",
+   "kind": "numeric",
+   "formula": "frozen reference GPU profile lookup",
+   "deps": [
+    "x_hardware_gpu_model",
+    "gpu_profile_id"
+   ],
+   "source": "Step8.reference_profile",
+   "actual": 1800.0,
+   "consumers": [
+    "L0",
+    "L0A",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "B4",
+    "B5"
+   ]
+  },
+  "x_model_benchmark_activated_params_billions": {
+   "id": 16,
+   "name": "激活参数量",
+   "unit": "billion parameters",
+   "kind": "numeric",
+   "formula": "identity from published pre-run benchmark configuration",
+   "deps": [],
+   "source": "supplied",
+   "actual": 22.0,
+   "consumers": [
+    "L0A",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "B3",
+    "B4",
+    "B5"
+   ]
+  },
+  "x_p5_active_param_ratio": {
+   "id": 17,
+   "name": "激活参数比例",
+   "unit": "dimensionless",
+   "kind": "numeric",
+   "formula": "activated/total",
+   "deps": [
+    "x_model_benchmark_activated_params_billions",
+    "x_model_benchmark_total_params_billions"
+   ],
+   "source": "derived",
+   "actual": 0.09361702127659574,
+   "consumers": [
+    "L0A",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "B4",
+    "B5"
+   ]
+  },
+  "x_p5_active_weight_bytes_total": {
+   "id": 18,
+   "name": "激活权重字节",
+   "unit": "bytes",
+   "kind": "numeric",
+   "formula": "active_params_billions*1e9*bits/8",
+   "deps": [
+    "x_model_benchmark_activated_params_billions",
+    "x_p5_precision_bits"
+   ],
+   "source": "derived",
+   "actual": 44000000000.0,
+   "consumers": [
+    "L0A",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "B4",
+    "B5"
+   ]
+  },
+  "x_deployment_max_num_seqs": {
+   "id": 19,
+   "name": "最大并发序列数",
+   "unit": "count",
+   "kind": "numeric",
+   "formula": "identity from published pre-run benchmark configuration",
+   "deps": [],
+   "source": "supplied",
+   "actual": 128.0,
+   "consumers": [
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "B2",
+    "B3",
+    "B4",
+    "B5"
+   ]
+  },
+  "x_deployment_tensor_parallel": {
+   "id": 20,
+   "name": "张量并行度",
+   "unit": "count",
+   "kind": "numeric",
+   "formula": "identity from published pre-run benchmark configuration",
+   "deps": [],
+   "source": "supplied",
+   "actual": 1.0,
+   "consumers": [
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "B4",
+    "B5"
+   ]
+  },
+  "x_deployment_data_parallel": {
+   "id": 21,
+   "name": "数据并行度",
+   "unit": "count",
+   "kind": "numeric",
+   "formula": "identity from published pre-run benchmark configuration",
+   "deps": [],
+   "source": "supplied",
+   "actual": 1.0,
+   "consumers": [
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "B4",
+    "B5"
+   ]
+  },
+  "x_deployment_expert_parallel": {
+   "id": 22,
+   "name": "专家并行度",
+   "unit": "count",
+   "kind": "numeric",
+   "formula": "identity from published pre-run benchmark configuration",
+   "deps": [],
+   "source": "supplied",
+   "actual": 4.0,
+   "consumers": [
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "B4",
+    "B5"
+   ]
+  },
+  "x_p5_model_parallel_gpus_per_replica": {
+   "id": 23,
+   "name": "每副本模型并行卡数",
+   "unit": "GPU/replica",
+   "kind": "numeric",
+   "formula": "N_GPU/DP; positive divisible integers",
+   "deps": [
+    "x_hardware_num_gpus",
+    "x_deployment_data_parallel"
+   ],
+   "source": "derived",
+   "actual": 4.0,
+   "consumers": [
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "B4",
+    "B5"
+   ]
+  },
+  "x_p5_max_num_seqs_per_gpu": {
+   "id": 24,
+   "name": "每卡并发",
+   "unit": "sequences/GPU",
+   "kind": "numeric",
+   "formula": "max_num_seqs/N_GPU; not per-replica concurrency",
+   "deps": [
+    "x_deployment_max_num_seqs",
+    "x_hardware_num_gpus"
+   ],
+   "source": "derived",
+   "actual": 32.0,
+   "consumers": [
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "B4",
+    "B5"
+   ]
+  },
+  "x_p5_weight_bytes_per_model_parallel_gpu": {
+   "id": 25,
+   "name": "每卡总权重字节",
+   "unit": "bytes/GPU",
+   "kind": "numeric",
+   "formula": "weight_bytes/model_parallel_GPUs",
+   "deps": [
+    "x_p5_weight_bytes_total",
+    "x_p5_model_parallel_gpus_per_replica"
+   ],
+   "source": "derived",
+   "actual": 117500000000.0,
+   "consumers": [
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "B4",
+    "B5"
+   ]
+  },
+  "x_p5_active_weight_bytes_per_model_parallel_gpu": {
+   "id": 26,
+   "name": "每卡激活权重字节",
+   "unit": "bytes/GPU",
+   "kind": "numeric",
+   "formula": "active_weight_bytes/model_parallel_GPUs",
+   "deps": [
+    "x_p5_active_weight_bytes_total",
+    "x_p5_model_parallel_gpus_per_replica"
+   ],
+   "source": "derived",
+   "actual": 11000000000.0,
+   "consumers": [
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "B4",
+    "B5"
+   ]
+  },
+  "x_p5_weight_hbm_ratio": {
+   "id": 27,
+   "name": "总权重显存占比",
+   "unit": "dimensionless",
+   "kind": "numeric",
+   "formula": "weight_bytes_per_MP_GPU/(HBM_GB*1e9)",
+   "deps": [
+    "x_p5_weight_bytes_per_model_parallel_gpu",
+    "x_hardware_hbm_capacity_gb"
+   ],
+   "source": "derived",
+   "actual": 0.6527777777777778,
+   "consumers": [
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "B4",
+    "B5"
+   ]
+  },
+  "x_p5_active_weight_hbm_ratio": {
+   "id": 28,
+   "name": "激活权重显存占比",
+   "unit": "dimensionless",
+   "kind": "numeric",
+   "formula": "active_weight_bytes_per_MP_GPU/(HBM_GB*1e9)",
+   "deps": [
+    "x_p5_active_weight_bytes_per_model_parallel_gpu",
+    "x_hardware_hbm_capacity_gb"
+   ],
+   "source": "derived",
+   "actual": 0.06111111111111111,
+   "consumers": [
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "B4",
+    "B5"
+   ]
+  },
+  "x_model_num_layers": {
+   "id": 29,
+   "name": "层数",
+   "unit": "layers",
+   "kind": "numeric",
+   "formula": "identity from frozen canonical architecture with raw-field mapping",
+   "deps": [
+    "context.model_profile"
+   ],
+   "source": "Step8.architecture",
+   "actual": 94.0,
+   "consumers": [
+    "L2",
+    "L3",
+    "L4",
+    "B5"
+   ]
+  },
+  "x_model_hidden_size": {
+   "id": 30,
+   "name": "隐层宽度",
+   "unit": "count",
+   "kind": "numeric",
+   "formula": "identity from frozen canonical architecture with raw-field mapping",
+   "deps": [
+    "context.model_profile"
+   ],
+   "source": "Step8.architecture",
+   "actual": 4096.0,
+   "consumers": [
+    "L2",
+    "L3",
+    "L4",
+    "B5"
+   ]
+  },
+  "x_model_intermediate_size": {
+   "id": 31,
+   "name": "中间层宽度",
+   "unit": "count",
+   "kind": "numeric",
+   "formula": "identity from frozen canonical architecture with raw-field mapping",
+   "deps": [
+    "context.model_profile"
+   ],
+   "source": "Step8.architecture",
+   "actual": 12288.0,
+   "consumers": [
+    "L2",
+    "L3",
+    "L4",
+    "B5"
+   ]
+  },
+  "x_model_head_dim": {
+   "id": 32,
+   "name": "单头维度",
+   "unit": "count",
+   "kind": "numeric",
+   "formula": "identity from frozen canonical architecture with raw-field mapping",
+   "deps": [
+    "context.model_profile"
+   ],
+   "source": "Step8.architecture",
+   "actual": 128.0,
+   "consumers": [
+    "L2",
+    "L3",
+    "L4",
+    "B5"
+   ]
+  },
+  "x_model_context_length": {
+   "id": 33,
+   "name": "设计上下文长度",
+   "unit": "tokens",
+   "kind": "numeric",
+   "formula": "identity from frozen canonical architecture with raw-field mapping",
+   "deps": [
+    "context.model_profile"
+   ],
+   "source": "Step8.architecture",
+   "actual": 262144.0,
+   "consumers": [
+    "L2",
+    "L3",
+    "L4",
+    "B5"
+   ]
+  },
+  "x_model_num_attention_heads": {
+   "id": 34,
+   "name": "Q头数",
+   "unit": "count",
+   "kind": "numeric",
+   "formula": "identity from frozen canonical architecture with raw-field mapping",
+   "deps": [
+    "context.model_profile"
+   ],
+   "source": "Step8.architecture",
+   "actual": 64.0,
+   "consumers": [
+    "L2",
+    "L3",
+    "L4",
+    "B5"
+   ]
+  },
+  "x_model_num_key_value_heads": {
+   "id": 35,
+   "name": "KV头数",
+   "unit": "count",
+   "kind": "numeric",
+   "formula": "identity from frozen canonical architecture with raw-field mapping",
+   "deps": [
+    "context.model_profile"
+   ],
+   "source": "Step8.architecture",
+   "actual": 4.0,
+   "consumers": [
+    "L2",
+    "L3",
+    "L4",
+    "B5"
+   ]
+  },
+  "x_model_dense_layer_count": {
+   "id": 36,
+   "name": "稠密层数",
+   "unit": "layers",
+   "kind": "numeric",
+   "formula": "identity from frozen canonical architecture with raw-field mapping; hybrid pure-Transformer composition N/A encoded0 with applicability0",
+   "deps": [
+    "context.model_profile"
+   ],
+   "source": "Step8.architecture",
+   "actual": 0.0,
+   "consumers": [
+    "L2",
+    "L3",
+    "L4",
+    "B5"
+   ]
+  },
+  "x_model_moe_layer_count": {
+   "id": 37,
+   "name": "MoE层数",
+   "unit": "layers",
+   "kind": "numeric",
+   "formula": "identity from frozen canonical architecture with raw-field mapping; hybrid pure-Transformer composition N/A encoded0 with applicability0",
+   "deps": [
+    "context.model_profile"
+   ],
+   "source": "Step8.architecture",
+   "actual": 94.0,
+   "consumers": [
+    "L2",
+    "L3",
+    "L4",
+    "B5"
+   ]
+  },
+  "x_p5_ffn_expansion_ratio": {
+   "id": 38,
+   "name": "前馈扩展比",
+   "unit": "dimensionless",
+   "kind": "numeric",
+   "formula": "intermediate_size/hidden_size",
+   "deps": [
+    "x_model_intermediate_size",
+    "x_model_hidden_size"
+   ],
+   "source": "Step8.derive_static",
+   "actual": 3.0,
+   "consumers": [
+    "L2",
+    "L3",
+    "L4",
+    "B5"
+   ]
+  },
+  "x_p5_gqa_ratio": {
+   "id": 39,
+   "name": "GQA分组比",
+   "unit": "dimensionless",
+   "kind": "numeric",
+   "formula": "Q_heads/KV_heads for GQA; structural0 with applicability0 for MLA/hybrid; unknown staysNaN",
+   "deps": [
+    "x_model_attention_variant",
+    "x_model_num_attention_heads",
+    "x_model_num_key_value_heads"
+   ],
+   "source": "Step8.derive_static",
+   "actual": 16.0,
+   "consumers": [
+    "L2",
+    "L3",
+    "L4",
+    "B5"
+   ]
+  },
+  "x_p5_gqa_ratio_applicable": {
+   "id": 40,
+   "name": "GQA适用标志",
+   "unit": "indicator",
+   "kind": "numeric",
+   "formula": "GQA=1; MLA/hybrid=0; unknown=NaN",
+   "deps": [
+    "x_model_attention_variant"
+   ],
+   "source": "Step8.derive_static",
+   "actual": 1.0,
+   "consumers": [
+    "L2",
+    "L3",
+    "L4",
+    "B5"
+   ]
+  },
+  "x_p5_transformer_composition_applicable": {
+   "id": 41,
+   "name": "纯Transformer层构成适用标志",
+   "unit": "indicator",
+   "kind": "numeric",
+   "formula": "pure Transformer composition=1; Nemotron explicit hybrid schedule=0; unknown=NaN",
+   "deps": [
+    "x_model_num_layers",
+    "x_model_dense_layer_count",
+    "x_model_moe_layer_count"
+   ],
+   "source": "Step8.derive_static",
+   "actual": 1.0,
+   "consumers": [
+    "L2",
+    "L3",
+    "L4",
+    "B5"
+   ]
+  },
+  "x_p5_moe_layer_fraction": {
+   "id": 42,
+   "name": "MoE层占比",
+   "unit": "dimensionless",
+   "kind": "numeric",
+   "formula": "moe_layers/all_layers for pure stack; hybrid structural0 with applicability0",
+   "deps": [
+    "x_model_num_layers",
+    "x_model_dense_layer_count",
+    "x_model_moe_layer_count"
+   ],
+   "source": "Step8.derive_static",
+   "actual": 1.0,
+   "consumers": [
+    "L2",
+    "L3",
+    "L4",
+    "B5"
+   ]
+  },
+  "x_p5_dense_layer_fraction": {
+   "id": 43,
+   "name": "稠密层占比",
+   "unit": "dimensionless",
+   "kind": "numeric",
+   "formula": "dense_layers/all_layers for pure stack; hybrid structural0 with applicability0",
+   "deps": [
+    "x_model_num_layers",
+    "x_model_dense_layer_count",
+    "x_model_moe_layer_count"
+   ],
+   "source": "Step8.derive_static",
+   "actual": 0.0,
+   "consumers": [
+    "L2",
+    "L3",
+    "L4",
+    "B5"
+   ]
+  },
+  "x_p5_params_per_layer": {
+   "id": 44,
+   "name": "每层总参数",
+   "unit": "billion parameters/layer",
+   "kind": "numeric",
+   "formula": "total_params_billions/layers",
+   "deps": [
+    "x_model_benchmark_total_params_billions",
+    "x_model_num_layers"
+   ],
+   "source": "Step8.derive_static",
+   "actual": 2.5,
+   "consumers": [
+    "L2",
+    "L3",
+    "L4",
+    "B5"
+   ]
+  },
+  "x_p5_active_params_per_layer": {
+   "id": 45,
+   "name": "每层激活参数",
+   "unit": "billion activated parameters/layer",
+   "kind": "numeric",
+   "formula": "activated_params_billions/layers",
+   "deps": [
+    "x_model_benchmark_activated_params_billions",
+    "x_model_num_layers"
+   ],
+   "source": "Step8.derive_static",
+   "actual": 0.23404255319148937,
+   "consumers": [
+    "L2",
+    "L3",
+    "L4",
+    "B5"
+   ]
+  },
+  "x_workload_max_output_tokens": {
+   "id": 46,
+   "name": "规划输出上限",
+   "unit": "output-token cap/request",
+   "kind": "numeric",
+   "formula": "identity; frozen pre-run planned tokenizer statistics",
+   "deps": [],
+   "source": "supplied",
+   "actual": 32768.0,
+   "consumers": [
+    "L3",
+    "L4",
+    "B5"
+   ]
+  },
+  "x_workload_benchmark_input_tokens_mean": {
+   "id": 47,
+   "name": "输入均值",
+   "unit": "tokens/request",
+   "kind": "numeric",
+   "formula": "identity; frozen pre-run planned tokenizer statistics",
+   "deps": [],
+   "source": "supplied",
+   "actual": 224.61111111111111,
+   "consumers": [
+    "L3",
+    "L4",
+    "B5"
+   ]
+  },
+  "x_workload_benchmark_input_tokens_p50": {
+   "id": 48,
+   "name": "输入中位数",
+   "unit": "tokens/request",
+   "kind": "numeric",
+   "formula": "identity; frozen pre-run planned tokenizer statistics",
+   "deps": [],
+   "source": "supplied",
+   "actual": 189.0,
+   "consumers": [
+    "L3",
+    "L4",
+    "B5"
+   ]
+  },
+  "x_workload_benchmark_input_tokens_p90": {
+   "id": 49,
+   "name": "输入P90",
+   "unit": "tokens/request",
+   "kind": "numeric",
+   "formula": "identity; frozen pre-run planned tokenizer statistics",
+   "deps": [],
+   "source": "supplied",
+   "actual": 347.20000000000005,
+   "consumers": [
+    "L3",
+    "L4",
+    "B5"
+   ]
+  },
+  "x_workload_benchmark_input_tokens_p95": {
+   "id": 50,
+   "name": "输入P95",
+   "unit": "tokens/request",
+   "kind": "numeric",
+   "formula": "identity; frozen pre-run planned tokenizer statistics",
+   "deps": [],
+   "source": "supplied",
+   "actual": 434.15,
+   "consumers": [
+    "L3",
+    "L4",
+    "B5"
+   ]
+  },
+  "x_workload_benchmark_input_tokens_min": {
+   "id": 51,
+   "name": "输入最小值",
+   "unit": "tokens/request",
+   "kind": "numeric",
+   "formula": "identity; frozen pre-run planned tokenizer statistics",
+   "deps": [],
+   "source": "supplied",
+   "actual": 50.0,
+   "consumers": [
+    "L3",
+    "L4",
+    "B5"
+   ]
+  },
+  "x_workload_benchmark_input_tokens_max": {
+   "id": 52,
+   "name": "输入最大值",
+   "unit": "tokens/request",
+   "kind": "numeric",
+   "formula": "identity; frozen pre-run planned tokenizer statistics",
+   "deps": [],
+   "source": "supplied",
+   "actual": 2777.0,
+   "consumers": [
+    "L3",
+    "L4",
+    "B5"
+   ]
+  },
+  "x_workload_benchmark_input_tokens_std": {
+   "id": 53,
+   "name": "输入总体标准差",
+   "unit": "tokens/request",
+   "kind": "numeric",
+   "formula": "identity; frozen pre-run planned tokenizer statistics",
+   "deps": [],
+   "source": "supplied",
+   "actual": 214.37768822775504,
+   "consumers": [
+    "L3",
+    "L4",
+    "B5"
+   ]
+  },
+  "x_workload_benchmark_input_tokens_second_moment": {
+   "id": 54,
+   "name": "输入二阶矩",
+   "unit": "tokens^2/request^2",
+   "kind": "numeric",
+   "formula": "sum(input_length^2)/request_count from frozen pre-run planned statistics",
+   "deps": [
+    "x_workload_benchmark_input_tokens_mean",
+    "x_workload_benchmark_input_tokens_std"
+   ],
+   "source": "derived",
+   "actual": 96407.94444444444,
+   "consumers": [
+    "L3",
+    "L4",
+    "B5"
+   ]
+  },
+  "x_workload_benchmark_input_tokens_rms": {
+   "id": 55,
+   "name": "输入均方根",
+   "unit": "tokens/request",
+   "kind": "numeric",
+   "formula": "sqrt(second_moment)",
+   "deps": [
+    "x_workload_benchmark_input_tokens_second_moment"
+   ],
+   "source": "derived",
+   "actual": 310.4962873279557,
+   "consumers": [
+    "L3",
+    "L4",
+    "B5"
+   ]
+  },
+  "x_workload_benchmark_input_tokens_cv": {
+   "id": 56,
+   "name": "输入变异系数",
+   "unit": "dimensionless",
+   "kind": "numeric",
+   "formula": "population_std/mean",
+   "deps": [
+    "x_workload_benchmark_input_tokens_std",
+    "x_workload_benchmark_input_tokens_mean"
+   ],
+   "source": "derived",
+   "actual": 0.9544393737570098,
+   "consumers": [
+    "L3",
+    "L4",
+    "B5"
+   ]
+  },
+  "x_p5_prefill_projection_flop_per_request": {
+   "id": 57,
+   "name": "投影预填充",
+   "unit": "FLOP/request",
+   "kind": "numeric",
+   "formula": "2*N*H*D*(2*A+2*K)*mean_length",
+   "deps": [
+    "x_model_attention_variant",
+    "x_model_mlp_structure",
+    "x_model_num_layers",
+    "x_model_hidden_size",
+    "x_model_intermediate_size",
+    "x_model_head_dim",
+    "x_model_num_attention_heads",
+    "x_model_num_key_value_heads",
+    "x_model_dense_layer_count",
+    "x_model_moe_layer_count",
+    "x_workload_benchmark_input_tokens_mean",
+    "x_workload_benchmark_input_tokens_p95",
+    "x_workload_benchmark_input_tokens_max",
+    "x_workload_benchmark_input_tokens_second_moment",
+    "context.deployment_dtype",
+    "context.model_type",
+    "context.moe_intermediate_size",
+    "context.active_expert_count",
+    "context.shared_absence_basis"
+   ],
+   "source": "Step8.compact_physics",
+   "actual": 3010910952561.778,
+   "consumers": [
+    "L4"
+   ]
+  },
+  "x_p5_prefill_attention_flop_per_request": {
+   "id": 58,
+   "name": "注意力预填充",
+   "unit": "FLOP/request",
+   "kind": "numeric",
+   "formula": "4*N*A*D*E[length^2]; full-square proxy, not exact causal/sliding kernel",
+   "deps": [
+    "x_model_attention_variant",
+    "x_model_mlp_structure",
+    "x_model_num_layers",
+    "x_model_hidden_size",
+    "x_model_intermediate_size",
+    "x_model_head_dim",
+    "x_model_num_attention_heads",
+    "x_model_num_key_value_heads",
+    "x_model_dense_layer_count",
+    "x_model_moe_layer_count",
+    "x_workload_benchmark_input_tokens_mean",
+    "x_workload_benchmark_input_tokens_p95",
+    "x_workload_benchmark_input_tokens_max",
+    "x_workload_benchmark_input_tokens_second_moment",
+    "context.deployment_dtype",
+    "context.model_type",
+    "context.moe_intermediate_size",
+    "context.active_expert_count",
+    "context.shared_absence_basis"
+   ],
+   "source": "Step8.compact_physics",
+   "actual": 296954979214.2222,
+   "consumers": [
+    "L4"
+   ]
+  },
+  "x_p5_prefill_mlp_flop_per_request": {
+   "id": 59,
+   "name": "MLP预填充",
+   "unit": "FLOP/request",
+   "kind": "numeric",
+   "formula": "2*g*H*(dense_layers*I + moe_layers*I_expert*active_experts)*mean_length; g=3 gated else2; proven routed-only MoE",
+   "deps": [
+    "x_model_attention_variant",
+    "x_model_mlp_structure",
+    "x_model_num_layers",
+    "x_model_hidden_size",
+    "x_model_intermediate_size",
+    "x_model_head_dim",
+    "x_model_num_attention_heads",
+    "x_model_num_key_value_heads",
+    "x_model_dense_layer_count",
+    "x_model_moe_layer_count",
+    "x_workload_benchmark_input_tokens_mean",
+    "x_workload_benchmark_input_tokens_p95",
+    "x_workload_benchmark_input_tokens_max",
+    "x_workload_benchmark_input_tokens_second_moment",
+    "context.deployment_dtype",
+    "context.model_type",
+    "context.moe_intermediate_size",
+    "context.active_expert_count",
+    "context.shared_absence_basis"
+   ],
+   "source": "Step8.compact_physics",
+   "actual": 6376046723072.0,
+   "consumers": [
+    "L4"
+   ]
+  },
+  "x_p5_kv_mean_request_bytes": {
+   "id": 60,
+   "name": "均长KV字节",
+   "unit": "bytes/request",
+   "kind": "numeric",
+   "formula": "2*N*K*D*known_KV_bytes*mean_length",
+   "deps": [
+    "x_model_attention_variant",
+    "x_model_mlp_structure",
+    "x_model_num_layers",
+    "x_model_hidden_size",
+    "x_model_intermediate_size",
+    "x_model_head_dim",
+    "x_model_num_attention_heads",
+    "x_model_num_key_value_heads",
+    "x_model_dense_layer_count",
+    "x_model_moe_layer_count",
+    "x_workload_benchmark_input_tokens_mean",
+    "x_workload_benchmark_input_tokens_p95",
+    "x_workload_benchmark_input_tokens_max",
+    "x_workload_benchmark_input_tokens_second_moment",
+    "context.deployment_dtype",
+    "context.model_type",
+    "context.moe_intermediate_size",
+    "context.active_expert_count",
+    "context.shared_absence_basis"
+   ],
+   "source": "Step8.compact_physics",
+   "actual": 43240334.222222224,
+   "consumers": [
+    "L4"
+   ]
+  },
+  "x_p5_kv_p95_request_bytes": {
+   "id": 61,
+   "name": "P95长度KV字节",
+   "unit": "bytes/request",
+   "kind": "numeric",
+   "formula": "2*N*K*D*known_KV_bytes*p95_length",
+   "deps": [
+    "x_model_attention_variant",
+    "x_model_mlp_structure",
+    "x_model_num_layers",
+    "x_model_hidden_size",
+    "x_model_intermediate_size",
+    "x_model_head_dim",
+    "x_model_num_attention_heads",
+    "x_model_num_key_value_heads",
+    "x_model_dense_layer_count",
+    "x_model_moe_layer_count",
+    "x_workload_benchmark_input_tokens_mean",
+    "x_workload_benchmark_input_tokens_p95",
+    "x_workload_benchmark_input_tokens_max",
+    "x_workload_benchmark_input_tokens_second_moment",
+    "context.deployment_dtype",
+    "context.model_type",
+    "context.moe_intermediate_size",
+    "context.active_expert_count",
+    "context.shared_absence_basis"
+   ],
+   "source": "Step8.compact_physics",
+   "actual": 83579084.8,
+   "consumers": [
+    "L4"
+   ]
+  },
+  "x_p5_kv_max_request_bytes": {
+   "id": 62,
+   "name": "最大长度KV字节",
+   "unit": "bytes/request",
+   "kind": "numeric",
+   "formula": "2*N*K*D*known_KV_bytes*max_length",
+   "deps": [
+    "x_model_attention_variant",
+    "x_model_mlp_structure",
+    "x_model_num_layers",
+    "x_model_hidden_size",
+    "x_model_intermediate_size",
+    "x_model_head_dim",
+    "x_model_num_attention_heads",
+    "x_model_num_key_value_heads",
+    "x_model_dense_layer_count",
+    "x_model_moe_layer_count",
+    "x_workload_benchmark_input_tokens_mean",
+    "x_workload_benchmark_input_tokens_p95",
+    "x_workload_benchmark_input_tokens_max",
+    "x_workload_benchmark_input_tokens_second_moment",
+    "context.deployment_dtype",
+    "context.model_type",
+    "context.moe_intermediate_size",
+    "context.active_expert_count",
+    "context.shared_absence_basis"
+   ],
+   "source": "Step8.compact_physics",
+   "actual": 534605824.0,
+   "consumers": [
+    "L4"
+   ]
+  },
+  "x_p5_decode_one_token_flop_mean_context": {
+   "id": 63,
+   "name": "单步解码",
+   "unit": "FLOP/token",
+   "kind": "numeric",
+   "formula": "projection_per_token+MLP_per_token+4*N*A*D*(mean_input_length+1)",
+   "deps": [
+    "x_model_attention_variant",
+    "x_model_mlp_structure",
+    "x_model_num_layers",
+    "x_model_hidden_size",
+    "x_model_intermediate_size",
+    "x_model_head_dim",
+    "x_model_num_attention_heads",
+    "x_model_num_key_value_heads",
+    "x_model_dense_layer_count",
+    "x_model_moe_layer_count",
+    "x_workload_benchmark_input_tokens_mean",
+    "x_workload_benchmark_input_tokens_p95",
+    "x_workload_benchmark_input_tokens_max",
+    "x_workload_benchmark_input_tokens_second_moment",
+    "context.deployment_dtype",
+    "context.model_type",
+    "context.moe_intermediate_size",
+    "context.active_expert_count",
+    "context.shared_absence_basis"
+   ],
+   "source": "Step8.compact_physics",
+   "actual": 42486970595.55556,
+   "consumers": [
+    "L4"
+   ]
+  }
+ },
+ "fixture": "JointPower/step1/revision_1_3_2/configs/L4_B5.json",
+ "fixture_sha256": "a115c7f5d80594b255b960bdf07e0dc60f7e62ea24b2d54ff26fedbdc60fda9b"
+}

@@ -1,0 +1,40 @@
+{
+ "scenario_id": "custom_example",
+ "version": "JP2.0-planning-1",
+ "business_version": "wl2_75316875990b6f897bf6818d",
+ "layout_version": "layout_14a8835eeb24fbe374f9",
+ "site": "site_D.json",
+ "hardware": "hosts_D_rated.json",
+ "source": "step8_exp_1_2/01_data/reference_features.parquet",
+ "sha256": "c58ef613f1a82d33b84511c9be1f5a34e849ba955d5f225f687fd85ac8d89281",
+ "groups": {
+  "Q1": {
+   "profile": "P0399",
+   "L": "L1",
+   "B": "B3",
+   "features_key": "pending_features",
+   "ref_id": "pending_reference",
+   "deployment_id": "deploy_Q1",
+   "service_id": "scenario_chat",
+   "pool_mode": "shared"
+  }
+ },
+ "profiles": {
+  "P0399": {
+   "features": {
+    "diag_architecture_class": "Dense Transformer",
+    "x_model_benchmark_weight_precision": "bfloat16",
+    "x_model_benchmark_total_params_billions": 70.0,
+    "x_model_benchmark_activated_params_billions": 70.0,
+    "x_deployment_max_num_seqs": 128,
+    "x_deployment_tensor_parallel": 2,
+    "x_deployment_data_parallel": 1,
+    "x_deployment_expert_parallel": 1,
+    "x_workload_max_output_tokens": 4096
+   },
+   "gpu_profile_id": "nvidia_b200_sxm6_180gb_reference_proxy",
+   "cards": 2
+  }
+ },
+ "basis": "Same profile, parallelism, nominal service and concurrency for every instance in group. Synthetic capacity reference."
+}

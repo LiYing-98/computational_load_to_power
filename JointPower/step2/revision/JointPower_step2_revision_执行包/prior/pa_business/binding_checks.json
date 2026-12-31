@@ -1,0 +1,328 @@
+{
+  "scope": "actual binding, CLI, static resolution, B3; hours is isolated expression; no L prediction or annual simulation",
+  "archived_static_levels": {
+    "A": {
+      "G01": {
+        "active": [
+          "L3",
+          "B3"
+        ],
+        "levels": [
+          "L0",
+          "L0A",
+          "L1",
+          "L2",
+          "L3",
+          "B0",
+          "B1",
+          "B2",
+          "B3",
+          "B4",
+          "B5"
+        ],
+        "pairs": 30
+      }
+    },
+    "B": {
+      "G01": {
+        "active": [
+          "L3",
+          "B3"
+        ],
+        "levels": [
+          "L0",
+          "L0A",
+          "L1",
+          "L2",
+          "L3",
+          "B0",
+          "B1",
+          "B2",
+          "B3",
+          "B4",
+          "B5"
+        ],
+        "pairs": 30
+      }
+    },
+    "C": {
+      "Mixed": {
+        "active": [
+          "L1",
+          "B3"
+        ],
+        "levels": [
+          "L0",
+          "L0A",
+          "L1",
+          "B0",
+          "B1",
+          "B2",
+          "B3",
+          "B4"
+        ],
+        "pairs": 15
+      },
+      "Live": {
+        "active": [
+          "L1",
+          "B3"
+        ],
+        "levels": [
+          "L0",
+          "L0A",
+          "L1",
+          "B0",
+          "B1",
+          "B2",
+          "B3",
+          "B4"
+        ],
+        "pairs": 15
+      },
+      "Batch": {
+        "active": [
+          "L1",
+          "B3"
+        ],
+        "levels": [
+          "L0",
+          "L0A",
+          "L1",
+          "B0",
+          "B1",
+          "B2",
+          "B3",
+          "B4"
+        ],
+        "pairs": 15
+      }
+    },
+    "D": {
+      "Q1": {
+        "active": [
+          "L1",
+          "B3"
+        ],
+        "levels": [
+          "L0",
+          "L0A",
+          "L1",
+          "B0",
+          "B1",
+          "B2",
+          "B3",
+          "B4"
+        ],
+        "pairs": 15
+      }
+    }
+  },
+  "source_originals": [
+    {
+      "code": "A",
+      "profile": "P0016",
+      "count": 27,
+      "match": true
+    },
+    {
+      "code": "B",
+      "profile": "P0010",
+      "count": 27,
+      "match": true
+    },
+    {
+      "code": "C",
+      "profile": "P0399",
+      "count": 9,
+      "match": true
+    },
+    {
+      "code": "D",
+      "profile": "P0399",
+      "count": 9,
+      "match": true
+    }
+  ],
+  "profile_change": {
+    "source_file_value": 128,
+    "original_cfg": 128,
+    "changed_cfg": 64,
+    "same_quoted_source_sha256": true,
+    "same_version": true,
+    "deployment_signature_changed": true,
+    "binding_ledger": {
+      "source_id": "pending_features_Mixed",
+      "effective_id": "P0399",
+      "field": "x_deployment_max_num_seqs",
+      "original": "64",
+      "effective": "64",
+      "unit": "model native",
+      "source_key": "step8_exp_1_2/01_data/reference_features.parquet#P0399/x_deployment_max_num_seqs",
+      "method": "projection",
+      "scope": "Mixed 1 instances",
+      "assumption": "Same profile, parallelism, nominal service and concurrency for every instance in group. Synthetic capacity reference.",
+      "confirmed": false,
+      "version": "JP2.0-planning-1",
+      "start": "2027-01-01T00:00:00+08:00",
+      "end": "2027-01-04T00:00:00+08:00"
+    },
+    "groups_changed": {
+      "Mixed": 64,
+      "Live": 64,
+      "Batch": 64
+    },
+    "b3_original": {
+      "source_value": 128.0,
+      "L": "L1",
+      "B": "B3",
+      "k_at_50pct": 0.9606496369963422
+    },
+    "b3_modified": {
+      "source_value": 64.0,
+      "L": "L1",
+      "B": "B3",
+      "k_at_50pct": 0.9599279754299829
+    }
+  },
+  "group_explicit": {
+    "Mixed": [
+      "L1",
+      "B3"
+    ],
+    "Live": [
+      "L0",
+      "B0"
+    ],
+    "Batch": [
+      "L1",
+      "B3"
+    ]
+  },
+  "profile_extra_selectors": {
+    "profile_input": [
+      "L0",
+      "B0"
+    ],
+    "bound": {
+      "Mixed": [
+        "L1",
+        "B3"
+      ],
+      "Live": [
+        "L1",
+        "B3"
+      ],
+      "Batch": [
+        "L1",
+        "B3"
+      ]
+    }
+  },
+  "binding_conflict_control": {
+    "accepted": false,
+    "exception": "ValueError",
+    "message": "deployment conflict Mixed/deployment_id"
+  },
+  "unknown_top_keys": {
+    "keys": [
+      "actions",
+      "emit_host_power",
+      "hours",
+      "limit_W",
+      "stress",
+      "weather"
+    ],
+    "binding_unchanged": true,
+    "section_unchanged": true,
+    "bound_emit_host_power": false,
+    "bound_actions": [],
+    "bound_limit": 750,
+    "single_key_section_equal": {
+      "actions": true,
+      "emit_host_power": true,
+      "hours": true,
+      "limit_W": true,
+      "stress": true,
+      "weather": true
+    }
+  },
+  "power_key": {
+    "from": "pending_inactive",
+    "to": "explicit_other_inactive",
+    "input_digest_changed": true,
+    "same_bound_devices": true,
+    "same_host_counters": true,
+    "same_inference_ratios": true,
+    "same_host_rates": true,
+    "inactive_W": 60,
+    "B3": {
+      "source_value": 128.0,
+      "L": "L1",
+      "B": "B3",
+      "k_at_50pct": 0.9606496369963422
+    }
+  },
+  "single_side_model_path": {
+    "accepted": false,
+    "exception": "ValueError",
+    "message": "binding group Mixed"
+  },
+  "model_path": {
+    "from": "artifact",
+    "to": "unsupported_path",
+    "input_digest_changed": true,
+    "same_bound_devices": true,
+    "same_host_counters": true,
+    "same_inference_ratios": true,
+    "same_host_rates": true,
+    "inactive_W": 60,
+    "B3": {
+      "source_value": 128.0,
+      "L": "L1",
+      "B": "B3",
+      "k_at_50pct": 0.9606496369963422
+    }
+  },
+  "query_api_0": {
+    "accepted": false,
+    "exception": "ValueError",
+    "message": "outside period"
+  },
+  "query_cli_0": {
+    "start": "2027-01-01T00:00:00+08:00",
+    "end": "2027-01-01T00:15:00+08:00",
+    "duration_s": 900
+  },
+  "query_extra_run": {
+    "requested": "high",
+    "receipt": "base"
+  },
+  "spans": {
+    "None": {
+      "accepted": true,
+      "value": 259200
+    },
+    "0": {
+      "accepted": true,
+      "value": 259200
+    },
+    "1": {
+      "accepted": true,
+      "value": 3600
+    },
+    "-1": {
+      "accepted": false,
+      "exception": "ValueError",
+      "message": "whole-hour reporting span"
+    },
+    "True": {
+      "accepted": true,
+      "value": 3600
+    },
+    "1.0": {
+      "accepted": true,
+      "value": 3600.0
+    }
+  }
+}

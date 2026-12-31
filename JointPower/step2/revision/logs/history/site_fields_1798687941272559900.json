@@ -1,0 +1,18 @@
+{
+ "command": [
+  "python",
+  "-B",
+  "-X",
+  "utf8",
+  "ROOT/JointPower/step2/revision/tests/site_fields.py"
+ ],
+ "cwd": "ROOT/JointPower/step2/revision",
+ "version": "3.12.14",
+ "script_sha256": "4e4e02ea164104d920eee3db58994da7b3912403ed0c5e47e1fddc4a092dff7d",
+ "time": "2026-12-31T11:31:48.504273+08:00",
+ "pid": 17420,
+ "elapsed": 5.157530099852011,
+ "exit": 1,
+ "stdout": "FAIL site.spec.mass.components.0.id.invalid ValueError at plant.site for spec.mass.components.0.id site trial.json: site.spec.mass.components.id got True, expected nonempty\r\nFAIL site.spec.mass.components.0.mass_kg.baseline facility input accepted; solver and PSD reconciled site trial.json: site.spec.mass.components.id got True, expected nonempty\r\nFAIL site.spec.mass.components.0.mass_kg.change facility input accepted; solver and PSD reconciled site trial.json: site.spec.mass.components.id got True, expected nonempty\r\nFAIL site.spec.mass.components.0.mass_kg.invalid ValueError at plant.site for spec.mass.components.0.mass_kg site trial.json: site.spec.mass.components.id got True, expected nonempty\r\nFAIL site.spec.mass.components.0.cp_kJ_kgK.baseline facility input accepted; solver and PSD reconciled site trial.json: site.spec.mass.components.id got True, expected nonempty\r\nFAIL site.spec.mass.components.0.cp_kJ_kgK.change facility input accepted; solver and PSD reconciled site trial.json: site.spec.mass.components.id got True, expected nonempty\r\nFAIL site.spec.mass.components.0.cp_kJ_kgK.invalid ValueError at plant.site for spec.mass.components.0.cp_kJ_kgK site trial.json: site.spec.mass.components.id got True, expected nonempty\r\nFAIL site.spec.mass.components.0.alpha.baseline facility input accepted; solver and PSD reconciled site trial.json: site.spec.mass.components.id got True, expected nonempty\r\nFAIL site.spec.mass.components.0.alpha.change facility input accepted; solver and PSD reconciled site trial.json: site.spec.mass.components.id got True, expected nonempty\r\nFAIL site.spec.mass.components.0.alpha.invalid ValueError at plant.site for spec.mass.components.0.alpha site trial.json: site.spec.mass.components.id got True, expected nonempty",
+ "stderr": "Traceback (most recent call last):\r\n  File \"ROOT/JointPower/step2/revision/tests/site_fields.py\", line 311, in <module>\r\n    if __name__=='__main__':main()\r\n                            ^^^^^^\r\n  File \"ROOT/JointPower/step2/revision/tests/site_fields.py\", line 213, in main\r\n    test_file(tmp,register[p]['tests'][mode],p,criterion,{**seed,**delta},dr,negative)\r\n  File \"ROOT/JointPower/step2/revision/tests/site_fields.py\", line 191, in test_file\r\n    obj=edit(base,mods)\r\n        ^^^^^^^^^^^^^^^\r\n  File \"ROOT/JointPower/step2/revision/tests/site_fields.py\", line 23, in edit\r\n    if v==DEL:del node[key]\r\n                  ~~~~^^^^^\r\nKeyError: 'unit_m3_h'"
+}

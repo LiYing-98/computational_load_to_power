@@ -1,0 +1,59 @@
+"""Restore the exact JointPower review archive. Run with CPython 3.12, standard library only."""
+import argparse, hashlib, json, os, tempfile, zipfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ARCHIVE = 'JointPower_step2_revision_review.zip'
+EXPECTED = '80310161443a9b494ddd763ab33f7de7ecd75d6ac38dcf5f76f213889ec3aa3d'
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+def verify(path, meta):
+    with path.open('rb') as stream:
+        actual = hashlib.file_digest(stream, 'sha256').hexdigest()
+    require(actual == EXPECTED and path.stat().st_size == meta['bytes'], 'Archive digest or size mismatch')
+    with zipfile.ZipFile(path) as z:
+        data = z.read('manifest.json')
+        require(hashlib.sha256(data).hexdigest() == meta['manifest_sha256'], 'Wrong manifest')
+        items = json.loads(data)['files']
+        require(len(items) == 1711 and len(z.namelist()) == 1712 and set(z.namelist()) == set(items) | {'manifest.json'}, 'Unexpected files')
+        for k, rec in items.items():
+            with z.open(k) as entry:
+                digest = hashlib.file_digest(entry, 'sha256').hexdigest()
+            require(digest == rec['sha256'] and z.getinfo(k).file_size == rec['bytes'], k)
+    print('PASS', actual, '1711 files', flush=True)
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('output', nargs='?', type=Path, default=HERE / ARCHIVE)
+    dst = p.parse_args().output.absolute()
+    meta = json.loads((HERE / 'parts.json').read_bytes())
+    require(meta['archive'] == ARCHIVE and meta['sha256'] == EXPECTED and meta['bytes'] == 391521141, 'Wrong archive')
+    require([row['name'] for row in meta['parts']] == [ARCHIVE + f'.{i:03d}' for i in range(1, 6)], 'Invalid parts list')
+    if dst.exists():
+        verify(dst, meta)
+        return
+    with tempfile.TemporaryDirectory(dir=dst.parent) as tmp:
+        f = Path(tmp) / ARCHIVE
+        with f.open('xb') as w:
+            for row in meta['parts']:
+                h = hashlib.sha256()
+                part = HERE / row['name']
+                with part.open('rb') as stream:
+                    while block := stream.read(1024 * 1024):
+                        w.write(block)
+                        h.update(block)
+                require(part.stat().st_size == row['bytes'] and h.hexdigest() == row['sha256'], row['name'])
+        verify(f, meta)
+        if os.name == 'nt':
+            f.rename(dst)
+        else:
+            import shutil
+            with f.open('rb') as r, dst.open('xb') as w:
+                shutil.copyfileobj(r, w)
+    print(dst)
+if __name__ == '__main__':
+    main()
+

@@ -1,0 +1,18 @@
+{
+ "command": [
+  "python",
+  "-B",
+  "-X",
+  "utf8",
+  "ROOT/JointPower/step2/revision/tests/site_fields.py"
+ ],
+ "cwd": "ROOT/JointPower/step2/revision",
+ "version": "3.12.14",
+ "script_sha256": "b807bcf2a4d820de6e63e86c841cf87a52ab4e39813fbdb7551991fe197677fe",
+ "time": "2026-12-31T11:32:21.272054+08:00",
+ "pid": 35444,
+ "elapsed": 13.338669799966738,
+ "exit": 1,
+ "stdout": "FAIL site.n_hosts.guard ValueError at plant.site for n_hosts site trial.json: site.plan got {'groups': {'network': [{'id': 'JP2-C_crossday-network', 'count': 1, 'device': 'dell_z9864f_atis'}], 'storage': [{'id': 'JP2-C_crossday-storage', 'count': 1, 'device': 'ibm_fs5300_12'}], 'rack_it': [{'id': 'JP2-C_crossday-rack_it', 'count': 1, 'device': 'aten_kg0016_220'}]}}, expected hosts 需非负有限数值\r\nFAIL site.spec.fc.kind.guard ValueError at plant.site for spec.fc.kind site trial.json: dry indirect only\r\nFAIL site.explicit.plan.profile ValueError at plant.site for plan.profile site trial.json: site.plan.profile got 'example', expected supported keys ['groups', 'total_kW']\r\nFAIL site.branch.refine {'steps': 180} {'shared_kW': 1.7603300000000002, 'it_kW': 13.360559788408622, 'aux_kW': 0.226, 'cooling_kW': 0.6966868882768591, 'center_kW': 15.005264378628858, 'loss_kW': 0.7220177019433764, 'T0_C': 24.0, 'T1_C': 24.0, 'valid_s': 900.0, 'center_valid_s': 900.0, 'unmet_s': 0.0, 'mode_end': 'FC', 'reason': None, 'independent_center_kW': 15.005264378628858, 'effec\r\n463 tests 4 failures",
+ "stderr": "Traceback (most recent call last):\r\n  File \"ROOT/JointPower/step2/revision/tests/site_fields.py\", line 312, in <module>\r\n    if __name__=='__main__':main()\r\n                            ^^^^^^\r\n  File \"ROOT/JointPower/step2/revision/tests/site_fields.py\", line 311, in main\r\n    if failures:raise ValueError(failures)\r\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nValueError: ['site.n_hosts.guard', 'site.spec.fc.kind.guard', 'site.explicit.plan.profile', 'site.branch.refine']"
+}

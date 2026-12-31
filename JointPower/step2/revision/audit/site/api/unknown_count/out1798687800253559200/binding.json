@@ -1,0 +1,470 @@
+{
+ "versions": {
+  "joint": "JP-1.3.2",
+  "assignment": "physical-slots-3",
+  "cluster": "components-1",
+  "non_gpu": "host-AC-2",
+  "checkpoint": "JP132-state-1",
+  "reference": "S8R2.1",
+  "ratio": "raw_ratio_v2",
+  "cooling": "cooling21/2.1.2",
+  "training": "Step7 revision + S01 F",
+  "formal": false
+ },
+ "raw": {
+  "business_version": "wl2_499059c07199d10e93e49eb6",
+  "end": "2027-01-04T00:00:00+08:00",
+  "facility_id": "pending_facility",
+  "layout_version": "layout_7485f62ca44609635832",
+  "mode": "planning",
+  "policy_version": "JP-rho-1",
+  "resolution_note": "hourly_hold_with_job_events",
+  "scenario_id": "C_crossday",
+  "schema_version": "JP-annual-1.0",
+  "site_id": "pending_site",
+  "source": "synthetic",
+  "start": "2027-01-01T00:00:00+08:00",
+  "timezone": "Asia/Shanghai",
+  "window_s": 900
+ },
+ "explicit": {
+  "scenario_id": "C_crossday",
+  "version": "JP2.0-planning-1",
+  "business_version": "wl2_499059c07199d10e93e49eb6",
+  "layout_version": "layout_7485f62ca44609635832",
+  "site": "site_C.json",
+  "hardware": "hosts_C.json",
+  "source": "step8_exp_1_2/01_data/reference_features.parquet",
+  "sha256": "c58ef613f1a82d33b84511c9be1f5a34e849ba955d5f225f687fd85ac8d89281",
+  "groups": {
+   "Mixed": {
+    "profile": "P0399",
+    "L": "L1",
+    "B": "B3",
+    "features_key": "pending_features_Mixed",
+    "ref_id": "scenario_ref_Mixed",
+    "deployment_id": "deploy_Mixed",
+    "service_id": "service_Mixed",
+    "pool_mode": "shared"
+   },
+   "Live": {
+    "profile": "P0399",
+    "L": "L1",
+    "B": "B3",
+    "features_key": "pending_features_Live",
+    "ref_id": "scenario_ref_Live",
+    "deployment_id": "deploy_Live",
+    "service_id": "service_Live",
+    "pool_mode": "online_only"
+   },
+   "Batch": {
+    "profile": "P0399",
+    "L": "L1",
+    "B": "B3",
+    "features_key": "pending_features_Batch",
+    "ref_id": "scenario_ref_Batch",
+    "deployment_id": "deploy_Batch",
+    "service_id": "service_Batch",
+    "pool_mode": "batch_only"
+   }
+  },
+  "profiles": {
+   "P0399": {
+    "features": {
+     "diag_architecture_class": "Dense Transformer",
+     "x_model_benchmark_weight_precision": "bfloat16",
+     "x_model_benchmark_total_params_billions": 70.0,
+     "x_model_benchmark_activated_params_billions": 70.0,
+     "x_deployment_max_num_seqs": 128,
+     "x_deployment_tensor_parallel": 2,
+     "x_deployment_data_parallel": 1,
+     "x_deployment_expert_parallel": 1,
+     "x_workload_max_output_tokens": 4096
+    },
+    "gpu_profile_id": "nvidia_b200_sxm6_180gb_reference_proxy",
+    "cards": 2
+   }
+  },
+  "basis": "Same profile, parallelism, nominal service and concurrency for every instance in group. Synthetic capacity reference."
+ },
+ "site": {
+  "site_id": "JP2-C_crossday",
+  "facility_id": "JP2-C_crossday-facility",
+  "layout_version": "layout_7485f62ca44609635832",
+  "n_hosts": 5,
+  "n_cards": 20,
+  "thermal_id": "JP2-C_crossday-air",
+  "legacy": false,
+  "spec": {
+   "case_id": "JP2-C_crossday-air",
+   "site_id": "JP2-C_crossday",
+   "evidence": "synthetic_scenario",
+   "formal": false,
+   "template_note": "Synthetic single zone. See JointPower/step2/contracts/plant.md",
+   "room": {
+    "length_m": 10.5,
+    "width_m": 4,
+    "height_m": 3,
+    "wall_exposed_m2": 31.5,
+    "roof_exposed_m2": 0,
+    "wall_U_W_m2K": 0.5,
+    "roof_U_W_m2K": 0.5,
+    "solar_area_m2": 31.5,
+    "solar_effective_fraction": 0.02,
+    "ach_per_h": 0.2,
+    "light_W_m2": 3,
+    "other_sensible_kW": 0.1,
+    "it_heat_fraction": 1,
+    "air_volume_m3": 126.0,
+    "rho_kg_m3": 1.2,
+    "cp_kJ_kgK": 1.005
+   },
+   "mass": {
+    "mode": "C1",
+    "k_C": 5,
+    "components": null
+   },
+   "dx": {
+    "kind": "equivalent_air_cooled_DX_net_sensible_inclusive",
+    "n_enabled": 4,
+    "q_rated_per_unit_kW": 10,
+    "p_rated_per_unit_kW": 2.5,
+    "t_in_rated_C": 24,
+    "t_out_rated_C": 35,
+    "evap_gap_K": 12,
+    "cond_gap_K": 10,
+    "room_domain_C": [
+     20,
+     30
+    ],
+    "outside_domain_C": [
+     -10,
+     45
+    ],
+    "available_cooling_kW": 40,
+    "auxiliary_included": true,
+    "part_load_factor": 1,
+    "cop_min_outdoor_C": 10
+   },
+   "fc": {
+    "kind": "equivalent_dry_indirect_air_net_sensible",
+    "enabled": true,
+    "room_domain_C": [
+     20,
+     30
+    ],
+    "outside_domain_C": [
+     -10,
+     25
+    ],
+    "Q_limit_kWth": 40,
+    "parameter_source": "physical",
+    "unit_m3_s": 5,
+    "n_enabled": 1,
+    "epsilon_net": 0.55,
+    "rho_kg_m3": 1.2,
+    "cp_J_kgK": 1005,
+    "dp_eq_Pa": 700,
+    "eta_eq": 0.65,
+    "Vmax_m3_s": 5
+   },
+   "shared_capacity_kWth": 40,
+   "control": {
+    "normal_target_C": 24,
+    "scenario_band_C": [
+     22,
+     26
+    ],
+    "restore_tau_s": 180,
+    "ramp_kWth_s": 8.0,
+    "dt_s": 5,
+    "refine_dt_s": 2.5,
+    "initial_C": 24.0,
+    "q_initial": 0.0
+   },
+   "control_mode": "A",
+   "initial_preference": "DX",
+   "strategies": {
+    "fixed": {
+     "center_C": 13,
+     "half_band_K": 1,
+     "entry_margin_K": 2,
+     "cap_reentry_fraction": 0.005
+    },
+    "capacity": {
+     "entry_margin_K": 2,
+     "cap_reentry_fraction": 0.005
+    }
+   },
+   "weather_source": "synthetic_hourly_hold",
+   "timezone": "+08:00",
+   "start": "2027-01-01T00:00:00+08:00",
+   "it_boundary": "site_IT_AC_input",
+   "parameter_role": "engineering_estimate"
+  },
+  "strategy": "fixed",
+  "initial": {
+   "T_C": 24.0,
+   "Q_prev_kW": 0.0,
+   "mode": "DX",
+   "started": false
+  },
+  "plan": {
+   "groups": {
+    "network": [
+     {
+      "id": "JP2-C_crossday-network",
+      "count": null,
+      "device": "dell_z9864f_atis"
+     }
+    ],
+    "storage": [
+     {
+      "id": "JP2-C_crossday-storage",
+      "count": 1,
+      "device": "ibm_fs5300_12"
+     }
+    ],
+    "rack_it": [
+     {
+      "id": "JP2-C_crossday-rack_it",
+      "count": 1,
+      "device": "aten_kg0016_220"
+     }
+    ]
+   }
+  },
+  "eta_IT": 0.95,
+  "eta_nonIT": 0.98,
+  "aux_kW": 0.226,
+  "evidence": "JP2 synthetic planning only. Cooling v2.1.2 C_winter and Step1 JP-1.3.2, contracts/plant.md",
+  "conditioned_zones": 1,
+  "formal": false,
+  "timezone": "+08:00"
+ },
+ "profile": {
+  "version": "JP2-host-1",
+  "source": "synthetic",
+  "formal": false,
+  "scenario": "C",
+  "business_version": "wl2_499059c07199d10e93e49eb6",
+  "hardware_id": "JP2-B200x4-9554x2",
+  "cards": 4,
+  "gpu_model": "B200",
+  "gpu_tdp_W": 1000,
+  "cpu_model": "EPYC9554",
+  "cpu_tdps_W": [
+   360,
+   360
+  ],
+  "cooling": "air",
+  "platform": "scenario",
+  "power_profile_id": "JP2-split-C",
+  "limit_W": 750,
+  "limit_basis": "explicit → actual_limit 750 W/card; no performance feedback",
+  "sockets_placeholder": false,
+  "hardware_source": "JointPower/step1/revision_1_3_2/configs/L4_B5.json#H1 plus JointPower/step1/revision_1_3_2/cases/engineering.json#Kestrel CPU. Composite design, not observed system.",
+  "states_W": {
+   "idle": 300,
+   "standby": 170,
+   "off": 0,
+   "bare": 60,
+   "inactive": 60
+  },
+  "states_source": "JointPower/step1/revision_1_3_2/cases/cross.json#H1.states_W. Inactive on an active training host assumed powered like bare. Whole off is disconnected. Scenario transfer across chassis.",
+  "inference": {
+   "C_W": 200,
+   "R_W": 150,
+   "source": "JointPower/step1/revision_1_3_2/configs/L4_B5.json#config/hosts/H1/power. Scenario AC split transferred to explicit dual socket configuration, not observed."
+  },
+  "residual": {
+   "donor": "inference",
+   "difference": "Inference R subtracts C, training uses RAPL_top0+2_proxy. Same target hardware, different workload, fan speed, PSU operating point and proxy boundary, no measured transfer."
+  },
+  "training": {
+   "template": "B0",
+   "gpu_policy": "ratio",
+   "cpu_policy": "ratio",
+   "source_gpu_tdp_W": 700,
+   "source_cpu_tdps_W": [
+    360,
+    360
+   ],
+   "basis": "S01 F pooled B0 + C0. Unclassified jobs, fixed duration scenario. Source TDP from JointPower/step1/revision_1_3_2/cases/engineering.json#Kestrel. No task type inferred."
+  },
+  "limit_origin": "explicit",
+  "limit_note": "Synthetic power-cap experiment only: 75% of target TDP, not supplied by Workload. No performance feedback."
+ },
+ "rates": {
+  "idle": 300,
+  "standby": 170,
+  "off": 0,
+  "bare": 60,
+  "inactive": 60,
+  "C_W": 200,
+  "R_W": 150,
+  "Rp_W": 150,
+  "limit_W": 750,
+  "limit_source": "actual_limit",
+  "gpu_tdp_W": 1000,
+  "limit_origin": "explicit"
+ },
+ "initial": {
+  "version": "cooling21/2.1.2",
+  "uid": "10648abf9e4074e8620becc469c21b3b0f5a80b6e674d74e0ac8b2b307849b16",
+  "site_id": "JP2-C_crossday",
+  "start": "2027-01-01T00:00:00+08:00",
+  "T_C": 24.0,
+  "Q_prev_kW": 0.0,
+  "mode": "DX",
+  "active": false,
+  "started": false,
+  "phase_us": 0,
+  "remaining_kW": 0,
+  "hold": null,
+  "fc_cap_lock": false,
+  "fc_limited": false,
+  "checksum": "d992372b79f4c798c447974ae6e69b747933422a7ba8d3d254ba3b8d2e8d5ebe",
+  "_origin": "2027-01-01T00:00:00+08:00"
+ },
+ "lock": {
+  "scenario": "C_crossday",
+  "manifest": "715d68c8075330c6525c0037b410b3d17d8c1f620181bc6a692f0e4fc6e4d160",
+  "history": "8cea053b04ee1cb040fa25da8c5a5c7f0a1b663ae63897d4008668bbb2a0c772",
+  "config": "e3a1fd77a123a38b25b7d7d420da8746df6e992f22ac9a98b390ef4fd876232f",
+  "dependencies": "43cb8d0da3fe4e0883c5d598d921d3b9ee5d2792261f543689a84f2712fff1fa",
+  "rules": "bd32d0362ad2bc2af5463962c6eeab3a63d696805db9412e4868134611586e8a",
+  "run": "diagnose_unknown_count",
+  "id": "f64f5876d4e7461d8929f2cea1bb4ae8",
+  "detail": false,
+  "inputs": {
+   "binding": "3fcd5494f80f411498b6eaf042b25a25dbf6ef3d0160b0507799fca4bc936f13",
+   "hardware": "5f920642191b624985309c6f32bdc6a051d50db890af740de99f1e2882d4501a",
+   "site": "34d78f96f52919664fe025f408f65db43d6a3ad576a24ea9c7ebf24e6835858b"
+  },
+  "design": null,
+  "end": 3600,
+  "cuts": [
+   450
+  ],
+  "weather": "d5c87bd7ea9a7c15df36ec409d1fff04ea011acc64e5030b9036f5f2d2cb0aa4",
+  "actions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "prediction": "43143f4fb8d31af54ae6a627a6036a8c4e37bb23d26e7b81688eca59811f609d"
+ },
+ "dependencies": {
+  "External/Auxiliary/step1/auxiliary.py": "f110bd931cd5d29bdfe1ecd48071c350a6addbbfa0e69cae41fee18abde466de",
+  "External/Cooling/step2/revision_3/configs/C_winter.json": "611afc9e93e28a6ac38015df830918161c06f79e26f29418e7b74928a61087a5",
+  "External/Cooling/step2/revision_3/src/bridge21.py": "a79a5449eec78f8effc99780065f05399ed251010efe456fe919f87806c20c06",
+  "External/Cooling/step2/revision_3/src/cooling21.py": "5dc40241c09f188b663d1d0f1bfd4bc392926b4effdc8ad035b65c66f82d9f1f",
+  "External/Cooling/step2/revision_3/src/data/compatibility.json": "e6b15577cbb7a9cde31faa8fe9ee49a04f8e444b02ca0dea97b352c24d48be89",
+  "External/Cooling/step2/revision_3/src/data/profiles.json": "2c1f3794cfb32142bd4f9a3ded91dc394e38b39bf6200ce8d3051f5c81e2f801",
+  "External/Cooling/step2/revision_3/src/settings21.py": "cfe4452c1694ac0898eab26ddd32a02fbd8555d1ed068a094b10c1be10c6d57d",
+  "External/Cooling/step2/revision_3/src/years21.py": "6b039aca6f8e78e2222cbb79cb1b7cb9f9104f9dfde78a2544f360c5c2b2b478",
+  "External/IT/step1/data/catalog.csv": "c668a5dd8d733ce033a344e02d3015319342c409bf69034f0f8f4366a2673db5",
+  "External/IT/step1/external.py": "71c2db1fcbbebeb6b5fdfb9e416000f24a06e3ad81c7def008308c8c20e5a1dd",
+  "External/PSD/step1/psd.py": "bfe3e64e5833a9c90783874596d4767e73d826dbd16f98941f5d5bdf44a223d9",
+  "JointPower/step1/revision_1_3_2/src/backend.py": "2c074cd51c866de09da9255309199658b3c5e226642c5d3be2b339bb3d77ea6f",
+  "JointPower/step1/revision_1_3_2/src/catalog.py": "62156926e026d8d644de7fcf6c657504c942c2b0640660c16c76d016da67dfe0",
+  "JointPower/step1/revision_1_3_2/src/checkpoint.py": "19919e97dc3ee7a43c3c8440a72a91eda3426cf10e0258b98eb1d7eb84bfe677",
+  "JointPower/step1/revision_1_3_2/src/examples.py": "7d8db3c58dcd5218a5ff555006ad55301e1c12be623432fb2941f54358a10a88",
+  "JointPower/step1/revision_1_3_2/src/facility.py": "aff0c69236e8a7ec35ecd3f3a3f157b3655a1f52d4b5b5f3e1ede7c1daf239d3",
+  "JointPower/step1/revision_1_3_2/src/features.py": "dc5c239646ce1d1bec1152cd61ded91972313d7ecaa9db89b31691ea22c6ad26",
+  "JointPower/step1/revision_1_3_2/src/gpu.py": "a5b4215af572c80d773765c4ed3d1dc92e353f556c41de58cee0a5d3ac63861f",
+  "JointPower/step1/revision_1_3_2/src/meter.py": "43c8d82d09589be4d1c9634de2348047ea7e3033bb88e435da9d96d3a6092aea",
+  "JointPower/step1/revision_1_3_2/src/schema.py": "edb4031cb8478d211b9aba79760442dda361e1081af37c4936a606e66c4af08f",
+  "JointPower/step1/revision_1_3_2/src/train.py": "d873960fd23955a81625ebbd815ce1a95dfe4c01d82cae6f39786808dab4028a",
+  "Training/step4/revision/registry/parameters.csv": "a5fdedf0753bd77d68b1f62e68d875126e1c3bbde15b9e23ad2339d408ee8110",
+  "Training/step5/revision/registry/applicability.csv": "3f2a223526c0c0b0733edd9356a922a61a1af1781021d94a89e27e3ba2fa5814",
+  "Training/step5/revision/registry/candidates.csv": "36c4bc1f5197489801584d1b16ba5d2922f4aa0e7bd30bc2a022b93533952d0c",
+  "Training/step7/revision/parameters/frozen.csv": "7fbf73ebcc23c34343789d9f6ed9cc3d8e9bd0ee147ffb487d9a3591e630154c",
+  "Training/step7/revision/parameters/lora.csv": "a65d976cb834fdfce582214c39c58f2acda36bc662b4fe36da633409a48103fd",
+  "Training/step7/revision/parameters/profiles.csv": "995f88136e36aa457b185cad7289aa065a43ff4cdec675b2efd59b188bc45e31",
+  "Training/step7/revision/parameters/rails.csv": "8ef4e862f7c6f80c849d3ef0de29695a33fbbcd2aba93a38cf3bd048f754e191",
+  "Training/step7/revision/parameters/registry.csv": "a6861a08c97523e18f31d7955f55f3699c1aba060c4288473521c573aac699d3",
+  "Training/step7/revision/parameters/scale_windows.csv": "af6fb9db8b5ea0b39f312f110667837728336a385c304e8a9b123d6288594fda",
+  "Training/step7/revision/parameters/templates.csv": "c78abfc50fcd87f2339397780332717145f14d6d61d44646e17648cd91c5a969",
+  "Training/step7/revision/parameters/version.json": "069ec0e175bcad05a184d9315a54f0478562ab3c41148e09b314c31ed3618cb0",
+  "Training/step7/revision/prototype/core.py": "9a9c295d292d5ced55b08877bdd46644bd67b1f964e0c74928255c54d9e09616",
+  "Training/step7/revision/prototype/flow.py": "d038d9db60a5c3132bf511c23dfc59d654f1e38910609b04bcc3728fbc94113d",
+  "Training/step7/revision/prototype/gpu_limits.py": "d73ee0503c401c3738f3956be046caf1ada317df7dffd0cdd3b4203ce7328170",
+  "Training/step7/revision/prototype/ledger.py": "94947ebae637ae274b1d94169e3fcb6d2c0c0d02c54a928d06561349c3db0f3f",
+  "Training/step7/revision/prototype/legacy.py": "af59c493cce76e8b484e312dc878e6ab528108651dcc27c01da9eff39aff386f",
+  "Training/step7/revision/prototype/plan.py": "435070a1f942ad09327716f06fbe97a3442f78675becc877424a6e5aef7adf59",
+  "Training/step7/revision/prototype/run.py": "b0f7136da677bbb20d1a656a3b30a72b01c8f7e6815d4750478babda29f5fcd9",
+  "Training/step7/revision/prototype/schedule.py": "8eadf55df1c692bbff9c4032aed2eb101a4c594a4a9c982f96b156452a412948",
+  "step3/scripts/reconstruct_planned_workload.py": "16a6dae4a307770b2f7a8c54bd454567ee4781592fac727f41c5ae9ade5df4c8",
+  "step8/01_data/01_source_snapshot/step3/analysis/model_architecture_features.parquet": "081715f6d4c4d2a9f2587ec1ccc45577e868994562317fde6976be089165de6d",
+  "step8/01_data/01_source_snapshot/step5/config/gpu_hardware_specs.json": "ae81f0e989baf4609f31bddc8bb541871a57b6f0a0600170524dd19d30e230a8",
+  "step8/01_data/06_manifests/method_evidence_manifest.json": "97ef260df190a107bc1e1a41e47e07030c199dc04f06279c7198ae88a5266cb7",
+  "step8/01_data/06_manifests/source_manifest.json": "6b758300b1c4e9353a7c4e1f44783b00522c3e6f4ace147088a7fa91a3e6733c",
+  "step8/02_feature_engineering/feature_contract.json": "a8dfe71a3990ff07744f13a43042224ee13b20ff1525a60f34c9ffadc14f6624",
+  "step8/revision_2/pins.json": "129e8967a1e7b1b98c5393fb7b39f4205937c7a7b0645d76b71cb79a4c7f509b",
+  "step8/revision_2/predict.py": "87731047f64d18d8372484ff8fdb779bf02505f919abc86ef904c11e7fdd2b81",
+  "step8/revision_2/validation.py": "1c782cf9e9f3a16f55c4371fbcbda0e57060c1516e3e4ef89185ac12bd930b91",
+  "step8/scripts/features.py": "b3d10ac341ddc2502cf3945eba2776ece2b1da25b33a395da0e21a542ed254f6",
+  "step8/scripts/master.py": "a209e1abce7cf0cf1c4c96ba1b636cc9822c0544856f1184b13db23a93823278",
+  "step8_exp_1_2/00_protocol/model_protocol.json": "f50a7f51e2387a4dc940cff9bade9ec4e7f516ec3c44a87605a076b3004c24a9",
+  "step8_exp_1_2/03_modeling/candidate_lock.json": "3a26bf5730f7dd2f7899b94d38bbe919f4b7c0b94189ce01bb120aa4dc24b609",
+  "step8_exp_1_2/revision_2/raw_ratio_v2.py": "8ca9f6d8f1bdd6fc9ece8c4a3aaf46d0d7e77eebed0f32872180956ea8a3ec48",
+  "step8_exp_1_2/revision_2/standard.py": "dfadea5894e684ad925b69c631f813dd64ada0d76ab255f81891cbb7ccec5eba",
+  "JointPower/step2/revision/src/bridge.py": "613bce1657768e7ef5f05392781cb9ed6a271b1f93a58186a6bbeeac2c52f444",
+  "JointPower/step2/revision/src/business.py": "2022e69186cd7cc7dec496c8d3ae529f4181614166526a89b6d5413e8a654155",
+  "JointPower/step2/revision/src/engine.py": "bd956e1de11d646e3289d793b32eba4a40973209423465d9f343f05a1c5262cf",
+  "JointPower/step2/revision/src/guard.py": "a9bd915203be9639a73178b1f056eb4b8cfe221f013793f53fccae9e5c1a7f9d",
+  "JointPower/step2/revision/src/hosts.py": "1146fbb4a48de2acd2b7f25820edbc9c343b12b4fa274ec013e540b7fe290e52",
+  "JointPower/step2/revision/src/partial.py": "aed698fe771aa8b0c392c596b379212142d5c91e059756074071e6bef049138d",
+  "JointPower/step2/revision/src/plant.py": "17a83f8728781d59894b37eaff32d67f8ee58d1217ca753a64fc23517b422a8d",
+  "JointPower/step2/revision/src/profiles.py": "63e5910ec9fd069309cef25b4d13c70cff043f73a3c52a886801bbc814bbbd86",
+  "JointPower/step2/revision/src/trace.py": "3bcad19301f5472bdfb2004b730140e6525d0ad96ddd118a979f3a6bc4ee27fe",
+  "JointPower/step2/revision/src/windows.py": "fe0009d1f4ddc4b085f3ea26d4ba20ba5874c810b265beb8b893728f642e7027",
+  "JointPower/step2/revision/__init__.py": "9adb4ad477193ef3ddd0f21dd0ccfdf67f3da4326801f04cc68ec927f5ff0c0a",
+  "JointPower/step2/revision/run.py": "7e2266758f7466aa65e7b125fe94fec7c1bce9423de1fdac61ab25cb0380f517",
+  "JointPower/step2/revision/configs/precision.json": "81b63d2cdacf0a61044432be66cc4cde0b0f8e476add8f01a603830f9e865239",
+  "External/Cooling/step2/data/year_2026_01/site/weather.csv": "0556cecfc7454778cdb0cb54d9fbaaf55ec59bc54c0578fdac5ac73014169c00",
+  "step8_exp_1_2/01_data/reference_features.parquet": "c58ef613f1a82d33b84511c9be1f5a34e849ba955d5f225f687fd85ac8d89281"
+ },
+ "diagnostics": {
+  "original": {
+   "business_version": "wl2_499059c07199d10e93e49eb6",
+   "groups": [
+    {
+     "features_key": "pending_features_Mixed",
+     "group_id": "Mixed",
+     "model_path": "artifact",
+     "ref_id": "scenario_ref_Mixed"
+    },
+    {
+     "features_key": "pending_features_Live",
+     "group_id": "Live",
+     "model_path": "artifact",
+     "ref_id": "scenario_ref_Live"
+    },
+    {
+     "features_key": "pending_features_Batch",
+     "group_id": "Batch",
+     "model_path": "artifact",
+     "ref_id": "scenario_ref_Batch"
+    }
+   ],
+   "profiles": [
+    "pending_profile"
+   ],
+   "sockets_placeholder": false,
+   "station": "Require site, weather, catalog, state profile, effective planning rule and model versions from JointPower.",
+   "status": "pending",
+   "training": "pending_training_<actual total GPUs> / scenario. All require platform and workload matching."
+  },
+  "gaps": [
+   "site",
+   "weather",
+   "hardware",
+   "training",
+   "features",
+   "metering",
+   "initial state"
+  ],
+  "original_center_kWh": null
+ },
+ "actions": [],
+ "formal": false
+}
