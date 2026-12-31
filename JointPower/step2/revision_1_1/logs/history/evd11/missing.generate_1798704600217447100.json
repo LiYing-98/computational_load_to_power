@@ -1,0 +1,24 @@
+{
+ "start_ns": 1798704454330376400,
+ "end_ns": 1798704454946099600,
+ "command": [
+  "python",
+  "-I",
+  "-S",
+  "-B",
+  "-X",
+  "utf8",
+  "ROOT/JointPower/step2/revision_1_1/local/judge_1798704383499377100/tests/judge.py",
+  "--stage",
+  "--record"
+ ],
+ "cwd": "ROOT/JointPower/step2/revision_1_1/local/judge_1798704383499377100",
+ "version": "3.12.14",
+ "script_sha256": "680feaa41ee7f56f5616e4fb41aa6927691031bfc6f5d08439fcd01dc1336c8f",
+ "time": "2026-12-31T16:07:34.947474+08:00",
+ "pid": 46404,
+ "elapsed": 0.6168734999373555,
+ "exit": 1,
+ "stdout": "",
+ "stderr": "{\"status\": \"FAIL\", \"reason\": \"[Errno 2] No such file or directory: 'ROOT\\\\\\\\JointPower\\\\\\\\step2\\\\\\\\revision_1_1\\\\\\\\local\\\\\\\\judge_1798704383499377100\\\\\\\\audit\\\\\\\\core\\\\\\\\user_cases.json'\"}\r\nTraceback (most recent call last):\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704383499377100\\tests\\judge.py\", line 15, in <module>\r\n    try:main()\r\n        ^^^^^^\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704383499377100\\tests\\judge.py\", line 9, in main\r\n    verified=gate('--record' in sys.argv,'--stage' in sys.argv)\r\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704383499377100\\tests\\stage11.py\", line 8, in gate\r\n    core=corecheck.fourway()\r\n         ^^^^^^^^^^^^^^^^^^^\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704383499377100\\tests\\corecheck.py\", line 19, in fourway\r\n    check_core()\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704383499377100\\tests\\semantic.py\", line 152, in check_core\r\n    pairs=validate_user()\r\n          ^^^^^^^^^^^^^^^\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704383499377100\\tests\\semantic.py\", line 27, in validate_user\r\n    obs=read(D/'user.json');items=read(D/'user_cases.json')\r\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704383499377100\\tests\\evidence.py\", line 14, in read\r\n    return json.loads(p.read_bytes(),object_pairs_hook=unique)\r\n                      ^^^^^^^^^^^^^^\r\n  File \"HOME\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\Lib\\pathlib.py\", line 1019, in read_bytes\r\n    with self.open(mode='rb') as f:\r\n         ^^^^^^^^^^^^^^^^^^^^\r\n  File \"HOME\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\Lib\\pathlib.py\", line 1013, in open\r\n    return io.open(self, mode, buffering, encoding, errors, newline)\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nFileNotFoundError: [Errno 2] No such file or directory: 'ROOT\\\\JointPower\\\\step2\\\\revision_1_1\\\\local\\\\judge_1798704383499377100\\\\audit\\\\core\\\\user_cases.json'"
+}

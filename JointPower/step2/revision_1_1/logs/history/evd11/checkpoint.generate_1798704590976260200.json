@@ -1,0 +1,24 @@
+{
+ "start_ns": 1798704441706964600,
+ "end_ns": 1798704443262790300,
+ "command": [
+  "python",
+  "-I",
+  "-S",
+  "-B",
+  "-X",
+  "utf8",
+  "ROOT/JointPower/step2/revision_1_1/local/judge_1798704383499377100/tests/judge.py",
+  "--stage",
+  "--record"
+ ],
+ "cwd": "ROOT/JointPower/step2/revision_1_1/local/judge_1798704383499377100",
+ "version": "3.12.14",
+ "script_sha256": "680feaa41ee7f56f5616e4fb41aa6927691031bfc6f5d08439fcd01dc1336c8f",
+ "time": "2026-12-31T16:07:23.263852+08:00",
+ "pid": 39340,
+ "elapsed": 1.5568232999648899,
+ "exit": 1,
+ "stdout": "",
+ "stderr": "{\"status\": \"FAIL\", \"reason\": \"state checkpoint interior\"}\r\nTraceback (most recent call last):\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704383499377100\\tests\\judge.py\", line 15, in <module>\r\n    try:main()\r\n        ^^^^^^\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704383499377100\\tests\\judge.py\", line 9, in main\r\n    verified=gate('--record' in sys.argv,'--stage' in sys.argv)\r\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704383499377100\\tests\\stage11.py\", line 14, in gate\r\n    need(read(A/'state/proof.json')['interior']==dict(age=108076,window_s=76,phase_us=1000000),'state checkpoint interior')\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704383499377100\\tests\\evidence.py\", line 6, in need\r\n    if not b:raise ValueError(why)\r\n             ^^^^^^^^^^^^^^^^^^^^^\r\nValueError: state checkpoint interior"
+}

@@ -1,0 +1,19 @@
+{
+ "command": [
+  "python",
+  "-B",
+  "-X",
+  "utf8",
+  "tests/biz_expand.py",
+  "--case",
+  "B"
+ ],
+ "script_sha256": "d9c611632f8519237ad87d4c274aaeeb784c2026f2442e06b21f9205d68215fd",
+ "cwd": "REV",
+ "utc_start": 1798703322.1235485,
+ "elapsed_s": 12.400569915771484,
+ "exit": 1,
+ "stdout": "",
+ "stderr": "Traceback (most recent call last):\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\tests\\biz_expand.py\", line 293, in <module>\r\n    for code in args.case: run(code,args.results,args.out,args.cache)\r\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\tests\\biz_expand.py\", line 193, in run\r\n    seal = read(source/'seal.json')\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\src\\bridge.py\", line 43, in read\r\n    return schema.read(Path(p))\r\n           ^^^^^^^^^^^^^^^^^^^^\r\n  File \"ROOT\\JointPower\\step1\\revision_1_3_2\\src\\schema.py\", line 25, in read\r\n    return json.loads(Path(p).read_text('utf-8-sig'),object_pairs_hook=unique,\r\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"HOME\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\Lib\\pathlib.py\", line 1027, in read_text\r\n    with self.open(mode='r', encoding=encoding, errors=errors) as f:\r\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"HOME\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\Lib\\pathlib.py\", line 1013, in open\r\n    return io.open(self, mode, buffering, encoding, errors, newline)\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nFileNotFoundError: [Errno 2] No such file or directory: 'ROOT\\\\JointPower\\\\step2\\\\revision_1_1\\\\results\\\\B\\\\compat750\\\\seal.json'\r\n",
+ "version": "3.12.14"
+}

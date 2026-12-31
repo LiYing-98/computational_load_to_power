@@ -1,0 +1,23 @@
+{
+ "start_ns": 1798704310575650800,
+ "end_ns": 1798704312246159800,
+ "command": [
+  "python",
+  "-I",
+  "-S",
+  "-B",
+  "-X",
+  "utf8",
+  "ROOT/JointPower/step2/revision_1_1/local/judge_1798704254649626100/tests/judge.py",
+  "--stage"
+ ],
+ "cwd": "ROOT/JointPower/step2/revision_1_1/local/judge_1798704254649626100",
+ "version": "3.12.14",
+ "script_sha256": "039ace94c1aaaba34bf20cc5a2b541b0bb62311a0ce1983eed973bcbd484e05c",
+ "time": "2026-12-31T16:05:12.248159+08:00",
+ "pid": 48980,
+ "elapsed": 1.6727244998328388,
+ "exit": 1,
+ "stdout": "",
+ "stderr": "{\"status\": \"FAIL\", \"reason\": \"partial unknown was completed\"}\r\nTraceback (most recent call last):\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704254649626100\\tests\\judge.py\", line 15, in <module>\r\n    try:main()\r\n        ^^^^^^\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704254649626100\\tests\\judge.py\", line 9, in main\r\n    verified=gate('--record' in sys.argv,'--stage' in sys.argv)\r\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704254649626100\\tests\\stage11.py\", line 15, in gate\r\n    need(z['unknown_count']['hour']['it_kWh'] is None and z['unknown_count']['hour']['it_valid_s']==0,'partial unknown was completed')\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704254649626100\\tests\\evidence.py\", line 6, in need\r\n    if not b:raise ValueError(why)\r\n             ^^^^^^^^^^^^^^^^^^^^^\r\nValueError: partial unknown was completed"
+}

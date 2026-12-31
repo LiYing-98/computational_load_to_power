@@ -1,0 +1,163 @@
+{
+ "manifest": {
+  "business_version": "wl2_400540cd1786673817ccbe6d",
+  "end": "2041-01-01T00:00:00+08:00",
+  "facility_id": "pending_facility",
+  "layout_version": "layout_4f526076ab2c8ff1336b",
+  "mode": "planning",
+  "policy_version": "JP-rho-1",
+  "resolution_note": "hourly_hold_with_job_events",
+  "scenario_id": "B_leap_2040",
+  "schema_version": "JP-annual-1.0",
+  "site_id": "pending_site",
+  "source": "synthetic",
+  "start": "2040-01-01T00:00:00+08:00",
+  "timezone": "Asia/Shanghai",
+  "window_s": 900
+ },
+ "files": {
+  "binding.json": {
+   "bytes": 536,
+   "sha256": "ca654b1c80ec410be78007a5e80c2dcae2da9d2a886ab0e76b595ddf1cb2b1b2"
+  },
+  "business_index.csv": {
+   "bytes": 1134,
+   "sha256": "bc5a2ed2f46272671e2f0e2d2131aedf7a625133329c1fefa689af95f499872a"
+  },
+  "inventory.csv": {
+   "bytes": 13382,
+   "sha256": "cffa00dfdebf832700e98d699e8a5f271e43b74165a27725d4f7110b30b4d77a"
+  },
+  "business/card_states.csv": {
+   "bytes": 363,
+   "sha256": "f0e6c2774cd99eaa9b4095a590bc7b341036569bad701679b144ba6c2d42d138",
+   "rows": 4
+  },
+  "business/host_states.csv": {
+   "bytes": 18516778,
+   "sha256": "b6902ead1b0b50d53c38136350bad1cc227172ff13019814eda99236d2c075b9",
+   "rows": 238763
+  },
+  "business/hosts.csv": {
+   "bytes": 11914,
+   "sha256": "321b8631d4dde649650f8b847ebe38ac60f89cfdde8846c19477bc0919db9f16",
+   "rows": 162
+  },
+  "business/inference_groups.csv": {
+   "bytes": 251,
+   "sha256": "6e9aa630984ecf9dc457c95cf86d0e24b208d56ffdbcb31599b3496aaac090fe",
+   "rows": 1
+  },
+  "business/inference_load.csv": {
+   "bytes": 818404,
+   "sha256": "b5e3f54c41cffd56b9f145188596fc4822d23d3db184d5f5d0fecd63ee4f9c78",
+   "rows": 8784
+  },
+  "business/inference_slots.csv": {
+   "bytes": 346,
+   "sha256": "7c483b7834b4719dd6034b70f575bf07164f02b64bd8b9fa0b37e171c94d7c9a",
+   "rows": 12
+  },
+  "business/manifest.json": {
+   "bytes": 502,
+   "sha256": "34f2b7f6dc808c23b185393a35258a59d0eb9d22604f5338cbdf120ddca1141a",
+   "rows": 1
+  },
+  "business/training_jobs.csv": {
+   "bytes": 669795,
+   "sha256": "4d3607027d342a322ad429845c2ff6e81ebdc20eda06eb68f8b0d47d3827480a",
+   "rows": 4863
+  },
+  "business/training_slots.csv": {
+   "bytes": 98740974,
+   "sha256": "b51068291d6b678193f6f4ca5133fc6900e3bffb2a9d4163aa7bd3758f8f8bff",
+   "rows": 1219024
+  }
+ },
+ "fingerprint": "969351c69651f34bd0018f3dbab29d31edea5cca3969e33e7c562f72750dfad5",
+ "seconds": 31622400,
+ "routing": {
+  "groups": {
+   "G01": {
+    "key": [
+     "wl2_400540cd1786673817ccbe6d",
+     "deploy_G01",
+     "G01"
+    ],
+    "model_path": "artifact",
+    "consumer": "S8R2.1 + raw_ratio_v2",
+    "selector": "groups.G01.profile/L/B"
+   }
+  },
+  "power_keys": {
+   "pending_bare": "states_W.bare"
+  },
+  "template": "pending_training_<N> -> S01 F B0 + C0 via hardware.training",
+  "labels": [
+   "binding.station",
+   "binding.training",
+   "host_states.source"
+  ]
+ },
+ "identify_s": 0.48971430002711713,
+ "index_s": 4.150407599983737,
+ "events": 6567,
+ "jobs": 4863,
+ "cache_hit": false,
+ "cache": {
+  "identity": {
+   "source": "969351c69651f34bd0018f3dbab29d31edea5cca3969e33e7c562f72750dfad5",
+   "version": "JP2R-slot-2",
+   "decoder": "ae924d98ebddd0b12ec7a29e21ff71d05cf53ee754502f03c83e724a65a970eb",
+   "endian": "little",
+   "widths": [
+    4,
+    1,
+    2
+   ]
+  },
+  "bytes": 13668703,
+  "sha256": "a8a25ba5dc4b690b8f2cc55f370dc475b7aef22e3347e55de4f5798627e2fa2e"
+ },
+ "groups": {
+  "G01": {
+   "group_id": "G01",
+   "deployment_id": "deploy_G01",
+   "service_id": "service_G01",
+   "pool_mode": "shared",
+   "model_path": "artifact",
+   "ref_id": "scenario_ref_G01",
+   "features_key": "pending_features_G01",
+   "instances": "3",
+   "cards_per_instance": "4",
+   "start": "2040-01-01T00:00:00+08:00",
+   "end": "2041-01-01T00:00:00+08:00"
+  }
+ },
+ "binding": {
+  "business_version": "wl2_400540cd1786673817ccbe6d",
+  "groups": [
+   {
+    "features_key": "pending_features_G01",
+    "group_id": "G01",
+    "model_path": "artifact",
+    "ref_id": "scenario_ref_G01"
+   }
+  ],
+  "profiles": [
+   "unspecified"
+  ],
+  "sockets_placeholder": true,
+  "station": "Require site, weather, catalog, state profile, effective planning rule and model versions from JointPower.",
+  "status": "pending",
+  "training": "pending_training_<actual total GPUs> / scenario. All require platform and workload matching."
+ },
+ "hosts": 162,
+ "cards": 1296,
+ "memory_peak_bytes": 73695232,
+ "total_s": 5.879071400035173,
+ "script": "tests/biz_index.py",
+ "source": "synthetic",
+ "evidence": "actual registry, execution, and event checks only; no audit input, no power",
+ "formal": false
+}

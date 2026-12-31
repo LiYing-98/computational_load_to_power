@@ -1,0 +1,23 @@
+{
+ "start_ns": 1798704211049535000,
+ "end_ns": 1798704212104452400,
+ "command": [
+  "python",
+  "-I",
+  "-S",
+  "-B",
+  "-X",
+  "utf8",
+  "ROOT/JointPower/step2/revision_1_1/local/judge_1798704183679976600/tests/judge.py",
+  "--stage"
+ ],
+ "cwd": "ROOT/JointPower/step2/revision_1_1/local/judge_1798704183679976600",
+ "version": "3.12.14",
+ "script_sha256": "039ace94c1aaaba34bf20cc5a2b541b0bb62311a0ce1983eed973bcbd484e05c",
+ "time": "2026-12-31T16:03:32.105479+08:00",
+ "pid": 35808,
+ "elapsed": 1.0555088999681175,
+ "exit": 1,
+ "stdout": "",
+ "stderr": "{\"status\": \"FAIL\", \"reason\": \"R3.16/core.user.CPU actual object missing\"}\r\nTraceback (most recent call last):\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704183679976600\\tests\\judge.py\", line 15, in <module>\r\n    try:main()\r\n        ^^^^^^\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704183679976600\\tests\\judge.py\", line 9, in main\r\n    verified=gate('--record' in sys.argv,'--stage' in sys.argv)\r\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704183679976600\\tests\\stage11.py\", line 7, in gate\r\n    core=corecheck.fourway()\r\n         ^^^^^^^^^^^^^^^^^^^\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704183679976600\\tests\\corecheck.py\", line 19, in fourway\r\n    check_core()\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704183679976600\\tests\\semantic.py\", line 152, in check_core\r\n    pairs=validate_user()\r\n          ^^^^^^^^^^^^^^^\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704183679976600\\tests\\semantic.py\", line 34, in validate_user\r\n    a=t.get('actual');need(type(a) is dict and a,key+'actual object missing')\r\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704183679976600\\tests\\evidence.py\", line 6, in need\r\n    if not b:raise ValueError(why)\r\n             ^^^^^^^^^^^^^^^^^^^^^\r\nValueError: R3.16/core.user.CPU actual object missing"
+}

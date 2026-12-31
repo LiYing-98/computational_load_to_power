@@ -1,0 +1,23 @@
+{
+ "start_ns": 1798704345231698700,
+ "end_ns": 1798704346898334900,
+ "command": [
+  "python",
+  "-I",
+  "-S",
+  "-B",
+  "-X",
+  "utf8",
+  "ROOT/JointPower/step2/revision_1_1/local/judge_1798704254649626100/tests/judge.py",
+  "--stage"
+ ],
+ "cwd": "ROOT/JointPower/step2/revision_1_1/local/judge_1798704254649626100",
+ "version": "3.12.14",
+ "script_sha256": "039ace94c1aaaba34bf20cc5a2b541b0bb62311a0ce1983eed973bcbd484e05c",
+ "time": "2026-12-31T16:05:46.899332+08:00",
+ "pid": 50724,
+ "elapsed": 1.6676376000978053,
+ "exit": 1,
+ "stdout": "",
+ "stderr": "{\"status\": \"FAIL\", \"reason\": \"R1.03/core.api.hours.invalid rejection digest or cause\"}\r\nTraceback (most recent call last):\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704254649626100\\tests\\judge.py\", line 15, in <module>\r\n    try:main()\r\n        ^^^^^^\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704254649626100\\tests\\judge.py\", line 9, in main\r\n    verified=gate('--record' in sys.argv,'--stage' in sys.argv)\r\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704254649626100\\tests\\stage11.py\", line 7, in gate\r\n    core=corecheck.fourway()\r\n         ^^^^^^^^^^^^^^^^^^^\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704254649626100\\tests\\corecheck.py\", line 19, in fourway\r\n    check_core()\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704254649626100\\tests\\semantic.py\", line 159, in check_core\r\n    checked(i,row,prev[i])\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704254649626100\\tests\\semantic.py\", line 149, in checked\r\n    old_value(i,t,row['actual'])\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704254649626100\\tests\\semantic.py\", line 105, in old_value\r\n    need(m and m[2]!=m[3],i+' rejection digest or cause')\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704254649626100\\tests\\evidence.py\", line 6, in need\r\n    if not b:raise ValueError(why)\r\n             ^^^^^^^^^^^^^^^^^^^^^\r\nValueError: R1.03/core.api.hours.invalid rejection digest or cause"
+}

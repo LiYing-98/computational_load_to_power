@@ -1,0 +1,24 @@
+{
+ "start_ns": 1798704346930705700,
+ "end_ns": 1798704349125576900,
+ "command": [
+  "python",
+  "-I",
+  "-S",
+  "-B",
+  "-X",
+  "utf8",
+  "ROOT/JointPower/step2/revision_1_1/local/judge_1798704254649626100/tests/judge.py",
+  "--stage",
+  "--record"
+ ],
+ "cwd": "ROOT/JointPower/step2/revision_1_1/local/judge_1798704254649626100",
+ "version": "3.12.14",
+ "script_sha256": "039ace94c1aaaba34bf20cc5a2b541b0bb62311a0ce1983eed973bcbd484e05c",
+ "time": "2026-12-31T16:05:49.127572+08:00",
+ "pid": 23176,
+ "elapsed": 2.196683700196445,
+ "exit": 1,
+ "stdout": "",
+ "stderr": "{\"status\": \"FAIL\", \"reason\": \"order proof\"}\r\nTraceback (most recent call last):\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704254649626100\\tests\\judge.py\", line 15, in <module>\r\n    try:main()\r\n        ^^^^^^\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704254649626100\\tests\\judge.py\", line 9, in main\r\n    verified=gate('--record' in sys.argv,'--stage' in sys.argv)\r\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704254649626100\\tests\\stage11.py\", line 7, in gate\r\n    core=corecheck.fourway()\r\n         ^^^^^^^^^^^^^^^^^^^\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704254649626100\\tests\\corecheck.py\", line 51, in fourway\r\n    require(order['status']=='PASS' and order['quarter']==sha(N/'results/C/compat750/quarter.csv') and order['events']==290 and not order['cache_hit'],'order proof')\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704254649626100\\tests\\corecheck.py\", line 9, in require\r\n    if not ok:raise ValueError(reason)\r\n              ^^^^^^^^^^^^^^^^^^^^^^^^\r\nValueError: order proof"
+}

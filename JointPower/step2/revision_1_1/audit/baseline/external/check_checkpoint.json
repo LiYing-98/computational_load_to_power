@@ -1,0 +1,376 @@
+{
+  "revision": "1.3.2",
+  "module": "JointPower.step1.revision_1_3_2.src.backend",
+  "input": "JointPower/step1/revision_1_3_1/boundary/inputs/D02_full.json",
+  "canonical_sha256": "7bf3cbabf1418affaff0d710a4cc7d109828c67a1730e9d36b8d1ede6771eef9",
+  "backend_sha256": "2c074cd51c866de09da9255309199658b3c5e226642c5d3be2b339bb3d77ea6f",
+  "tested": 19,
+  "passed": 19,
+  "failed_ids": [],
+  "rows": [
+    {
+      "id": "normal_1",
+      "cut_s": 1,
+      "expected": "resume",
+      "observed": "resume",
+      "request": "d99095f63bb7c4cf3c5832cde33dac49b002975891d5f96e9b1a721a5ea05b16",
+      "checkpoint": "47b3e683d2ecc7d2935603d4908aad480db42600eff91db6a20409cc93496672",
+      "full_kWh": 1.3965446796176517,
+      "resumed_kWh": 1.3965446796176517,
+      "checks": {
+        "summary": true,
+        "hour": true,
+        "quarter": true,
+        "training_stats": true,
+        "checkpoint": true,
+        "previous": true,
+        "segments": true
+      },
+      "met": true
+    },
+    {
+      "id": "change_second_1",
+      "cut_s": 1,
+      "expected": "reject_promise",
+      "request": "6e5aa9a5ed92ab9bb34baf1232300aa18a6dd23aa2afda3c4e02d461e94abb4f",
+      "checkpoint": "47b3e683d2ecc7d2935603d4908aad480db42600eff91db6a20409cc93496672",
+      "revised_full_kWh": 1.4486884625888532,
+      "observed": "reject",
+      "reason": "checkpoint 2026-02-01T10:00:01+08:00 commitment jobs/moving [2026-02-01T10:05:17+08:00,2026-02-01T10:15:00+08:00) fields=['Cp_W', 'basis', 'cpu_policy'] old=cbacdab625562456983e3127296b5f3273a8e3fbf0bd9a0b052693b31ccc2592 supplied=04dc7850996ff5f33549a74cd0d1e0df95c68457beae282a619484a310939a77. 补传原始分配行，变更须回退到首次签发该承诺前的可信断点，必要时从起点重算",
+      "checks": {
+        "checkpoint": true,
+        "job": true,
+        "promise": true,
+        "effective": true
+      },
+      "met": true
+    },
+    {
+      "id": "normal_100",
+      "cut_s": 100,
+      "expected": "resume",
+      "observed": "resume",
+      "request": "543e46358b845a9f4b9f7eea52c01af159ca1d3615dac7949d6052dd95c57cf0",
+      "checkpoint": "675815b878ac7028504cc063c72991f2ce7225360932c55e0d4a72bd984dac49",
+      "full_kWh": 1.3965446796176517,
+      "resumed_kWh": 1.3965446796176517,
+      "checks": {
+        "summary": true,
+        "hour": true,
+        "quarter": true,
+        "training_stats": true,
+        "checkpoint": true,
+        "previous": true,
+        "segments": true
+      },
+      "met": true
+    },
+    {
+      "id": "change_second_100",
+      "cut_s": 100,
+      "expected": "reject_promise",
+      "request": "575c64d869218af20d948b99a8bd6f71fd893192762b743eaf09f5ba432f0d0e",
+      "checkpoint": "675815b878ac7028504cc063c72991f2ce7225360932c55e0d4a72bd984dac49",
+      "revised_full_kWh": 1.4486884625888532,
+      "observed": "reject",
+      "reason": "checkpoint 2026-02-01T10:01:40+08:00 commitment jobs/moving [2026-02-01T10:05:17+08:00,2026-02-01T10:15:00+08:00) fields=['Cp_W', 'basis', 'cpu_policy'] old=cbacdab625562456983e3127296b5f3273a8e3fbf0bd9a0b052693b31ccc2592 supplied=04dc7850996ff5f33549a74cd0d1e0df95c68457beae282a619484a310939a77. 补传原始分配行，变更须回退到首次签发该承诺前的可信断点，必要时从起点重算",
+      "checks": {
+        "checkpoint": true,
+        "job": true,
+        "promise": true,
+        "effective": true
+      },
+      "met": true
+    },
+    {
+      "id": "normal_316",
+      "cut_s": 316,
+      "expected": "resume",
+      "observed": "resume",
+      "request": "7026382fbf5c2d15e1af2d22a7da9eae2a2becefb72fa86e2c21e2d785c90378",
+      "checkpoint": "07f838671bae5903754f3c0cb8b02b60ca8a375ef3fd8d2e58253ff4d76dd271",
+      "full_kWh": 1.3965446796176517,
+      "resumed_kWh": 1.3965446796176517,
+      "checks": {
+        "summary": true,
+        "hour": true,
+        "quarter": true,
+        "training_stats": true,
+        "checkpoint": true,
+        "previous": true,
+        "segments": true
+      },
+      "met": true
+    },
+    {
+      "id": "change_second_316",
+      "cut_s": 316,
+      "expected": "reject_promise",
+      "request": "b949493764d4617fe9b591241378b8288ac8b1727dea64dd73bec0bb852ae55c",
+      "checkpoint": "07f838671bae5903754f3c0cb8b02b60ca8a375ef3fd8d2e58253ff4d76dd271",
+      "revised_full_kWh": 1.4486884625888532,
+      "observed": "reject",
+      "reason": "checkpoint 2026-02-01T10:05:16+08:00 commitment jobs/moving [2026-02-01T10:05:17+08:00,2026-02-01T10:15:00+08:00) fields=['Cp_W', 'basis', 'cpu_policy'] old=cbacdab625562456983e3127296b5f3273a8e3fbf0bd9a0b052693b31ccc2592 supplied=04dc7850996ff5f33549a74cd0d1e0df95c68457beae282a619484a310939a77. 补传原始分配行，变更须回退到首次签发该承诺前的可信断点，必要时从起点重算",
+      "checks": {
+        "checkpoint": true,
+        "job": true,
+        "promise": true,
+        "effective": true
+      },
+      "met": true
+    },
+    {
+      "id": "normal_317",
+      "cut_s": 317,
+      "expected": "resume",
+      "observed": "resume",
+      "request": "ba4dfadd857f3a619eccfbbcf94be99e57c1b8bd5e5fb9ba7393b1426d8e4343",
+      "checkpoint": "fd01ca958afda51fd9f937bde5f4942b79344f274975e8ad1ceee973b3f23708",
+      "full_kWh": 1.3965446796176517,
+      "resumed_kWh": 1.3965446796176517,
+      "checks": {
+        "summary": true,
+        "hour": true,
+        "quarter": true,
+        "training_stats": true,
+        "checkpoint": true,
+        "previous": true,
+        "segments": true
+      },
+      "met": true
+    },
+    {
+      "id": "change_second_317",
+      "cut_s": 317,
+      "expected": "reject_active_or_history",
+      "request": "3522a1d42f674af195a0715474f875476bf87e6d3d684ef88fcabff66e9c1054",
+      "checkpoint": "fd01ca958afda51fd9f937bde5f4942b79344f274975e8ad1ceee973b3f23708",
+      "revised_full_kWh": 1.4486884625888532,
+      "observed": "reject",
+      "reason": "checkpoint 2026-02-01T10:05:17+08:00 commitment jobs/moving [2026-02-01T10:05:17+08:00,2026-02-01T10:15:00+08:00) fields=['Cp_W', 'basis', 'cpu_policy'] old=cbacdab625562456983e3127296b5f3273a8e3fbf0bd9a0b052693b31ccc2592 supplied=04dc7850996ff5f33549a74cd0d1e0df95c68457beae282a619484a310939a77 checkpoint job/instance identity at 2026-02-01T10:05:17+08:00 expected={'instances': {}, 'jobs': [{'N': 3, 'actual_end': '2026-02-01T10:15:00+08:00', 'actual_start': '2026-02-01T10:00:00+08:00', 'age_s': 317, 'identity': '90d77e0aaa734ad02885796af9aec31846f008a3a0c80a74057a92ca56441c78', 'job_id': 'moving', 'slots': [['T', 4], ['T', 5], ['T', 6]]}]} supplied={'jobs': [{'identity': 'c7222acfbff990e160de6885a7702cb5516cd27c86c535eede8d124345f7b7f0', 'job_id': 'moving', 'N': 3, 'slots': [['T', 4], ['T', 5], ['T', 6]], 'age_s': 317, 'actual_start': '2026-02-01T10:00:00+08:00', 'actual_end': '2026-02-01T10:15:00+08:00'}], 'instances': {}}. 补传原始分配行，变更须回退到首次签发该承诺前的可信断点，必要时从起点重算",
+      "checks": {
+        "checkpoint": true,
+        "job": true,
+        "identity": true,
+        "effective": true
+      },
+      "met": true
+    },
+    {
+      "id": "change_first_317",
+      "cut_s": 317,
+      "expected": "reject_past",
+      "request": "286bc3f69252be1edc3a0811699a95db3384c1a97c6ccf3f9cadfa6a8a7179ce",
+      "checkpoint": "fd01ca958afda51fd9f937bde5f4942b79344f274975e8ad1ceee973b3f23708",
+      "revised_full_kWh": 1.4248973026054235,
+      "observed": "reject",
+      "reason": "checkpoint history [2026-02-01T10:00:00+08:00,2026-02-01T10:05:17+08:00) jobs/moving old=1e2629accf6c6964d7018a7c9cd04125f4391955c86f816a91daa5ab2c3c37c2 supplied=4e42eaf71e0b224ed94da755e1ee67e59e58e564275a53c90f14b6ee736c2f77. 补传并核对 [2026-02-01T10:00:00+08:00,2026-02-01T10:05:17+08:00)，回退到 2026-02-01T10:00:00+08:00 之前可验证断点重放，否则从 2026-02-01T10:00:00+08:00 重算",
+      "checks": {
+        "checkpoint": true,
+        "job": true,
+        "identity": true,
+        "effective": true
+      },
+      "met": true
+    },
+    {
+      "id": "weather_after_317",
+      "cut_s": 317,
+      "expected": "resume",
+      "observed": "resume",
+      "request": "e8e7afa663336797a40b81f1bfc3f61ceef715e31daa99bdc1e9fe861086866e",
+      "checkpoint": "fd01ca958afda51fd9f937bde5f4942b79344f274975e8ad1ceee973b3f23708",
+      "full_kWh": 1.4276435346236382,
+      "resumed_kWh": 1.4276435346236382,
+      "checks": {
+        "summary": true,
+        "hour": true,
+        "quarter": true,
+        "training_stats": true,
+        "checkpoint": true,
+        "previous": true,
+        "segments": true
+      },
+      "met": true
+    },
+    {
+      "id": "weather_150_151",
+      "cut_s": 317,
+      "expected": "reject_weather",
+      "request": "8ef35618d713fd11aea1c86478340ec5246fa5484e35d99612dc98c0b02f3ba4",
+      "checkpoint": "fd01ca958afda51fd9f937bde5f4942b79344f274975e8ad1ceee973b3f23708",
+      "revised_full_kWh": 1.3965980224221217,
+      "observed": "reject",
+      "reason": "checkpoint history [2026-02-01T10:02:30+08:00,2026-02-01T10:02:31+08:00) weather/site old=1409eb822a4c13349f9271e0d14b08905fa31c1182ee6240fa65843b1aa0815e supplied=7704f8ed80f69b4dc64d36d96fb4ed731243e07ec8b112d3ac17fac8c4c4402a. 补传并核对 [2026-02-01T10:00:00+08:00,2026-02-01T10:05:17+08:00)，回退到 2026-02-01T10:02:30+08:00 之前可验证断点重放，否则从 2026-02-01T10:00:00+08:00 重算",
+      "checks": {
+        "checkpoint": true,
+        "weather": true,
+        "begin": true,
+        "end": true
+      },
+      "met": true
+    },
+    {
+      "id": "normal_318",
+      "cut_s": 318,
+      "expected": "resume",
+      "observed": "resume",
+      "request": "805c771121a73031ca5179f443563e01f62a4ff5d0c98869b4f241b6355a7377",
+      "checkpoint": "ee816389f19756c76cdf4242d016054a05e678d3542b45a496136d760ce82d30",
+      "full_kWh": 1.3965446796176515,
+      "resumed_kWh": 1.3965446796176515,
+      "checks": {
+        "summary": true,
+        "hour": true,
+        "quarter": true,
+        "training_stats": true,
+        "checkpoint": true,
+        "previous": true,
+        "segments": true
+      },
+      "met": true
+    },
+    {
+      "id": "change_second_318",
+      "cut_s": 318,
+      "expected": "reject_active_or_history",
+      "request": "25e2a577dec654e05d192c551f08a268a5d1eaa3e2815adcb92175cf20eed031",
+      "checkpoint": "ee816389f19756c76cdf4242d016054a05e678d3542b45a496136d760ce82d30",
+      "revised_full_kWh": 1.448688462588853,
+      "observed": "reject",
+      "reason": "checkpoint history [2026-02-01T10:05:17+08:00,2026-02-01T10:05:18+08:00) jobs/moving old=4d53ff3b675016a7b5601fe9aaa1d28b55bd9a229432d57e48f776da100a2013 supplied=54f16ee5b9278f9d358425ba3148a1414f67c4d485b2e34ce469d50f09e269a3 checkpoint job/instance identity at 2026-02-01T10:05:18+08:00 expected={'instances': {}, 'jobs': [{'N': 3, 'actual_end': '2026-02-01T10:15:00+08:00', 'actual_start': '2026-02-01T10:00:00+08:00', 'age_s': 318, 'identity': '90d77e0aaa734ad02885796af9aec31846f008a3a0c80a74057a92ca56441c78', 'job_id': 'moving', 'slots': [['T', 4], ['T', 5], ['T', 6]]}]} supplied={'jobs': [{'identity': 'c7222acfbff990e160de6885a7702cb5516cd27c86c535eede8d124345f7b7f0', 'job_id': 'moving', 'N': 3, 'slots': [['T', 4], ['T', 5], ['T', 6]], 'age_s': 318, 'actual_start': '2026-02-01T10:00:00+08:00', 'actual_end': '2026-02-01T10:15:00+08:00'}], 'instances': {}}. 补传并核对 [2026-02-01T10:00:00+08:00,2026-02-01T10:05:18+08:00)，回退到 2026-02-01T10:05:17+08:00 之前可验证断点重放，否则从 2026-02-01T10:00:00+08:00 重算",
+      "checks": {
+        "checkpoint": true,
+        "job": true,
+        "identity": true,
+        "effective": true
+      },
+      "met": true
+    },
+    {
+      "id": "normal_899",
+      "cut_s": 899,
+      "expected": "resume",
+      "observed": "resume",
+      "request": "3df6acf80bf8e763a006057288f0fbeb9ba151e7c92a7ca353b0b754dff1161d",
+      "checkpoint": "2f5857e6dc0ac2469069c4f1a3e46acab09c0d22d9054949aae5eadf64176aee",
+      "full_kWh": 1.3965446796176515,
+      "resumed_kWh": 1.3965446796176515,
+      "checks": {
+        "summary": true,
+        "hour": true,
+        "quarter": true,
+        "training_stats": true,
+        "checkpoint": true,
+        "previous": true,
+        "segments": true
+      },
+      "met": true
+    },
+    {
+      "id": "change_second_899",
+      "cut_s": 899,
+      "expected": "reject_active_or_history",
+      "request": "cf0274ff2cca3b664dcfcf0eb97252e0be8ffe4d792dcedc9e3362bf1ccbf7e3",
+      "checkpoint": "2f5857e6dc0ac2469069c4f1a3e46acab09c0d22d9054949aae5eadf64176aee",
+      "revised_full_kWh": 1.448688462588853,
+      "observed": "reject",
+      "reason": "checkpoint history [2026-02-01T10:05:17+08:00,2026-02-01T10:14:59+08:00) jobs/moving old=4d53ff3b675016a7b5601fe9aaa1d28b55bd9a229432d57e48f776da100a2013 supplied=54f16ee5b9278f9d358425ba3148a1414f67c4d485b2e34ce469d50f09e269a3 checkpoint job/instance identity at 2026-02-01T10:14:59+08:00 expected={'instances': {}, 'jobs': [{'N': 3, 'actual_end': '2026-02-01T10:15:00+08:00', 'actual_start': '2026-02-01T10:00:00+08:00', 'age_s': 899, 'identity': '90d77e0aaa734ad02885796af9aec31846f008a3a0c80a74057a92ca56441c78', 'job_id': 'moving', 'slots': [['T', 4], ['T', 5], ['T', 6]]}]} supplied={'jobs': [{'identity': 'c7222acfbff990e160de6885a7702cb5516cd27c86c535eede8d124345f7b7f0', 'job_id': 'moving', 'N': 3, 'slots': [['T', 4], ['T', 5], ['T', 6]], 'age_s': 899, 'actual_start': '2026-02-01T10:00:00+08:00', 'actual_end': '2026-02-01T10:15:00+08:00'}], 'instances': {}}. 补传并核对 [2026-02-01T10:00:00+08:00,2026-02-01T10:14:59+08:00)，回退到 2026-02-01T10:05:17+08:00 之前可验证断点重放，否则从 2026-02-01T10:00:00+08:00 重算",
+      "checks": {
+        "checkpoint": true,
+        "job": true,
+        "identity": true,
+        "effective": true
+      },
+      "met": true
+    },
+    {
+      "id": "reverse_rows_100",
+      "cut_s": 100,
+      "expected": "resume",
+      "observed": "resume",
+      "request": "4433dc10f64ae971f22f215f3877e838e959d54c775a3f6b9d8ac4ec9ce1ccb9",
+      "checkpoint": "9cfc27a3651910ea636b9b5387fcd4dec09529d021193e1cc540b9142f30b809",
+      "full_kWh": 1.4486884625888532,
+      "resumed_kWh": 1.4486884625888532,
+      "checks": {
+        "summary": true,
+        "hour": true,
+        "quarter": true,
+        "training_stats": true,
+        "checkpoint": true,
+        "previous": true,
+        "segments": true
+      },
+      "met": true
+    },
+    {
+      "id": "change_source_only_100",
+      "cut_s": 100,
+      "expected": "reject_promise",
+      "request": "8ede09a76b61a488a8e94b7f3568902a73025a73ea4ed5e0181374d3b47f2caa",
+      "checkpoint": "9cfc27a3651910ea636b9b5387fcd4dec09529d021193e1cc540b9142f30b809",
+      "revised_full_kWh": 1.4486884625888532,
+      "observed": "reject",
+      "reason": "checkpoint 2026-02-01T10:01:40+08:00 commitment jobs/moving [2026-02-01T10:05:17+08:00,2026-02-01T10:15:00+08:00) fields=['basis'] old=04dc7850996ff5f33549a74cd0d1e0df95c68457beae282a619484a310939a77 supplied=56962f842cd78f1e40b4f32062b14f3cdcbb2d270c7503a2dff27ad4d7fa82f9. 补传原始分配行，变更须回退到首次签发该承诺前的可信断点，必要时从起点重算",
+      "checks": {
+        "checkpoint": true,
+        "job": true,
+        "promise": true,
+        "effective": true
+      },
+      "met": true
+    },
+    {
+      "id": "change_watts_only_100",
+      "cut_s": 100,
+      "expected": "reject_promise",
+      "request": "9e594358a4a4aba5bd5feb612a3d244111aeee9cea90e2a893c0347d76c49c2d",
+      "checkpoint": "9cfc27a3651910ea636b9b5387fcd4dec09529d021193e1cc540b9142f30b809",
+      "revised_full_kWh": 1.438600208720054,
+      "observed": "reject",
+      "reason": "checkpoint 2026-02-01T10:01:40+08:00 commitment jobs/moving [2026-02-01T10:05:17+08:00,2026-02-01T10:15:00+08:00) fields=['Cp_W'] old=04dc7850996ff5f33549a74cd0d1e0df95c68457beae282a619484a310939a77 supplied=b1bf5f4fd8c9a00fd9d2e69dd8600c6acf50c53e78e7b22689c9b8f5fca6c504. 补传原始分配行，变更须回退到首次签发该承诺前的可信断点，必要时从起点重算",
+      "checks": {
+        "checkpoint": true,
+        "job": true,
+        "promise": true,
+        "effective": true
+      },
+      "met": true
+    },
+    {
+      "id": "chain_14",
+      "cuts_s": [
+        7,
+        54,
+        55,
+        175,
+        315,
+        316,
+        317,
+        318,
+        400,
+        746,
+        891,
+        892,
+        893
+      ],
+      "expected": "resume",
+      "observed": "resume",
+      "request": "612f3330851d5b178c67164e58cda367ebfaa8f8c7d048a68e13d92357cf1d6e",
+      "full_kWh": 1.3965446796176517,
+      "resumed_kWh": 1.3965446796176517,
+      "checks": {
+        "summary": true,
+        "hour": true,
+        "quarter": true,
+        "training_stats": true,
+        "checkpoint": true,
+        "segments": true,
+        "previous": true
+      },
+      "met": true
+    }
+  ],
+  "pass": true
+}

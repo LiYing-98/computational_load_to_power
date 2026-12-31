@@ -1,0 +1,1547 @@
+{
+ "status": "PASS",
+ "cases": [
+  {
+   "id": "biz.old.model_path",
+   "criterion": "R3.04",
+   "expected": true,
+   "actual": true,
+   "status": "PASS",
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "mutation": [
+    "artifact",
+    "unsupported_path"
+   ],
+   "evidence": "audit/biz/old_binding.json",
+   "observed_W": 60,
+   "B3": {
+    "source_value": 128.0,
+    "L": "L1",
+    "B": "B3",
+    "k_at_50pct": 0.9606496369963422
+   },
+   "stage": "old reproduction only"
+  },
+  {
+   "id": "biz.old.power_key",
+   "criterion": "R3.04",
+   "expected": true,
+   "actual": true,
+   "status": "PASS",
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "mutation": [
+    "pending_inactive",
+    "explicit_other_inactive"
+   ],
+   "evidence": "audit/biz/old_binding.json",
+   "observed_W": 60,
+   "B3": {
+    "source_value": 128.0,
+    "L": "L1",
+    "B": "B3",
+    "k_at_50pct": 0.9606496369963422
+   },
+   "stage": "old reproduction only"
+  },
+  {
+   "id": "biz.business_identity",
+   "criterion": "R3.04",
+   "expected": true,
+   "actual": true,
+   "status": "PASS",
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "fingerprint": "8cea053b04ee1cb040fa25da8c5a5c7f0a1b663ae63897d4008668bbb2a0c772",
+   "routing": {
+    "groups": {
+     "Mixed": {
+      "key": [
+       "wl2_499059c07199d10e93e49eb6",
+       "deploy_Mixed",
+       "Mixed"
+      ],
+      "model_path": "artifact",
+      "consumer": "S8R2.1 + raw_ratio_v2",
+      "selector": "groups.Mixed.profile/L/B"
+     },
+     "Live": {
+      "key": [
+       "wl2_499059c07199d10e93e49eb6",
+       "deploy_Live",
+       "Live"
+      ],
+      "model_path": "artifact",
+      "consumer": "S8R2.1 + raw_ratio_v2",
+      "selector": "groups.Live.profile/L/B"
+     },
+     "Batch": {
+      "key": [
+       "wl2_499059c07199d10e93e49eb6",
+       "deploy_Batch",
+       "Batch"
+      ],
+      "model_path": "artifact",
+      "consumer": "S8R2.1 + raw_ratio_v2",
+      "selector": "groups.Batch.profile/L/B"
+     }
+    },
+    "power_keys": {
+     "pending_inactive": "states_W.inactive"
+    },
+    "template": "pending_training_<N> -> S01 F B0 + C0 via hardware.training",
+    "labels": [
+     "binding.station",
+     "binding.training",
+     "host_states.source"
+    ]
+   }
+  },
+  {
+   "id": "biz.model_path.group",
+   "criterion": "R3.04",
+   "expected": "reject: binding group",
+   "actual": "reject: binding group",
+   "status": "PASS",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "error": "ValueError",
+   "detail": "binding group Mixed",
+   "changes": [
+    [
+     "business/inference_groups.csv",
+     "artifact",
+     "unsupported_path"
+    ]
+   ],
+   "template": "C",
+   "input_index": "ea963f37d0e2fb6cdeb07568f32c5d189f5f5bbcb4069e0a11c996bac195acea",
+   "binding": "7f17afeb45050f18ed3f7caf6e3e4c25f0f27ce5efdb62ce7149be53dc6eab8c"
+  },
+  {
+   "id": "biz.model_path.binding",
+   "criterion": "R3.04",
+   "expected": "reject: binding group",
+   "actual": "reject: binding group",
+   "status": "PASS",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "error": "ValueError",
+   "detail": "binding group Mixed",
+   "changes": [
+    [
+     "binding.json",
+     "artifact",
+     "unsupported_path"
+    ]
+   ],
+   "template": "C",
+   "input_index": "7e1c95a347d904c96b86403deb0fc093c2e33abe48dc4d8a42c918e9c41f41aa",
+   "binding": "40d86ea356c7f8f89f65042ebba322bacfd3d1e42a473b0373c4f6bc10af89c1"
+  },
+  {
+   "id": "biz.model_path.both",
+   "criterion": "R3.04",
+   "expected": "reject: model_path=",
+   "actual": "reject: model_path=",
+   "status": "PASS",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "error": "ValueError",
+   "detail": "C_crossday/inference_groups.Mixed.model_path='unsupported_path'; require registered ('artifact',)",
+   "changes": [
+    [
+     "business/inference_groups.csv",
+     "artifact",
+     "unsupported_path"
+    ],
+    [
+     "binding.json",
+     "artifact",
+     "unsupported_path"
+    ]
+   ],
+   "template": "C",
+   "input_index": "ea963f37d0e2fb6cdeb07568f32c5d189f5f5bbcb4069e0a11c996bac195acea",
+   "binding": "40d86ea356c7f8f89f65042ebba322bacfd3d1e42a473b0373c4f6bc10af89c1"
+  },
+  {
+   "id": "biz.power_key.source",
+   "criterion": "R3.04",
+   "expected": "reject: power_key=",
+   "actual": "reject: power_key=",
+   "status": "PASS",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "error": "ValueError",
+   "detail": "C_crossday/card_states.H01[3].power_key='explicit_other_inactive'; require pending_inactive",
+   "changes": [
+    [
+     "business/card_states.csv",
+     "pending_inactive",
+     "explicit_other_inactive"
+    ]
+   ],
+   "template": "C",
+   "input_index": "f13586c02c2530880f9b955ecc73bbc6b87f8db6b5430e62972d70afaf8122d9",
+   "binding": "7f17afeb45050f18ed3f7caf6e3e4c25f0f27ce5efdb62ce7149be53dc6eab8c"
+  },
+  {
+   "id": "biz.power_key.mismatch",
+   "criterion": "R3.04",
+   "expected": "reject: power_key=",
+   "actual": "reject: power_key=",
+   "status": "PASS",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "error": "ValueError",
+   "detail": "C_crossday/card_states.H01[3].power_key='pending_bare'; require pending_inactive",
+   "changes": [
+    [
+     "business/card_states.csv",
+     "pending_inactive",
+     "pending_bare"
+    ]
+   ],
+   "template": "C",
+   "input_index": "f795d2681e202379dc1594c6291bf92fce25fcecd97a7a5f9e42825e31e47968",
+   "binding": "7f17afeb45050f18ed3f7caf6e3e4c25f0f27ce5efdb62ce7149be53dc6eab8c"
+  },
+  {
+   "id": "biz.power_key.both",
+   "criterion": "R3.04",
+   "expected": "reject: power_key=",
+   "actual": "reject: power_key=",
+   "status": "PASS",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "error": "ValueError",
+   "detail": "C_crossday/card_states.H01[3].power_key='explicit_other_inactive'; require pending_inactive",
+   "changes": [
+    [
+     "business/card_states.csv",
+     "pending_inactive",
+     "explicit_other_inactive"
+    ]
+   ],
+   "template": "new_design.json",
+   "input_index": "f13586c02c2530880f9b955ecc73bbc6b87f8db6b5430e62972d70afaf8122d9",
+   "binding": "7f17afeb45050f18ed3f7caf6e3e4c25f0f27ce5efdb62ce7149be53dc6eab8c"
+  },
+  {
+   "id": "biz.power_key.template",
+   "criterion": "R3.04",
+   "expected": "reject: explicit_other_inactive",
+   "actual": "reject: explicit_other_inactive",
+   "status": "PASS",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "error": "ValueError",
+   "detail": "new_HW.json hardware: hardware.states_W.explicit_other_inactive=601 unknown or misplaced; use ['bare', 'idle', 'inactive', 'off', 'standby']",
+   "changes": [],
+   "template": "new_design.json",
+   "input_index": "7e1c95a347d904c96b86403deb0fc093c2e33abe48dc4d8a42c918e9c41f41aa",
+   "binding": "7f17afeb45050f18ed3f7caf6e3e4c25f0f27ce5efdb62ce7149be53dc6eab8c"
+  },
+  {
+   "id": "biz.sockets_placeholder",
+   "criterion": "R3.04",
+   "expected": "reject: sockets_placeholder",
+   "actual": "reject: sockets_placeholder",
+   "status": "PASS",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "error": "ValueError",
+   "detail": "binding.sockets_placeholder=true conflicts with H01 sockets=2",
+   "changes": [
+    [
+     "binding.json",
+     "false",
+     "true"
+    ]
+   ],
+   "template": "C",
+   "input_index": "7e1c95a347d904c96b86403deb0fc093c2e33abe48dc4d8a42c918e9c41f41aa",
+   "binding": "dce583294ba411b26d253a9ea562d5b9225843360c12bc628b630734d2555e6b"
+  },
+  {
+   "id": "biz.binding.unknown",
+   "criterion": "R3.04",
+   "expected": "reject: power_key",
+   "actual": "reject: power_key",
+   "status": "PASS",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "error": "ValueError",
+   "detail": "binding.json: missing=[] unknown=['power_key'] expected=['business_version', 'groups', 'profiles', 'sockets_placeholder', 'station', 'status', 'training']",
+   "changes": [
+    [
+     "binding.json",
+     "\"status\":",
+     "\"power_key\":\"other\", \"status\":"
+    ]
+   ],
+   "template": "C",
+   "input_index": "7e1c95a347d904c96b86403deb0fc093c2e33abe48dc4d8a42c918e9c41f41aa",
+   "binding": "5fd851399ab3a8e83ec0f8094b0bf3b236f388bd5b1a001fee2134f5b0e1cec3"
+  },
+  {
+   "id": "biz.template.unknown",
+   "criterion": "R3.04",
+   "expected": "reject: template N",
+   "actual": "reject: template N",
+   "status": "PASS",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "error": "ValueError",
+   "detail": "template N C1: 'other_5'; require pending_training_5 for annual B0",
+   "changes": [
+    [
+     "business/training_jobs.csv",
+     "pending_training_5",
+     "other_5"
+    ]
+   ],
+   "template": "C",
+   "input_index": "9f5a26f9ec11f8e575ab81466162b793dd90cc7b443d470cbe12c665c3efc122",
+   "binding": "7f17afeb45050f18ed3f7caf6e3e4c25f0f27ce5efdb62ce7149be53dc6eab8c"
+  },
+  {
+   "id": "biz.template.wrong_origin",
+   "criterion": "R3.04",
+   "expected": "reject: template_source",
+   "actual": "reject: template_source",
+   "status": "PASS",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "error": "ValueError",
+   "detail": "template_source C1 requires scenario",
+   "changes": [
+    [
+     "business/training_jobs.csv",
+     ",scenario,",
+     ",ad_hoc,"
+    ]
+   ],
+   "template": "C",
+   "input_index": "987ed35513f25bc98b7647f5f521d183836c25edbf0daa8f904b8b42b1df3ad3",
+   "binding": "7f17afeb45050f18ed3f7caf6e3e4c25f0f27ce5efdb62ce7149be53dc6eab8c"
+  },
+  {
+   "id": "biz.groups.alias",
+   "criterion": "R3.04",
+   "expected": "reject: deployment_id conflict",
+   "actual": "reject: deployment_id conflict",
+   "status": "PASS",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "error": "ValueError",
+   "detail": "deployment_id conflict",
+   "changes": [
+    [
+     "business/inference_groups.csv",
+     "deploy_Live",
+     "deploy_Mixed"
+    ]
+   ],
+   "template": "C",
+   "input_index": "dfec8e4b8e41c692926c68bbdd1f55c859e18b65b781abe13ece804ef6893eec",
+   "binding": "7f17afeb45050f18ed3f7caf6e3e4c25f0f27ce5efdb62ce7149be53dc6eab8c"
+  },
+  {
+   "id": "biz.instance.unknown_host",
+   "criterion": "R3.04",
+   "expected": "reject: inference allocation",
+   "actual": "reject: inference allocation",
+   "status": "PASS",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "error": "ValueError",
+   "detail": "inference allocation {'group_id': 'Mixed', 'instance_id': 'Mixed_000001', 'host_id': 'H99', 'slot': '0'}",
+   "changes": [
+    [
+     "business/inference_slots.csv",
+     "H03",
+     "H99"
+    ]
+   ],
+   "template": "C",
+   "input_index": "09e5ca7104d06555454bc605bfcc3d9a6b5f10000ef259a6f783501740f3cc06",
+   "binding": "7f17afeb45050f18ed3f7caf6e3e4c25f0f27ce5efdb62ce7149be53dc6eab8c"
+  },
+  {
+   "id": "biz.hardware.other",
+   "criterion": "R3.04",
+   "expected": "reject: conflict gpu_model",
+   "actual": "reject: conflict gpu_model",
+   "status": "PASS",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "error": "ValueError",
+   "detail": "host H01 conflict gpu_model='A100', requires 'B200'",
+   "changes": [
+    [
+     "business/hosts.csv",
+     "scenario_gpu",
+     "A100"
+    ],
+    [
+     "inventory.csv",
+     "scenario_gpu",
+     "A100"
+    ]
+   ],
+   "template": "C",
+   "input_index": "aaa209af5c9f1f9875b5233fa44ad2b725c1aaf4f6e6141600d14a4ce3a98319",
+   "binding": "7f17afeb45050f18ed3f7caf6e3e4c25f0f27ce5efdb62ce7149be53dc6eab8c"
+  },
+  {
+   "id": "biz.hardware.profile_only",
+   "criterion": "R3.04",
+   "expected": "reject: profile keys",
+   "actual": "reject: profile keys",
+   "status": "PASS",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "error": "ValueError",
+   "detail": "profile keys",
+   "changes": [
+    [
+     "binding.json",
+     "pending_profile",
+     "other"
+    ]
+   ],
+   "template": "C",
+   "input_index": "7e1c95a347d904c96b86403deb0fc093c2e33abe48dc4d8a42c918e9c41f41aa",
+   "binding": "3d876ec1fe3ee6ad94f6063e375db63af9416796a99416161c29008cb079751c"
+  },
+  {
+   "id": "biz.manifest.unknown",
+   "criterion": "R3.04",
+   "expected": "reject: extra",
+   "actual": "reject: extra",
+   "status": "PASS",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "error": "ValueError",
+   "detail": "business/manifest.json: missing=[] unknown=['extra'] expected=['timezone', 'source', 'mode', 'schema_version', 'policy_version', 'window_s', 'resolution_note', 'scenario_id', 'business_version', 'layout_version', 'facility_id', 'site_id', 'start', 'end']",
+   "changes": [
+    [
+     "business/manifest.json",
+     "\"timezone\":",
+     "\"extra\":2,\"timezone\":"
+    ]
+   ],
+   "template": "C",
+   "input_index": "ab51ff52694e984d1d48e3348b7fc8ddb19e988f243321051421d8275ea7cf79",
+   "binding": "7f17afeb45050f18ed3f7caf6e3e4c25f0f27ce5efdb62ce7149be53dc6eab8c"
+  },
+  {
+   "id": "biz.manifest.invalid_window_type",
+   "criterion": "R3.04",
+   "expected": "reject: manifest window_s",
+   "actual": "reject: manifest window_s",
+   "status": "PASS",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "error": "ValueError",
+   "detail": "manifest window_s=900.0",
+   "changes": [
+    [
+     "business/manifest.json",
+     "900",
+     "900.0"
+    ]
+   ],
+   "template": "C",
+   "input_index": "797e941023bb72a1af0ec8df88ab7c6f6255ea89a47073ea32cce5116e5e841f",
+   "binding": "7f17afeb45050f18ed3f7caf6e3e4c25f0f27ce5efdb62ce7149be53dc6eab8c"
+  },
+  {
+   "id": "biz.A.registry",
+   "criterion": "R3.04",
+   "expected": true,
+   "actual": true,
+   "status": "PASS",
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "registered": {
+    "groups": {
+     "G01": {
+      "key": [
+       "wl2_db697ce45a26cdc422184915",
+       "deploy_G01",
+       "G01"
+      ],
+      "model_path": "artifact",
+      "consumer": "S8R2.1 + raw_ratio_v2",
+      "selector": "groups.G01.profile/L/B"
+     }
+    },
+    "power_keys": {},
+    "template": "pending_training_<N> -> S01 F B0 + C0 via hardware.training",
+    "labels": [
+     "binding.station",
+     "binding.training",
+     "host_states.source"
+    ]
+   },
+   "binding": {
+    "business_version": "wl2_db697ce45a26cdc422184915",
+    "groups": [
+     {
+      "features_key": "pending_features_G01",
+      "group_id": "G01",
+      "model_path": "artifact",
+      "ref_id": "scenario_ref_G01"
+     }
+    ],
+    "profiles": [
+     "unspecified"
+    ],
+    "sockets_placeholder": true,
+    "station": "Require site, weather, catalog, state profile, effective planning rule and model versions from JointPower.",
+    "status": "pending",
+    "training": "pending_training_<actual total GPUs> / scenario. All require platform and workload matching."
+   },
+   "source_sha256": "21ebf26f438c7b5c1cb9f562afab350011264dc9375862b79000eedcbf9c7e27"
+  },
+  {
+   "id": "biz.B.registry",
+   "criterion": "R3.04",
+   "expected": true,
+   "actual": true,
+   "status": "PASS",
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "registered": {
+    "groups": {
+     "G01": {
+      "key": [
+       "wl2_400540cd1786673817ccbe6d",
+       "deploy_G01",
+       "G01"
+      ],
+      "model_path": "artifact",
+      "consumer": "S8R2.1 + raw_ratio_v2",
+      "selector": "groups.G01.profile/L/B"
+     }
+    },
+    "power_keys": {
+     "pending_bare": "states_W.bare"
+    },
+    "template": "pending_training_<N> -> S01 F B0 + C0 via hardware.training",
+    "labels": [
+     "binding.station",
+     "binding.training",
+     "host_states.source"
+    ]
+   },
+   "binding": {
+    "business_version": "wl2_400540cd1786673817ccbe6d",
+    "groups": [
+     {
+      "features_key": "pending_features_G01",
+      "group_id": "G01",
+      "model_path": "artifact",
+      "ref_id": "scenario_ref_G01"
+     }
+    ],
+    "profiles": [
+     "unspecified"
+    ],
+    "sockets_placeholder": true,
+    "station": "Require site, weather, catalog, state profile, effective planning rule and model versions from JointPower.",
+    "status": "pending",
+    "training": "pending_training_<actual total GPUs> / scenario. All require platform and workload matching."
+   },
+   "source_sha256": "969351c69651f34bd0018f3dbab29d31edea5cca3969e33e7c562f72750dfad5"
+  },
+  {
+   "id": "biz.cross_G01",
+   "criterion": "R3.04",
+   "expected": "reject: instance width G01",
+   "actual": "reject: instance width G01",
+   "status": "PASS",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "error": "ValueError",
+   "detail": "A_baseline_2025/groups.G01: instance width G01=4 requires 8",
+   "original": {
+    "G01": {
+     "profile": "P0016",
+     "L": "L3",
+     "B": "B3",
+     "features_key": "pending_features_G01",
+     "ref_id": "scenario_ref_G01",
+     "deployment_id": "deploy_G01",
+     "service_id": "service_G01",
+     "pool_mode": "shared"
+    }
+   },
+   "other": {
+    "G01": {
+     "profile": "P0010",
+     "L": "L3",
+     "B": "B3",
+     "features_key": "pending_features_G01",
+     "ref_id": "scenario_ref_G01",
+     "deployment_id": "deploy_G01",
+     "service_id": "service_G01",
+     "pool_mode": "shared"
+    }
+   },
+   "business_ids": [
+    "wl2_db697ce45a26cdc422184915",
+    "wl2_400540cd1786673817ccbe6d"
+   ]
+  },
+  {
+   "id": "biz.C.registry",
+   "criterion": "R3.04",
+   "expected": true,
+   "actual": true,
+   "status": "PASS",
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "registered": {
+    "groups": {
+     "Mixed": {
+      "key": [
+       "wl2_499059c07199d10e93e49eb6",
+       "deploy_Mixed",
+       "Mixed"
+      ],
+      "model_path": "artifact",
+      "consumer": "S8R2.1 + raw_ratio_v2",
+      "selector": "groups.Mixed.profile/L/B"
+     },
+     "Live": {
+      "key": [
+       "wl2_499059c07199d10e93e49eb6",
+       "deploy_Live",
+       "Live"
+      ],
+      "model_path": "artifact",
+      "consumer": "S8R2.1 + raw_ratio_v2",
+      "selector": "groups.Live.profile/L/B"
+     },
+     "Batch": {
+      "key": [
+       "wl2_499059c07199d10e93e49eb6",
+       "deploy_Batch",
+       "Batch"
+      ],
+      "model_path": "artifact",
+      "consumer": "S8R2.1 + raw_ratio_v2",
+      "selector": "groups.Batch.profile/L/B"
+     }
+    },
+    "power_keys": {
+     "pending_inactive": "states_W.inactive"
+    },
+    "template": "pending_training_<N> -> S01 F B0 + C0 via hardware.training",
+    "labels": [
+     "binding.station",
+     "binding.training",
+     "host_states.source"
+    ]
+   },
+   "binding": {
+    "business_version": "wl2_499059c07199d10e93e49eb6",
+    "groups": [
+     {
+      "features_key": "pending_features_Mixed",
+      "group_id": "Mixed",
+      "model_path": "artifact",
+      "ref_id": "scenario_ref_Mixed"
+     },
+     {
+      "features_key": "pending_features_Live",
+      "group_id": "Live",
+      "model_path": "artifact",
+      "ref_id": "scenario_ref_Live"
+     },
+     {
+      "features_key": "pending_features_Batch",
+      "group_id": "Batch",
+      "model_path": "artifact",
+      "ref_id": "scenario_ref_Batch"
+     }
+    ],
+    "profiles": [
+     "pending_profile"
+    ],
+    "sockets_placeholder": false,
+    "station": "Require site, weather, catalog, state profile, effective planning rule and model versions from JointPower.",
+    "status": "pending",
+    "training": "pending_training_<actual total GPUs> / scenario. All require platform and workload matching."
+   },
+   "source_sha256": "8cea053b04ee1cb040fa25da8c5a5c7f0a1b663ae63897d4008668bbb2a0c772"
+  },
+  {
+   "id": "biz.D.registry",
+   "criterion": "R3.04",
+   "expected": true,
+   "actual": true,
+   "status": "PASS",
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "registered": {
+    "groups": {
+     "Q1": {
+      "key": [
+       "wl2_75316875990b6f897bf6818d",
+       "deploy_Q1",
+       "Q1"
+      ],
+      "model_path": "artifact",
+      "consumer": "S8R2.1 + raw_ratio_v2",
+      "selector": "groups.Q1.profile/L/B"
+     }
+    },
+    "power_keys": {},
+    "template": "pending_training_<N> -> S01 F B0 + C0 via hardware.training",
+    "labels": [
+     "binding.station",
+     "binding.training",
+     "host_states.source"
+    ]
+   },
+   "binding": {
+    "business_version": "wl2_75316875990b6f897bf6818d",
+    "groups": [
+     {
+      "features_key": "pending_features",
+      "group_id": "Q1",
+      "model_path": "artifact",
+      "ref_id": "pending_reference"
+     }
+    ],
+    "profiles": [
+     "pending_profile"
+    ],
+    "sockets_placeholder": false,
+    "station": "Require site, weather, catalog, state profile, effective planning rule and model versions from JointPower.",
+    "status": "pending",
+    "training": "pending_training_<actual total GPUs> / scenario. All require platform and workload matching."
+   },
+   "source_sha256": "202d2e0b6ba3eab1a47085445c149c4e9b29adbe6abc6242d5dbe8edf2852838"
+  },
+  {
+   "id": "biz.groups.L.baseline",
+   "criterion": "R3.02",
+   "expected": "L1",
+   "actual": "L1",
+   "status": "PASS",
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "raw": "L1",
+   "observed": {
+    "Mixed": {
+     "L": "L1",
+     "B": "B3",
+     "card_group_W": 1500.0,
+     "k": 1.035958940951788,
+     "ref_W": 1911.433657498978,
+     "precap_W": 1980.1667875222438,
+     "concurrency": 128,
+     "L_model": "F_e3c4f0af9e06961f29af2899",
+     "B_model": "B3_extra_trees"
+    },
+    "Live": {
+     "L": "L1",
+     "B": "B3",
+     "card_group_W": 1500.0,
+     "k": 0.8838881679833799,
+     "ref_W": 1911.433657498978,
+     "precap_W": 1689.4935937485427,
+     "concurrency": 128,
+     "L_model": "F_e3c4f0af9e06961f29af2899",
+     "B_model": "B3_extra_trees"
+    },
+    "Batch": {
+     "L": "L1",
+     "B": "B3",
+     "card_group_W": 1500.0,
+     "k": 0.9560666251101215,
+     "ref_W": 1911.433657498978,
+     "precap_W": 1827.4579260469438,
+     "concurrency": 128,
+     "L_model": "F_e3c4f0af9e06961f29af2899",
+     "B_model": "B3_extra_trees"
+    }
+   },
+   "calls": {
+    "L": 3,
+    "B_batch": 3,
+    "B_rows": 3,
+    "raw_reuse": 1,
+    "instance_hours": 4,
+    "meter_vectors": 3
+   }
+  },
+  {
+   "id": "biz.groups.L.change",
+   "criterion": "R3.02",
+   "expected": "L0",
+   "actual": "L0",
+   "status": "PASS",
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "raw": "L0",
+   "observed": {
+    "Mixed": {
+     "L": "L1",
+     "B": "B3",
+     "card_group_W": 1500.0,
+     "k": 1.035958940951788,
+     "ref_W": 1911.433657498978,
+     "precap_W": 1980.1667875222438,
+     "concurrency": 128,
+     "L_model": "F_e3c4f0af9e06961f29af2899",
+     "B_model": "B3_extra_trees"
+    },
+    "Live": {
+     "L": "L0",
+     "B": "B3",
+     "card_group_W": 1500.0,
+     "k": 0.8838881679833799,
+     "ref_W": 1902.06103515625,
+     "precap_W": 1681.209243756829,
+     "concurrency": 128,
+     "L_model": "F_841a2fe9497f3a04d24e10a9",
+     "B_model": "B3_extra_trees"
+    },
+    "Batch": {
+     "L": "L1",
+     "B": "B3",
+     "card_group_W": 1500.0,
+     "k": 0.9560666251101215,
+     "ref_W": 1911.433657498978,
+     "precap_W": 1827.4579260469438,
+     "concurrency": 128,
+     "L_model": "F_e3c4f0af9e06961f29af2899",
+     "B_model": "B3_extra_trees"
+    }
+   },
+   "calls": {
+    "L": 3,
+    "B_batch": 3,
+    "B_rows": 3,
+    "raw_reuse": 1,
+    "instance_hours": 4,
+    "meter_vectors": 3
+   }
+  },
+  {
+   "id": "biz.groups.L.invalid",
+   "criterion": "R3.02",
+   "expected": "reject: groups.Live.L",
+   "actual": "reject: groups.Live.L",
+   "status": "PASS",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "error": "ValueError",
+   "detail": "C_crossday/groups.Live.L='not_registered': choose from ('L0', 'L0A', 'L1', 'L2', 'L3', 'L4')",
+   "raw": "not_registered"
+  },
+  {
+   "id": "biz.groups.L.omitted",
+   "criterion": "R3.02",
+   "expected": "reject: missing=",
+   "actual": "reject: missing=",
+   "status": "PASS",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "error": "ValueError",
+   "detail": "C_crossday/groups.Live: missing=['L'] unknown=[] expected=['features_key', 'ref_id', 'deployment_id', 'service_id', 'pool_mode', 'profile', 'L', 'B']"
+  },
+  {
+   "id": "biz.groups.B.baseline",
+   "criterion": "R3.02",
+   "expected": "B3",
+   "actual": "B3",
+   "status": "PASS",
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "raw": "B3",
+   "observed": {
+    "Mixed": {
+     "L": "L1",
+     "B": "B3",
+     "card_group_W": 1500.0,
+     "k": 1.035958940951788,
+     "ref_W": 1911.433657498978,
+     "precap_W": 1980.1667875222438,
+     "concurrency": 128,
+     "L_model": "F_e3c4f0af9e06961f29af2899",
+     "B_model": "B3_extra_trees"
+    },
+    "Live": {
+     "L": "L1",
+     "B": "B3",
+     "card_group_W": 1500.0,
+     "k": 0.8838881679833799,
+     "ref_W": 1911.433657498978,
+     "precap_W": 1689.4935937485427,
+     "concurrency": 128,
+     "L_model": "F_e3c4f0af9e06961f29af2899",
+     "B_model": "B3_extra_trees"
+    },
+    "Batch": {
+     "L": "L1",
+     "B": "B3",
+     "card_group_W": 1500.0,
+     "k": 0.9560666251101215,
+     "ref_W": 1911.433657498978,
+     "precap_W": 1827.4579260469438,
+     "concurrency": 128,
+     "L_model": "F_e3c4f0af9e06961f29af2899",
+     "B_model": "B3_extra_trees"
+    }
+   },
+   "calls": {
+    "L": 3,
+    "B_batch": 3,
+    "B_rows": 3,
+    "raw_reuse": 1,
+    "instance_hours": 4,
+    "meter_vectors": 3
+   }
+  },
+  {
+   "id": "biz.groups.B.change",
+   "criterion": "R3.02",
+   "expected": "B0",
+   "actual": "B0",
+   "status": "PASS",
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "raw": "B0",
+   "observed": {
+    "Mixed": {
+     "L": "L1",
+     "B": "B3",
+     "card_group_W": 1500.0,
+     "k": 1.035958940951788,
+     "ref_W": 1911.433657498978,
+     "precap_W": 1980.1667875222438,
+     "concurrency": 128,
+     "L_model": "F_e3c4f0af9e06961f29af2899",
+     "B_model": "B3_extra_trees"
+    },
+    "Live": {
+     "L": "L1",
+     "B": "B0",
+     "card_group_W": 1500.0,
+     "k": 1.0,
+     "ref_W": 1911.433657498978,
+     "precap_W": 1911.433657498978,
+     "concurrency": 128,
+     "L_model": "F_e3c4f0af9e06961f29af2899",
+     "B_model": "B0_constant"
+    },
+    "Batch": {
+     "L": "L1",
+     "B": "B3",
+     "card_group_W": 1500.0,
+     "k": 0.9560666251101215,
+     "ref_W": 1911.433657498978,
+     "precap_W": 1827.4579260469438,
+     "concurrency": 128,
+     "L_model": "F_e3c4f0af9e06961f29af2899",
+     "B_model": "B3_extra_trees"
+    }
+   },
+   "calls": {
+    "L": 3,
+    "B_batch": 3,
+    "B_rows": 3,
+    "raw_reuse": 1,
+    "instance_hours": 4,
+    "meter_vectors": 3
+   }
+  },
+  {
+   "id": "biz.groups.B.invalid",
+   "criterion": "R3.02",
+   "expected": "reject: groups.Live.B",
+   "actual": "reject: groups.Live.B",
+   "status": "PASS",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "error": "ValueError",
+   "detail": "C_crossday/groups.Live.B='not_registered': choose from ('B0', 'B1', 'B2', 'B3', 'B4', 'B5')",
+   "raw": "not_registered"
+  },
+  {
+   "id": "biz.groups.B.omitted",
+   "criterion": "R3.02",
+   "expected": "reject: missing=",
+   "actual": "reject: missing=",
+   "status": "PASS",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "error": "ValueError",
+   "detail": "C_crossday/groups.Live: missing=['B'] unknown=[] expected=['features_key', 'ref_id', 'deployment_id', 'service_id', 'pool_mode', 'profile', 'L', 'B']"
+  },
+  {
+   "id": "biz.groups.profile.baseline",
+   "criterion": "R3.02",
+   "expected": 128,
+   "actual": 128,
+   "status": "PASS",
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "raw": "P0399",
+   "observed": {
+    "Mixed": {
+     "L": "L1",
+     "B": "B3",
+     "card_group_W": 1500.0,
+     "k": 1.035958940951788,
+     "ref_W": 1911.433657498978,
+     "precap_W": 1980.1667875222438,
+     "concurrency": 128,
+     "L_model": "F_e3c4f0af9e06961f29af2899",
+     "B_model": "B3_extra_trees"
+    },
+    "Live": {
+     "L": "L1",
+     "B": "B3",
+     "card_group_W": 1500.0,
+     "k": 0.8838881679833799,
+     "ref_W": 1911.433657498978,
+     "precap_W": 1689.4935937485427,
+     "concurrency": 128,
+     "L_model": "F_e3c4f0af9e06961f29af2899",
+     "B_model": "B3_extra_trees"
+    },
+    "Batch": {
+     "L": "L1",
+     "B": "B3",
+     "card_group_W": 1500.0,
+     "k": 0.9560666251101215,
+     "ref_W": 1911.433657498978,
+     "precap_W": 1827.4579260469438,
+     "concurrency": 128,
+     "L_model": "F_e3c4f0af9e06961f29af2899",
+     "B_model": "B3_extra_trees"
+    }
+   },
+   "calls": {
+    "L": 3,
+    "B_batch": 3,
+    "B_rows": 3,
+    "raw_reuse": 1,
+    "instance_hours": 4,
+    "meter_vectors": 3
+   }
+  },
+  {
+   "id": "biz.groups.profile.change",
+   "criterion": "R3.02",
+   "expected": 64,
+   "actual": 64,
+   "status": "PASS",
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "raw": "P0399_copy",
+   "observed": {
+    "Mixed": {
+     "L": "L1",
+     "B": "B3",
+     "card_group_W": 1500.0,
+     "k": 1.035958940951788,
+     "ref_W": 1911.433657498978,
+     "precap_W": 1980.1667875222438,
+     "concurrency": 128,
+     "L_model": "F_e3c4f0af9e06961f29af2899",
+     "B_model": "B3_extra_trees"
+    },
+    "Live": {
+     "L": "L1",
+     "B": "B3",
+     "card_group_W": 1500.0,
+     "k": 0.8841249804000921,
+     "ref_W": 1831.9189746585266,
+     "precap_W": 1619.6453275645267,
+     "concurrency": 64,
+     "L_model": "F_e3c4f0af9e06961f29af2899",
+     "B_model": "B3_extra_trees"
+    },
+    "Batch": {
+     "L": "L1",
+     "B": "B3",
+     "card_group_W": 1500.0,
+     "k": 0.9560666251101215,
+     "ref_W": 1911.433657498978,
+     "precap_W": 1827.4579260469438,
+     "concurrency": 128,
+     "L_model": "F_e3c4f0af9e06961f29af2899",
+     "B_model": "B3_extra_trees"
+    }
+   },
+   "calls": {
+    "L": 3,
+    "B_batch": 3,
+    "B_rows": 3,
+    "raw_reuse": 1,
+    "instance_hours": 4,
+    "meter_vectors": 3
+   }
+  },
+  {
+   "id": "biz.groups.profile.invalid",
+   "criterion": "R3.02",
+   "expected": "reject: groups.Live.profile",
+   "actual": "reject: groups.Live.profile",
+   "status": "PASS",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "error": "ValueError",
+   "detail": "C_crossday/groups.Live.profile='not_registered': require an entry in profiles",
+   "raw": "not_registered"
+  },
+  {
+   "id": "biz.groups.profile.omitted",
+   "criterion": "R3.02",
+   "expected": "reject: missing=",
+   "actual": "reject: missing=",
+   "status": "PASS",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "error": "ValueError",
+   "detail": "C_crossday/groups.Live: missing=['profile'] unknown=[] expected=['features_key', 'ref_id', 'deployment_id', 'service_id', 'pool_mode', 'profile', 'L', 'B']"
+  },
+  {
+   "id": "biz.features_key.conflict",
+   "criterion": "R3.04",
+   "expected": "reject: deployment conflict Live/features_key",
+   "actual": "reject: deployment conflict Live/features_key",
+   "status": "PASS",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "error": "ValueError",
+   "detail": "C_crossday/groups.Live: deployment conflict Live/features_key='other'; require upstream 'pending_features_Live'",
+   "raw": "other"
+  },
+  {
+   "id": "biz.features_key.missing",
+   "criterion": "R3.04",
+   "expected": "reject: missing=",
+   "actual": "reject: missing=",
+   "status": "PASS",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "error": "ValueError",
+   "detail": "C_crossday/groups.Live: missing=['features_key'] unknown=[] expected=['features_key', 'ref_id', 'deployment_id', 'service_id', 'pool_mode', 'profile', 'L', 'B']"
+  },
+  {
+   "id": "biz.ref_id.conflict",
+   "criterion": "R3.04",
+   "expected": "reject: deployment conflict Live/ref_id",
+   "actual": "reject: deployment conflict Live/ref_id",
+   "status": "PASS",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "error": "ValueError",
+   "detail": "C_crossday/groups.Live: deployment conflict Live/ref_id='other'; require upstream 'scenario_ref_Live'",
+   "raw": "other"
+  },
+  {
+   "id": "biz.ref_id.missing",
+   "criterion": "R3.04",
+   "expected": "reject: missing=",
+   "actual": "reject: missing=",
+   "status": "PASS",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "error": "ValueError",
+   "detail": "C_crossday/groups.Live: missing=['ref_id'] unknown=[] expected=['features_key', 'ref_id', 'deployment_id', 'service_id', 'pool_mode', 'profile', 'L', 'B']"
+  },
+  {
+   "id": "biz.deployment_id.conflict",
+   "criterion": "R3.04",
+   "expected": "reject: deployment conflict Live/deployment_id",
+   "actual": "reject: deployment conflict Live/deployment_id",
+   "status": "PASS",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "error": "ValueError",
+   "detail": "C_crossday/groups.Live: deployment conflict Live/deployment_id='other'; require upstream 'deploy_Live'",
+   "raw": "other"
+  },
+  {
+   "id": "biz.deployment_id.missing",
+   "criterion": "R3.04",
+   "expected": "reject: missing=",
+   "actual": "reject: missing=",
+   "status": "PASS",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "error": "ValueError",
+   "detail": "C_crossday/groups.Live: missing=['deployment_id'] unknown=[] expected=['features_key', 'ref_id', 'deployment_id', 'service_id', 'pool_mode', 'profile', 'L', 'B']"
+  },
+  {
+   "id": "biz.service_id.conflict",
+   "criterion": "R3.04",
+   "expected": "reject: deployment conflict Live/service_id",
+   "actual": "reject: deployment conflict Live/service_id",
+   "status": "PASS",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "error": "ValueError",
+   "detail": "C_crossday/groups.Live: deployment conflict Live/service_id='other'; require upstream 'service_Live'",
+   "raw": "other"
+  },
+  {
+   "id": "biz.service_id.missing",
+   "criterion": "R3.04",
+   "expected": "reject: missing=",
+   "actual": "reject: missing=",
+   "status": "PASS",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "error": "ValueError",
+   "detail": "C_crossday/groups.Live: missing=['service_id'] unknown=[] expected=['features_key', 'ref_id', 'deployment_id', 'service_id', 'pool_mode', 'profile', 'L', 'B']"
+  },
+  {
+   "id": "biz.pool_mode.conflict",
+   "criterion": "R3.04",
+   "expected": "reject: deployment conflict Live/pool_mode",
+   "actual": "reject: deployment conflict Live/pool_mode",
+   "status": "PASS",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "error": "ValueError",
+   "detail": "C_crossday/groups.Live: deployment conflict Live/pool_mode='other'; require upstream 'online_only'",
+   "raw": "other"
+  },
+  {
+   "id": "biz.pool_mode.missing",
+   "criterion": "R3.04",
+   "expected": "reject: missing=",
+   "actual": "reject: missing=",
+   "status": "PASS",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "error": "ValueError",
+   "detail": "C_crossday/groups.Live: missing=['pool_mode'] unknown=[] expected=['features_key', 'ref_id', 'deployment_id', 'service_id', 'pool_mode', 'profile', 'L', 'B']"
+  },
+  {
+   "id": "biz.L.duplicate",
+   "criterion": "R3.02",
+   "expected": "reject: L/B permitted only",
+   "actual": "reject: L/B permitted only",
+   "status": "PASS",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "error": "ValueError",
+   "detail": "C_crossday/profiles.P0399: L/B permitted only at groups.Mixed"
+  },
+  {
+   "id": "biz.B.duplicate",
+   "criterion": "R3.02",
+   "expected": "reject: L/B permitted only",
+   "actual": "reject: L/B permitted only",
+   "status": "PASS",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "error": "ValueError",
+   "detail": "C_crossday/profiles.P0399: L/B permitted only at groups.Mixed"
+  },
+  {
+   "id": "biz.wrong_level.limit_W",
+   "criterion": "R3.02",
+   "expected": "reject: limit_W",
+   "actual": "reject: limit_W",
+   "status": "PASS",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "error": "ValueError",
+   "detail": "bad.limit_W=500 unknown field, correction: hardware.limit_W",
+   "raw": 500,
+   "ignored_by_old": true
+  },
+  {
+   "id": "biz.wrong_level.actions",
+   "criterion": "R3.02",
+   "expected": "reject: actions",
+   "actual": "reject: actions",
+   "status": "PASS",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "error": "ValueError",
+   "detail": "bad.actions=[] unknown field, correction: no annual actions",
+   "raw": [],
+   "ignored_by_old": true
+  },
+  {
+   "id": "biz.wrong_level.weather",
+   "criterion": "R3.02",
+   "expected": "reject: weather",
+   "actual": "reject: weather",
+   "status": "PASS",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "error": "ValueError",
+   "detail": "bad.weather='alternative' unknown field, correction: site.spec.weather_source (locked)",
+   "raw": "alternative",
+   "ignored_by_old": true
+  },
+  {
+   "id": "biz.wrong_level.hours",
+   "criterion": "R3.02",
+   "expected": "reject: hours",
+   "actual": "reject: hours",
+   "status": "PASS",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "error": "ValueError",
+   "detail": "bad.hours=1 unknown field, correction: --hours",
+   "raw": 1,
+   "ignored_by_old": true
+  },
+  {
+   "id": "biz.wrong_level.stress",
+   "criterion": "R3.02",
+   "expected": "reject: stress",
+   "actual": "reject: stress",
+   "status": "PASS",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "error": "ValueError",
+   "detail": "bad.stress='low' unknown field, correction: --stress",
+   "raw": "low",
+   "ignored_by_old": true
+  },
+  {
+   "id": "biz.wrong_level.emit_host_power",
+   "criterion": "R3.02",
+   "expected": "reject: emit_host_power",
+   "actual": "reject: emit_host_power",
+   "status": "PASS",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "error": "ValueError",
+   "detail": "bad.emit_host_power=True unknown field, correction: --emit-host-power",
+   "raw": true,
+   "ignored_by_old": true
+  },
+  {
+   "id": "biz.foreign.scenario_id",
+   "criterion": "R3.04",
+   "expected": "reject: binding scenario_id",
+   "actual": "reject: binding scenario_id",
+   "status": "PASS",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "error": "ValueError",
+   "detail": "binding scenario_id",
+   "raw": "foreign"
+  },
+  {
+   "id": "biz.foreign.layout_version",
+   "criterion": "R3.04",
+   "expected": "reject: binding layout_version",
+   "actual": "reject: binding layout_version",
+   "status": "PASS",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "error": "ValueError",
+   "detail": "binding layout_version",
+   "raw": "x"
+  },
+  {
+   "id": "biz.foreign.business_version",
+   "criterion": "R3.04",
+   "expected": "reject: binding business_version",
+   "actual": "reject: binding business_version",
+   "status": "PASS",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "error": "ValueError",
+   "detail": "binding business_version",
+   "raw": "wl_x"
+  },
+  {
+   "id": "biz.hardware.baseline",
+   "criterion": "R3.01",
+   "expected": 750,
+   "actual": 750,
+   "status": "PASS",
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "source_file": "hosts_C.json"
+  },
+  {
+   "id": "biz.hardware.change",
+   "criterion": "R3.01",
+   "expected": 650,
+   "actual": 650,
+   "status": "PASS",
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "source_file": "hardware.json",
+   "changed_key": "limit_W"
+  },
+  {
+   "id": "biz.hardware.omitted",
+   "criterion": "R3.01",
+   "expected": "reject: hardware",
+   "actual": "reject: hardware",
+   "status": "PASS",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "error": "ValueError",
+   "detail": "bad missing fields: ['hardware']"
+  },
+  {
+   "id": "biz.hardware.invalid",
+   "criterion": "R3.01",
+   "expected": "reject: hardware",
+   "actual": "reject: hardware",
+   "status": "PASS",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "error": "ValueError",
+   "detail": "bad.hardware=False expected text"
+  },
+  {
+   "id": "biz.site.baseline",
+   "criterion": "R3.01",
+   "expected": 0.95,
+   "actual": 0.95,
+   "status": "PASS",
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "source_file": "site_C.json"
+  },
+  {
+   "id": "biz.site.change",
+   "criterion": "R3.01",
+   "expected": 0.9,
+   "actual": 0.9,
+   "status": "PASS",
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "source_file": "site.json",
+   "changed_key": "eta_IT"
+  },
+  {
+   "id": "biz.site.omitted",
+   "criterion": "R3.01",
+   "expected": "reject: site",
+   "actual": "reject: site",
+   "status": "PASS",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "error": "ValueError",
+   "detail": "bad missing fields: ['site']"
+  },
+  {
+   "id": "biz.site.invalid",
+   "criterion": "R3.01",
+   "expected": "reject: site",
+   "actual": "reject: site",
+   "status": "PASS",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "error": "ValueError",
+   "detail": "bad.site=False expected text"
+  },
+  {
+   "id": "biz.locked.source",
+   "criterion": "R3.01",
+   "expected": "reject: unregistered source",
+   "actual": "reject: unregistered source",
+   "status": "PASS",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "error": "ValueError",
+   "detail": "unregistered source or digest"
+  },
+  {
+   "id": "biz.locked.sha256",
+   "criterion": "R3.01",
+   "expected": "reject: unregistered source",
+   "actual": "reject: unregistered source",
+   "status": "PASS",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "error": "ValueError",
+   "detail": "unregistered source or digest"
+  },
+  {
+   "id": "biz.locked.version",
+   "criterion": "R3.01",
+   "expected": "reject: binding version",
+   "actual": "reject: binding version",
+   "status": "PASS",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "error": "ValueError",
+   "detail": "binding version"
+  },
+  {
+   "id": "biz.notes.baseline",
+   "criterion": "R3.01",
+   "expected": {
+    "project": "test"
+   },
+   "actual": {
+    "project": "test"
+   },
+   "status": "PASS",
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "same_physical_view": true
+  },
+  {
+   "id": "biz.notes.change",
+   "criterion": "R3.01",
+   "expected": {
+    "project": "other"
+   },
+   "actual": {
+    "project": "other"
+   },
+   "status": "PASS",
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "same_physical_view": true
+  },
+  {
+   "id": "biz.notes.omitted",
+   "criterion": "R3.01",
+   "expected": null,
+   "actual": null,
+   "status": "PASS",
+   "negative": false,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "same_physical_view": true
+  },
+  {
+   "id": "biz.notes.invalid",
+   "criterion": "R3.01",
+   "expected": "reject: notes:",
+   "actual": "reject: notes:",
+   "status": "PASS",
+   "negative": true,
+   "command": "python -B -X utf8 tests/biz_binding.py",
+   "error": "ValueError",
+   "detail": "notes: text values only"
+  }
+ ],
+ "production": {
+  "business.py": "ae924d98ebddd0b12ec7a29e21ff71d05cf53ee754502f03c83e724a65a970eb",
+  "bridge.py": "b8cdf580de71846b7814e8a861c39e0773eab78d341216f993952297f1d6e884",
+  "hosts.py": "808adcec199d0993e6a1d77263e5e6ec64929665c729fc616ed6afcbea1cff52",
+  "profiles.py": "a3df682b136c319dea23d7b583e334ef74dce04edcb753c6bd93786348953cd8",
+  "plant.py": "e2cb7865a5774e13065507f9b6374858c3b7601a5df1442f6ed325e7c553ad8f"
+ }
+}

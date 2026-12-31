@@ -1,0 +1,780 @@
+{
+ "status": "PASS",
+ "cases": [
+  {
+   "id": "fault_J03_zero",
+   "criterion": "R6.03",
+   "status": "PASS",
+   "expected": "zero rejections",
+   "actual": {
+    "item": "J03",
+    "status": "FAIL",
+    "total": "FAIL",
+    "reason": "ValueError: zero rejections"
+   },
+   "negative": true,
+   "entry": "independent acceptance guard",
+   "exit": 1,
+   "command": [
+    "python",
+    "-I",
+    "-S",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/evidence.py",
+    "J03",
+    "ROOT/JointPower/step2/revision_1_1/local/faults_29620/J03_zero.json"
+   ],
+   "input": "28392be1ea74e6f6cb9e4eb185dbca79ec01e8a337539b66fba1389745152ba9",
+   "mutated": "6a4a519ab6e988dab62e3e142b2b1fcaeb28c4dca51419aaff64080412650cc2",
+   "restored": "28392be1ea74e6f6cb9e4eb185dbca79ec01e8a337539b66fba1389745152ba9",
+   "tested_after_repair": 18,
+   "log": "2a34a15af9f22a7fc9e233d3056651be1a30c4ecb630b66e93c808be09d87aa0"
+  },
+  {
+   "id": "fault_J04_zero",
+   "criterion": "R6.03",
+   "status": "PASS",
+   "expected": "zero rejections",
+   "actual": {
+    "item": "J04",
+    "status": "FAIL",
+    "total": "FAIL",
+    "reason": "ValueError: zero rejections"
+   },
+   "negative": true,
+   "entry": "independent acceptance guard",
+   "exit": 1,
+   "command": [
+    "python",
+    "-I",
+    "-S",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/evidence.py",
+    "J04",
+    "ROOT/JointPower/step2/revision_1_1/local/faults_29620/J04_zero.json"
+   ],
+   "input": "28392be1ea74e6f6cb9e4eb185dbca79ec01e8a337539b66fba1389745152ba9",
+   "mutated": "6a4a519ab6e988dab62e3e142b2b1fcaeb28c4dca51419aaff64080412650cc2",
+   "restored": "28392be1ea74e6f6cb9e4eb185dbca79ec01e8a337539b66fba1389745152ba9",
+   "tested_after_repair": 95,
+   "log": "15d4c993edf31144f858896f373f25ce8cae3c2b9b683f703d649ca3022c9f0f"
+  },
+  {
+   "id": "fault_status",
+   "criterion": "R6.03",
+   "status": "PASS",
+   "expected": "state status",
+   "actual": {
+    "item": "J08",
+    "status": "FAIL",
+    "total": "FAIL",
+    "reason": "ValueError: state status"
+   },
+   "negative": true,
+   "entry": "independent acceptance guard",
+   "exit": 1,
+   "command": [
+    "python",
+    "-I",
+    "-S",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/evidence.py",
+    "J08",
+    "ROOT/JointPower/step2/revision_1_1/local/faults_29620/status.json"
+   ],
+   "input": "7093f07214f5aa75947566fe8e84d7f5d9a592388bb9fbe16c2d8a1b1c461ab1",
+   "mutated": "52b5e9d4d6ca462c0065f2db1bf6f25800a0b9dda8d02f966d2938674b7c5c12",
+   "restored": "7093f07214f5aa75947566fe8e84d7f5d9a592388bb9fbe16c2d8a1b1c461ab1",
+   "tested_after_repair": 9,
+   "log": "c77eae915ee977691bb71ff970563e574d95b4f2bee54e4f6c5e35e2c68c877d"
+  },
+  {
+   "id": "fault_empty",
+   "criterion": "R6.03",
+   "status": "PASS",
+   "expected": "state matches",
+   "actual": {
+    "item": "J08",
+    "status": "FAIL",
+    "total": "FAIL",
+    "reason": "ValueError: state matches"
+   },
+   "negative": true,
+   "entry": "independent acceptance guard",
+   "exit": 1,
+   "command": [
+    "python",
+    "-I",
+    "-S",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/evidence.py",
+    "J08",
+    "ROOT/JointPower/step2/revision_1_1/local/faults_29620/empty.json"
+   ],
+   "input": "7093f07214f5aa75947566fe8e84d7f5d9a592388bb9fbe16c2d8a1b1c461ab1",
+   "mutated": "9c6b2d71dc86e04b045c86059f95b9a3f314d6446f6669a140b6e5ce7fbd1cf1",
+   "restored": "7093f07214f5aa75947566fe8e84d7f5d9a592388bb9fbe16c2d8a1b1c461ab1",
+   "tested_after_repair": 9,
+   "log": "ddaef3ee3c020d085f6bc1e4371699f614f72ed25e5d0dc5a5ad40cd8896b7f8"
+  },
+  {
+   "id": "fault_onebyte",
+   "criterion": "R6.03",
+   "status": "PASS",
+   "expected": "BadGzipFile",
+   "actual": {
+    "item": "J10",
+    "status": "FAIL",
+    "total": "FAIL",
+    "reason": "BadGzipFile: Not a gzipped file (b'x')"
+   },
+   "negative": true,
+   "entry": "independent acceptance guard",
+   "exit": 1,
+   "command": [
+    "python",
+    "-I",
+    "-S",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/evidence.py",
+    "J10",
+    "ROOT/JointPower/step2/revision_1_1/local/faults_29620/onebyte.gz"
+   ],
+   "input": "aae504e627dadbf0e239f4d1c2eba3a34a7e80fcd19d2c24581e7d5001456b18",
+   "mutated": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+   "restored": "aae504e627dadbf0e239f4d1c2eba3a34a7e80fcd19d2c24581e7d5001456b18",
+   "tested_after_repair": 4,
+   "log": "1ff3449ab0df847acdec1753bde125733dd7d77f29304c77c18f7b6dc7e7fd35"
+  },
+  {
+   "id": "fault_failed_log",
+   "criterion": "R6.03",
+   "status": "PASS",
+   "expected": "JSONDecodeError",
+   "actual": {
+    "item": "J01",
+    "status": "FAIL",
+    "total": "FAIL",
+    "reason": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+   },
+   "negative": true,
+   "entry": "independent acceptance guard",
+   "exit": 1,
+   "command": [
+    "python",
+    "-I",
+    "-S",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/evidence.py",
+    "J01",
+    "ROOT/JointPower/step2/revision_1_1/local/faults_29620/failed_log.log"
+   ],
+   "input": "b6438ee0d6fd91749a10763c43c0cb395225c575798e4e45bcc0f184da86e840",
+   "mutated": "4ccfeeabb77b70be2886a7504dcc4d2d21dfd39ecd90984835197f67df0f5cba",
+   "restored": "b6438ee0d6fd91749a10763c43c0cb395225c575798e4e45bcc0f184da86e840",
+   "tested_after_repair": 4,
+   "log": "ac918a577906496db3c07870919d9183d497a86c3661eb418ee3f3dd3cc8b3cb"
+  },
+  {
+   "id": "fault_quarter",
+   "criterion": "R6.04",
+   "status": "PASS",
+   "expected": "quarter count",
+   "actual": {
+    "item": "quarter",
+    "status": "FAIL",
+    "total": "FAIL",
+    "reason": "ValueError: quarter count"
+   },
+   "negative": true,
+   "entry": "independent acceptance guard",
+   "exit": 1,
+   "command": [
+    "python",
+    "-I",
+    "-S",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/evidence.py",
+    "quarter",
+    "ROOT/JointPower/step2/revision_1_1/local/faults_29620/quarter.csv"
+   ],
+   "input": "4f9c0ef786811c806a36972d6d35430cceb7ceda8c064961e3ce88509dba67f5",
+   "mutated": "e82510166de3835fb7389ef82fbc5bf75b11c8314804e9c78a693f7a88b6408a",
+   "restored": "4f9c0ef786811c806a36972d6d35430cceb7ceda8c064961e3ce88509dba67f5",
+   "tested_after_repair": 288,
+   "log": "c5825d90b89f9c93e0f3067e60aed1be221a48fff2c80426f162ba9b166b2a44"
+  },
+  {
+   "id": "fault_hour",
+   "criterion": "R6.04",
+   "status": "PASS",
+   "expected": "hour count",
+   "actual": {
+    "item": "hour",
+    "status": "FAIL",
+    "total": "FAIL",
+    "reason": "ValueError: hour count"
+   },
+   "negative": true,
+   "entry": "independent acceptance guard",
+   "exit": 1,
+   "command": [
+    "python",
+    "-I",
+    "-S",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/evidence.py",
+    "hour",
+    "ROOT/JointPower/step2/revision_1_1/local/faults_29620/hour.csv"
+   ],
+   "input": "317966b2b040f7deaf6105f1b7b44b80aa68bf04d6f9b8a9e90ccecf02c0b2cb",
+   "mutated": "80e15c0d4d60d91437d4b363f17727e52ecf0cf7c6eced9348eb5d92187a76e2",
+   "restored": "317966b2b040f7deaf6105f1b7b44b80aa68bf04d6f9b8a9e90ccecf02c0b2cb",
+   "tested_after_repair": 288,
+   "log": "224fbf5ecbff96a7694407236bbacd63bb3cc552d7f0d6f572b546d9d822cd7f"
+  },
+  {
+   "id": "fault_balance",
+   "criterion": "R6.04",
+   "status": "PASS",
+   "expected": "component sum",
+   "actual": {
+    "item": "quarter",
+    "status": "FAIL",
+    "total": "FAIL",
+    "reason": "ValueError: component sum"
+   },
+   "negative": true,
+   "entry": "independent acceptance guard",
+   "exit": 1,
+   "command": [
+    "python",
+    "-I",
+    "-S",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/evidence.py",
+    "quarter",
+    "ROOT/JointPower/step2/revision_1_1/local/faults_29620/balance.csv"
+   ],
+   "input": "4f9c0ef786811c806a36972d6d35430cceb7ceda8c064961e3ce88509dba67f5",
+   "mutated": "7828536ff0f868f2e61c7923269584827f96215cd5d1efba1495c4da4a8b0302",
+   "restored": "4f9c0ef786811c806a36972d6d35430cceb7ceda8c064961e3ce88509dba67f5",
+   "tested_after_repair": 288,
+   "log": "822918f5767ec3786a33e5389680e49665420ea3edfd0e7da1765e2dd742f23b"
+  },
+  {
+   "id": "fault_peak",
+   "criterion": "R6.04",
+   "status": "PASS",
+   "expected": "peak value",
+   "actual": {
+    "item": "summary",
+    "status": "FAIL",
+    "total": "FAIL",
+    "reason": "ValueError: peak value"
+   },
+   "negative": true,
+   "entry": "independent acceptance guard",
+   "exit": 1,
+   "command": [
+    "python",
+    "-I",
+    "-S",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/evidence.py",
+    "summary",
+    "ROOT/JointPower/step2/revision_1_1/local/faults_29620/peak.json"
+   ],
+   "input": "7afd47b0d2815703da42aada1e1c6234ea349ee0a74f9215520093563bbdd07e",
+   "mutated": "e50bdc63048aa340b0938351a64f047e377e600795da57bc543b53b59cbfb2bc",
+   "restored": "7afd47b0d2815703da42aada1e1c6234ea349ee0a74f9215520093563bbdd07e",
+   "tested_after_repair": 288,
+   "log": "e6b289d53c65098268d77319c667aaa1528848b6243043771493deb9fe34fc7a"
+  },
+  {
+   "id": "fault_ties",
+   "criterion": "R6.04",
+   "status": "PASS",
+   "expected": "peak ties",
+   "actual": {
+    "item": "summary",
+    "status": "FAIL",
+    "total": "FAIL",
+    "reason": "ValueError: peak ties"
+   },
+   "negative": true,
+   "entry": "independent acceptance guard",
+   "exit": 1,
+   "command": [
+    "python",
+    "-I",
+    "-S",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/evidence.py",
+    "summary",
+    "ROOT/JointPower/step2/revision_1_1/local/faults_29620/ties.json"
+   ],
+   "input": "7afd47b0d2815703da42aada1e1c6234ea349ee0a74f9215520093563bbdd07e",
+   "mutated": "f3b5e79606b4f22881d73bf17bc3a43ca022104fe96dbcf7b98920509e27a502",
+   "restored": "7afd47b0d2815703da42aada1e1c6234ea349ee0a74f9215520093563bbdd07e",
+   "tested_after_repair": 288,
+   "log": "7c1f20d9a8e001b58a978b876afdec36fdd2a3f0b64b16c6512305c66449c020"
+  },
+  {
+   "id": "fault_supply",
+   "criterion": "R6.04",
+   "status": "PASS",
+   "expected": "cooling flag",
+   "actual": {
+    "item": "summary",
+    "status": "FAIL",
+    "total": "FAIL",
+    "reason": "ValueError: cooling flag"
+   },
+   "negative": true,
+   "entry": "independent acceptance guard",
+   "exit": 1,
+   "command": [
+    "python",
+    "-I",
+    "-S",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/evidence.py",
+    "summary",
+    "ROOT/JointPower/step2/revision_1_1/local/faults_29620/supply.json"
+   ],
+   "input": "7afd47b0d2815703da42aada1e1c6234ea349ee0a74f9215520093563bbdd07e",
+   "mutated": "32f74a526d3e4c826b798bf9a692b9c9415d2d29fdfa79e264f819f7933065bf",
+   "restored": "7afd47b0d2815703da42aada1e1c6234ea349ee0a74f9215520093563bbdd07e",
+   "tested_after_repair": 288,
+   "log": "93a1e701326e0cbe650139b78c9239ee71627d726775eb782ac0f7992cfbc32c"
+  },
+  {
+   "id": "fault_old",
+   "criterion": "R6.04",
+   "status": "PASS",
+   "expected": "old summary",
+   "actual": {
+    "item": "summary",
+    "status": "FAIL",
+    "total": "FAIL",
+    "reason": "ValueError: old summary"
+   },
+   "negative": true,
+   "entry": "independent acceptance guard",
+   "exit": 1,
+   "command": [
+    "python",
+    "-I",
+    "-S",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/evidence.py",
+    "summary",
+    "ROOT/JointPower/step2/revision_1_1/local/faults_29620/old.json"
+   ],
+   "input": "7afd47b0d2815703da42aada1e1c6234ea349ee0a74f9215520093563bbdd07e",
+   "mutated": "cd6a7acd6fbcfd46916a66a7d975408fda67e78f0a5ce88906abccaa25c556d9",
+   "restored": "7afd47b0d2815703da42aada1e1c6234ea349ee0a74f9215520093563bbdd07e",
+   "tested_after_repair": 288,
+   "log": "bdb5261af6df07caf06658ef5b9219258e1d43e09491ddf8bd6f753dd59a7a0a"
+  },
+  {
+   "id": "fault_missing_track",
+   "criterion": "R6.04",
+   "status": "PASS",
+   "expected": "track set",
+   "actual": {
+    "item": "tracks",
+    "status": "FAIL",
+    "total": "FAIL",
+    "reason": "ValueError: track set"
+   },
+   "negative": true,
+   "entry": "independent acceptance guard",
+   "exit": 1,
+   "command": [
+    "python",
+    "-I",
+    "-S",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/evidence.py",
+    "tracks",
+    "ROOT/JointPower/step2/revision_1_1/local/faults_29620/missing_track.json"
+   ],
+   "input": "c7ac594b7a48762cd9a4a616238750cc2ca111a8ae8e7663ce3e315ace1604eb",
+   "mutated": "51f54fe228caa7f2b371b6c7d141a89d5ff4f74100f0ec9a5516a9e03e87d0e1",
+   "restored": "c7ac594b7a48762cd9a4a616238750cc2ca111a8ae8e7663ce3e315ace1604eb",
+   "tested_after_repair": 16,
+   "log": "acc29857eea67f1c5ca490809f379e478259317bcea634341f71957738348c75"
+  },
+  {
+   "id": "fault_reuse",
+   "criterion": "R6.04",
+   "status": "PASS",
+   "expected": "duplicate directory",
+   "actual": {
+    "item": "tracks",
+    "status": "FAIL",
+    "total": "FAIL",
+    "reason": "ValueError: duplicate directory"
+   },
+   "negative": true,
+   "entry": "independent acceptance guard",
+   "exit": 1,
+   "command": [
+    "python",
+    "-I",
+    "-S",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/evidence.py",
+    "tracks",
+    "ROOT/JointPower/step2/revision_1_1/local/faults_29620/reuse.json"
+   ],
+   "input": "c7ac594b7a48762cd9a4a616238750cc2ca111a8ae8e7663ce3e315ace1604eb",
+   "mutated": "3cf8596b1d8c251a9da2a76f01095b1f346ae822e89d3a2660b2e57a89870f28",
+   "restored": "c7ac594b7a48762cd9a4a616238750cc2ca111a8ae8e7663ce3e315ace1604eb",
+   "tested_after_repair": 16,
+   "log": "c70a5b95fa03d383eb0d2b01a838dee9074c12de3723e4120dffbd0faad5414c"
+  },
+  {
+   "id": "fault_reused_id",
+   "criterion": "R6.04",
+   "status": "PASS",
+   "expected": "duplicate run_id",
+   "actual": {
+    "item": "tracks",
+    "status": "FAIL",
+    "total": "FAIL",
+    "reason": "ValueError: duplicate run_id"
+   },
+   "negative": true,
+   "entry": "independent acceptance guard",
+   "exit": 1,
+   "command": [
+    "python",
+    "-I",
+    "-S",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/evidence.py",
+    "tracks",
+    "ROOT/JointPower/step2/revision_1_1/local/faults_29620/reused_id.json"
+   ],
+   "input": "c7ac594b7a48762cd9a4a616238750cc2ca111a8ae8e7663ce3e315ace1604eb",
+   "mutated": "97aebf66282f4b85aa5e4f6b5bc9ec2f8e4949032b38b367f765c09ecf812c0f",
+   "restored": "c7ac594b7a48762cd9a4a616238750cc2ca111a8ae8e7663ce3e315ace1604eb",
+   "tested_after_repair": 16,
+   "log": "370c62aaed43d44cb6d3e301fa3d07e4d24ccf1fb177008a7fe0926c1f9cbbff"
+  },
+  {
+   "id": "fault_stale",
+   "criterion": "R6.04",
+   "status": "PASS",
+   "expected": "wrong state version",
+   "actual": {
+    "item": "tracks",
+    "status": "FAIL",
+    "total": "FAIL",
+    "reason": "ValueError: wrong state version"
+   },
+   "negative": true,
+   "entry": "independent acceptance guard",
+   "exit": 1,
+   "command": [
+    "python",
+    "-I",
+    "-S",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/evidence.py",
+    "tracks",
+    "ROOT/JointPower/step2/revision_1_1/local/faults_29620/stale.json"
+   ],
+   "input": "c7ac594b7a48762cd9a4a616238750cc2ca111a8ae8e7663ce3e315ace1604eb",
+   "mutated": "634c810356b052b3672a8b4e16a6ab0f8e60dfb62a2a5d42460dee425271552e",
+   "restored": "c7ac594b7a48762cd9a4a616238750cc2ca111a8ae8e7663ce3e315ace1604eb",
+   "tested_after_repair": 16,
+   "log": "0790bcd52e51bb6fb0dc154c41ea56a09efc06ba05e46afe2943d9e55311fb5e"
+  },
+  {
+   "id": "fault_swap",
+   "criterion": "R6.04",
+   "status": "PASS",
+   "expected": "old result",
+   "actual": {
+    "item": "tracks",
+    "status": "FAIL",
+    "total": "FAIL",
+    "reason": "ValueError: old result or changed receipt"
+   },
+   "negative": true,
+   "entry": "independent acceptance guard",
+   "exit": 1,
+   "command": [
+    "python",
+    "-I",
+    "-S",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/evidence.py",
+    "tracks",
+    "ROOT/JointPower/step2/revision_1_1/local/faults_29620/swap.json"
+   ],
+   "input": "c7ac594b7a48762cd9a4a616238750cc2ca111a8ae8e7663ce3e315ace1604eb",
+   "mutated": "e17cf29cfce07988101aa617e49eebdd0a4b82d64ce8a05c23e967b5a8bbc322",
+   "restored": "c7ac594b7a48762cd9a4a616238750cc2ca111a8ae8e7663ce3e315ace1604eb",
+   "tested_after_repair": 16,
+   "log": "b02f20fbb2fa40a77a74f2a761be334374194c4827f4310cc08781c72dbbaaed"
+  },
+  {
+   "id": "fault_stale_api",
+   "criterion": "R6.02",
+   "status": "PASS",
+   "expected": "stale revision",
+   "actual": {
+    "item": "receipt",
+    "status": "FAIL",
+    "total": "FAIL",
+    "reason": "ValueError: stale revision"
+   },
+   "negative": true,
+   "entry": "independent acceptance guard",
+   "exit": 1,
+   "command": [
+    "python",
+    "-I",
+    "-S",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/evidence.py",
+    "receipt",
+    "ROOT/JointPower/step2/revision_1_1/local/faults_29620/stale_api.json"
+   ],
+   "input": "48c3e5ad82b072b470c93742970ce6593cc4d4e1bb31f43a580b2b558da9bde7",
+   "mutated": "690c61623125b9f994b7961908b3e3bc46e3d8ae2543dbb857a5dccc85d52fd4",
+   "restored": "48c3e5ad82b072b470c93742970ce6593cc4d4e1bb31f43a580b2b558da9bde7",
+   "tested_after_repair": 1,
+   "log": "981747f44f3e5006757d30b42fa521afdf4eba65d5ac4807f9efb4244b8d1df4"
+  },
+  {
+   "id": "fault_repeat",
+   "criterion": "R6.02",
+   "status": "PASS",
+   "expected": "receipt IDs",
+   "actual": {
+    "item": "receipt",
+    "status": "FAIL",
+    "total": "FAIL",
+    "reason": "ValueError: receipt IDs"
+   },
+   "negative": true,
+   "entry": "independent acceptance guard",
+   "exit": 1,
+   "command": [
+    "python",
+    "-I",
+    "-S",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/evidence.py",
+    "receipt",
+    "ROOT/JointPower/step2/revision_1_1/local/faults_29620/repeat.json"
+   ],
+   "input": "48c3e5ad82b072b470c93742970ce6593cc4d4e1bb31f43a580b2b558da9bde7",
+   "mutated": "edaabdc1c8e5805ca1370372928ccb207df0478056a2d0642240c2672298f427",
+   "restored": "48c3e5ad82b072b470c93742970ce6593cc4d4e1bb31f43a580b2b558da9bde7",
+   "tested_after_repair": 1,
+   "log": "331f0a5ad4fa92a27da929cd4296b0d56f4050cbe9e8b37a9fbf53111058db86"
+  },
+  {
+   "id": "fault_empty_table",
+   "criterion": "R6.02",
+   "status": "PASS",
+   "expected": "receipt IDs",
+   "actual": {
+    "item": "receipt",
+    "status": "FAIL",
+    "total": "FAIL",
+    "reason": "ValueError: receipt IDs"
+   },
+   "negative": true,
+   "entry": "independent acceptance guard",
+   "exit": 1,
+   "command": [
+    "python",
+    "-I",
+    "-S",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/evidence.py",
+    "receipt",
+    "ROOT/JointPower/step2/revision_1_1/local/faults_29620/empty_table.json"
+   ],
+   "input": "48c3e5ad82b072b470c93742970ce6593cc4d4e1bb31f43a580b2b558da9bde7",
+   "mutated": "4edb815269240698d0afef70a75cf37e778b0cfb08513d693c8b819b26e6ca36",
+   "restored": "48c3e5ad82b072b470c93742970ce6593cc4d4e1bb31f43a580b2b558da9bde7",
+   "tested_after_repair": 1,
+   "log": "f89b713a7efc78d55ad935f0a9695b2c057ad3a0c732253f6db007225a86d8d8"
+  },
+  {
+   "id": "fault_data_error",
+   "criterion": "R6.02",
+   "status": "PASS",
+   "expected": "failed subtest",
+   "actual": {
+    "item": "receipt",
+    "status": "FAIL",
+    "total": "FAIL",
+    "reason": "ValueError: failed subtest"
+   },
+   "negative": true,
+   "entry": "independent acceptance guard",
+   "exit": 1,
+   "command": [
+    "python",
+    "-I",
+    "-S",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/evidence.py",
+    "receipt",
+    "ROOT/JointPower/step2/revision_1_1/local/faults_29620/data_error.json"
+   ],
+   "input": "48c3e5ad82b072b470c93742970ce6593cc4d4e1bb31f43a580b2b558da9bde7",
+   "mutated": "2e2a300442f6a7f06e2cc63cd5b4916233a662018b5a95615148046785fc74f8",
+   "restored": "48c3e5ad82b072b470c93742970ce6593cc4d4e1bb31f43a580b2b558da9bde7",
+   "tested_after_repair": 1,
+   "log": "3699aa4d30073c2cf309d0cd19ba8dda552ab5eb13b1f66cd03a14b8e51124e0"
+  },
+  {
+   "id": "fault_status_error",
+   "criterion": "R6.02",
+   "status": "PASS",
+   "expected": "failed subtest",
+   "actual": {
+    "item": "receipt",
+    "status": "FAIL",
+    "total": "FAIL",
+    "reason": "ValueError: failed subtest"
+   },
+   "negative": true,
+   "entry": "independent acceptance guard",
+   "exit": 1,
+   "command": [
+    "python",
+    "-I",
+    "-S",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/evidence.py",
+    "receipt",
+    "ROOT/JointPower/step2/revision_1_1/local/faults_29620/status_error.json"
+   ],
+   "input": "48c3e5ad82b072b470c93742970ce6593cc4d4e1bb31f43a580b2b558da9bde7",
+   "mutated": "b81e091ce4e4d3dfa0e8832b077df6fd40a2874d411e32de97853fa0ea5c2d93",
+   "restored": "48c3e5ad82b072b470c93742970ce6593cc4d4e1bb31f43a580b2b558da9bde7",
+   "tested_after_repair": 1,
+   "log": "b3bd4c537a960491484cc395301ebcffb7874856d5bf3b4b5f74befa1d09629a"
+  },
+  {
+   "id": "fault_exit",
+   "criterion": "R6.02",
+   "status": "PASS",
+   "expected": "failed subtest",
+   "actual": {
+    "item": "receipt",
+    "status": "FAIL",
+    "total": "FAIL",
+    "reason": "ValueError: failed subtest"
+   },
+   "negative": true,
+   "entry": "independent acceptance guard",
+   "exit": 1,
+   "command": [
+    "python",
+    "-I",
+    "-S",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/evidence.py",
+    "receipt",
+    "ROOT/JointPower/step2/revision_1_1/local/faults_29620/exit.json"
+   ],
+   "input": "48c3e5ad82b072b470c93742970ce6593cc4d4e1bb31f43a580b2b558da9bde7",
+   "mutated": "412d6debbe53d12373ec18546ab75f76978c8a905c929b479bebf2e1f8877d26",
+   "restored": "48c3e5ad82b072b470c93742970ce6593cc4d4e1bb31f43a580b2b558da9bde7",
+   "tested_after_repair": 1,
+   "log": "1af6fc2189b8f3c51bede8713417eff429d7fccdbf24bd0684cadcf6d88fbe7a"
+  },
+  {
+   "id": "fault_syntax",
+   "criterion": "R6.02",
+   "status": "PASS",
+   "expected": "JSONDecodeError",
+   "actual": {
+    "item": "receipt",
+    "status": "FAIL",
+    "total": "FAIL",
+    "reason": "JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+   },
+   "negative": true,
+   "entry": "independent acceptance guard",
+   "exit": 1,
+   "command": [
+    "python",
+    "-I",
+    "-S",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/evidence.py",
+    "receipt",
+    "ROOT/JointPower/step2/revision_1_1/local/faults_29620/syntax.json"
+   ],
+   "input": "48c3e5ad82b072b470c93742970ce6593cc4d4e1bb31f43a580b2b558da9bde7",
+   "mutated": "021fb596db81e6d02bf3d2586ee3981fe519f275c0ac9ca76bbcf2ebb4097d96",
+   "restored": "48c3e5ad82b072b470c93742970ce6593cc4d4e1bb31f43a580b2b558da9bde7",
+   "tested_after_repair": 1,
+   "log": "a17e4f9a24960d5783c8406b0a1de14a7107cd90d289b8985c1aa23fb1616d65"
+  }
+ ]
+}

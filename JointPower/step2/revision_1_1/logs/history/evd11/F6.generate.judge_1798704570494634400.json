@@ -1,0 +1,24 @@
+{
+ "start_ns": 1798704414651334100,
+ "end_ns": 1798704415524772900,
+ "command": [
+  "python",
+  "-I",
+  "-S",
+  "-B",
+  "-X",
+  "utf8",
+  "ROOT/JointPower/step2/revision_1_1/local/judge_1798704383499377100/tests/judge.py",
+  "--stage",
+  "--record"
+ ],
+ "cwd": "ROOT/JointPower/step2/revision_1_1/local/judge_1798704383499377100",
+ "version": "3.12.14",
+ "script_sha256": "680feaa41ee7f56f5616e4fb41aa6927691031bfc6f5d08439fcd01dc1336c8f",
+ "time": "2026-12-31T16:06:55.526809+08:00",
+ "pid": 25776,
+ "elapsed": 0.8755676997825503,
+ "exit": 1,
+ "stdout": "",
+ "stderr": "{\"status\": \"FAIL\", \"reason\": \"R3.16/core.user.CPU increment infer_cpu measured=0.4 target=0.48\"}\r\nTraceback (most recent call last):\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704383499377100\\tests\\judge.py\", line 15, in <module>\r\n    try:main()\r\n        ^^^^^^\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704383499377100\\tests\\judge.py\", line 9, in main\r\n    verified=gate('--record' in sys.argv,'--stage' in sys.argv)\r\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704383499377100\\tests\\stage11.py\", line 8, in gate\r\n    core=corecheck.fourway()\r\n         ^^^^^^^^^^^^^^^^^^^\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704383499377100\\tests\\corecheck.py\", line 19, in fourway\r\n    check_core()\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704383499377100\\tests\\semantic.py\", line 152, in check_core\r\n    pairs=validate_user()\r\n          ^^^^^^^^^^^^^^^\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704383499377100\\tests\\semantic.py\", line 39, in validate_user\r\n    check(a,'increment');check(obs[v],'source')\r\n    ^^^^^^^^^^^^^^^^^^^^\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704383499377100\\tests\\semantic.py\", line 38, in check\r\n    close(val.get(k),w,key+field+' '+k)\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704383499377100\\tests\\semantic.py\", line 12, in close\r\n    need(type(a) in (int,float) and math.isfinite(a) and math.isclose(a,b,rel_tol=1e-10,abs_tol=eps),reason+' measured='+str(a)[:90]+' target='+str(b))\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704383499377100\\tests\\evidence.py\", line 6, in need\r\n    if not b:raise ValueError(why)\r\n             ^^^^^^^^^^^^^^^^^^^^^\r\nValueError: R3.16/core.user.CPU increment infer_cpu measured=0.4 target=0.48"
+}

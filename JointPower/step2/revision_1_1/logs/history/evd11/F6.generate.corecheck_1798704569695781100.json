@@ -1,0 +1,23 @@
+{
+ "start_ns": 1798704413608904700,
+ "end_ns": 1798704414597696700,
+ "command": [
+  "python",
+  "-I",
+  "-S",
+  "-B",
+  "-X",
+  "utf8",
+  "ROOT/JointPower/step2/revision_1_1/local/judge_1798704383499377100/tests/corecheck.py",
+  "--record"
+ ],
+ "cwd": "ROOT/JointPower/step2/revision_1_1/local/judge_1798704383499377100",
+ "version": "3.12.14",
+ "script_sha256": "f9be4ac0837b240be547bbbe354d3ab00be968698623f44ff49fe6c1e7002f53",
+ "time": "2026-12-31T16:06:54.599170+08:00",
+ "pid": 464,
+ "elapsed": 0.9906311999075115,
+ "exit": 1,
+ "stdout": "",
+ "stderr": "Traceback (most recent call last):\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704383499377100\\tests\\corecheck.py\", line 65, in <module>\r\n    try:main()\r\n        ^^^^^^\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704383499377100\\tests\\corecheck.py\", line 60, in main\r\n    result=fourway();target=D/'check.json'\r\n           ^^^^^^^^^\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704383499377100\\tests\\corecheck.py\", line 19, in fourway\r\n    check_core()\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704383499377100\\tests\\semantic.py\", line 152, in check_core\r\n    pairs=validate_user()\r\n          ^^^^^^^^^^^^^^^\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704383499377100\\tests\\semantic.py\", line 39, in validate_user\r\n    check(a,'increment');check(obs[v],'source')\r\n    ^^^^^^^^^^^^^^^^^^^^\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704383499377100\\tests\\semantic.py\", line 38, in check\r\n    close(val.get(k),w,key+field+' '+k)\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704383499377100\\tests\\semantic.py\", line 12, in close\r\n    need(type(a) in (int,float) and math.isfinite(a) and math.isclose(a,b,rel_tol=1e-10,abs_tol=eps),reason+' measured='+str(a)[:90]+' target='+str(b))\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704383499377100\\tests\\evidence.py\", line 6, in need\r\n    if not b:raise ValueError(why)\r\n             ^^^^^^^^^^^^^^^^^^^^^\r\nValueError: R3.16/core.user.CPU increment infer_cpu measured=0.4 target=0.48"
+}

@@ -1,0 +1,1204 @@
+{
+ "before": [
+  {
+   "log": "logs/evd11/before_corecheck_1.json",
+   "sha256": "b8f409ed02e7829076a77f700bc83914116c230bbc92ce1cebcab78ee8c60792",
+   "exit": 0,
+   "pid": 18820
+  },
+  {
+   "log": "logs/evd11/before_corecheck_0.json",
+   "sha256": "041cc2132a39d37590c297f85e15b0fe453cb664593b1a4c20746d99acf86683",
+   "exit": 0,
+   "pid": 32928
+  },
+  {
+   "log": "logs/evd11/before_judge_1.json",
+   "sha256": "fde0f365520ebb837fccb35f1af07e7181a0694f739f95df77fef0a12622e3c2",
+   "exit": 0,
+   "pid": 32144
+  },
+  {
+   "log": "logs/evd11/before_judge_0.json",
+   "sha256": "d8f8eacf6b09f74461001320ceec1023feae2799025d9806e63e68b45a26365f",
+   "exit": 0,
+   "pid": 34432
+  }
+ ],
+ "cases": {
+  "EVD-05/F1.generate.corecheck": {
+   "log": "logs/evd11/F1.generate.corecheck.json",
+   "sha256": "f55b50c8e4c2025a6a8c554bb4cd4a9de335cf860f0e7b48715c704ceff29223",
+   "exit": 1,
+   "pid": 44136,
+   "expected_reason": "R3.16/core.user.CPU source",
+   "changes": {
+    "audit/core/user.json": [
+     "8a70e06c096e93b9443ae38b1791e8bbd77655ae1b3ac31e807400b7f39a424c",
+     "600ecaefe6040bf8f2a58f33431cbc25e7683ff51d11cf85badaf87e8b855f8b"
+    ]
+   },
+   "restored": true,
+   "removed": true
+  },
+  "EVD-05/F1.generate.judge": {
+   "log": "logs/evd11/F1.generate.judge.json",
+   "sha256": "8039e7890ac5c24ee23fb5aad86786b193954a49fd36c2b0d05ad6f53c44971d",
+   "exit": 1,
+   "pid": 9112,
+   "expected_reason": "R3.16/core.user.CPU source",
+   "changes": {
+    "audit/core/user.json": [
+     "8a70e06c096e93b9443ae38b1791e8bbd77655ae1b3ac31e807400b7f39a424c",
+     "600ecaefe6040bf8f2a58f33431cbc25e7683ff51d11cf85badaf87e8b855f8b"
+    ]
+   },
+   "restored": true,
+   "removed": true
+  },
+  "EVD-05/F1.verify.corecheck": {
+   "log": "logs/evd11/F1.verify.corecheck.json",
+   "sha256": "21008159cc426e98b8040525f90214399efbe4d1a4a3ec88a0f0d27c6c15a30d",
+   "exit": 1,
+   "pid": 50768,
+   "expected_reason": "R3.16/core.user.CPU source",
+   "changes": {
+    "audit/core/user.json": [
+     "8a70e06c096e93b9443ae38b1791e8bbd77655ae1b3ac31e807400b7f39a424c",
+     "600ecaefe6040bf8f2a58f33431cbc25e7683ff51d11cf85badaf87e8b855f8b"
+    ]
+   },
+   "restored": true,
+   "removed": false
+  },
+  "EVD-05/F1.verify.judge": {
+   "log": "logs/evd11/F1.verify.judge.json",
+   "sha256": "379f73d32ead2bfd6992e2ea5a28a836845e3301c5f553df1dc737c70bd7becc",
+   "exit": 1,
+   "pid": 23008,
+   "expected_reason": "R3.16/core.user.CPU source",
+   "changes": {
+    "audit/core/user.json": [
+     "8a70e06c096e93b9443ae38b1791e8bbd77655ae1b3ac31e807400b7f39a424c",
+     "600ecaefe6040bf8f2a58f33431cbc25e7683ff51d11cf85badaf87e8b855f8b"
+    ]
+   },
+   "restored": true,
+   "removed": false
+  },
+  "EVD-05/F2.generate.corecheck": {
+   "log": "logs/evd11/F2.generate.corecheck.json",
+   "sha256": "370a16b8eef33008cf508f9789f69d24655a42bcb846db68967c5e1997783b27",
+   "exit": 1,
+   "pid": 5236,
+   "expected_reason": "R3.16/core.user.CPU increment",
+   "changes": {
+    "audit/core/user_cases.json": [
+     "21a9a61da5f2bd27b0a10c1893824d21afc3830737e53edbac143b33bc500092",
+     "4f00c1316dc09e2879f904922292b67e9295db989ed465537da15a5676b75707"
+    ]
+   },
+   "restored": true,
+   "removed": true
+  },
+  "EVD-05/F2.generate.judge": {
+   "log": "logs/evd11/F2.generate.judge.json",
+   "sha256": "febc823f49eedf155fb04bc071376f2b0cf6a0b4f7de6e82b66e0d40a316f494",
+   "exit": 1,
+   "pid": 40620,
+   "expected_reason": "R3.16/core.user.CPU increment",
+   "changes": {
+    "audit/core/user_cases.json": [
+     "21a9a61da5f2bd27b0a10c1893824d21afc3830737e53edbac143b33bc500092",
+     "4f00c1316dc09e2879f904922292b67e9295db989ed465537da15a5676b75707"
+    ]
+   },
+   "restored": true,
+   "removed": true
+  },
+  "EVD-05/F2.verify.corecheck": {
+   "log": "logs/evd11/F2.verify.corecheck.json",
+   "sha256": "baa97ac1e24d7509572e8b178376c70353f45da9ea988f060e4232c57f42217a",
+   "exit": 1,
+   "pid": 49712,
+   "expected_reason": "R3.16/core.user.CPU increment",
+   "changes": {
+    "audit/core/user_cases.json": [
+     "21a9a61da5f2bd27b0a10c1893824d21afc3830737e53edbac143b33bc500092",
+     "4f00c1316dc09e2879f904922292b67e9295db989ed465537da15a5676b75707"
+    ]
+   },
+   "restored": true,
+   "removed": false
+  },
+  "EVD-05/F2.verify.judge": {
+   "log": "logs/evd11/F2.verify.judge.json",
+   "sha256": "ea23d311cbbc38f9c322f03c509df6e74a94c34887ce729a2f37618138e1e967",
+   "exit": 1,
+   "pid": 28708,
+   "expected_reason": "R3.16/core.user.CPU increment",
+   "changes": {
+    "audit/core/user_cases.json": [
+     "21a9a61da5f2bd27b0a10c1893824d21afc3830737e53edbac143b33bc500092",
+     "4f00c1316dc09e2879f904922292b67e9295db989ed465537da15a5676b75707"
+    ]
+   },
+   "restored": true,
+   "removed": false
+  },
+  "EVD-05/F3.generate.corecheck": {
+   "log": "logs/evd11/F3.generate.corecheck.json",
+   "sha256": "78347a00de65e513a9c216a55a9541c613aa24be8bad6115af0169c8528e67f4",
+   "exit": 1,
+   "pid": 7284,
+   "expected_reason": "R3.16/core.user.CPU exit",
+   "changes": {
+    "audit/core/user_cases.json": [
+     "21a9a61da5f2bd27b0a10c1893824d21afc3830737e53edbac143b33bc500092",
+     "c1e56c086da73030d2e24fe805432737aa36f4cd9e0effa934cca83c06806b3a"
+    ]
+   },
+   "restored": true,
+   "removed": true
+  },
+  "EVD-05/F3.generate.judge": {
+   "log": "logs/evd11/F3.generate.judge.json",
+   "sha256": "7454b75482a1f724fa76ff392cfb822e17fdf4f78c24c54ee14fef977bf4ed80",
+   "exit": 1,
+   "pid": 41920,
+   "expected_reason": "R3.16/core.user.CPU exit",
+   "changes": {
+    "audit/core/user_cases.json": [
+     "21a9a61da5f2bd27b0a10c1893824d21afc3830737e53edbac143b33bc500092",
+     "c1e56c086da73030d2e24fe805432737aa36f4cd9e0effa934cca83c06806b3a"
+    ]
+   },
+   "restored": true,
+   "removed": true
+  },
+  "EVD-05/F3.verify.corecheck": {
+   "log": "logs/evd11/F3.verify.corecheck.json",
+   "sha256": "95ae9eb8f4bd4fb43794b78c5973b5110cfed2b0e5ee24d3cf44a1a7b6b6653c",
+   "exit": 1,
+   "pid": 44664,
+   "expected_reason": "R3.16/core.user.CPU exit",
+   "changes": {
+    "audit/core/user_cases.json": [
+     "21a9a61da5f2bd27b0a10c1893824d21afc3830737e53edbac143b33bc500092",
+     "c1e56c086da73030d2e24fe805432737aa36f4cd9e0effa934cca83c06806b3a"
+    ]
+   },
+   "restored": true,
+   "removed": false
+  },
+  "EVD-05/F3.verify.judge": {
+   "log": "logs/evd11/F3.verify.judge.json",
+   "sha256": "bae4c86808b74c18ea7e5240da4515cf2495185ff322486268dd7d8053e365cb",
+   "exit": 1,
+   "pid": 6732,
+   "expected_reason": "R3.16/core.user.CPU exit",
+   "changes": {
+    "audit/core/user_cases.json": [
+     "21a9a61da5f2bd27b0a10c1893824d21afc3830737e53edbac143b33bc500092",
+     "c1e56c086da73030d2e24fe805432737aa36f4cd9e0effa934cca83c06806b3a"
+    ]
+   },
+   "restored": true,
+   "removed": false
+  },
+  "EVD-05/F4.generate.corecheck": {
+   "log": "logs/evd11/F4.generate.corecheck.json",
+   "sha256": "261627dc227d1e3294f85c1fc936379edd794689bee13347b5def54b1c29f660",
+   "exit": 1,
+   "pid": 17048,
+   "expected_reason": "R3.16/core.user.CPU actual",
+   "changes": {
+    "audit/core/user_cases.json": [
+     "21a9a61da5f2bd27b0a10c1893824d21afc3830737e53edbac143b33bc500092",
+     "92022b29ebb2c0d55cb2426d23955cd7dec763472fd64662b1edd26ddb0f7f5f"
+    ]
+   },
+   "restored": true,
+   "removed": true
+  },
+  "EVD-05/F4.generate.judge": {
+   "log": "logs/evd11/F4.generate.judge.json",
+   "sha256": "c6896716279fc75560d32c874f1e7b13c1ae3f91fb13deb24c7dd07cbc16cdc0",
+   "exit": 1,
+   "pid": 672,
+   "expected_reason": "R3.16/core.user.CPU actual",
+   "changes": {
+    "audit/core/user_cases.json": [
+     "21a9a61da5f2bd27b0a10c1893824d21afc3830737e53edbac143b33bc500092",
+     "92022b29ebb2c0d55cb2426d23955cd7dec763472fd64662b1edd26ddb0f7f5f"
+    ]
+   },
+   "restored": true,
+   "removed": true
+  },
+  "EVD-05/F4.verify.corecheck": {
+   "log": "logs/evd11/F4.verify.corecheck.json",
+   "sha256": "c59e800016b48d8dbf3339db39c61db6d3dc55b6483641c0ec3a5394edc577ae",
+   "exit": 1,
+   "pid": 27728,
+   "expected_reason": "R3.16/core.user.CPU actual",
+   "changes": {
+    "audit/core/user_cases.json": [
+     "21a9a61da5f2bd27b0a10c1893824d21afc3830737e53edbac143b33bc500092",
+     "92022b29ebb2c0d55cb2426d23955cd7dec763472fd64662b1edd26ddb0f7f5f"
+    ]
+   },
+   "restored": true,
+   "removed": false
+  },
+  "EVD-05/F4.verify.judge": {
+   "log": "logs/evd11/F4.verify.judge.json",
+   "sha256": "3ac62d476113ace2f8dfddf7925d8bf2f4f0df185fff9162a1151aa8ce1a802c",
+   "exit": 1,
+   "pid": 41268,
+   "expected_reason": "R3.16/core.user.CPU actual",
+   "changes": {
+    "audit/core/user_cases.json": [
+     "21a9a61da5f2bd27b0a10c1893824d21afc3830737e53edbac143b33bc500092",
+     "92022b29ebb2c0d55cb2426d23955cd7dec763472fd64662b1edd26ddb0f7f5f"
+    ]
+   },
+   "restored": true,
+   "removed": false
+  },
+  "EVD-05/F5.generate.corecheck": {
+   "log": "logs/evd11/F5.generate.corecheck.json",
+   "sha256": "77f06a4ed6515a7cc407c449f52041b399d645938682cf9bf3ec01d73cdaf5d6",
+   "exit": 1,
+   "pid": 53564,
+   "expected_reason": "R3.16/core.user.CPU increment",
+   "changes": {
+    "audit/core/user.json": [
+     "8a70e06c096e93b9443ae38b1791e8bbd77655ae1b3ac31e807400b7f39a424c",
+     "600ecaefe6040bf8f2a58f33431cbc25e7683ff51d11cf85badaf87e8b855f8b"
+    ],
+    "audit/core/user_cases.json": [
+     "21a9a61da5f2bd27b0a10c1893824d21afc3830737e53edbac143b33bc500092",
+     "4f00c1316dc09e2879f904922292b67e9295db989ed465537da15a5676b75707"
+    ]
+   },
+   "restored": true,
+   "removed": true
+  },
+  "EVD-05/F5.generate.judge": {
+   "log": "logs/evd11/F5.generate.judge.json",
+   "sha256": "62fa0728193495d6b92f520023806284bf5e1bdfe13b00d7efd7680fcdca45ec",
+   "exit": 1,
+   "pid": 34452,
+   "expected_reason": "R3.16/core.user.CPU increment",
+   "changes": {
+    "audit/core/user.json": [
+     "8a70e06c096e93b9443ae38b1791e8bbd77655ae1b3ac31e807400b7f39a424c",
+     "600ecaefe6040bf8f2a58f33431cbc25e7683ff51d11cf85badaf87e8b855f8b"
+    ],
+    "audit/core/user_cases.json": [
+     "21a9a61da5f2bd27b0a10c1893824d21afc3830737e53edbac143b33bc500092",
+     "4f00c1316dc09e2879f904922292b67e9295db989ed465537da15a5676b75707"
+    ]
+   },
+   "restored": true,
+   "removed": true
+  },
+  "EVD-05/F5.verify.corecheck": {
+   "log": "logs/evd11/F5.verify.corecheck.json",
+   "sha256": "497aa0b4eaf3f96fbc3087e81f307bfe5f3dc24b36856124cfe77753081397ec",
+   "exit": 1,
+   "pid": 56308,
+   "expected_reason": "R3.16/core.user.CPU increment",
+   "changes": {
+    "audit/core/user.json": [
+     "8a70e06c096e93b9443ae38b1791e8bbd77655ae1b3ac31e807400b7f39a424c",
+     "600ecaefe6040bf8f2a58f33431cbc25e7683ff51d11cf85badaf87e8b855f8b"
+    ],
+    "audit/core/user_cases.json": [
+     "21a9a61da5f2bd27b0a10c1893824d21afc3830737e53edbac143b33bc500092",
+     "4f00c1316dc09e2879f904922292b67e9295db989ed465537da15a5676b75707"
+    ]
+   },
+   "restored": true,
+   "removed": false
+  },
+  "EVD-05/F5.verify.judge": {
+   "log": "logs/evd11/F5.verify.judge.json",
+   "sha256": "e72a43ce71fcf85838c1d82cbf4ac5b8e637b68c4b37e1d80b0323b2f6c76ed0",
+   "exit": 1,
+   "pid": 30064,
+   "expected_reason": "R3.16/core.user.CPU increment",
+   "changes": {
+    "audit/core/user.json": [
+     "8a70e06c096e93b9443ae38b1791e8bbd77655ae1b3ac31e807400b7f39a424c",
+     "600ecaefe6040bf8f2a58f33431cbc25e7683ff51d11cf85badaf87e8b855f8b"
+    ],
+    "audit/core/user_cases.json": [
+     "21a9a61da5f2bd27b0a10c1893824d21afc3830737e53edbac143b33bc500092",
+     "4f00c1316dc09e2879f904922292b67e9295db989ed465537da15a5676b75707"
+    ]
+   },
+   "restored": true,
+   "removed": false
+  },
+  "EVD-05/F6.generate.corecheck": {
+   "log": "logs/evd11/F6.generate.corecheck.json",
+   "sha256": "311b58238a661889f35619141028b5b0ffd3589e6bd6280e90c5b61720bd7692",
+   "exit": 1,
+   "pid": 30396,
+   "expected_reason": "R3.16/core.user.CPU increment",
+   "changes": {
+    "audit/core/user.json": [
+     "8a70e06c096e93b9443ae38b1791e8bbd77655ae1b3ac31e807400b7f39a424c",
+     "daf3207fb903e87066f257c1fc07def6d648c03fb88e82a39f149a24a9d39a31"
+    ],
+    "audit/core/user_cases.json": [
+     "21a9a61da5f2bd27b0a10c1893824d21afc3830737e53edbac143b33bc500092",
+     "05bca50611152b5f670f4c19e0e2aab22ed7161dc2b7d4317e8002677745656f"
+    ]
+   },
+   "restored": true,
+   "removed": true
+  },
+  "EVD-05/F6.generate.judge": {
+   "log": "logs/evd11/F6.generate.judge.json",
+   "sha256": "0e2f051781bc175e454f90a44bfa75caa73c2e506179d035afc576f7405a7d23",
+   "exit": 1,
+   "pid": 9584,
+   "expected_reason": "R3.16/core.user.CPU increment",
+   "changes": {
+    "audit/core/user.json": [
+     "8a70e06c096e93b9443ae38b1791e8bbd77655ae1b3ac31e807400b7f39a424c",
+     "daf3207fb903e87066f257c1fc07def6d648c03fb88e82a39f149a24a9d39a31"
+    ],
+    "audit/core/user_cases.json": [
+     "21a9a61da5f2bd27b0a10c1893824d21afc3830737e53edbac143b33bc500092",
+     "05bca50611152b5f670f4c19e0e2aab22ed7161dc2b7d4317e8002677745656f"
+    ]
+   },
+   "restored": true,
+   "removed": true
+  },
+  "EVD-05/F6.verify.corecheck": {
+   "log": "logs/evd11/F6.verify.corecheck.json",
+   "sha256": "303944372d438d9ad29f4c90049edd316dbe121c6a6fed7667da6badde0682f9",
+   "exit": 1,
+   "pid": 34136,
+   "expected_reason": "R3.16/core.user.CPU increment",
+   "changes": {
+    "audit/core/user.json": [
+     "8a70e06c096e93b9443ae38b1791e8bbd77655ae1b3ac31e807400b7f39a424c",
+     "daf3207fb903e87066f257c1fc07def6d648c03fb88e82a39f149a24a9d39a31"
+    ],
+    "audit/core/user_cases.json": [
+     "21a9a61da5f2bd27b0a10c1893824d21afc3830737e53edbac143b33bc500092",
+     "05bca50611152b5f670f4c19e0e2aab22ed7161dc2b7d4317e8002677745656f"
+    ]
+   },
+   "restored": true,
+   "removed": false
+  },
+  "EVD-05/F6.verify.judge": {
+   "log": "logs/evd11/F6.verify.judge.json",
+   "sha256": "1f0df71b1b9ac474a29e74950f3387400af93a9bd8be6de71efbd1c063f92e13",
+   "exit": 1,
+   "pid": 8008,
+   "expected_reason": "R3.16/core.user.CPU increment",
+   "changes": {
+    "audit/core/user.json": [
+     "8a70e06c096e93b9443ae38b1791e8bbd77655ae1b3ac31e807400b7f39a424c",
+     "daf3207fb903e87066f257c1fc07def6d648c03fb88e82a39f149a24a9d39a31"
+    ],
+    "audit/core/user_cases.json": [
+     "21a9a61da5f2bd27b0a10c1893824d21afc3830737e53edbac143b33bc500092",
+     "05bca50611152b5f670f4c19e0e2aab22ed7161dc2b7d4317e8002677745656f"
+    ]
+   },
+   "restored": true,
+   "removed": false
+  },
+  "EVD-07/business.generate": {
+   "log": "logs/evd11/business.generate.json",
+   "sha256": "d46e572ee00f90f659c0516bfed9aa1b36a629c14a87f1863532825e9b73b02e",
+   "exit": 1,
+   "pid": 2464,
+   "expected_reason": "biz.notes.change",
+   "changes": {
+    "audit/biz/binding.json": [
+     "27f67e3ce7fbd961c517836a8b0868cea720eef2f977d955de43e44d372ac5a8",
+     "0483542e96efaac8c372bdd6fd0cc6104341505d65a7ab2b785011d0e3485be7"
+    ]
+   },
+   "restored": true,
+   "removed": true
+  },
+  "EVD-07/business.verify": {
+   "log": "logs/evd11/business.verify.json",
+   "sha256": "00d04b79564836d6ed47728615577e09e94a6ed41fba255535cbdcde539f6111",
+   "exit": 1,
+   "pid": 40624,
+   "expected_reason": "biz.notes.change",
+   "changes": {
+    "audit/biz/binding.json": [
+     "27f67e3ce7fbd961c517836a8b0868cea720eef2f977d955de43e44d372ac5a8",
+     "0483542e96efaac8c372bdd6fd0cc6104341505d65a7ab2b785011d0e3485be7"
+    ]
+   },
+   "restored": true,
+   "removed": false
+  },
+  "EVD-07/layers.generate": {
+   "log": "logs/evd11/layers.generate.json",
+   "sha256": "e6da8568bcc9bdfc75f3c3a1cebf30e96ea598171d7ae938d65794ac339e5d1e",
+   "exit": 1,
+   "pid": 40800,
+   "expected_reason": "choices shape",
+   "changes": {
+    "audit/choices/check.json": [
+     "28392be1ea74e6f6cb9e4eb185dbca79ec01e8a337539b66fba1389745152ba9",
+     "88522b42b1ec91ba30697c917591a2e4950f3ce5b070c46e4990cde17e94ddf0"
+    ]
+   },
+   "restored": true,
+   "removed": true
+  },
+  "EVD-07/layers.verify": {
+   "log": "logs/evd11/layers.verify.json",
+   "sha256": "abb0b38f7a519219f109b204f69bdf39b0f303726a7bd4c2932c59470f5e8ac7",
+   "exit": 1,
+   "pid": 42688,
+   "expected_reason": "choices shape",
+   "changes": {
+    "audit/choices/check.json": [
+     "28392be1ea74e6f6cb9e4eb185dbca79ec01e8a337539b66fba1389745152ba9",
+     "88522b42b1ec91ba30697c917591a2e4950f3ce5b070c46e4990cde17e94ddf0"
+    ]
+   },
+   "restored": true,
+   "removed": false
+  },
+  "EVD-07/selection.generate": {
+   "log": "logs/evd11/selection.generate.json",
+   "sha256": "66211157f04fe54f6c77b8ef5772c6c04e787cd0fdf488ea5c955252743ba93e",
+   "exit": 1,
+   "pid": 26576,
+   "expected_reason": "model_profile.config_revision.base",
+   "changes": {
+    "audit/host/check.json": [
+     "252bd327227dec85488a41b26362fce8736e9e11db87ffef1275e36e15d6b2b2",
+     "270a3407f385525f89b4e2e8137a40fa19c95f6f6d7cf5a58ac4c0f85bcaa4a3"
+    ]
+   },
+   "restored": true,
+   "removed": true
+  },
+  "EVD-07/selection.verify": {
+   "log": "logs/evd11/selection.verify.json",
+   "sha256": "37597c296a9aac718705feb15013e7cf6c7d201f372660683b2dc5df6f6f9f17",
+   "exit": 1,
+   "pid": 49352,
+   "expected_reason": "model_profile.config_revision.base",
+   "changes": {
+    "audit/host/check.json": [
+     "252bd327227dec85488a41b26362fce8736e9e11db87ffef1275e36e15d6b2b2",
+     "270a3407f385525f89b4e2e8137a40fa19c95f6f6d7cf5a58ac4c0f85bcaa4a3"
+    ]
+   },
+   "restored": true,
+   "removed": false
+  },
+  "EVD-07/cap.generate": {
+   "log": "logs/evd11/cap.generate.json",
+   "sha256": "b4a32cb5d17a6b79720cd1fd3bc8d4d05658a6a7ec3b6c639666009a9cc80216",
+   "exit": 1,
+   "pid": 48136,
+   "expected_reason": "hardware.limit_W.change",
+   "changes": {
+    "audit/host/check.json": [
+     "252bd327227dec85488a41b26362fce8736e9e11db87ffef1275e36e15d6b2b2",
+     "0aefc8ed303abf3f39283663312eb15bc1caa912c7191436baab6a1908634d40"
+    ]
+   },
+   "restored": true,
+   "removed": true
+  },
+  "EVD-07/cap.verify": {
+   "log": "logs/evd11/cap.verify.json",
+   "sha256": "71bad9ce9c3873d083eee7e47554e9665c33935ab3ded62d28614abc7a32a35c",
+   "exit": 1,
+   "pid": 36720,
+   "expected_reason": "hardware.limit_W.change",
+   "changes": {
+    "audit/host/check.json": [
+     "252bd327227dec85488a41b26362fce8736e9e11db87ffef1275e36e15d6b2b2",
+     "0aefc8ed303abf3f39283663312eb15bc1caa912c7191436baab6a1908634d40"
+    ]
+   },
+   "restored": true,
+   "removed": false
+  },
+  "EVD-07/training.generate": {
+   "log": "logs/evd11/training.generate.json",
+   "sha256": "662caf7f82d343db50e8867945dbd42512ffe539cdffb02d8976fc0f162a57a1",
+   "exit": 1,
+   "pid": 11904,
+   "expected_reason": "hardware.training.source_gpu_tdp_W.change",
+   "changes": {
+    "audit/host/check.json": [
+     "252bd327227dec85488a41b26362fce8736e9e11db87ffef1275e36e15d6b2b2",
+     "90f5a7f90d46c41d03711835c0d54a9a1ddd30f95b75bdb0c05ea36c8722cf35"
+    ]
+   },
+   "restored": true,
+   "removed": true
+  },
+  "EVD-07/training.verify": {
+   "log": "logs/evd11/training.verify.json",
+   "sha256": "35f269b2cf2bbaf41757750ae528e72e6d51ff8cbd45500952e84c0a45005f2c",
+   "exit": 1,
+   "pid": 42156,
+   "expected_reason": "hardware.training.source_gpu_tdp_W.change",
+   "changes": {
+    "audit/host/check.json": [
+     "252bd327227dec85488a41b26362fce8736e9e11db87ffef1275e36e15d6b2b2",
+     "90f5a7f90d46c41d03711835c0d54a9a1ddd30f95b75bdb0c05ea36c8722cf35"
+    ]
+   },
+   "restored": true,
+   "removed": false
+  },
+  "EVD-07/partial.generate": {
+   "log": "logs/evd11/partial.generate.json",
+   "sha256": "097115cfa9b043e86f5d902f27b5db54abb1efd147e96527d2bb3b1dc6c23141",
+   "exit": 1,
+   "pid": 51264,
+   "expected_reason": "partial unknown",
+   "changes": {
+    "audit/partial_windows.json": [
+     "e792ff709f0407811ccbade93ab4f0d9134d4df1c18fd3dc642626bbe0cba3a8",
+     "28c934e3f574ee37933c5b8ea2e94230bf500556805efb2c15697fa20a70ad3d"
+    ]
+   },
+   "restored": true,
+   "removed": true
+  },
+  "EVD-07/partial.verify": {
+   "log": "logs/evd11/partial.verify.json",
+   "sha256": "e1ce2fae32d8d6819d5a75d39e0cd3bbb8dc28e35d9198fb992c3c7e288f024f",
+   "exit": 1,
+   "pid": 27456,
+   "expected_reason": "partial unknown",
+   "changes": {
+    "audit/partial_windows.json": [
+     "e792ff709f0407811ccbade93ab4f0d9134d4df1c18fd3dc642626bbe0cba3a8",
+     "28c934e3f574ee37933c5b8ea2e94230bf500556805efb2c15697fa20a70ad3d"
+    ]
+   },
+   "restored": true,
+   "removed": false
+  },
+  "EVD-07/checkpoint.generate": {
+   "log": "logs/evd11/checkpoint.generate.json",
+   "sha256": "09c707bc19835f8e512bc89884cfa5714adeb620ce6d0a56b24602a86bcab547",
+   "exit": 1,
+   "pid": 32724,
+   "expected_reason": "checkpoint interior",
+   "changes": {
+    "audit/state/proof.json": [
+     "7093f07214f5aa75947566fe8e84d7f5d9a592388bb9fbe16c2d8a1b1c461ab1",
+     "2f5daf7dad1dbff8e2bfcb30acab1439503b0ab5c995da87c206b016aae8141c"
+    ]
+   },
+   "restored": true,
+   "removed": true
+  },
+  "EVD-07/checkpoint.verify": {
+   "log": "logs/evd11/checkpoint.verify.json",
+   "sha256": "b8d831e86e15023c1e9a2873bb7f8e9e58bc2db6dc1118345ec10bdcfce1fde5",
+   "exit": 1,
+   "pid": 14544,
+   "expected_reason": "checkpoint interior",
+   "changes": {
+    "audit/state/proof.json": [
+     "7093f07214f5aa75947566fe8e84d7f5d9a592388bb9fbe16c2d8a1b1c461ab1",
+     "2f5daf7dad1dbff8e2bfcb30acab1439503b0ab5c995da87c206b016aae8141c"
+    ]
+   },
+   "restored": true,
+   "removed": false
+  },
+  "EVD-07/query.generate": {
+   "log": "logs/evd11/query.generate.json",
+   "sha256": "44ef0b52969b0990ecda210c708ae22567e47f2907e768a4038fdf361f8a51fd",
+   "exit": 1,
+   "pid": 35148,
+   "expected_reason": "C query change3",
+   "changes": {
+    "audit/core/change3.json": [
+     "06ce62390f89cb2ce63ff6cf8aab391eaa8479071726bd2546abcaa8a0b02185",
+     "09a231163eb36c5b8651163724d791533f966073caa37b5cfe759490e563ff84"
+    ]
+   },
+   "restored": true,
+   "removed": true
+  },
+  "EVD-07/query.verify": {
+   "log": "logs/evd11/query.verify.json",
+   "sha256": "1ec38bbab65b25a549dfc3b9c17928269643738742defe4367e92e069f4afba3",
+   "exit": 1,
+   "pid": 39824,
+   "expected_reason": "C query change3",
+   "changes": {
+    "audit/core/change3.json": [
+     "06ce62390f89cb2ce63ff6cf8aab391eaa8479071726bd2546abcaa8a0b02185",
+     "09a231163eb36c5b8651163724d791533f966073caa37b5cfe759490e563ff84"
+    ]
+   },
+   "restored": true,
+   "removed": false
+  },
+  "EVD-07/annual.generate": {
+   "log": "logs/evd11/annual.generate.json",
+   "sha256": "e276d228ca77e21b3f4ee57f7e72ffc04cfb15aaf93dbbd21cff40b8061edc9f",
+   "exit": 1,
+   "pid": 35240,
+   "expected_reason": "A annual center",
+   "changes": {
+    "results/A/compat750/summary.json": [
+     "895fc4e6211a9e0ef1eb3d4074fcc2e136e3d4c2cc6c6d1b63ff6bc83010a149",
+     "0ffb2360d81b41422308f07a4e3de5f5a336640f4e63cd41848a940ba0b515bb"
+    ]
+   },
+   "restored": true,
+   "removed": true
+  },
+  "EVD-07/annual.verify": {
+   "log": "logs/evd11/annual.verify.json",
+   "sha256": "785b7041a56705cf69f89d1af5cee1dd783a51ee40a40aa4419fd3bede67f539",
+   "exit": 1,
+   "pid": 49140,
+   "expected_reason": "A annual center",
+   "changes": {
+    "results/A/compat750/summary.json": [
+     "895fc4e6211a9e0ef1eb3d4074fcc2e136e3d4c2cc6c6d1b63ff6bc83010a149",
+     "0ffb2360d81b41422308f07a4e3de5f5a336640f4e63cd41848a940ba0b515bb"
+    ]
+   },
+   "restored": true,
+   "removed": false
+  },
+  "EVD-07/cooling.generate": {
+   "log": "logs/evd11/cooling.generate.json",
+   "sha256": "ffb46267503f17def1c534cc3c9314969b87230b29e2d2f799e748526d0fe168",
+   "exit": 1,
+   "pid": 41364,
+   "expected_reason": "A annual cooling",
+   "changes": {
+    "results/A/compat750/summary.json": [
+     "895fc4e6211a9e0ef1eb3d4074fcc2e136e3d4c2cc6c6d1b63ff6bc83010a149",
+     "462deeaedcfe3d2e46c375dbd42e1fb0247f33693128d38eaa7ee1810a949702"
+    ]
+   },
+   "restored": true,
+   "removed": true
+  },
+  "EVD-07/cooling.verify": {
+   "log": "logs/evd11/cooling.verify.json",
+   "sha256": "f91f0d6300e83c8a349d3ed0293d11c3b790ab21457bd35818fb57f57dcb37d3",
+   "exit": 1,
+   "pid": 39332,
+   "expected_reason": "A annual cooling",
+   "changes": {
+    "results/A/compat750/summary.json": [
+     "895fc4e6211a9e0ef1eb3d4074fcc2e136e3d4c2cc6c6d1b63ff6bc83010a149",
+     "462deeaedcfe3d2e46c375dbd42e1fb0247f33693128d38eaa7ee1810a949702"
+    ]
+   },
+   "restored": true,
+   "removed": false
+  },
+  "EVD-07/missing.generate": {
+   "log": "logs/evd11/missing.generate.json",
+   "sha256": "15a7180ac78cc7a5353e7e49821765f28c050747317e7ee4665a3ad9077a8c55",
+   "exit": 1,
+   "pid": 56092,
+   "expected_reason": "user_cases.json",
+   "changes": {
+    "audit/core/user_cases.json": [
+     "21a9a61da5f2bd27b0a10c1893824d21afc3830737e53edbac143b33bc500092",
+     null
+    ]
+   },
+   "restored": true,
+   "removed": true
+  },
+  "EVD-07/missing.verify": {
+   "log": "logs/evd11/missing.verify.json",
+   "sha256": "e948e6b78c73899402c989d4c927f7d05801093ad2f12eed72b197d571121a0a",
+   "exit": 1,
+   "pid": 27732,
+   "expected_reason": "user_cases.json",
+   "changes": {
+    "audit/core/user_cases.json": [
+     "21a9a61da5f2bd27b0a10c1893824d21afc3830737e53edbac143b33bc500092",
+     null
+    ]
+   },
+   "restored": true,
+   "removed": false
+  },
+  "EVD-07/duplicate.generate": {
+   "log": "logs/evd11/duplicate.generate.json",
+   "sha256": "fb6f442f100a334adacddc9de6780b3f5e8eddcfaedf95649ed031d92586d660",
+   "exit": 1,
+   "pid": 36960,
+   "expected_reason": "duplicate R1.03/core.api.hours.base",
+   "changes": {
+    "audit/core/api_cases.json": [
+     "cc58600436dc1c83282fb2b338af92a3434bbbcb58824efdec6580ebca6f3d1d",
+     "e8cc478e7bba7ed8fb7bad160d391a32817b9e3fb15de4ca2f945ff01335caf0"
+    ]
+   },
+   "restored": true,
+   "removed": true
+  },
+  "EVD-07/duplicate.verify": {
+   "log": "logs/evd11/duplicate.verify.json",
+   "sha256": "64e088f0206925b7cf614628d72084ed4ecb07e0232796135227d35298415fb9",
+   "exit": 1,
+   "pid": 52308,
+   "expected_reason": "duplicate R1.03/core.api.hours.base",
+   "changes": {
+    "audit/core/api_cases.json": [
+     "cc58600436dc1c83282fb2b338af92a3434bbbcb58824efdec6580ebca6f3d1d",
+     "e8cc478e7bba7ed8fb7bad160d391a32817b9e3fb15de4ca2f945ff01335caf0"
+    ]
+   },
+   "restored": true,
+   "removed": false
+  },
+  "EVD-07/version.generate": {
+   "log": "logs/evd11/version.generate.json",
+   "sha256": "24dd7ef3ade39d87d3e4b07ce8b812bb8575bacee05f4519cf9d8554957536cb",
+   "exit": 1,
+   "pid": 23264,
+   "expected_reason": "api script version",
+   "changes": {
+    "logs/api.json": [
+     "583ef537d5907bd7771874c7bc38a371d1a32941c2b1c02611483b94c4fce3e8",
+     "bc33b3df658ad029e0bf184f05ccb17afce5f7bf1fcc3b284d2d0be4e8b6ccf3"
+    ]
+   },
+   "restored": true,
+   "removed": true
+  },
+  "EVD-07/version.verify": {
+   "log": "logs/evd11/version.verify.json",
+   "sha256": "2c41eb125762e9a1389cb518b754db9abd20d5c05ad00ef234364a8ac9caa1ac",
+   "exit": 1,
+   "pid": 22360,
+   "expected_reason": "api script version",
+   "changes": {
+    "logs/api.json": [
+     "583ef537d5907bd7771874c7bc38a371d1a32941c2b1c02611483b94c4fce3e8",
+     "bc33b3df658ad029e0bf184f05ccb17afce5f7bf1fcc3b284d2d0be4e8b6ccf3"
+    ]
+   },
+   "restored": true,
+   "removed": false
+  },
+  "EVD-07/expectation.generate": {
+   "log": "logs/evd11/expectation.generate.json",
+   "sha256": "5ea9577702bc7370f6a03c4791d33d78c663b6e5e1d00637a2309dbd5bd939f2",
+   "exit": 1,
+   "pid": 51900,
+   "expected_reason": "api.hours.base negative/expectation",
+   "changes": {
+    "audit/core/api_cases.json": [
+     "cc58600436dc1c83282fb2b338af92a3434bbbcb58824efdec6580ebca6f3d1d",
+     "740c4441a3dea0c7cf136bc57a8f6e6c0aa7fe672ca95169760030aec7614839"
+    ]
+   },
+   "restored": true,
+   "removed": true
+  },
+  "EVD-07/expectation.verify": {
+   "log": "logs/evd11/expectation.verify.json",
+   "sha256": "9267f7c8f2c680500ee876d7f5d750e08eb56477b4c3323fea1a71aa51326dd0",
+   "exit": 1,
+   "pid": 39656,
+   "expected_reason": "api.hours.base negative/expectation",
+   "changes": {
+    "audit/core/api_cases.json": [
+     "cc58600436dc1c83282fb2b338af92a3434bbbcb58824efdec6580ebca6f3d1d",
+     "740c4441a3dea0c7cf136bc57a8f6e6c0aa7fe672ca95169760030aec7614839"
+    ]
+   },
+   "restored": true,
+   "removed": false
+  },
+  "EVD-07/exit.generate": {
+   "log": "logs/evd11/exit.generate.json",
+   "sha256": "4f56ae073a4059165049a6155b527b14ca57e9d44b5a70df7ce0e32ffb85cf61",
+   "exit": 1,
+   "pid": 40460,
+   "expected_reason": "api command exit",
+   "changes": {
+    "logs/api.json": [
+     "583ef537d5907bd7771874c7bc38a371d1a32941c2b1c02611483b94c4fce3e8",
+     "3615754e71ad827e3ed5eafe954d5267da76b1013c46e20542ee5171537bccb5"
+    ]
+   },
+   "restored": true,
+   "removed": true
+  },
+  "EVD-07/exit.verify": {
+   "log": "logs/evd11/exit.verify.json",
+   "sha256": "745c2641d07823b27bb1b7b45ee07193322676109ba5d2033965813494aefa84",
+   "exit": 1,
+   "pid": 50892,
+   "expected_reason": "api command exit",
+   "changes": {
+    "logs/api.json": [
+     "583ef537d5907bd7771874c7bc38a371d1a32941c2b1c02611483b94c4fce3e8",
+     "3615754e71ad827e3ed5eafe954d5267da76b1013c46e20542ee5171537bccb5"
+    ]
+   },
+   "restored": true,
+   "removed": false
+  },
+  "EVD-07/rejection.generate": {
+   "log": "logs/evd11/rejection.generate.json",
+   "sha256": "e729eddbd3e6bcebcecc3ccd3aead08e7757faed3cac50424a99c37255995186",
+   "exit": 1,
+   "pid": 40040,
+   "expected_reason": "api.hours.invalid",
+   "changes": {
+    "audit/core/api_cases.json": [
+     "cc58600436dc1c83282fb2b338af92a3434bbbcb58824efdec6580ebca6f3d1d",
+     "ff8f0ed4ebaf3bc8abd6e6eef274c420f8a55ebd4b3fc2253b98691579c9a0c9"
+    ]
+   },
+   "restored": true,
+   "removed": true
+  },
+  "EVD-07/rejection.verify": {
+   "log": "logs/evd11/rejection.verify.json",
+   "sha256": "aad521ff28c9a09dead23c8295bf187afa20e7e86ec0bc80ccaa8780f065f332",
+   "exit": 1,
+   "pid": 4900,
+   "expected_reason": "api.hours.invalid",
+   "changes": {
+    "audit/core/api_cases.json": [
+     "cc58600436dc1c83282fb2b338af92a3434bbbcb58824efdec6580ebca6f3d1d",
+     "ff8f0ed4ebaf3bc8abd6e6eef274c420f8a55ebd4b3fc2253b98691579c9a0c9"
+    ]
+   },
+   "restored": true,
+   "removed": false
+  },
+  "EVD-07/cache.generate": {
+   "log": "logs/evd11/cache.generate.json",
+   "sha256": "b49dbb6e30d1ef79f04472b6bc7556df51191e86ccf4602da5e5ab0433351305",
+   "exit": 1,
+   "pid": 20240,
+   "expected_reason": "order proof",
+   "changes": {
+    "audit/core/order.json": [
+     "d20a1e8e7245b59ba546132580b679f1244fced00eb3a9ed9c0c03ed198f775d",
+     "19e51c2674f68f74c3c33f64eb866971416a7eef5f9f193348da55a5d596f53b"
+    ]
+   },
+   "restored": true,
+   "removed": true
+  },
+  "EVD-07/cache.verify": {
+   "log": "logs/evd11/cache.verify.json",
+   "sha256": "25fbffc913988afb28f14abc9506519591c885239c5121c33fc5d7874780de9d",
+   "exit": 1,
+   "pid": 50224,
+   "expected_reason": "order proof",
+   "changes": {
+    "audit/core/order.json": [
+     "d20a1e8e7245b59ba546132580b679f1244fced00eb3a9ed9c0c03ed198f775d",
+     "19e51c2674f68f74c3c33f64eb866971416a7eef5f9f193348da55a5d596f53b"
+    ]
+   },
+   "restored": true,
+   "removed": false
+  },
+  "EVD-07/window.generate": {
+   "log": "logs/evd11/window.generate.json",
+   "sha256": "8535d4b747b0bcb5dcd93ac249ed80b9ae7004c2d300ea8e5439641318e4e5e1",
+   "exit": 1,
+   "pid": 29120,
+   "expected_reason": "quarter count",
+   "changes": {
+    "results/C/compat750/quarter.csv": [
+     "4f9c0ef786811c806a36972d6d35430cceb7ceda8c064961e3ce88509dba67f5",
+     "e82510166de3835fb7389ef82fbc5bf75b11c8314804e9c78a693f7a88b6408a"
+    ]
+   },
+   "restored": true,
+   "removed": true
+  },
+  "EVD-07/window.verify": {
+   "log": "logs/evd11/window.verify.json",
+   "sha256": "be244b1d43b1215ac8ddff8ca1c1152ff42cb2a93b5e651f85e494b53ece4b99",
+   "exit": 1,
+   "pid": 37420,
+   "expected_reason": "quarter count",
+   "changes": {
+    "results/C/compat750/quarter.csv": [
+     "4f9c0ef786811c806a36972d6d35430cceb7ceda8c064961e3ce88509dba67f5",
+     "e82510166de3835fb7389ef82fbc5bf75b11c8314804e9c78a693f7a88b6408a"
+    ]
+   },
+   "restored": true,
+   "removed": false
+  },
+  "EVD-07/peak.generate": {
+   "log": "logs/evd11/peak.generate.json",
+   "sha256": "f7cb39a3d8fa90b8920ad96595d65adbf1c02a72eb0030cff6a3702652612387",
+   "exit": 1,
+   "pid": 44992,
+   "expected_reason": "peak value",
+   "changes": {
+    "results/C/compat750/summary.json": [
+     "7afd47b0d2815703da42aada1e1c6234ea349ee0a74f9215520093563bbdd07e",
+     "df6e9e3681ad32ecc4263a6a1f4857e1ed9abb1a221ba0c7ab06f738b6d80ff0"
+    ]
+   },
+   "restored": true,
+   "removed": true
+  },
+  "EVD-07/peak.verify": {
+   "log": "logs/evd11/peak.verify.json",
+   "sha256": "3c9bc8e3bd2854322c791343349fbd26b5ece6feb0856a82160817cf6479597d",
+   "exit": 1,
+   "pid": 41904,
+   "expected_reason": "peak value",
+   "changes": {
+    "results/C/compat750/summary.json": [
+     "7afd47b0d2815703da42aada1e1c6234ea349ee0a74f9215520093563bbdd07e",
+     "df6e9e3681ad32ecc4263a6a1f4857e1ed9abb1a221ba0c7ab06f738b6d80ff0"
+    ]
+   },
+   "restored": true,
+   "removed": false
+  },
+  "EVD-07/flag.generate": {
+   "log": "logs/evd11/flag.generate.json",
+   "sha256": "ee7997a4818f197a5f81c919c0bc05e73bc0eca9ef378c62222b706e2b0782cc",
+   "exit": 1,
+   "pid": 9048,
+   "expected_reason": "cooling flag",
+   "changes": {
+    "results/C/compat750/summary.json": [
+     "7afd47b0d2815703da42aada1e1c6234ea349ee0a74f9215520093563bbdd07e",
+     "c9f63158eaeeef259dbe1620ca5d29055a88cc8cb954e642b3e7536504b3456b"
+    ]
+   },
+   "restored": true,
+   "removed": true
+  },
+  "EVD-07/flag.verify": {
+   "log": "logs/evd11/flag.verify.json",
+   "sha256": "43bcedc7ff0f0079fed4e7253e04f107171eee86d980c5315e41b06f66bec037",
+   "exit": 1,
+   "pid": 31628,
+   "expected_reason": "cooling flag",
+   "changes": {
+    "results/C/compat750/summary.json": [
+     "7afd47b0d2815703da42aada1e1c6234ea349ee0a74f9215520093563bbdd07e",
+     "c9f63158eaeeef259dbe1620ca5d29055a88cc8cb954e642b3e7536504b3456b"
+    ]
+   },
+   "restored": true,
+   "removed": false
+  },
+  "EVD-07/bool.generate": {
+   "log": "logs/evd11/bool.generate.json",
+   "sha256": "4d1d8eb6f53bee66437cdfd7e72f56838841eab87666365f80b65c86b4986332",
+   "exit": 1,
+   "pid": 48244,
+   "expected_reason": "api.hours.valid actual type/null",
+   "changes": {
+    "audit/core/api_cases.json": [
+     "cc58600436dc1c83282fb2b338af92a3434bbbcb58824efdec6580ebca6f3d1d",
+     "3225847c64c8e6c1c1bbf056982f83eb2c7d85586ce474d1ec89c34a354b3b31"
+    ]
+   },
+   "restored": true,
+   "removed": true
+  },
+  "EVD-07/bool.verify": {
+   "log": "logs/evd11/bool.verify.json",
+   "sha256": "5f0968aa9dd71ac011c5cb28b5f6bc5957c0be46fd23805cc0ef8d72dce518f0",
+   "exit": 1,
+   "pid": 44616,
+   "expected_reason": "api.hours.valid actual type/null",
+   "changes": {
+    "audit/core/api_cases.json": [
+     "cc58600436dc1c83282fb2b338af92a3434bbbcb58824efdec6580ebca6f3d1d",
+     "3225847c64c8e6c1c1bbf056982f83eb2c7d85586ce474d1ec89c34a354b3b31"
+    ]
+   },
+   "restored": true,
+   "removed": false
+  },
+  "EVD-07/nan.generate": {
+   "log": "logs/evd11/nan.generate.json",
+   "sha256": "ab6fcc5d3cd144469fcf3d4af35d2a9cad4d3ad42b6f05732e82a34b243c0562",
+   "exit": 1,
+   "pid": 22428,
+   "expected_reason": "api.hours.base actual type/null",
+   "changes": {
+    "audit/core/api_cases.json": [
+     "cc58600436dc1c83282fb2b338af92a3434bbbcb58824efdec6580ebca6f3d1d",
+     "5ffc812318e838c2a0cf3c8873588e70dfdb46e0e4388a0268ca053573b30aec"
+    ]
+   },
+   "restored": true,
+   "removed": true
+  },
+  "EVD-07/nan.verify": {
+   "log": "logs/evd11/nan.verify.json",
+   "sha256": "ff2e398114d04bb1894e552f3cd4d2cb34b9c33f12a3a774eca7535285907503",
+   "exit": 1,
+   "pid": 22016,
+   "expected_reason": "api.hours.base actual type/null",
+   "changes": {
+    "audit/core/api_cases.json": [
+     "cc58600436dc1c83282fb2b338af92a3434bbbcb58824efdec6580ebca6f3d1d",
+     "5ffc812318e838c2a0cf3c8873588e70dfdb46e0e4388a0268ca053573b30aec"
+    ]
+   },
+   "restored": true,
+   "removed": false
+  },
+  "EVD-07/empty.generate": {
+   "log": "logs/evd11/empty.generate.json",
+   "sha256": "d1fbe024238b30eb1958d4bea1a518b7bee0038898da58c0be1f736bcc6dd881",
+   "exit": 1,
+   "pid": 7212,
+   "expected_reason": "api.run.base",
+   "changes": {
+    "audit/core/api_cases.json": [
+     "cc58600436dc1c83282fb2b338af92a3434bbbcb58824efdec6580ebca6f3d1d",
+     "0e4a500cc867a18cac59e2b4f537361e533b1cf545e8c42e0015c360986be719"
+    ]
+   },
+   "restored": true,
+   "removed": true
+  },
+  "EVD-07/empty.verify": {
+   "log": "logs/evd11/empty.verify.json",
+   "sha256": "ce5d87ff6dcaedeffab37ba184d1ba521f61780d8511d7a8f753ef7714420b77",
+   "exit": 1,
+   "pid": 51188,
+   "expected_reason": "api.run.base",
+   "changes": {
+    "audit/core/api_cases.json": [
+     "cc58600436dc1c83282fb2b338af92a3434bbbcb58824efdec6580ebca6f3d1d",
+     "0e4a500cc867a18cac59e2b4f537361e533b1cf545e8c42e0015c360986be719"
+    ]
+   },
+   "restored": true,
+   "removed": false
+  },
+  "EVD-07/nosample.generate": {
+   "log": "logs/evd11/nosample.generate.json",
+   "sha256": "a5d1d9efef71efbc4ced17aa8323c722d2ffb20a8778650bda47f7fcda96f85a",
+   "exit": 1,
+   "pid": 15964,
+   "expected_reason": "host empty case table",
+   "changes": {
+    "audit/host/check.json": [
+     "252bd327227dec85488a41b26362fce8736e9e11db87ffef1275e36e15d6b2b2",
+     "f806d32288ea7f935744cec775764270683bc7037b519552551da3a31db6960e"
+    ]
+   },
+   "restored": true,
+   "removed": true
+  },
+  "EVD-07/nosample.verify": {
+   "log": "logs/evd11/nosample.verify.json",
+   "sha256": "0c0258d3f4ee2018011c790f0a3279ec06256a4f644c7616fd4a37d15fb16069",
+   "exit": 1,
+   "pid": 29004,
+   "expected_reason": "host empty case table",
+   "changes": {
+    "audit/host/check.json": [
+     "252bd327227dec85488a41b26362fce8736e9e11db87ffef1275e36e15d6b2b2",
+     "f806d32288ea7f935744cec775764270683bc7037b519552551da3a31db6960e"
+    ]
+   },
+   "restored": true,
+   "removed": false
+  },
+  "EVD-07/aggregate.generate": {
+   "log": "logs/evd11/aggregate.generate.json",
+   "sha256": "84bcf5ffc4d1b1a9115efb88fc6d294a13481c31fc3875daa35dfe2d6165d773",
+   "exit": 1,
+   "pid": 55428,
+   "expected_reason": "stage aggregate",
+   "changes": {
+    "audit/gate11.json": [
+     "1b38e5767780e7ba516e747ea7cf671521d3c4cd2eec75f7b0dcc9e710a85a37",
+     "3363968973591d4edad5e961619cf384dc18ea6deb6efd662ac861532262aa04"
+    ]
+   },
+   "restored": true,
+   "removed": true
+  },
+  "EVD-07/aggregate.verify": {
+   "log": "logs/evd11/aggregate.verify.json",
+   "sha256": "f6a915f06f2a67de2816fd0a380dcefc47bbd50f05b42301895bece42f266da3",
+   "exit": 1,
+   "pid": 56376,
+   "expected_reason": "stage aggregate",
+   "changes": {
+    "audit/gate11.json": [
+     "1b38e5767780e7ba516e747ea7cf671521d3c4cd2eec75f7b0dcc9e710a85a37",
+     "3363968973591d4edad5e961619cf384dc18ea6deb6efd662ac861532262aa04"
+    ]
+   },
+   "restored": true,
+   "removed": false
+  }
+ },
+ "after": [
+  {
+   "log": "logs/evd11/after_corecheck_1.json",
+   "sha256": "df5bbcf2e2e716c81fad726c841f9d27b502a51c995fb0245027f0ef397ead9c",
+   "exit": 0,
+   "pid": 28896
+  },
+  {
+   "log": "logs/evd11/after_corecheck_0.json",
+   "sha256": "caf5ec2fcad62b711b6b25bb1a4e6b5d637473d9655648f90b12052f537dbc65",
+   "exit": 0,
+   "pid": 19432
+  },
+  {
+   "log": "logs/evd11/after_judge_1.json",
+   "sha256": "adc434805c7457dac0ab8b2a160533929919846cd985e0563a9e618015646cdc",
+   "exit": 0,
+   "pid": 37612
+  },
+  {
+   "log": "logs/evd11/after_judge_0.json",
+   "sha256": "cc7282f56726a609ac7cfa9b35622c6fe1078829b0f5ba9a673800de4bf2760a",
+   "exit": 0,
+   "pid": 4084
+  }
+ ],
+ "restored_sha256": {
+  "audit/core/check.json": "6a82bb6d012ade61fc024840acf067db624bc803191e12432fe3b2e56fdc5747",
+  "audit/gate11.json": "1b38e5767780e7ba516e747ea7cf671521d3c4cd2eec75f7b0dcc9e710a85a37"
+ },
+ "runner": "d237215a13528cbdee028672587c65e7cda0f5a60dc4abff190b9478031e5132",
+ "stage": "e91bc2fb0b6af5a61a68cfd87519d3f095325d5bdf603a80f7191aab5aa51665"
+}

@@ -1,0 +1,24 @@
+{
+ "start_ns": 1798704335219730000,
+ "end_ns": 1798704337357511700,
+ "command": [
+  "python",
+  "-I",
+  "-S",
+  "-B",
+  "-X",
+  "utf8",
+  "ROOT/JointPower/step2/revision_1_1/local/judge_1798704254649626100/tests/judge.py",
+  "--stage",
+  "--record"
+ ],
+ "cwd": "ROOT/JointPower/step2/revision_1_1/local/judge_1798704254649626100",
+ "version": "3.12.14",
+ "script_sha256": "039ace94c1aaaba34bf20cc5a2b541b0bb62311a0ce1983eed973bcbd484e05c",
+ "time": "2026-12-31T16:05:37.358511+08:00",
+ "pid": 58692,
+ "elapsed": 2.1386698000133038,
+ "exit": 1,
+ "stdout": "",
+ "stderr": "{\"status\": \"FAIL\", \"reason\": \"R1.03/core.api.hours.base negative/expectation\"}\r\nTraceback (most recent call last):\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704254649626100\\tests\\judge.py\", line 15, in <module>\r\n    try:main()\r\n        ^^^^^^\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704254649626100\\tests\\judge.py\", line 9, in main\r\n    verified=gate('--record' in sys.argv,'--stage' in sys.argv)\r\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704254649626100\\tests\\stage11.py\", line 7, in gate\r\n    core=corecheck.fourway()\r\n         ^^^^^^^^^^^^^^^^^^^\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704254649626100\\tests\\corecheck.py\", line 19, in fourway\r\n    check_core()\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704254649626100\\tests\\semantic.py\", line 159, in check_core\r\n    checked(i,row,prev[i])\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704254649626100\\tests\\semantic.py\", line 146, in checked\r\n    need(row.get('negative',False) is t['negative'] and exact(row.get('expected',...),t['expected']),i+' negative/expectation')\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\local\\judge_1798704254649626100\\tests\\evidence.py\", line 6, in need\r\n    if not b:raise ValueError(why)\r\n             ^^^^^^^^^^^^^^^^^^^^^\r\nValueError: R1.03/core.api.hours.base negative/expectation"
+}

@@ -1,0 +1,447 @@
+{
+  "commit": "365d556ec61b6a7837ee5271065ff60e400c22e9",
+  "source": "Workload/step2: business_index.csv, manifest.json, inference_groups.csv, summary.json, audit/*/physical_summary.json",
+  "note": "instances[group] = [instances, cards_per_instance]. D is the custom_example case for supplemental validation.",
+  "scenarios": {
+    "A": {
+      "scenario_id": "A_baseline_2025",
+      "business_version": "wl2_db697ce45a26cdc422184915",
+      "hosts": 2304,
+      "jobs": 38930,
+      "groups": 1,
+      "rho_rows": 8760,
+      "windows": 35040,
+      "hours": 8760,
+      "rows": {
+        "hosts": 2304,
+        "inference_groups": 1,
+        "inference_slots": 12904,
+        "inference_load": 8760,
+        "training_jobs": 38930,
+        "card_states": 0,
+        "host_states": 1908148,
+        "training_slots": 9515016
+      },
+      "executed_node_s": 17354483991,
+      "executed_gpu_s": 138835871928,
+      "unused_gpu_s": 0,
+      "inference_gpu_s": 406940544000,
+      "inference_slot_count": 12904,
+      "zero_rows": 0,
+      "full_rows": 142,
+      "scope": "structure_and_physical_time_only",
+      "physical_ok": true,
+      "manifest": {
+        "business_version": "wl2_db697ce45a26cdc422184915",
+        "end": "2026-01-01T00:00:00+08:00",
+        "facility_id": "pending_facility",
+        "layout_version": "layout_baa0c4fd9c8c79ad98e2",
+        "mode": "planning",
+        "policy_version": "JP-rho-1",
+        "resolution_note": "hourly_hold_with_job_events",
+        "scenario_id": "A_baseline_2025",
+        "schema_version": "JP-annual-1.0",
+        "site_id": "pending_site",
+        "source": "synthetic",
+        "start": "2025-01-01T00:00:00+08:00",
+        "timezone": "Asia/Shanghai",
+        "window_s": 900
+      },
+      "gpus_per_host": 8,
+      "files": {
+        "card_states.csv": {
+          "rows": 0,
+          "bytes": 39,
+          "sha256": "9d2ba31fd3b31e525536e54ad6413a803d5145aaadd29bb37196d6f3e576fca0"
+        },
+        "host_states.csv": {
+          "rows": 1908148,
+          "bytes": 147876704,
+          "sha256": "ba7247460786282141dccd039917b3594c4661889f0eeacfe77a4a9c77b6e111"
+        },
+        "hosts.csv": {
+          "rows": 2304,
+          "bytes": 168280,
+          "sha256": "1605c3f97aada9c2c5528078f56790c1ba72ceec5b044cf830f41ebe3579b34b"
+        },
+        "inference_groups.csv": {
+          "rows": 1,
+          "bytes": 254,
+          "sha256": "ab456bca3393402737786278bca90c91722e1ae1eaea8dcdcdedf10eb98f8b31"
+        },
+        "inference_load.csv": {
+          "rows": 8760,
+          "bytes": 797705,
+          "sha256": "e82ef3f2279f5256d26ef2b519c637f4a4822d6e15e953b39db5e9655a2d3ed4"
+        },
+        "inference_slots.csv": {
+          "rows": 12904,
+          "bytes": 335538,
+          "sha256": "a51919b031bda810dfc409d081db7fb9c9cb0c482af5265ddf824ffb44bd88e7"
+        },
+        "manifest.json": {
+          "rows": 1,
+          "bytes": 506,
+          "sha256": "a72b68b6e39d5c5bf3466d837fcc03f1875fbeee779ca735d23a78d2b4548207"
+        },
+        "training_jobs.csv": {
+          "rows": 38930,
+          "bytes": 5361082,
+          "sha256": "62eed680b0b8ca2f3afc17b5a9246ab5d7825854a34d5a81f925d7d2665a9bbf"
+        },
+        "training_slots.csv": {
+          "rows": 9515016,
+          "bytes": 770712870,
+          "sha256": "6e07204990ca4653a9ab154dabf53643389b5e46ebbe1409f4b176a8f565139e"
+        }
+      },
+      "instances": {
+        "G01": [
+          1613,
+          8
+        ]
+      },
+      "job_control": {
+        "jobs": 38930,
+        "gpu_s": 138835871928,
+        "over64_gpu_s": 126001293224,
+        "over64_jobs": 21228,
+        "max_cards": 1024,
+        "opening": 14,
+        "closing": 22
+      }
+    },
+    "B": {
+      "scenario_id": "B_leap_2040",
+      "business_version": "wl2_400540cd1786673817ccbe6d",
+      "hosts": 162,
+      "jobs": 4863,
+      "groups": 1,
+      "rho_rows": 8784,
+      "windows": 35136,
+      "hours": 8784,
+      "rows": {
+        "hosts": 162,
+        "inference_groups": 1,
+        "inference_slots": 12,
+        "inference_load": 8784,
+        "training_jobs": 4863,
+        "card_states": 4,
+        "host_states": 238763,
+        "training_slots": 1219024
+      },
+      "executed_node_s": 2271350804,
+      "executed_gpu_s": 18170806432,
+      "unused_gpu_s": 126489600,
+      "inference_gpu_s": 379468800,
+      "inference_slot_count": 12,
+      "zero_rows": 0,
+      "full_rows": 0,
+      "scope": "structure_and_physical_time_only",
+      "physical_ok": true,
+      "manifest": {
+        "business_version": "wl2_400540cd1786673817ccbe6d",
+        "end": "2041-01-01T00:00:00+08:00",
+        "facility_id": "pending_facility",
+        "layout_version": "layout_4f526076ab2c8ff1336b",
+        "mode": "planning",
+        "policy_version": "JP-rho-1",
+        "resolution_note": "hourly_hold_with_job_events",
+        "scenario_id": "B_leap_2040",
+        "schema_version": "JP-annual-1.0",
+        "site_id": "pending_site",
+        "source": "synthetic",
+        "start": "2040-01-01T00:00:00+08:00",
+        "timezone": "Asia/Shanghai",
+        "window_s": 900
+      },
+      "gpus_per_host": 8,
+      "files": {
+        "card_states.csv": {
+          "rows": 4,
+          "bytes": 363,
+          "sha256": "f0e6c2774cd99eaa9b4095a590bc7b341036569bad701679b144ba6c2d42d138"
+        },
+        "host_states.csv": {
+          "rows": 238763,
+          "bytes": 18516778,
+          "sha256": "b6902ead1b0b50d53c38136350bad1cc227172ff13019814eda99236d2c075b9"
+        },
+        "hosts.csv": {
+          "rows": 162,
+          "bytes": 11914,
+          "sha256": "321b8631d4dde649650f8b847ebe38ac60f89cfdde8846c19477bc0919db9f16"
+        },
+        "inference_groups.csv": {
+          "rows": 1,
+          "bytes": 251,
+          "sha256": "6e9aa630984ecf9dc457c95cf86d0e24b208d56ffdbcb31599b3496aaac090fe"
+        },
+        "inference_load.csv": {
+          "rows": 8784,
+          "bytes": 818404,
+          "sha256": "b5e3f54c41cffd56b9f145188596fc4822d23d3db184d5f5d0fecd63ee4f9c78"
+        },
+        "inference_slots.csv": {
+          "rows": 12,
+          "bytes": 346,
+          "sha256": "7c483b7834b4719dd6034b70f575bf07164f02b64bd8b9fa0b37e171c94d7c9a"
+        },
+        "manifest.json": {
+          "rows": 1,
+          "bytes": 502,
+          "sha256": "34f2b7f6dc808c23b185393a35258a59d0eb9d22604f5338cbdf120ddca1141a"
+        },
+        "training_jobs.csv": {
+          "rows": 4863,
+          "bytes": 669795,
+          "sha256": "4d3607027d342a322ad429845c2ff6e81ebdc20eda06eb68f8b0d47d3827480a"
+        },
+        "training_slots.csv": {
+          "rows": 1219024,
+          "bytes": 98740974,
+          "sha256": "b51068291d6b678193f6f4ca5133fc6900e3bffb2a9d4163aa7bd3758f8f8bff"
+        }
+      },
+      "instances": {
+        "G01": [
+          3,
+          4
+        ]
+      },
+      "job_control": {
+        "jobs": 4863,
+        "gpu_s": 18170806432,
+        "over64_gpu_s": 16462472752,
+        "over64_jobs": 2679,
+        "max_cards": 1024,
+        "opening": 0,
+        "closing": 0
+      }
+    },
+    "C": {
+      "scenario_id": "C_crossday",
+      "business_version": "wl2_499059c07199d10e93e49eb6",
+      "hosts": 5,
+      "jobs": 3,
+      "groups": 3,
+      "rho_rows": 216,
+      "windows": 288,
+      "hours": 72,
+      "rows": {
+        "hosts": 5,
+        "inference_groups": 3,
+        "inference_slots": 8,
+        "inference_load": 216,
+        "training_jobs": 3,
+        "host_states": 9,
+        "training_slots": 14,
+        "card_states": 6
+      },
+      "executed_node_s": 471772,
+      "executed_gpu_s": 1310839,
+      "unused_gpu_s": 576249,
+      "inference_gpu_s": 2073600,
+      "inference_slot_count": 8,
+      "zero_rows": 1,
+      "full_rows": 0,
+      "scope": "structure_and_physical_time_only",
+      "physical_ok": true,
+      "manifest": {
+        "business_version": "wl2_499059c07199d10e93e49eb6",
+        "end": "2027-01-04T00:00:00+08:00",
+        "facility_id": "pending_facility",
+        "layout_version": "layout_7485f62ca44609635832",
+        "mode": "planning",
+        "policy_version": "JP-rho-1",
+        "resolution_note": "hourly_hold_with_job_events",
+        "scenario_id": "C_crossday",
+        "schema_version": "JP-annual-1.0",
+        "site_id": "pending_site",
+        "source": "synthetic",
+        "start": "2027-01-01T00:00:00+08:00",
+        "timezone": "Asia/Shanghai",
+        "window_s": 900
+      },
+      "gpus_per_host": 4,
+      "files": {
+        "card_states.csv": {
+          "rows": 6,
+          "bytes": 543,
+          "sha256": "c6adf6088d3c4ecce67ab73a1cde6b5bb38ef587028b0f8dc0ee49ae84e433a1"
+        },
+        "host_states.csv": {
+          "rows": 9,
+          "bytes": 697,
+          "sha256": "b5a1379abc3092808acb837049c62663b3e16b5ce189f60bcd6d8da3ec9e32f5"
+        },
+        "hosts.csv": {
+          "rows": 5,
+          "bytes": 428,
+          "sha256": "129e8522fed55d77e1798ac6826759cc60331e3672f3b57b3deaf9bcdb0203c3"
+        },
+        "inference_groups.csv": {
+          "rows": 3,
+          "bytes": 559,
+          "sha256": "7e79f7aa6ae02824f97972ac90c57fd162a1eaea4a32e064d617842272a458f6"
+        },
+        "inference_load.csv": {
+          "rows": 216,
+          "bytes": 16939,
+          "sha256": "fcb29213b33bce2c89e46c516a95dbd0b3b6a7e0a89e278acd5c5e5afcc9d5d3"
+        },
+        "inference_slots.csv": {
+          "rows": 8,
+          "bytes": 230,
+          "sha256": "f83f9b5195b1565671cc3da6f23cccfdeb85c6df0c0f8d4157aa18aafdd6c438"
+        },
+        "manifest.json": {
+          "rows": 1,
+          "bytes": 501,
+          "sha256": "33a59d17f26c0423d60396273eccbcc9092fc84a71c669a05c2261e44922a08d"
+        },
+        "training_jobs.csv": {
+          "rows": 3,
+          "bytes": 485,
+          "sha256": "7e8b5999391699b5f983b126e86b0713bde5d71614f4125851c9ba9c674b557e"
+        },
+        "training_slots.csv": {
+          "rows": 14,
+          "bytes": 884,
+          "sha256": "b6c433ae4c1e2398545aa9c38a5b706ed0dc4061a72ce6c0931ac4190eab7ea5"
+        }
+      },
+      "instances": {
+        "Mixed": [
+          1,
+          2
+        ],
+        "Live": [
+          1,
+          2
+        ],
+        "Batch": [
+          2,
+          2
+        ]
+      },
+      "job_control": {
+        "jobs": 3,
+        "gpu_s": 1310839,
+        "over64_gpu_s": 0,
+        "over64_jobs": 0,
+        "max_cards": 6,
+        "opening": 1,
+        "closing": 1
+      }
+    },
+    "D": {
+      "scenario_id": "custom_example",
+      "business_version": "wl2_75316875990b6f897bf6818d",
+      "hosts": 100,
+      "jobs": 727,
+      "groups": 1,
+      "rho_rows": 8760,
+      "windows": 35040,
+      "hours": 8760,
+      "rows": {
+        "hosts": 100,
+        "inference_groups": 1,
+        "inference_slots": 12,
+        "inference_load": 8760,
+        "training_jobs": 727,
+        "host_states": 40164,
+        "card_states": 0,
+        "training_slots": 84344
+      },
+      "executed_node_s": 397349750,
+      "executed_gpu_s": 1589399000,
+      "unused_gpu_s": 0,
+      "inference_gpu_s": 378432000,
+      "inference_slot_count": 12,
+      "zero_rows": 0,
+      "full_rows": 0,
+      "scope": "structure_and_physical_time_only",
+      "physical_ok": true,
+      "manifest": {
+        "business_version": "wl2_75316875990b6f897bf6818d",
+        "end": "2030-01-01T00:00:00+08:00",
+        "facility_id": "pending_facility",
+        "layout_version": "layout_14a8835eeb24fbe374f9",
+        "mode": "planning",
+        "policy_version": "JP-rho-1",
+        "resolution_note": "hourly_hold_with_job_events",
+        "scenario_id": "custom_example",
+        "schema_version": "JP-annual-1.0",
+        "site_id": "pending_site",
+        "source": "synthetic",
+        "start": "2029-01-01T00:00:00+08:00",
+        "timezone": "Asia/Shanghai",
+        "window_s": 900
+      },
+      "gpus_per_host": 4,
+      "files": {
+        "card_states.csv": {
+          "rows": 0,
+          "bytes": 39,
+          "sha256": "9d2ba31fd3b31e525536e54ad6413a803d5145aaadd29bb37196d6f3e576fca0"
+        },
+        "host_states.csv": {
+          "rows": 40164,
+          "bytes": 3153915,
+          "sha256": "c8651cdb9eea64fb8c26ad2c1e4237606a9a75e56dce2db83f0105f82f9db3fc"
+        },
+        "hosts.csv": {
+          "rows": 100,
+          "bytes": 7388,
+          "sha256": "36efe198cebe5f0fa119abf35bca0ce7a4c67d2c6ef0ee0af842dac9d45af56b"
+        },
+        "inference_groups.csv": {
+          "rows": 1,
+          "bytes": 248,
+          "sha256": "d0cc6a994e4ab2a4db844b9d321f7c1f3c49fa11e0e2b49328633ff9ead23638"
+        },
+        "inference_load.csv": {
+          "rows": 8760,
+          "bytes": 797388,
+          "sha256": "28550ebc1c660a5979fdf3186c31d1cd7876e5d2b77a534e177558717ac88997"
+        },
+        "inference_slots.csv": {
+          "rows": 12,
+          "bytes": 322,
+          "sha256": "b69605e013bef9bf39bd94b5900d7d8869723829951f1edd6739124ff9a6b662"
+        },
+        "manifest.json": {
+          "rows": 1,
+          "bytes": 505,
+          "sha256": "7dce992a0141859732c91a3002d119fde742d15acca4e18975eabfd133b7ac75"
+        },
+        "training_jobs.csv": {
+          "rows": 727,
+          "bytes": 98355,
+          "sha256": "594d32b29ababa98de4a4d1f2c0c2d098ecc6d6afb428a0240590063ce286f6d"
+        },
+        "training_slots.csv": {
+          "rows": 84344,
+          "bytes": 6663206,
+          "sha256": "117af2522e63bbfbba4fe17db6add0d9f63047d1ecf318036ecc421d57c49aab"
+        }
+      },
+      "instances": {
+        "Q1": [
+          6,
+          2
+        ]
+      },
+      "job_control": {
+        "jobs": 727,
+        "gpu_s": 1589399000,
+        "over64_gpu_s": 1281967056,
+        "over64_jobs": 298,
+        "max_cards": 384,
+        "opening": 0,
+        "closing": 1
+      }
+    }
+  }
+}

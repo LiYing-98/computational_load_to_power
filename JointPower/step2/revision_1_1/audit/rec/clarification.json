@@ -1,0 +1,48 @@
+{
+ "revision": 1,
+ "created_ns": 1798703378541192600,
+ "plan": "bb560790c5e00208f2959050c9939b9bb22a42e9357d7eeb2079031c5345b10d",
+ "case": "terminal.config",
+ "initial_reason": "config|settings|hardware",
+ "initial_stage": "resume",
+ "first_result": "FAIL_LITERAL",
+ "observed": "checkpoint mismatch inputs",
+ "observation": {
+  "sha256": "76603347a8c79dfc45e3703b8f36875d288c972ec48e280f2eb8f46fb841a966",
+  "bytes": 672204
+ },
+ "log": {
+  "sha256": "62099d9edc54b4997f2696dee904b54e74350df3dcd362ca7085ed0859f67512",
+  "bytes": 2583
+ },
+ "interpretation": "末态先以 inputs 核对三项原件摘要。此处修改的正是 inputs.hardware。沿用初始计划且仅对本例增加逐字限于 checkpoint mismatch inputs 的等价诊断，必须同时重算源文件差异、只允许 limit_W 改为 650 W、重放 CLI 负例保持目录不变、同一现场未改配置的 CLI 正例完成且新增积分为 0。保留最初文案匹配失败记录。",
+ "additional_exact_reason": "checkpoint mismatch inputs",
+ "first": {
+  "action": "resume",
+  "calls": [],
+  "end": 1798703266898356700,
+  "ok": false,
+  "reason": "checkpoint mismatch inputs",
+  "start": 1798703266444116000,
+  "type": "ValueError"
+ },
+ "change": {
+  "after": {
+   "bytes": 1835,
+   "sha256": "e8abd129eb3454f0295e4eeba4ffb0942ad3b783745617ce0ca86bd9de0b1c55"
+  },
+  "before": {
+   "bytes": 1958,
+   "sha256": "5f920642191b624985309c6f32bdc6a051d50db890af740de99f1e2882d4501a"
+  },
+  "target": "hosts_C.json"
+ },
+ "retry": {
+  "reject_exit": 1,
+  "positive_exit": 0,
+  "post_write": false,
+  "new_integration_s": 0,
+  "label": "inputs.hardware",
+  "value": 650
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "start_ns": 1798703269406972800,
+ "end_ns": 1798703334562275000,
+ "command": [
+  "python",
+  "-B",
+  "-X",
+  "utf8",
+  "ROOT/JointPower/step2/revision_1_1/tests/biz_run.py",
+  "expand"
+ ],
+ "cwd": "ROOT/JointPower/step2/revision_1_1",
+ "version": "3.12.14",
+ "script_sha256": "4441ce67587beb346b1af41486c302366ca89cc5f550b76ecd086a8383095248",
+ "time": "2026-12-31T15:48:54.563258+08:00",
+ "pid": 28000,
+ "elapsed": 65.15494039980695,
+ "exit": 1,
+ "stdout": "expand_C 0 25.605\r\nexpand_D 0 25.797\r\nexpand_B 1 12.401",
+ "stderr": "Traceback (most recent call last):\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\tests\\biz_run.py\", line 40, in <module>\r\n    for code in a.case:one('expand_'+code,'tests/biz_expand.py','--case',code,project=True)\r\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\tests\\biz_run.py\", line 26, in one\r\n    if runner.returncode:raise RuntimeError(log['stderr'])\r\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nRuntimeError: Traceback (most recent call last):\r\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\tests\\biz_expand.py\", line 293, in <module>\r\r\n    for code in args.case: run(code,args.results,args.out,args.cache)\r\r\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\tests\\biz_expand.py\", line 193, in run\r\r\n    seal = read(source/'seal.json')\r\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^\r\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1\\src\\bridge.py\", line 43, in read\r\r\n    return schema.read(Path(p))\r\r\n           ^^^^^^^^^^^^^^^^^^^^\r\r\n  File \"ROOT\\JointPower\\step1\\revision_1_3_2\\src\\schema.py\", line 25, in read\r\r\n    return json.loads(Path(p).read_text('utf-8-sig'),object_pairs_hook=unique,\r\r\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\r\n  File \"HOME\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\Lib\\pathlib.py\", line 1027, in read_text\r\r\n    with self.open(mode='r', encoding=encoding, errors=errors) as f:\r\r\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\r\n  File \"HOME\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\Lib\\pathlib.py\", line 1013, in open\r\r\n    return io.open(self, mode, buffering, encoding, errors, newline)\r\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\r\nFileNotFoundError: [Errno 2] No such file or directory: 'ROOT\\\\JointPower\\\\step2\\\\revision_1_1\\\\results\\\\B\\\\compat750\\\\seal.json'"
+}

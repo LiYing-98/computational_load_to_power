@@ -1,0 +1,153 @@
+{
+  "site_id": "JP2-B_leap_2040",
+  "facility_id": "JP2-B_leap_2040-facility",
+  "layout_version": "layout_4f526076ab2c8ff1336b",
+  "n_hosts": 162,
+  "n_cards": 1296,
+  "thermal_id": "JP2-B_leap_2040-air",
+  "legacy": false,
+  "spec": {
+    "case_id": "JP2-B_leap_2040-air",
+    "site_id": "JP2-B_leap_2040",
+    "evidence": "synthetic_scenario",
+    "formal": false,
+    "template_note": "Synthetic single zone. See JointPower/step2/contracts/plant.md",
+    "room": {
+      "length_m": 50,
+      "width_m": 60,
+      "height_m": 5,
+      "wall_exposed_m2": 1100,
+      "roof_exposed_m2": 3000,
+      "wall_U_W_m2K": 0.5,
+      "roof_U_W_m2K": 0.5,
+      "solar_area_m2": 3000,
+      "solar_effective_fraction": 0.02,
+      "ach_per_h": 0.2,
+      "light_W_m2": 3,
+      "other_sensible_kW": 3,
+      "it_heat_fraction": 1,
+      "air_volume_m3": 15000,
+      "rho_kg_m3": 1.2,
+      "cp_kJ_kgK": 1.005
+    },
+    "mass": {
+      "mode": "C1",
+      "k_C": 5,
+      "components": null
+    },
+    "dx": {
+      "kind": "equivalent_air_cooled_DX_net_sensible_inclusive",
+      "n_enabled": 24,
+      "q_rated_per_unit_kW": 100,
+      "p_rated_per_unit_kW": 25,
+      "t_in_rated_C": 24,
+      "t_out_rated_C": 35,
+      "evap_gap_K": 12,
+      "cond_gap_K": 10,
+      "room_domain_C": [
+        20,
+        30
+      ],
+      "outside_domain_C": [
+        -10,
+        45
+      ],
+      "available_cooling_kW": 2400,
+      "auxiliary_included": true,
+      "part_load_factor": 1,
+      "cop_min_outdoor_C": 10
+    },
+    "fc": {
+      "kind": "equivalent_dry_indirect_air_net_sensible",
+      "enabled": true,
+      "room_domain_C": [
+        20,
+        30
+      ],
+      "outside_domain_C": [
+        -10,
+        25
+      ],
+      "Q_limit_kWth": 2400,
+      "parameter_source": "physical",
+      "unit_m3_s": 34,
+      "n_enabled": 9,
+      "epsilon_net": 0.55,
+      "rho_kg_m3": 1.2,
+      "cp_J_kgK": 1005,
+      "dp_eq_Pa": 700,
+      "eta_eq": 0.65,
+      "Vmax_m3_s": 306
+    },
+    "shared_capacity_kWth": 2400,
+    "control": {
+      "normal_target_C": 24,
+      "scenario_band_C": [
+        22,
+        26
+      ],
+      "restore_tau_s": 180,
+      "ramp_kWth_s": 480.0,
+      "dt_s": 5,
+      "refine_dt_s": 2.5
+    },
+    "control_mode": "A",
+    "initial_preference": "DX",
+    "strategies": {
+      "fixed": {
+        "center_C": 13,
+        "half_band_K": 1,
+        "entry_margin_K": 2,
+        "cap_reentry_fraction": 0.005
+      },
+      "capacity": {
+        "entry_margin_K": 2,
+        "cap_reentry_fraction": 0.005
+      }
+    },
+    "weather_source": "synthetic_hourly_hold",
+    "timezone": "+08:00",
+    "start": "2040-01-01T00:00:00+08:00",
+    "it_boundary": "site_IT_AC_input",
+    "parameter_role": "engineering_estimate"
+  },
+  "strategy": "fixed",
+  "initial": {
+    "T_C": 24.0,
+    "Q_prev_kW": 0.0,
+    "mode": "DX",
+    "started": false
+  },
+  "plan": {
+    "groups": {
+      "network": [
+        {
+          "id": "JP2-B_leap_2040-network",
+          "count": 11,
+          "device": "dell_z9864f_atis"
+        }
+      ],
+      "storage": [
+        {
+          "id": "JP2-B_leap_2040-storage",
+          "count": 11,
+          "device": "ibm_fs5300_12"
+        }
+      ],
+      "rack_it": [
+        {
+          "id": "JP2-B_leap_2040-rack_it",
+          "count": 11,
+          "device": "aten_kg0016_220"
+        }
+      ]
+    }
+  },
+  "eta_IT": 0.95,
+  "eta_nonIT": 0.98,
+  "aux_kW": 12.0,
+  "evidence": "JP2 synthetic planning only. Cooling v2.1.2 C_winter and Step1 JP-1.3.2, contracts/plant.md",
+  "conditioned_zones": 1,
+  "formal": false,
+  "timezone": "+08:00"
+}

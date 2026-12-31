@@ -1,0 +1,5362 @@
+{
+ "status": "PASS",
+ "cases": [
+  {
+   "id": "api.hours.base",
+   "criterion": "R1.03",
+   "expected": "observed documented consumer",
+   "actual": 72,
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "evidence": "base",
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.hours.omitted",
+   "criterion": "R1.03",
+   "expected": "observed documented consumer",
+   "actual": 72,
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "evidence": "omitted",
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.hours.valid",
+   "criterion": "R1.03",
+   "expected": "observed documented consumer",
+   "actual": 1,
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "evidence": "selected",
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.hours.invalid",
+   "criterion": "R1.03",
+   "expected": "positive integer",
+   "actual": "hours: positive integer or omitted",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.run.base",
+   "criterion": "R1.03",
+   "expected": "observed documented consumer",
+   "actual": "base",
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "evidence": "base",
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.run.omitted",
+   "criterion": "R1.03",
+   "expected": "observed documented consumer",
+   "actual": "base",
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "evidence": "omitted",
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.run.valid",
+   "criterion": "R1.03",
+   "expected": "observed documented consumer",
+   "actual": "renamed",
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "evidence": "selected",
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.run.invalid",
+   "criterion": "R1.03",
+   "expected": "run:",
+   "actual": "run: nonempty single name expected",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.cuts.base",
+   "criterion": "R1.03",
+   "expected": "observed documented consumer",
+   "actual": [],
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "evidence": "base",
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.cuts.omitted",
+   "criterion": "R1.03",
+   "expected": "observed documented consumer",
+   "actual": [],
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "evidence": "omitted",
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.cuts.valid",
+   "criterion": "R1.03",
+   "expected": "observed documented consumer",
+   "actual": [
+    431
+   ],
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "evidence": "selected",
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.cuts.invalid",
+   "criterion": "R1.03",
+   "expected": "cuts:",
+   "actual": "cuts: distinct positive integers",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.stop.base",
+   "criterion": "R1.03",
+   "expected": "observed documented consumer",
+   "actual": "completed",
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "evidence": "base",
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.stop.omitted",
+   "criterion": "R1.03",
+   "expected": "observed documented consumer",
+   "actual": "completed",
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "evidence": "omitted",
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.stop.valid",
+   "criterion": "R1.03",
+   "expected": "observed documented consumer",
+   "actual": 431,
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "evidence": "selected",
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.stop.invalid",
+   "criterion": "R1.03",
+   "expected": "stop:",
+   "actual": "stop: positive integer",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.cache.base",
+   "criterion": "R1.03",
+   "expected": "observed documented consumer",
+   "actual": false,
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "evidence": "base",
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.cache.omitted",
+   "criterion": "R1.03",
+   "expected": "observed documented consumer",
+   "actual": false,
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "evidence": "omitted",
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.cache.valid",
+   "criterion": "R1.03",
+   "expected": "observed documented consumer",
+   "actual": true,
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "evidence": "selected",
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.cache.invalid",
+   "criterion": "R1.03",
+   "expected": "business cache integrity",
+   "actual": "business cache integrity",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.emit_host_power.base",
+   "criterion": "R1.03",
+   "expected": "observed documented consumer",
+   "actual": false,
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "evidence": "base",
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.emit_host_power.omitted",
+   "criterion": "R1.03",
+   "expected": "observed documented consumer",
+   "actual": false,
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "evidence": "omitted",
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.emit_host_power.valid",
+   "criterion": "R1.03",
+   "expected": "observed documented consumer",
+   "actual": 5,
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "evidence": "selected",
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.emit_host_power.invalid",
+   "criterion": "R1.03",
+   "expected": "emit_host_power",
+   "actual": "emit_host_power: bool",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.stress.base",
+   "criterion": "R1.03",
+   "expected": "observed documented consumer",
+   "actual": "not used",
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "evidence": "base",
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.stress.omitted",
+   "criterion": "R1.03",
+   "expected": "observed documented consumer",
+   "actual": "not used",
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "evidence": "omitted",
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.stress.valid",
+   "criterion": "R1.03",
+   "expected": "observed documented consumer",
+   "actual": "low",
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "evidence": "selected",
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.stress.invalid",
+   "criterion": "R1.03",
+   "expected": "tier conflict",
+   "actual": "stress tier conflict",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.design.base",
+   "criterion": "R1.03",
+   "expected": "observed documented consumer",
+   "actual": "not opened",
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "evidence": "base",
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.design.omitted",
+   "criterion": "R1.03",
+   "expected": "observed documented consumer",
+   "actual": "not opened",
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "evidence": "omitted",
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.design.valid",
+   "criterion": "R1.03",
+   "expected": "observed documented consumer",
+   "actual": 0.85,
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "evidence": "selected",
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.design.invalid",
+   "criterion": "R1.03",
+   "expected": "design requires",
+   "actual": "design requires --stress low/high",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.seconds.base",
+   "criterion": "R1.03",
+   "expected": "observed documented consumer",
+   "actual": 900,
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "evidence": "base",
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.seconds.omitted",
+   "criterion": "R1.03",
+   "expected": "observed documented consumer",
+   "actual": 900,
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "evidence": "omitted",
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.seconds.valid",
+   "criterion": "R1.03",
+   "expected": "observed documented consumer",
+   "actual": 15,
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "evidence": "selected",
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.seconds.invalid",
+   "criterion": "R1.03",
+   "expected": "positive integer",
+   "actual": "seconds: positive integer",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.host.base",
+   "criterion": "R1.03",
+   "expected": "observed documented consumer",
+   "actual": "unfiltered",
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "evidence": "base",
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.host.omitted",
+   "criterion": "R1.03",
+   "expected": "observed documented consumer",
+   "actual": "unfiltered",
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "evidence": "omitted",
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.host.valid",
+   "criterion": "R1.03",
+   "expected": "observed documented consumer",
+   "actual": "H03",
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "evidence": "selected",
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.host.invalid",
+   "criterion": "R1.03",
+   "expected": "host filter",
+   "actual": "host filter",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.slot.base",
+   "criterion": "R1.03",
+   "expected": "observed documented consumer",
+   "actual": "unfiltered",
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "evidence": "base",
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.slot.omitted",
+   "criterion": "R1.03",
+   "expected": "observed documented consumer",
+   "actual": "unfiltered",
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "evidence": "omitted",
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.slot.valid",
+   "criterion": "R1.03",
+   "expected": "observed documented consumer",
+   "actual": 2,
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "evidence": "selected",
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.slot.invalid",
+   "criterion": "R1.03",
+   "expected": "slot filter",
+   "actual": "slot filter",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.instance.base",
+   "criterion": "R1.03",
+   "expected": "observed documented consumer",
+   "actual": "unfiltered",
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "evidence": "base",
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.instance.omitted",
+   "criterion": "R1.03",
+   "expected": "observed documented consumer",
+   "actual": "unfiltered",
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "evidence": "omitted",
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.instance.valid",
+   "criterion": "R1.03",
+   "expected": "observed documented consumer",
+   "actual": "Live_000001",
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "evidence": "selected",
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.instance.invalid",
+   "criterion": "R1.03",
+   "expected": "instance filter",
+   "actual": "instance filter",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.job.base",
+   "criterion": "R1.03",
+   "expected": "observed documented consumer",
+   "actual": "unfiltered",
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "evidence": "base",
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.job.omitted",
+   "criterion": "R1.03",
+   "expected": "observed documented consumer",
+   "actual": "unfiltered",
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "evidence": "omitted",
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.job.valid",
+   "criterion": "R1.03",
+   "expected": "observed documented consumer",
+   "actual": "C1",
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "evidence": "selected",
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.job.invalid",
+   "criterion": "R1.03",
+   "expected": "job filter",
+   "actual": "job filter",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.version.base",
+   "criterion": "R1.03",
+   "expected": "observed documented consumer",
+   "actual": "wl2_499059c07199d10e93e49eb6",
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "evidence": "base",
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.version.omitted",
+   "criterion": "R1.03",
+   "expected": "observed documented consumer",
+   "actual": "wl2_499059c07199d10e93e49eb6",
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "evidence": "omitted",
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.version.valid",
+   "criterion": "R1.03",
+   "expected": "observed documented consumer",
+   "actual": "wl2_499059c07199d10e93e49eb6",
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "evidence": "selected",
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.version.invalid",
+   "criterion": "R1.03",
+   "expected": "business version",
+   "actual": "business version",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.diagnostic.base",
+   "criterion": "R1.03",
+   "expected": "observed documented consumer",
+   "actual": false,
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "evidence": "base",
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.diagnostic.omitted",
+   "criterion": "R1.03",
+   "expected": "observed documented consumer",
+   "actual": false,
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "evidence": "omitted",
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.diagnostic.valid",
+   "criterion": "R1.03",
+   "expected": "observed documented consumer",
+   "actual": true,
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "evidence": "selected",
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "api.diagnostic.invalid",
+   "criterion": "R1.03",
+   "expected": "diagnostic:",
+   "actual": "diagnostic: bool",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "hours.0",
+   "criterion": "R3.03",
+   "expected": "positive integer",
+   "actual": "hours: positive integer or omitted",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "hours.1",
+   "criterion": "R3.03",
+   "expected": "positive integer",
+   "actual": "hours: positive integer or omitted",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "hours.2",
+   "criterion": "R3.03",
+   "expected": "positive integer",
+   "actual": "hours: positive integer or omitted",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "hours.3",
+   "criterion": "R3.03",
+   "expected": "positive integer",
+   "actual": "hours: positive integer or omitted",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "hours.4",
+   "criterion": "R3.03",
+   "expected": "whole-hour",
+   "actual": "whole-hour reporting span",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "seconds.0",
+   "criterion": "R3.03",
+   "expected": "positive integer",
+   "actual": "seconds: positive integer",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "seconds.1",
+   "criterion": "R3.03",
+   "expected": "positive integer",
+   "actual": "seconds: positive integer",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "seconds.2",
+   "criterion": "R3.03",
+   "expected": "positive integer",
+   "actual": "seconds: positive integer",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "seconds.3",
+   "criterion": "R3.03",
+   "expected": "positive integer",
+   "actual": "seconds: positive integer",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "seconds.4",
+   "criterion": "R3.03",
+   "expected": "outside period",
+   "actual": "outside period",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "query.run.high",
+   "criterion": "R3.03",
+   "expected": "requested run mismatch",
+   "actual": "requested run mismatch",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "unexpected",
+   "criterion": "R3.03",
+   "expected": "unexpected keyword",
+   "actual": "simulate_annual() got an unexpected keyword argument 'unexpected'",
+   "negative": true,
+   "status": "PASS",
+   "error": "TypeError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "misplaced.limit_W",
+   "criterion": "R3.02",
+   "expected": "unknown field",
+   "actual": "研究园区.limit_W=500 unknown field, correction: hardware.limit_W",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "misplaced.actions",
+   "criterion": "R3.02",
+   "expected": "unknown field",
+   "actual": "研究园区.actions=500 unknown field, correction: no annual actions",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "misplaced.weather",
+   "criterion": "R3.02",
+   "expected": "unknown field",
+   "actual": "研究园区.weather=500 unknown field, correction: site.spec.weather_source (locked)",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "misplaced.hours",
+   "criterion": "R3.02",
+   "expected": "unknown field",
+   "actual": "研究园区.hours=500 unknown field, correction: --hours",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "misplaced.stress",
+   "criterion": "R3.02",
+   "expected": "unknown field",
+   "actual": "研究园区.stress=500 unknown field, correction: --stress",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "misplaced.emit_host_power",
+   "criterion": "R3.02",
+   "expected": "unknown field",
+   "actual": "研究园区.emit_host_power=500 unknown field, correction: --emit-host-power",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "misplaced.filter",
+   "criterion": "R3.02",
+   "expected": "unknown field",
+   "actual": "研究园区.filter=500 unknown field, correction: remove or use notes",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "misplaced.Rp_W",
+   "criterion": "R3.02",
+   "expected": "unknown field",
+   "actual": "研究园区.Rp_W=500 unknown field, correction: remove or use notes",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "json.0",
+   "criterion": "R3.01",
+   "expected": "duplicate JSON key",
+   "actual": "duplicate JSON key",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "json.1",
+   "criterion": "R3.01",
+   "expected": "non-finite",
+   "actual": "non-finite JSON number NaN",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "json.2",
+   "criterion": "R3.01",
+   "expected": "non-finite",
+   "actual": "non-finite JSON number 1e999",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "missing.scenario_id",
+   "criterion": "R3.01",
+   "expected": "missing fields",
+   "actual": "研究园区 missing fields: ['scenario_id']",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "missing.version",
+   "criterion": "R3.01",
+   "expected": "missing fields",
+   "actual": "研究园区 missing fields: ['version']",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "missing.business_version",
+   "criterion": "R3.01",
+   "expected": "missing fields",
+   "actual": "研究园区 missing fields: ['business_version']",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "missing.layout_version",
+   "criterion": "R3.01",
+   "expected": "missing fields",
+   "actual": "研究园区 missing fields: ['layout_version']",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "missing.site",
+   "criterion": "R3.01",
+   "expected": "missing fields",
+   "actual": "研究园区 missing fields: ['site']",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "missing.hardware",
+   "criterion": "R3.01",
+   "expected": "missing fields",
+   "actual": "研究园区 missing fields: ['hardware']",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "missing.source",
+   "criterion": "R3.01",
+   "expected": "missing fields",
+   "actual": "研究园区 missing fields: ['source']",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "missing.sha256",
+   "criterion": "R3.01",
+   "expected": "missing fields",
+   "actual": "研究园区 missing fields: ['sha256']",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "missing.groups",
+   "criterion": "R3.01",
+   "expected": "missing fields",
+   "actual": "研究园区 missing fields: ['groups']",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "missing.profiles",
+   "criterion": "R3.01",
+   "expected": "missing fields",
+   "actual": "研究园区 missing fields: ['profiles']",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "missing.basis",
+   "criterion": "R3.01",
+   "expected": "missing fields",
+   "actual": "研究园区 missing fields: ['basis']",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "public.inspect",
+   "criterion": "R3.01",
+   "expected": "verified full business and ready groups",
+   "actual": {
+    "seconds": 259200,
+    "groups": [
+     "Mixed",
+     "Live",
+     "Batch"
+    ]
+   },
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/options.py"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/api.json",
+   "input_case": "api"
+  },
+  {
+   "id": "user.reference",
+   "criterion": "R3.16",
+   "expected": "first segment delta or exact branch as defined in user()",
+   "actual": {
+    "server": 11.600229788408623,
+    "center": 15.005264378628858,
+    "it": 13.360559788408622,
+    "shared": 1.7603300000000002,
+    "train": 3.75,
+    "infer": 6.0,
+    "train_cpu": 0.5002297884086218,
+    "train_R": 0.3,
+    "infer_cpu": 0.4,
+    "infer_R": 0.3,
+    "unused": 0.18,
+    "whole": 0.17,
+    "limit": 750,
+    "origin": "explicit",
+    "hits": 13.0,
+    "input": {
+     "binding": "f46e3be8a2f0ece1e477ba9f20e43e7dd8f427a84d69729323832ec434058d79",
+     "hardware": "d661d3cc8df07aa05189347f28ae393bc7112988d83511ae5b767df606318a05",
+     "site": "19d5fe58f8045af091a4b9720267c4c6bc5f02f6f10326e54440f575b15d0ee1"
+    },
+    "quarter_sha": "d2dccd936d305562635e1df36cebb39e0673176a73006f14a3c00bda4543f544",
+    "n": 187
+   },
+   "negative": false,
+   "status": "PASS",
+   "exit": 0,
+   "changes": "[]",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/core.py",
+    "user",
+    "isolation"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/core_one.json",
+   "input_case": "user"
+  },
+  {
+   "id": "user.limit",
+   "criterion": "R2.05",
+   "expected": "first segment delta or exact branch as defined in user()",
+   "actual": {
+    "server": 10.300229788408622,
+    "center": 13.564987048881298,
+    "it": 12.060559788408622,
+    "shared": 1.7603300000000002,
+    "train": 3.25,
+    "infer": 5.2,
+    "train_cpu": 0.5002297884086218,
+    "train_R": 0.3,
+    "infer_cpu": 0.4,
+    "infer_R": 0.3,
+    "unused": 0.18,
+    "whole": 0.17,
+    "limit": 650,
+    "origin": "explicit",
+    "hits": 13.0,
+    "input": {
+     "binding": "f46e3be8a2f0ece1e477ba9f20e43e7dd8f427a84d69729323832ec434058d79",
+     "hardware": "df9daafb2c43a2082de56b211585136bbb6f4bacffb92db3104584fbe85f5062",
+     "site": "19d5fe58f8045af091a4b9720267c4c6bc5f02f6f10326e54440f575b15d0ee1"
+    },
+    "quarter_sha": "820c08807275493133c0b13e0778dd3bae355024268021ae4e1ff7b65e516431",
+    "n": 187
+   },
+   "negative": false,
+   "status": "PASS",
+   "exit": 0,
+   "changes": "[('h.limit_W', 650)]",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/core.py",
+    "user",
+    "isolation"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/core_one.json",
+   "input_case": "user"
+  },
+  {
+   "id": "user.nil",
+   "criterion": "R2.05",
+   "expected": "first segment delta or exact branch as defined in user()",
+   "actual": {
+    "server": 13.550959666825726,
+    "center": 17.166489009663753,
+    "it": 15.311289666825726,
+    "shared": 1.7603300000000002,
+    "train": 4.37615364505243,
+    "infer": 7.324576233364675,
+    "train_cpu": 0.5002297884086218,
+    "train_R": 0.3,
+    "infer_cpu": 0.4,
+    "infer_R": 0.3,
+    "unused": 0.18,
+    "whole": 0.17,
+    "limit": 1000,
+    "origin": "null",
+    "hits": 0.0,
+    "input": {
+     "binding": "f46e3be8a2f0ece1e477ba9f20e43e7dd8f427a84d69729323832ec434058d79",
+     "hardware": "22d2a5c2cad4e058cfc4cbd7d6025e266f132ee851fd83e3d28f5be429c4a36a",
+     "site": "19d5fe58f8045af091a4b9720267c4c6bc5f02f6f10326e54440f575b15d0ee1"
+    },
+    "quarter_sha": "4bcf1f67b7813a314e48e36dee6a1a2deaa232485d5e51dfc9556cb7d1ed165e",
+    "n": 187
+   },
+   "negative": false,
+   "status": "PASS",
+   "exit": 0,
+   "changes": "[('h.limit_W', None)]",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/core.py",
+    "user",
+    "isolation"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/core_one.json",
+   "input_case": "user"
+  },
+  {
+   "id": "user.omit",
+   "criterion": "R2.05",
+   "expected": "first segment delta or exact branch as defined in user()",
+   "actual": {
+    "server": 13.550959666825726,
+    "center": 17.166489009663753,
+    "it": 15.311289666825726,
+    "shared": 1.7603300000000002,
+    "train": 4.37615364505243,
+    "infer": 7.324576233364675,
+    "train_cpu": 0.5002297884086218,
+    "train_R": 0.3,
+    "infer_cpu": 0.4,
+    "infer_R": 0.3,
+    "unused": 0.18,
+    "whole": 0.17,
+    "limit": 1000,
+    "origin": "omitted",
+    "hits": 0.0,
+    "input": {
+     "binding": "f46e3be8a2f0ece1e477ba9f20e43e7dd8f427a84d69729323832ec434058d79",
+     "hardware": "a12af26215d2f482d57ca0c0b1ba32279ec91d82394cea8e9f2239c57dc7d9fb",
+     "site": "19d5fe58f8045af091a4b9720267c4c6bc5f02f6f10326e54440f575b15d0ee1"
+    },
+    "quarter_sha": "4bcf1f67b7813a314e48e36dee6a1a2deaa232485d5e51dfc9556cb7d1ed165e",
+    "n": 185
+   },
+   "negative": false,
+   "status": "PASS",
+   "exit": 0,
+   "changes": "[('h.limit_W', Ellipsis), ('h.limit_basis', Ellipsis)]",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/core.py",
+    "user",
+    "isolation"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/core_one.json",
+   "input_case": "user"
+  },
+  {
+   "id": "user.explicit",
+   "criterion": "R2.05",
+   "expected": "first segment delta or exact branch as defined in user()",
+   "actual": {
+    "server": 13.550959666825726,
+    "center": 17.166489009663753,
+    "it": 15.311289666825726,
+    "shared": 1.7603300000000002,
+    "train": 4.37615364505243,
+    "infer": 7.324576233364675,
+    "train_cpu": 0.5002297884086218,
+    "train_R": 0.3,
+    "infer_cpu": 0.4,
+    "infer_R": 0.3,
+    "unused": 0.18,
+    "whole": 0.17,
+    "limit": 1000,
+    "origin": "explicit",
+    "hits": 0.0,
+    "input": {
+     "binding": "f46e3be8a2f0ece1e477ba9f20e43e7dd8f427a84d69729323832ec434058d79",
+     "hardware": "665fc22db392eb526c5492c15ae2b80c1d410ca89812bc34c189da8f844fd1ae",
+     "site": "19d5fe58f8045af091a4b9720267c4c6bc5f02f6f10326e54440f575b15d0ee1"
+    },
+    "quarter_sha": "4bcf1f67b7813a314e48e36dee6a1a2deaa232485d5e51dfc9556cb7d1ed165e",
+    "n": 187
+   },
+   "negative": false,
+   "status": "PASS",
+   "exit": 0,
+   "changes": "[('h.limit_W', 1000)]",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/core.py",
+    "user",
+    "isolation"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/core_one.json",
+   "input_case": "user"
+  },
+  {
+   "id": "user.R",
+   "criterion": "R3.16",
+   "expected": "first segment delta or exact branch as defined in user()",
+   "actual": {
+    "server": 12.000229788408621,
+    "center": 15.448426633935798,
+    "it": 13.76055978840862,
+    "shared": 1.7603300000000002,
+    "train": 3.75,
+    "infer": 6.0,
+    "train_cpu": 0.5002297884086218,
+    "train_R": 0.5,
+    "infer_cpu": 0.4,
+    "infer_R": 0.5,
+    "unused": 0.18,
+    "whole": 0.17,
+    "limit": 750,
+    "origin": "explicit",
+    "hits": 13.0,
+    "input": {
+     "binding": "f46e3be8a2f0ece1e477ba9f20e43e7dd8f427a84d69729323832ec434058d79",
+     "hardware": "47412344aa5a9b620895222035a5ed3b2a2bfad97a609991f89dbab31c46b9d6",
+     "site": "19d5fe58f8045af091a4b9720267c4c6bc5f02f6f10326e54440f575b15d0ee1"
+    },
+    "quarter_sha": "4b5ca8ef06c432bee8f8ff6328c68cec63cda5b8ed83317f44149af3b885f16c",
+    "n": 187
+   },
+   "negative": false,
+   "status": "PASS",
+   "exit": 0,
+   "changes": "[('h.inference.R_W', 250)]",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/core.py",
+    "user",
+    "isolation"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/core_one.json",
+   "input_case": "user"
+  },
+  {
+   "id": "user.CPU",
+   "criterion": "R3.16",
+   "expected": "first segment delta or exact branch as defined in user()",
+   "actual": {
+    "server": 11.680229788408623,
+    "center": 15.093896829690246,
+    "it": 13.440559788408622,
+    "shared": 1.7603300000000002,
+    "train": 3.75,
+    "infer": 6.0,
+    "train_cpu": 0.5002297884086218,
+    "train_R": 0.3,
+    "infer_cpu": 0.48,
+    "infer_R": 0.3,
+    "unused": 0.18,
+    "whole": 0.17,
+    "limit": 750,
+    "origin": "explicit",
+    "hits": 13.0,
+    "input": {
+     "binding": "f46e3be8a2f0ece1e477ba9f20e43e7dd8f427a84d69729323832ec434058d79",
+     "hardware": "48fde18ab5fc0d0150e24d39cdf8268f99db695c2d6077980f23f47cd2ab43d6",
+     "site": "19d5fe58f8045af091a4b9720267c4c6bc5f02f6f10326e54440f575b15d0ee1"
+    },
+    "quarter_sha": "6f2a026557d3a0c6ae2b6f45c2e69c46f236c540a46cf830f5538bdd8da0c68c",
+    "n": 187
+   },
+   "negative": false,
+   "status": "PASS",
+   "exit": 0,
+   "changes": "[('h.inference.C_W', 240)]",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/core.py",
+    "user",
+    "isolation"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/core_one.json",
+   "input_case": "user"
+  },
+  {
+   "id": "user.keepGPU",
+   "criterion": "R3.16",
+   "expected": "first segment delta or exact branch as defined in user()",
+   "actual": {
+    "server": 10.913537339945321,
+    "center": 14.244473943220752,
+    "it": 12.673867339945321,
+    "shared": 1.7603300000000002,
+    "train": 3.0633075515367008,
+    "infer": 6.0,
+    "train_cpu": 0.5002297884086218,
+    "train_R": 0.3,
+    "infer_cpu": 0.4,
+    "infer_R": 0.3,
+    "unused": 0.18,
+    "whole": 0.17,
+    "limit": 750,
+    "origin": "explicit",
+    "hits": 8.0,
+    "input": {
+     "binding": "f46e3be8a2f0ece1e477ba9f20e43e7dd8f427a84d69729323832ec434058d79",
+     "hardware": "1d62f9b8563b3768d64dd8d0904fdf43c57c6abf019148a093b0f31483fc0b14",
+     "site": "19d5fe58f8045af091a4b9720267c4c6bc5f02f6f10326e54440f575b15d0ee1"
+    },
+    "quarter_sha": "c5985f11684ecbb1461fdf726eab547f50ec2e447c08fe0b078a798aae3ec2cb",
+    "n": 187
+   },
+   "negative": false,
+   "status": "PASS",
+   "exit": 0,
+   "changes": "[('h.training.gpu_policy', 'keep')]",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/core.py",
+    "user",
+    "isolation"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/core_one.json",
+   "input_case": "user"
+  },
+  {
+   "id": "user.keepCPU",
+   "criterion": "R3.16",
+   "expected": "first segment delta or exact branch as defined in user()",
+   "actual": {
+    "server": 11.600229788408623,
+    "center": 15.005264378628858,
+    "it": 13.360559788408622,
+    "shared": 1.7603300000000002,
+    "train": 3.75,
+    "infer": 6.0,
+    "train_cpu": 0.5002297884086218,
+    "train_R": 0.3,
+    "infer_cpu": 0.4,
+    "infer_R": 0.3,
+    "unused": 0.18,
+    "whole": 0.17,
+    "limit": 750,
+    "origin": "explicit",
+    "hits": 13.0,
+    "input": {
+     "binding": "f46e3be8a2f0ece1e477ba9f20e43e7dd8f427a84d69729323832ec434058d79",
+     "hardware": "ff6530075f44b9451184a34ed120cd6694ed4364b74e22fcc9ae265625b137e9",
+     "site": "19d5fe58f8045af091a4b9720267c4c6bc5f02f6f10326e54440f575b15d0ee1"
+    },
+    "quarter_sha": "d2dccd936d305562635e1df36cebb39e0673176a73006f14a3c00bda4543f544",
+    "n": 187
+   },
+   "negative": false,
+   "status": "PASS",
+   "exit": 0,
+   "changes": "[('h.training.cpu_policy', 'keep'), ('h.cpu_tdps_W', [300, 300])]",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/core.py",
+    "user",
+    "isolation"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/core_one.json",
+   "input_case": "user"
+  },
+  {
+   "id": "user.states",
+   "criterion": "R3.16",
+   "expected": "first segment delta or exact branch as defined in user()",
+   "actual": {
+    "server": 11.762229788408622,
+    "center": 15.184745092028168,
+    "it": 13.522559788408621,
+    "shared": 1.7603300000000002,
+    "train": 3.75,
+    "infer": 6.0,
+    "train_cpu": 0.5002297884086218,
+    "train_R": 0.3,
+    "infer_cpu": 0.4,
+    "infer_R": 0.3,
+    "unused": 0.309,
+    "whole": 0.203,
+    "limit": 750,
+    "origin": "explicit",
+    "hits": 13.0,
+    "input": {
+     "binding": "f46e3be8a2f0ece1e477ba9f20e43e7dd8f427a84d69729323832ec434058d79",
+     "hardware": "71c49caca89aef658d151a3149e1b3b35fdf80287ee9f08d6df3634f4cf2bb6d",
+     "site": "19d5fe58f8045af091a4b9720267c4c6bc5f02f6f10326e54440f575b15d0ee1"
+    },
+    "quarter_sha": "c4d1fd1f3427f8c491b89bd2e44df70a193f1ab6aed52b00d1c4e2acdab5d394",
+    "n": 187
+   },
+   "negative": false,
+   "status": "PASS",
+   "exit": 0,
+   "changes": "[('h.states_W.inactive', 103), ('h.states_W.standby', 203)]",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/core.py",
+    "user",
+    "isolation"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/core_one.json",
+   "input_case": "user"
+  },
+  {
+   "id": "user.initial",
+   "criterion": "R3.16",
+   "expected": "first segment delta or exact branch as defined in user()",
+   "actual": {
+    "server": 11.600229788408623,
+    "center": 15.045965083937269,
+    "it": 13.360559788408622,
+    "shared": 1.7603300000000002,
+    "train": 3.75,
+    "infer": 6.0,
+    "train_cpu": 0.5002297884086218,
+    "train_R": 0.3,
+    "infer_cpu": 0.4,
+    "infer_R": 0.3,
+    "unused": 0.18,
+    "whole": 0.17,
+    "limit": 750,
+    "origin": "explicit",
+    "hits": 13.0,
+    "input": {
+     "binding": "f46e3be8a2f0ece1e477ba9f20e43e7dd8f427a84d69729323832ec434058d79",
+     "hardware": "d661d3cc8df07aa05189347f28ae393bc7112988d83511ae5b767df606318a05",
+     "site": "6488fd0acaf8d9cf5c43f7453cb43922afb7d3f974492b88ef8e05e6a7875650"
+    },
+    "quarter_sha": "ff356a6d77b8214eff9fa21de8403d7ccc6efd6b66ad0c759600a23f7193a8f5",
+    "n": 187
+   },
+   "negative": false,
+   "status": "PASS",
+   "exit": 0,
+   "changes": "[('s.initial.T_C', 25)]",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/core.py",
+    "user",
+    "isolation"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/core_one.json",
+   "input_case": "user"
+  },
+  {
+   "id": "user.network",
+   "criterion": "R3.16",
+   "expected": "first segment delta or exact branch as defined in user()",
+   "actual": {
+    "server": 11.600229788408623,
+    "center": 16.18377684322299,
+    "it": 14.424289788408622,
+    "shared": 2.8240600000000002,
+    "train": 3.75,
+    "infer": 6.0,
+    "train_cpu": 0.5002297884086218,
+    "train_R": 0.3,
+    "infer_cpu": 0.4,
+    "infer_R": 0.3,
+    "unused": 0.18,
+    "whole": 0.17,
+    "limit": 750,
+    "origin": "explicit",
+    "hits": 13.0,
+    "input": {
+     "binding": "f46e3be8a2f0ece1e477ba9f20e43e7dd8f427a84d69729323832ec434058d79",
+     "hardware": "d661d3cc8df07aa05189347f28ae393bc7112988d83511ae5b767df606318a05",
+     "site": "1c5de942ddb6d562d6430750cec44a6dbee4bad5393c092a840c8b7d28ea7563"
+    },
+    "quarter_sha": "e57063e82b4e0a5c157cf71c4d379646a1fef8a73cd5f2bdf6b86f03ed3f2e8a",
+    "n": 187
+   },
+   "negative": false,
+   "status": "PASS",
+   "exit": 0,
+   "changes": "[('s.plan.groups.network.0.count', 2)]",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/core.py",
+    "user",
+    "isolation"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/core_one.json",
+   "input_case": "user"
+  },
+  {
+   "id": "user.eff",
+   "criterion": "R3.16",
+   "expected": "first segment delta or exact branch as defined in user()",
+   "actual": {
+    "server": 11.600229788408623,
+    "center": 15.514484035103703,
+    "it": 13.360559788408622,
+    "shared": 1.7603300000000002,
+    "train": 3.75,
+    "infer": 6.0,
+    "train_cpu": 0.5002297884086218,
+    "train_R": 0.3,
+    "infer_cpu": 0.4,
+    "infer_R": 0.3,
+    "unused": 0.18,
+    "whole": 0.17,
+    "limit": 750,
+    "origin": "explicit",
+    "hits": 13.0,
+    "input": {
+     "binding": "f46e3be8a2f0ece1e477ba9f20e43e7dd8f427a84d69729323832ec434058d79",
+     "hardware": "d661d3cc8df07aa05189347f28ae393bc7112988d83511ae5b767df606318a05",
+     "site": "820f1eb6be24d3549a0da767af5a2c2ff016cf0bb9dfa1c4f46a4ae0ff37a284"
+    },
+    "quarter_sha": "1c4318985801ace7a0840656ac01ffa793e7981e46a9563cfce5649ac2ef4692",
+    "n": 187
+   },
+   "negative": false,
+   "status": "PASS",
+   "exit": 0,
+   "changes": "[('s.eta_IT', 0.92), ('s.eta_nonIT', 0.93)]",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/core.py",
+    "user",
+    "isolation"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/core_one.json",
+   "input_case": "user"
+  },
+  {
+   "id": "user.combined",
+   "criterion": "R3.16",
+   "expected": "first segment delta or exact branch as defined in user()",
+   "actual": {
+    "server": 10.755537339945322,
+    "center": 15.844555461374423,
+    "it": 13.579597339945323,
+    "shared": 2.8240600000000002,
+    "train": 3.0633075515367008,
+    "infer": 5.2,
+    "train_cpu": 0.5002297884086218,
+    "train_R": 0.5,
+    "infer_cpu": 0.48,
+    "infer_R": 0.5,
+    "unused": 0.309,
+    "whole": 0.203,
+    "limit": 650,
+    "origin": "explicit",
+    "hits": 8.0,
+    "input": {
+     "binding": "f46e3be8a2f0ece1e477ba9f20e43e7dd8f427a84d69729323832ec434058d79",
+     "hardware": "df216f77d86faa3eda1a83a7374f92a08d220d2f31cb17435936e5f72ff36769",
+     "site": "b2ccfc200b2b192877e5903cd8ecc5958e7698da2415a44d2e3d3debbe7a8b51"
+    },
+    "quarter_sha": "aa6b390755525e140e95dd08d9f1f56784b7a24c177ca5824faaa3a5a4f86d9e",
+    "n": 187
+   },
+   "negative": false,
+   "status": "PASS",
+   "exit": 0,
+   "changes": "[('h.limit_W', 650), ('h.inference.R_W', 250), ('h.inference.C_W', 240), ('h.training.gpu_policy', 'keep'), ('h.training.cpu_policy', 'keep'), ('h.cpu_tdps_W', [300, 300]), ('h.states_W.inactive', 103), ('h.states_W.standby', 203), ('s.initial.T_C', 25), ('s.plan.groups.network.0.count', 2), ('s.eta_IT', 0.92), ('s.eta_nonIT', 0.93)]",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/core.py",
+    "user",
+    "isolation"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/core_one.json",
+   "input_case": "user"
+  },
+  {
+   "id": "user.rename1",
+   "criterion": "R3.16",
+   "expected": "first segment delta or exact branch as defined in user()",
+   "actual": {
+    "server": 11.600229788408623,
+    "center": 15.005264378628858,
+    "it": 13.360559788408622,
+    "shared": 1.7603300000000002,
+    "train": 3.75,
+    "infer": 6.0,
+    "train_cpu": 0.5002297884086218,
+    "train_R": 0.3,
+    "infer_cpu": 0.4,
+    "infer_R": 0.3,
+    "unused": 0.18,
+    "whole": 0.17,
+    "limit": 750,
+    "origin": "explicit",
+    "hits": 13.0,
+    "input": {
+     "binding": "f46e3be8a2f0ece1e477ba9f20e43e7dd8f427a84d69729323832ec434058d79",
+     "hardware": "d661d3cc8df07aa05189347f28ae393bc7112988d83511ae5b767df606318a05",
+     "site": "19d5fe58f8045af091a4b9720267c4c6bc5f02f6f10326e54440f575b15d0ee1"
+    },
+    "quarter_sha": "d2dccd936d305562635e1df36cebb39e0673176a73006f14a3c00bda4543f544",
+    "n": 187
+   },
+   "negative": false,
+   "status": "PASS",
+   "exit": 0,
+   "changes": "[]",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/core.py",
+    "user",
+    "isolation"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/core_one.json",
+   "input_case": "user"
+  },
+  {
+   "id": "user.rename2",
+   "criterion": "R3.16",
+   "expected": "first segment delta or exact branch as defined in user()",
+   "actual": {
+    "server": 11.600229788408623,
+    "center": 15.005264378628858,
+    "it": 13.360559788408622,
+    "shared": 1.7603300000000002,
+    "train": 3.75,
+    "infer": 6.0,
+    "train_cpu": 0.5002297884086218,
+    "train_R": 0.3,
+    "infer_cpu": 0.4,
+    "infer_R": 0.3,
+    "unused": 0.18,
+    "whole": 0.17,
+    "limit": 750,
+    "origin": "explicit",
+    "hits": 13.0,
+    "input": {
+     "binding": "f46e3be8a2f0ece1e477ba9f20e43e7dd8f427a84d69729323832ec434058d79",
+     "hardware": "d661d3cc8df07aa05189347f28ae393bc7112988d83511ae5b767df606318a05",
+     "site": "19d5fe58f8045af091a4b9720267c4c6bc5f02f6f10326e54440f575b15d0ee1"
+    },
+    "quarter_sha": "d2dccd936d305562635e1df36cebb39e0673176a73006f14a3c00bda4543f544",
+    "n": 187
+   },
+   "negative": false,
+   "status": "PASS",
+   "exit": 0,
+   "changes": "[]",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/core.py",
+    "user",
+    "isolation"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/core_one.json",
+   "input_case": "user"
+  },
+  {
+   "id": "isolated.delete.base",
+   "criterion": "R2.02",
+   "expected": "no experiment file opened, identity and physical match",
+   "actual": {
+    "lock": {
+     "state_version": "JP2R-state-3",
+     "scenario": "C_crossday",
+     "manifest": "715d68c8075330c6525c0037b410b3d17d8c1f620181bc6a692f0e4fc6e4d160",
+     "history": "8cea053b04ee1cb040fa25da8c5a5c7f0a1b663ae63897d4008668bbb2a0c772",
+     "config": "1fb21d38d42ffedd532803f7b673eef9f9e4eef122526c78f6c793a02d436a89",
+     "dependencies": "a02d20fd051518964b1fffb56b9b92302eecec99f7dacc82ca4971f2658700a6",
+     "rules": "bd32d0362ad2bc2af5463962c6eeab3a63d696805db9412e4868134611586e8a",
+     "run": "reference",
+     "detail": false,
+     "inputs": {
+      "binding": "f46e3be8a2f0ece1e477ba9f20e43e7dd8f427a84d69729323832ec434058d79",
+      "hardware": "d661d3cc8df07aa05189347f28ae393bc7112988d83511ae5b767df606318a05",
+      "site": "19d5fe58f8045af091a4b9720267c4c6bc5f02f6f10326e54440f575b15d0ee1"
+     },
+     "design": null,
+     "end": 3600,
+     "cuts": [
+      453
+     ],
+     "weather": "d5c87bd7ea9a7c15df36ec409d1fff04ea011acc64e5030b9036f5f2d2cb0aa4",
+     "actions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "prediction": "43143f4fb8d31af54ae6a627a6036a8c4e37bb23d26e7b81688eca59811f609d"
+    },
+    "quarter": "535d96f70cc7540d5392e78e41ed5f34338c480ee2ba521244023cb836c53a3e",
+    "events": "f4877c77f7f871d03d6005ca51a86c4e19b4d6a07041339cabb0a917e620ac9d",
+    "stress_reads": []
+   },
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/core.py",
+    "user",
+    "isolation"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/core_one.json",
+   "input_case": "isolation"
+  },
+  {
+   "id": "isolated.delete.reopen",
+   "criterion": "R2.02",
+   "expected": "no experiment file opened, identity and physical match",
+   "actual": {
+    "lock": {
+     "state_version": "JP2R-state-3",
+     "scenario": "C_crossday",
+     "manifest": "715d68c8075330c6525c0037b410b3d17d8c1f620181bc6a692f0e4fc6e4d160",
+     "history": "8cea053b04ee1cb040fa25da8c5a5c7f0a1b663ae63897d4008668bbb2a0c772",
+     "config": "1fb21d38d42ffedd532803f7b673eef9f9e4eef122526c78f6c793a02d436a89",
+     "dependencies": "a02d20fd051518964b1fffb56b9b92302eecec99f7dacc82ca4971f2658700a6",
+     "rules": "bd32d0362ad2bc2af5463962c6eeab3a63d696805db9412e4868134611586e8a",
+     "run": "reference",
+     "detail": false,
+     "inputs": {
+      "binding": "f46e3be8a2f0ece1e477ba9f20e43e7dd8f427a84d69729323832ec434058d79",
+      "hardware": "d661d3cc8df07aa05189347f28ae393bc7112988d83511ae5b767df606318a05",
+      "site": "19d5fe58f8045af091a4b9720267c4c6bc5f02f6f10326e54440f575b15d0ee1"
+     },
+     "design": null,
+     "end": 3600,
+     "cuts": [
+      453
+     ],
+     "weather": "d5c87bd7ea9a7c15df36ec409d1fff04ea011acc64e5030b9036f5f2d2cb0aa4",
+     "actions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "prediction": "43143f4fb8d31af54ae6a627a6036a8c4e37bb23d26e7b81688eca59811f609d"
+    },
+    "quarter": "535d96f70cc7540d5392e78e41ed5f34338c480ee2ba521244023cb836c53a3e",
+    "events": "f4877c77f7f871d03d6005ca51a86c4e19b4d6a07041339cabb0a917e620ac9d",
+    "stress_reads": []
+   },
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/core.py",
+    "user",
+    "isolation"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/core_one.json",
+   "input_case": "isolation"
+  },
+  {
+   "id": "isolated.broken.base",
+   "criterion": "R2.02",
+   "expected": "no experiment file opened, identity and physical match",
+   "actual": {
+    "lock": {
+     "state_version": "JP2R-state-3",
+     "scenario": "C_crossday",
+     "manifest": "715d68c8075330c6525c0037b410b3d17d8c1f620181bc6a692f0e4fc6e4d160",
+     "history": "8cea053b04ee1cb040fa25da8c5a5c7f0a1b663ae63897d4008668bbb2a0c772",
+     "config": "1fb21d38d42ffedd532803f7b673eef9f9e4eef122526c78f6c793a02d436a89",
+     "dependencies": "a02d20fd051518964b1fffb56b9b92302eecec99f7dacc82ca4971f2658700a6",
+     "rules": "bd32d0362ad2bc2af5463962c6eeab3a63d696805db9412e4868134611586e8a",
+     "run": "reference",
+     "detail": false,
+     "inputs": {
+      "binding": "f46e3be8a2f0ece1e477ba9f20e43e7dd8f427a84d69729323832ec434058d79",
+      "hardware": "d661d3cc8df07aa05189347f28ae393bc7112988d83511ae5b767df606318a05",
+      "site": "19d5fe58f8045af091a4b9720267c4c6bc5f02f6f10326e54440f575b15d0ee1"
+     },
+     "design": null,
+     "end": 3600,
+     "cuts": [
+      453
+     ],
+     "weather": "d5c87bd7ea9a7c15df36ec409d1fff04ea011acc64e5030b9036f5f2d2cb0aa4",
+     "actions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "prediction": "43143f4fb8d31af54ae6a627a6036a8c4e37bb23d26e7b81688eca59811f609d"
+    },
+    "quarter": "535d96f70cc7540d5392e78e41ed5f34338c480ee2ba521244023cb836c53a3e",
+    "events": "f4877c77f7f871d03d6005ca51a86c4e19b4d6a07041339cabb0a917e620ac9d",
+    "stress_reads": []
+   },
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/core.py",
+    "user",
+    "isolation"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/core_one.json",
+   "input_case": "isolation"
+  },
+  {
+   "id": "isolated.broken.reopen",
+   "criterion": "R2.02",
+   "expected": "no experiment file opened, identity and physical match",
+   "actual": {
+    "lock": {
+     "state_version": "JP2R-state-3",
+     "scenario": "C_crossday",
+     "manifest": "715d68c8075330c6525c0037b410b3d17d8c1f620181bc6a692f0e4fc6e4d160",
+     "history": "8cea053b04ee1cb040fa25da8c5a5c7f0a1b663ae63897d4008668bbb2a0c772",
+     "config": "1fb21d38d42ffedd532803f7b673eef9f9e4eef122526c78f6c793a02d436a89",
+     "dependencies": "a02d20fd051518964b1fffb56b9b92302eecec99f7dacc82ca4971f2658700a6",
+     "rules": "bd32d0362ad2bc2af5463962c6eeab3a63d696805db9412e4868134611586e8a",
+     "run": "reference",
+     "detail": false,
+     "inputs": {
+      "binding": "f46e3be8a2f0ece1e477ba9f20e43e7dd8f427a84d69729323832ec434058d79",
+      "hardware": "d661d3cc8df07aa05189347f28ae393bc7112988d83511ae5b767df606318a05",
+      "site": "19d5fe58f8045af091a4b9720267c4c6bc5f02f6f10326e54440f575b15d0ee1"
+     },
+     "design": null,
+     "end": 3600,
+     "cuts": [
+      453
+     ],
+     "weather": "d5c87bd7ea9a7c15df36ec409d1fff04ea011acc64e5030b9036f5f2d2cb0aa4",
+     "actions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "prediction": "43143f4fb8d31af54ae6a627a6036a8c4e37bb23d26e7b81688eca59811f609d"
+    },
+    "quarter": "535d96f70cc7540d5392e78e41ed5f34338c480ee2ba521244023cb836c53a3e",
+    "events": "f4877c77f7f871d03d6005ca51a86c4e19b4d6a07041339cabb0a917e620ac9d",
+    "stress_reads": []
+   },
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/core.py",
+    "user",
+    "isolation"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/core_one.json",
+   "input_case": "isolation"
+  },
+  {
+   "id": "isolated.base.base",
+   "criterion": "R2.02",
+   "expected": "no experiment file opened, identity and physical match",
+   "actual": {
+    "lock": {
+     "state_version": "JP2R-state-3",
+     "scenario": "C_crossday",
+     "manifest": "715d68c8075330c6525c0037b410b3d17d8c1f620181bc6a692f0e4fc6e4d160",
+     "history": "8cea053b04ee1cb040fa25da8c5a5c7f0a1b663ae63897d4008668bbb2a0c772",
+     "config": "1fb21d38d42ffedd532803f7b673eef9f9e4eef122526c78f6c793a02d436a89",
+     "dependencies": "a02d20fd051518964b1fffb56b9b92302eecec99f7dacc82ca4971f2658700a6",
+     "rules": "bd32d0362ad2bc2af5463962c6eeab3a63d696805db9412e4868134611586e8a",
+     "run": "reference",
+     "detail": false,
+     "inputs": {
+      "binding": "f46e3be8a2f0ece1e477ba9f20e43e7dd8f427a84d69729323832ec434058d79",
+      "hardware": "d661d3cc8df07aa05189347f28ae393bc7112988d83511ae5b767df606318a05",
+      "site": "19d5fe58f8045af091a4b9720267c4c6bc5f02f6f10326e54440f575b15d0ee1"
+     },
+     "design": null,
+     "end": 3600,
+     "cuts": [
+      453
+     ],
+     "weather": "d5c87bd7ea9a7c15df36ec409d1fff04ea011acc64e5030b9036f5f2d2cb0aa4",
+     "actions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "prediction": "43143f4fb8d31af54ae6a627a6036a8c4e37bb23d26e7b81688eca59811f609d"
+    },
+    "quarter": "535d96f70cc7540d5392e78e41ed5f34338c480ee2ba521244023cb836c53a3e",
+    "events": "f4877c77f7f871d03d6005ca51a86c4e19b4d6a07041339cabb0a917e620ac9d",
+    "stress_reads": []
+   },
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/core.py",
+    "user",
+    "isolation"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/core_one.json",
+   "input_case": "isolation"
+  },
+  {
+   "id": "isolated.base.reopen",
+   "criterion": "R2.02",
+   "expected": "no experiment file opened, identity and physical match",
+   "actual": {
+    "lock": {
+     "state_version": "JP2R-state-3",
+     "scenario": "C_crossday",
+     "manifest": "715d68c8075330c6525c0037b410b3d17d8c1f620181bc6a692f0e4fc6e4d160",
+     "history": "8cea053b04ee1cb040fa25da8c5a5c7f0a1b663ae63897d4008668bbb2a0c772",
+     "config": "1fb21d38d42ffedd532803f7b673eef9f9e4eef122526c78f6c793a02d436a89",
+     "dependencies": "a02d20fd051518964b1fffb56b9b92302eecec99f7dacc82ca4971f2658700a6",
+     "rules": "bd32d0362ad2bc2af5463962c6eeab3a63d696805db9412e4868134611586e8a",
+     "run": "reference",
+     "detail": false,
+     "inputs": {
+      "binding": "f46e3be8a2f0ece1e477ba9f20e43e7dd8f427a84d69729323832ec434058d79",
+      "hardware": "d661d3cc8df07aa05189347f28ae393bc7112988d83511ae5b767df606318a05",
+      "site": "19d5fe58f8045af091a4b9720267c4c6bc5f02f6f10326e54440f575b15d0ee1"
+     },
+     "design": null,
+     "end": 3600,
+     "cuts": [
+      453
+     ],
+     "weather": "d5c87bd7ea9a7c15df36ec409d1fff04ea011acc64e5030b9036f5f2d2cb0aa4",
+     "actions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "prediction": "43143f4fb8d31af54ae6a627a6036a8c4e37bb23d26e7b81688eca59811f609d"
+    },
+    "quarter": "535d96f70cc7540d5392e78e41ed5f34338c480ee2ba521244023cb836c53a3e",
+    "events": "f4877c77f7f871d03d6005ca51a86c4e19b4d6a07041339cabb0a917e620ac9d",
+    "stress_reads": []
+   },
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/core.py",
+    "user",
+    "isolation"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/core_one.json",
+   "input_case": "isolation"
+  },
+  {
+   "id": "isolated.restart.base",
+   "criterion": "R2.02",
+   "expected": "no experiment file opened, identity and physical match",
+   "actual": {
+    "lock": {
+     "state_version": "JP2R-state-3",
+     "scenario": "C_crossday",
+     "manifest": "715d68c8075330c6525c0037b410b3d17d8c1f620181bc6a692f0e4fc6e4d160",
+     "history": "8cea053b04ee1cb040fa25da8c5a5c7f0a1b663ae63897d4008668bbb2a0c772",
+     "config": "1fb21d38d42ffedd532803f7b673eef9f9e4eef122526c78f6c793a02d436a89",
+     "dependencies": "a02d20fd051518964b1fffb56b9b92302eecec99f7dacc82ca4971f2658700a6",
+     "rules": "bd32d0362ad2bc2af5463962c6eeab3a63d696805db9412e4868134611586e8a",
+     "run": "reference",
+     "detail": false,
+     "inputs": {
+      "binding": "f46e3be8a2f0ece1e477ba9f20e43e7dd8f427a84d69729323832ec434058d79",
+      "hardware": "d661d3cc8df07aa05189347f28ae393bc7112988d83511ae5b767df606318a05",
+      "site": "19d5fe58f8045af091a4b9720267c4c6bc5f02f6f10326e54440f575b15d0ee1"
+     },
+     "design": null,
+     "end": 3600,
+     "cuts": [
+      453
+     ],
+     "weather": "d5c87bd7ea9a7c15df36ec409d1fff04ea011acc64e5030b9036f5f2d2cb0aa4",
+     "actions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "prediction": "43143f4fb8d31af54ae6a627a6036a8c4e37bb23d26e7b81688eca59811f609d"
+    },
+    "quarter": "535d96f70cc7540d5392e78e41ed5f34338c480ee2ba521244023cb836c53a3e",
+    "events": "f4877c77f7f871d03d6005ca51a86c4e19b4d6a07041339cabb0a917e620ac9d",
+    "stress_reads": []
+   },
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/core.py",
+    "user",
+    "isolation"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/core_one.json",
+   "input_case": "isolation"
+  },
+  {
+   "id": "isolated.restart.reopen",
+   "criterion": "R2.02",
+   "expected": "no experiment file opened, identity and physical match",
+   "actual": {
+    "lock": {
+     "state_version": "JP2R-state-3",
+     "scenario": "C_crossday",
+     "manifest": "715d68c8075330c6525c0037b410b3d17d8c1f620181bc6a692f0e4fc6e4d160",
+     "history": "8cea053b04ee1cb040fa25da8c5a5c7f0a1b663ae63897d4008668bbb2a0c772",
+     "config": "1fb21d38d42ffedd532803f7b673eef9f9e4eef122526c78f6c793a02d436a89",
+     "dependencies": "a02d20fd051518964b1fffb56b9b92302eecec99f7dacc82ca4971f2658700a6",
+     "rules": "bd32d0362ad2bc2af5463962c6eeab3a63d696805db9412e4868134611586e8a",
+     "run": "reference",
+     "detail": false,
+     "inputs": {
+      "binding": "f46e3be8a2f0ece1e477ba9f20e43e7dd8f427a84d69729323832ec434058d79",
+      "hardware": "d661d3cc8df07aa05189347f28ae393bc7112988d83511ae5b767df606318a05",
+      "site": "19d5fe58f8045af091a4b9720267c4c6bc5f02f6f10326e54440f575b15d0ee1"
+     },
+     "design": null,
+     "end": 3600,
+     "cuts": [
+      453
+     ],
+     "weather": "d5c87bd7ea9a7c15df36ec409d1fff04ea011acc64e5030b9036f5f2d2cb0aa4",
+     "actions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "prediction": "43143f4fb8d31af54ae6a627a6036a8c4e37bb23d26e7b81688eca59811f609d"
+    },
+    "quarter": "535d96f70cc7540d5392e78e41ed5f34338c480ee2ba521244023cb836c53a3e",
+    "events": "f4877c77f7f871d03d6005ca51a86c4e19b4d6a07041339cabb0a917e620ac9d",
+    "stress_reads": []
+   },
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/core.py",
+    "user",
+    "isolation"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/core_one.json",
+   "input_case": "isolation"
+  },
+  {
+   "id": "isolated.high.base",
+   "criterion": "R2.02",
+   "expected": "no experiment file opened, identity and physical match",
+   "actual": {
+    "lock": {
+     "state_version": "JP2R-state-3",
+     "scenario": "C_crossday",
+     "manifest": "715d68c8075330c6525c0037b410b3d17d8c1f620181bc6a692f0e4fc6e4d160",
+     "history": "8cea053b04ee1cb040fa25da8c5a5c7f0a1b663ae63897d4008668bbb2a0c772",
+     "config": "1fb21d38d42ffedd532803f7b673eef9f9e4eef122526c78f6c793a02d436a89",
+     "dependencies": "a02d20fd051518964b1fffb56b9b92302eecec99f7dacc82ca4971f2658700a6",
+     "rules": "bd32d0362ad2bc2af5463962c6eeab3a63d696805db9412e4868134611586e8a",
+     "run": "reference",
+     "detail": false,
+     "inputs": {
+      "binding": "f46e3be8a2f0ece1e477ba9f20e43e7dd8f427a84d69729323832ec434058d79",
+      "hardware": "d661d3cc8df07aa05189347f28ae393bc7112988d83511ae5b767df606318a05",
+      "site": "19d5fe58f8045af091a4b9720267c4c6bc5f02f6f10326e54440f575b15d0ee1"
+     },
+     "design": null,
+     "end": 3600,
+     "cuts": [
+      453
+     ],
+     "weather": "d5c87bd7ea9a7c15df36ec409d1fff04ea011acc64e5030b9036f5f2d2cb0aa4",
+     "actions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "prediction": "43143f4fb8d31af54ae6a627a6036a8c4e37bb23d26e7b81688eca59811f609d"
+    },
+    "quarter": "535d96f70cc7540d5392e78e41ed5f34338c480ee2ba521244023cb836c53a3e",
+    "events": "f4877c77f7f871d03d6005ca51a86c4e19b4d6a07041339cabb0a917e620ac9d",
+    "stress_reads": []
+   },
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/core.py",
+    "user",
+    "isolation"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/core_one.json",
+   "input_case": "isolation"
+  },
+  {
+   "id": "isolated.high.reopen",
+   "criterion": "R2.02",
+   "expected": "no experiment file opened, identity and physical match",
+   "actual": {
+    "lock": {
+     "state_version": "JP2R-state-3",
+     "scenario": "C_crossday",
+     "manifest": "715d68c8075330c6525c0037b410b3d17d8c1f620181bc6a692f0e4fc6e4d160",
+     "history": "8cea053b04ee1cb040fa25da8c5a5c7f0a1b663ae63897d4008668bbb2a0c772",
+     "config": "1fb21d38d42ffedd532803f7b673eef9f9e4eef122526c78f6c793a02d436a89",
+     "dependencies": "a02d20fd051518964b1fffb56b9b92302eecec99f7dacc82ca4971f2658700a6",
+     "rules": "bd32d0362ad2bc2af5463962c6eeab3a63d696805db9412e4868134611586e8a",
+     "run": "reference",
+     "detail": false,
+     "inputs": {
+      "binding": "f46e3be8a2f0ece1e477ba9f20e43e7dd8f427a84d69729323832ec434058d79",
+      "hardware": "d661d3cc8df07aa05189347f28ae393bc7112988d83511ae5b767df606318a05",
+      "site": "19d5fe58f8045af091a4b9720267c4c6bc5f02f6f10326e54440f575b15d0ee1"
+     },
+     "design": null,
+     "end": 3600,
+     "cuts": [
+      453
+     ],
+     "weather": "d5c87bd7ea9a7c15df36ec409d1fff04ea011acc64e5030b9036f5f2d2cb0aa4",
+     "actions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "prediction": "43143f4fb8d31af54ae6a627a6036a8c4e37bb23d26e7b81688eca59811f609d"
+    },
+    "quarter": "535d96f70cc7540d5392e78e41ed5f34338c480ee2ba521244023cb836c53a3e",
+    "events": "f4877c77f7f871d03d6005ca51a86c4e19b4d6a07041339cabb0a917e620ac9d",
+    "stress_reads": []
+   },
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/core.py",
+    "user",
+    "isolation"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/core_one.json",
+   "input_case": "isolation"
+  },
+  {
+   "id": "stress.invalid.0",
+   "criterion": "R2.03",
+   "expected": "method",
+   "actual": "stress.method='disabled' expected upper only",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/core.py",
+    "user",
+    "isolation"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/core_one.json",
+   "input_case": "isolation"
+  },
+  {
+   "id": "stress.invalid.1",
+   "criterion": "R2.03",
+   "expected": "method",
+   "actual": "stress.method='future' expected upper only",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/core.py",
+    "user",
+    "isolation"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/core_one.json",
+   "input_case": "isolation"
+  },
+  {
+   "id": "stress.invalid.2",
+   "criterion": "R2.03",
+   "expected": "version",
+   "actual": "stress.version='v0' expected JP2-stress-1",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/core.py",
+    "user",
+    "isolation"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/core_one.json",
+   "input_case": "isolation"
+  },
+  {
+   "id": "stress.invalid.3",
+   "criterion": "R2.03",
+   "expected": "required",
+   "actual": "stress.low=<absent> required in stress",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/core.py",
+    "user",
+    "isolation"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/core_one.json",
+   "input_case": "isolation"
+  },
+  {
+   "id": "stress.invalid.4",
+   "criterion": "R2.03",
+   "expected": "required",
+   "actual": "stress.high=<absent> required in stress",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/core.py",
+    "user",
+    "isolation"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/core_one.json",
+   "input_case": "isolation"
+  },
+  {
+   "id": "stress.invalid.5",
+   "criterion": "R2.03",
+   "expected": "unknown",
+   "actual": "stress.base=1 unknown or misplaced; use ['high', 'low', 'method', 'only_above', 'version']",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/core.py",
+    "user",
+    "isolation"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/core_one.json",
+   "input_case": "isolation"
+  },
+  {
+   "id": "stress.invalid.6",
+   "criterion": "R2.03",
+   "expected": "unknown",
+   "actual": "stress.restart=1 unknown or misplaced; use ['high', 'low', 'method', 'only_above', 'version']",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/core.py",
+    "user",
+    "isolation"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/core_one.json",
+   "input_case": "isolation"
+  },
+  {
+   "id": "stress.invalid.7",
+   "criterion": "R2.03",
+   "expected": "only_above",
+   "actual": "stress.only_above=65 expected S01 B0 upper tier 64",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/core.py",
+    "user",
+    "isolation"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/core_one.json",
+   "input_case": "isolation"
+  },
+  {
+   "id": "stress.invalid.8",
+   "criterion": "R2.03",
+   "expected": "stress.low",
+   "actual": "stress.low=0 expected 0<low<1<high<2, dimensionless",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/core.py",
+    "user",
+    "isolation"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/core_one.json",
+   "input_case": "isolation"
+  },
+  {
+   "id": "stress.invalid.9",
+   "criterion": "R2.03",
+   "expected": "stress.low",
+   "actual": "stress.low=-0.9 expected 0<low<1<high<2, dimensionless",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/core.py",
+    "user",
+    "isolation"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/core_one.json",
+   "input_case": "isolation"
+  },
+  {
+   "id": "stress.invalid.10",
+   "criterion": "R2.03",
+   "expected": "stress.low",
+   "actual": "stress.low=True expected 0<low<1<high<2, dimensionless",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/core.py",
+    "user",
+    "isolation"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/core_one.json",
+   "input_case": "isolation"
+  },
+  {
+   "id": "stress.invalid.11",
+   "criterion": "R2.03",
+   "expected": "non-finite",
+   "actual": "non-finite JSON number Infinity",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/core.py",
+    "user",
+    "isolation"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/core_one.json",
+   "input_case": "isolation"
+  },
+  {
+   "id": "stress.invalid.12",
+   "criterion": "R2.03",
+   "expected": "non-finite",
+   "actual": "non-finite JSON number NaN",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/core.py",
+    "user",
+    "isolation"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/core_one.json",
+   "input_case": "isolation"
+  },
+  {
+   "id": "stress.invalid.13",
+   "criterion": "R2.03",
+   "expected": "stress.high",
+   "actual": "stress.high=1 expected 0<low<1<high<2, dimensionless",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/core.py",
+    "user",
+    "isolation"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/core_one.json",
+   "input_case": "isolation"
+  },
+  {
+   "id": "stress.switch",
+   "criterion": "R2.03",
+   "expected": "checkpoint mismatch design",
+   "actual": "checkpoint mismatch design",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/core.py",
+    "user",
+    "isolation"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/core_one.json",
+   "input_case": "isolation"
+  },
+  {
+   "id": "stress.explicit",
+   "criterion": "R2.01",
+   "expected": "actual factor retained",
+   "actual": {
+    "tier": "high",
+    "parameters": {
+     "version": "JP2-stress-1",
+     "low": 0.9,
+     "high": 1.17,
+     "only_above": 64,
+     "method": "upper only"
+    },
+    "sha256": "18249b56456abce14df70a58e090723a3215f9e2bc00e63b516db68a028fad54",
+    "factor": 1.17
+   },
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/core.py",
+    "user",
+    "isolation"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/core_one.json",
+   "input_case": "isolation"
+  },
+  {
+   "id": "resume.training.json",
+   "criterion": "R5.04",
+   "expected": "integrity training.json",
+   "actual": "integrity training.json expected 0b6e8ba3254aca9ddf3fbd5c2d0c4692c516d48a80f7db1d0dc66e5e9719f941 found f17e6ded652c285e7a0b83167707b20b3d14d70b7853067f83ccb93b4aba4c8f",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "resume"
+  },
+  {
+   "id": "resume.training.csv.gz",
+   "criterion": "R5.04",
+   "expected": "integrity training.csv.gz",
+   "actual": "integrity training.csv.gz expected 864f53578c5534849658616e924079706fc80794c48c5ace254c132636361891 found f673b0a4f445f730efb60bcd5c10d45dff6b4daff5f7c56c63021b44861551b6",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "resume"
+  },
+  {
+   "id": "resume.inference.csv.gz",
+   "criterion": "R5.04",
+   "expected": "integrity inference.csv.gz",
+   "actual": "integrity inference.csv.gz expected 300f847d6294755e8936a27f814b82975aaf0d42f751a52cd46607fe678132d2 found f5149bdffb580c35ce3ed5a8b36235f08f62747125f2a28a2215c4cefe2fbb87",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "resume"
+  },
+  {
+   "id": "resume.deployments.json.gz",
+   "criterion": "R5.04",
+   "expected": "integrity deployments.json.gz",
+   "actual": "integrity deployments.json.gz expected 1eb7f4b88f5670a05acb8944b3e0b9273a9ec1e30e5c89649c668fca8d16164a found 8b242deda38e41e6ee2a0a95bac6f9bf897118f7a78edf1c6b01f4f76a531a4b",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "resume"
+  },
+  {
+   "id": "resume.input.json",
+   "criterion": "R5.04",
+   "expected": "integrity input.json",
+   "actual": "integrity input.json expected 119c2def637a4628d5aaf846134082bfb40cee06089025dbec367e64d4ce770a found a8908d8a6ccc1c426a2db5fce2d612093180858b0998161fc44ca20366aa172b",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "resume"
+  },
+  {
+   "id": "resume.effective.json",
+   "criterion": "R5.04",
+   "expected": "integrity effective.json",
+   "actual": "integrity effective.json expected f4ce6e1eb932712327486b13c4a1e64a3c88a8aece40d073c6da0e4cb1d50180 found a82e557c42111172bd8d2c573108e1197166eec7c327eda656d27c582f2952ae",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "resume"
+  },
+  {
+   "id": "resume.weather.csv.gz",
+   "criterion": "R5.04",
+   "expected": "integrity weather.csv.gz",
+   "actual": "integrity weather.csv.gz expected ed369278b5018ff39a91824d170874ee33a2e5fcd26e0cd520478d01fe09c79f found b857384f47ab3d749fc6e72e013430c6201cf3e7ab1d77abdc9d759978981a41",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "resume"
+  },
+  {
+   "id": "resume.selection.json.gz",
+   "criterion": "R5.04",
+   "expected": "integrity selection.json.gz",
+   "actual": "integrity selection.json.gz expected 4e41cacd593f84067751fb71a1e855d62b29f5a9cfa6c6207d8c3e123eac0524 found 8ca4ba95cdfb2aa6007e27e8fa4acaf6e1b353889a17313ee8c7be277843ad07",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "resume"
+  },
+  {
+   "id": "resume.binding.json",
+   "criterion": "R5.04",
+   "expected": "integrity binding.json",
+   "actual": "integrity binding.json expected 16ca49b6afab0f1da1a6546bf2f72ec5386b6496b5752e521b85e99d6dc80bf2 found 4f5dbad2f8e4e2d0416be3d6673cfcd0d250f8eff70e47338ee4b44b638dddb0",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "resume"
+  },
+  {
+   "id": "resume.blocks/101.json.gz",
+   "criterion": "R5.04",
+   "expected": "integrity blocks/101.json.gz",
+   "actual": "integrity blocks/101.json.gz expected 50c15d921df28492e2d9bf2da5d1cd5c78ee416bdcf478074db63d76d2381cba found 87ebfb70d1a1422af72ce2df2ec0f56846033dd83c13d8c9a55e9532453f25ac",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "resume"
+  },
+  {
+   "id": "resume.checkpoints/101.json",
+   "criterion": "R5.04",
+   "expected": "integrity checkpoints/101.json",
+   "actual": "integrity checkpoints/101.json expected a721a2eb93a8af6be46c0a29fe3545be939b05c82169ca4d9e5336431e3149b0 found c3f67744dfb9454a2428871d425b4b27dbb5c9baded314597ae94008275ad119",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "resume"
+  },
+  {
+   "id": "checkpoint.running",
+   "criterion": "R5.04",
+   "expected": "altered checkpoint",
+   "actual": "uncommitted or altered checkpoint 453.json expected e70f33f9fce7075d9915d3cebb4b197f56dddeeb6c551631d184ae3fc6f2431b found 45ba15e65d67cce7c1fe76951ce3622e4dfd4cf667f793467d4c3d5c27aa5287",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "resume"
+  },
+  {
+   "id": "checkpoint.counts",
+   "criterion": "R5.04",
+   "expected": "altered checkpoint",
+   "actual": "uncommitted or altered checkpoint 453.json expected e70f33f9fce7075d9915d3cebb4b197f56dddeeb6c551631d184ae3fc6f2431b found 40687115f630aa1643def88eaf8fe2b5cbf7a3c803a7b6e1ecc1d0a661e6d29c",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "resume"
+  },
+  {
+   "id": "checkpoint.thermal",
+   "criterion": "R5.04",
+   "expected": "altered checkpoint",
+   "actual": "uncommitted or altered checkpoint 453.json expected e70f33f9fce7075d9915d3cebb4b197f56dddeeb6c551631d184ae3fc6f2431b found aba9b8c79a25b2fa14290044c1f8074e188f71790df18c8675a2aae20a5e37c0",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "resume"
+  },
+  {
+   "id": "checkpoint.time",
+   "criterion": "R5.04",
+   "expected": "altered checkpoint",
+   "actual": "uncommitted or altered checkpoint 453.json expected e70f33f9fce7075d9915d3cebb4b197f56dddeeb6c551631d184ae3fc6f2431b found 23a2fca566190e0bbcae8e32727d4c097ed1b9872966bf569a94906342ec801c",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "resume"
+  },
+  {
+   "id": "checkpoint.quarter",
+   "criterion": "R5.04",
+   "expected": "altered checkpoint",
+   "actual": "uncommitted or altered checkpoint 453.json expected e70f33f9fce7075d9915d3cebb4b197f56dddeeb6c551631d184ae3fc6f2431b found f256743ad15a18fd5c5ac5d732036b30e55905d05a4d703e1f93c06f2d250e67",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "resume"
+  },
+  {
+   "id": "checkpoint.hour",
+   "criterion": "R5.04",
+   "expected": "altered checkpoint",
+   "actual": "uncommitted or altered checkpoint 453.json expected e70f33f9fce7075d9915d3cebb4b197f56dddeeb6c551631d184ae3fc6f2431b found ab94bdd23b528d4535af69ac416805cab5b87e3bc975992134cba3d252a1be3c",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "resume"
+  },
+  {
+   "id": "checkpoint.sums",
+   "criterion": "R5.04",
+   "expected": "altered checkpoint",
+   "actual": "uncommitted or altered checkpoint 453.json expected e70f33f9fce7075d9915d3cebb4b197f56dddeeb6c551631d184ae3fc6f2431b found b1c5ce687b49f57d015f82c5766827da59781f1cde5c80d08ae355134367547b",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "resume"
+  },
+  {
+   "id": "checkpoint.lock",
+   "criterion": "R5.04",
+   "expected": "altered checkpoint",
+   "actual": "uncommitted or altered checkpoint 453.json expected e70f33f9fce7075d9915d3cebb4b197f56dddeeb6c551631d184ae3fc6f2431b found 0f7aa79e917b106fdb71c98f1f78afcb2b24c45f05de4d6e7186f2352c772e8e",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "resume"
+  },
+  {
+   "id": "checkpoint.history",
+   "criterion": "R5.04",
+   "expected": "altered checkpoint",
+   "actual": "uncommitted or altered checkpoint 453.json expected e70f33f9fce7075d9915d3cebb4b197f56dddeeb6c551631d184ae3fc6f2431b found 903ac0aedb87e20f5a39bbc013331d7580255a3c9798c7118d8960409d5bf3e6",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "resume"
+  },
+  {
+   "id": "checkpoint.weather",
+   "criterion": "R5.04",
+   "expected": "altered checkpoint",
+   "actual": "uncommitted or altered checkpoint 453.json expected e70f33f9fce7075d9915d3cebb4b197f56dddeeb6c551631d184ae3fc6f2431b found 914defaa922a10e197b31e0466673b5e3b2e6b68acfd96e38a615965e3e24eaf",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "resume"
+  },
+  {
+   "id": "checkpoint.slot",
+   "criterion": "R5.04",
+   "expected": "altered checkpoint",
+   "actual": "uncommitted or altered checkpoint 453.json expected e70f33f9fce7075d9915d3cebb4b197f56dddeeb6c551631d184ae3fc6f2431b found d22c42610ed127357e146c0b9bf6e9d766a811c7ce1f2aaf3de550f1b86efae0",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "resume"
+  },
+  {
+   "id": "checkpoint.age",
+   "criterion": "R5.04",
+   "expected": "altered checkpoint",
+   "actual": "uncommitted or altered checkpoint 453.json expected e70f33f9fce7075d9915d3cebb4b197f56dddeeb6c551631d184ae3fc6f2431b found af9ae6db02f51e334dafab3a5ad5f2ddfebcdb97f43dc409b25cf66e84a6a981",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "resume"
+  },
+  {
+   "id": "checkpoint.segment",
+   "criterion": "R5.04",
+   "expected": "history digest",
+   "actual": "history digest segments.csv.gz 2027-01-01T00:00:00+08:00..2027-01-01T00:01:41+08:00 expected 53a1157eb30f6f7d4cd9b9608265f89c634bea51369ea41f8443ca07715f28f1 found c89a19ee59a90c11bf10a5ace379e29f4651e6580dba16c9485033a778753f31",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "resume"
+  },
+  {
+   "id": "checkpoint.run",
+   "criterion": "R5.04",
+   "expected": "checkpoint mismatch run",
+   "actual": "checkpoint mismatch run",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "resume"
+  },
+  {
+   "id": "checkpoint.order",
+   "criterion": "R5.04",
+   "expected": "altered checkpoint",
+   "actual": "uncommitted or altered checkpoint path 101.json",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "resume"
+  },
+  {
+   "id": "checkpoint.query",
+   "criterion": "R5.04",
+   "expected": "no final receipt",
+   "actual": "no final receipt",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "resume"
+  },
+  {
+   "id": "checkpoint.future",
+   "criterion": "R5.05",
+   "expected": "weather_source",
+   "actual": "site plant.json: site.spec.weather_source got 'other', expected synthetic_hourly_hold",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "resume"
+  },
+  {
+   "id": "checkpoint.future.bytes",
+   "criterion": "R5.05",
+   "expected": "SHA-256",
+   "actual": "weather source SHA-256 differs from pinned synthetic calendar",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "resume"
+  },
+  {
+   "id": "checkpoint.partial_tail",
+   "criterion": "R5.04",
+   "expected": "verified prefix + exact fresh output",
+   "actual": {
+    "committed": 3276,
+    "recovered": 15.005264378628858
+   },
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "resume"
+  },
+  {
+   "id": "checkpoint.duplicate",
+   "criterion": "R5.04",
+   "expected": "sealed output",
+   "actual": "sealed output",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "resume"
+  },
+  {
+   "id": "JP132.future",
+   "criterion": "R5.05",
+   "expected": "same new weather",
+   "actual": "c992fc28edda0d7fda3f575c4af86f8f40e3a53d6bc519b5d1b27531a58b4396",
+   "negative": false,
+   "status": "PASS",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "resume"
+  },
+  {
+   "id": "JP132.second",
+   "criterion": "R5.04",
+   "expected": "history",
+   "actual": "checkpoint history [2027-01-01T00:00:00+08:00,2027-01-01T01:00:00+08:00) input intervals duration_s. 补传并核对 [2027-01-01T00:00:00+08:00,2027-01-01T01:00:00+08:00)，回退到 2027-01-01T00:00:00+08:00 之前可验证断点重放，否则从 2027-01-01T00:00:00+08:00 重算",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "resume"
+  },
+  {
+   "id": "JP132.assignment",
+   "criterion": "R5.04",
+   "expected": "history",
+   "actual": "checkpoint history [2027-01-01T00:00:00+08:00,2027-01-01T00:15:00+08:00) jobs/C1 old=b1d03c023f475cd352c19f6e181df9dcbe80096f9f5169a9785aa35ab0e9dc9e supplied=be5017c4af80405fa282acbc88d56ce40cb8ae277b7b61aa5562e271871ee06d checkpoint job/instance identity at 2027-01-01T01:00:00+08:00 expected={'jobs': [{'identity': '0042f2f6f45f479608b40d1f8394f330a921e2c5a6a81d8886bd89fb2141f0da', 'job_id': 'C1', 'N': 5, 'slots': [['H01', 0], ['H01', 1], ['H01', 2], ['H01', 3], ['H02', 0]], 'age_s': 7200, 'actual_start': '2026-12-31T23:00:00+08:00', 'actual_end': '2027-01-02T05:01:17+08:00'}], 'instances': {}} supplied={'jobs': [{'identity': '2aa108212ead6e4f616622baf4d78f2baa074a5faa1ecf915c9342e41cb6527e', 'job_id': 'C1', 'N': 5, 'slots': [['H01', 0], ['H01', 1], ['H01', 2], ['H01', 3], ['H02', 0]], 'age_s': 7200, 'actual_start': '2026-12-31T23:00:00+08:00', 'actual_end': '2027-01-02T05:01:17+08:00'}], 'instances': {}}. 补传并核对 [2027-01-01T00:00:00+08:00,2027-01-01T01:00:00+08:00)，回退到 2027-01-01T00:00:00+08:00 之前可验证断点重放，否则从 2027-01-01T00:00:00+08:00 重算",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "resume"
+  },
+  {
+   "id": "JP132.dependency",
+   "criterion": "R5.04",
+   "expected": "signature",
+   "actual": "checkpoint time/site/version [2027-01-01T00:00:00+08:00,2027-01-01T01:00:00+08:00) signature 核对原配置及模型版本，回到起点重算",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "resume"
+  },
+  {
+   "id": "JP132.thermal",
+   "criterion": "R5.04",
+   "expected": "checksum",
+   "actual": "checkpoint checksum",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "resume"
+  },
+  {
+   "id": "query.cold.0",
+   "criterion": "R5.03",
+   "expected": "integrity training.json",
+   "actual": "integrity training.json expected 19baf3c1d87b781d5895069f362fcc12ff3df7860ae9d32adf6815ca46d57bd9 found 9164cff317331838fd3fe4e765036a8c16e3a380e378d64c51cbc2cee019c8b5",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "query.warm.0",
+   "criterion": "R5.03",
+   "expected": "integrity training.json",
+   "actual": "integrity training.json expected 19baf3c1d87b781d5895069f362fcc12ff3df7860ae9d32adf6815ca46d57bd9 found 9164cff317331838fd3fe4e765036a8c16e3a380e378d64c51cbc2cee019c8b5",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "query_cli_0",
+   "criterion": "R5.03",
+   "expected": "integrity training.json",
+   "actual": "{\"status\":\"FAIL\",\"command\":\"query\",\"error\":\"ValueError\",\"reason\":\"integrity training.json expected 19baf3c1d87b781d5895069f362fcc12ff3df7860ae9d32adf6815ca46d57bd9 found 9164cff317331838fd3fe4e765036a8c16e3a380e378d64c51cbc2cee019c8b5\",\"config\":\"C\"}",
+   "negative": true,
+   "status": "PASS",
+   "exit": 1,
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "query.cold.1",
+   "criterion": "R5.03",
+   "expected": "integrity inference.csv.gz",
+   "actual": "integrity inference.csv.gz expected 9d04642942c8e851bb14246e489214da4c08f62f2f8c5e392e7fbcca10f3ea3e found 67b16c7a585f9add104fdc061d0acc9ec1432e9af62b7dd55232098823e49526",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "query.warm.1",
+   "criterion": "R5.03",
+   "expected": "integrity inference.csv.gz",
+   "actual": "integrity inference.csv.gz expected 9d04642942c8e851bb14246e489214da4c08f62f2f8c5e392e7fbcca10f3ea3e found ed9394f8d25f5b89044cbe4de8cb425f0d4fe1179ee2d70d77410ecde134a746",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "query_cli_1",
+   "criterion": "R5.03",
+   "expected": "integrity inference.csv.gz",
+   "actual": "{\"status\":\"FAIL\",\"command\":\"query\",\"error\":\"ValueError\",\"reason\":\"integrity inference.csv.gz expected 9d04642942c8e851bb14246e489214da4c08f62f2f8c5e392e7fbcca10f3ea3e found ed9394f8d25f5b89044cbe4de8cb425f0d4fe1179ee2d70d77410ecde134a746\",\"config\":\"C\"}",
+   "negative": true,
+   "status": "PASS",
+   "exit": 1,
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "query.cold.2",
+   "criterion": "R5.03",
+   "expected": "integrity training.csv.gz",
+   "actual": "integrity training.csv.gz expected f5bd7b80d0da945c809f6317725eb8c106127f9c185a3ceb813c45b40f675180 found 7eb0582fa527cb37d4ced8d5ce3662f91122eb2b65024134aa0dc81eaa35fa64",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "query.warm.2",
+   "criterion": "R5.03",
+   "expected": "integrity training.csv.gz",
+   "actual": "integrity training.csv.gz expected f5bd7b80d0da945c809f6317725eb8c106127f9c185a3ceb813c45b40f675180 found 7eb0582fa527cb37d4ced8d5ce3662f91122eb2b65024134aa0dc81eaa35fa64",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "query_cli_2",
+   "criterion": "R5.03",
+   "expected": "integrity training.csv.gz",
+   "actual": "{\"status\":\"FAIL\",\"command\":\"query\",\"error\":\"ValueError\",\"reason\":\"integrity training.csv.gz expected f5bd7b80d0da945c809f6317725eb8c106127f9c185a3ceb813c45b40f675180 found 7eb0582fa527cb37d4ced8d5ce3662f91122eb2b65024134aa0dc81eaa35fa64\",\"config\":\"C\"}",
+   "negative": true,
+   "status": "PASS",
+   "exit": 1,
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "query.cold.3",
+   "criterion": "R5.03",
+   "expected": "integrity deployments.json.gz",
+   "actual": "integrity deployments.json.gz expected 1eb7f4b88f5670a05acb8944b3e0b9273a9ec1e30e5c89649c668fca8d16164a found 8b242deda38e41e6ee2a0a95bac6f9bf897118f7a78edf1c6b01f4f76a531a4b",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "query.warm.3",
+   "criterion": "R5.03",
+   "expected": "integrity deployments.json.gz",
+   "actual": "integrity deployments.json.gz expected 1eb7f4b88f5670a05acb8944b3e0b9273a9ec1e30e5c89649c668fca8d16164a found 8b242deda38e41e6ee2a0a95bac6f9bf897118f7a78edf1c6b01f4f76a531a4b",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "query_cli_3",
+   "criterion": "R5.03",
+   "expected": "integrity deployments.json.gz",
+   "actual": "{\"status\":\"FAIL\",\"command\":\"query\",\"error\":\"ValueError\",\"reason\":\"integrity deployments.json.gz expected 1eb7f4b88f5670a05acb8944b3e0b9273a9ec1e30e5c89649c668fca8d16164a found 8b242deda38e41e6ee2a0a95bac6f9bf897118f7a78edf1c6b01f4f76a531a4b\",\"config\":\"C\"}",
+   "negative": true,
+   "status": "PASS",
+   "exit": 1,
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "query.cold.4",
+   "criterion": "R5.03",
+   "expected": "integrity weather.csv.gz",
+   "actual": "integrity weather.csv.gz expected 0157ff83efbaba9f2a939bdac2dfd0afa5fb59474ff3f96e5fdc88010321c4da found 1a9b475083d9e46beae52fe24d025a3367da2fdd37ccff56389edc6ef170718f",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "query.warm.4",
+   "criterion": "R5.03",
+   "expected": "integrity weather.csv.gz",
+   "actual": "integrity weather.csv.gz expected 0157ff83efbaba9f2a939bdac2dfd0afa5fb59474ff3f96e5fdc88010321c4da found 1a9b475083d9e46beae52fe24d025a3367da2fdd37ccff56389edc6ef170718f",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "query_cli_4",
+   "criterion": "R5.03",
+   "expected": "integrity weather.csv.gz",
+   "actual": "{\"status\":\"FAIL\",\"command\":\"query\",\"error\":\"ValueError\",\"reason\":\"integrity weather.csv.gz expected 0157ff83efbaba9f2a939bdac2dfd0afa5fb59474ff3f96e5fdc88010321c4da found 1a9b475083d9e46beae52fe24d025a3367da2fdd37ccff56389edc6ef170718f\",\"config\":\"C\"}",
+   "negative": true,
+   "status": "PASS",
+   "exit": 1,
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "query.cold.5",
+   "criterion": "R5.03",
+   "expected": "integrity binding.json",
+   "actual": "integrity binding.json expected ced8211622fea88ec4c0ea3aecdd82d2e454b61d9618be2a8f757a1f00f93d68 found 0f47b76bc11ea272e2693248bd35b484e659fbe30b641c87abc51b3858a65a35",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "query.warm.5",
+   "criterion": "R5.03",
+   "expected": "integrity binding.json",
+   "actual": "integrity binding.json expected ced8211622fea88ec4c0ea3aecdd82d2e454b61d9618be2a8f757a1f00f93d68 found 0f47b76bc11ea272e2693248bd35b484e659fbe30b641c87abc51b3858a65a35",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "query_cli_5",
+   "criterion": "R5.03",
+   "expected": "integrity binding.json",
+   "actual": "{\"status\":\"FAIL\",\"command\":\"query\",\"error\":\"ValueError\",\"reason\":\"integrity binding.json expected ced8211622fea88ec4c0ea3aecdd82d2e454b61d9618be2a8f757a1f00f93d68 found 0f47b76bc11ea272e2693248bd35b484e659fbe30b641c87abc51b3858a65a35\",\"config\":\"C\"}",
+   "negative": true,
+   "status": "PASS",
+   "exit": 1,
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "query.cold.6",
+   "criterion": "R5.03",
+   "expected": "integrity summary.json",
+   "actual": "integrity summary.json expected 7afd47b0d2815703da42aada1e1c6234ea349ee0a74f9215520093563bbdd07e found b5ae5302d621c067ac5714d58938af9997f5118e33cc646a5bad53bea4ad463c",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "query.warm.6",
+   "criterion": "R5.03",
+   "expected": "integrity summary.json",
+   "actual": "integrity summary.json expected 7afd47b0d2815703da42aada1e1c6234ea349ee0a74f9215520093563bbdd07e found b5ae5302d621c067ac5714d58938af9997f5118e33cc646a5bad53bea4ad463c",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "query_cli_6",
+   "criterion": "R5.03",
+   "expected": "integrity summary.json",
+   "actual": "{\"status\":\"FAIL\",\"command\":\"query\",\"error\":\"ValueError\",\"reason\":\"integrity summary.json expected 7afd47b0d2815703da42aada1e1c6234ea349ee0a74f9215520093563bbdd07e found b5ae5302d621c067ac5714d58938af9997f5118e33cc646a5bad53bea4ad463c\",\"config\":\"C\"}",
+   "negative": true,
+   "status": "PASS",
+   "exit": 1,
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "query.cold.7",
+   "criterion": "R5.03",
+   "expected": "integrity segments.csv.gz",
+   "actual": "integrity segments.csv.gz expected 8e79456c687808837c1cafe936755d3de393df1ac22500ec536f8a978a41941e found 27ce821106a0a904e1a98f3520dc07913a7d008cebefb761c831053d82b08e63",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "query.warm.7",
+   "criterion": "R5.03",
+   "expected": "integrity segments.csv.gz",
+   "actual": "integrity segments.csv.gz expected 8e79456c687808837c1cafe936755d3de393df1ac22500ec536f8a978a41941e found 27ce821106a0a904e1a98f3520dc07913a7d008cebefb761c831053d82b08e63",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "query_cli_7",
+   "criterion": "R5.03",
+   "expected": "integrity segments.csv.gz",
+   "actual": "{\"status\":\"FAIL\",\"command\":\"query\",\"error\":\"ValueError\",\"reason\":\"integrity segments.csv.gz expected 8e79456c687808837c1cafe936755d3de393df1ac22500ec536f8a978a41941e found 27ce821106a0a904e1a98f3520dc07913a7d008cebefb761c831053d82b08e63\",\"config\":\"C\"}",
+   "negative": true,
+   "status": "PASS",
+   "exit": 1,
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "query.cold.8",
+   "criterion": "R5.03",
+   "expected": "integrity binding_ledger.csv",
+   "actual": "integrity binding_ledger.csv expected d3a2b55fa444292db9eca7ed8528f341564d3b483e07d577d247fd7d20177ca1 found c73b6824f8f2b337ce8a4177ca59072fde464cf63a76ef2f5a2879d1bdd79642",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "query.warm.8",
+   "criterion": "R5.03",
+   "expected": "integrity binding_ledger.csv",
+   "actual": "integrity binding_ledger.csv expected d3a2b55fa444292db9eca7ed8528f341564d3b483e07d577d247fd7d20177ca1 found c73b6824f8f2b337ce8a4177ca59072fde464cf63a76ef2f5a2879d1bdd79642",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "query_cli_8",
+   "criterion": "R5.03",
+   "expected": "integrity binding_ledger.csv",
+   "actual": "{\"status\":\"FAIL\",\"command\":\"query\",\"error\":\"ValueError\",\"reason\":\"integrity binding_ledger.csv expected d3a2b55fa444292db9eca7ed8528f341564d3b483e07d577d247fd7d20177ca1 found c73b6824f8f2b337ce8a4177ca59072fde464cf63a76ef2f5a2879d1bdd79642\",\"config\":\"C\"}",
+   "negative": true,
+   "status": "PASS",
+   "exit": 1,
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "query.cold.9",
+   "criterion": "R5.03",
+   "expected": "missing or foreign input.json",
+   "actual": "missing or foreign input.json",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "query.warm.9",
+   "criterion": "R5.03",
+   "expected": "missing or foreign input.json",
+   "actual": "missing or foreign input.json",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "query_cli_9",
+   "criterion": "R5.03",
+   "expected": "missing or foreign input.json",
+   "actual": "{\"status\":\"FAIL\",\"command\":\"query\",\"error\":\"ValueError\",\"reason\":\"missing or foreign input.json\",\"config\":\"C\"}",
+   "negative": true,
+   "status": "PASS",
+   "exit": 1,
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "query.cold.10",
+   "criterion": "R5.03",
+   "expected": "integrity selection.json.gz",
+   "actual": "integrity selection.json.gz expected 4e41cacd593f84067751fb71a1e855d62b29f5a9cfa6c6207d8c3e123eac0524 found a799092af755789b5a81e67272656fbde58a5fdbc4910f2a8fcb312433688439",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "query.warm.10",
+   "criterion": "R5.03",
+   "expected": "integrity selection.json.gz",
+   "actual": "integrity selection.json.gz expected 4e41cacd593f84067751fb71a1e855d62b29f5a9cfa6c6207d8c3e123eac0524 found a799092af755789b5a81e67272656fbde58a5fdbc4910f2a8fcb312433688439",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "query_cli_10",
+   "criterion": "R5.03",
+   "expected": "integrity selection.json.gz",
+   "actual": "{\"status\":\"FAIL\",\"command\":\"query\",\"error\":\"ValueError\",\"reason\":\"integrity selection.json.gz expected 4e41cacd593f84067751fb71a1e855d62b29f5a9cfa6c6207d8c3e123eac0524 found a799092af755789b5a81e67272656fbde58a5fdbc4910f2a8fcb312433688439\",\"config\":\"C\"}",
+   "negative": true,
+   "status": "PASS",
+   "exit": 1,
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "query.cold.11",
+   "criterion": "R5.03",
+   "expected": "integrity effective.json",
+   "actual": "integrity effective.json expected 70d695926c5d676626c7f68846fed2541809ef1397ba9dc95b5714afd012e558 found 7f4bd99f6ae2d08d50f0a10e375b0fbf44c8236a718f5c37afee679c8cc7f9a3",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "query.warm.11",
+   "criterion": "R5.03",
+   "expected": "integrity effective.json",
+   "actual": "integrity effective.json expected 70d695926c5d676626c7f68846fed2541809ef1397ba9dc95b5714afd012e558 found 7f4bd99f6ae2d08d50f0a10e375b0fbf44c8236a718f5c37afee679c8cc7f9a3",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "query_cli_11",
+   "criterion": "R5.03",
+   "expected": "integrity effective.json",
+   "actual": "{\"status\":\"FAIL\",\"command\":\"query\",\"error\":\"ValueError\",\"reason\":\"integrity effective.json expected 70d695926c5d676626c7f68846fed2541809ef1397ba9dc95b5714afd012e558 found 7f4bd99f6ae2d08d50f0a10e375b0fbf44c8236a718f5c37afee679c8cc7f9a3\",\"config\":\"C\"}",
+   "negative": true,
+   "status": "PASS",
+   "exit": 1,
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "query.cold.12",
+   "criterion": "R5.03",
+   "expected": "integrity blocks/259200.json.gz",
+   "actual": "integrity blocks/259200.json.gz expected 83440f5b4381fa336f0e20f2ec34c9beae9111ecb7e9f1e86b9e440288ac65d2 found 2f145d66b0ec1d9e59be81a8210a17b7723dde844b46f989bb378b9a63ce30c3",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "query.warm.12",
+   "criterion": "R5.03",
+   "expected": "integrity blocks/259200.json.gz",
+   "actual": "integrity blocks/259200.json.gz expected 83440f5b4381fa336f0e20f2ec34c9beae9111ecb7e9f1e86b9e440288ac65d2 found 2f145d66b0ec1d9e59be81a8210a17b7723dde844b46f989bb378b9a63ce30c3",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "query_cli_12",
+   "criterion": "R5.03",
+   "expected": "integrity blocks/259200.json.gz",
+   "actual": "{\"status\":\"FAIL\",\"command\":\"query\",\"error\":\"ValueError\",\"reason\":\"integrity blocks/259200.json.gz expected 83440f5b4381fa336f0e20f2ec34c9beae9111ecb7e9f1e86b9e440288ac65d2 found 2f145d66b0ec1d9e59be81a8210a17b7723dde844b46f989bb378b9a63ce30c3\",\"config\":\"C\"}",
+   "negative": true,
+   "status": "PASS",
+   "exit": 1,
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "query.cold.13",
+   "criterion": "R5.03",
+   "expected": "integrity checkpoints/259200.json",
+   "actual": "integrity checkpoints/259200.json expected 503c4fa53bcabe7429e3e79ab8b397a4b8448b877b4e2b54dd86d07bea5e1b30 found 7f7f2f8cb08f315ea6659d9c41aaaaf8b50ab492c1b27501d68873674dbd8913",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "query.warm.13",
+   "criterion": "R5.03",
+   "expected": "integrity checkpoints/259200.json",
+   "actual": "integrity checkpoints/259200.json expected 503c4fa53bcabe7429e3e79ab8b397a4b8448b877b4e2b54dd86d07bea5e1b30 found 7f7f2f8cb08f315ea6659d9c41aaaaf8b50ab492c1b27501d68873674dbd8913",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "query_cli_13",
+   "criterion": "R5.03",
+   "expected": "integrity checkpoints/259200.json",
+   "actual": "{\"status\":\"FAIL\",\"command\":\"query\",\"error\":\"ValueError\",\"reason\":\"integrity checkpoints/259200.json expected 503c4fa53bcabe7429e3e79ab8b397a4b8448b877b4e2b54dd86d07bea5e1b30 found 7f7f2f8cb08f315ea6659d9c41aaaaf8b50ab492c1b27501d68873674dbd8913\",\"config\":\"C\"}",
+   "negative": true,
+   "status": "PASS",
+   "exit": 1,
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "query.cold.14",
+   "criterion": "R5.03",
+   "expected": "integrity static.json",
+   "actual": "integrity static.json expected 722df9452cd6f71d81c902c13913c2611a23e7536db1fa0dd858c39002505cc9 found cbd87a7001494017356bcc765f5bed270f338084d68b7e66e1ecd1085970e599",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "query.warm.14",
+   "criterion": "R5.03",
+   "expected": "integrity static.json",
+   "actual": "integrity static.json expected 722df9452cd6f71d81c902c13913c2611a23e7536db1fa0dd858c39002505cc9 found cbd87a7001494017356bcc765f5bed270f338084d68b7e66e1ecd1085970e599",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "query_cli_14",
+   "criterion": "R5.03",
+   "expected": "integrity static.json",
+   "actual": "{\"status\":\"FAIL\",\"command\":\"query\",\"error\":\"ValueError\",\"reason\":\"integrity static.json expected 722df9452cd6f71d81c902c13913c2611a23e7536db1fa0dd858c39002505cc9 found cbd87a7001494017356bcc765f5bed270f338084d68b7e66e1ecd1085970e599\",\"config\":\"C\"}",
+   "negative": true,
+   "status": "PASS",
+   "exit": 1,
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "query.cold.15",
+   "criterion": "R5.03",
+   "expected": "integrity seal.json",
+   "actual": "integrity seal.json expected b18257662d82afd760aac38b4e3475e06ab10fccbb00028305905cf52858d921 found bd30289d9aab3020e1b21e7aeefb01ba8f9d9c933a449ddd86fdac8f7d550088",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "query.warm.15",
+   "criterion": "R5.03",
+   "expected": "integrity seal.json",
+   "actual": "integrity seal.json expected b18257662d82afd760aac38b4e3475e06ab10fccbb00028305905cf52858d921 found bd30289d9aab3020e1b21e7aeefb01ba8f9d9c933a449ddd86fdac8f7d550088",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "query_cli_15",
+   "criterion": "R5.03",
+   "expected": "integrity seal.json",
+   "actual": "{\"status\":\"FAIL\",\"command\":\"query\",\"error\":\"ValueError\",\"reason\":\"integrity seal.json expected b18257662d82afd760aac38b4e3475e06ab10fccbb00028305905cf52858d921 found bd30289d9aab3020e1b21e7aeefb01ba8f9d9c933a449ddd86fdac8f7d550088\",\"config\":\"C\"}",
+   "negative": true,
+   "status": "PASS",
+   "exit": 1,
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "query.cold.16",
+   "criterion": "R5.03",
+   "expected": "integrity quarter.csv",
+   "actual": "integrity quarter.csv expected 4f9c0ef786811c806a36972d6d35430cceb7ceda8c064961e3ce88509dba67f5 found 69c089be4b33c8750b5ee78d3b285494567849b0fa5458a77cf54f1c61509c47",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "query.warm.16",
+   "criterion": "R5.03",
+   "expected": "integrity quarter.csv",
+   "actual": "integrity quarter.csv expected 4f9c0ef786811c806a36972d6d35430cceb7ceda8c064961e3ce88509dba67f5 found 69c089be4b33c8750b5ee78d3b285494567849b0fa5458a77cf54f1c61509c47",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "query_cli_16",
+   "criterion": "R5.03",
+   "expected": "integrity quarter.csv",
+   "actual": "{\"status\":\"FAIL\",\"command\":\"query\",\"error\":\"ValueError\",\"reason\":\"integrity quarter.csv expected 4f9c0ef786811c806a36972d6d35430cceb7ceda8c064961e3ce88509dba67f5 found 69c089be4b33c8750b5ee78d3b285494567849b0fa5458a77cf54f1c61509c47\",\"config\":\"C\"}",
+   "negative": true,
+   "status": "PASS",
+   "exit": 1,
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "query.cold.17",
+   "criterion": "R5.03",
+   "expected": "no final receipt",
+   "actual": "no final receipt",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "query.warm.17",
+   "criterion": "R5.03",
+   "expected": "no final receipt",
+   "actual": "no final receipt",
+   "negative": true,
+   "status": "PASS",
+   "error": "ValueError",
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "query_cli_17",
+   "criterion": "R5.03",
+   "expected": "no final receipt",
+   "actual": "{\"status\":\"FAIL\",\"command\":\"query\",\"error\":\"ValueError\",\"reason\":\"no final receipt\",\"config\":\"C\"}",
+   "negative": true,
+   "status": "PASS",
+   "exit": 1,
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "option_cli_0",
+   "criterion": "R3.03",
+   "expected": "seconds: positive integer",
+   "actual": "{\"status\":\"FAIL\",\"command\":\"query\",\"error\":\"ValueError\",\"reason\":\"seconds: positive integer\",\"config\":\"C\"}",
+   "negative": true,
+   "status": "PASS",
+   "exit": 1,
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "option_cli_1",
+   "criterion": "R3.03",
+   "expected": "requested run mismatch",
+   "actual": "{\"status\":\"FAIL\",\"command\":\"query\",\"error\":\"ValueError\",\"reason\":\"requested run mismatch\",\"config\":\"C\"}",
+   "negative": true,
+   "status": "PASS",
+   "exit": 1,
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "option_cli_2",
+   "criterion": "R3.03",
+   "expected": "unrecognized arguments",
+   "actual": "usage: run.py [-h] {inspect,resolve,simulate,resume,query} ...\r\nrun.py: error: unrecognized arguments: --hours 1",
+   "negative": true,
+   "status": "PASS",
+   "exit": 2,
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "option_cli_3",
+   "criterion": "R3.03",
+   "expected": "hours: positive integer",
+   "actual": "{\"status\":\"FAIL\",\"command\":\"simulate\",\"error\":\"ValueError\",\"reason\":\"hours: positive integer or omitted\",\"config\":\"C\"}",
+   "negative": true,
+   "status": "PASS",
+   "exit": 1,
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  },
+  {
+   "id": "option_cli_4",
+   "criterion": "R3.03",
+   "expected": "duplicate flag",
+   "actual": "usage: run.py [-h] {inspect,resolve,simulate,resume,query} ...\r\nrun.py: error: duplicate flag",
+   "negative": true,
+   "status": "PASS",
+   "exit": 2,
+   "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "ROOT/JointPower/step2/revision_1_1/tests/damage.py",
+    "resume",
+    "trace"
+   ],
+   "process_exit": 0,
+   "receipt": "logs/damage.json",
+   "input_case": "trace"
+  }
+ ],
+ "n": 232,
+ "rejects": 157
+}

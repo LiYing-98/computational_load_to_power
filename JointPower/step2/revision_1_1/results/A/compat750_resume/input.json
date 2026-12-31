@@ -1,0 +1,120 @@
+{
+ "manifest": {
+  "business_version": "wl2_db697ce45a26cdc422184915",
+  "end": "2026-01-01T00:00:00+08:00",
+  "facility_id": "pending_facility",
+  "layout_version": "layout_baa0c4fd9c8c79ad98e2",
+  "mode": "planning",
+  "policy_version": "JP-rho-1",
+  "resolution_note": "hourly_hold_with_job_events",
+  "scenario_id": "A_baseline_2025",
+  "schema_version": "JP-annual-1.0",
+  "site_id": "pending_site",
+  "source": "synthetic",
+  "start": "2025-01-01T00:00:00+08:00",
+  "timezone": "Asia/Shanghai",
+  "window_s": 900
+ },
+ "files": {
+  "binding.json": {
+   "bytes": 536,
+   "sha256": "700d416106fe05d461a623a64d1859e1b7cbb88cf14fab4bac5cdd8739cd1286"
+  },
+  "business_index.csv": {
+   "bytes": 1146,
+   "sha256": "835f257fc3aa2ef8a2194f5953d45de4e638b37e70d200bf58c4a06c590ac4fc"
+  },
+  "inventory.csv": {
+   "bytes": 190637,
+   "sha256": "7a5e8e40e1892bd01d507fd9f3854e26afcdb21d37324db9cbf9dc579998e772"
+  },
+  "business/card_states.csv": {
+   "bytes": 39,
+   "sha256": "9d2ba31fd3b31e525536e54ad6413a803d5145aaadd29bb37196d6f3e576fca0",
+   "rows": 0
+  },
+  "business/host_states.csv": {
+   "bytes": 147876704,
+   "sha256": "ba7247460786282141dccd039917b3594c4661889f0eeacfe77a4a9c77b6e111",
+   "rows": 1908148
+  },
+  "business/hosts.csv": {
+   "bytes": 168280,
+   "sha256": "1605c3f97aada9c2c5528078f56790c1ba72ceec5b044cf830f41ebe3579b34b",
+   "rows": 2304
+  },
+  "business/inference_groups.csv": {
+   "bytes": 254,
+   "sha256": "ab456bca3393402737786278bca90c91722e1ae1eaea8dcdcdedf10eb98f8b31",
+   "rows": 1
+  },
+  "business/inference_load.csv": {
+   "bytes": 797705,
+   "sha256": "e82ef3f2279f5256d26ef2b519c637f4a4822d6e15e953b39db5e9655a2d3ed4",
+   "rows": 8760
+  },
+  "business/inference_slots.csv": {
+   "bytes": 335538,
+   "sha256": "a51919b031bda810dfc409d081db7fb9c9cb0c482af5265ddf824ffb44bd88e7",
+   "rows": 12904
+  },
+  "business/manifest.json": {
+   "bytes": 506,
+   "sha256": "a72b68b6e39d5c5bf3466d837fcc03f1875fbeee779ca735d23a78d2b4548207",
+   "rows": 1
+  },
+  "business/training_jobs.csv": {
+   "bytes": 5361082,
+   "sha256": "62eed680b0b8ca2f3afc17b5a9246ab5d7825854a34d5a81f925d7d2665a9bbf",
+   "rows": 38930
+  },
+  "business/training_slots.csv": {
+   "bytes": 770712870,
+   "sha256": "6e07204990ca4653a9ab154dabf53643389b5e46ebbe1409f4b176a8f565139e",
+   "rows": 9515016
+  }
+ },
+ "fingerprint": "21ebf26f438c7b5c1cb9f562afab350011264dc9375862b79000eedcbf9c7e27",
+ "seconds": 31536000,
+ "routing": {
+  "groups": {
+   "G01": {
+    "key": [
+     "wl2_db697ce45a26cdc422184915",
+     "deploy_G01",
+     "G01"
+    ],
+    "model_path": "artifact",
+    "consumer": "S8R2.1 + raw_ratio_v2",
+    "selector": "groups.G01.profile/L/B"
+   }
+  },
+  "power_keys": {},
+  "template": "pending_training_<N> -> S01 F B0 + C0 via hardware.training",
+  "labels": [
+   "binding.station",
+   "binding.training",
+   "host_states.source"
+  ]
+ },
+ "identify_s": 5.595721400110051,
+ "index_s": 1.2316608999390155,
+ "events": 53813,
+ "jobs": 38930,
+ "cache_hit": true,
+ "cache": {
+  "identity": {
+   "source": "21ebf26f438c7b5c1cb9f562afab350011264dc9375862b79000eedcbf9c7e27",
+   "version": "JP2R-slot-2",
+   "decoder": "ae924d98ebddd0b12ec7a29e21ff71d05cf53ee754502f03c83e724a65a970eb",
+   "endian": "little",
+   "widths": [
+    4,
+    1,
+    2
+   ]
+  },
+  "bytes": 108206642,
+  "sha256": "d7c7fef49199d007350148fafb0629e72d8e6ef7a42d13e3fcb70dc8cf4091e7"
+ }
+}

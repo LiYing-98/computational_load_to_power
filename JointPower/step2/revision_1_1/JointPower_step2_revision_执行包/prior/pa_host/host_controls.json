@@ -1,0 +1,763 @@
+{
+  "commit": "0b2cb4ff163979c298953dc20aeaaf4a1bf87b3c",
+  "scope": "Read-only parameter probes on the pinned JointPower source.\nRun with Python 3.12: python -B host_controls.py /path/to/repository\nUses unchanged C inventory and the first 900 s, recorded pre-cap inference and weather,\nreal annual configuration parsing, training, per-slot metering, dispatch and facility code.\nLoads selected pure functions via AST to avoid unavailable L model binaries. It does not\nrerun any L/B weights. The isolated stress controls use an in-memory dictionary only.\n",
+  "counts": {
+    "training": 2,
+    "inference": 2,
+    "idle": 0,
+    "standby": 1,
+    "off": 0,
+    "bare": 0,
+    "inactive": 3,
+    "train_gpu": 5,
+    "infer_gpu": 8,
+    "whole_gpu": 4
+  },
+  "events": {
+    "baseline": {
+      "changes": {},
+      "segment_kW": {
+        "server": 11.600229788408623,
+        "center": 15.005264378628858,
+        "infer_gpu": 6.0,
+        "train_gpu": 3.75,
+        "train_cpu": 0.5002297884086218,
+        "train_residual": 0.3,
+        "infer_cpu": 0.4,
+        "infer_residual": 0.3,
+        "whole": 0.17,
+        "bare": 0.18
+      },
+      "policy": {
+        "precap_W": 875.230729010486,
+        "used_W": 750.0,
+        "Cp_W": 250.11489420431087,
+        "limit_W": 750.0,
+        "limit_source": "limit_W",
+        "gpu_ratio": 1.4285714285714286,
+        "cpu_ratio": 1.0
+      },
+      "status": "accepted",
+      "delta_server_W": 0.0
+    },
+    "null_cap": {
+      "changes": {
+        "limit_W": null
+      },
+      "segment_kW": {
+        "server": 13.550959666825726,
+        "center": 17.166489009663753,
+        "infer_gpu": 7.324576233364674,
+        "train_gpu": 4.37615364505243,
+        "train_cpu": 0.5002297884086218,
+        "train_residual": 0.3,
+        "infer_cpu": 0.4,
+        "infer_residual": 0.3,
+        "whole": 0.17,
+        "bare": 0.18
+      },
+      "policy": {
+        "precap_W": 875.230729010486,
+        "used_W": 875.230729010486,
+        "Cp_W": 250.11489420431087,
+        "limit_W": 1000,
+        "limit_source": "gpu_tdp_W",
+        "gpu_ratio": 1.4285714285714286,
+        "cpu_ratio": 1.0
+      },
+      "status": "accepted",
+      "delta_server_W": 1950.7298784171035
+    },
+    "missing_cap_key": {
+      "changes": {
+        "limit_W": "DROP"
+      },
+      "status": "rejected",
+      "why": "missing host parameter limit_W"
+    },
+    "cap_650": {
+      "changes": {
+        "limit_W": 650
+      },
+      "segment_kW": {
+        "server": 10.300229788408622,
+        "center": 13.564987048881298,
+        "infer_gpu": 5.2,
+        "train_gpu": 3.25,
+        "train_cpu": 0.5002297884086218,
+        "train_residual": 0.3,
+        "infer_cpu": 0.4,
+        "infer_residual": 0.3,
+        "whole": 0.17,
+        "bare": 0.18
+      },
+      "policy": {
+        "precap_W": 875.230729010486,
+        "used_W": 650.0,
+        "Cp_W": 250.11489420431087,
+        "limit_W": 650.0,
+        "limit_source": "limit_W",
+        "gpu_ratio": 1.4285714285714286,
+        "cpu_ratio": 1.0
+      },
+      "status": "accepted",
+      "delta_server_W": -1300.0000000000007
+    },
+    "gpu_keep": {
+      "changes": {
+        "training.gpu_policy": "keep"
+      },
+      "segment_kW": {
+        "server": 10.913537339945321,
+        "center": 14.244473943220752,
+        "infer_gpu": 6.0,
+        "train_gpu": 3.0633075515367008,
+        "train_cpu": 0.5002297884086218,
+        "train_residual": 0.3,
+        "infer_cpu": 0.4,
+        "infer_residual": 0.3,
+        "whole": 0.17,
+        "bare": 0.18
+      },
+      "policy": {
+        "precap_W": 612.6615103073402,
+        "used_W": 612.6615103073402,
+        "Cp_W": 250.11489420431087,
+        "limit_W": 750.0,
+        "limit_source": "limit_W",
+        "gpu_ratio": 1.0,
+        "cpu_ratio": 1.0
+      },
+      "status": "accepted",
+      "delta_server_W": -686.692448463301
+    },
+    "gpu_tdp_900": {
+      "changes": {
+        "gpu_tdp_W": 900
+      },
+      "segment_kW": {
+        "server": 11.600229788408623,
+        "center": 15.005264378628858,
+        "infer_gpu": 6.0,
+        "train_gpu": 3.75,
+        "train_cpu": 0.5002297884086218,
+        "train_residual": 0.3,
+        "infer_cpu": 0.4,
+        "infer_residual": 0.3,
+        "whole": 0.17,
+        "bare": 0.18
+      },
+      "policy": {
+        "precap_W": 787.7076561094375,
+        "used_W": 750.0,
+        "Cp_W": 250.11489420431087,
+        "limit_W": 750.0,
+        "limit_source": "limit_W",
+        "gpu_ratio": 1.2857142857142858,
+        "cpu_ratio": 1.0
+      },
+      "status": "accepted",
+      "delta_server_W": 0.0
+    },
+    "cpu_ratio_2x300": {
+      "changes": {
+        "cpu_tdps_W": [
+          300,
+          300
+        ]
+      },
+      "segment_kW": {
+        "server": 11.516858157007185,
+        "center": 14.912896478127657,
+        "infer_gpu": 6.0,
+        "train_gpu": 3.75,
+        "train_cpu": 0.41685815700718476,
+        "train_residual": 0.3,
+        "infer_cpu": 0.4,
+        "infer_residual": 0.3,
+        "whole": 0.17,
+        "bare": 0.18
+      },
+      "policy": {
+        "precap_W": 875.230729010486,
+        "used_W": 750.0,
+        "Cp_W": 208.4290785035924,
+        "limit_W": 750.0,
+        "limit_source": "limit_W",
+        "gpu_ratio": 1.4285714285714286,
+        "cpu_ratio": 0.8333333333333334
+      },
+      "status": "accepted",
+      "delta_server_W": -83.37163140143744
+    },
+    "cpu_keep_2x300": {
+      "changes": {
+        "cpu_tdps_W": [
+          300,
+          300
+        ],
+        "training.cpu_policy": "keep"
+      },
+      "segment_kW": {
+        "server": 11.600229788408623,
+        "center": 15.005264378628858,
+        "infer_gpu": 6.0,
+        "train_gpu": 3.75,
+        "train_cpu": 0.5002297884086218,
+        "train_residual": 0.3,
+        "infer_cpu": 0.4,
+        "infer_residual": 0.3,
+        "whole": 0.17,
+        "bare": 0.18
+      },
+      "policy": {
+        "precap_W": 875.230729010486,
+        "used_W": 750.0,
+        "Cp_W": 250.11489420431087,
+        "limit_W": 750.0,
+        "limit_source": "limit_W",
+        "gpu_ratio": 1.4285714285714286,
+        "cpu_ratio": 1.0
+      },
+      "status": "accepted",
+      "delta_server_W": 0.0
+    },
+    "gpu_source_800": {
+      "changes": {
+        "training.source_gpu_tdp_W": 800
+      },
+      "segment_kW": {
+        "server": 11.600229788408623,
+        "center": 15.005264378628858,
+        "infer_gpu": 6.0,
+        "train_gpu": 3.75,
+        "train_cpu": 0.5002297884086218,
+        "train_residual": 0.3,
+        "infer_cpu": 0.4,
+        "infer_residual": 0.3,
+        "whole": 0.17,
+        "bare": 0.18
+      },
+      "policy": {
+        "precap_W": 765.8268878841752,
+        "used_W": 750.0,
+        "Cp_W": 250.11489420431087,
+        "limit_W": 750.0,
+        "limit_source": "limit_W",
+        "gpu_ratio": 1.25,
+        "cpu_ratio": 1.0
+      },
+      "status": "accepted",
+      "delta_server_W": 0.0
+    },
+    "cpu_source_2x400": {
+      "changes": {
+        "training.source_cpu_tdps_W": [
+          400,
+          400
+        ]
+      },
+      "segment_kW": {
+        "server": 11.55020680956776,
+        "center": 14.949843638328138,
+        "infer_gpu": 6.0,
+        "train_gpu": 3.75,
+        "train_cpu": 0.4502068095677596,
+        "train_residual": 0.3,
+        "infer_cpu": 0.4,
+        "infer_residual": 0.3,
+        "whole": 0.17,
+        "bare": 0.18
+      },
+      "policy": {
+        "precap_W": 875.230729010486,
+        "used_W": 750.0,
+        "Cp_W": 225.1034047838798,
+        "limit_W": 750.0,
+        "limit_source": "limit_W",
+        "gpu_ratio": 1.4285714285714286,
+        "cpu_ratio": 0.9
+      },
+      "status": "accepted",
+      "delta_server_W": -50.02297884086282
+    },
+    "source_missing_but_keep": {
+      "changes": {
+        "training.gpu_policy": "keep",
+        "training.source_gpu_tdp_W": "DROP"
+      },
+      "status": "rejected",
+      "why": "annual fast path requires justified B0+C0 and keep or ratio policies"
+    },
+    "cpu_name_only": {
+      "changes": {
+        "cpu_model": "DIFFERENT_CPU"
+      },
+      "segment_kW": {
+        "server": 11.600229788408623,
+        "center": 15.005264378628858,
+        "infer_gpu": 6.0,
+        "train_gpu": 3.75,
+        "train_cpu": 0.5002297884086218,
+        "train_residual": 0.3,
+        "infer_cpu": 0.4,
+        "infer_residual": 0.3,
+        "whole": 0.17,
+        "bare": 0.18
+      },
+      "policy": {
+        "precap_W": 875.230729010486,
+        "used_W": 750.0,
+        "Cp_W": 250.11489420431087,
+        "limit_W": 750.0,
+        "limit_source": "limit_W",
+        "gpu_ratio": 1.4285714285714286,
+        "cpu_ratio": 1.0
+      },
+      "status": "accepted",
+      "delta_server_W": 0.0
+    },
+    "cpu_target_socket_conflict": {
+      "changes": {
+        "cpu_tdps_W": [
+          360
+        ]
+      },
+      "status": "rejected",
+      "why": "host H01 conflict sockets='2', requires '1'"
+    },
+    "cpu_one_source_socket": {
+      "changes": {
+        "training.source_cpu_tdps_W": [
+          360
+        ]
+      },
+      "status": "rejected",
+      "why": "source_cpu_tdps_W"
+    },
+    "C_W_plus_50": {
+      "changes": {
+        "inference.C_W": 250
+      },
+      "segment_kW": {
+        "server": 11.700229788408622,
+        "center": 15.116054942455593,
+        "infer_gpu": 6.0,
+        "train_gpu": 3.75,
+        "train_cpu": 0.5002297884086218,
+        "train_residual": 0.3,
+        "infer_cpu": 0.5,
+        "infer_residual": 0.3,
+        "whole": 0.17,
+        "bare": 0.18
+      },
+      "policy": {
+        "precap_W": 875.230729010486,
+        "used_W": 750.0,
+        "Cp_W": 250.11489420431087,
+        "limit_W": 750.0,
+        "limit_source": "limit_W",
+        "gpu_ratio": 1.4285714285714286,
+        "cpu_ratio": 1.0
+      },
+      "status": "accepted",
+      "delta_server_W": 99.99999999999964
+    },
+    "R_W_plus_100": {
+      "changes": {
+        "inference.R_W": 250
+      },
+      "segment_kW": {
+        "server": 12.000229788408621,
+        "center": 15.448426633935798,
+        "infer_gpu": 6.0,
+        "train_gpu": 3.75,
+        "train_cpu": 0.5002297884086218,
+        "train_residual": 0.5,
+        "infer_cpu": 0.4,
+        "infer_residual": 0.5,
+        "whole": 0.17,
+        "bare": 0.18
+      },
+      "policy": {
+        "precap_W": 875.230729010486,
+        "used_W": 750.0,
+        "Cp_W": 250.11489420431087,
+        "limit_W": 750.0,
+        "limit_source": "limit_W",
+        "gpu_ratio": 1.4285714285714286,
+        "cpu_ratio": 1.0
+      },
+      "status": "accepted",
+      "delta_server_W": 399.9999999999986
+    },
+    "standby_plus_10": {
+      "changes": {
+        "states_W.standby": 180
+      },
+      "segment_kW": {
+        "server": 11.610229788408622,
+        "center": 15.016343435011532,
+        "infer_gpu": 6.0,
+        "train_gpu": 3.75,
+        "train_cpu": 0.5002297884086218,
+        "train_residual": 0.3,
+        "infer_cpu": 0.4,
+        "infer_residual": 0.3,
+        "whole": 0.18,
+        "bare": 0.18
+      },
+      "policy": {
+        "precap_W": 875.230729010486,
+        "used_W": 750.0,
+        "Cp_W": 250.11489420431087,
+        "limit_W": 750.0,
+        "limit_source": "limit_W",
+        "gpu_ratio": 1.4285714285714286,
+        "cpu_ratio": 1.0
+      },
+      "status": "accepted",
+      "delta_server_W": 9.999999999999787
+    },
+    "inactive_plus_10": {
+      "changes": {
+        "states_W.inactive": 70
+      },
+      "segment_kW": {
+        "server": 11.630229788408622,
+        "center": 15.038501547776878,
+        "infer_gpu": 6.0,
+        "train_gpu": 3.75,
+        "train_cpu": 0.5002297884086218,
+        "train_residual": 0.3,
+        "infer_cpu": 0.4,
+        "infer_residual": 0.3,
+        "whole": 0.17,
+        "bare": 0.21
+      },
+      "policy": {
+        "precap_W": 875.230729010486,
+        "used_W": 750.0,
+        "Cp_W": 250.11489420431087,
+        "limit_W": 750.0,
+        "limit_source": "limit_W",
+        "gpu_ratio": 1.4285714285714286,
+        "cpu_ratio": 1.0
+      },
+      "status": "accepted",
+      "delta_server_W": 29.99999999999936
+    },
+    "bare_plus_10": {
+      "changes": {
+        "states_W.bare": 70
+      },
+      "segment_kW": {
+        "server": 11.600229788408623,
+        "center": 15.005264378628858,
+        "infer_gpu": 6.0,
+        "train_gpu": 3.75,
+        "train_cpu": 0.5002297884086218,
+        "train_residual": 0.3,
+        "infer_cpu": 0.4,
+        "infer_residual": 0.3,
+        "whole": 0.17,
+        "bare": 0.18
+      },
+      "policy": {
+        "precap_W": 875.230729010486,
+        "used_W": 750.0,
+        "Cp_W": 250.11489420431087,
+        "limit_W": 750.0,
+        "limit_source": "limit_W",
+        "gpu_ratio": 1.4285714285714286,
+        "cpu_ratio": 1.0
+      },
+      "status": "accepted",
+      "delta_server_W": 0.0
+    },
+    "idle_plus_10": {
+      "changes": {
+        "states_W.idle": 310
+      },
+      "segment_kW": {
+        "server": 11.600229788408623,
+        "center": 15.005264378628858,
+        "infer_gpu": 6.0,
+        "train_gpu": 3.75,
+        "train_cpu": 0.5002297884086218,
+        "train_residual": 0.3,
+        "infer_cpu": 0.4,
+        "infer_residual": 0.3,
+        "whole": 0.17,
+        "bare": 0.18
+      },
+      "policy": {
+        "precap_W": 875.230729010486,
+        "used_W": 750.0,
+        "Cp_W": 250.11489420431087,
+        "limit_W": 750.0,
+        "limit_source": "limit_W",
+        "gpu_ratio": 1.4285714285714286,
+        "cpu_ratio": 1.0
+      },
+      "status": "accepted",
+      "delta_server_W": 0.0
+    },
+    "off_plus_10": {
+      "changes": {
+        "states_W.off": 10
+      },
+      "segment_kW": {
+        "server": 11.600229788408623,
+        "center": 15.005264378628858,
+        "infer_gpu": 6.0,
+        "train_gpu": 3.75,
+        "train_cpu": 0.5002297884086218,
+        "train_residual": 0.3,
+        "infer_cpu": 0.4,
+        "infer_residual": 0.3,
+        "whole": 0.17,
+        "bare": 0.18
+      },
+      "policy": {
+        "precap_W": 875.230729010486,
+        "used_W": 750.0,
+        "Cp_W": 250.11489420431087,
+        "limit_W": 750.0,
+        "limit_source": "limit_W",
+        "gpu_ratio": 1.4285714285714286,
+        "cpu_ratio": 1.0
+      },
+      "status": "accepted",
+      "delta_server_W": 0.0
+    },
+    "unsupported_vector": {
+      "changes": {
+        "limit_W": [
+          500,
+          500,
+          700,
+          700
+        ]
+      },
+      "status": "rejected",
+      "why": "homogeneous limit_W"
+    },
+    "unsupported_training_direct": {
+      "changes": {
+        "training.gpu_policy": "direct"
+      },
+      "status": "rejected",
+      "why": "annual fast path requires justified B0+C0 and keep or ratio policies"
+    },
+    "unsupported_trained_template": {
+      "changes": {
+        "training.template": "LoRA"
+      },
+      "status": "rejected",
+      "why": "annual fast path requires justified B0+C0 and keep or ratio policies"
+    },
+    "unsupported_Rp_mode": {
+      "changes": {
+        "residual.donor": "manual"
+      },
+      "status": "rejected",
+      "why": "Rp requires exclusive inference donor and difference"
+    },
+    "misplaced_Rp_W": {
+      "changes": {
+        "Rp_W": 250
+      },
+      "segment_kW": {
+        "server": 11.600229788408623,
+        "center": 15.005264378628858,
+        "infer_gpu": 6.0,
+        "train_gpu": 3.75,
+        "train_cpu": 0.5002297884086218,
+        "train_residual": 0.3,
+        "infer_cpu": 0.4,
+        "infer_residual": 0.3,
+        "whole": 0.17,
+        "bare": 0.18
+      },
+      "policy": {
+        "precap_W": 875.230729010486,
+        "used_W": 750.0,
+        "Cp_W": 250.11489420431087,
+        "limit_W": 750.0,
+        "limit_source": "limit_W",
+        "gpu_ratio": 1.4285714285714286,
+        "cpu_ratio": 1.0
+      },
+      "status": "accepted",
+      "delta_server_W": 0.0
+    },
+    "typo_cap": {
+      "changes": {
+        "limits_W": 650
+      },
+      "segment_kW": {
+        "server": 11.600229788408623,
+        "center": 15.005264378628858,
+        "infer_gpu": 6.0,
+        "train_gpu": 3.75,
+        "train_cpu": 0.5002297884086218,
+        "train_residual": 0.3,
+        "infer_cpu": 0.4,
+        "infer_residual": 0.3,
+        "whole": 0.17,
+        "bare": 0.18
+      },
+      "policy": {
+        "precap_W": 875.230729010486,
+        "used_W": 750.0,
+        "Cp_W": 250.11489420431087,
+        "limit_W": 750.0,
+        "limit_source": "limit_W",
+        "gpu_ratio": 1.4285714285714286,
+        "cpu_ratio": 1.0
+      },
+      "status": "accepted",
+      "delta_server_W": 0.0
+    },
+    "typo_state": {
+      "changes": {
+        "states_W.stand_by": 180
+      },
+      "segment_kW": {
+        "server": 11.600229788408623,
+        "center": 15.005264378628858,
+        "infer_gpu": 6.0,
+        "train_gpu": 3.75,
+        "train_cpu": 0.5002297884086218,
+        "train_residual": 0.3,
+        "infer_cpu": 0.4,
+        "infer_residual": 0.3,
+        "whole": 0.17,
+        "bare": 0.18
+      },
+      "policy": {
+        "precap_W": 875.230729010486,
+        "used_W": 750.0,
+        "Cp_W": 250.11489420431087,
+        "limit_W": 750.0,
+        "limit_source": "limit_W",
+        "gpu_ratio": 1.4285714285714286,
+        "cpu_ratio": 1.0
+      },
+      "status": "accepted",
+      "delta_server_W": 0.0
+    },
+    "wrong_scenario_label": {
+      "changes": {
+        "scenario": "A"
+      },
+      "segment_kW": {
+        "server": 11.600229788408623,
+        "center": 15.005264378628858,
+        "infer_gpu": 6.0,
+        "train_gpu": 3.75,
+        "train_cpu": 0.5002297884086218,
+        "train_residual": 0.3,
+        "infer_cpu": 0.4,
+        "infer_residual": 0.3,
+        "whole": 0.17,
+        "bare": 0.18
+      },
+      "policy": {
+        "precap_W": 875.230729010486,
+        "used_W": 750.0,
+        "Cp_W": 250.11489420431087,
+        "limit_W": 750.0,
+        "limit_source": "limit_W",
+        "gpu_ratio": 1.4285714285714286,
+        "cpu_ratio": 1.0
+      },
+      "status": "accepted",
+      "delta_server_W": 0.0
+    },
+    "missing_limit_note": {
+      "changes": {
+        "limit_basis": ""
+      },
+      "status": "rejected",
+      "why": "unresolved host limit_basis"
+    }
+  },
+  "stress": [
+    {
+      "status": "accepted",
+      "run": "base",
+      "changes": {},
+      "factor": 1.0,
+      "single_gpu_W": {
+        "64": 714.9913011105075,
+        "128": 714.9913011105075
+      }
+    },
+    {
+      "status": "accepted",
+      "run": "low",
+      "changes": {},
+      "factor": 0.9,
+      "single_gpu_W": {
+        "64": 714.9913011105075,
+        "128": 643.4921709994568
+      }
+    },
+    {
+      "status": "accepted",
+      "run": "high",
+      "changes": {},
+      "factor": 1.1,
+      "single_gpu_W": {
+        "64": 714.9913011105075,
+        "128": 750.0
+      }
+    },
+    {
+      "status": "accepted",
+      "run": "base",
+      "changes": {
+        "base": 0.9
+      },
+      "factor": 0.9,
+      "single_gpu_W": {
+        "64": 714.9913011105075,
+        "128": 643.4921709994568
+      }
+    },
+    {
+      "status": "accepted",
+      "run": "restart",
+      "changes": {
+        "base": 0.9
+      },
+      "factor": 1.0,
+      "single_gpu_W": {
+        "64": 714.9913011105075,
+        "128": 714.9913011105075
+      }
+    },
+    {
+      "status": "rejected",
+      "run": "base",
+      "changes": {
+        "only_above": 128
+      },
+      "why": "invalid stress"
+    },
+    {
+      "status": "accepted",
+      "run": "high",
+      "changes": {
+        "method": "disabled"
+      },
+      "factor": 1.1,
+      "single_gpu_W": {
+        "64": 714.9913011105075,
+        "128": 750.0
+      }
+    }
+  ]
+}
