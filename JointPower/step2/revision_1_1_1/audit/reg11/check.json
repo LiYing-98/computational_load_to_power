@@ -1,0 +1,6221 @@
+{
+ "status": "PASS",
+ "cases": {
+  "REG-01/A/compat750.fresh": {
+   "run_id": "840aa5323d56460bb09537cf8a27f785",
+   "inputs": {
+    "binding": "0ba016111f14c54a8cf68bd4b15f713704cbb3211836ab44c242167fd0bbc6dc",
+    "hardware": "a3904dfbf93af16382e127e81528558e77b75c73cb757d7a3aad03a39796b611",
+    "site": "043afd5ec9d9a0bfec7b4faa87dca2db056fae16dc7391312ec59ae01b8c61d2"
+   },
+   "business": "21ebf26f438c7b5c1cb9f562afab350011264dc9375862b79000eedcbf9c7e27",
+   "versions": {
+    "joint": "JP-1.3.2",
+    "assignment": "physical-slots-3",
+    "cluster": "components-1",
+    "non_gpu": "host-AC-2",
+    "checkpoint": "JP132-state-1",
+    "reference": "S8R2.1",
+    "ratio": "raw_ratio_v2",
+    "cooling": "cooling21/2.1.2",
+    "training": "Step7 revision + S01 F",
+    "formal": false
+   },
+   "prediction": "f42bd840d6cef18c75aedb020a1e8533177f362c53c6c7bf8197705fc2e39a3e",
+   "dependencies": "87a48d190716900f2f0228b018844c0d4c96e075cb500e613a61b1acad9768ae",
+   "selection": "edf85a8557d9adc1ee0d888eda42593e36693aac3241e03bb4e4a00e48ac5efc",
+   "ledger": "c9469db1de6c23d13635c3e8661d0a917a4becd66b74fa8795db9e905b23dd17",
+   "effective_rows": 273,
+   "processes": "audit/processes/results_A_compat750.json",
+   "receipt": "2698f9db82098e4ac3e3b17203adf48978ea2465fa39ee3e65a01c320d6ddccc",
+   "seal": "289684c170ab878fb501ddb0ad42d614e1fe3e4f3a8ba0490df604da0de0f0ec",
+   "complete": "3d686283fce82e291c0541b421641d60cb95e332a03e34709fd4f5537d2bb502",
+   "events": 87776,
+   "executions": [
+    {
+     "pid": 27872,
+     "launcher": 36744,
+     "seconds": [
+      0,
+      31536000
+     ],
+     "python": "3.12.14",
+     "elapsed_s": 613.8351385002024,
+     "peak_RSS": 553897984,
+     "commit_s": 72.58222869946621,
+     "actual_calls": {
+      "L": 1,
+      "B_batch": 1,
+      "B_rows": 817,
+      "raw_reuse": 14129063,
+      "instance_hours": 14129880,
+      "meter_vectors": 8760,
+      "training": 39,
+      "bound_points": 87776,
+      "config_reads": 1,
+      "catalog_reads": 1,
+      "config_hits": 87776,
+      "catalog_hits": 87776,
+      "unavailable_state_fallbacks": 0
+     }
+    }
+   ]
+  },
+  "REG-01/A/compat750.physical": {
+   "track": "A/compat750",
+   "files": {
+    "segments.csv.gz": "6c0ff907fa6cdd104f194e71825425a88c945694a8fb7e6fe730379e82a7148d",
+    "quarter.csv": "adda9727ae334be2307ad49937de91fa8c92d8169e127e588d60d1f038c7ef53",
+    "hour.csv": "acc9985361f3c3dba132964f7dd6abae1bc648232ef38d350db70c40d79bd587",
+    "day.csv": "855e77327dde01a63d8f873cca5f23fc28205df6202d9f2ac5d205b636280c1f",
+    "month.csv": "e2baee978e18df14b3bb1b114c5066df654541348442c5195210c2d22c266c9d"
+   },
+   "manifest": "8053c2ef047776bc61c1c461de5cdc40bccb8c359606bd28d7a2d225d4a39b2b",
+   "summary": "0c73be1e3f7dac8978e9c6e7a418dd7507fa0fd1d4d2c09de71f92414722b27d",
+   "fields": 92,
+   "excluded": [
+    "run_id"
+   ],
+   "max_error": 0,
+   "first_difference": "none",
+   "calendar": [
+    "2025-01-01T00:00:00+08:00",
+    "2026-01-01T00:00:00+08:00"
+   ],
+   "observed": {
+    "quarters": 35040,
+    "hours": 8760,
+    "center_kWh": 135018525.84682357,
+    "mean_kW": 15413.073726806344,
+    "pue": 1.205562429571284,
+    "load_factor": 0.7922900262046693,
+    "peak_15m_kW": 19453.82778657464,
+    "peak_15m_at": "2025-07-29T14:45:00+08:00",
+    "peak_15m_ties": 1,
+    "peak_hour_kW": 19451.07711395443,
+    "peak_hour_at": "2025-07-29T15:00:00+08:00",
+    "peak_hour_ties": 1
+   }
+  },
+  "REG-01/A/compat750.arithmetic": {
+   "source": "audit/independent_A_compat750.json",
+   "sha256": "25530ae95368dd584c5123aa2a3ce15c743ec2ccd0fb713edd926f3466616d5d",
+   "generator": "b1dc1e827f93d86fa150bba4197112f2421705b0fbfbce20b5b3555ecabbea4e",
+   "events": 87776,
+   "checked": {
+    "quarter": 35040,
+    "hour": 8760,
+    "day": 365,
+    "month": 12
+   },
+   "training_jobs": 38930,
+   "clipped_kWh": {
+    "infer": 0.0,
+    "train": 0.0
+   },
+   "maximum_W": {
+    "infer": 687.0021041852294,
+    "train": 743.770201337231
+   },
+   "min_C": 24.0,
+   "max_C": 24.0,
+   "checks": {
+    "ratio": 8762,
+    "W": 78996,
+    "s": 1999205,
+    "kWh": 1588669,
+    "C": 87776,
+    "kW": 1931083,
+    "count": 2
+   },
+   "max_abs": {
+    "ratio": {
+     "max": 1.176836406102666e-14,
+     "field": "pue",
+     "at": "total"
+    },
+    "W": {
+     "max": 9.094947017729282e-13,
+     "field": "instance",
+     "at": "2025-01-01T00:00:00+08:00"
+    },
+    "s": {
+     "max": 0.0,
+     "field": "active_gpu_s",
+     "at": "jobs"
+    },
+    "kWh": {
+     "max": 1.6242265701293945e-06,
+     "field": "infer_gpu_kWh",
+     "at": "2025-01-01T00:00:00+08:00"
+    },
+    "C": {
+     "max": 0.0,
+     "field": "thermal",
+     "at": "2025-01-01T00:00:00+08:00"
+    },
+    "kW": {
+     "max": 7.275957614183426e-12,
+     "field": "center",
+     "at": "2025-01-06T17:13:00+08:00"
+    },
+    "count": {
+     "max": 0.0,
+     "field": "ties",
+     "at": "quarter"
+    }
+   },
+   "observed": {
+    "train_capped_s": 0,
+    "infer_capped_s": 0,
+    "DX_s": 16848000.0,
+    "FC_s": 14688000.0,
+    "switches": 72,
+    "unmet_s": 0.0,
+    "shortfall_kWh": 0.0,
+    "out_band_s": 0.0,
+    "cooling_satisfied": true,
+    "within_band": true,
+    "p50_15m_kW": 15356.155900327018,
+    "p95_15m_kW": 17864.884647462542,
+    "p99_15m_kW": 18601.809519403043,
+    "p50_hour_kW": 15352.603327426345,
+    "p95_hour_kW": 17848.44678316441,
+    "p99_hour_kW": 18574.72096663213
+   }
+  },
+  "REG-01/A/compat750_resume.fresh": {
+   "run_id": "d8609e85d20741558d3fca2fcb1feeab",
+   "inputs": {
+    "binding": "0ba016111f14c54a8cf68bd4b15f713704cbb3211836ab44c242167fd0bbc6dc",
+    "hardware": "a3904dfbf93af16382e127e81528558e77b75c73cb757d7a3aad03a39796b611",
+    "site": "043afd5ec9d9a0bfec7b4faa87dca2db056fae16dc7391312ec59ae01b8c61d2"
+   },
+   "business": "21ebf26f438c7b5c1cb9f562afab350011264dc9375862b79000eedcbf9c7e27",
+   "versions": {
+    "joint": "JP-1.3.2",
+    "assignment": "physical-slots-3",
+    "cluster": "components-1",
+    "non_gpu": "host-AC-2",
+    "checkpoint": "JP132-state-1",
+    "reference": "S8R2.1",
+    "ratio": "raw_ratio_v2",
+    "cooling": "cooling21/2.1.2",
+    "training": "Step7 revision + S01 F",
+    "formal": false
+   },
+   "prediction": "f42bd840d6cef18c75aedb020a1e8533177f362c53c6c7bf8197705fc2e39a3e",
+   "dependencies": "87a48d190716900f2f0228b018844c0d4c96e075cb500e613a61b1acad9768ae",
+   "selection": "edf85a8557d9adc1ee0d888eda42593e36693aac3241e03bb4e4a00e48ac5efc",
+   "ledger": "313dc7df97384ad6c21eb8f20db67fb60b7edf6b2ee509fbb63156980d23804f",
+   "effective_rows": 273,
+   "processes": "audit/processes/results_A_compat750_resume.json",
+   "receipt": "896ecf8a57ac646b4ca4c5e98d2303920972cb486d5d93e2ed520a608cd42458",
+   "seal": "7987b8c76b2b71ef291bbcd5dc39e1893bd71e7183b9c32f84923813522f4343",
+   "complete": "fe24a7dd9bbecadb494fb2c9055a5257ff428e6097ec8888a1674a4f3d55ae7d",
+   "events": 87776,
+   "executions": [
+    {
+     "pid": 1788,
+     "launcher": 23272,
+     "seconds": [
+      0,
+      15724800
+     ],
+     "python": "3.12.14",
+     "elapsed_s": 387.39062019996345,
+     "peak_RSS": 551190528,
+     "commit_s": 47.22811879962683,
+     "actual_calls": {
+      "L": 1,
+      "B_batch": 1,
+      "B_rows": 817,
+      "raw_reuse": 14129063,
+      "instance_hours": 14129880,
+      "meter_vectors": 8760,
+      "training": 39,
+      "bound_points": 43905,
+      "config_reads": 1,
+      "catalog_reads": 1,
+      "config_hits": 43905,
+      "catalog_hits": 43905,
+      "unavailable_state_fallbacks": 0
+     }
+    },
+    {
+     "pid": 47212,
+     "launcher": 56504,
+     "seconds": [
+      15724800,
+      31536000
+     ],
+     "python": "3.12.14",
+     "elapsed_s": 292.1652546999976,
+     "peak_RSS": 754778112,
+     "commit_s": 24.928610400063917,
+     "actual_calls": {
+      "L": 1,
+      "B_batch": 1,
+      "B_rows": 817,
+      "raw_reuse": 14129063,
+      "instance_hours": 14129880,
+      "meter_vectors": 8760,
+      "training": 39,
+      "bound_points": 43871,
+      "config_reads": 1,
+      "catalog_reads": 1,
+      "config_hits": 43871,
+      "catalog_hits": 43871,
+      "unavailable_state_fallbacks": 0
+     }
+    }
+   ]
+  },
+  "REG-01/A/compat750_resume.physical": {
+   "track": "A/compat750_resume",
+   "files": {
+    "segments.csv.gz": "6c0ff907fa6cdd104f194e71825425a88c945694a8fb7e6fe730379e82a7148d",
+    "quarter.csv": "adda9727ae334be2307ad49937de91fa8c92d8169e127e588d60d1f038c7ef53",
+    "hour.csv": "acc9985361f3c3dba132964f7dd6abae1bc648232ef38d350db70c40d79bd587",
+    "day.csv": "855e77327dde01a63d8f873cca5f23fc28205df6202d9f2ac5d205b636280c1f",
+    "month.csv": "e2baee978e18df14b3bb1b114c5066df654541348442c5195210c2d22c266c9d"
+   },
+   "manifest": "8053c2ef047776bc61c1c461de5cdc40bccb8c359606bd28d7a2d225d4a39b2b",
+   "summary": "0c1f66ba377c5889cccd57979912892413cdc37eec47d8d3ca04da163f28e61d",
+   "fields": 92,
+   "excluded": [
+    "run_id"
+   ],
+   "max_error": 0,
+   "first_difference": "none",
+   "calendar": [
+    "2025-01-01T00:00:00+08:00",
+    "2026-01-01T00:00:00+08:00"
+   ],
+   "observed": {
+    "quarters": 35040,
+    "hours": 8760,
+    "center_kWh": 135018525.84682357,
+    "mean_kW": 15413.073726806344,
+    "pue": 1.205562429571284,
+    "load_factor": 0.7922900262046693,
+    "peak_15m_kW": 19453.82778657464,
+    "peak_15m_at": "2025-07-29T14:45:00+08:00",
+    "peak_15m_ties": 1,
+    "peak_hour_kW": 19451.07711395443,
+    "peak_hour_at": "2025-07-29T15:00:00+08:00",
+    "peak_hour_ties": 1
+   }
+  },
+  "REG-01/A/compat750_resume.arithmetic": {
+   "source": "audit/independent_A_compat750_resume.json",
+   "sha256": "88e2873d9464e18cec80b441e5fca527751a96a2a4dd0961498af38c518ad6cb",
+   "generator": "b1dc1e827f93d86fa150bba4197112f2421705b0fbfbce20b5b3555ecabbea4e",
+   "events": 87776,
+   "checked": {
+    "quarter": 35040,
+    "hour": 8760,
+    "day": 365,
+    "month": 12
+   },
+   "training_jobs": 38930,
+   "clipped_kWh": {
+    "infer": 0.0,
+    "train": 0.0
+   },
+   "maximum_W": {
+    "infer": 687.0021041852294,
+    "train": 743.770201337231
+   },
+   "min_C": 24.0,
+   "max_C": 24.0,
+   "checks": {
+    "ratio": 8762,
+    "W": 78996,
+    "s": 1999205,
+    "kWh": 1588669,
+    "C": 87776,
+    "kW": 1931083,
+    "count": 2
+   },
+   "max_abs": {
+    "ratio": {
+     "max": 1.176836406102666e-14,
+     "field": "pue",
+     "at": "total"
+    },
+    "W": {
+     "max": 9.094947017729282e-13,
+     "field": "instance",
+     "at": "2025-01-01T00:00:00+08:00"
+    },
+    "s": {
+     "max": 0.0,
+     "field": "active_gpu_s",
+     "at": "jobs"
+    },
+    "kWh": {
+     "max": 1.6242265701293945e-06,
+     "field": "infer_gpu_kWh",
+     "at": "2025-01-01T00:00:00+08:00"
+    },
+    "C": {
+     "max": 0.0,
+     "field": "thermal",
+     "at": "2025-01-01T00:00:00+08:00"
+    },
+    "kW": {
+     "max": 7.275957614183426e-12,
+     "field": "center",
+     "at": "2025-01-06T17:13:00+08:00"
+    },
+    "count": {
+     "max": 0.0,
+     "field": "ties",
+     "at": "quarter"
+    }
+   },
+   "observed": {
+    "train_capped_s": 0,
+    "infer_capped_s": 0,
+    "DX_s": 16848000.0,
+    "FC_s": 14688000.0,
+    "switches": 72,
+    "unmet_s": 0.0,
+    "shortfall_kWh": 0.0,
+    "out_band_s": 0.0,
+    "cooling_satisfied": true,
+    "within_band": true,
+    "p50_15m_kW": 15356.155900327018,
+    "p95_15m_kW": 17864.884647462542,
+    "p99_15m_kW": 18601.809519403043,
+    "p50_hour_kW": 15352.603327426345,
+    "p95_hour_kW": 17848.44678316441,
+    "p99_hour_kW": 18574.72096663213
+   }
+  },
+  "REG-01/A/stress_low750.fresh": {
+   "run_id": "f1cd31f5933b466288629a90ac352fed",
+   "inputs": {
+    "binding": "0ba016111f14c54a8cf68bd4b15f713704cbb3211836ab44c242167fd0bbc6dc",
+    "hardware": "a3904dfbf93af16382e127e81528558e77b75c73cb757d7a3aad03a39796b611",
+    "site": "043afd5ec9d9a0bfec7b4faa87dca2db056fae16dc7391312ec59ae01b8c61d2"
+   },
+   "business": "21ebf26f438c7b5c1cb9f562afab350011264dc9375862b79000eedcbf9c7e27",
+   "versions": {
+    "joint": "JP-1.3.2",
+    "assignment": "physical-slots-3",
+    "cluster": "components-1",
+    "non_gpu": "host-AC-2",
+    "checkpoint": "JP132-state-1",
+    "reference": "S8R2.1",
+    "ratio": "raw_ratio_v2",
+    "cooling": "cooling21/2.1.2",
+    "training": "Step7 revision + S01 F",
+    "formal": false
+   },
+   "prediction": "a2e79ccca9f8c046ca0c0e008f4acf645fd72471ec30e3a554ffa5e7a61ee7d8",
+   "dependencies": "87a48d190716900f2f0228b018844c0d4c96e075cb500e613a61b1acad9768ae",
+   "selection": "edf85a8557d9adc1ee0d888eda42593e36693aac3241e03bb4e4a00e48ac5efc",
+   "ledger": "2a83cbe9bd3ab999c65e36cc72c291efc32d75cca4cded3caa02f1a4c8648977",
+   "effective_rows": 278,
+   "processes": "audit/processes/results_A_stress_low750.json",
+   "receipt": "98ab067f11a7fef5c2918254e599a9875fca6d18bd32183210810b8445b9d0a5",
+   "seal": "c409bd754e1b3ba2766bc476ebd16756d0c80face15c96a44d4e6feb08a16a3b",
+   "complete": "e89a374ab52ad246d29f23cce3b35ed71a718e333c48ae46ee5e2fb48b66026e",
+   "events": 87776,
+   "executions": [
+    {
+     "pid": 59208,
+     "launcher": 38748,
+     "seconds": [
+      0,
+      31536000
+     ],
+     "python": "3.12.14",
+     "elapsed_s": 392.23031080001965,
+     "peak_RSS": 547450880,
+     "commit_s": 58.61859599966556,
+     "actual_calls": {
+      "L": 1,
+      "B_batch": 1,
+      "B_rows": 817,
+      "raw_reuse": 14129063,
+      "instance_hours": 14129880,
+      "meter_vectors": 8760,
+      "training": 39,
+      "bound_points": 87776,
+      "config_reads": 1,
+      "catalog_reads": 1,
+      "config_hits": 87776,
+      "catalog_hits": 87776,
+      "unavailable_state_fallbacks": 0
+     }
+    }
+   ]
+  },
+  "REG-01/A/stress_low750.physical": {
+   "track": "A/stress_low750",
+   "files": {
+    "segments.csv.gz": "d14413c1f9bda68c352325c83c43eabe23cb4d03b9ed4cf4989b54b0e27bb20d",
+    "quarter.csv": "06626299dfff5662ca835771bb36847de093488a792b352110a12e4cba76f80d",
+    "hour.csv": "74cce973de204fbc7d2763574639dbd161720fee5b2ebb52e4b85ba583ced949",
+    "day.csv": "7a2228276c19c1c23a9b55a6508082d58579386e2ca4b2acbc30d6589533f1e7",
+    "month.csv": "7d41a1b0bd903cc67e6ee8ed1491e10fe8f655c8a702d7b8d503507987a32a45"
+   },
+   "manifest": "8053c2ef047776bc61c1c461de5cdc40bccb8c359606bd28d7a2d225d4a39b2b",
+   "summary": "81fcc85b2aad5e01f964fa55596e67f113dcadad34f6f18a993d702a1789eb04",
+   "fields": 92,
+   "excluded": [
+    "run_id"
+   ],
+   "max_error": 0,
+   "first_difference": "none",
+   "calendar": [
+    "2025-01-01T00:00:00+08:00",
+    "2026-01-01T00:00:00+08:00"
+   ],
+   "observed": {
+    "quarters": 35040,
+    "hours": 8760,
+    "center_kWh": 132034549.42255886,
+    "mean_kW": 15072.437148693934,
+    "pue": 1.205863248570765,
+    "load_factor": 0.7938130094586334,
+    "peak_15m_kW": 18987.389938309367,
+    "peak_15m_at": "2025-07-29T14:45:00+08:00",
+    "peak_15m_ties": 1,
+    "peak_hour_kW": 18984.269229300626,
+    "peak_hour_at": "2025-07-29T15:00:00+08:00",
+    "peak_hour_ties": 1
+   }
+  },
+  "REG-01/A/stress_low750.arithmetic": {
+   "source": "audit/independent_A_stress_low750.json",
+   "sha256": "5b165e8cb1418a868f2006c4648bb63429e76003b4c8ad9beec0ee68e6ac3a3f",
+   "generator": "b1dc1e827f93d86fa150bba4197112f2421705b0fbfbce20b5b3555ecabbea4e",
+   "events": 87776,
+   "checked": {
+    "quarter": 35040,
+    "hour": 8760,
+    "day": 365,
+    "month": 12
+   },
+   "training_jobs": 38930,
+   "clipped_kWh": {
+    "infer": 0.0,
+    "train": 0.0
+   },
+   "maximum_W": {
+    "infer": 687.0021041852294,
+    "train": 743.770201337231
+   },
+   "min_C": 24.0,
+   "max_C": 24.0,
+   "checks": {
+    "ratio": 8762,
+    "W": 78996,
+    "s": 1999205,
+    "kWh": 1588669,
+    "C": 87776,
+    "kW": 1931083,
+    "count": 2
+   },
+   "max_abs": {
+    "ratio": {
+     "max": 2.6645352591003757e-14,
+     "field": "pue",
+     "at": "total"
+    },
+    "W": {
+     "max": 9.094947017729282e-13,
+     "field": "instance",
+     "at": "2025-01-01T00:00:00+08:00"
+    },
+    "s": {
+     "max": 0.0,
+     "field": "active_gpu_s",
+     "at": "jobs"
+    },
+    "kWh": {
+     "max": 1.7434358596801758e-06,
+     "field": "known it",
+     "at": "2025-01-01T00:00:00+08:00"
+    },
+    "C": {
+     "max": 0.0,
+     "field": "thermal",
+     "at": "2025-01-01T00:00:00+08:00"
+    },
+    "kW": {
+     "max": 9.276845958083868e-11,
+     "field": "mean",
+     "at": "total"
+    },
+    "count": {
+     "max": 0.0,
+     "field": "ties",
+     "at": "quarter"
+    }
+   },
+   "observed": {
+    "train_capped_s": 0,
+    "infer_capped_s": 0,
+    "DX_s": 16848000.0,
+    "FC_s": 14688000.0,
+    "switches": 72,
+    "unmet_s": 0.0,
+    "shortfall_kWh": 0.0,
+    "out_band_s": 0.0,
+    "cooling_satisfied": true,
+    "within_band": true,
+    "p50_15m_kW": 14997.625329201712,
+    "p95_15m_kW": 17434.75348473134,
+    "p99_15m_kW": 18169.025011691145,
+    "p50_hour_kW": 14993.27327479881,
+    "p95_hour_kW": 17413.151505299644,
+    "p99_hour_kW": 18139.53135930136
+   }
+  },
+  "REG-01/A/stress_high750.fresh": {
+   "run_id": "df19c48841b64f8fabc97318fbd7535a",
+   "inputs": {
+    "binding": "0ba016111f14c54a8cf68bd4b15f713704cbb3211836ab44c242167fd0bbc6dc",
+    "hardware": "a3904dfbf93af16382e127e81528558e77b75c73cb757d7a3aad03a39796b611",
+    "site": "043afd5ec9d9a0bfec7b4faa87dca2db056fae16dc7391312ec59ae01b8c61d2"
+   },
+   "business": "21ebf26f438c7b5c1cb9f562afab350011264dc9375862b79000eedcbf9c7e27",
+   "versions": {
+    "joint": "JP-1.3.2",
+    "assignment": "physical-slots-3",
+    "cluster": "components-1",
+    "non_gpu": "host-AC-2",
+    "checkpoint": "JP132-state-1",
+    "reference": "S8R2.1",
+    "ratio": "raw_ratio_v2",
+    "cooling": "cooling21/2.1.2",
+    "training": "Step7 revision + S01 F",
+    "formal": false
+   },
+   "prediction": "a951a1dcb17348f2dd236268520f7e0a3822bada02f115481eb8c1f895aa1af3",
+   "dependencies": "87a48d190716900f2f0228b018844c0d4c96e075cb500e613a61b1acad9768ae",
+   "selection": "edf85a8557d9adc1ee0d888eda42593e36693aac3241e03bb4e4a00e48ac5efc",
+   "ledger": "c7c8983dcebd7feae98c4e6df853d63a7e6c4df208e15165bbbf6de059f62e09",
+   "effective_rows": 278,
+   "processes": "audit/processes/results_A_stress_high750.json",
+   "receipt": "ccfd0529c9018a8294a2474b744e81cb57469199328992c699a48b01332982af",
+   "seal": "1aa5ff5e225a0328aee6b5cfc2ddebc64d376ac7b94b1e8fd23fee78dd5eb494",
+   "complete": "26872e885745b133877452f26dd097936140d24250db2945f1d2d381e37e456a",
+   "events": 87776,
+   "executions": [
+    {
+     "pid": 17400,
+     "launcher": 27884,
+     "seconds": [
+      0,
+      31536000
+     ],
+     "python": "3.12.14",
+     "elapsed_s": 373.35038279998116,
+     "peak_RSS": 550096896,
+     "commit_s": 53.12366389972158,
+     "actual_calls": {
+      "L": 1,
+      "B_batch": 1,
+      "B_rows": 817,
+      "raw_reuse": 14129063,
+      "instance_hours": 14129880,
+      "meter_vectors": 8760,
+      "training": 39,
+      "bound_points": 87776,
+      "config_reads": 1,
+      "catalog_reads": 1,
+      "config_hits": 87776,
+      "catalog_hits": 87776,
+      "unavailable_state_fallbacks": 0
+     }
+    }
+   ]
+  },
+  "REG-01/A/stress_high750.physical": {
+   "track": "A/stress_high750",
+   "files": {
+    "segments.csv.gz": "17b0c50727d366bf1fee9071b78f2019be9f82265d30bc13ff32236e23783a82",
+    "quarter.csv": "005e06c90b2bfd72729d6cca53b60feca1a91bf2f97b952d5455e69f0132bd8f",
+    "hour.csv": "8d4030486c417f5cdf8660bfcf7aa75e7981cf547be2b6ecd62e91d8a66ed89d",
+    "day.csv": "cc5b95b5552844fba6c0168ab5a65b8970362c370bd1205d58988b73f84f698c",
+    "month.csv": "11349b2cffbf9db17da6d141891a65563549a83546bdae3b26a3f9751cd448a1"
+   },
+   "manifest": "8053c2ef047776bc61c1c461de5cdc40bccb8c359606bd28d7a2d225d4a39b2b",
+   "summary": "3850e865514f07e7e8920c10fb166a747de4e45bc02ba0dd0b0b46e0d3a9b702",
+   "fields": 92,
+   "excluded": [
+    "run_id"
+   ],
+   "max_error": 0,
+   "first_difference": "none",
+   "calendar": [
+    "2025-01-01T00:00:00+08:00",
+    "2026-01-01T00:00:00+08:00"
+   ],
+   "observed": {
+    "quarters": 35040,
+    "hours": 8760,
+    "center_kWh": 136479594.42161846,
+    "mean_kW": 15579.862376897085,
+    "pue": 1.2054199867167927,
+    "load_factor": 0.7915706407199131,
+    "peak_15m_kW": 19682.213532739923,
+    "peak_15m_at": "2025-07-29T14:45:00+08:00",
+    "peak_15m_ties": 1,
+    "peak_hour_kW": 19679.6440440374,
+    "peak_hour_at": "2025-07-29T15:00:00+08:00",
+    "peak_hour_ties": 1
+   }
+  },
+  "REG-01/A/stress_high750.arithmetic": {
+   "source": "audit/independent_A_stress_high750.json",
+   "sha256": "7798e6fabe5d1add2bdbdddfa9d35fa12dc4310a47447bfb8bff5e089732a598",
+   "generator": "b1dc1e827f93d86fa150bba4197112f2421705b0fbfbce20b5b3555ecabbea4e",
+   "events": 87776,
+   "checked": {
+    "quarter": 35040,
+    "hour": 8760,
+    "day": 365,
+    "month": 12
+   },
+   "training_jobs": 38930,
+   "clipped_kWh": {
+    "infer": 0.0,
+    "train": 1277178.201171603
+   },
+   "maximum_W": {
+    "infer": 687.0021041852294,
+    "train": 786.4904312215583
+   },
+   "min_C": 24.0,
+   "max_C": 24.0,
+   "checks": {
+    "ratio": 8762,
+    "W": 78996,
+    "s": 1999205,
+    "kWh": 1588669,
+    "C": 87776,
+    "kW": 1931083,
+    "count": 2
+   },
+   "max_abs": {
+    "ratio": {
+     "max": 1.3322676295501878e-14,
+     "field": "pue",
+     "at": "total"
+    },
+    "W": {
+     "max": 9.094947017729282e-13,
+     "field": "instance",
+     "at": "2025-01-01T00:00:00+08:00"
+    },
+    "s": {
+     "max": 0.0,
+     "field": "active_gpu_s",
+     "at": "jobs"
+    },
+    "kWh": {
+     "max": 1.6242265701293945e-06,
+     "field": "infer_gpu_kWh",
+     "at": "2025-01-01T00:00:00+08:00"
+    },
+    "C": {
+     "max": 0.0,
+     "field": "thermal",
+     "at": "2025-01-01T00:00:00+08:00"
+    },
+    "kW": {
+     "max": 7.275957614183426e-12,
+     "field": "center",
+     "at": "2025-01-02T17:42:51+08:00"
+    },
+    "count": {
+     "max": 0.0,
+     "field": "ties",
+     "at": "quarter"
+    }
+   },
+   "observed": {
+    "train_capped_s": 126001293224,
+    "infer_capped_s": 0,
+    "DX_s": 16848000.0,
+    "FC_s": 14688000.0,
+    "switches": 72,
+    "unmet_s": 0.0,
+    "shortfall_kWh": 0.0,
+    "out_band_s": 0.0,
+    "cooling_satisfied": true,
+    "within_band": true,
+    "p50_15m_kW": 15537.382646114682,
+    "p95_15m_kW": 18076.8210121155,
+    "p99_15m_kW": 18819.38710430835,
+    "p50_hour_kW": 15531.432084520147,
+    "p95_hour_kW": 18064.710306152258,
+    "p99_hour_kW": 18789.0176946326
+   }
+  },
+  "REG-01/A/rated.fresh": {
+   "run_id": "dfd66725a850440cb77e2b31a40e1bd6",
+   "inputs": {
+    "binding": "2ce72c76a55f6221818a8c615e585df01f91d2eba9053e5f0ea26bc3cafa8006",
+    "hardware": "e3b47ea6f47e70111f18bad512e39b091478a37b237b7c43307e4773e3f2ba37",
+    "site": "043afd5ec9d9a0bfec7b4faa87dca2db056fae16dc7391312ec59ae01b8c61d2"
+   },
+   "business": "21ebf26f438c7b5c1cb9f562afab350011264dc9375862b79000eedcbf9c7e27",
+   "versions": {
+    "joint": "JP-1.3.2",
+    "assignment": "physical-slots-3",
+    "cluster": "components-1",
+    "non_gpu": "host-AC-2",
+    "checkpoint": "JP132-state-1",
+    "reference": "S8R2.1",
+    "ratio": "raw_ratio_v2",
+    "cooling": "cooling21/2.1.2",
+    "training": "Step7 revision + S01 F",
+    "formal": false
+   },
+   "prediction": "5e59c36d9123442515cd211fc90ac749f5f5c6d6150e026db96a748af922ba6d",
+   "dependencies": "87a48d190716900f2f0228b018844c0d4c96e075cb500e613a61b1acad9768ae",
+   "selection": "edf85a8557d9adc1ee0d888eda42593e36693aac3241e03bb4e4a00e48ac5efc",
+   "ledger": "c0c0a4ccccc04bfbb34638571a49adf459f85c38cd6f32c3ca1313d843256b9a",
+   "effective_rows": 273,
+   "processes": "audit/processes/results_A_rated.json",
+   "receipt": "b823ab42bb96fed434ecf686a2a8978024cd74f2d3d0d5c61cdd19f766364712",
+   "seal": "709a92ca24de546c375c441ab726f8daab27bce1fe0f86e2b7919d75b308f684",
+   "complete": "a6dadc85557122f134ab83f7d3f65db04f28a857829c25531ba2c103687ad173",
+   "events": 87776,
+   "executions": [
+    {
+     "pid": 33164,
+     "launcher": 30656,
+     "seconds": [
+      0,
+      31536000
+     ],
+     "python": "3.12.14",
+     "elapsed_s": 390.80409669992514,
+     "peak_RSS": 547684352,
+     "commit_s": 58.21500269998796,
+     "actual_calls": {
+      "L": 1,
+      "B_batch": 1,
+      "B_rows": 817,
+      "raw_reuse": 14129063,
+      "instance_hours": 14129880,
+      "meter_vectors": 8760,
+      "training": 39,
+      "bound_points": 87776,
+      "config_reads": 1,
+      "catalog_reads": 1,
+      "config_hits": 87776,
+      "catalog_hits": 87776,
+      "unavailable_state_fallbacks": 0
+     }
+    }
+   ]
+  },
+  "REG-01/A/rated.physical": {
+   "track": "A/rated",
+   "files": {
+    "segments.csv.gz": "6c0ff907fa6cdd104f194e71825425a88c945694a8fb7e6fe730379e82a7148d",
+    "quarter.csv": "adda9727ae334be2307ad49937de91fa8c92d8169e127e588d60d1f038c7ef53",
+    "hour.csv": "acc9985361f3c3dba132964f7dd6abae1bc648232ef38d350db70c40d79bd587",
+    "day.csv": "855e77327dde01a63d8f873cca5f23fc28205df6202d9f2ac5d205b636280c1f",
+    "month.csv": "e2baee978e18df14b3bb1b114c5066df654541348442c5195210c2d22c266c9d"
+   },
+   "manifest": "8053c2ef047776bc61c1c461de5cdc40bccb8c359606bd28d7a2d225d4a39b2b",
+   "summary": "aa8e3d8016c8d1d37c44fe39893ac76f08ef635005d273ece52e8f839d074609",
+   "fields": 92,
+   "excluded": [
+    "run_id"
+   ],
+   "max_error": 0,
+   "first_difference": "none",
+   "calendar": [
+    "2025-01-01T00:00:00+08:00",
+    "2026-01-01T00:00:00+08:00"
+   ],
+   "observed": {
+    "quarters": 35040,
+    "hours": 8760,
+    "center_kWh": 135018525.84682357,
+    "mean_kW": 15413.073726806344,
+    "pue": 1.205562429571284,
+    "load_factor": 0.7922900262046693,
+    "peak_15m_kW": 19453.82778657464,
+    "peak_15m_at": "2025-07-29T14:45:00+08:00",
+    "peak_15m_ties": 1,
+    "peak_hour_kW": 19451.07711395443,
+    "peak_hour_at": "2025-07-29T15:00:00+08:00",
+    "peak_hour_ties": 1
+   }
+  },
+  "REG-01/A/rated.arithmetic": {
+   "source": "audit/independent_A_rated.json",
+   "sha256": "c7c4960201b283dc0a6fde4569eca7645d4568692c51d7a61126a3705409dcf3",
+   "generator": "b1dc1e827f93d86fa150bba4197112f2421705b0fbfbce20b5b3555ecabbea4e",
+   "events": 87776,
+   "checked": {
+    "quarter": 35040,
+    "hour": 8760,
+    "day": 365,
+    "month": 12
+   },
+   "training_jobs": 38930,
+   "clipped_kWh": {
+    "infer": 0.0,
+    "train": 0.0
+   },
+   "maximum_W": {
+    "infer": 687.0021041852294,
+    "train": 743.770201337231
+   },
+   "min_C": 24.0,
+   "max_C": 24.0,
+   "checks": {
+    "ratio": 8762,
+    "W": 78996,
+    "s": 1999205,
+    "kWh": 1588669,
+    "C": 87776,
+    "kW": 1931083,
+    "count": 2
+   },
+   "max_abs": {
+    "ratio": {
+     "max": 1.176836406102666e-14,
+     "field": "pue",
+     "at": "total"
+    },
+    "W": {
+     "max": 9.094947017729282e-13,
+     "field": "instance",
+     "at": "2025-01-01T00:00:00+08:00"
+    },
+    "s": {
+     "max": 0.0,
+     "field": "active_gpu_s",
+     "at": "jobs"
+    },
+    "kWh": {
+     "max": 1.6242265701293945e-06,
+     "field": "infer_gpu_kWh",
+     "at": "2025-01-01T00:00:00+08:00"
+    },
+    "C": {
+     "max": 0.0,
+     "field": "thermal",
+     "at": "2025-01-01T00:00:00+08:00"
+    },
+    "kW": {
+     "max": 7.275957614183426e-12,
+     "field": "center",
+     "at": "2025-01-06T17:13:00+08:00"
+    },
+    "count": {
+     "max": 0.0,
+     "field": "ties",
+     "at": "quarter"
+    }
+   },
+   "observed": {
+    "train_capped_s": 0,
+    "infer_capped_s": 0,
+    "DX_s": 16848000.0,
+    "FC_s": 14688000.0,
+    "switches": 72,
+    "unmet_s": 0.0,
+    "shortfall_kWh": 0.0,
+    "out_band_s": 0.0,
+    "cooling_satisfied": true,
+    "within_band": true,
+    "p50_15m_kW": 15356.155900327018,
+    "p95_15m_kW": 17864.884647462542,
+    "p99_15m_kW": 18601.809519403043,
+    "p50_hour_kW": 15352.603327426345,
+    "p95_hour_kW": 17848.44678316441,
+    "p99_hour_kW": 18574.72096663213
+   }
+  },
+  "REG-01/A/rated_resume.fresh": {
+   "run_id": "5fd24c84b1134d1bb7cce083ab7a258d",
+   "inputs": {
+    "binding": "2ce72c76a55f6221818a8c615e585df01f91d2eba9053e5f0ea26bc3cafa8006",
+    "hardware": "e3b47ea6f47e70111f18bad512e39b091478a37b237b7c43307e4773e3f2ba37",
+    "site": "043afd5ec9d9a0bfec7b4faa87dca2db056fae16dc7391312ec59ae01b8c61d2"
+   },
+   "business": "21ebf26f438c7b5c1cb9f562afab350011264dc9375862b79000eedcbf9c7e27",
+   "versions": {
+    "joint": "JP-1.3.2",
+    "assignment": "physical-slots-3",
+    "cluster": "components-1",
+    "non_gpu": "host-AC-2",
+    "checkpoint": "JP132-state-1",
+    "reference": "S8R2.1",
+    "ratio": "raw_ratio_v2",
+    "cooling": "cooling21/2.1.2",
+    "training": "Step7 revision + S01 F",
+    "formal": false
+   },
+   "prediction": "5e59c36d9123442515cd211fc90ac749f5f5c6d6150e026db96a748af922ba6d",
+   "dependencies": "87a48d190716900f2f0228b018844c0d4c96e075cb500e613a61b1acad9768ae",
+   "selection": "edf85a8557d9adc1ee0d888eda42593e36693aac3241e03bb4e4a00e48ac5efc",
+   "ledger": "9cd91f36afa7b21ea69132e95feb01d55e77d33d79aff71b1030e7e6559ed1ca",
+   "effective_rows": 273,
+   "processes": "audit/processes/results_A_rated_resume.json",
+   "receipt": "ea33b727466b2c2f1463da6e28640aa789998934d273cf5acfa32b07a744da6c",
+   "seal": "2fc009d2e542ae074909f76a2725008ddf8097663402b519dab3c90fb5bec45a",
+   "complete": "4a4aa86df0921875949cfe3689ec20d445b432be47d35f26169c41295ce67dd6",
+   "events": 87776,
+   "executions": [
+    {
+     "pid": 4016,
+     "launcher": 55604,
+     "seconds": [
+      0,
+      15724800
+     ],
+     "python": "3.12.14",
+     "elapsed_s": 204.35355899995193,
+     "peak_RSS": 546181120,
+     "commit_s": 35.89033080008812,
+     "actual_calls": {
+      "L": 1,
+      "B_batch": 1,
+      "B_rows": 817,
+      "raw_reuse": 14129063,
+      "instance_hours": 14129880,
+      "meter_vectors": 8760,
+      "training": 39,
+      "bound_points": 43905,
+      "config_reads": 1,
+      "catalog_reads": 1,
+      "config_hits": 43905,
+      "catalog_hits": 43905,
+      "unavailable_state_fallbacks": 0
+     }
+    },
+    {
+     "pid": 53756,
+     "launcher": 21908,
+     "seconds": [
+      15724800,
+      31536000
+     ],
+     "python": "3.12.14",
+     "elapsed_s": 219.2500452999957,
+     "peak_RSS": 754659328,
+     "commit_s": 19.835118799703196,
+     "actual_calls": {
+      "L": 1,
+      "B_batch": 1,
+      "B_rows": 817,
+      "raw_reuse": 14129063,
+      "instance_hours": 14129880,
+      "meter_vectors": 8760,
+      "training": 39,
+      "bound_points": 43871,
+      "config_reads": 1,
+      "catalog_reads": 1,
+      "config_hits": 43871,
+      "catalog_hits": 43871,
+      "unavailable_state_fallbacks": 0
+     }
+    }
+   ]
+  },
+  "REG-01/A/rated_resume.physical": {
+   "track": "A/rated_resume",
+   "files": {
+    "segments.csv.gz": "6c0ff907fa6cdd104f194e71825425a88c945694a8fb7e6fe730379e82a7148d",
+    "quarter.csv": "adda9727ae334be2307ad49937de91fa8c92d8169e127e588d60d1f038c7ef53",
+    "hour.csv": "acc9985361f3c3dba132964f7dd6abae1bc648232ef38d350db70c40d79bd587",
+    "day.csv": "855e77327dde01a63d8f873cca5f23fc28205df6202d9f2ac5d205b636280c1f",
+    "month.csv": "e2baee978e18df14b3bb1b114c5066df654541348442c5195210c2d22c266c9d"
+   },
+   "manifest": "8053c2ef047776bc61c1c461de5cdc40bccb8c359606bd28d7a2d225d4a39b2b",
+   "summary": "8c678ae576d15209dce049d17d677041056b19d1d5b394b88146d1d1246d7fa8",
+   "fields": 92,
+   "excluded": [
+    "run_id"
+   ],
+   "max_error": 0,
+   "first_difference": "none",
+   "calendar": [
+    "2025-01-01T00:00:00+08:00",
+    "2026-01-01T00:00:00+08:00"
+   ],
+   "observed": {
+    "quarters": 35040,
+    "hours": 8760,
+    "center_kWh": 135018525.84682357,
+    "mean_kW": 15413.073726806344,
+    "pue": 1.205562429571284,
+    "load_factor": 0.7922900262046693,
+    "peak_15m_kW": 19453.82778657464,
+    "peak_15m_at": "2025-07-29T14:45:00+08:00",
+    "peak_15m_ties": 1,
+    "peak_hour_kW": 19451.07711395443,
+    "peak_hour_at": "2025-07-29T15:00:00+08:00",
+    "peak_hour_ties": 1
+   }
+  },
+  "REG-01/A/rated_resume.arithmetic": {
+   "source": "audit/independent_A_rated_resume.json",
+   "sha256": "5baee457c835191a528b72d740db4cf9f04ea4f723eae06a4a706ad671b4747a",
+   "generator": "b1dc1e827f93d86fa150bba4197112f2421705b0fbfbce20b5b3555ecabbea4e",
+   "events": 87776,
+   "checked": {
+    "quarter": 35040,
+    "hour": 8760,
+    "day": 365,
+    "month": 12
+   },
+   "training_jobs": 38930,
+   "clipped_kWh": {
+    "infer": 0.0,
+    "train": 0.0
+   },
+   "maximum_W": {
+    "infer": 687.0021041852294,
+    "train": 743.770201337231
+   },
+   "min_C": 24.0,
+   "max_C": 24.0,
+   "checks": {
+    "ratio": 8762,
+    "W": 78996,
+    "s": 1999205,
+    "kWh": 1588669,
+    "C": 87776,
+    "kW": 1931083,
+    "count": 2
+   },
+   "max_abs": {
+    "ratio": {
+     "max": 1.176836406102666e-14,
+     "field": "pue",
+     "at": "total"
+    },
+    "W": {
+     "max": 9.094947017729282e-13,
+     "field": "instance",
+     "at": "2025-01-01T00:00:00+08:00"
+    },
+    "s": {
+     "max": 0.0,
+     "field": "active_gpu_s",
+     "at": "jobs"
+    },
+    "kWh": {
+     "max": 1.6242265701293945e-06,
+     "field": "infer_gpu_kWh",
+     "at": "2025-01-01T00:00:00+08:00"
+    },
+    "C": {
+     "max": 0.0,
+     "field": "thermal",
+     "at": "2025-01-01T00:00:00+08:00"
+    },
+    "kW": {
+     "max": 7.275957614183426e-12,
+     "field": "center",
+     "at": "2025-01-06T17:13:00+08:00"
+    },
+    "count": {
+     "max": 0.0,
+     "field": "ties",
+     "at": "quarter"
+    }
+   },
+   "observed": {
+    "train_capped_s": 0,
+    "infer_capped_s": 0,
+    "DX_s": 16848000.0,
+    "FC_s": 14688000.0,
+    "switches": 72,
+    "unmet_s": 0.0,
+    "shortfall_kWh": 0.0,
+    "out_band_s": 0.0,
+    "cooling_satisfied": true,
+    "within_band": true,
+    "p50_15m_kW": 15356.155900327018,
+    "p95_15m_kW": 17864.884647462542,
+    "p99_15m_kW": 18601.809519403043,
+    "p50_hour_kW": 15352.603327426345,
+    "p95_hour_kW": 17848.44678316441,
+    "p99_hour_kW": 18574.72096663213
+   }
+  },
+  "REG-01/B/compat750.fresh": {
+   "run_id": "f76b7826b04b4d518d2a35a649d26985",
+   "inputs": {
+    "binding": "fc6a4df5ee3d95737e10adb758d7418ee488d93093640aee1fb94438b464614f",
+    "hardware": "5eddbb3a774fab8d906d2d4f2a261f3cc129aaaa9073582ff49f03962fae2bdf",
+    "site": "a571efaf364b554a9d5cd994b5b3dbbea327dced1f12ab61d010f5b8e72620f9"
+   },
+   "business": "969351c69651f34bd0018f3dbab29d31edea5cca3969e33e7c562f72750dfad5",
+   "versions": {
+    "joint": "JP-1.3.2",
+    "assignment": "physical-slots-3",
+    "cluster": "components-1",
+    "non_gpu": "host-AC-2",
+    "checkpoint": "JP132-state-1",
+    "reference": "S8R2.1",
+    "ratio": "raw_ratio_v2",
+    "cooling": "cooling21/2.1.2",
+    "training": "Step7 revision + S01 F",
+    "formal": false
+   },
+   "prediction": "3dc3af6ef50ca0c68dfd3c08cb805f8a1ea6b6f69bb2f90b1b1b8db06185ce30",
+   "dependencies": "87a48d190716900f2f0228b018844c0d4c96e075cb500e613a61b1acad9768ae",
+   "selection": "64f2a556d089cf616d3fd721c075bb2f4c44570a8f0995dd7390b5e730fb3fe2",
+   "ledger": "e4fbd10907e0aef154867416ae2d822163468e2d6ac9ee849aab734588d1a9f4",
+   "effective_rows": 272,
+   "processes": "audit/processes/results_B_compat750.json",
+   "receipt": "75541270d28c2dfb75f8838999eb73d8fd21c8a38f46b61425be1439682336ca",
+   "seal": "20a88e28ace391f4a01ccdaf5121b9f82e78c34fe936f05c83159ad2980dbcc4",
+   "complete": "19b8a309849558d3af067dd0170c8e056011ef10234c13a9a2f940742c88793d",
+   "events": 41567,
+   "executions": [
+    {
+     "pid": 43788,
+     "launcher": 36832,
+     "seconds": [
+      0,
+      31622400
+     ],
+     "python": "3.12.14",
+     "elapsed_s": 913.6510292000603,
+     "peak_RSS": 285634560,
+     "commit_s": 23.355868300655857,
+     "actual_calls": {
+      "L": 1,
+      "B_batch": 1,
+      "B_rows": 1200,
+      "raw_reuse": 25152,
+      "instance_hours": 26352,
+      "meter_vectors": 8784,
+      "training": 38,
+      "bound_points": 41567,
+      "config_reads": 1,
+      "catalog_reads": 1,
+      "config_hits": 41567,
+      "catalog_hits": 41567,
+      "unavailable_state_fallbacks": 0
+     }
+    }
+   ]
+  },
+  "REG-01/B/compat750.physical": {
+   "track": "B/compat750",
+   "files": {
+    "segments.csv.gz": "a717a74829f2e0137c719da6c4ea5780a97cc5b22fd197a47b3ba8c4c2469100",
+    "quarter.csv": "94d869d936b542f5410c4f6dc8218d0feaef72152247cb987dc9c6dfb736e2de",
+    "hour.csv": "3af5a55ed61e59dfb278569464924f9c6e88fb2367d8fa925ba58f628a239e24",
+    "day.csv": "3990c3f9454e6cb7dbf7df3b580a624570d3ab8efef123bc5c6560989a808844",
+    "month.csv": "ad24f1b4d348d240a369592b5d8180ae3706b3a5c464abbf6691fcce7ceea2c6"
+   },
+   "manifest": "8053c2ef047776bc61c1c461de5cdc40bccb8c359606bd28d7a2d225d4a39b2b",
+   "summary": "89e0a159a2ada6cf7f532e05bd1ca3ddbaa941ac33f1fb186a75ee077524c4a2",
+   "fields": 92,
+   "excluded": [
+    "run_id"
+   ],
+   "max_error": 0,
+   "first_difference": "none",
+   "calendar": [
+    "2040-01-01T00:00:00+08:00",
+    "2041-01-01T00:00:00+08:00"
+   ],
+   "observed": {
+    "quarters": 35136,
+    "hours": 8784,
+    "center_kWh": 5445791.303489615,
+    "mean_kW": 619.9671338216775,
+    "pue": 1.228098971814302,
+    "load_factor": 0.44180726282190314,
+    "peak_15m_kW": 1403.2524722700007,
+    "peak_15m_at": "2040-07-28T14:00:00+08:00",
+    "peak_15m_ties": 4,
+    "peak_hour_kW": 1403.2524722700007,
+    "peak_hour_at": "2040-07-28T14:00:00+08:00",
+    "peak_hour_ties": 1
+   }
+  },
+  "REG-01/B/compat750.arithmetic": {
+   "source": "audit/independent_B_compat750.json",
+   "sha256": "d16a8e044db5353db8e8d954521a58ae8b2d49a7e9e3c71fa921ae745e013bb9",
+   "generator": "b1dc1e827f93d86fa150bba4197112f2421705b0fbfbce20b5b3555ecabbea4e",
+   "events": 41567,
+   "checked": {
+    "quarter": 35136,
+    "hour": 8784,
+    "day": 366,
+    "month": 12
+   },
+   "training_jobs": 4863,
+   "clipped_kWh": {
+    "infer": 141.10024310674635,
+    "train": 0.0
+   },
+   "maximum_W": {
+    "infer": 793.6304302385897,
+    "train": 743.770201337231
+   },
+   "min_C": 22.75212982805779,
+   "max_C": 24.002708508592196,
+   "checks": {
+    "ratio": 8786,
+    "W": 44072,
+    "s": 1679535,
+    "kWh": 1453672,
+    "C": 41567,
+    "kW": 914485,
+    "count": 2
+   },
+   "max_abs": {
+    "ratio": {
+     "max": 1.6431300764452317e-14,
+     "field": "pue",
+     "at": "total"
+    },
+    "W": {
+     "max": 0.0,
+     "field": "card",
+     "at": "2040-01-01T00:00:00+08:00"
+    },
+    "s": {
+     "max": 0.0,
+     "field": "active_gpu_s",
+     "at": "jobs"
+    },
+    "kWh": {
+     "max": 3.902241587638855e-07,
+     "field": "train_gpu_kWh",
+     "at": "2040-01-01T00:00:00+08:00"
+    },
+    "C": {
+     "max": 0.0,
+     "field": "thermal",
+     "at": "2040-01-01T00:00:00+08:00"
+    },
+    "kW": {
+     "max": 1.0231815394945443e-12,
+     "field": "mean",
+     "at": "total"
+    },
+    "count": {
+     "max": 0.0,
+     "field": "ties",
+     "at": "quarter"
+    }
+   },
+   "observed": {
+    "train_capped_s": 0,
+    "infer_capped_s": 25531200,
+    "DX_s": 16848000.0,
+    "FC_s": 14500818.0,
+    "switches": 72,
+    "unmet_s": 40.0,
+    "shortfall_kWh": 1.2630888273700918,
+    "out_band_s": 0.0,
+    "cooling_satisfied": false,
+    "within_band": true,
+    "p50_15m_kW": 559.2876838501256,
+    "p95_15m_kW": 1227.140745532398,
+    "p99_15m_kW": 1343.201857278379,
+    "p50_hour_kW": 558.8092038980107,
+    "p95_hour_kW": 1217.9966882051804,
+    "p99_hour_kW": 1340.8804371869946
+   }
+  },
+  "REG-01/B/compat750_resume.fresh": {
+   "run_id": "88fabbc7d01d4cb496bc690c9542d1d5",
+   "inputs": {
+    "binding": "fc6a4df5ee3d95737e10adb758d7418ee488d93093640aee1fb94438b464614f",
+    "hardware": "5eddbb3a774fab8d906d2d4f2a261f3cc129aaaa9073582ff49f03962fae2bdf",
+    "site": "a571efaf364b554a9d5cd994b5b3dbbea327dced1f12ab61d010f5b8e72620f9"
+   },
+   "business": "969351c69651f34bd0018f3dbab29d31edea5cca3969e33e7c562f72750dfad5",
+   "versions": {
+    "joint": "JP-1.3.2",
+    "assignment": "physical-slots-3",
+    "cluster": "components-1",
+    "non_gpu": "host-AC-2",
+    "checkpoint": "JP132-state-1",
+    "reference": "S8R2.1",
+    "ratio": "raw_ratio_v2",
+    "cooling": "cooling21/2.1.2",
+    "training": "Step7 revision + S01 F",
+    "formal": false
+   },
+   "prediction": "3dc3af6ef50ca0c68dfd3c08cb805f8a1ea6b6f69bb2f90b1b1b8db06185ce30",
+   "dependencies": "87a48d190716900f2f0228b018844c0d4c96e075cb500e613a61b1acad9768ae",
+   "selection": "64f2a556d089cf616d3fd721c075bb2f4c44570a8f0995dd7390b5e730fb3fe2",
+   "ledger": "d7fd31b86dc59082a2a92f3557b449ca9a418810cd5c2d5553ed51a8002e3076",
+   "effective_rows": 272,
+   "processes": "audit/processes/results_B_compat750_resume.json",
+   "receipt": "268478b0743c10b34af90b70cec8fd63032105a7c7c7db9de903346aa6e92e10",
+   "seal": "9b648b675ccafb360af8c765615eba1a7aee7c225201419ff223e2ef8fac4aa2",
+   "complete": "349a8033dd56daf31c98dbca72ce3b136ea74db7c2efa89295c3735639709727",
+   "events": 41567,
+   "executions": [
+    {
+     "pid": 53700,
+     "launcher": 31696,
+     "seconds": [
+      0,
+      5097600
+     ],
+     "python": "3.12.14",
+     "elapsed_s": 230.54947350011207,
+     "peak_RSS": 279920640,
+     "commit_s": 6.654761599842459,
+     "actual_calls": {
+      "L": 1,
+      "B_batch": 1,
+      "B_rows": 1200,
+      "raw_reuse": 25152,
+      "instance_hours": 26352,
+      "meter_vectors": 8784,
+      "training": 38,
+      "bound_points": 6534,
+      "config_reads": 1,
+      "catalog_reads": 1,
+      "config_hits": 6534,
+      "catalog_hits": 6534,
+      "unavailable_state_fallbacks": 0
+     }
+    },
+    {
+     "pid": 41132,
+     "launcher": 22860,
+     "seconds": [
+      5097600,
+      5184000
+     ],
+     "python": "3.12.14",
+     "elapsed_s": 45.78761989995837,
+     "peak_RSS": 343351296,
+     "commit_s": 1.6671531000174582,
+     "actual_calls": {
+      "L": 1,
+      "B_batch": 1,
+      "B_rows": 1200,
+      "raw_reuse": 25152,
+      "instance_hours": 26352,
+      "meter_vectors": 8784,
+      "training": 38,
+      "bound_points": 124,
+      "config_reads": 1,
+      "catalog_reads": 1,
+      "config_hits": 124,
+      "catalog_hits": 124,
+      "unavailable_state_fallbacks": 0
+     }
+    },
+    {
+     "pid": 46724,
+     "launcher": 49064,
+     "seconds": [
+      5184000,
+      31622400
+     ],
+     "python": "3.12.14",
+     "elapsed_s": 702.9033115999773,
+     "peak_RSS": 344080384,
+     "commit_s": 14.77814570022747,
+     "actual_calls": {
+      "L": 1,
+      "B_batch": 1,
+      "B_rows": 1200,
+      "raw_reuse": 25152,
+      "instance_hours": 26352,
+      "meter_vectors": 8784,
+      "training": 38,
+      "bound_points": 34909,
+      "config_reads": 1,
+      "catalog_reads": 1,
+      "config_hits": 34909,
+      "catalog_hits": 34909,
+      "unavailable_state_fallbacks": 0
+     }
+    }
+   ]
+  },
+  "REG-01/B/compat750_resume.physical": {
+   "track": "B/compat750_resume",
+   "files": {
+    "segments.csv.gz": "a717a74829f2e0137c719da6c4ea5780a97cc5b22fd197a47b3ba8c4c2469100",
+    "quarter.csv": "94d869d936b542f5410c4f6dc8218d0feaef72152247cb987dc9c6dfb736e2de",
+    "hour.csv": "3af5a55ed61e59dfb278569464924f9c6e88fb2367d8fa925ba58f628a239e24",
+    "day.csv": "3990c3f9454e6cb7dbf7df3b580a624570d3ab8efef123bc5c6560989a808844",
+    "month.csv": "ad24f1b4d348d240a369592b5d8180ae3706b3a5c464abbf6691fcce7ceea2c6"
+   },
+   "manifest": "8053c2ef047776bc61c1c461de5cdc40bccb8c359606bd28d7a2d225d4a39b2b",
+   "summary": "ab88905ddcedfc309a014afd2efce12f93b16f018e10592119b70b3857a2fdef",
+   "fields": 92,
+   "excluded": [
+    "run_id"
+   ],
+   "max_error": 0,
+   "first_difference": "none",
+   "calendar": [
+    "2040-01-01T00:00:00+08:00",
+    "2041-01-01T00:00:00+08:00"
+   ],
+   "observed": {
+    "quarters": 35136,
+    "hours": 8784,
+    "center_kWh": 5445791.303489615,
+    "mean_kW": 619.9671338216775,
+    "pue": 1.228098971814302,
+    "load_factor": 0.44180726282190314,
+    "peak_15m_kW": 1403.2524722700007,
+    "peak_15m_at": "2040-07-28T14:00:00+08:00",
+    "peak_15m_ties": 4,
+    "peak_hour_kW": 1403.2524722700007,
+    "peak_hour_at": "2040-07-28T14:00:00+08:00",
+    "peak_hour_ties": 1
+   }
+  },
+  "REG-01/B/compat750_resume.arithmetic": {
+   "source": "audit/independent_B_compat750_resume.json",
+   "sha256": "072b86a0ccefd8bc3bf1f2ab60ee29125bf329b87c2b08197f1c551c785c730b",
+   "generator": "b1dc1e827f93d86fa150bba4197112f2421705b0fbfbce20b5b3555ecabbea4e",
+   "events": 41567,
+   "checked": {
+    "quarter": 35136,
+    "hour": 8784,
+    "day": 366,
+    "month": 12
+   },
+   "training_jobs": 4863,
+   "clipped_kWh": {
+    "infer": 141.10024310674635,
+    "train": 0.0
+   },
+   "maximum_W": {
+    "infer": 793.6304302385897,
+    "train": 743.770201337231
+   },
+   "min_C": 22.75212982805779,
+   "max_C": 24.002708508592196,
+   "checks": {
+    "ratio": 8786,
+    "W": 44072,
+    "s": 1679535,
+    "kWh": 1453672,
+    "C": 41567,
+    "kW": 914485,
+    "count": 2
+   },
+   "max_abs": {
+    "ratio": {
+     "max": 1.6431300764452317e-14,
+     "field": "pue",
+     "at": "total"
+    },
+    "W": {
+     "max": 0.0,
+     "field": "card",
+     "at": "2040-01-01T00:00:00+08:00"
+    },
+    "s": {
+     "max": 0.0,
+     "field": "active_gpu_s",
+     "at": "jobs"
+    },
+    "kWh": {
+     "max": 3.902241587638855e-07,
+     "field": "train_gpu_kWh",
+     "at": "2040-01-01T00:00:00+08:00"
+    },
+    "C": {
+     "max": 0.0,
+     "field": "thermal",
+     "at": "2040-01-01T00:00:00+08:00"
+    },
+    "kW": {
+     "max": 1.0231815394945443e-12,
+     "field": "mean",
+     "at": "total"
+    },
+    "count": {
+     "max": 0.0,
+     "field": "ties",
+     "at": "quarter"
+    }
+   },
+   "observed": {
+    "train_capped_s": 0,
+    "infer_capped_s": 25531200,
+    "DX_s": 16848000.0,
+    "FC_s": 14500818.0,
+    "switches": 72,
+    "unmet_s": 40.0,
+    "shortfall_kWh": 1.2630888273700918,
+    "out_band_s": 0.0,
+    "cooling_satisfied": false,
+    "within_band": true,
+    "p50_15m_kW": 559.2876838501256,
+    "p95_15m_kW": 1227.140745532398,
+    "p99_15m_kW": 1343.201857278379,
+    "p50_hour_kW": 558.8092038980107,
+    "p95_hour_kW": 1217.9966882051804,
+    "p99_hour_kW": 1340.8804371869946
+   }
+  },
+  "REG-01/B/stress_low750.fresh": {
+   "run_id": "6d848833677e4a648fb2e4d22701d2c1",
+   "inputs": {
+    "binding": "fc6a4df5ee3d95737e10adb758d7418ee488d93093640aee1fb94438b464614f",
+    "hardware": "5eddbb3a774fab8d906d2d4f2a261f3cc129aaaa9073582ff49f03962fae2bdf",
+    "site": "a571efaf364b554a9d5cd994b5b3dbbea327dced1f12ab61d010f5b8e72620f9"
+   },
+   "business": "969351c69651f34bd0018f3dbab29d31edea5cca3969e33e7c562f72750dfad5",
+   "versions": {
+    "joint": "JP-1.3.2",
+    "assignment": "physical-slots-3",
+    "cluster": "components-1",
+    "non_gpu": "host-AC-2",
+    "checkpoint": "JP132-state-1",
+    "reference": "S8R2.1",
+    "ratio": "raw_ratio_v2",
+    "cooling": "cooling21/2.1.2",
+    "training": "Step7 revision + S01 F",
+    "formal": false
+   },
+   "prediction": "54ed18b2f3e902ce1a5e36ba91923953ee477d6024269a3c6cfe64acd0c88783",
+   "dependencies": "87a48d190716900f2f0228b018844c0d4c96e075cb500e613a61b1acad9768ae",
+   "selection": "64f2a556d089cf616d3fd721c075bb2f4c44570a8f0995dd7390b5e730fb3fe2",
+   "ledger": "65995e2f36c21201790786576bbf31fc9d6d79fbe612c3ca4fa43239d4f9906e",
+   "effective_rows": 277,
+   "processes": "audit/processes/results_B_stress_low750.json",
+   "receipt": "fb44971df8c24e97f82f83b69310997a5e6ad1d51ededbf5e614ce4be4a536c3",
+   "seal": "860abf73b64eac44520e1f063f33c2817744d09c8bcf463a80c6d447bf871939",
+   "complete": "d2a6636eef152ea9405d92d3485f3af5f4d7b9fd9da0060c232d02174e1a4565",
+   "events": 41567,
+   "executions": [
+    {
+     "pid": 39368,
+     "launcher": 20804,
+     "seconds": [
+      0,
+      31622400
+     ],
+     "python": "3.12.14",
+     "elapsed_s": 763.6749092000537,
+     "peak_RSS": 288026624,
+     "commit_s": 19.463779100915417,
+     "actual_calls": {
+      "L": 1,
+      "B_batch": 1,
+      "B_rows": 1200,
+      "raw_reuse": 25152,
+      "instance_hours": 26352,
+      "meter_vectors": 8784,
+      "training": 38,
+      "bound_points": 41567,
+      "config_reads": 1,
+      "catalog_reads": 1,
+      "config_hits": 41567,
+      "catalog_hits": 41567,
+      "unavailable_state_fallbacks": 0
+     }
+    }
+   ]
+  },
+  "REG-01/B/stress_low750.physical": {
+   "track": "B/stress_low750",
+   "files": {
+    "segments.csv.gz": "fa3bc5ad74a4d76ac71bff5f0fd4251d35e54caa0ca8e91d7eaa1560e647dbdd",
+    "quarter.csv": "627f1439b69fc91291a90cd51743fd259ab89c30abdd8eadb181bb02e4dc7d88",
+    "hour.csv": "f310d898d953068abd7107f2e9eae729617216160781903a849fbef10cec2f58",
+    "day.csv": "890a76e9f16806c69d2aa6d2e3edc8ee71c138dd4f06ca73a63e7c34430075ec",
+    "month.csv": "856106398c614441429506de3d9f5e6158883da494d51cd08c1d098c49451944"
+   },
+   "manifest": "8053c2ef047776bc61c1c461de5cdc40bccb8c359606bd28d7a2d225d4a39b2b",
+   "summary": "77e63a42d44378c6640557ee4fae485838f79739ddd6f0a3deaa2390c4047ef8",
+   "fields": 92,
+   "excluded": [
+    "run_id"
+   ],
+   "max_error": 0,
+   "first_difference": "none",
+   "calendar": [
+    "2040-01-01T00:00:00+08:00",
+    "2041-01-01T00:00:00+08:00"
+   ],
+   "observed": {
+    "quarters": 35136,
+    "hours": 8784,
+    "center_kWh": 5052786.861489114,
+    "mean_kW": 575.226190970983,
+    "pue": 1.2301766038629325,
+    "load_factor": 0.44023173413730976,
+    "peak_15m_kW": 1306.6440839350487,
+    "peak_15m_at": "2040-08-06T15:00:00+08:00",
+    "peak_15m_ties": 4,
+    "peak_hour_kW": 1306.6440839350487,
+    "peak_hour_at": "2040-08-06T15:00:00+08:00",
+    "peak_hour_ties": 1
+   }
+  },
+  "REG-01/B/stress_low750.arithmetic": {
+   "source": "audit/independent_B_stress_low750.json",
+   "sha256": "5877ad9ee8a2cb2924621b7f1c83bb2af4943483f4dbe09f3b18256c336fbb7a",
+   "generator": "b1dc1e827f93d86fa150bba4197112f2421705b0fbfbce20b5b3555ecabbea4e",
+   "events": 41567,
+   "checked": {
+    "quarter": 35136,
+    "hour": 8784,
+    "day": 366,
+    "month": 12
+   },
+   "training_jobs": 4863,
+   "clipped_kWh": {
+    "infer": 141.10024310674635,
+    "train": 0.0
+   },
+   "maximum_W": {
+    "infer": 793.6304302385897,
+    "train": 743.770201337231
+   },
+   "min_C": 22.752050453865767,
+   "max_C": 24.001899054648206,
+   "checks": {
+    "ratio": 8786,
+    "W": 44072,
+    "s": 1679535,
+    "kWh": 1453672,
+    "C": 41567,
+    "kW": 914485,
+    "count": 2
+   },
+   "max_abs": {
+    "ratio": {
+     "max": 5.551115123125783e-15,
+     "field": "pue",
+     "at": "total"
+    },
+    "W": {
+     "max": 0.0,
+     "field": "card",
+     "at": "2040-01-01T00:00:00+08:00"
+    },
+    "s": {
+     "max": 0.0,
+     "field": "active_gpu_s",
+     "at": "jobs"
+    },
+    "kWh": {
+     "max": 1.0337680578231812e-07,
+     "field": "train_gpu_kWh",
+     "at": "2040-01-01T00:00:00+08:00"
+    },
+    "C": {
+     "max": 0.0,
+     "field": "thermal",
+     "at": "2040-01-01T00:00:00+08:00"
+    },
+    "kW": {
+     "max": 3.069544618483633e-12,
+     "field": "mean",
+     "at": "total"
+    },
+    "count": {
+     "max": 0.0,
+     "field": "ties",
+     "at": "quarter"
+    }
+   },
+   "observed": {
+    "train_capped_s": 0,
+    "infer_capped_s": 25531200,
+    "DX_s": 16848000.0,
+    "FC_s": 14500763.0,
+    "switches": 72,
+    "unmet_s": 26.0,
+    "shortfall_kWh": 0.6732007629738682,
+    "out_band_s": 0.0,
+    "cooling_satisfied": false,
+    "within_band": true,
+    "p50_15m_kW": 522.1441381653603,
+    "p95_15m_kW": 1125.522186490728,
+    "p99_15m_kW": 1233.3773129420617,
+    "p50_hour_kW": 522.1378020508504,
+    "p95_hour_kW": 1120.8936487998064,
+    "p99_hour_kW": 1229.2353331579845
+   }
+  },
+  "REG-01/B/stress_high750.fresh": {
+   "run_id": "3cfca187a55a4b429c3dbcdb306431d3",
+   "inputs": {
+    "binding": "fc6a4df5ee3d95737e10adb758d7418ee488d93093640aee1fb94438b464614f",
+    "hardware": "5eddbb3a774fab8d906d2d4f2a261f3cc129aaaa9073582ff49f03962fae2bdf",
+    "site": "a571efaf364b554a9d5cd994b5b3dbbea327dced1f12ab61d010f5b8e72620f9"
+   },
+   "business": "969351c69651f34bd0018f3dbab29d31edea5cca3969e33e7c562f72750dfad5",
+   "versions": {
+    "joint": "JP-1.3.2",
+    "assignment": "physical-slots-3",
+    "cluster": "components-1",
+    "non_gpu": "host-AC-2",
+    "checkpoint": "JP132-state-1",
+    "reference": "S8R2.1",
+    "ratio": "raw_ratio_v2",
+    "cooling": "cooling21/2.1.2",
+    "training": "Step7 revision + S01 F",
+    "formal": false
+   },
+   "prediction": "afeb109adcd51d6374ad245ad4afba428a4da24db912cdaa20d586abb85b76f4",
+   "dependencies": "87a48d190716900f2f0228b018844c0d4c96e075cb500e613a61b1acad9768ae",
+   "selection": "64f2a556d089cf616d3fd721c075bb2f4c44570a8f0995dd7390b5e730fb3fe2",
+   "ledger": "513e0f7f50988d243af27444e468cc0f3bff01c35e4103e7512c2a8b4c2485cd",
+   "effective_rows": 277,
+   "processes": "audit/processes/results_B_stress_high750.json",
+   "receipt": "a47c164e3f26e5065808f9f6ce1e80d04e2e176f364a4375375d4a9bf452f79e",
+   "seal": "1d3aa606bebeff2c1d1d39bafd2ecd9b1d2573f71f3556d163a2c43e47dcc3cf",
+   "complete": "8b0be765740459de3ba96465023322c9c6e444085d64deb539fbd70da7865fa8",
+   "events": 41567,
+   "executions": [
+    {
+     "pid": 45576,
+     "launcher": 54872,
+     "seconds": [
+      0,
+      31622400
+     ],
+     "python": "3.12.14",
+     "elapsed_s": 721.6392026001122,
+     "peak_RSS": 287539200,
+     "commit_s": 18.6025502004195,
+     "actual_calls": {
+      "L": 1,
+      "B_batch": 1,
+      "B_rows": 1200,
+      "raw_reuse": 25152,
+      "instance_hours": 26352,
+      "meter_vectors": 8784,
+      "training": 38,
+      "bound_points": 41567,
+      "config_reads": 1,
+      "catalog_reads": 1,
+      "config_hits": 41567,
+      "catalog_hits": 41567,
+      "unavailable_state_fallbacks": 0
+     }
+    }
+   ]
+  },
+  "REG-01/B/stress_high750.physical": {
+   "track": "B/stress_high750",
+   "files": {
+    "segments.csv.gz": "9fdb36892cb12c178d2ee289955bc7dc6a6110c65b2f2ba515f92519cd2305f0",
+    "quarter.csv": "8e1dcb4643343531a68681468151b161e093098e3ec9593ecfae3f68c5016ef6",
+    "hour.csv": "c1df58254763dc185ac7d057e0d09ae9f30ce686b44cda6fec905efcd459b178",
+    "day.csv": "fa7c741de1320010d761c032f90eb9aa3b3d3411c1b81879750bca4a9871baea",
+    "month.csv": "4f9742ab90ada1291f3620546402ea209813ac95e823272cb5a1420fcc804deb"
+   },
+   "manifest": "8053c2ef047776bc61c1c461de5cdc40bccb8c359606bd28d7a2d225d4a39b2b",
+   "summary": "2a08225d0bd715512af48417b8a1bab76014b1ab21275657b94000beb09dcc18",
+   "fields": 92,
+   "excluded": [
+    "run_id"
+   ],
+   "max_error": 0,
+   "first_difference": "none",
+   "calendar": [
+    "2040-01-01T00:00:00+08:00",
+    "2041-01-01T00:00:00+08:00"
+   ],
+   "observed": {
+    "quarters": 35136,
+    "hours": 8784,
+    "center_kWh": 5638221.255371548,
+    "mean_kW": 641.874004482189,
+    "pue": 1.2271895258557048,
+    "load_factor": 0.4388032403011598,
+    "peak_15m_kW": 1462.7831919419225,
+    "peak_15m_at": "2040-07-28T14:00:00+08:00",
+    "peak_15m_ties": 4,
+    "peak_hour_kW": 1462.7831919419225,
+    "peak_hour_at": "2040-07-28T14:00:00+08:00",
+    "peak_hour_ties": 1
+   }
+  },
+  "REG-01/B/stress_high750.arithmetic": {
+   "source": "audit/independent_B_stress_high750.json",
+   "sha256": "061699ac527fb1e3f5ae4d0e514a38f011c0808ed9d15b41c1d2c30f208dd7a9",
+   "generator": "b1dc1e827f93d86fa150bba4197112f2421705b0fbfbce20b5b3555ecabbea4e",
+   "events": 41567,
+   "checked": {
+    "quarter": 35136,
+    "hour": 8784,
+    "day": 366,
+    "month": 12
+   },
+   "training_jobs": 4863,
+   "clipped_kWh": {
+    "infer": 141.10024310674635,
+    "train": 166867.42491489789
+   },
+   "maximum_W": {
+    "infer": 793.6304302385897,
+    "train": 786.4904312215583
+   },
+   "min_C": 22.752168692687068,
+   "max_C": 24.003104848090956,
+   "checks": {
+    "ratio": 8786,
+    "W": 44072,
+    "s": 1679535,
+    "kWh": 1453672,
+    "C": 41567,
+    "kW": 914485,
+    "count": 2
+   },
+   "max_abs": {
+    "ratio": {
+     "max": 7.993605777301127e-15,
+     "field": "pue",
+     "at": "total"
+    },
+    "W": {
+     "max": 0.0,
+     "field": "card",
+     "at": "2040-01-01T00:00:00+08:00"
+    },
+    "s": {
+     "max": 0.0,
+     "field": "active_gpu_s",
+     "at": "jobs"
+    },
+    "kWh": {
+     "max": 6.640329957008362e-07,
+     "field": "train_gpu_kWh",
+     "at": "2040-01-01T00:00:00+08:00"
+    },
+    "C": {
+     "max": 0.0,
+     "field": "thermal",
+     "at": "2040-01-01T00:00:00+08:00"
+    },
+    "kW": {
+     "max": 2.1600499167107046e-12,
+     "field": "mean",
+     "at": "total"
+    },
+    "count": {
+     "max": 0.0,
+     "field": "ties",
+     "at": "quarter"
+    }
+   },
+   "observed": {
+    "train_capped_s": 16462472752,
+    "infer_capped_s": 25531200,
+    "DX_s": 16848000.0,
+    "FC_s": 14500843.0,
+    "switches": 72,
+    "unmet_s": 44.0,
+    "shortfall_kWh": 1.5991676182283023,
+    "out_band_s": 0.0,
+    "cooling_satisfied": false,
+    "within_band": true,
+    "p50_15m_kW": 576.885653045462,
+    "p95_15m_kW": 1275.048885969994,
+    "p99_15m_kW": 1399.395047511685,
+    "p50_hour_kW": 577.3606479452624,
+    "p95_hour_kW": 1265.8874602304138,
+    "p99_hour_kW": 1397.6709790029283
+   }
+  },
+  "REG-01/B/rated.fresh": {
+   "run_id": "f4bda71132234459bb01f8ca14340ffd",
+   "inputs": {
+    "binding": "9931ddaf46cfca61469d79b639ceaaf5ff082400dd53c7258a67a27a0f8cbf8b",
+    "hardware": "db1a44e34d621c0673fb12955e3627a982c8627cf67215496a1e119562df3af2",
+    "site": "a571efaf364b554a9d5cd994b5b3dbbea327dced1f12ab61d010f5b8e72620f9"
+   },
+   "business": "969351c69651f34bd0018f3dbab29d31edea5cca3969e33e7c562f72750dfad5",
+   "versions": {
+    "joint": "JP-1.3.2",
+    "assignment": "physical-slots-3",
+    "cluster": "components-1",
+    "non_gpu": "host-AC-2",
+    "checkpoint": "JP132-state-1",
+    "reference": "S8R2.1",
+    "ratio": "raw_ratio_v2",
+    "cooling": "cooling21/2.1.2",
+    "training": "Step7 revision + S01 F",
+    "formal": false
+   },
+   "prediction": "91da989327d30c8f7c0cecdcb98f06484a53270065f672e2ca68d18304905a4e",
+   "dependencies": "87a48d190716900f2f0228b018844c0d4c96e075cb500e613a61b1acad9768ae",
+   "selection": "64f2a556d089cf616d3fd721c075bb2f4c44570a8f0995dd7390b5e730fb3fe2",
+   "ledger": "813cb86f1ca6b5a537b79c72e17b7cc9f14ecc9395b4011e605d6413e9f66232",
+   "effective_rows": 272,
+   "processes": "audit/processes/results_B_rated.json",
+   "receipt": "747be14acbac565c02d88c7791c190d8b966c1f3246c87d7803c557f4f1fcb69",
+   "seal": "16e6b913c40fc28e2eeb80ac292feec80f13a2f85ed0854114b5cd157183f9dc",
+   "complete": "eadbc8e9d06ed20adbea558cd610b34b6b1b7093e894ee38f2ffdc584f306883",
+   "events": 41567,
+   "executions": [
+    {
+     "pid": 19512,
+     "launcher": 38336,
+     "seconds": [
+      0,
+      31622400
+     ],
+     "python": "3.12.14",
+     "elapsed_s": 907.0783933000639,
+     "peak_RSS": 288452608,
+     "commit_s": 23.064901999896392,
+     "actual_calls": {
+      "L": 1,
+      "B_batch": 1,
+      "B_rows": 1200,
+      "raw_reuse": 25152,
+      "instance_hours": 26352,
+      "meter_vectors": 8784,
+      "training": 38,
+      "bound_points": 41567,
+      "config_reads": 1,
+      "catalog_reads": 1,
+      "config_hits": 41567,
+      "catalog_hits": 41567,
+      "unavailable_state_fallbacks": 0
+     }
+    }
+   ]
+  },
+  "REG-01/B/rated.physical": {
+   "track": "B/rated",
+   "files": {
+    "segments.csv.gz": "f131109f42c3d78f4a0c58ac519b6a58af4fca0571c2e395942d3aa21ed168c9",
+    "quarter.csv": "3e291f86365c3bbf36a6a46eaaf538b2f52805a5f8356de465fa190689e47e81",
+    "hour.csv": "3f968e98ecf1510da66fece590a8f51c07e89bf613f9c0a130c40766c42810ca",
+    "day.csv": "5272689c34dd3c2184302d10aa5232638e13236e6f2bd72ed13aa5748ba3832a",
+    "month.csv": "043db663a1688165787bcc1a57aaf5bb0b72242e28ecb0b5bc942c922e60a100"
+   },
+   "manifest": "8053c2ef047776bc61c1c461de5cdc40bccb8c359606bd28d7a2d225d4a39b2b",
+   "summary": "73396592615f95d245ce5037b7fdd938aedb961b3e4aea3bb777864437a980ec",
+   "fields": 92,
+   "excluded": [
+    "run_id"
+   ],
+   "max_error": 0,
+   "first_difference": "none",
+   "calendar": [
+    "2040-01-01T00:00:00+08:00",
+    "2041-01-01T00:00:00+08:00"
+   ],
+   "observed": {
+    "quarters": 35136,
+    "hours": 8784,
+    "center_kWh": 5445962.56417429,
+    "mean_kW": 619.9866307120093,
+    "pue": 1.2280985153042585,
+    "load_factor": 0.44182115689350965,
+    "peak_15m_kW": 1403.2524722700007,
+    "peak_15m_at": "2040-07-28T14:00:00+08:00",
+    "peak_15m_ties": 4,
+    "peak_hour_kW": 1403.2524722700007,
+    "peak_hour_at": "2040-07-28T14:00:00+08:00",
+    "peak_hour_ties": 1
+   }
+  },
+  "REG-01/B/rated.arithmetic": {
+   "source": "audit/independent_B_rated.json",
+   "sha256": "718c6790e946305f0a3aca683468703b1f8b431b6d5140043c63d9b366ded1ed",
+   "generator": "b1dc1e827f93d86fa150bba4197112f2421705b0fbfbce20b5b3555ecabbea4e",
+   "events": 41567,
+   "checked": {
+    "quarter": 35136,
+    "hour": 8784,
+    "day": 366,
+    "month": 12
+   },
+   "training_jobs": 4863,
+   "clipped_kWh": {
+    "infer": 0.0,
+    "train": 0.0
+   },
+   "maximum_W": {
+    "infer": 793.6304302385897,
+    "train": 743.770201337231
+   },
+   "min_C": 22.75212982805779,
+   "max_C": 24.002708508592196,
+   "checks": {
+    "ratio": 8786,
+    "W": 44072,
+    "s": 1679535,
+    "kWh": 1453672,
+    "C": 41567,
+    "kW": 914485,
+    "count": 2
+   },
+   "max_abs": {
+    "ratio": {
+     "max": 7.993605777301127e-15,
+     "field": "pue",
+     "at": "total"
+    },
+    "W": {
+     "max": 0.0,
+     "field": "card",
+     "at": "2040-01-01T00:00:00+08:00"
+    },
+    "s": {
+     "max": 0.0,
+     "field": "active_gpu_s",
+     "at": "jobs"
+    },
+    "kWh": {
+     "max": 3.902241587638855e-07,
+     "field": "train_gpu_kWh",
+     "at": "2040-01-01T00:00:00+08:00"
+    },
+    "C": {
+     "max": 0.0,
+     "field": "thermal",
+     "at": "2040-01-01T00:00:00+08:00"
+    },
+    "kW": {
+     "max": 4.547473508864641e-13,
+     "field": "center",
+     "at": "2040-02-03T22:00:00+08:00"
+    },
+    "count": {
+     "max": 0.0,
+     "field": "ties",
+     "at": "quarter"
+    }
+   },
+   "observed": {
+    "train_capped_s": 0,
+    "infer_capped_s": 0,
+    "DX_s": 16848000.0,
+    "FC_s": 14500818.0,
+    "switches": 72,
+    "unmet_s": 40.0,
+    "shortfall_kWh": 1.2630888273700918,
+    "out_band_s": 0.0,
+    "cooling_satisfied": false,
+    "within_band": true,
+    "p50_15m_kW": 559.2876838501256,
+    "p95_15m_kW": 1227.140745532398,
+    "p99_15m_kW": 1343.201857278379,
+    "p50_hour_kW": 558.8092038980107,
+    "p95_hour_kW": 1217.9966882051804,
+    "p99_hour_kW": 1340.8804371869946
+   }
+  },
+  "REG-01/B/rated_resume.fresh": {
+   "run_id": "eeff7ab2ee714c5b8a21a65f524e050a",
+   "inputs": {
+    "binding": "9931ddaf46cfca61469d79b639ceaaf5ff082400dd53c7258a67a27a0f8cbf8b",
+    "hardware": "db1a44e34d621c0673fb12955e3627a982c8627cf67215496a1e119562df3af2",
+    "site": "a571efaf364b554a9d5cd994b5b3dbbea327dced1f12ab61d010f5b8e72620f9"
+   },
+   "business": "969351c69651f34bd0018f3dbab29d31edea5cca3969e33e7c562f72750dfad5",
+   "versions": {
+    "joint": "JP-1.3.2",
+    "assignment": "physical-slots-3",
+    "cluster": "components-1",
+    "non_gpu": "host-AC-2",
+    "checkpoint": "JP132-state-1",
+    "reference": "S8R2.1",
+    "ratio": "raw_ratio_v2",
+    "cooling": "cooling21/2.1.2",
+    "training": "Step7 revision + S01 F",
+    "formal": false
+   },
+   "prediction": "91da989327d30c8f7c0cecdcb98f06484a53270065f672e2ca68d18304905a4e",
+   "dependencies": "87a48d190716900f2f0228b018844c0d4c96e075cb500e613a61b1acad9768ae",
+   "selection": "64f2a556d089cf616d3fd721c075bb2f4c44570a8f0995dd7390b5e730fb3fe2",
+   "ledger": "7e77203bad0a6fff8d8b32a1ee6c15fd3b265298685895565d48e4577825c5a3",
+   "effective_rows": 272,
+   "processes": "audit/processes/results_B_rated_resume.json",
+   "receipt": "bdec7f1bf767f5d276391671238e63267aabc952e4f1975b14dcac02e13bf8b2",
+   "seal": "0c4d713f5f6e6b9e5e4cf3a8926a57623d4f4b66b93da3730a2617deb9eada5f",
+   "complete": "1dbab101a5712fa2c4634b9e81d84de2dbfbafdaede66282585d8bc5bbecf77d",
+   "events": 41567,
+   "executions": [
+    {
+     "pid": 33092,
+     "launcher": 32068,
+     "seconds": [
+      0,
+      5097600
+     ],
+     "python": "3.12.14",
+     "elapsed_s": 233.389057100052,
+     "peak_RSS": 279015424,
+     "commit_s": 7.212948000058532,
+     "actual_calls": {
+      "L": 1,
+      "B_batch": 1,
+      "B_rows": 1200,
+      "raw_reuse": 25152,
+      "instance_hours": 26352,
+      "meter_vectors": 8784,
+      "training": 38,
+      "bound_points": 6534,
+      "config_reads": 1,
+      "catalog_reads": 1,
+      "config_hits": 6534,
+      "catalog_hits": 6534,
+      "unavailable_state_fallbacks": 0
+     }
+    },
+    {
+     "pid": 31944,
+     "launcher": 27164,
+     "seconds": [
+      5097600,
+      5184000
+     ],
+     "python": "3.12.14",
+     "elapsed_s": 47.964246300049126,
+     "peak_RSS": 342413312,
+     "commit_s": 1.4168564998544753,
+     "actual_calls": {
+      "L": 1,
+      "B_batch": 1,
+      "B_rows": 1200,
+      "raw_reuse": 25152,
+      "instance_hours": 26352,
+      "meter_vectors": 8784,
+      "training": 38,
+      "bound_points": 124,
+      "config_reads": 1,
+      "catalog_reads": 1,
+      "config_hits": 124,
+      "catalog_hits": 124,
+      "unavailable_state_fallbacks": 0
+     }
+    },
+    {
+     "pid": 45396,
+     "launcher": 19504,
+     "seconds": [
+      5184000,
+      31622400
+     ],
+     "python": "3.12.14",
+     "elapsed_s": 691.8041848998982,
+     "peak_RSS": 342904832,
+     "commit_s": 15.554836199618876,
+     "actual_calls": {
+      "L": 1,
+      "B_batch": 1,
+      "B_rows": 1200,
+      "raw_reuse": 25152,
+      "instance_hours": 26352,
+      "meter_vectors": 8784,
+      "training": 38,
+      "bound_points": 34909,
+      "config_reads": 1,
+      "catalog_reads": 1,
+      "config_hits": 34909,
+      "catalog_hits": 34909,
+      "unavailable_state_fallbacks": 0
+     }
+    }
+   ]
+  },
+  "REG-01/B/rated_resume.physical": {
+   "track": "B/rated_resume",
+   "files": {
+    "segments.csv.gz": "f131109f42c3d78f4a0c58ac519b6a58af4fca0571c2e395942d3aa21ed168c9",
+    "quarter.csv": "3e291f86365c3bbf36a6a46eaaf538b2f52805a5f8356de465fa190689e47e81",
+    "hour.csv": "3f968e98ecf1510da66fece590a8f51c07e89bf613f9c0a130c40766c42810ca",
+    "day.csv": "5272689c34dd3c2184302d10aa5232638e13236e6f2bd72ed13aa5748ba3832a",
+    "month.csv": "043db663a1688165787bcc1a57aaf5bb0b72242e28ecb0b5bc942c922e60a100"
+   },
+   "manifest": "8053c2ef047776bc61c1c461de5cdc40bccb8c359606bd28d7a2d225d4a39b2b",
+   "summary": "817f14950ac30df28da910fa5290d0e50978afe5f69406c3d77b46908994e8c1",
+   "fields": 92,
+   "excluded": [
+    "run_id"
+   ],
+   "max_error": 0,
+   "first_difference": "none",
+   "calendar": [
+    "2040-01-01T00:00:00+08:00",
+    "2041-01-01T00:00:00+08:00"
+   ],
+   "observed": {
+    "quarters": 35136,
+    "hours": 8784,
+    "center_kWh": 5445962.56417429,
+    "mean_kW": 619.9866307120093,
+    "pue": 1.2280985153042585,
+    "load_factor": 0.44182115689350965,
+    "peak_15m_kW": 1403.2524722700007,
+    "peak_15m_at": "2040-07-28T14:00:00+08:00",
+    "peak_15m_ties": 4,
+    "peak_hour_kW": 1403.2524722700007,
+    "peak_hour_at": "2040-07-28T14:00:00+08:00",
+    "peak_hour_ties": 1
+   }
+  },
+  "REG-01/B/rated_resume.arithmetic": {
+   "source": "audit/independent_B_rated_resume.json",
+   "sha256": "1516e0d6756add329c20fa5294d556cf8396ffe82ab9e12a562cf2fd272402e3",
+   "generator": "b1dc1e827f93d86fa150bba4197112f2421705b0fbfbce20b5b3555ecabbea4e",
+   "events": 41567,
+   "checked": {
+    "quarter": 35136,
+    "hour": 8784,
+    "day": 366,
+    "month": 12
+   },
+   "training_jobs": 4863,
+   "clipped_kWh": {
+    "infer": 0.0,
+    "train": 0.0
+   },
+   "maximum_W": {
+    "infer": 793.6304302385897,
+    "train": 743.770201337231
+   },
+   "min_C": 22.75212982805779,
+   "max_C": 24.002708508592196,
+   "checks": {
+    "ratio": 8786,
+    "W": 44072,
+    "s": 1679535,
+    "kWh": 1453672,
+    "C": 41567,
+    "kW": 914485,
+    "count": 2
+   },
+   "max_abs": {
+    "ratio": {
+     "max": 7.993605777301127e-15,
+     "field": "pue",
+     "at": "total"
+    },
+    "W": {
+     "max": 0.0,
+     "field": "card",
+     "at": "2040-01-01T00:00:00+08:00"
+    },
+    "s": {
+     "max": 0.0,
+     "field": "active_gpu_s",
+     "at": "jobs"
+    },
+    "kWh": {
+     "max": 3.902241587638855e-07,
+     "field": "train_gpu_kWh",
+     "at": "2040-01-01T00:00:00+08:00"
+    },
+    "C": {
+     "max": 0.0,
+     "field": "thermal",
+     "at": "2040-01-01T00:00:00+08:00"
+    },
+    "kW": {
+     "max": 4.547473508864641e-13,
+     "field": "center",
+     "at": "2040-02-03T22:00:00+08:00"
+    },
+    "count": {
+     "max": 0.0,
+     "field": "ties",
+     "at": "quarter"
+    }
+   },
+   "observed": {
+    "train_capped_s": 0,
+    "infer_capped_s": 0,
+    "DX_s": 16848000.0,
+    "FC_s": 14500818.0,
+    "switches": 72,
+    "unmet_s": 40.0,
+    "shortfall_kWh": 1.2630888273700918,
+    "out_band_s": 0.0,
+    "cooling_satisfied": false,
+    "within_band": true,
+    "p50_15m_kW": 559.2876838501256,
+    "p95_15m_kW": 1227.140745532398,
+    "p99_15m_kW": 1343.201857278379,
+    "p50_hour_kW": 558.8092038980107,
+    "p95_hour_kW": 1217.9966882051804,
+    "p99_hour_kW": 1340.8804371869946
+   }
+  },
+  "REG-01/C/compat750.fresh": {
+   "run_id": "c8b01a37f71947d59ec2810a0f4ce65e",
+   "inputs": {
+    "binding": "3fcd5494f80f411498b6eaf042b25a25dbf6ef3d0160b0507799fca4bc936f13",
+    "hardware": "5f920642191b624985309c6f32bdc6a051d50db890af740de99f1e2882d4501a",
+    "site": "bea2e5f5f390fffb86896961b3a72f02d593839c927481b999cc6b6114fb4f73"
+   },
+   "business": "8cea053b04ee1cb040fa25da8c5a5c7f0a1b663ae63897d4008668bbb2a0c772",
+   "versions": {
+    "joint": "JP-1.3.2",
+    "assignment": "physical-slots-3",
+    "cluster": "components-1",
+    "non_gpu": "host-AC-2",
+    "checkpoint": "JP132-state-1",
+    "reference": "S8R2.1",
+    "ratio": "raw_ratio_v2",
+    "cooling": "cooling21/2.1.2",
+    "training": "Step7 revision + S01 F",
+    "formal": false
+   },
+   "prediction": "13db7247e75698c6c67ebbf3298644abc117fb046e9e6c446436b93d0ea07586",
+   "dependencies": "f5e8c66b20b583dc79fc7f3d1e0e951c581de47431c0be7775320bb1cd7f998d",
+   "selection": "4e41cacd593f84067751fb71a1e855d62b29f5a9cfa6c6207d8c3e123eac0524",
+   "ledger": "00851f2b9852c33a203b5242398460463c0ba94bfddb0ee50c55e0437cdff443",
+   "effective_rows": 282,
+   "processes": "audit/processes/results_C_compat750.json",
+   "receipt": "d61bfe5dda912ea3cc55d84f5be477005c4cd714c1bc640c6d8a42e7a151121c",
+   "seal": "232e8d91808f71f4584ccc7db6e322cefa29b30b8c2d8c04bb68eea88612da31",
+   "complete": "9a05c88e40801d4bdc7466e042b94c2473802f922a7c64841db7651f24d5a5eb",
+   "events": 290,
+   "executions": [
+    {
+     "pid": 3940,
+     "launcher": 46680,
+     "seconds": [
+      0,
+      259200
+     ],
+     "python": "3.12.14",
+     "elapsed_s": 9.943977699847892,
+     "peak_RSS": 208392192,
+     "commit_s": 0.16184079996310174,
+     "actual_calls": {
+      "L": 3,
+      "B_batch": 3,
+      "B_rows": 60,
+      "raw_reuse": 228,
+      "instance_hours": 288,
+      "meter_vectors": 216,
+      "training": 3,
+      "bound_points": 290,
+      "config_reads": 1,
+      "catalog_reads": 1,
+      "config_hits": 290,
+      "catalog_hits": 290,
+      "unavailable_state_fallbacks": 0
+     }
+    }
+   ]
+  },
+  "REG-01/C/compat750.physical": {
+   "track": "C/compat750",
+   "files": {
+    "segments.csv.gz": "8e79456c687808837c1cafe936755d3de393df1ac22500ec536f8a978a41941e",
+    "quarter.csv": "4f9c0ef786811c806a36972d6d35430cceb7ceda8c064961e3ce88509dba67f5",
+    "hour.csv": "317966b2b040f7deaf6105f1b7b44b80aa68bf04d6f9b8a9e90ccecf02c0b2cb",
+    "day.csv": "924ae18ed0c0463b72436f253d52c1cbd9a80d9ee42ae8db8e0fa9d492f81d52",
+    "month.csv": "f9353952323eefe859eb8c8622401285324df4c7ace031ff24014d7253787320"
+   },
+   "manifest": "8053c2ef047776bc61c1c461de5cdc40bccb8c359606bd28d7a2d225d4a39b2b",
+   "summary": "0745aa3a811125bf68ddc9c0214850fd8a0e06162ff176b855dc8e1577b86eba",
+   "fields": 92,
+   "excluded": [
+    "run_id"
+   ],
+   "max_error": 0,
+   "first_difference": "none",
+   "calendar": [
+    "2027-01-01T00:00:00+08:00",
+    "2027-01-04T00:00:00+08:00"
+   ],
+   "observed": {
+    "quarters": 288,
+    "hours": 72,
+    "center_kWh": 1083.3020779734454,
+    "mean_kW": 15.04586219407563,
+    "pue": 1.1299516648224586,
+    "load_factor": 0.9393421986652952,
+    "peak_15m_kW": 16.017445203094454,
+    "peak_15m_at": "2027-01-02T15:00:00+08:00",
+    "peak_15m_ties": 4,
+    "peak_hour_kW": 16.017445203094454,
+    "peak_hour_at": "2027-01-02T15:00:00+08:00",
+    "peak_hour_ties": 1
+   }
+  },
+  "REG-01/C/compat750.arithmetic": {
+   "source": "audit/independent_C_compat750.json",
+   "sha256": "d4c06c1e0ed86f42b55ee300c3d8b6854640b799fd2a8d4df790e91e22c5c1ed",
+   "generator": "b1dc1e827f93d86fa150bba4197112f2421705b0fbfbce20b5b3555ecabbea4e",
+   "events": 290,
+   "checked": {
+    "quarter": 288,
+    "hour": 72,
+    "day": 3,
+    "month": 1
+   },
+   "training_jobs": 3,
+   "clipped_kWh": {
+    "infer": 96.01250670752097,
+    "train": 44.641251315160446
+   },
+   "maximum_W": {
+    "infer": 990.0833937611219,
+    "train": 882.0105870187641
+   },
+   "min_C": 24.0,
+   "max_C": 24.0,
+   "checks": {
+    "ratio": 218,
+    "W": 660,
+    "s": 13462,
+    "kWh": 11821,
+    "C": 290,
+    "kW": 11611,
+    "count": 2
+   },
+   "max_abs": {
+    "ratio": {
+     "max": 4.440892098500626e-15,
+     "field": "pue",
+     "at": "total"
+    },
+    "W": {
+     "max": 0.0,
+     "field": "card",
+     "at": "2027-01-01T00:00:00+08:00"
+    },
+    "s": {
+     "max": 0.0,
+     "field": "active_gpu_s",
+     "at": "jobs"
+    },
+    "kWh": {
+     "max": 5.5706550483591855e-12,
+     "field": "known server",
+     "at": "2027-01-01T00:00:00+08:00"
+    },
+    "C": {
+     "max": 0.0,
+     "field": "thermal",
+     "at": "2027-01-01T00:00:00+08:00"
+    },
+    "kW": {
+     "max": 1.5987211554602254e-14,
+     "field": "mean",
+     "at": "total"
+    },
+    "count": {
+     "max": 0.0,
+     "field": "ties",
+     "at": "quarter"
+    }
+   },
+   "observed": {
+    "train_capped_s": 1310839,
+    "infer_capped_s": 2073600,
+    "DX_s": 0.0,
+    "FC_s": 259200.0,
+    "switches": 0,
+    "unmet_s": 0.0,
+    "shortfall_kWh": 0.0,
+    "out_band_s": 0.0,
+    "cooling_satisfied": true,
+    "within_band": true,
+    "p50_15m_kW": 15.192850311258015,
+    "p95_15m_kW": 16.000891281018898,
+    "p99_15m_kW": 16.017445203094454,
+    "p50_hour_kW": 15.192850311258015,
+    "p95_hour_kW": 15.990647164087484,
+    "p99_hour_kW": 16.01617561680872
+   }
+  },
+  "REG-01/C/rated.fresh": {
+   "run_id": "b3346ae9405041b694e9adf8b361d6d6",
+   "inputs": {
+    "binding": "67553e2930c4a8c3df40a4f64eebb70c19853f8bab219cf4c399b8b1c5acf914",
+    "hardware": "9e42994f32bb7fdb6b13f0dfff3b4673ce1e8d3bc3ce185b29729fa5502ccf17",
+    "site": "bea2e5f5f390fffb86896961b3a72f02d593839c927481b999cc6b6114fb4f73"
+   },
+   "business": "8cea053b04ee1cb040fa25da8c5a5c7f0a1b663ae63897d4008668bbb2a0c772",
+   "versions": {
+    "joint": "JP-1.3.2",
+    "assignment": "physical-slots-3",
+    "cluster": "components-1",
+    "non_gpu": "host-AC-2",
+    "checkpoint": "JP132-state-1",
+    "reference": "S8R2.1",
+    "ratio": "raw_ratio_v2",
+    "cooling": "cooling21/2.1.2",
+    "training": "Step7 revision + S01 F",
+    "formal": false
+   },
+   "prediction": "bd16428ac58685cc5debccaac3cecb60d29fb2e82eeb4dca200b50751dc07fcd",
+   "dependencies": "f5e8c66b20b583dc79fc7f3d1e0e951c581de47431c0be7775320bb1cd7f998d",
+   "selection": "4e41cacd593f84067751fb71a1e855d62b29f5a9cfa6c6207d8c3e123eac0524",
+   "ledger": "4009050f0e8b80bc1566cf97898befba340cfbd28743981851a6b2fd6fc02fbc",
+   "effective_rows": 282,
+   "processes": "audit/processes/results_C_rated.json",
+   "receipt": "e6f8bee1c1a9f77ec46cfe63ec8b51fa912e06f5c666a6fbeddadb57991ec71e",
+   "seal": "3850d526dab37720cc643a631c81781e05054cbc1b10946d81bddcb9fb7097da",
+   "complete": "de5ef1b2f5a9a1ba159b65fe472265219e6006f4f05138038e6dfd31b35c02dd",
+   "events": 290,
+   "executions": [
+    {
+     "pid": 56032,
+     "launcher": 15476,
+     "seconds": [
+      0,
+      259200
+     ],
+     "python": "3.12.14",
+     "elapsed_s": 13.808460800210014,
+     "peak_RSS": 207560704,
+     "commit_s": 0.22079050005413592,
+     "actual_calls": {
+      "L": 3,
+      "B_batch": 3,
+      "B_rows": 60,
+      "raw_reuse": 228,
+      "instance_hours": 288,
+      "meter_vectors": 216,
+      "training": 3,
+      "bound_points": 290,
+      "config_reads": 1,
+      "catalog_reads": 1,
+      "config_hits": 290,
+      "catalog_hits": 290,
+      "unavailable_state_fallbacks": 0
+     }
+    }
+   ]
+  },
+  "REG-01/C/rated.physical": {
+   "track": "C/rated",
+   "files": {
+    "segments.csv.gz": "55f274a66687e4f192aaf209d85f8ae1a8755ad7bda2ee9f5a0ea2787f77b354",
+    "quarter.csv": "69c089be4b33c8750b5ee78d3b285494567849b0fa5458a77cf54f1c61509c47",
+    "hour.csv": "df738dda610d8abb1e67c530bcce3036358157c4ddde5d47c5dd7f1148796b3a",
+    "day.csv": "f68ee42b15103b45e1a75cfa0fba5360ceaa6da679ffd8929d22e6b7e6835b93",
+    "month.csv": "d75398ebcd3d59c4eb7ea544e4b3e382e6fdeb7ba01bc6b07631fc1180898db6"
+   },
+   "manifest": "8053c2ef047776bc61c1c461de5cdc40bccb8c359606bd28d7a2d225d4a39b2b",
+   "summary": "416631e0c8dc44b861b90dd75beb690af5ea767220ccef9691ec30c96b3609ae",
+   "fields": 92,
+   "excluded": [
+    "run_id"
+   ],
+   "max_error": 0,
+   "first_difference": "none",
+   "calendar": [
+    "2027-01-01T00:00:00+08:00",
+    "2027-01-04T00:00:00+08:00"
+   ],
+   "observed": {
+    "quarters": 288,
+    "hours": 72,
+    "center_kWh": 1240.0079622807875,
+    "mean_kW": 17.222332809455384,
+    "pue": 1.1279268093045207,
+    "load_factor": 0.9365038879327682,
+    "peak_15m_kW": 18.39002809424725,
+    "peak_15m_at": "2027-01-02T16:00:00+08:00",
+    "peak_15m_ties": 4,
+    "peak_hour_kW": 18.39002809424725,
+    "peak_hour_at": "2027-01-02T16:00:00+08:00",
+    "peak_hour_ties": 1
+   }
+  },
+  "REG-01/C/rated.arithmetic": {
+   "source": "audit/independent_C_rated.json",
+   "sha256": "f7e5b29f345b363ab1dea9d84b7600b46bade6360fa76dfe0d7cd069e9bc3cd9",
+   "generator": "b1dc1e827f93d86fa150bba4197112f2421705b0fbfbce20b5b3555ecabbea4e",
+   "events": 290,
+   "checked": {
+    "quarter": 288,
+    "hour": 72,
+    "day": 3,
+    "month": 1
+   },
+   "training_jobs": 3,
+   "clipped_kWh": {
+    "infer": 0.0,
+    "train": 0.0
+   },
+   "maximum_W": {
+    "infer": 990.0833937611219,
+    "train": 882.0105870187641
+   },
+   "min_C": 24.0,
+   "max_C": 24.0,
+   "checks": {
+    "ratio": 218,
+    "W": 660,
+    "s": 13462,
+    "kWh": 11821,
+    "C": 290,
+    "kW": 6391,
+    "count": 2
+   },
+   "max_abs": {
+    "ratio": {
+     "max": 1.3322676295501878e-15,
+     "field": "pue",
+     "at": "total"
+    },
+    "W": {
+     "max": 0.0,
+     "field": "card",
+     "at": "2027-01-01T00:00:00+08:00"
+    },
+    "s": {
+     "max": 0.0,
+     "field": "active_gpu_s",
+     "at": "jobs"
+    },
+    "kWh": {
+     "max": 2.1600499167107046e-12,
+     "field": "known server",
+     "at": "2027-01-01T00:00:00+08:00"
+    },
+    "C": {
+     "max": 0.0,
+     "field": "thermal",
+     "at": "2027-01-01T00:00:00+08:00"
+    },
+    "kW": {
+     "max": 2.4868995751603507e-14,
+     "field": "mean",
+     "at": "total"
+    },
+    "count": {
+     "max": 0.0,
+     "field": "ties",
+     "at": "quarter"
+    }
+   },
+   "observed": {
+    "train_capped_s": 0,
+    "infer_capped_s": 0,
+    "DX_s": 0.0,
+    "FC_s": 259200.0,
+    "switches": 0,
+    "unmet_s": 0.0,
+    "shortfall_kWh": 0.0,
+    "out_band_s": 0.0,
+    "cooling_satisfied": true,
+    "within_band": true,
+    "p50_15m_kW": 17.443658498036868,
+    "p95_15m_kW": 18.304779823138162,
+    "p99_15m_kW": 18.39002809424725,
+    "p50_hour_kW": 17.443658498036868,
+    "p95_hour_kW": 18.274950048163532,
+    "p99_hour_kW": 18.364531599182726
+   }
+  },
+  "REG-01/D/compat750.fresh": {
+   "run_id": "b86f7acdfc664bca8b0a22b2334d9b28",
+   "inputs": {
+    "binding": "e8311be9918d2b2c55fb23f865d1779ebd4b2103cacd253576f52580cedcda2f",
+    "hardware": "2f1f0365bb11e183b7c61e17bb8b213e43be1cb693aef473458085dd28320163",
+    "site": "4f6c7bdba41c07c89fbe3ac09a946414added8dc5eebdd680fe876cf7511cbe8"
+   },
+   "business": "202d2e0b6ba3eab1a47085445c149c4e9b29adbe6abc6242d5dbe8edf2852838",
+   "versions": {
+    "joint": "JP-1.3.2",
+    "assignment": "physical-slots-3",
+    "cluster": "components-1",
+    "non_gpu": "host-AC-2",
+    "checkpoint": "JP132-state-1",
+    "reference": "S8R2.1",
+    "ratio": "raw_ratio_v2",
+    "cooling": "cooling21/2.1.2",
+    "training": "Step7 revision + S01 F",
+    "formal": false
+   },
+   "prediction": "ec7ce1adb9f4de9bf74971008aea68f24ce455e9a110d615d06e3d4278731498",
+   "dependencies": "f5e8c66b20b583dc79fc7f3d1e0e951c581de47431c0be7775320bb1cd7f998d",
+   "selection": "e073877a3f7abb3313a998cf602b1f27e6e230b4ad0e4e64c11caab1c1f754df",
+   "ledger": "518f50c339aaef56a7b9a193244157ceee130824858728dacffcb4f272af5fde",
+   "effective_rows": 210,
+   "processes": "audit/processes/results_D_compat750.json",
+   "receipt": "d87789959dfa51729f0fafddce0b463cacf83c34deadbf761a7dd1dd95ae82fb",
+   "seal": "63b8c2824637046d0e1eb8ba56477750f3803f42b35c41b9f265fb9ebefc9e6c",
+   "complete": "a4424bf7d059ff649cee5a41ea459c5fad2639520f57e6be6fb2ccfd99bd2580",
+   "events": 304,
+   "executions": [
+    {
+     "pid": 41032,
+     "launcher": 56672,
+     "seconds": [
+      0,
+      259200
+     ],
+     "python": "3.12.14",
+     "elapsed_s": 20.127204899908975,
+     "peak_RSS": 218693632,
+     "commit_s": 0.31600049999542534,
+     "actual_calls": {
+      "L": 1,
+      "B_batch": 1,
+      "B_rows": 60,
+      "raw_reuse": 372,
+      "instance_hours": 432,
+      "meter_vectors": 72,
+      "training": 5,
+      "bound_points": 304,
+      "config_reads": 1,
+      "catalog_reads": 1,
+      "config_hits": 304,
+      "catalog_hits": 304,
+      "unavailable_state_fallbacks": 0
+     }
+    }
+   ]
+  },
+  "REG-01/D/compat750.physical": {
+   "track": "D/compat750",
+   "files": {
+    "segments.csv.gz": "57f09bad81498362302aad5109542625071b32317bdafa8ea04c0718c3bd79e4",
+    "quarter.csv": "afcf7d78ca897c7efb8cae0a883f7cab938504607b8769eb817e12425328c770",
+    "hour.csv": "e33fdddd181e45fef301b4b933695ae2f2a092858a6092dee3a4e32b37f27df6",
+    "day.csv": "67229a0842dc106e20b7da01f4816829d58e181c6d1ec32a40f0caabf95e2173",
+    "month.csv": "76a23245ccb184a32be5899e0070da9441c93ed47de86739cc95e2ac49578695"
+   },
+   "manifest": "8053c2ef047776bc61c1c461de5cdc40bccb8c359606bd28d7a2d225d4a39b2b",
+   "summary": "916588a14fe81c46459224c802117946f276ca2e42dfe8c487c26f26d5f6d6a1",
+   "fields": 92,
+   "excluded": [
+    "run_id"
+   ],
+   "max_error": 0,
+   "first_difference": "none",
+   "calendar": [
+    "2029-01-01T00:00:00+08:00",
+    "2029-01-04T00:00:00+08:00"
+   ],
+   "observed": {
+    "quarters": 288,
+    "hours": 72,
+    "center_kWh": 5818.712228324506,
+    "mean_kW": 80.81544761561814,
+    "pue": 1.150940773463441,
+    "load_factor": 0.4900294385693496,
+    "peak_15m_kW": 164.91957677391872,
+    "peak_15m_at": "2029-01-01T03:00:00+08:00",
+    "peak_15m_ties": 1,
+    "peak_hour_kW": 127.82748534920177,
+    "peak_hour_at": "2029-01-01T10:00:00+08:00",
+    "peak_hour_ties": 1
+   }
+  },
+  "REG-01/D/compat750.arithmetic": {
+   "source": "audit/independent_D_compat750.json",
+   "sha256": "fcab61e085aa40733a1eebcff36c49a378d61c6102a62dacf9edba16dd4837fd",
+   "generator": "b1dc1e827f93d86fa150bba4197112f2421705b0fbfbce20b5b3555ecabbea4e",
+   "events": 304,
+   "checked": {
+    "quarter": 288,
+    "hour": 72,
+    "day": 3,
+    "month": 1
+   },
+   "training_jobs": 8,
+   "clipped_kWh": {
+    "infer": 129.12784048761728,
+    "train": 0.0
+   },
+   "maximum_W": {
+    "infer": 989.0808833927036,
+    "train": 734.1772345949898
+   },
+   "min_C": 24.0,
+   "max_C": 24.0,
+   "checks": {
+    "ratio": 74,
+    "W": 236,
+    "s": 13560,
+    "kWh": 11863,
+    "C": 304,
+    "kW": 6699,
+    "count": 2
+   },
+   "max_abs": {
+    "ratio": {
+     "max": 2.6645352591003757e-15,
+     "field": "pue",
+     "at": "total"
+    },
+    "W": {
+     "max": 0.0,
+     "field": "card",
+     "at": "2029-01-01T00:00:00+08:00"
+    },
+    "s": {
+     "max": 0.0,
+     "field": "active_gpu_s",
+     "at": "jobs"
+    },
+    "kWh": {
+     "max": 2.2737367544323206e-11,
+     "field": "known server",
+     "at": "2029-01-01T00:00:00+08:00"
+    },
+    "C": {
+     "max": 0.0,
+     "field": "thermal",
+     "at": "2029-01-01T00:00:00+08:00"
+    },
+    "kW": {
+     "max": 9.947598300641403e-14,
+     "field": "mean",
+     "at": "total"
+    },
+    "count": {
+     "max": 0.0,
+     "field": "ties",
+     "at": "quarter"
+    }
+   },
+   "observed": {
+    "train_capped_s": 0,
+    "infer_capped_s": 3110400,
+    "DX_s": 0.0,
+    "FC_s": 259200.0,
+    "switches": 0,
+    "unmet_s": 0.0,
+    "shortfall_kWh": 0.0,
+    "out_band_s": 0.0,
+    "cooling_satisfied": true,
+    "within_band": true,
+    "p50_15m_kW": 68.23933233065108,
+    "p95_15m_kW": 116.17986962908593,
+    "p99_15m_kW": 152.5874496502687,
+    "p50_hour_kW": 78.73243784591834,
+    "p95_hour_kW": 116.23829778229339,
+    "p99_hour_kW": 126.86076039842389
+   }
+  },
+  "REG-01/D/rated.fresh": {
+   "run_id": "70b3fa7a27ee4646b15a7a5be2aeb733",
+   "inputs": {
+    "binding": "e507c5ac7ce8d01524bce4b3f9a61ffb9471d8546db585ba2564bef17c78ed7a",
+    "hardware": "9d47451fcefc050728b0714e152ea658a19461f7ca4a6ab8d5835cde20d67943",
+    "site": "4f6c7bdba41c07c89fbe3ac09a946414added8dc5eebdd680fe876cf7511cbe8"
+   },
+   "business": "202d2e0b6ba3eab1a47085445c149c4e9b29adbe6abc6242d5dbe8edf2852838",
+   "versions": {
+    "joint": "JP-1.3.2",
+    "assignment": "physical-slots-3",
+    "cluster": "components-1",
+    "non_gpu": "host-AC-2",
+    "checkpoint": "JP132-state-1",
+    "reference": "S8R2.1",
+    "ratio": "raw_ratio_v2",
+    "cooling": "cooling21/2.1.2",
+    "training": "Step7 revision + S01 F",
+    "formal": false
+   },
+   "prediction": "b675cb883ebb0c972dd0a28c393a056770473aa7ec137692b6bdf45f73583fdd",
+   "dependencies": "f5e8c66b20b583dc79fc7f3d1e0e951c581de47431c0be7775320bb1cd7f998d",
+   "selection": "e073877a3f7abb3313a998cf602b1f27e6e230b4ad0e4e64c11caab1c1f754df",
+   "ledger": "80650ef4b1739ae2c128f87570d26a04176de9f3380d8c2e61337a7ee53f32da",
+   "effective_rows": 210,
+   "processes": "audit/processes/results_D_rated.json",
+   "receipt": "90f66df966e6ffb4416c1a6991f8bd55527509742a75feb74bba1b1244825ff8",
+   "seal": "6af4626427c97e01ea80342f0521918b234667102ec3f2c10b0612f79f211774",
+   "complete": "ae0ee7f008d4c01ccebd6a4057f2797f2bba35d62a6d5d1e4910ad49790a8706",
+   "events": 304,
+   "executions": [
+    {
+     "pid": 27580,
+     "launcher": 15660,
+     "seconds": [
+      0,
+      259200
+     ],
+     "python": "3.12.14",
+     "elapsed_s": 22.566476000007242,
+     "peak_RSS": 216666112,
+     "commit_s": 0.40820599999278784,
+     "actual_calls": {
+      "L": 1,
+      "B_batch": 1,
+      "B_rows": 60,
+      "raw_reuse": 372,
+      "instance_hours": 432,
+      "meter_vectors": 72,
+      "training": 5,
+      "bound_points": 304,
+      "config_reads": 1,
+      "catalog_reads": 1,
+      "config_hits": 304,
+      "catalog_hits": 304,
+      "unavailable_state_fallbacks": 0
+     }
+    }
+   ]
+  },
+  "REG-01/D/rated.physical": {
+   "track": "D/rated",
+   "files": {
+    "segments.csv.gz": "18501c8a08245d765e285d531a92e621968429f7092f38e927597c102efb14e4",
+    "quarter.csv": "5ea11ee0356090d5ec0ef9d4c4328bf850a7554821940b17b5ac1dd357dff758",
+    "hour.csv": "97b940109ca93fe7170d3fc8f6997f408b9558c972aa499f20c8391e24b6a70e",
+    "day.csv": "22a981b2043f4628777886ee25d4e48f15bd20543ff3768e18920d9e3f610365",
+    "month.csv": "775fe2d1a7ec6c6e7b83bf22bfd8253256486874770a046c3a282c5a443346ea"
+   },
+   "manifest": "8053c2ef047776bc61c1c461de5cdc40bccb8c359606bd28d7a2d225d4a39b2b",
+   "summary": "6efacf438dba614f742acf5b9b8f5bf9ded31c7c387ae3d88021c455c23441a4",
+   "fields": 92,
+   "excluded": [
+    "run_id"
+   ],
+   "max_error": 0,
+   "first_difference": "none",
+   "calendar": [
+    "2029-01-01T00:00:00+08:00",
+    "2029-01-04T00:00:00+08:00"
+   ],
+   "observed": {
+    "quarters": 288,
+    "hours": 72,
+    "center_kWh": 5962.702178309496,
+    "mean_kW": 82.81530803207633,
+    "pue": 1.1500480488476765,
+    "load_factor": 0.4978212065578759,
+    "peak_15m_kW": 166.35552471678074,
+    "peak_15m_at": "2029-01-01T03:00:00+08:00",
+    "peak_15m_ties": 1,
+    "peak_hour_kW": 130.2428740259176,
+    "peak_hour_at": "2029-01-01T10:00:00+08:00",
+    "peak_hour_ties": 1
+   }
+  },
+  "REG-01/D/rated.arithmetic": {
+   "source": "audit/independent_D_rated.json",
+   "sha256": "6013d06b7f95a5681a1487cfd4e6bf89a182874098ed97b58db24a9959af9437",
+   "generator": "b1dc1e827f93d86fa150bba4197112f2421705b0fbfbce20b5b3555ecabbea4e",
+   "events": 304,
+   "checked": {
+    "quarter": 288,
+    "hour": 72,
+    "day": 3,
+    "month": 1
+   },
+   "training_jobs": 8,
+   "clipped_kWh": {
+    "infer": 0.0,
+    "train": 0.0
+   },
+   "maximum_W": {
+    "infer": 989.0808833927036,
+    "train": 734.1772345949898
+   },
+   "min_C": 24.0,
+   "max_C": 24.0,
+   "checks": {
+    "ratio": 74,
+    "W": 236,
+    "s": 13560,
+    "kWh": 11863,
+    "C": 304,
+    "kW": 6699,
+    "count": 2
+   },
+   "max_abs": {
+    "ratio": {
+     "max": 3.1086244689504383e-15,
+     "field": "pue",
+     "at": "total"
+    },
+    "W": {
+     "max": 0.0,
+     "field": "card",
+     "at": "2029-01-01T00:00:00+08:00"
+    },
+    "s": {
+     "max": 0.0,
+     "field": "active_gpu_s",
+     "at": "jobs"
+    },
+    "kWh": {
+     "max": 1.3642420526593924e-11,
+     "field": "known it",
+     "at": "2029-01-01T00:00:00+08:00"
+    },
+    "C": {
+     "max": 0.0,
+     "field": "thermal",
+     "at": "2029-01-01T00:00:00+08:00"
+    },
+    "kW": {
+     "max": 2.842170943040401e-14,
+     "field": "peak",
+     "at": "quarter"
+    },
+    "count": {
+     "max": 0.0,
+     "field": "ties",
+     "at": "quarter"
+    }
+   },
+   "observed": {
+    "train_capped_s": 0,
+    "infer_capped_s": 0,
+    "DX_s": 0.0,
+    "FC_s": 259200.0,
+    "switches": 0,
+    "unmet_s": 0.0,
+    "shortfall_kWh": 0.0,
+    "out_band_s": 0.0,
+    "cooling_satisfied": true,
+    "within_band": true,
+    "p50_15m_kW": 70.32803551424377,
+    "p95_15m_kW": 118.23062706865971,
+    "p99_15m_kW": 154.98375311990978,
+    "p50_hour_kW": 81.03134120480166,
+    "p95_hour_kW": 118.67395516010669,
+    "p99_hour_kW": 128.5807461541035
+   }
+  },
+  "REG-02/A/compat750_resume": {
+   "source": "audit/restart.json",
+   "sha256": "b856fe8e90ef8967c80dc7b19e78d8837512f9d511bfe7b0dc96a026e8f902ac",
+   "track": "A/compat750",
+   "compared": [
+    [
+     259200,
+     0,
+     11,
+     0
+    ],
+    [
+     604800,
+     0,
+     16,
+     0
+    ],
+    [
+     2678400,
+     0,
+     11,
+     0
+    ],
+    [
+     5097600,
+     0,
+     19,
+     0
+    ],
+    [
+     7776000,
+     0,
+     11,
+     0
+    ],
+    [
+     10368000,
+     0,
+     11,
+     0
+    ],
+    [
+     13046400,
+     0,
+     17,
+     0
+    ],
+    [
+     15638400,
+     0,
+     17,
+     0
+    ],
+    [
+     15724800,
+     0,
+     12,
+     0
+    ],
+    [
+     18316800,
+     0,
+     19,
+     0
+    ],
+    [
+     20995200,
+     0,
+     13,
+     0
+    ],
+    [
+     23587200,
+     0,
+     13,
+     0
+    ],
+    [
+     26265600,
+     0,
+     17,
+     0
+    ],
+    [
+     28857600,
+     0,
+     18,
+     0
+    ],
+    [
+     31536000,
+     0,
+     22,
+     0
+    ]
+   ],
+   "max_error": 0,
+   "workers": [
+    1788,
+    47212
+   ],
+   "starts": [
+    0,
+    15724800
+   ],
+   "cuts": {
+    "2025-07-02T00:00:00+08:00": {
+     "jobs": 12,
+     "age_s_max": 554100,
+     "phase_us": 0,
+     "quarter_s": 0
+    }
+   },
+   "events": 87776
+  },
+  "REG-02/A/rated_resume": {
+   "source": "audit/restart.json",
+   "sha256": "b856fe8e90ef8967c80dc7b19e78d8837512f9d511bfe7b0dc96a026e8f902ac",
+   "track": "A/rated",
+   "compared": [
+    [
+     259200,
+     0,
+     11,
+     0
+    ],
+    [
+     604800,
+     0,
+     16,
+     0
+    ],
+    [
+     2678400,
+     0,
+     11,
+     0
+    ],
+    [
+     5097600,
+     0,
+     19,
+     0
+    ],
+    [
+     7776000,
+     0,
+     11,
+     0
+    ],
+    [
+     10368000,
+     0,
+     11,
+     0
+    ],
+    [
+     13046400,
+     0,
+     17,
+     0
+    ],
+    [
+     15638400,
+     0,
+     17,
+     0
+    ],
+    [
+     15724800,
+     0,
+     12,
+     0
+    ],
+    [
+     18316800,
+     0,
+     19,
+     0
+    ],
+    [
+     20995200,
+     0,
+     13,
+     0
+    ],
+    [
+     23587200,
+     0,
+     13,
+     0
+    ],
+    [
+     26265600,
+     0,
+     17,
+     0
+    ],
+    [
+     28857600,
+     0,
+     18,
+     0
+    ],
+    [
+     31536000,
+     0,
+     22,
+     0
+    ]
+   ],
+   "max_error": 0,
+   "workers": [
+    4016,
+    53756
+   ],
+   "starts": [
+    0,
+    15724800
+   ],
+   "cuts": {
+    "2025-07-02T00:00:00+08:00": {
+     "jobs": 12,
+     "age_s_max": 554100,
+     "phase_us": 0,
+     "quarter_s": 0
+    }
+   },
+   "events": 87776
+  },
+  "REG-02/B/compat750_resume": {
+   "source": "audit/restart.json",
+   "sha256": "b856fe8e90ef8967c80dc7b19e78d8837512f9d511bfe7b0dc96a026e8f902ac",
+   "track": "B/compat750",
+   "compared": [
+    [
+     259200,
+     0,
+     0,
+     0
+    ],
+    [
+     604800,
+     0,
+     1,
+     0
+    ],
+    [
+     2678400,
+     0,
+     0,
+     0
+    ],
+    [
+     5097600,
+     0,
+     1,
+     0
+    ],
+    [
+     5184000,
+     0,
+     1,
+     0
+    ],
+    [
+     7862400,
+     0,
+     1,
+     0
+    ],
+    [
+     10454400,
+     0,
+     1,
+     0
+    ],
+    [
+     13132800,
+     0,
+     2,
+     0
+    ],
+    [
+     15724800,
+     0,
+     1,
+     0
+    ],
+    [
+     18403200,
+     0,
+     1,
+     0
+    ],
+    [
+     21081600,
+     0,
+     4,
+     0
+    ],
+    [
+     23673600,
+     0,
+     4,
+     0
+    ],
+    [
+     26352000,
+     0,
+     3,
+     0
+    ],
+    [
+     28944000,
+     0,
+     4,
+     0
+    ],
+    [
+     31622400,
+     0,
+     0,
+     0
+    ]
+   ],
+   "max_error": 0,
+   "workers": [
+    53700,
+    41132,
+    46724
+   ],
+   "starts": [
+    0,
+    5097600,
+    5184000
+   ],
+   "cuts": {
+    "2040-02-29T00:00:00+08:00": {
+     "jobs": 1,
+     "age_s_max": 548820,
+     "phase_us": 0,
+     "quarter_s": 0
+    },
+    "2040-03-01T00:00:00+08:00": {
+     "jobs": 1,
+     "age_s_max": 46020,
+     "phase_us": 0,
+     "quarter_s": 0
+    }
+   },
+   "events": 41567
+  },
+  "REG-02/B/rated_resume": {
+   "source": "audit/restart.json",
+   "sha256": "b856fe8e90ef8967c80dc7b19e78d8837512f9d511bfe7b0dc96a026e8f902ac",
+   "track": "B/rated",
+   "compared": [
+    [
+     259200,
+     0,
+     0,
+     0
+    ],
+    [
+     604800,
+     0,
+     1,
+     0
+    ],
+    [
+     2678400,
+     0,
+     0,
+     0
+    ],
+    [
+     5097600,
+     0,
+     1,
+     0
+    ],
+    [
+     5184000,
+     0,
+     1,
+     0
+    ],
+    [
+     7862400,
+     0,
+     1,
+     0
+    ],
+    [
+     10454400,
+     0,
+     1,
+     0
+    ],
+    [
+     13132800,
+     0,
+     2,
+     0
+    ],
+    [
+     15724800,
+     0,
+     1,
+     0
+    ],
+    [
+     18403200,
+     0,
+     1,
+     0
+    ],
+    [
+     21081600,
+     0,
+     4,
+     0
+    ],
+    [
+     23673600,
+     0,
+     4,
+     0
+    ],
+    [
+     26352000,
+     0,
+     3,
+     0
+    ],
+    [
+     28944000,
+     0,
+     4,
+     0
+    ],
+    [
+     31622400,
+     0,
+     0,
+     0
+    ]
+   ],
+   "max_error": 0,
+   "workers": [
+    33092,
+    31944,
+    45396
+   ],
+   "starts": [
+    0,
+    5097600,
+    5184000
+   ],
+   "cuts": {
+    "2040-02-29T00:00:00+08:00": {
+     "jobs": 1,
+     "age_s_max": 548820,
+     "phase_us": 0,
+     "quarter_s": 0
+    },
+    "2040-03-01T00:00:00+08:00": {
+     "jobs": 1,
+     "age_s_max": 46020,
+     "phase_us": 0,
+     "quarter_s": 0
+    }
+   },
+   "events": 41567
+  },
+  "REG-02/order": {
+   "source": "audit/core/order.json",
+   "sha256": "d20a1e8e7245b59ba546132580b679f1244fced00eb3a9ed9c0c03ed198f775d",
+   "status": "PASS",
+   "events": 290,
+   "maximum": 0,
+   "equal": [
+    "quarter",
+    "hour",
+    "day",
+    "month"
+   ],
+   "hosts": {
+    "H01": 2710.114894204311,
+    "H02": 170,
+    "H03": 3350.0,
+    "H04": 3350.0,
+    "H05": 170
+   },
+   "groups": [
+    "Batch",
+    "Live",
+    "Mixed"
+   ],
+   "detail": true,
+   "cache_hit": false,
+   "quarter": "4f9c0ef786811c806a36972d6d35430cceb7ceda8c064961e3ce88509dba67f5"
+  },
+  "REG-02/detail": {
+   "events": 294,
+   "hosts": 5,
+   "maximum_W": 0.0,
+   "segments": "2a6205570c448285db455291647fb8891559c7557da283d334e65e5c85b4ec49"
+  },
+  "REG-02/cache": {
+   "source": "audit/state/proof.json",
+   "sha256": "3a7ecb7d0c77ac9936415439bb2dda57a275146c5d0835200a0bba9902c7ebc3",
+   "events": 294,
+   "cold": false,
+   "warm": true,
+   "cache_identity": "8cea053b04ee1cb040fa25da8c5a5c7f0a1b663ae63897d4008668bbb2a0c772",
+   "matched": [
+    [
+     86400,
+     0,
+     1,
+     0
+    ],
+    [
+     104476,
+     1000000,
+     1,
+     76
+    ],
+    [
+     104477,
+     2000000,
+     1,
+     77
+    ],
+    [
+     104478,
+     3000000,
+     1,
+     78
+    ],
+    [
+     172800,
+     0,
+     1,
+     0
+    ],
+    [
+     212571,
+     1000000,
+     1,
+     171
+    ],
+    [
+     212572,
+     2000000,
+     1,
+     172
+    ],
+    [
+     212573,
+     3000000,
+     1,
+     173
+    ],
+    [
+     259200,
+     0,
+     1,
+     0
+    ]
+   ]
+  },
+  "REG-02/step1": {
+   "source": "audit/state/proof.json",
+   "sha256": "3a7ecb7d0c77ac9936415439bb2dda57a275146c5d0835200a0bba9902c7ebc3",
+   "events": 297,
+   "direct_sha256": "049927e007d14915dee70f15ab77a0f89fdf333f757af02b34294c2f5b5adb34",
+   "max_kW": 0.0,
+   "public_runs": {
+    "daily": 290,
+    "irregular": 297
+   }
+  },
+  "REG-03/C": {
+   "source": "audit/core/change3.json",
+   "sha256": "1eede81b669231abe8502f2fa6e9573ebdcd847180cab252c49e66c26fd782c2",
+   "run_id": "c8b01a37f71947d59ec2810a0f4ce65e",
+   "jobs": [
+    [
+     "C1",
+     108076,
+     1
+    ],
+    [
+     "C2",
+     0,
+     2
+    ]
+   ]
+  },
+  "REG-03/boundaries": {
+   "source": "audit/core/seconds.json",
+   "sha256": "4713bed0f3a19752d6537e1cc1f1360308e97a42cf250d956748ab2369473747",
+   "seconds": [
+    {
+     "offset": 86399,
+     "actual_job": "C1",
+     "age_s": 89999,
+     "seconds": 1
+    },
+    {
+     "offset": 86400,
+     "actual_job": "C1",
+     "age_s": 90000,
+     "seconds": 1
+    },
+    {
+     "offset": 86401,
+     "actual_job": "C1",
+     "age_s": 90001,
+     "seconds": 1
+    },
+    {
+     "offset": 104476,
+     "actual_job": "C1",
+     "age_s": 108076,
+     "seconds": 1
+    },
+    {
+     "offset": 104477,
+     "actual_job": "C2",
+     "age_s": 0,
+     "seconds": 1
+    },
+    {
+     "offset": 104478,
+     "actual_job": "C2",
+     "age_s": 1,
+     "seconds": 1
+    },
+    {
+     "offset": 172799,
+     "actual_job": "C2",
+     "age_s": 68322,
+     "seconds": 1
+    },
+    {
+     "offset": 172800,
+     "actual_job": "C2",
+     "age_s": 68323,
+     "seconds": 1
+    },
+    {
+     "offset": 172801,
+     "actual_job": "C2",
+     "age_s": 68324,
+     "seconds": 1
+    },
+    {
+     "offset": 212571,
+     "actual_job": "C2",
+     "age_s": 108094,
+     "seconds": 1
+    },
+    {
+     "offset": 212572,
+     "actual_job": "C3",
+     "age_s": 0,
+     "seconds": 1
+    },
+    {
+     "offset": 212573,
+     "actual_job": "C3",
+     "age_s": 1,
+     "seconds": 1
+    }
+   ]
+  },
+  "REG-03/windows": {
+   "windows": {
+    "116": {
+     "start": "2027-01-02T05:00:00+08:00",
+     "node_s": 1800,
+     "gpu_s": 5323,
+     "segments": 2
+    },
+    "236": {
+     "start": "2027-01-03T11:00:00+08:00",
+     "node_s": 1072,
+     "gpu_s": 3216,
+     "segments": 2
+    }
+   },
+   "quarter": "4f9c0ef786811c806a36972d6d35430cceb7ceda8c064961e3ce88509dba67f5"
+  },
+  "REG-03/A": {
+   "source": "audit/biz/A_baseline_2025",
+   "sha256": "67edc6f3068f503ca90bfa97c4d75e1d0a5e7c3952861201123778b0c57137a2",
+   "active": 38930,
+   "placements": "5e79a80255d39e7b270d996ad53dfab895746407460c67e9eff709557c324fb3",
+   "metered": "334dcb83195d05999a85b65f3b21e28e8b2807c12fa988859b5f647167dca9de",
+   "opening_running": 14,
+   "at_origin": 1,
+   "closing_running": 22,
+   "closing_queue": 147,
+   "queue": "29ffe8cdd348832860eac953724a283d954e7a7627417e2da2335309fe1fd3f0"
+  },
+  "REG-03/B": {
+   "source": "audit/biz/B_leap_2040",
+   "sha256": "c9ffcdb37b7aa4b8566209e9e20ad07210743c106104b832400438d0108487d7",
+   "active": 4863,
+   "placements": "f6fb1a90a1b43ab03209dca2e0ca07b03b2e3ce12e8596dd6aac26c23157619e",
+   "metered": "8ed0d194745fb0137dee2a06a962a6efe1c2ed58153fb39c5c32cb4200543fd4",
+   "spare_per_window": 4,
+   "leap_quarters": 96,
+   "observed_quarters": 35136
+  },
+  "REG-03/D": {
+   "source": "audit/biz/custom_example",
+   "sha256": "f1f369f47662c6fb0b31ea1d65da7bbd3eab6d7d535f026b72743887e5f1fe31",
+   "active": 8,
+   "placements": "75dcda8f3497f747a69571fafefa8b7920777a4473f045dddcb6ce296e06e039",
+   "metered": "ebb69c659fe7f8d8af296d9bd3ce4d73572f460b003f73c0426370a063b101cf",
+   "hours": 72,
+   "raw": 727,
+   "rejected": 189,
+   "excluded": "e12d10baa6d1ef180483566adaf52fbfce3d5285bfebb6cfa5a092f63d0c5790"
+  },
+  "REG-05/cpu": {
+   "source": "logs/cpu11.json",
+   "digest": "5df44397e659ff01ee00704791a480d14a0d597533eb79e5a3e66cb5d1c19d96",
+   "output": {
+    "status": "PASS",
+    "mode": "C_compat750_observations",
+    "server_kW": {
+     "reference": 11.600229788408623,
+     "CPU": 11.680229788408623
+    },
+    "sha256": {
+     "user.json": "73019c5bbf41c1582c8a7f5dad498d1bb1a4af8c17b1fc4146e4a6a92b2958ee",
+     "user_cases.json": "0a900daf51959fd8ef89921a5fc53e22534021ea062eea7353ee32f938166d63"
+    }
+   }
+  },
+  "REG-05/partial": {
+   "source": "logs/partial11.json",
+   "digest": "cac303fbd58abc721f8f0fac56b89afce1ac3511baeca939fb3a57005533f65d",
+   "output": {
+    "status": "PASS",
+    "mode": "check_export",
+    "input_sha256": "e792ff709f0407811ccbade93ab4f0d9134d4df1c18fd3dc642626bbe0cba3a8",
+    "cases": 7,
+    "windows": 35,
+    "components": 7
+   }
+  },
+  "REG-04/control.server": {
+   "source": "audit/partial_windows.json",
+   "sha256": "e792ff709f0407811ccbade93ab4f0d9134d4df1c18fd3dc642626bbe0cba3a8",
+   "refs": {
+    "events.json.gz": "9e6037f448fbee5ad2c0672d7ec099cf4332431f6b3eb2bb40cfa26c76dea93d",
+    "quarter.csv": "d2dccd936d305562635e1df36cebb39e0673176a73006f14a3c00bda4543f544",
+    "hour.csv": "2228e723d8266f62183964c9a9f86c1bd1213a2330ee2137b71b62b032d5eff5"
+   },
+   "windows": [
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 2.9000574471021556,
+     "known_kWh": 2.9000574471021556,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:15:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 2.9000574471021556,
+     "known_kWh": 2.9000574471021556,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:30:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 2.9000574471021556,
+     "known_kWh": 2.9000574471021556,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:45:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 2.9000574471021556,
+     "known_kWh": 2.9000574471021556,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 3600,
+     "complete_kWh": 11.600229788408623,
+     "known_kWh": 11.600229788408623,
+     "valid_s": 3600.0
+    }
+   ]
+  },
+  "REG-04/control.shared": {
+   "source": "audit/partial_windows.json",
+   "sha256": "e792ff709f0407811ccbade93ab4f0d9134d4df1c18fd3dc642626bbe0cba3a8",
+   "refs": {
+    "events.json.gz": "9e6037f448fbee5ad2c0672d7ec099cf4332431f6b3eb2bb40cfa26c76dea93d",
+    "quarter.csv": "d2dccd936d305562635e1df36cebb39e0673176a73006f14a3c00bda4543f544",
+    "hour.csv": "2228e723d8266f62183964c9a9f86c1bd1213a2330ee2137b71b62b032d5eff5"
+   },
+   "windows": [
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.44008250000000004,
+     "known_kWh": 0.44008250000000004,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:15:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.44008250000000004,
+     "known_kWh": 0.44008250000000004,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:30:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.44008250000000004,
+     "known_kWh": 0.44008250000000004,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:45:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.44008250000000004,
+     "known_kWh": 0.44008250000000004,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 3600,
+     "complete_kWh": 1.7603300000000002,
+     "known_kWh": 1.7603300000000002,
+     "valid_s": 3600.0
+    }
+   ]
+  },
+  "REG-04/control.it": {
+   "source": "audit/partial_windows.json",
+   "sha256": "e792ff709f0407811ccbade93ab4f0d9134d4df1c18fd3dc642626bbe0cba3a8",
+   "refs": {
+    "events.json.gz": "9e6037f448fbee5ad2c0672d7ec099cf4332431f6b3eb2bb40cfa26c76dea93d",
+    "quarter.csv": "d2dccd936d305562635e1df36cebb39e0673176a73006f14a3c00bda4543f544",
+    "hour.csv": "2228e723d8266f62183964c9a9f86c1bd1213a2330ee2137b71b62b032d5eff5"
+   },
+   "windows": [
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 3.340139947102155,
+     "known_kWh": 3.340139947102155,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:15:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 3.340139947102155,
+     "known_kWh": 3.340139947102155,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:30:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 3.340139947102155,
+     "known_kWh": 3.340139947102155,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:45:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 3.340139947102155,
+     "known_kWh": 3.340139947102155,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 3600,
+     "complete_kWh": 13.36055978840862,
+     "known_kWh": 13.36055978840862,
+     "valid_s": 3600.0
+    }
+   ]
+  },
+  "REG-04/control.cooling": {
+   "source": "audit/partial_windows.json",
+   "sha256": "e792ff709f0407811ccbade93ab4f0d9134d4df1c18fd3dc642626bbe0cba3a8",
+   "refs": {
+    "events.json.gz": "9e6037f448fbee5ad2c0672d7ec099cf4332431f6b3eb2bb40cfa26c76dea93d",
+    "quarter.csv": "d2dccd936d305562635e1df36cebb39e0673176a73006f14a3c00bda4543f544",
+    "hour.csv": "2228e723d8266f62183964c9a9f86c1bd1213a2330ee2137b71b62b032d5eff5"
+   },
+   "windows": [
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.17417172206921477,
+     "known_kWh": 0.17417172206921477,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:15:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.17417172206921477,
+     "known_kWh": 0.17417172206921477,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:30:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.17417172206921477,
+     "known_kWh": 0.17417172206921477,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:45:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.17417172206921477,
+     "known_kWh": 0.17417172206921477,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 3600,
+     "complete_kWh": 0.6966868882768591,
+     "known_kWh": 0.6966868882768591,
+     "valid_s": 3600.0
+    }
+   ]
+  },
+  "REG-04/control.aux": {
+   "source": "audit/partial_windows.json",
+   "sha256": "e792ff709f0407811ccbade93ab4f0d9134d4df1c18fd3dc642626bbe0cba3a8",
+   "refs": {
+    "events.json.gz": "9e6037f448fbee5ad2c0672d7ec099cf4332431f6b3eb2bb40cfa26c76dea93d",
+    "quarter.csv": "d2dccd936d305562635e1df36cebb39e0673176a73006f14a3c00bda4543f544",
+    "hour.csv": "2228e723d8266f62183964c9a9f86c1bd1213a2330ee2137b71b62b032d5eff5"
+   },
+   "windows": [
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.0565,
+     "known_kWh": 0.0565,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:15:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.0565,
+     "known_kWh": 0.0565,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:30:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.0565,
+     "known_kWh": 0.0565,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:45:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.0565,
+     "known_kWh": 0.0565,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 3600,
+     "complete_kWh": 0.226,
+     "known_kWh": 0.226,
+     "valid_s": 3600.0
+    }
+   ]
+  },
+  "REG-04/control.loss": {
+   "source": "audit/partial_windows.json",
+   "sha256": "e792ff709f0407811ccbade93ab4f0d9134d4df1c18fd3dc642626bbe0cba3a8",
+   "refs": {
+    "events.json.gz": "9e6037f448fbee5ad2c0672d7ec099cf4332431f6b3eb2bb40cfa26c76dea93d",
+    "quarter.csv": "d2dccd936d305562635e1df36cebb39e0673176a73006f14a3c00bda4543f544",
+    "hour.csv": "2228e723d8266f62183964c9a9f86c1bd1213a2330ee2137b71b62b032d5eff5"
+   },
+   "windows": [
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.1805044254858441,
+     "known_kWh": 0.1805044254858441,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:15:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.1805044254858441,
+     "known_kWh": 0.1805044254858441,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:30:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.1805044254858441,
+     "known_kWh": 0.1805044254858441,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:45:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.1805044254858441,
+     "known_kWh": 0.1805044254858441,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 3600,
+     "complete_kWh": 0.7220177019433764,
+     "known_kWh": 0.7220177019433764,
+     "valid_s": 3600.0
+    }
+   ]
+  },
+  "REG-04/control.center": {
+   "source": "audit/partial_windows.json",
+   "sha256": "e792ff709f0407811ccbade93ab4f0d9134d4df1c18fd3dc642626bbe0cba3a8",
+   "refs": {
+    "events.json.gz": "9e6037f448fbee5ad2c0672d7ec099cf4332431f6b3eb2bb40cfa26c76dea93d",
+    "quarter.csv": "d2dccd936d305562635e1df36cebb39e0673176a73006f14a3c00bda4543f544",
+    "hour.csv": "2228e723d8266f62183964c9a9f86c1bd1213a2330ee2137b71b62b032d5eff5"
+   },
+   "windows": [
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 3.7513160946572146,
+     "known_kWh": 3.7513160946572146,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:15:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 3.7513160946572146,
+     "known_kWh": 3.7513160946572146,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:30:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 3.7513160946572146,
+     "known_kWh": 3.7513160946572146,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:45:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 3.7513160946572146,
+     "known_kWh": 3.7513160946572146,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 3600,
+     "complete_kWh": 15.005264378628858,
+     "known_kWh": 15.005264378628858,
+     "valid_s": 3600.0
+    }
+   ]
+  },
+  "REG-04/unknown_count.server": {
+   "source": "audit/partial_windows.json",
+   "sha256": "e792ff709f0407811ccbade93ab4f0d9134d4df1c18fd3dc642626bbe0cba3a8",
+   "refs": {
+    "events.json.gz": "4ecfcdc1e40d24fdd169386d85afae86f5a6e69780a3c2b2ac3a30e350f23308",
+    "quarter.csv": "076c9cbf13a699b99fc9a4fd0865f44a2c241894362ad0c295fd6212c2e133a5",
+    "hour.csv": "ce6246ea31dab6f0ed10c4ecf7f627a8cb8f4cf58d3f17b3ff7e2e88d3c4a6e5"
+   },
+   "windows": [
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 2.9000574471021556,
+     "known_kWh": 2.9000574471021556,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:15:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 2.9000574471021556,
+     "known_kWh": 2.9000574471021556,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:30:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 2.9000574471021556,
+     "known_kWh": 2.9000574471021556,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:45:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 2.9000574471021556,
+     "known_kWh": 2.9000574471021556,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 3600,
+     "complete_kWh": 11.600229788408623,
+     "known_kWh": 11.600229788408623,
+     "valid_s": 3600.0
+    }
+   ]
+  },
+  "REG-04/unknown_count.shared": {
+   "source": "audit/partial_windows.json",
+   "sha256": "e792ff709f0407811ccbade93ab4f0d9134d4df1c18fd3dc642626bbe0cba3a8",
+   "refs": {
+    "events.json.gz": "4ecfcdc1e40d24fdd169386d85afae86f5a6e69780a3c2b2ac3a30e350f23308",
+    "quarter.csv": "076c9cbf13a699b99fc9a4fd0865f44a2c241894362ad0c295fd6212c2e133a5",
+    "hour.csv": "ce6246ea31dab6f0ed10c4ecf7f627a8cb8f4cf58d3f17b3ff7e2e88d3c4a6e5"
+   },
+   "windows": [
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.17414999999999997,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:15:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.17414999999999997,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:30:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.17414999999999997,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:45:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.17414999999999997,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 3600,
+     "complete_kWh": null,
+     "known_kWh": 0.6965999999999999,
+     "valid_s": 0.0
+    }
+   ]
+  },
+  "REG-04/unknown_count.it": {
+   "source": "audit/partial_windows.json",
+   "sha256": "e792ff709f0407811ccbade93ab4f0d9134d4df1c18fd3dc642626bbe0cba3a8",
+   "refs": {
+    "events.json.gz": "4ecfcdc1e40d24fdd169386d85afae86f5a6e69780a3c2b2ac3a30e350f23308",
+    "quarter.csv": "076c9cbf13a699b99fc9a4fd0865f44a2c241894362ad0c295fd6212c2e133a5",
+    "hour.csv": "ce6246ea31dab6f0ed10c4ecf7f627a8cb8f4cf58d3f17b3ff7e2e88d3c4a6e5"
+   },
+   "windows": [
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 3.0742074471021557,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:15:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 3.0742074471021557,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:30:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 3.0742074471021557,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:45:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 3.0742074471021557,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 3600,
+     "complete_kWh": null,
+     "known_kWh": 12.296829788408623,
+     "valid_s": 0.0
+    }
+   ]
+  },
+  "REG-04/unknown_count.cooling": {
+   "source": "audit/partial_windows.json",
+   "sha256": "e792ff709f0407811ccbade93ab4f0d9134d4df1c18fd3dc642626bbe0cba3a8",
+   "refs": {
+    "events.json.gz": "4ecfcdc1e40d24fdd169386d85afae86f5a6e69780a3c2b2ac3a30e350f23308",
+    "quarter.csv": "076c9cbf13a699b99fc9a4fd0865f44a2c241894362ad0c295fd6212c2e133a5",
+    "hour.csv": "ce6246ea31dab6f0ed10c4ecf7f627a8cb8f4cf58d3f17b3ff7e2e88d3c4a6e5"
+   },
+   "windows": [
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:15:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:30:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:45:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 3600,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    }
+   ]
+  },
+  "REG-04/unknown_count.aux": {
+   "source": "audit/partial_windows.json",
+   "sha256": "e792ff709f0407811ccbade93ab4f0d9134d4df1c18fd3dc642626bbe0cba3a8",
+   "refs": {
+    "events.json.gz": "4ecfcdc1e40d24fdd169386d85afae86f5a6e69780a3c2b2ac3a30e350f23308",
+    "quarter.csv": "076c9cbf13a699b99fc9a4fd0865f44a2c241894362ad0c295fd6212c2e133a5",
+    "hour.csv": "ce6246ea31dab6f0ed10c4ecf7f627a8cb8f4cf58d3f17b3ff7e2e88d3c4a6e5"
+   },
+   "windows": [
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.0565,
+     "known_kWh": 0.0565,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:15:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.0565,
+     "known_kWh": 0.0565,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:30:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.0565,
+     "known_kWh": 0.0565,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:45:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.0565,
+     "known_kWh": 0.0565,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 3600,
+     "complete_kWh": 0.226,
+     "known_kWh": 0.226,
+     "valid_s": 3600.0
+    }
+   ]
+  },
+  "REG-04/unknown_count.loss": {
+   "source": "audit/partial_windows.json",
+   "sha256": "e792ff709f0407811ccbade93ab4f0d9134d4df1c18fd3dc642626bbe0cba3a8",
+   "refs": {
+    "events.json.gz": "4ecfcdc1e40d24fdd169386d85afae86f5a6e69780a3c2b2ac3a30e350f23308",
+    "quarter.csv": "076c9cbf13a699b99fc9a4fd0865f44a2c241894362ad0c295fd6212c2e133a5",
+    "hour.csv": "ce6246ea31dab6f0ed10c4ecf7f627a8cb8f4cf58d3f17b3ff7e2e88d3c4a6e5"
+   },
+   "windows": [
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:15:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:30:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:45:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 3600,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    }
+   ]
+  },
+  "REG-04/unknown_count.center": {
+   "source": "audit/partial_windows.json",
+   "sha256": "e792ff709f0407811ccbade93ab4f0d9134d4df1c18fd3dc642626bbe0cba3a8",
+   "refs": {
+    "events.json.gz": "4ecfcdc1e40d24fdd169386d85afae86f5a6e69780a3c2b2ac3a30e350f23308",
+    "quarter.csv": "076c9cbf13a699b99fc9a4fd0865f44a2c241894362ad0c295fd6212c2e133a5",
+    "hour.csv": "ce6246ea31dab6f0ed10c4ecf7f627a8cb8f4cf58d3f17b3ff7e2e88d3c4a6e5"
+   },
+   "windows": [
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:15:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:30:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:45:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 3600,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    }
+   ]
+  },
+  "REG-04/zero_count.server": {
+   "source": "audit/partial_windows.json",
+   "sha256": "e792ff709f0407811ccbade93ab4f0d9134d4df1c18fd3dc642626bbe0cba3a8",
+   "refs": {
+    "events.json.gz": "9605b63009945f864c4748bdce94a264ef286884a5ad2b63dac890507e769c41",
+    "quarter.csv": "e8ef6678491720b8234f242384b5243563d2fa12886b69fd7d85874ca1100617",
+    "hour.csv": "de3cdd53d60c76c123f9790efaeac0dc3f8969a532fd066fd935b517564e278e"
+   },
+   "windows": [
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 2.9000574471021556,
+     "known_kWh": 2.9000574471021556,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:15:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 2.9000574471021556,
+     "known_kWh": 2.9000574471021556,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:30:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 2.9000574471021556,
+     "known_kWh": 2.9000574471021556,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:45:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 2.9000574471021556,
+     "known_kWh": 2.9000574471021556,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 3600,
+     "complete_kWh": 11.600229788408623,
+     "known_kWh": 11.600229788408623,
+     "valid_s": 3600.0
+    }
+   ]
+  },
+  "REG-04/zero_count.shared": {
+   "source": "audit/partial_windows.json",
+   "sha256": "e792ff709f0407811ccbade93ab4f0d9134d4df1c18fd3dc642626bbe0cba3a8",
+   "refs": {
+    "events.json.gz": "9605b63009945f864c4748bdce94a264ef286884a5ad2b63dac890507e769c41",
+    "quarter.csv": "e8ef6678491720b8234f242384b5243563d2fa12886b69fd7d85874ca1100617",
+    "hour.csv": "de3cdd53d60c76c123f9790efaeac0dc3f8969a532fd066fd935b517564e278e"
+   },
+   "windows": [
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.17414999999999997,
+     "known_kWh": 0.17414999999999997,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:15:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.17414999999999997,
+     "known_kWh": 0.17414999999999997,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:30:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.17414999999999997,
+     "known_kWh": 0.17414999999999997,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:45:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.17414999999999997,
+     "known_kWh": 0.17414999999999997,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 3600,
+     "complete_kWh": 0.6965999999999999,
+     "known_kWh": 0.6965999999999999,
+     "valid_s": 3600.0
+    }
+   ]
+  },
+  "REG-04/zero_count.it": {
+   "source": "audit/partial_windows.json",
+   "sha256": "e792ff709f0407811ccbade93ab4f0d9134d4df1c18fd3dc642626bbe0cba3a8",
+   "refs": {
+    "events.json.gz": "9605b63009945f864c4748bdce94a264ef286884a5ad2b63dac890507e769c41",
+    "quarter.csv": "e8ef6678491720b8234f242384b5243563d2fa12886b69fd7d85874ca1100617",
+    "hour.csv": "de3cdd53d60c76c123f9790efaeac0dc3f8969a532fd066fd935b517564e278e"
+   },
+   "windows": [
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 3.0742074471021557,
+     "known_kWh": 3.0742074471021557,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:15:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 3.0742074471021557,
+     "known_kWh": 3.0742074471021557,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:30:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 3.0742074471021557,
+     "known_kWh": 3.0742074471021557,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:45:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 3.0742074471021557,
+     "known_kWh": 3.0742074471021557,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 3600,
+     "complete_kWh": 12.296829788408623,
+     "known_kWh": 12.296829788408623,
+     "valid_s": 3600.0
+    }
+   ]
+  },
+  "REG-04/zero_count.cooling": {
+   "source": "audit/partial_windows.json",
+   "sha256": "e792ff709f0407811ccbade93ab4f0d9134d4df1c18fd3dc642626bbe0cba3a8",
+   "refs": {
+    "events.json.gz": "9605b63009945f864c4748bdce94a264ef286884a5ad2b63dac890507e769c41",
+    "quarter.csv": "e8ef6678491720b8234f242384b5243563d2fa12886b69fd7d85874ca1100617",
+    "hour.csv": "de3cdd53d60c76c123f9790efaeac0dc3f8969a532fd066fd935b517564e278e"
+   },
+   "windows": [
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.15976653666470503,
+     "known_kWh": 0.15976653666470503,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:15:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.15976653666470503,
+     "known_kWh": 0.15976653666470503,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:30:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.15976653666470503,
+     "known_kWh": 0.15976653666470503,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:45:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.15976653666470503,
+     "known_kWh": 0.15976653666470503,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 3600,
+     "complete_kWh": 0.6390661466588201,
+     "known_kWh": 0.6390661466588201,
+     "valid_s": 3600.0
+    }
+   ]
+  },
+  "REG-04/zero_count.aux": {
+   "source": "audit/partial_windows.json",
+   "sha256": "e792ff709f0407811ccbade93ab4f0d9134d4df1c18fd3dc642626bbe0cba3a8",
+   "refs": {
+    "events.json.gz": "9605b63009945f864c4748bdce94a264ef286884a5ad2b63dac890507e769c41",
+    "quarter.csv": "e8ef6678491720b8234f242384b5243563d2fa12886b69fd7d85874ca1100617",
+    "hour.csv": "de3cdd53d60c76c123f9790efaeac0dc3f8969a532fd066fd935b517564e278e"
+   },
+   "windows": [
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.0565,
+     "known_kWh": 0.0565,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:15:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.0565,
+     "known_kWh": 0.0565,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:30:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.0565,
+     "known_kWh": 0.0565,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:45:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.0565,
+     "known_kWh": 0.0565,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 3600,
+     "complete_kWh": 0.226,
+     "known_kWh": 0.226,
+     "valid_s": 3600.0
+    }
+   ]
+  },
+  "REG-04/zero_count.loss": {
+   "source": "audit/partial_windows.json",
+   "sha256": "e792ff709f0407811ccbade93ab4f0d9134d4df1c18fd3dc642626bbe0cba3a8",
+   "refs": {
+    "events.json.gz": "9605b63009945f864c4748bdce94a264ef286884a5ad2b63dac890507e769c41",
+    "quarter.csv": "e8ef6678491720b8234f242384b5243563d2fa12886b69fd7d85874ca1100617",
+    "hour.csv": "de3cdd53d60c76c123f9790efaeac0dc3f8969a532fd066fd935b517564e278e"
+   },
+   "windows": [
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.16621399474182083,
+     "known_kWh": 0.16621399474182083,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:15:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.16621399474182083,
+     "known_kWh": 0.16621399474182083,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:30:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.16621399474182083,
+     "known_kWh": 0.16621399474182083,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:45:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.16621399474182083,
+     "known_kWh": 0.16621399474182083,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 3600,
+     "complete_kWh": 0.6648559789672833,
+     "known_kWh": 0.6648559789672833,
+     "valid_s": 3600.0
+    }
+   ]
+  },
+  "REG-04/zero_count.center": {
+   "source": "audit/partial_windows.json",
+   "sha256": "e792ff709f0407811ccbade93ab4f0d9134d4df1c18fd3dc642626bbe0cba3a8",
+   "refs": {
+    "events.json.gz": "9605b63009945f864c4748bdce94a264ef286884a5ad2b63dac890507e769c41",
+    "quarter.csv": "e8ef6678491720b8234f242384b5243563d2fa12886b69fd7d85874ca1100617",
+    "hour.csv": "de3cdd53d60c76c123f9790efaeac0dc3f8969a532fd066fd935b517564e278e"
+   },
+   "windows": [
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 3.4566879785086817,
+     "known_kWh": 3.4566879785086817,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:15:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 3.4566879785086817,
+     "known_kWh": 3.4566879785086817,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:30:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 3.4566879785086817,
+     "known_kWh": 3.4566879785086817,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:45:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 3.4566879785086817,
+     "known_kWh": 3.4566879785086817,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 3600,
+     "complete_kWh": 13.826751914034727,
+     "known_kWh": 13.826751914034727,
+     "valid_s": 3600.0
+    }
+   ]
+  },
+  "REG-04/mixed.server": {
+   "source": "audit/partial_windows.json",
+   "sha256": "e792ff709f0407811ccbade93ab4f0d9134d4df1c18fd3dc642626bbe0cba3a8",
+   "refs": {
+    "events.json.gz": "180cb38a9c9419e0313e2214db427f92a9586436843bbed885ebc5391b38b491",
+    "quarter.csv": "16e329d991d96eb1c2f9de3efb01dbc039a4a45f923622f092237a765bd818a6",
+    "hour.csv": "afdd6960498ac9374e75911d1459b9f35b228e608f165505161ac222a38a6d50"
+   },
+   "windows": [
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 2.9000574471021556,
+     "known_kWh": 2.9000574471021556,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:15:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 2.9000574471021556,
+     "known_kWh": 2.9000574471021556,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:30:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 2.9000574471021556,
+     "known_kWh": 2.9000574471021556,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:45:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 2.9000574471021556,
+     "known_kWh": 2.9000574471021556,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 3600,
+     "complete_kWh": 11.600229788408623,
+     "known_kWh": 11.600229788408623,
+     "valid_s": 3600.0
+    }
+   ]
+  },
+  "REG-04/mixed.shared": {
+   "source": "audit/partial_windows.json",
+   "sha256": "e792ff709f0407811ccbade93ab4f0d9134d4df1c18fd3dc642626bbe0cba3a8",
+   "refs": {
+    "events.json.gz": "180cb38a9c9419e0313e2214db427f92a9586436843bbed885ebc5391b38b491",
+    "quarter.csv": "16e329d991d96eb1c2f9de3efb01dbc039a4a45f923622f092237a765bd818a6",
+    "hour.csv": "afdd6960498ac9374e75911d1459b9f35b228e608f165505161ac222a38a6d50"
+   },
+   "windows": [
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.44008250000000004,
+     "known_kWh": 0.44008250000000004,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:15:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.44008250000000004,
+     "known_kWh": 0.44008250000000004,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:30:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.17414999999999997,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:45:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.17414999999999997,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 3600,
+     "complete_kWh": null,
+     "known_kWh": 1.228465,
+     "valid_s": 1800.0
+    }
+   ]
+  },
+  "REG-04/mixed.it": {
+   "source": "audit/partial_windows.json",
+   "sha256": "e792ff709f0407811ccbade93ab4f0d9134d4df1c18fd3dc642626bbe0cba3a8",
+   "refs": {
+    "events.json.gz": "180cb38a9c9419e0313e2214db427f92a9586436843bbed885ebc5391b38b491",
+    "quarter.csv": "16e329d991d96eb1c2f9de3efb01dbc039a4a45f923622f092237a765bd818a6",
+    "hour.csv": "afdd6960498ac9374e75911d1459b9f35b228e608f165505161ac222a38a6d50"
+   },
+   "windows": [
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 3.340139947102155,
+     "known_kWh": 3.340139947102155,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:15:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 3.340139947102155,
+     "known_kWh": 3.340139947102155,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:30:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 3.0742074471021557,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:45:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 3.0742074471021557,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 3600,
+     "complete_kWh": null,
+     "known_kWh": 12.828694788408622,
+     "valid_s": 1800.0
+    }
+   ]
+  },
+  "REG-04/mixed.cooling": {
+   "source": "audit/partial_windows.json",
+   "sha256": "e792ff709f0407811ccbade93ab4f0d9134d4df1c18fd3dc642626bbe0cba3a8",
+   "refs": {
+    "events.json.gz": "180cb38a9c9419e0313e2214db427f92a9586436843bbed885ebc5391b38b491",
+    "quarter.csv": "16e329d991d96eb1c2f9de3efb01dbc039a4a45f923622f092237a765bd818a6",
+    "hour.csv": "afdd6960498ac9374e75911d1459b9f35b228e608f165505161ac222a38a6d50"
+   },
+   "windows": [
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.17417172206921477,
+     "known_kWh": 0.17417172206921477,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:15:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.17417172206921477,
+     "known_kWh": 0.17417172206921477,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:30:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:45:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 3600,
+     "complete_kWh": null,
+     "known_kWh": 0.34834344413842955,
+     "valid_s": 1800.0
+    }
+   ]
+  },
+  "REG-04/mixed.aux": {
+   "source": "audit/partial_windows.json",
+   "sha256": "e792ff709f0407811ccbade93ab4f0d9134d4df1c18fd3dc642626bbe0cba3a8",
+   "refs": {
+    "events.json.gz": "180cb38a9c9419e0313e2214db427f92a9586436843bbed885ebc5391b38b491",
+    "quarter.csv": "16e329d991d96eb1c2f9de3efb01dbc039a4a45f923622f092237a765bd818a6",
+    "hour.csv": "afdd6960498ac9374e75911d1459b9f35b228e608f165505161ac222a38a6d50"
+   },
+   "windows": [
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.0565,
+     "known_kWh": 0.0565,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:15:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.0565,
+     "known_kWh": 0.0565,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:30:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.0565,
+     "known_kWh": 0.0565,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:45:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.0565,
+     "known_kWh": 0.0565,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 3600,
+     "complete_kWh": 0.226,
+     "known_kWh": 0.226,
+     "valid_s": 3600.0
+    }
+   ]
+  },
+  "REG-04/mixed.loss": {
+   "source": "audit/partial_windows.json",
+   "sha256": "e792ff709f0407811ccbade93ab4f0d9134d4df1c18fd3dc642626bbe0cba3a8",
+   "refs": {
+    "events.json.gz": "180cb38a9c9419e0313e2214db427f92a9586436843bbed885ebc5391b38b491",
+    "quarter.csv": "16e329d991d96eb1c2f9de3efb01dbc039a4a45f923622f092237a765bd818a6",
+    "hour.csv": "afdd6960498ac9374e75911d1459b9f35b228e608f165505161ac222a38a6d50"
+   },
+   "windows": [
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.1805044254858441,
+     "known_kWh": 0.1805044254858441,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:15:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.1805044254858441,
+     "known_kWh": 0.1805044254858441,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:30:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:45:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 3600,
+     "complete_kWh": null,
+     "known_kWh": 0.3610088509716882,
+     "valid_s": 1800.0
+    }
+   ]
+  },
+  "REG-04/mixed.center": {
+   "source": "audit/partial_windows.json",
+   "sha256": "e792ff709f0407811ccbade93ab4f0d9134d4df1c18fd3dc642626bbe0cba3a8",
+   "refs": {
+    "events.json.gz": "180cb38a9c9419e0313e2214db427f92a9586436843bbed885ebc5391b38b491",
+    "quarter.csv": "16e329d991d96eb1c2f9de3efb01dbc039a4a45f923622f092237a765bd818a6",
+    "hour.csv": "afdd6960498ac9374e75911d1459b9f35b228e608f165505161ac222a38a6d50"
+   },
+   "windows": [
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 3.7513160946572146,
+     "known_kWh": 3.7513160946572146,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:15:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 3.7513160946572146,
+     "known_kWh": 3.7513160946572146,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:30:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:45:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 3600,
+     "complete_kWh": null,
+     "known_kWh": 7.502632189314429,
+     "valid_s": 1800.0
+    }
+   ]
+  },
+  "REG-04/aux_zero.server": {
+   "source": "audit/partial_windows.json",
+   "sha256": "e792ff709f0407811ccbade93ab4f0d9134d4df1c18fd3dc642626bbe0cba3a8",
+   "refs": {
+    "events.json.gz": "7a14182830fe2f910ff193a6bf2cee47a6aa0b37c528c00dc065c7fe2cd0c64b",
+    "quarter.csv": "0708884119a2eea566f33ba579da132f1b2f91489b23c98b79f32c753fdc97e4",
+    "hour.csv": "42690de3510021abf6d220825787b0e2fd6ae7b3246581a5fa07478f84968ba7"
+   },
+   "windows": [
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 2.9000574471021556,
+     "known_kWh": 2.9000574471021556,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:15:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 2.9000574471021556,
+     "known_kWh": 2.9000574471021556,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:30:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 2.9000574471021556,
+     "known_kWh": 2.9000574471021556,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:45:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 2.9000574471021556,
+     "known_kWh": 2.9000574471021556,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 3600,
+     "complete_kWh": 11.600229788408623,
+     "known_kWh": 11.600229788408623,
+     "valid_s": 3600.0
+    }
+   ]
+  },
+  "REG-04/aux_zero.shared": {
+   "source": "audit/partial_windows.json",
+   "sha256": "e792ff709f0407811ccbade93ab4f0d9134d4df1c18fd3dc642626bbe0cba3a8",
+   "refs": {
+    "events.json.gz": "7a14182830fe2f910ff193a6bf2cee47a6aa0b37c528c00dc065c7fe2cd0c64b",
+    "quarter.csv": "0708884119a2eea566f33ba579da132f1b2f91489b23c98b79f32c753fdc97e4",
+    "hour.csv": "42690de3510021abf6d220825787b0e2fd6ae7b3246581a5fa07478f84968ba7"
+   },
+   "windows": [
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.17414999999999997,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:15:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.17414999999999997,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:30:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.17414999999999997,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:45:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.17414999999999997,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 3600,
+     "complete_kWh": null,
+     "known_kWh": 0.6965999999999999,
+     "valid_s": 0.0
+    }
+   ]
+  },
+  "REG-04/aux_zero.it": {
+   "source": "audit/partial_windows.json",
+   "sha256": "e792ff709f0407811ccbade93ab4f0d9134d4df1c18fd3dc642626bbe0cba3a8",
+   "refs": {
+    "events.json.gz": "7a14182830fe2f910ff193a6bf2cee47a6aa0b37c528c00dc065c7fe2cd0c64b",
+    "quarter.csv": "0708884119a2eea566f33ba579da132f1b2f91489b23c98b79f32c753fdc97e4",
+    "hour.csv": "42690de3510021abf6d220825787b0e2fd6ae7b3246581a5fa07478f84968ba7"
+   },
+   "windows": [
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 3.0742074471021557,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:15:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 3.0742074471021557,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:30:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 3.0742074471021557,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:45:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 3.0742074471021557,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 3600,
+     "complete_kWh": null,
+     "known_kWh": 12.296829788408623,
+     "valid_s": 0.0
+    }
+   ]
+  },
+  "REG-04/aux_zero.cooling": {
+   "source": "audit/partial_windows.json",
+   "sha256": "e792ff709f0407811ccbade93ab4f0d9134d4df1c18fd3dc642626bbe0cba3a8",
+   "refs": {
+    "events.json.gz": "7a14182830fe2f910ff193a6bf2cee47a6aa0b37c528c00dc065c7fe2cd0c64b",
+    "quarter.csv": "0708884119a2eea566f33ba579da132f1b2f91489b23c98b79f32c753fdc97e4",
+    "hour.csv": "42690de3510021abf6d220825787b0e2fd6ae7b3246581a5fa07478f84968ba7"
+   },
+   "windows": [
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:15:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:30:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:45:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 3600,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    }
+   ]
+  },
+  "REG-04/aux_zero.aux": {
+   "source": "audit/partial_windows.json",
+   "sha256": "e792ff709f0407811ccbade93ab4f0d9134d4df1c18fd3dc642626bbe0cba3a8",
+   "refs": {
+    "events.json.gz": "7a14182830fe2f910ff193a6bf2cee47a6aa0b37c528c00dc065c7fe2cd0c64b",
+    "quarter.csv": "0708884119a2eea566f33ba579da132f1b2f91489b23c98b79f32c753fdc97e4",
+    "hour.csv": "42690de3510021abf6d220825787b0e2fd6ae7b3246581a5fa07478f84968ba7"
+   },
+   "windows": [
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.0,
+     "known_kWh": 0.0,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:15:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.0,
+     "known_kWh": 0.0,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:30:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.0,
+     "known_kWh": 0.0,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:45:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.0,
+     "known_kWh": 0.0,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 3600,
+     "complete_kWh": 0.0,
+     "known_kWh": 0.0,
+     "valid_s": 3600.0
+    }
+   ]
+  },
+  "REG-04/aux_zero.loss": {
+   "source": "audit/partial_windows.json",
+   "sha256": "e792ff709f0407811ccbade93ab4f0d9134d4df1c18fd3dc642626bbe0cba3a8",
+   "refs": {
+    "events.json.gz": "7a14182830fe2f910ff193a6bf2cee47a6aa0b37c528c00dc065c7fe2cd0c64b",
+    "quarter.csv": "0708884119a2eea566f33ba579da132f1b2f91489b23c98b79f32c753fdc97e4",
+    "hour.csv": "42690de3510021abf6d220825787b0e2fd6ae7b3246581a5fa07478f84968ba7"
+   },
+   "windows": [
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:15:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:30:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:45:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 3600,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    }
+   ]
+  },
+  "REG-04/aux_zero.center": {
+   "source": "audit/partial_windows.json",
+   "sha256": "e792ff709f0407811ccbade93ab4f0d9134d4df1c18fd3dc642626bbe0cba3a8",
+   "refs": {
+    "events.json.gz": "7a14182830fe2f910ff193a6bf2cee47a6aa0b37c528c00dc065c7fe2cd0c64b",
+    "quarter.csv": "0708884119a2eea566f33ba579da132f1b2f91489b23c98b79f32c753fdc97e4",
+    "hour.csv": "42690de3510021abf6d220825787b0e2fd6ae7b3246581a5fa07478f84968ba7"
+   },
+   "windows": [
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:15:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:30:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:45:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 3600,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    }
+   ]
+  },
+  "REG-04/aux_unknown.server": {
+   "source": "audit/partial_windows.json",
+   "sha256": "e792ff709f0407811ccbade93ab4f0d9134d4df1c18fd3dc642626bbe0cba3a8",
+   "refs": {
+    "events.json.gz": "ac604b32cc4be5d667bc6c184d2c874c6c42d599c8e3af275a2977c181b4d859",
+    "quarter.csv": "d891dbfcb5bded7b125a8a0e7b2461c06881e47e96be475ca4444d9676e4bba9",
+    "hour.csv": "54d5ae42beefcaf8b4e63490ad542b7e5050bf00b7ae2bc3b20f3fca1b272091"
+   },
+   "windows": [
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 2.9000574471021556,
+     "known_kWh": 2.9000574471021556,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:15:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 2.9000574471021556,
+     "known_kWh": 2.9000574471021556,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:30:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 2.9000574471021556,
+     "known_kWh": 2.9000574471021556,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:45:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 2.9000574471021556,
+     "known_kWh": 2.9000574471021556,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 3600,
+     "complete_kWh": 11.600229788408623,
+     "known_kWh": 11.600229788408623,
+     "valid_s": 3600.0
+    }
+   ]
+  },
+  "REG-04/aux_unknown.shared": {
+   "source": "audit/partial_windows.json",
+   "sha256": "e792ff709f0407811ccbade93ab4f0d9134d4df1c18fd3dc642626bbe0cba3a8",
+   "refs": {
+    "events.json.gz": "ac604b32cc4be5d667bc6c184d2c874c6c42d599c8e3af275a2977c181b4d859",
+    "quarter.csv": "d891dbfcb5bded7b125a8a0e7b2461c06881e47e96be475ca4444d9676e4bba9",
+    "hour.csv": "54d5ae42beefcaf8b4e63490ad542b7e5050bf00b7ae2bc3b20f3fca1b272091"
+   },
+   "windows": [
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.44008250000000004,
+     "known_kWh": 0.44008250000000004,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:15:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.44008250000000004,
+     "known_kWh": 0.44008250000000004,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:30:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.44008250000000004,
+     "known_kWh": 0.44008250000000004,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:45:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.44008250000000004,
+     "known_kWh": 0.44008250000000004,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 3600,
+     "complete_kWh": 1.7603300000000002,
+     "known_kWh": 1.7603300000000002,
+     "valid_s": 3600.0
+    }
+   ]
+  },
+  "REG-04/aux_unknown.it": {
+   "source": "audit/partial_windows.json",
+   "sha256": "e792ff709f0407811ccbade93ab4f0d9134d4df1c18fd3dc642626bbe0cba3a8",
+   "refs": {
+    "events.json.gz": "ac604b32cc4be5d667bc6c184d2c874c6c42d599c8e3af275a2977c181b4d859",
+    "quarter.csv": "d891dbfcb5bded7b125a8a0e7b2461c06881e47e96be475ca4444d9676e4bba9",
+    "hour.csv": "54d5ae42beefcaf8b4e63490ad542b7e5050bf00b7ae2bc3b20f3fca1b272091"
+   },
+   "windows": [
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 3.340139947102155,
+     "known_kWh": 3.340139947102155,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:15:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 3.340139947102155,
+     "known_kWh": 3.340139947102155,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:30:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 3.340139947102155,
+     "known_kWh": 3.340139947102155,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:45:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 3.340139947102155,
+     "known_kWh": 3.340139947102155,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 3600,
+     "complete_kWh": 13.36055978840862,
+     "known_kWh": 13.36055978840862,
+     "valid_s": 3600.0
+    }
+   ]
+  },
+  "REG-04/aux_unknown.cooling": {
+   "source": "audit/partial_windows.json",
+   "sha256": "e792ff709f0407811ccbade93ab4f0d9134d4df1c18fd3dc642626bbe0cba3a8",
+   "refs": {
+    "events.json.gz": "ac604b32cc4be5d667bc6c184d2c874c6c42d599c8e3af275a2977c181b4d859",
+    "quarter.csv": "d891dbfcb5bded7b125a8a0e7b2461c06881e47e96be475ca4444d9676e4bba9",
+    "hour.csv": "54d5ae42beefcaf8b4e63490ad542b7e5050bf00b7ae2bc3b20f3fca1b272091"
+   },
+   "windows": [
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.17417172206921477,
+     "known_kWh": 0.17417172206921477,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:15:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.17417172206921477,
+     "known_kWh": 0.17417172206921477,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:30:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.17417172206921477,
+     "known_kWh": 0.17417172206921477,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:45:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.17417172206921477,
+     "known_kWh": 0.17417172206921477,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 3600,
+     "complete_kWh": 0.6966868882768591,
+     "known_kWh": 0.6966868882768591,
+     "valid_s": 3600.0
+    }
+   ]
+  },
+  "REG-04/aux_unknown.aux": {
+   "source": "audit/partial_windows.json",
+   "sha256": "e792ff709f0407811ccbade93ab4f0d9134d4df1c18fd3dc642626bbe0cba3a8",
+   "refs": {
+    "events.json.gz": "ac604b32cc4be5d667bc6c184d2c874c6c42d599c8e3af275a2977c181b4d859",
+    "quarter.csv": "d891dbfcb5bded7b125a8a0e7b2461c06881e47e96be475ca4444d9676e4bba9",
+    "hour.csv": "54d5ae42beefcaf8b4e63490ad542b7e5050bf00b7ae2bc3b20f3fca1b272091"
+   },
+   "windows": [
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:15:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:30:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:45:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 3600,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    }
+   ]
+  },
+  "REG-04/aux_unknown.loss": {
+   "source": "audit/partial_windows.json",
+   "sha256": "e792ff709f0407811ccbade93ab4f0d9134d4df1c18fd3dc642626bbe0cba3a8",
+   "refs": {
+    "events.json.gz": "ac604b32cc4be5d667bc6c184d2c874c6c42d599c8e3af275a2977c181b4d859",
+    "quarter.csv": "d891dbfcb5bded7b125a8a0e7b2461c06881e47e96be475ca4444d9676e4bba9",
+    "hour.csv": "54d5ae42beefcaf8b4e63490ad542b7e5050bf00b7ae2bc3b20f3fca1b272091"
+   },
+   "windows": [
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:15:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:30:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:45:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 3600,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    }
+   ]
+  },
+  "REG-04/aux_unknown.center": {
+   "source": "audit/partial_windows.json",
+   "sha256": "e792ff709f0407811ccbade93ab4f0d9134d4df1c18fd3dc642626bbe0cba3a8",
+   "refs": {
+    "events.json.gz": "ac604b32cc4be5d667bc6c184d2c874c6c42d599c8e3af275a2977c181b4d859",
+    "quarter.csv": "d891dbfcb5bded7b125a8a0e7b2461c06881e47e96be475ca4444d9676e4bba9",
+    "hour.csv": "54d5ae42beefcaf8b4e63490ad542b7e5050bf00b7ae2bc3b20f3fca1b272091"
+   },
+   "windows": [
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:15:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:30:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:45:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 3600,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    }
+   ]
+  },
+  "REG-04/thermal_prefix.server": {
+   "source": "audit/partial_windows.json",
+   "sha256": "e792ff709f0407811ccbade93ab4f0d9134d4df1c18fd3dc642626bbe0cba3a8",
+   "refs": {
+    "events.json.gz": "401cce362286f8b90d20fbd15010354ec76fc89a75e94f89ef81cb55f13c6d99",
+    "quarter.csv": "cb8e0e0883f7fd33f13d2bb31737408827324c88ae5b9c5d0646f158962c6694",
+    "hour.csv": "1399cac42a9daf643fa0e12d337cfbe2c737f11585702e029e15cd88a5686ec2"
+   },
+   "windows": [
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 2.9000574471021556,
+     "known_kWh": 2.9000574471021556,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:15:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 2.9000574471021556,
+     "known_kWh": 2.9000574471021556,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:30:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 2.9000574471021556,
+     "known_kWh": 2.9000574471021556,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:45:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 2.9000574471021556,
+     "known_kWh": 2.9000574471021556,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 3600,
+     "complete_kWh": 11.600229788408623,
+     "known_kWh": 11.600229788408623,
+     "valid_s": 3600.0
+    }
+   ]
+  },
+  "REG-04/thermal_prefix.shared": {
+   "source": "audit/partial_windows.json",
+   "sha256": "e792ff709f0407811ccbade93ab4f0d9134d4df1c18fd3dc642626bbe0cba3a8",
+   "refs": {
+    "events.json.gz": "401cce362286f8b90d20fbd15010354ec76fc89a75e94f89ef81cb55f13c6d99",
+    "quarter.csv": "cb8e0e0883f7fd33f13d2bb31737408827324c88ae5b9c5d0646f158962c6694",
+    "hour.csv": "1399cac42a9daf643fa0e12d337cfbe2c737f11585702e029e15cd88a5686ec2"
+   },
+   "windows": [
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.44008250000000004,
+     "known_kWh": 0.44008250000000004,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:15:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.44008250000000004,
+     "known_kWh": 0.44008250000000004,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:30:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.44008250000000004,
+     "known_kWh": 0.44008250000000004,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:45:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.44008250000000004,
+     "known_kWh": 0.44008250000000004,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 3600,
+     "complete_kWh": 1.7603300000000002,
+     "known_kWh": 1.7603300000000002,
+     "valid_s": 3600.0
+    }
+   ]
+  },
+  "REG-04/thermal_prefix.it": {
+   "source": "audit/partial_windows.json",
+   "sha256": "e792ff709f0407811ccbade93ab4f0d9134d4df1c18fd3dc642626bbe0cba3a8",
+   "refs": {
+    "events.json.gz": "401cce362286f8b90d20fbd15010354ec76fc89a75e94f89ef81cb55f13c6d99",
+    "quarter.csv": "cb8e0e0883f7fd33f13d2bb31737408827324c88ae5b9c5d0646f158962c6694",
+    "hour.csv": "1399cac42a9daf643fa0e12d337cfbe2c737f11585702e029e15cd88a5686ec2"
+   },
+   "windows": [
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 3.340139947102155,
+     "known_kWh": 3.340139947102155,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:15:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 3.340139947102155,
+     "known_kWh": 3.340139947102155,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:30:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 3.340139947102155,
+     "known_kWh": 3.340139947102155,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:45:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 3.340139947102155,
+     "known_kWh": 3.340139947102155,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 3600,
+     "complete_kWh": 13.36055978840862,
+     "known_kWh": 13.36055978840862,
+     "valid_s": 3600.0
+    }
+   ]
+  },
+  "REG-04/thermal_prefix.cooling": {
+   "source": "audit/partial_windows.json",
+   "sha256": "e792ff709f0407811ccbade93ab4f0d9134d4df1c18fd3dc642626bbe0cba3a8",
+   "refs": {
+    "events.json.gz": "401cce362286f8b90d20fbd15010354ec76fc89a75e94f89ef81cb55f13c6d99",
+    "quarter.csv": "cb8e0e0883f7fd33f13d2bb31737408827324c88ae5b9c5d0646f158962c6694",
+    "hour.csv": "1399cac42a9daf643fa0e12d337cfbe2c737f11585702e029e15cd88a5686ec2"
+   },
+   "windows": [
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.011769687017136297,
+     "valid_s": 423.7087326169067
+    },
+    {
+     "start": "2027-01-01T00:15:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:30:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:45:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 3600,
+     "complete_kWh": null,
+     "known_kWh": 0.011769687017136297,
+     "valid_s": 423.7087326169067
+    }
+   ]
+  },
+  "REG-04/thermal_prefix.aux": {
+   "source": "audit/partial_windows.json",
+   "sha256": "e792ff709f0407811ccbade93ab4f0d9134d4df1c18fd3dc642626bbe0cba3a8",
+   "refs": {
+    "events.json.gz": "401cce362286f8b90d20fbd15010354ec76fc89a75e94f89ef81cb55f13c6d99",
+    "quarter.csv": "cb8e0e0883f7fd33f13d2bb31737408827324c88ae5b9c5d0646f158962c6694",
+    "hour.csv": "1399cac42a9daf643fa0e12d337cfbe2c737f11585702e029e15cd88a5686ec2"
+   },
+   "windows": [
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.0565,
+     "known_kWh": 0.0565,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:15:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.0565,
+     "known_kWh": 0.0565,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:30:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.0565,
+     "known_kWh": 0.0565,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:45:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": 0.0565,
+     "known_kWh": 0.0565,
+     "valid_s": 900.0
+    },
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 3600,
+     "complete_kWh": 0.226,
+     "known_kWh": 0.226,
+     "valid_s": 3600.0
+    }
+   ]
+  },
+  "REG-04/thermal_prefix.loss": {
+   "source": "audit/partial_windows.json",
+   "sha256": "e792ff709f0407811ccbade93ab4f0d9134d4df1c18fd3dc642626bbe0cba3a8",
+   "refs": {
+    "events.json.gz": "401cce362286f8b90d20fbd15010354ec76fc89a75e94f89ef81cb55f13c6d99",
+    "quarter.csv": "cb8e0e0883f7fd33f13d2bb31737408827324c88ae5b9c5d0646f158962c6694",
+    "hour.csv": "1399cac42a9daf643fa0e12d337cfbe2c737f11585702e029e15cd88a5686ec2"
+   },
+   "windows": [
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.08354599557965796,
+     "valid_s": 423.7087326169067
+    },
+    {
+     "start": "2027-01-01T00:15:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:30:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:45:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 3600,
+     "complete_kWh": null,
+     "known_kWh": 0.08354599557965796,
+     "valid_s": 423.7087326169067
+    }
+   ]
+  },
+  "REG-04/thermal_prefix.center": {
+   "source": "audit/partial_windows.json",
+   "sha256": "e792ff709f0407811ccbade93ab4f0d9134d4df1c18fd3dc642626bbe0cba3a8",
+   "refs": {
+    "events.json.gz": "401cce362286f8b90d20fbd15010354ec76fc89a75e94f89ef81cb55f13c6d99",
+    "quarter.csv": "cb8e0e0883f7fd33f13d2bb31737408827324c88ae5b9c5d0646f158962c6694",
+    "hour.csv": "1399cac42a9daf643fa0e12d337cfbe2c737f11585702e029e15cd88a5686ec2"
+   },
+   "windows": [
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 1.6944112460885845,
+     "valid_s": 423.7087326169067
+    },
+    {
+     "start": "2027-01-01T00:15:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:30:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:45:00+08:00",
+     "duration_s": 900,
+     "complete_kWh": null,
+     "known_kWh": 0.0,
+     "valid_s": 0.0
+    },
+    {
+     "start": "2027-01-01T00:00:00+08:00",
+     "duration_s": 3600,
+     "complete_kWh": null,
+     "known_kWh": 1.6944112460885845,
+     "valid_s": 423.7087326169067
+    }
+   ]
+  },
+  "REG-05/physical": {
+   "source": "logs/physical11.json",
+   "sha256": "8adfabf3fc87d207253ab20baa510d70a99e07e032a62271823bc2942219b9e0",
+   "mode": "full",
+   "compared": {
+    "A/compat750": {
+     "summary.json": 1,
+     "quarter.csv": 35040,
+     "hour.csv": 8760
+    },
+    "A/compat750_resume": {
+     "summary.json": 1,
+     "quarter.csv": 35040,
+     "hour.csv": 8760
+    },
+    "A/stress_low750": {
+     "summary.json": 1,
+     "quarter.csv": 35040,
+     "hour.csv": 8760
+    },
+    "A/stress_high750": {
+     "summary.json": 1,
+     "quarter.csv": 35040,
+     "hour.csv": 8760
+    },
+    "A/rated": {
+     "summary.json": 1,
+     "quarter.csv": 35040,
+     "hour.csv": 8760
+    },
+    "A/rated_resume": {
+     "summary.json": 1,
+     "quarter.csv": 35040,
+     "hour.csv": 8760
+    },
+    "B/compat750": {
+     "summary.json": 1,
+     "quarter.csv": 35136,
+     "hour.csv": 8784
+    },
+    "B/compat750_resume": {
+     "summary.json": 1,
+     "quarter.csv": 35136,
+     "hour.csv": 8784
+    },
+    "B/stress_low750": {
+     "summary.json": 1,
+     "quarter.csv": 35136,
+     "hour.csv": 8784
+    },
+    "B/stress_high750": {
+     "summary.json": 1,
+     "quarter.csv": 35136,
+     "hour.csv": 8784
+    },
+    "B/rated": {
+     "summary.json": 1,
+     "quarter.csv": 35136,
+     "hour.csv": 8784
+    },
+    "B/rated_resume": {
+     "summary.json": 1,
+     "quarter.csv": 35136,
+     "hour.csv": 8784
+    },
+    "C/compat750": {
+     "summary.json": 1,
+     "quarter.csv": 288,
+     "hour.csv": 72
+    },
+    "C/rated": {
+     "summary.json": 1,
+     "quarter.csv": 288,
+     "hour.csv": 72
+    },
+    "D/compat750": {
+     "summary.json": 1,
+     "quarter.csv": 288,
+     "hour.csv": 72
+    },
+    "D/rated": {
+     "summary.json": 1,
+     "quarter.csv": 288,
+     "hour.csv": 72
+    }
+   },
+   "tracks": 16,
+   "replays": 4,
+   "max_nonzero_abs": {}
+  },
+  "REG-05/extracted": {
+   "source": "audit/delivery/preflight.json",
+   "digest": "fb5da04aa136c50a28633e68f949034872698ae4f951e986cb202e64e131f7cc",
+   "scope": "fresh unpacked preflight, external archive receipt follows",
+   "records": 3070,
+   "bytes": 400139329,
+   "sha256": "33a685e9b9a1277c266a6f86c0f4b5479ee5584d8af391224c4bc5f2a85b36d5",
+   "index": "406746d955d0f4640ad981b651a1eba4ee87d9333c4904c77ea8701b4643bea2",
+   "manifest_negative": true,
+   "queried": [
+    "C",
+    "A",
+    "B",
+    "D"
+   ],
+   "resume": {
+    "status": "PASS",
+    "from_s": 450,
+    "to_s": 3600,
+    "quarter": "d2dccd936d305562635e1df36cebb39e0673176a73006f14a3c00bda4543f544",
+    "run_id": "a195a9c2c1764e3e8a0e4725a0ae90d2",
+    "center": 15.005264378628858
+   }
+  }
+ }
+}

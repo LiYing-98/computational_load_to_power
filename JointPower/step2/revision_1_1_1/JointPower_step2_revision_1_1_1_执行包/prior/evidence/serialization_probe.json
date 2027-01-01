@@ -1,0 +1,59 @@
+{
+  "os": "Linux",
+  "python": "3.12.16",
+  "pristine": {
+    "command": [
+      "tests/judge.py"
+    ],
+    "exit": 0,
+    "stdout": [
+      "{\"status\": \"PASS\", \"requirements\": 94, \"tested\": 3419, \"passed\": 3419, \"failed\": 0, \"blocked\": 0, \"not_run\": 0, \"expected_rejections\": 1470}"
+    ],
+    "stderr": []
+  },
+  "rerun": [
+    {
+      "command": [
+        "tests/corecheck.py",
+        "--record"
+      ],
+      "exit": 0,
+      "stdout": [
+        "core 232 157"
+      ],
+      "stderr": []
+    },
+    {
+      "command": [
+        "tests/judge.py",
+        "--record"
+      ],
+      "exit": 1,
+      "stdout": [],
+      "stderr": [
+        "ValueError: stage aggregate counts or evidence drift"
+      ]
+    }
+  ],
+  "bytes": {
+    "before": 146885,
+    "after": 141524,
+    "equal": false,
+    "json_equal": true,
+    "original_crlf_lines": 5361,
+    "identical_if_LF": true,
+    "before_sha": "6a82bb6d012ade61fc024840acf067db624bc803191e12432fe3b2e56fdc5747",
+    "after_sha": "acd9ba1caa973f80159dd3527fb15a99bf3cca94aca24c7e9b243d527e7ca23d"
+  },
+  "restored": {
+    "command": [
+      "tests/judge.py",
+      "--record"
+    ],
+    "exit": 0,
+    "stdout": [
+      "{\"status\": \"PASS\", \"requirements\": 94, \"tested\": 3419, \"passed\": 3419, \"failed\": 0, \"blocked\": 0, \"not_run\": 0, \"expected_rejections\": 1470}"
+    ],
+    "stderr": []
+  }
+}

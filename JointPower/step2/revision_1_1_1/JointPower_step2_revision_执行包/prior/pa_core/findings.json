@@ -1,0 +1,110 @@
+[
+ {
+  "id": "01",
+  "topic": "隔离压力试验",
+  "title": "全局 stress.json 介入每次计算",
+  "observation": "在内存副本加 base=0.9 后，128 卡训练单卡估计从 714.991 W 变为 643.492 W，restart 仍取 714.991 W。把 method 改为 disabled 也不会停用高档。当前原件没有 base 键。",
+  "action": "基准运行不读取试验倍率。压力试验显式选择，高低档缺配置、方法不支持或基准键混入均须报错。64 卡上界与冻结训练表核对。",
+  "source": "src/engine.py#L59-L74",
+  "evidence": "pa_core/stress_replay.json"
+ },
+ {
+  "id": "02",
+  "topic": "拒绝无效输入",
+  "title": "写错位置可能仍成功运行",
+  "observation": "顶层额外写 limit_W=500，实际仍为 750 W。主机根增加 Rp_W、limits_W 或错拼 states_W.stand_by 也不会替换合法参数。少数嵌套层已有严格校验。",
+  "action": "明确各层允许键和单位。未知、拼错、错层、冲突字段须定位报错，指出正确位置。允许扩展的说明性字段单独存放。",
+  "source": "src/bridge.py#L39-L71",
+  "evidence": "pa_business/binding_checks.json · pa_host/host_controls.json"
+ },
+ {
+  "id": "03",
+  "topic": "统一初态",
+  "title": "两处初始温度只采纳一处",
+  "observation": "C 只改 spec.control.initial_C 为 25℃，仍从 24℃ 起算，首刻钟入口 15.005264 kW。改顶层 initial.T_C 才从 25℃ 起算，入口变为 15.045965 kW。q_initial 与 Q_prev_kW 也有重复。",
+  "action": "初次起算采用唯一初态，旧字段迁移时冲突须拒绝。续算只认可信断点。场景开始时间与业务起点冲突也需提示。",
+  "source": "src/plant.py#L20-L31",
+  "evidence": "pa_site/site_checks.json"
+ },
+ {
+  "id": "04",
+  "topic": "明确气象来源",
+  "title": "2026 合成天气被固定",
+  "observation": "年度入口锁定源路径、摘要和逐时口径。改 spec.weather_source 不能换天气。闰日辅助函数支持两种方法，主流程固定取相邻两日均值。",
+  "action": "保留现有基准。若此阶段只支持固定气象，明确拒绝其他来源。通用入口接收带时区和覆盖校验的气象文件，外部数据缺失时禁止静默切回。",
+  "source": "src/plant.py#L13-L84",
+  "evidence": "pa_site/site_checks.json"
+ },
+ {
+  "id": "05",
+  "topic": "分开策略与动作",
+  "title": "年度入口固定无附加动作",
+  "observation": "顶层 strategy 的 fixed、capacity 可生效。spec.control_mode 写 C 时，年度传入的动作仍为空，专业层按 A 处理。单写 cap_kW 到 control 无效。直接传专业动作 B、0.1 kW 时同窗有效前缀仅 423.709 秒。",
+  "action": "有动作需求而暂不支持时应拒绝。后续接入制冷功率限制、设温、可用冷量，动作变化必须形成事件并进入断点校验。控制方程仍归续4。",
+  "source": "src/engine.py#L34-L52",
+  "evidence": "pa_site/site_checks.json"
+ },
+ {
+  "id": "06",
+  "topic": "清理旧模板",
+  "title": "保留字段不参与当前求解",
+  "observation": "spec.control.hold_s、recovery_tol_K、recovery_tol_kWe 没有进入当前求解分支。refine_dt_s 仅用于稳定步长检查，实际步长为 dt_s。",
+  "action": "区分验证选项、保留字段、运行参数。台账不得把整块 spec 原样登记为均已生效。",
+  "source": "src/profiles.py#L66-L80",
+  "evidence": "pa_site/site_fields.csv"
+ },
+ {
+  "id": "07",
+  "topic": "恢复原专业推导",
+  "title": "精度在推导前被强取",
+  "observation": "使用 Qwen3-14B 固定版本档案并明确授权采用基准资料，Step1 可推导 bfloat16 并满足 L1+B3 静态条件。Step2 不显式填精度会先抛 KeyError，补写精度则通过。",
+  "action": "年度调用先复用原解析逻辑，做别名归一与一致性校验。无依据时返回待补项，禁止按位宽猜精度。",
+  "source": "src/bridge.py#L53-L61",
+  "evidence": "pa_core/profile_entry.json"
+ },
+ {
+  "id": "08",
+  "topic": "保留原始来源",
+  "title": "覆盖值被当成源值",
+  "observation": "C 的 P0399 并发数从 128 改到 64，三个共用组每卡并发从 64 降为 32。50% 需求下 B3 约从 0.960650 变为 0.959928。台账把原值和生效值都写成 64，仍指向原表。原包 72 个配置特征与原表相符。",
+  "action": "记录源文件、行列、原值、情景覆盖、派生值、实际使用值、影响范围。单组改动可复制独立档案。",
+  "source": "src/profiles.py#L66-L81",
+  "evidence": "pa_business/binding_checks.json"
+ },
+ {
+  "id": "09",
+  "topic": "明确服务器边界",
+  "title": "场景策略只能在指定范围内选择",
+  "observation": "年度快速路径采用同质主机、统一单卡限值、推理 CPU 与 Residual 分项、训练 B0+C0、训练 Rp 借推理 R。两类硬件迁移均可选 keep 或 ratio。借用下将 C 的 R 从 150 改为 250 W，首窗四台运行主机合计增加 400 W。",
+  "action": "保留已认可借用策略，展示影响两类主机。拒绝未接入的独立 Rp 和异构设置。允许实际限值省略与 null 统一回退 TDP，0 不等于未知。",
+  "source": "src/hosts.py#L24-L60",
+  "evidence": "pa_host/host_controls.json"
+ },
+ {
+  "id": "10",
+  "topic": "分清额定值和代理值",
+  "title": "物理 TDP 与推理输入各有来源",
+  "observation": "物理 TDP 改为 850 W 并令限值为 null，实际限值为 850 W。推理输入的额定功率特征仍为参考档案 1,000 W。只改 CPU 型号也不会重估 CPU 功率。",
+  "action": "分别输出物理设备参数、推理参考档案和训练迁移来源。出现差异须说明，不能擅改专业模型输入。",
+  "source": "src/hosts.py#L109-L130",
+  "evidence": "pa_core/profile_entry.json"
+ },
+ {
+  "id": "11",
+  "topic": "约束上游字段",
+  "title": "部分标识没有驱动参数选择",
+  "observation": "测试副本更换余卡 power_key 仍按 inactive 60 W 计。业务表和绑定同步填入未知 model_path 仍可进入原 B3。单改一方会因一致性检查被拒。",
+  "action": "与续7核定语义。仅追溯的标签清晰标注。如承诺按键选型，未知键必须拒绝，不得将任意名称映射为固定值。",
+  "source": "src/business.py#L142-L189",
+  "evidence": "pa_business/binding_checks.json"
+ },
+ {
+  "id": "12",
+  "topic": "统一调用语义",
+  "title": "空值和数值零共用默认分支",
+  "observation": "hours=0 在时长选择分支变为全期。CLI 查询 --seconds 0 返回 900 秒，同参 Python API 会拒绝。CLI 查询时传 --run high 不会自动切换已指定的 base 成果目录。",
+  "action": "仅省略使用默认值。时长检查正整数，布尔值和 0 拒绝。查询核对结果清单与运行标识，拒绝当前命令不支持的选项。",
+  "source": "run.py#L9-L25",
+  "evidence": "pa_business/binding_checks.json"
+ }
+]

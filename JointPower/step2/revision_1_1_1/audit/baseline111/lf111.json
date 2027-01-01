@@ -1,0 +1,48 @@
+{
+ "platform": "Windows",
+ "method": "simulated text LF",
+ "before": 146885,
+ "after": 141524,
+ "crlf": 5361,
+ "old": "6a82bb6d012ade61fc024840acf067db624bc803191e12432fe3b2e56fdc5747",
+ "new": "acd9ba1caa973f80159dd3527fb15a99bf3cca94aca24c7e9b243d527e7ca23d",
+ "commands": [
+  {
+   "cmd": [
+    "tests/judge.py"
+   ],
+   "exit": 0,
+   "out": "9690efbbe80b57a8717bf82038a598db03b142dcf8d5d\nPASS 769 expected rejections 288\n{\"status\": \"PASS\", \"requirements\": 94, \"tested\": 3419, \"passed\": 3419, \"failed\": 0, \"blocked\": 0, \"not_run\": 0, \"expected_rejections\": 1470}\n",
+   "err": ""
+  },
+  {
+   "cmd": [
+    "-c",
+    "from pathlib import Path\nimport sys,runpy\norig=Path.write_text\ndef lf(self,data,*a,**kw):kw.setdefault('newline','\\n');return orig(self,data,*a,**kw)\nPath.write_text=lf\nsys.argv=sys.argv[1:]\nrunpy.run_path(sys.argv[0],run_name='__main__')\n",
+    "tests/corecheck.py",
+    "--record"
+   ],
+   "exit": 0,
+   "out": "core 232 157\n",
+   "err": ""
+  },
+  {
+   "cmd": [
+    "tests/judge.py",
+    "--record"
+   ],
+   "exit": 1,
+   "out": "",
+   "err": "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"COPY\\tests\\evidence.py\", line 6, in need\n    if not b:raise ValueError(why)\n             ^^^^^^^^^^^^^^^^^^^^^\nValueError: stage aggregate counts or evidence drift\n"
+  },
+  {
+   "cmd": [
+    "tests/judge.py",
+    "--record"
+   ],
+   "exit": 0,
+   "out": "9690efbbe80b57a8717bf82038a598db03b142dcf8d5d\nPASS 769 expected rejections 288\n{\"status\": \"PASS\", \"requirements\": 94, \"tested\": 3419, \"passed\": 3419, \"failed\": 0, \"blocked\": 0, \"not_run\": 0, \"expected_rejections\": 1470}\n",
+   "err": ""
+  }
+ ]
+}

@@ -1,0 +1,1102 @@
+{
+ "version": "JP2-DEP-1.1.1",
+ "created_ns": 1798725843827089900,
+ "baseline": "9282fc52f11964b6955548bb4627a0cd47eab30e",
+ "inherited": {
+  "DEP-01": {
+   "id": "DEP-01",
+   "scope": "模型输入追溯",
+   "previous_refs": "R1.04 R3.06 PAR-02 PAR-05",
+   "criterion": "按部署组分别取得 L 与 B 的真实输入列，逐级追到实际采用的来源，区分直接投影、查表、派生、校验、说明、被覆盖和未触发。保留原始值、归一值、有效值、消费者和列名。对共享父字段按具体公式和选中列消歧。循环、断链、来源不唯一须定位，不得把所有同源列标为已用。",
+   "status": "NOT_RUN",
+   "case_ids": "",
+   "tested": "",
+   "passed": "",
+   "expected_rejections": "",
+   "failed": "",
+   "blocked": "",
+   "not_run": "",
+   "max_diff": "",
+   "evidence_path": "",
+   "notes": ""
+  },
+  "DEP-02": {
+   "id": "DEP-02",
+   "scope": "模型输入追溯",
+   "previous_refs": "J04 R3.07 PAR-02",
+   "criterion": "用原 `audit/choices/layers.json.gz` 的 6×6 样例核对 36 对真实投影和最终台账。原样例 dtype=bfloat16、kv-cache-dtype=auto，KV 取 2 B。L4+B0～B5 六组应准确指向 mean、p95、max 三个 KV 请求字节特征，dtype 的 model_used 为真，KV 模型消费者为 used。另 30 组该消费者未触发，dtype 可由解析器使用但 model_used 为假。逐对核对缺项、重复、误报和漏报。",
+   "status": "NOT_RUN",
+   "case_ids": "",
+   "tested": "",
+   "passed": "",
+   "expected_rejections": "",
+   "failed": "",
+   "blocked": "",
+   "not_run": "",
+   "max_diff": "",
+   "evidence_path": "",
+   "notes": ""
+  },
+  "DEP-03": {
+   "id": "DEP-03",
+   "scope": "模型输入追溯",
+   "previous_refs": "PAR-01 PAR-02 PAR-03",
+   "criterion": "加测显式 kv-cache-dtype 覆盖 dtype、auto 回退、两者省略、有或无登记默认、非法 bf61、错类型及外部给值。只将真正用于 KV 字节推导的来源记为已采用，保留 dtype 在其他用途中的独立作用。外部已给值按原专业契约区分推导与校验。合法不支持分支应说明原因，不额外开放专业接口。",
+   "status": "NOT_RUN",
+   "case_ids": "",
+   "tested": "",
+   "passed": "",
+   "expected_rejections": "",
+   "failed": "",
+   "blocked": "",
+   "not_run": "",
+   "max_diff": "",
+   "evidence_path": "",
+   "notes": ""
+  },
+  "DEP-04": {
+   "id": "DEP-04",
+   "scope": "模型输入追溯",
+   "previous_refs": "R3.08 PAR-05 PAR-08",
+   "criterion": "对 16 轨中 20 条轨迹与部署组组合逐条核查 gpu_profile_id。固定样例每组有 5 个来自 Step8.reference_profile 的已选硬件特征，应记 status=used、model_used=true，selected_dependencies 可追到这 5 列。保留所有查表候选与最终使用列间的区别。加测查表后仅校验、被合法覆盖或未选中，防止无条件置真。",
+   "status": "NOT_RUN",
+   "case_ids": "",
+   "tested": "",
+   "passed": "",
+   "expected_rejections": "",
+   "failed": "",
+   "blocked": "",
+   "not_run": "",
+   "max_diff": "",
+   "evidence_path": "",
+   "notes": ""
+  },
+  "DEP-05": {
+   "id": "DEP-05",
+   "scope": "模型输入追溯",
+   "previous_refs": "R1.03 PAR-06 PAR-07 PAR-08",
+   "criterion": "核对同档案多组复用、不同层级、冷缓存与热缓存、恢复与查询、最终 effective.json。复查 14B 与 8B 合法成对切换，原 P0399 的 70 可作为 original 保留，实际 8B 必须可追到授权档案、版本及派生依据。保持 174 项参数的四类语义检查和 696 条引用，不得用非法版本拒绝代替合法联动正例。",
+   "status": "NOT_RUN",
+   "case_ids": "",
+   "tested": "",
+   "passed": "",
+   "expected_rejections": "",
+   "failed": "",
+   "blocked": "",
+   "not_run": "",
+   "max_diff": "",
+   "evidence_path": "",
+   "notes": ""
+  }
+ },
+ "source_hashes": {
+  "src/hosts.py": "808adcec199d0993e6a1d77263e5e6ec64929665c729fc616ed6afcbea1cff52",
+  "src/paramledger.py": "08947800295ae1d82e1c6e3ad2786c1faef0c61f9db43caddba8b9dc850b0d07",
+  "src/guard.py": "1f396fe7030add0fec4a0e2e227d8df2ef4e249cf7592cfb087d279c9cd6ac8e",
+  "audit/choices/layers.json.gz": "3f9425376dfc14b048398e8f61e47673a14293288451bedf660c0f02877111b3",
+  "audit/par/probes.json": "45a5ed045d61f091f4ca2284927e1da8e182f916c2779906b0c050b932afda79"
+ },
+ "cases": {
+  "DEP-01/cycle": {
+   "id": "DEP-01/cycle",
+   "expected": "reject cycle",
+   "negative": true,
+   "independent": "Step1 1.3.2 catalog.resolve_dtype, features.put 与 Step8 compact_physics 的七个独立算式",
+   "old": "R1.04 R3.06 PAR-02 PAR-05"
+  },
+  "DEP-01/broken": {
+   "id": "DEP-01/broken",
+   "expected": "reject broken",
+   "negative": true,
+   "independent": "Step1 1.3.2 catalog.resolve_dtype, features.put 与 Step8 compact_physics 的七个独立算式",
+   "old": "R1.04 R3.06 PAR-02 PAR-05"
+  },
+  "DEP-01/ambiguous": {
+   "id": "DEP-01/ambiguous",
+   "expected": "reject ambiguous",
+   "negative": true,
+   "independent": "Step1 1.3.2 catalog.resolve_dtype, features.put 与 Step8 compact_physics 的七个独立算式",
+   "old": "R1.04 R3.06 PAR-02 PAR-05"
+  },
+  "DEP-01/ledger_source": {
+   "id": "DEP-01/ledger_source",
+   "expected": "reject source",
+   "negative": true,
+   "independent": "Step1 1.3.2 catalog.resolve_dtype, features.put 与 Step8 compact_physics 的七个独立算式",
+   "old": "R1.04 R3.06 PAR-02 PAR-05"
+  },
+  "DEP-01/false_role": {
+   "id": "DEP-01/false_role",
+   "expected": "reject model_used",
+   "negative": true,
+   "independent": "Step1 1.3.2 catalog.resolve_dtype, features.put 与 Step8 compact_physics 的七个独立算式",
+   "old": "R1.04 R3.06 PAR-02 PAR-05"
+  },
+  "DEP-01/missing_row": {
+   "id": "DEP-01/missing_row",
+   "expected": "reject missing",
+   "negative": true,
+   "independent": "Step1 1.3.2 catalog.resolve_dtype, features.put 与 Step8 compact_physics 的七个独立算式",
+   "old": "R1.04 R3.06 PAR-02 PAR-05"
+  },
+  "DEP-01/repeated_row": {
+   "id": "DEP-01/repeated_row",
+   "expected": "reject duplicate",
+   "negative": true,
+   "independent": "Step1 1.3.2 catalog.resolve_dtype, features.put 与 Step8 compact_physics 的七个独立算式",
+   "old": "R1.04 R3.06 PAR-02 PAR-05"
+  },
+  "DEP-01/formula": {
+   "id": "DEP-01/formula",
+   "expected": "按实际采用的来源区分七列直接父量，KV 的三个长度统计不得互借",
+   "negative": false,
+   "independent": "Step1 1.3.2 catalog.resolve_dtype, features.put 与 Step8 compact_physics 的七个独立算式",
+   "old": "R1.04 R3.06 PAR-02 PAR-05"
+  },
+  "DEP-02/L0+B0": {
+   "id": "DEP-02/L0+B0",
+   "expected": {
+    "dtype": "bfloat16",
+    "source": "dtype",
+    "bytes": 2,
+    "KV": [],
+    "reused_candidate": false
+   },
+   "negative": false,
+   "independent": "任务书 DEP-02, 1.1 版投影及 Step8 原始专业合同",
+   "old": "J04 R3.07 PAR-02"
+  },
+  "DEP-02/L0+B1": {
+   "id": "DEP-02/L0+B1",
+   "expected": {
+    "dtype": "bfloat16",
+    "source": "dtype",
+    "bytes": 2,
+    "KV": [],
+    "reused_candidate": false
+   },
+   "negative": false,
+   "independent": "任务书 DEP-02, 1.1 版投影及 Step8 原始专业合同",
+   "old": "J04 R3.07 PAR-02"
+  },
+  "DEP-02/L0+B2": {
+   "id": "DEP-02/L0+B2",
+   "expected": {
+    "dtype": "bfloat16",
+    "source": "dtype",
+    "bytes": 2,
+    "KV": [],
+    "reused_candidate": false
+   },
+   "negative": false,
+   "independent": "任务书 DEP-02, 1.1 版投影及 Step8 原始专业合同",
+   "old": "J04 R3.07 PAR-02"
+  },
+  "DEP-02/L0+B3": {
+   "id": "DEP-02/L0+B3",
+   "expected": {
+    "dtype": "bfloat16",
+    "source": "dtype",
+    "bytes": 2,
+    "KV": [],
+    "reused_candidate": false
+   },
+   "negative": false,
+   "independent": "任务书 DEP-02, 1.1 版投影及 Step8 原始专业合同",
+   "old": "J04 R3.07 PAR-02"
+  },
+  "DEP-02/L0+B4": {
+   "id": "DEP-02/L0+B4",
+   "expected": {
+    "dtype": "bfloat16",
+    "source": "dtype",
+    "bytes": 2,
+    "KV": [],
+    "reused_candidate": false
+   },
+   "negative": false,
+   "independent": "任务书 DEP-02, 1.1 版投影及 Step8 原始专业合同",
+   "old": "J04 R3.07 PAR-02"
+  },
+  "DEP-02/L0+B5": {
+   "id": "DEP-02/L0+B5",
+   "expected": {
+    "dtype": "bfloat16",
+    "source": "dtype",
+    "bytes": 2,
+    "KV": [],
+    "reused_candidate": false
+   },
+   "negative": false,
+   "independent": "任务书 DEP-02, 1.1 版投影及 Step8 原始专业合同",
+   "old": "J04 R3.07 PAR-02"
+  },
+  "DEP-02/L0A+B0": {
+   "id": "DEP-02/L0A+B0",
+   "expected": {
+    "dtype": "bfloat16",
+    "source": "dtype",
+    "bytes": 2,
+    "KV": [],
+    "reused_candidate": false
+   },
+   "negative": false,
+   "independent": "任务书 DEP-02, 1.1 版投影及 Step8 原始专业合同",
+   "old": "J04 R3.07 PAR-02"
+  },
+  "DEP-02/L0A+B1": {
+   "id": "DEP-02/L0A+B1",
+   "expected": {
+    "dtype": "bfloat16",
+    "source": "dtype",
+    "bytes": 2,
+    "KV": [],
+    "reused_candidate": false
+   },
+   "negative": false,
+   "independent": "任务书 DEP-02, 1.1 版投影及 Step8 原始专业合同",
+   "old": "J04 R3.07 PAR-02"
+  },
+  "DEP-02/L0A+B2": {
+   "id": "DEP-02/L0A+B2",
+   "expected": {
+    "dtype": "bfloat16",
+    "source": "dtype",
+    "bytes": 2,
+    "KV": [],
+    "reused_candidate": false
+   },
+   "negative": false,
+   "independent": "任务书 DEP-02, 1.1 版投影及 Step8 原始专业合同",
+   "old": "J04 R3.07 PAR-02"
+  },
+  "DEP-02/L0A+B3": {
+   "id": "DEP-02/L0A+B3",
+   "expected": {
+    "dtype": "bfloat16",
+    "source": "dtype",
+    "bytes": 2,
+    "KV": [],
+    "reused_candidate": false
+   },
+   "negative": false,
+   "independent": "任务书 DEP-02, 1.1 版投影及 Step8 原始专业合同",
+   "old": "J04 R3.07 PAR-02"
+  },
+  "DEP-02/L0A+B4": {
+   "id": "DEP-02/L0A+B4",
+   "expected": {
+    "dtype": "bfloat16",
+    "source": "dtype",
+    "bytes": 2,
+    "KV": [],
+    "reused_candidate": false
+   },
+   "negative": false,
+   "independent": "任务书 DEP-02, 1.1 版投影及 Step8 原始专业合同",
+   "old": "J04 R3.07 PAR-02"
+  },
+  "DEP-02/L0A+B5": {
+   "id": "DEP-02/L0A+B5",
+   "expected": {
+    "dtype": "bfloat16",
+    "source": "dtype",
+    "bytes": 2,
+    "KV": [],
+    "reused_candidate": false
+   },
+   "negative": false,
+   "independent": "任务书 DEP-02, 1.1 版投影及 Step8 原始专业合同",
+   "old": "J04 R3.07 PAR-02"
+  },
+  "DEP-02/L1+B0": {
+   "id": "DEP-02/L1+B0",
+   "expected": {
+    "dtype": "bfloat16",
+    "source": "dtype",
+    "bytes": 2,
+    "KV": [],
+    "reused_candidate": false
+   },
+   "negative": false,
+   "independent": "任务书 DEP-02, 1.1 版投影及 Step8 原始专业合同",
+   "old": "J04 R3.07 PAR-02"
+  },
+  "DEP-02/L1+B1": {
+   "id": "DEP-02/L1+B1",
+   "expected": {
+    "dtype": "bfloat16",
+    "source": "dtype",
+    "bytes": 2,
+    "KV": [],
+    "reused_candidate": false
+   },
+   "negative": false,
+   "independent": "任务书 DEP-02, 1.1 版投影及 Step8 原始专业合同",
+   "old": "J04 R3.07 PAR-02"
+  },
+  "DEP-02/L1+B2": {
+   "id": "DEP-02/L1+B2",
+   "expected": {
+    "dtype": "bfloat16",
+    "source": "dtype",
+    "bytes": 2,
+    "KV": [],
+    "reused_candidate": false
+   },
+   "negative": false,
+   "independent": "任务书 DEP-02, 1.1 版投影及 Step8 原始专业合同",
+   "old": "J04 R3.07 PAR-02"
+  },
+  "DEP-02/L1+B3": {
+   "id": "DEP-02/L1+B3",
+   "expected": {
+    "dtype": "bfloat16",
+    "source": "dtype",
+    "bytes": 2,
+    "KV": [],
+    "reused_candidate": false
+   },
+   "negative": false,
+   "independent": "任务书 DEP-02, 1.1 版投影及 Step8 原始专业合同",
+   "old": "J04 R3.07 PAR-02"
+  },
+  "DEP-02/L1+B4": {
+   "id": "DEP-02/L1+B4",
+   "expected": {
+    "dtype": "bfloat16",
+    "source": "dtype",
+    "bytes": 2,
+    "KV": [],
+    "reused_candidate": false
+   },
+   "negative": false,
+   "independent": "任务书 DEP-02, 1.1 版投影及 Step8 原始专业合同",
+   "old": "J04 R3.07 PAR-02"
+  },
+  "DEP-02/L1+B5": {
+   "id": "DEP-02/L1+B5",
+   "expected": {
+    "dtype": "bfloat16",
+    "source": "dtype",
+    "bytes": 2,
+    "KV": [],
+    "reused_candidate": false
+   },
+   "negative": false,
+   "independent": "任务书 DEP-02, 1.1 版投影及 Step8 原始专业合同",
+   "old": "J04 R3.07 PAR-02"
+  },
+  "DEP-02/L2+B0": {
+   "id": "DEP-02/L2+B0",
+   "expected": {
+    "dtype": "bfloat16",
+    "source": "dtype",
+    "bytes": 2,
+    "KV": [],
+    "reused_candidate": false
+   },
+   "negative": false,
+   "independent": "任务书 DEP-02, 1.1 版投影及 Step8 原始专业合同",
+   "old": "J04 R3.07 PAR-02"
+  },
+  "DEP-02/L2+B1": {
+   "id": "DEP-02/L2+B1",
+   "expected": {
+    "dtype": "bfloat16",
+    "source": "dtype",
+    "bytes": 2,
+    "KV": [],
+    "reused_candidate": false
+   },
+   "negative": false,
+   "independent": "任务书 DEP-02, 1.1 版投影及 Step8 原始专业合同",
+   "old": "J04 R3.07 PAR-02"
+  },
+  "DEP-02/L2+B2": {
+   "id": "DEP-02/L2+B2",
+   "expected": {
+    "dtype": "bfloat16",
+    "source": "dtype",
+    "bytes": 2,
+    "KV": [],
+    "reused_candidate": false
+   },
+   "negative": false,
+   "independent": "任务书 DEP-02, 1.1 版投影及 Step8 原始专业合同",
+   "old": "J04 R3.07 PAR-02"
+  },
+  "DEP-02/L2+B3": {
+   "id": "DEP-02/L2+B3",
+   "expected": {
+    "dtype": "bfloat16",
+    "source": "dtype",
+    "bytes": 2,
+    "KV": [],
+    "reused_candidate": false
+   },
+   "negative": false,
+   "independent": "任务书 DEP-02, 1.1 版投影及 Step8 原始专业合同",
+   "old": "J04 R3.07 PAR-02"
+  },
+  "DEP-02/L2+B4": {
+   "id": "DEP-02/L2+B4",
+   "expected": {
+    "dtype": "bfloat16",
+    "source": "dtype",
+    "bytes": 2,
+    "KV": [],
+    "reused_candidate": false
+   },
+   "negative": false,
+   "independent": "任务书 DEP-02, 1.1 版投影及 Step8 原始专业合同",
+   "old": "J04 R3.07 PAR-02"
+  },
+  "DEP-02/L2+B5": {
+   "id": "DEP-02/L2+B5",
+   "expected": {
+    "dtype": "bfloat16",
+    "source": "dtype",
+    "bytes": 2,
+    "KV": [],
+    "reused_candidate": false
+   },
+   "negative": false,
+   "independent": "任务书 DEP-02, 1.1 版投影及 Step8 原始专业合同",
+   "old": "J04 R3.07 PAR-02"
+  },
+  "DEP-02/L3+B0": {
+   "id": "DEP-02/L3+B0",
+   "expected": {
+    "dtype": "bfloat16",
+    "source": "dtype",
+    "bytes": 2,
+    "KV": [],
+    "reused_candidate": false
+   },
+   "negative": false,
+   "independent": "任务书 DEP-02, 1.1 版投影及 Step8 原始专业合同",
+   "old": "J04 R3.07 PAR-02"
+  },
+  "DEP-02/L3+B1": {
+   "id": "DEP-02/L3+B1",
+   "expected": {
+    "dtype": "bfloat16",
+    "source": "dtype",
+    "bytes": 2,
+    "KV": [],
+    "reused_candidate": false
+   },
+   "negative": false,
+   "independent": "任务书 DEP-02, 1.1 版投影及 Step8 原始专业合同",
+   "old": "J04 R3.07 PAR-02"
+  },
+  "DEP-02/L3+B2": {
+   "id": "DEP-02/L3+B2",
+   "expected": {
+    "dtype": "bfloat16",
+    "source": "dtype",
+    "bytes": 2,
+    "KV": [],
+    "reused_candidate": false
+   },
+   "negative": false,
+   "independent": "任务书 DEP-02, 1.1 版投影及 Step8 原始专业合同",
+   "old": "J04 R3.07 PAR-02"
+  },
+  "DEP-02/L3+B3": {
+   "id": "DEP-02/L3+B3",
+   "expected": {
+    "dtype": "bfloat16",
+    "source": "dtype",
+    "bytes": 2,
+    "KV": [],
+    "reused_candidate": false
+   },
+   "negative": false,
+   "independent": "任务书 DEP-02, 1.1 版投影及 Step8 原始专业合同",
+   "old": "J04 R3.07 PAR-02"
+  },
+  "DEP-02/L3+B4": {
+   "id": "DEP-02/L3+B4",
+   "expected": {
+    "dtype": "bfloat16",
+    "source": "dtype",
+    "bytes": 2,
+    "KV": [],
+    "reused_candidate": false
+   },
+   "negative": false,
+   "independent": "任务书 DEP-02, 1.1 版投影及 Step8 原始专业合同",
+   "old": "J04 R3.07 PAR-02"
+  },
+  "DEP-02/L3+B5": {
+   "id": "DEP-02/L3+B5",
+   "expected": {
+    "dtype": "bfloat16",
+    "source": "dtype",
+    "bytes": 2,
+    "KV": [],
+    "reused_candidate": false
+   },
+   "negative": false,
+   "independent": "任务书 DEP-02, 1.1 版投影及 Step8 原始专业合同",
+   "old": "J04 R3.07 PAR-02"
+  },
+  "DEP-02/L4+B0": {
+   "id": "DEP-02/L4+B0",
+   "expected": {
+    "dtype": "bfloat16",
+    "source": "dtype",
+    "bytes": 2,
+    "KV": [
+     "mean",
+     "p95",
+     "max"
+    ],
+    "reused_candidate": false
+   },
+   "negative": false,
+   "independent": "任务书 DEP-02, 1.1 版投影及 Step8 原始专业合同",
+   "old": "J04 R3.07 PAR-02"
+  },
+  "DEP-02/L4+B1": {
+   "id": "DEP-02/L4+B1",
+   "expected": {
+    "dtype": "bfloat16",
+    "source": "dtype",
+    "bytes": 2,
+    "KV": [
+     "mean",
+     "p95",
+     "max"
+    ],
+    "reused_candidate": false
+   },
+   "negative": false,
+   "independent": "任务书 DEP-02, 1.1 版投影及 Step8 原始专业合同",
+   "old": "J04 R3.07 PAR-02"
+  },
+  "DEP-02/L4+B2": {
+   "id": "DEP-02/L4+B2",
+   "expected": {
+    "dtype": "bfloat16",
+    "source": "dtype",
+    "bytes": 2,
+    "KV": [
+     "mean",
+     "p95",
+     "max"
+    ],
+    "reused_candidate": false
+   },
+   "negative": false,
+   "independent": "任务书 DEP-02, 1.1 版投影及 Step8 原始专业合同",
+   "old": "J04 R3.07 PAR-02"
+  },
+  "DEP-02/L4+B3": {
+   "id": "DEP-02/L4+B3",
+   "expected": {
+    "dtype": "bfloat16",
+    "source": "dtype",
+    "bytes": 2,
+    "KV": [
+     "mean",
+     "p95",
+     "max"
+    ],
+    "reused_candidate": false
+   },
+   "negative": false,
+   "independent": "任务书 DEP-02, 1.1 版投影及 Step8 原始专业合同",
+   "old": "J04 R3.07 PAR-02"
+  },
+  "DEP-02/L4+B4": {
+   "id": "DEP-02/L4+B4",
+   "expected": {
+    "dtype": "bfloat16",
+    "source": "dtype",
+    "bytes": 2,
+    "KV": [
+     "mean",
+     "p95",
+     "max"
+    ],
+    "reused_candidate": false
+   },
+   "negative": false,
+   "independent": "任务书 DEP-02, 1.1 版投影及 Step8 原始专业合同",
+   "old": "J04 R3.07 PAR-02"
+  },
+  "DEP-02/L4+B5": {
+   "id": "DEP-02/L4+B5",
+   "expected": {
+    "dtype": "bfloat16",
+    "source": "dtype",
+    "bytes": 2,
+    "KV": [
+     "mean",
+     "p95",
+     "max"
+    ],
+    "reused_candidate": false
+   },
+   "negative": false,
+   "independent": "任务书 DEP-02, 1.1 版投影及 Step8 原始专业合同",
+   "old": "J04 R3.07 PAR-02"
+  },
+  "DEP-03/override": {
+   "id": "DEP-03/override",
+   "expected": {
+    "source": "kv-cache-dtype",
+    "kv_bytes": 2,
+    "adopted_kv": 3
+   },
+   "negative": false,
+   "independent": "Step1 1.3.2 catalog.resolve_dtype, features.put 与 Step8 compact_physics 的七个独立算式",
+   "old": "PAR-01 PAR-02 PAR-03"
+  },
+  "DEP-03/auto_fallback": {
+   "id": "DEP-03/auto_fallback",
+   "expected": {
+    "source": "dtype",
+    "kv_bytes": 1,
+    "adopted_kv": 3
+   },
+   "negative": false,
+   "independent": "Step1 1.3.2 catalog.resolve_dtype, features.put 与 Step8 compact_physics 的七个独立算式",
+   "old": "PAR-01 PAR-02 PAR-03"
+  },
+  "DEP-03/registered_auto": {
+   "id": "DEP-03/registered_auto",
+   "expected": {
+    "source": "torch_dtype",
+    "kv_bytes": 2,
+    "adopted_kv": 3
+   },
+   "negative": false,
+   "independent": "Step1 1.3.2 catalog.resolve_dtype, features.put 与 Step8 compact_physics 的七个独立算式",
+   "old": "PAR-01 PAR-02 PAR-03"
+  },
+  "DEP-03/no_registration": {
+   "id": "DEP-03/no_registration",
+   "expected": {
+    "source": "missing_default",
+    "kv_bytes": null,
+    "adopted_kv": 0
+   },
+   "negative": false,
+   "independent": "Step1 1.3.2 catalog.resolve_dtype, features.put 与 Step8 compact_physics 的七个独立算式",
+   "old": "PAR-01 PAR-02 PAR-03"
+  },
+  "DEP-03/omitted": {
+   "id": "DEP-03/omitted",
+   "expected": {
+    "source": "missing_deployment",
+    "kv_bytes": null,
+    "adopted_kv": 0
+   },
+   "negative": false,
+   "independent": "Step1 1.3.2 catalog.resolve_dtype, features.put 与 Step8 compact_physics 的七个独立算式",
+   "old": "PAR-01 PAR-02 PAR-03"
+  },
+  "DEP-03/static": {
+   "id": "DEP-03/static",
+   "expected": {
+    "source": "static_deployment",
+    "kv_bytes": 2,
+    "adopted_kv": 3
+   },
+   "negative": false,
+   "independent": "Step1 1.3.2 catalog.resolve_dtype, features.put 与 Step8 compact_physics 的七个独立算式",
+   "old": "PAR-01 PAR-02 PAR-03"
+  },
+  "DEP-03/external_equal": {
+   "id": "DEP-03/external_equal",
+   "expected": {
+    "source": "dtype",
+    "kv_bytes": 2,
+    "adopted_kv": 0
+   },
+   "negative": false,
+   "independent": "Step1 1.3.2 catalog.resolve_dtype, features.put 与 Step8 compact_physics 的七个独立算式",
+   "old": "PAR-01 PAR-02 PAR-03"
+  },
+  "DEP-03/external_missing_dtype": {
+   "id": "DEP-03/external_missing_dtype",
+   "expected": {
+    "source": "missing_deployment",
+    "kv_bytes": null,
+    "adopted_kv": 0
+   },
+   "negative": false,
+   "independent": "Step1 1.3.2 catalog.resolve_dtype, features.put 与 Step8 compact_physics 的七个独立算式",
+   "old": "PAR-01 PAR-02 PAR-03"
+  },
+  "DEP-03/external_checked": {
+   "id": "DEP-03/external_checked",
+   "expected": {
+    "source": "dtype",
+    "kv_bytes": 2,
+    "adopted_kv": 0
+   },
+   "negative": false,
+   "independent": "Step1 1.3.2 catalog.resolve_dtype, features.put 与 Step8 compact_physics 的七个独立算式",
+   "old": "PAR-01 PAR-02 PAR-03"
+  },
+  "DEP-03/external_mean": {
+   "id": "DEP-03/external_mean",
+   "expected": {
+    "source": "dtype",
+    "kv_bytes": 2,
+    "adopted_kv": 2
+   },
+   "negative": false,
+   "independent": "Step1 1.3.2 catalog.resolve_dtype, features.put 与 Step8 compact_physics 的七个独立算式",
+   "old": "PAR-01 PAR-02 PAR-03"
+  },
+  "DEP-03/bad_dtype": {
+   "id": "DEP-03/bad_dtype",
+   "expected": "reject unsupported deployment dtype",
+   "negative": true,
+   "independent": "Step1 1.3.2 catalog.resolve_dtype, features.put 与 Step8 compact_physics 的七个独立算式",
+   "old": "PAR-01 PAR-02 PAR-03"
+  },
+  "DEP-03/masked_bf61": {
+   "id": "DEP-03/masked_bf61",
+   "expected": "reject unsupported deployment dtype",
+   "negative": true,
+   "independent": "Step1 1.3.2 catalog.resolve_dtype, features.put 与 Step8 compact_physics 的七个独立算式",
+   "old": "PAR-01 PAR-02 PAR-03"
+  },
+  "DEP-03/not_str": {
+   "id": "DEP-03/not_str",
+   "expected": "reject unsupported deployment dtype",
+   "negative": true,
+   "independent": "Step1 1.3.2 catalog.resolve_dtype, features.put 与 Step8 compact_physics 的七个独立算式",
+   "old": "PAR-01 PAR-02 PAR-03"
+  },
+  "DEP-03/external_conflict": {
+   "id": "DEP-03/external_conflict",
+   "expected": "reject conflict",
+   "negative": true,
+   "independent": "Step1 1.3.2 catalog.resolve_dtype, features.put 与 Step8 compact_physics 的七个独立算式",
+   "old": "PAR-01 PAR-02 PAR-03"
+  },
+  "DEP-04/A/compat750/G01": {
+   "id": "DEP-04/A/compat750/G01",
+   "expected": {
+    "profile": true,
+    "n": 5
+   },
+   "negative": false,
+   "independent": "任务书 DEP-04 + 1.1 对照部署 + 同轮投影与专业候选",
+   "old": "R3.08 PAR-05 PAR-08"
+  },
+  "DEP-04/A/compat750_resume/G01": {
+   "id": "DEP-04/A/compat750_resume/G01",
+   "expected": {
+    "profile": true,
+    "n": 5
+   },
+   "negative": false,
+   "independent": "任务书 DEP-04 + 1.1 对照部署 + 同轮投影与专业候选",
+   "old": "R3.08 PAR-05 PAR-08"
+  },
+  "DEP-04/A/stress_low750/G01": {
+   "id": "DEP-04/A/stress_low750/G01",
+   "expected": {
+    "profile": true,
+    "n": 5
+   },
+   "negative": false,
+   "independent": "任务书 DEP-04 + 1.1 对照部署 + 同轮投影与专业候选",
+   "old": "R3.08 PAR-05 PAR-08"
+  },
+  "DEP-04/A/stress_high750/G01": {
+   "id": "DEP-04/A/stress_high750/G01",
+   "expected": {
+    "profile": true,
+    "n": 5
+   },
+   "negative": false,
+   "independent": "任务书 DEP-04 + 1.1 对照部署 + 同轮投影与专业候选",
+   "old": "R3.08 PAR-05 PAR-08"
+  },
+  "DEP-04/A/rated/G01": {
+   "id": "DEP-04/A/rated/G01",
+   "expected": {
+    "profile": true,
+    "n": 5
+   },
+   "negative": false,
+   "independent": "任务书 DEP-04 + 1.1 对照部署 + 同轮投影与专业候选",
+   "old": "R3.08 PAR-05 PAR-08"
+  },
+  "DEP-04/A/rated_resume/G01": {
+   "id": "DEP-04/A/rated_resume/G01",
+   "expected": {
+    "profile": true,
+    "n": 5
+   },
+   "negative": false,
+   "independent": "任务书 DEP-04 + 1.1 对照部署 + 同轮投影与专业候选",
+   "old": "R3.08 PAR-05 PAR-08"
+  },
+  "DEP-04/B/compat750/G01": {
+   "id": "DEP-04/B/compat750/G01",
+   "expected": {
+    "profile": true,
+    "n": 5
+   },
+   "negative": false,
+   "independent": "任务书 DEP-04 + 1.1 对照部署 + 同轮投影与专业候选",
+   "old": "R3.08 PAR-05 PAR-08"
+  },
+  "DEP-04/B/compat750_resume/G01": {
+   "id": "DEP-04/B/compat750_resume/G01",
+   "expected": {
+    "profile": true,
+    "n": 5
+   },
+   "negative": false,
+   "independent": "任务书 DEP-04 + 1.1 对照部署 + 同轮投影与专业候选",
+   "old": "R3.08 PAR-05 PAR-08"
+  },
+  "DEP-04/B/stress_low750/G01": {
+   "id": "DEP-04/B/stress_low750/G01",
+   "expected": {
+    "profile": true,
+    "n": 5
+   },
+   "negative": false,
+   "independent": "任务书 DEP-04 + 1.1 对照部署 + 同轮投影与专业候选",
+   "old": "R3.08 PAR-05 PAR-08"
+  },
+  "DEP-04/B/stress_high750/G01": {
+   "id": "DEP-04/B/stress_high750/G01",
+   "expected": {
+    "profile": true,
+    "n": 5
+   },
+   "negative": false,
+   "independent": "任务书 DEP-04 + 1.1 对照部署 + 同轮投影与专业候选",
+   "old": "R3.08 PAR-05 PAR-08"
+  },
+  "DEP-04/B/rated/G01": {
+   "id": "DEP-04/B/rated/G01",
+   "expected": {
+    "profile": true,
+    "n": 5
+   },
+   "negative": false,
+   "independent": "任务书 DEP-04 + 1.1 对照部署 + 同轮投影与专业候选",
+   "old": "R3.08 PAR-05 PAR-08"
+  },
+  "DEP-04/B/rated_resume/G01": {
+   "id": "DEP-04/B/rated_resume/G01",
+   "expected": {
+    "profile": true,
+    "n": 5
+   },
+   "negative": false,
+   "independent": "任务书 DEP-04 + 1.1 对照部署 + 同轮投影与专业候选",
+   "old": "R3.08 PAR-05 PAR-08"
+  },
+  "DEP-04/C/compat750/Batch": {
+   "id": "DEP-04/C/compat750/Batch",
+   "expected": {
+    "profile": true,
+    "n": 5
+   },
+   "negative": false,
+   "independent": "任务书 DEP-04 + 1.1 对照部署 + 同轮投影与专业候选",
+   "old": "R3.08 PAR-05 PAR-08"
+  },
+  "DEP-04/C/compat750/Live": {
+   "id": "DEP-04/C/compat750/Live",
+   "expected": {
+    "profile": true,
+    "n": 5
+   },
+   "negative": false,
+   "independent": "任务书 DEP-04 + 1.1 对照部署 + 同轮投影与专业候选",
+   "old": "R3.08 PAR-05 PAR-08"
+  },
+  "DEP-04/C/compat750/Mixed": {
+   "id": "DEP-04/C/compat750/Mixed",
+   "expected": {
+    "profile": true,
+    "n": 5
+   },
+   "negative": false,
+   "independent": "任务书 DEP-04 + 1.1 对照部署 + 同轮投影与专业候选",
+   "old": "R3.08 PAR-05 PAR-08"
+  },
+  "DEP-04/C/rated/Batch": {
+   "id": "DEP-04/C/rated/Batch",
+   "expected": {
+    "profile": true,
+    "n": 5
+   },
+   "negative": false,
+   "independent": "任务书 DEP-04 + 1.1 对照部署 + 同轮投影与专业候选",
+   "old": "R3.08 PAR-05 PAR-08"
+  },
+  "DEP-04/C/rated/Live": {
+   "id": "DEP-04/C/rated/Live",
+   "expected": {
+    "profile": true,
+    "n": 5
+   },
+   "negative": false,
+   "independent": "任务书 DEP-04 + 1.1 对照部署 + 同轮投影与专业候选",
+   "old": "R3.08 PAR-05 PAR-08"
+  },
+  "DEP-04/C/rated/Mixed": {
+   "id": "DEP-04/C/rated/Mixed",
+   "expected": {
+    "profile": true,
+    "n": 5
+   },
+   "negative": false,
+   "independent": "任务书 DEP-04 + 1.1 对照部署 + 同轮投影与专业候选",
+   "old": "R3.08 PAR-05 PAR-08"
+  },
+  "DEP-04/D/compat750/Q1": {
+   "id": "DEP-04/D/compat750/Q1",
+   "expected": {
+    "profile": true,
+    "n": 5
+   },
+   "negative": false,
+   "independent": "任务书 DEP-04 + 1.1 对照部署 + 同轮投影与专业候选",
+   "old": "R3.08 PAR-05 PAR-08"
+  },
+  "DEP-04/D/rated/Q1": {
+   "id": "DEP-04/D/rated/Q1",
+   "expected": {
+    "profile": true,
+    "n": 5
+   },
+   "negative": false,
+   "independent": "任务书 DEP-04 + 1.1 对照部署 + 同轮投影与专业候选",
+   "old": "R3.08 PAR-05 PAR-08"
+  },
+  "DEP-04/lookup_validation": {
+   "id": "DEP-04/lookup_validation",
+   "expected": {
+    "adopted": 0,
+    "candidates": 5
+   },
+   "negative": false,
+   "independent": "本轮档案同值声明优先，专业候选仅作校验。B0 侧不读硬件列，L 侧按实际投影。",
+   "old": "R3.08 PAR-05 PAR-08"
+  },
+  "DEP-04/lookup_shadow_partial": {
+   "id": "DEP-04/lookup_shadow_partial",
+   "expected": {
+    "adopted": 4,
+    "candidates": 5
+   },
+   "negative": false,
+   "independent": "本轮档案同值声明优先，专业候选仅作校验。B0 侧不读硬件列，L 侧按实际投影。",
+   "old": "R3.08 PAR-05 PAR-08"
+  },
+  "DEP-04/lookup_no_projection": {
+   "id": "DEP-04/lookup_no_projection",
+   "expected": {
+    "adopted": 0,
+    "candidates": 5
+   },
+   "negative": false,
+   "independent": "本轮档案同值声明优先，专业候选仅作校验。B0 侧不读硬件列，L 侧按实际投影。",
+   "old": "R3.08 PAR-05 PAR-08"
+  },
+  "DEP-04/lookup_conflict": {
+   "id": "DEP-04/lookup_conflict",
+   "expected": "reject conflict",
+   "negative": true,
+   "independent": "冻结冲突校验",
+   "old": "R3.08 PAR-05 PAR-08"
+  },
+  "DEP-05/14B": {
+   "id": "DEP-05/14B",
+   "expected": {
+    "original": 70,
+    "params_B": 14,
+    "layers": 40
+   },
+   "negative": false,
+   "independent": "固定授权模型及配置摘要、原 PAR-06/07、冷/热调用、恢复轨和查询证据",
+   "old": "R1.03 PAR-06 PAR-07 PAR-08"
+  },
+  "DEP-05/8B": {
+   "id": "DEP-05/8B",
+   "expected": {
+    "original": 70,
+    "params_B": 8,
+    "layers": 36
+   },
+   "negative": false,
+   "independent": "固定授权模型及配置摘要、原 PAR-06/07、冷/热调用、恢复轨和查询证据",
+   "old": "R1.03 PAR-06 PAR-07 PAR-08"
+  },
+  "DEP-05/multi": {
+   "id": "DEP-05/multi",
+   "expected": "同一档案分组解析，至少两种不同层级，重复使用不串组",
+   "negative": false,
+   "independent": "固定授权模型及配置摘要、原 PAR-06/07、冷/热调用、恢复轨和查询证据",
+   "old": "R1.03 PAR-06 PAR-07 PAR-08"
+  },
+  "DEP-05/cache": {
+   "id": "DEP-05/cache",
+   "expected": "冷调用与热调用的投影、消费者及预测一致",
+   "negative": false,
+   "independent": "固定授权模型及配置摘要、原 PAR-06/07、冷/热调用、恢复轨和查询证据",
+   "old": "R1.03 PAR-06 PAR-07 PAR-08"
+  },
+  "DEP-05/query": {
+   "id": "DEP-05/query",
+   "expected": "正式结果查询前后有效台账未变，绑定查询结果",
+   "negative": false,
+   "independent": "固定授权模型及配置摘要、原 PAR-06/07、冷/热调用、恢复轨和查询证据",
+   "old": "R1.03 PAR-06 PAR-07 PAR-08"
+  },
+  "DEP-05/references": {
+   "id": "DEP-05/references",
+   "expected": "原 174 × 4 条引用逐项保留",
+   "negative": false,
+   "independent": "固定授权模型及配置摘要、原 PAR-06/07、冷/热调用、恢复轨和查询证据",
+   "old": "R1.03 PAR-06 PAR-07 PAR-08"
+  },
+  "DEP-05/A/compat750": {
+   "id": "DEP-05/A/compat750",
+   "expected": "恢复与连续轨模型使用、输入及来源相同，运行身份独立",
+   "negative": false,
+   "independent": "四对轨迹的原始 selection、deployments 和 effective",
+   "old": "R1.03 PAR-06 PAR-07 PAR-08"
+  },
+  "DEP-05/A/rated": {
+   "id": "DEP-05/A/rated",
+   "expected": "恢复与连续轨模型使用、输入及来源相同，运行身份独立",
+   "negative": false,
+   "independent": "四对轨迹的原始 selection、deployments 和 effective",
+   "old": "R1.03 PAR-06 PAR-07 PAR-08"
+  },
+  "DEP-05/B/compat750": {
+   "id": "DEP-05/B/compat750",
+   "expected": "恢复与连续轨模型使用、输入及来源相同，运行身份独立",
+   "negative": false,
+   "independent": "四对轨迹的原始 selection、deployments 和 effective",
+   "old": "R1.03 PAR-06 PAR-07 PAR-08"
+  },
+  "DEP-05/B/rated": {
+   "id": "DEP-05/B/rated",
+   "expected": "恢复与连续轨模型使用、输入及来源相同，运行身份独立",
+   "negative": false,
+   "independent": "四对轨迹的原始 selection、deployments 和 effective",
+   "old": "R1.03 PAR-06 PAR-07 PAR-08"
+  }
+ }
+}

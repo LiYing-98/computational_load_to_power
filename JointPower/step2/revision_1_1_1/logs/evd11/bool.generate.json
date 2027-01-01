@@ -1,0 +1,26 @@
+{
+ "start_ns": 1798727855143114300,
+ "end_ns": 1798727856610919800,
+ "command": [
+  "python",
+  "-I",
+  "-S",
+  "-B",
+  "-X",
+  "utf8",
+  "ROOT/JointPower/step2/revision_1_1_1/local/judge_1798727736706030700/tests/judge.py",
+  "--stage",
+  "--record"
+ ],
+ "cwd": "ROOT/JointPower/step2/revision_1_1_1/local/judge_1798727736706030700",
+ "version": "3.12.14",
+ "script_sha256": "78e33843cac9203513f517844fdec760d0a35771a7b1ba9c3a34ee3930045b5e",
+ "time": "2026-12-31T22:37:36.612920+08:00",
+ "pid": 32444,
+ "elapsed": 1.470123700099066,
+ "exit": 1,
+ "stdout": "",
+ "stderr": "{\"status\": \"FAIL\", \"reason\": \"R1.03/core.api.hours.valid actual type/null\"}\r\nTraceback (most recent call last):\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1_1\\local\\judge_1798727736706030700\\tests\\judge.py\", line 15, in <module>\r\n    try:main()\r\n        ^^^^^^\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1_1\\local\\judge_1798727736706030700\\tests\\judge.py\", line 9, in main\r\n    verified=gate('--record' in sys.argv,'--stage' in sys.argv)\r\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1_1\\local\\judge_1798727736706030700\\tests\\stage11.py\", line 13, in gate\r\n    core=corecheck.fourway()\r\n         ^^^^^^^^^^^^^^^^^^^\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1_1\\local\\judge_1798727736706030700\\tests\\corecheck.py\", line 21, in fourway\r\n    check_core()\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1_1\\local\\judge_1798727736706030700\\tests\\semantic.py\", line 161, in check_core\r\n    checked(i,row,prev[i])\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1_1\\local\\judge_1798727736706030700\\tests\\semantic.py\", line 150, in checked\r\n    old_value(i,t,row['actual'])\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1_1\\local\\judge_1798727736706030700\\tests\\semantic.py\", line 90, in old_value\r\n    need(type(v).__name__==t['type'] and ((v is None)==t['allow_null']),i+' actual type/null')\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1_1\\local\\judge_1798727736706030700\\tests\\evidence.py\", line 10, in need\r\n    if not b:raise ValueError(why)\r\n             ^^^^^^^^^^^^^^^^^^^^^\r\nValueError: R1.03/core.api.hours.valid actual type/null",
+ "interpreter_sha256": "f64fb72931cff67035a1d5f8ae52761c5c37ef8e66624961a4ecd09ca33d8bb3",
+ "launcher_pid": 30520
+}

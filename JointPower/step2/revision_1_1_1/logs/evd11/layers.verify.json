@@ -1,0 +1,25 @@
+{
+ "start_ns": 1798727788889629200,
+ "end_ns": 1798727790664248800,
+ "command": [
+  "python",
+  "-I",
+  "-S",
+  "-B",
+  "-X",
+  "utf8",
+  "ROOT/JointPower/step2/revision_1_1_1/local/judge_1798727736706030700/tests/judge.py",
+  "--stage"
+ ],
+ "cwd": "ROOT/JointPower/step2/revision_1_1_1/local/judge_1798727736706030700",
+ "version": "3.12.14",
+ "script_sha256": "78e33843cac9203513f517844fdec760d0a35771a7b1ba9c3a34ee3930045b5e",
+ "time": "2026-12-31T22:36:30.664885+08:00",
+ "pid": 3264,
+ "elapsed": 1.7749818998854607,
+ "exit": 1,
+ "stdout": "",
+ "stderr": "{\"status\": \"FAIL\", \"reason\": \"choices shape\"}\r\nTraceback (most recent call last):\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1_1\\local\\judge_1798727736706030700\\tests\\judge.py\", line 15, in <module>\r\n    try:main()\r\n        ^^^^^^\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1_1\\local\\judge_1798727736706030700\\tests\\judge.py\", line 9, in main\r\n    verified=gate('--record' in sys.argv,'--stage' in sys.argv)\r\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1_1\\local\\judge_1798727736706030700\\tests\\stage11.py\", line 23, in gate\r\n    need(critical('J03',A/'choices/check.json')>0,'choices')\r\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1_1\\local\\judge_1798727736706030700\\tests\\evidence.py\", line 62, in critical\r\n    need(x['probes']['layer_selections']==36 and x['probes']['single_and_batch_vectors']==5*x['probes']['layer_selections'],'choices shape')\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1_1\\local\\judge_1798727736706030700\\tests\\evidence.py\", line 10, in need\r\n    if not b:raise ValueError(why)\r\n             ^^^^^^^^^^^^^^^^^^^^^\r\nValueError: choices shape",
+ "interpreter_sha256": "f64fb72931cff67035a1d5f8ae52761c5c37ef8e66624961a4ecd09ca33d8bb3",
+ "launcher_pid": 30520
+}

@@ -1,0 +1,110 @@
+{
+ "status": "PASS",
+ "manifest_negative": true,
+ "negative": {
+  "exit": 1,
+  "where": "audit/core/user.json",
+  "observed": "ValueError: manifest mismatch audit/core/user.json",
+  "changed": "b465770c9e3e34433b1b6cec3f1f56c18beef441c4aaf9fb55e9e8f29fd272d6",
+  "invocation": {
+   "command": [
+    "python",
+    "-I",
+    "-S",
+    "-B",
+    "-X",
+    "utf8",
+    "review/offline.py",
+    "--integrity"
+   ],
+   "cwd": "UNPACKED",
+   "pid": 15776,
+   "launcher_pid": 25776,
+   "start_ns": 1798729812494515500,
+   "end_ns": 1798729813718626400,
+   "script_sha256": "15401c5b19e02e63ce4aae9b12dec792b9e5f3a8fbfb230ba75e34018f069da1",
+   "interpreter_sha256": "f64fb72931cff67035a1d5f8ae52761c5c37ef8e66624961a4ecd09ca33d8bb3",
+   "exit": 1,
+   "elapsed": 1.2241109000000001,
+   "version": "3.12.14",
+   "stdout": "",
+   "stderr": "Traceback (most recent call last):\r\n  File \"UNPACKED\\review\\offline.py\", line 72, in <module>\r\n    if __name__=='__main__':main()\r\n                            ^^^^^^\r\n  File \"UNPACKED\\review\\offline.py\", line 62, in main\r\n    check_files()\r\n  File \"UNPACKED\\review\\offline.py\", line 24, in check_files\r\n    if not (p.resolve().is_relative_to(N) and p.is_file() and p.stat().st_size==v['bytes'] and sha(p)==v['sha256']):raise ValueError('manifest mismatch '+k)\r\n                                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nValueError: manifest mismatch audit/core/user.json\r\n"
+  }
+ },
+ "repaired": {
+  "command": [
+   "python",
+   "-I",
+   "-S",
+   "-B",
+   "-X",
+   "utf8",
+   "review/offline.py",
+   "--integrity"
+  ],
+  "cwd": "UNPACKED",
+  "pid": 12036,
+  "launcher_pid": 25776,
+  "start_ns": 1798729813727625700,
+  "end_ns": 1798729827266505800,
+  "script_sha256": "15401c5b19e02e63ce4aae9b12dec792b9e5f3a8fbfb230ba75e34018f069da1",
+  "interpreter_sha256": "f64fb72931cff67035a1d5f8ae52761c5c37ef8e66624961a4ecd09ca33d8bb3",
+  "exit": 0,
+  "elapsed": 13.5388801,
+  "version": "3.12.14",
+  "stdout": "manifest 3215\r\n",
+  "stderr": ""
+ },
+ "records": 3215,
+ "bytes": 403961670,
+ "sha256": "408948a011e977a822d912a78ff83576bf4ee11833c4681d3fdf8f49a3a9918b",
+ "index": "dca87273cc2eb0c56314937f171a3bc34083e6418db50b97f4c9093ec1fe49de",
+ "frozen": false,
+ "formal": false,
+ "recovered": true,
+ "command": "python -B -X utf8 tests/check_queries.py extract UNPACKED FRESH_OUT",
+ "real_project": true,
+ "live": {
+  "command": [
+   "python",
+   "-B",
+   "-X",
+   "utf8",
+   "NEW/tests/check_queries.py",
+   "extract",
+   "NEW/local/readback_1798729747688047900/unpacked",
+   "NEW/local/readback_1798729747688047900/recovered"
+  ],
+  "cwd": "NEW",
+  "pid": 57232,
+  "launcher_pid": 25776,
+  "start_ns": 1798729827269514900,
+  "end_ns": 1798729848925755800,
+  "script_sha256": "567e2086da1ea486ad5c741384cc3e340db98bd1f922a18b4fad9f60309cd1cf",
+  "interpreter_sha256": "f64fb72931cff67035a1d5f8ae52761c5c37ef8e66624961a4ecd09ca33d8bb3",
+  "exit": 0,
+  "elapsed": 21.6562409,
+  "version": "3.12.14",
+  "stdout": "C Mixed_000001 C1 1\r\nA G01_000001 T2025-100-0000699 1\r\nB G01_000001 T2040-100-0004095 1\r\nD Q1_000001 T2029-1-0000629 2\r\nportable C_crossday 3600 4 1.28\r\n{\"queried\": [\"C\", \"A\", \"B\", \"D\"], \"resume\": {\"status\": \"PASS\", \"from_s\": 450, \"to_s\": 3600, \"quarter\": \"d2dccd936d305562635e1df36cebb39e0673176a73006f14a3c00bda4543f544\", \"run_id\": \"a195a9c2c1764e3e8a0e4725a0ae90d2\", \"center\": 15.005264378628858}}\r\n",
+  "stderr": ""
+ },
+ "queried": [
+  "C",
+  "A",
+  "B",
+  "D"
+ ],
+ "resume": {
+  "status": "PASS",
+  "from_s": 450,
+  "to_s": 3600,
+  "quarter": "d2dccd936d305562635e1df36cebb39e0673176a73006f14a3c00bda4543f544",
+  "run_id": "a195a9c2c1764e3e8a0e4725a0ae90d2",
+  "center": 15.005264378628858
+ },
+ "offline": "0db2fd4828307cb86d272487961376fd7b913c9630b758f5124890250883cea6",
+ "tests": 49,
+ "archive": "JointPower_step2_revision_1_1_1_review.zip",
+ "after_readonly": "unchanged",
+ "protected": "1fa001aadabffe5906a40b7a1934a98a9e45e0ba2d457082060dca366f6fa23c"
+}

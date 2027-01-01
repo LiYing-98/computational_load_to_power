@@ -1,0 +1,175 @@
+{
+ "status": "PASS",
+ "cases": [
+  {
+   "id": "truncated",
+   "expected": "training_slots.csv bytes or sha256",
+   "actual": "business/training_slots.csv bytes or sha256",
+   "status": "PASS"
+  },
+  {
+   "id": "cross_version",
+   "expected": "card_states.csv business_version",
+   "actual": "business/card_states.csv business_version",
+   "status": "PASS"
+  },
+  {
+   "id": "timezone",
+   "expected": "manifest timezone",
+   "actual": "manifest timezone=UTC",
+   "status": "PASS"
+  },
+  {
+   "id": "clock",
+   "expected": "clock +08:00",
+   "actual": "clock +08:00 integral second: 2027-01-04T00:00:00+09:00",
+   "status": "PASS"
+  },
+  {
+   "id": "duplicate_header",
+   "expected": "card coverage H01 2027-01-01T00:00:00+08:00 training mask 0/15",
+   "actual": "card coverage H01 2027-01-01T00:00:00+08:00 training mask 0/15",
+   "status": "PASS"
+  },
+  {
+   "id": "duplicate_header_load",
+   "expected": "duplicate header",
+   "actual": "inference_load.csv:1 missing field or duplicate header ['group_id', 'start', 'duration_s', 'rho_online_exec', 'rho_batch_exec', 'rho_exec']",
+   "status": "PASS"
+  },
+  {
+   "id": "slot_collision",
+   "expected": "duplicate training slot",
+   "actual": "duplicate training slot 2 ['C1', 'H01', '0', '2026-12-31T23:00:00+08:00', '2027-01-02T05:01:17+08:00']",
+   "status": "PASS"
+  },
+  {
+   "id": "equipment_count",
+   "expected": "inventory conflict H01",
+   "actual": "inventory conflict H01 {'host_id': 'H01', 'pool': 'training', 'hardware_id': 'scenario_host', 'gpu_model': 'scenario_gpu', 'cpu_model': 'scenario_cpu', 'sockets': '2', 'cooling': 'air', 'power_profile_id': 'pending_profile', 'installed_gpus': '4'} {'host_id': 'H01', 'hardware_id': 'scenario_host', 'gpu_model': 'scenario_gpu', 'installed_gpus': '3', 'cpu_model': 'scenario_cpu', 'sockets': '2', 'cooling': 'air', 'power_profile_id': 'pending_profile'}",
+   "status": "PASS"
+  },
+  {
+   "id": "count_shift",
+   "expected": "template N C1",
+   "actual": "template N C1: 'pending_training_6'; require pending_training_5 for annual B0",
+   "status": "PASS"
+  },
+  {
+   "id": "foreign_interval",
+   "expected": "mismatch job/interval",
+   "actual": "training_slots 1 mismatch job/interval/pool/slot ['C1', 'H01', '0', '2026-12-31T23:00:00+08:00', '2027-01-02T05:01:16+08:00']",
+   "status": "PASS"
+  },
+  {
+   "id": "wrong_idle",
+   "expected": "card coverage H02",
+   "actual": "card coverage H02 2027-01-03T11:02:52+08:00 training mask 0/15",
+   "status": "PASS"
+  },
+  {
+   "id": "standby_slot",
+   "expected": "card coverage H05",
+   "actual": "card coverage H05 2027-01-03T11:02:52+08:00 standby mask 8/15",
+   "status": "PASS"
+  },
+  {
+   "id": "rho",
+   "expected": "rho_exec != online + batch",
+   "actual": "load {'group_id': 'Mixed', 'start': '2027-01-01T00:00:00+08:00', 'duration_s': '3600', 'rho_online_exec': '0.235505319148936170212765', 'rho_batch_exec': '0.714494680851063829787235', 'rho_exec': '0.9500000000000000001'} rho_exec != online + batch",
+   "status": "PASS"
+  },
+  {
+   "id": "wrong_pool",
+   "expected": "online_only",
+   "actual": "load {'group_id': 'Mixed', 'start': '2027-01-01T00:00:00+08:00', 'duration_s': '3600', 'rho_online_exec': '0.235505319148936170212765', 'rho_batch_exec': '0.714494680851063829787235', 'rho_exec': '0.95'} online_only",
+   "status": "PASS"
+  },
+  {
+   "id": "duplicate_instance_slot",
+   "expected": "collision or split instance",
+   "actual": "collision or split instance {'group_id': 'Mixed', 'instance_id': 'Mixed_000001', 'host_id': 'H03', 'slot': '0'}",
+   "status": "PASS"
+  },
+  {
+   "id": "cache_damage",
+   "expected": "business cache integrity",
+   "actual": "business cache integrity",
+   "status": "PASS"
+  },
+  {
+   "id": "parts_gap",
+   "expected": "parts gap/order",
+   "actual": "parts gap/order fragment_2.csv",
+   "status": "PASS"
+  },
+  {
+   "id": "parts_duplicate",
+   "expected": "parts duplicate",
+   "actual": "parts duplicate/path fragment_0.csv",
+   "status": "PASS"
+  },
+  {
+   "id": "parts_mix",
+   "expected": "parts mixed original",
+   "actual": "parts mixed original",
+   "status": "PASS"
+  },
+  {
+   "id": "parts_tail",
+   "expected": "parts total mismatch",
+   "actual": "parts total mismatch training_slots.csv",
+   "status": "PASS"
+  },
+  {
+   "id": "parts_bytes",
+   "expected": "parts bytes/sha256",
+   "actual": "parts bytes/sha256 fragment_0.csv",
+   "status": "PASS"
+  }
+ ],
+ "expected_rejections": 21,
+ "actual_rejections": 21,
+ "positive_part_roundtrip": {
+  "parts": 3,
+  "file": "training_slots.csv",
+  "rows": 14,
+  "bytes": 884,
+  "sha256": "b6c433ae4c1e2398545aa9c38a5b706ed0dc4061a72ce6c0931ac4190eab7ea5"
+ },
+ "positive_cache_replay": "C full allocation+events",
+ "public_parts": {
+  "snapshot": "365d556ec61b6a7837ee5271065ff60e400c22e9",
+  "catalog_blob": "14cb975482ed9d0e8f993f9c1f92fe2f174704bd",
+  "catalog_sha256": "578845178532e789328f88b5b223187ff76785049b982d7bb32d18a0ea6cad68",
+  "evidence": "Local original bytes split in memory by public row/size catalog; no downloaded chunks.",
+  "tables": {
+   "results/A_baseline_2025/business/host_states.csv": {
+    "parts": 18,
+    "rows": 1908148,
+    "total_bytes": 147876704,
+    "sha256": "ba7247460786282141dccd039917b3594c4661889f0eeacfe77a4a9c77b6e111"
+   },
+   "results/A_baseline_2025/business/training_slots.csv": {
+    "parts": 92,
+    "rows": 9515016,
+    "total_bytes": 770712870,
+    "sha256": "6e07204990ca4653a9ab154dabf53643389b5e46ebbe1409f4b176a8f565139e"
+   },
+   "results/A_baseline_2025/training/ledger.csv": {
+    "parts": 8,
+    "rows": 116895,
+    "total_bytes": 63169470,
+    "sha256": "e422c91da9a9c6986e8e7b080c39f5f1be43546b1157460661ae6fd1bd2a16b7"
+   },
+   "results/B_leap_2040/business/training_slots.csv": {
+    "parts": 12,
+    "rows": 1219024,
+    "total_bytes": 98740974,
+    "sha256": "b51068291d6b678193f6f4ca5133fc6900e3bffb2a9d4163aa7bd3758f8f8bff"
+   }
+  },
+  "parts": 130,
+  "status": "PASS"
+ }
+}

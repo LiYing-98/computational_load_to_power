@@ -1,0 +1,142 @@
+{
+ "status": "PASS",
+ "cases": [
+  {
+   "id": "inventory.legacy",
+   "criterion": "R1.01",
+   "expected": [
+    49,
+    40
+   ],
+   "actual": [
+    49,
+    40
+   ],
+   "status": "PASS",
+   "command": "python -I -S -B -X utf8 tests/inventory_guard.py",
+   "negative": false,
+   "inventory": 480,
+   "seen_in_expansion": 45
+  },
+  {
+   "id": "inventory.api",
+   "criterion": "R1.01",
+   "expected": 24,
+   "actual": 24,
+   "status": "PASS",
+   "command": "python -I -S -B -X utf8 tests/inventory_guard.py",
+   "negative": false
+  },
+  {
+   "id": "inventory.old",
+   "criterion": "R1.02",
+   "expected": 763,
+   "actual": 763,
+   "status": "PASS",
+   "command": "python -I -S -B -X utf8 tests/inventory_guard.py",
+   "negative": false
+  },
+  {
+   "id": "inventory.templates",
+   "criterion": "R1.02",
+   "expected": 1235,
+   "actual": 1235,
+   "status": "PASS",
+   "command": "python -I -S -B -X utf8 tests/inventory_guard.py",
+   "negative": false,
+   "semantic_groups": 411,
+   "roles": {
+    "input": 171,
+    "contract": 54,
+    "metadata": 17,
+    "upstream": 111,
+    "model": 21,
+    "derived": 31,
+    "retired": 3,
+    "recommended": 1,
+    "experiment": 2
+   }
+  },
+  {
+   "id": "inventory.csv",
+   "criterion": "R1.02",
+   "expected": true,
+   "actual": true,
+   "status": "PASS",
+   "command": "python -I -S -B -X utf8 tests/inventory_guard.py",
+   "negative": false
+  },
+  {
+   "id": "inventory.evidence",
+   "criterion": "R1.03",
+   "expected": 696,
+   "actual": 696,
+   "status": "PASS",
+   "command": "python -I -S -B -X utf8 tests/inventory_guard.py",
+   "negative": false,
+   "references": 954
+  },
+  {
+   "id": "inventory.unknown",
+   "criterion": "R1.05",
+   "expected": "unregistered leaf C.json#gpu_maximum_W",
+   "actual": "unregistered leaf C.json#gpu_maximum_W",
+   "status": "PASS",
+   "command": "python -I -S -B -X utf8 tests/inventory_guard.py",
+   "negative": true,
+   "error": "unregistered leaf C.json#gpu_maximum_W",
+   "injected": "C.json gpu_maximum_W=699"
+  },
+  {
+   "id": "inventory.constant",
+   "criterion": "R1.05",
+   "expected": "unreviewed scenario constant or fallback in src/engine.py",
+   "actual": "unreviewed scenario constant or fallback in src/engine.py",
+   "status": "PASS",
+   "command": "python -I -S -B -X utf8 tests/inventory_guard.py",
+   "negative": true,
+   "error": "unreviewed scenario constant or fallback in src/engine.py",
+   "injected": "CAP_W=743"
+  },
+  {
+   "id": "inventory.retired",
+   "criterion": "R1.05",
+   "expected": "retired field remains in src/engine.py",
+   "actual": "retired field remains in src/engine.py",
+   "status": "PASS",
+   "command": "python -I -S -B -X utf8 tests/inventory_guard.py",
+   "negative": true,
+   "error": "retired field remains in src/engine.py",
+   "injected": "def scenario_override(d):return d.get(\"hold_s\")"
+  },
+  {
+   "id": "inventory.no_consumer",
+   "criterion": "R1.05",
+   "expected": "unused runtime parameter unread",
+   "actual": "unused runtime parameter unread",
+   "status": "PASS",
+   "command": "python -I -S -B -X utf8 tests/inventory_guard.py",
+   "negative": true,
+   "error": "unused runtime parameter unread",
+   "injected": "simulate_annual addition unread"
+  },
+  {
+   "id": "inventory.no_proof",
+   "criterion": "R1.05",
+   "expected": "missing receipt biz.business_identity",
+   "actual": "missing receipt biz.business_identity",
+   "status": "PASS",
+   "command": "python -I -S -B -X utf8 tests/inventory_guard.py",
+   "negative": true,
+   "error": "missing receipt biz.business_identity",
+   "injected": "remove biz.business_identity"
+  }
+ ],
+ "generator": "4cf0d422e198ef8a4d04f122ca2ac8e50a6ecc97db03d37d2804f75c1d6a41e9",
+ "files": {
+  "audit/parameter_index.json": "4f7276bd9fbec8b885028c311f778b4ae8da6625479ff106ebb8d28ff208bc1b",
+  "audit/parameter_index.csv": "9cc9113835038888c29688a709ff6f5df0697575597f57327829256f529d746d",
+  "audit/inventory/sources_summary.json": "92deefadcb760e78e974e92daea5e985e9c826ef2ee5494b010f31dc373b5c00",
+  "audit/inventory/runtime.json": "50f4349ef90a1cd415f370afde3449533b86edb173d74e155370902d87bb878a"
+ }
+}

@@ -1,0 +1,142 @@
+{
+ "manifest": {
+  "business_version": "wl2_499059c07199d10e93e49eb6",
+  "end": "2027-01-04T00:00:00+08:00",
+  "facility_id": "pending_facility",
+  "layout_version": "layout_7485f62ca44609635832",
+  "mode": "planning",
+  "policy_version": "JP-rho-1",
+  "resolution_note": "hourly_hold_with_job_events",
+  "scenario_id": "C_crossday",
+  "schema_version": "JP-annual-1.0",
+  "site_id": "pending_site",
+  "source": "synthetic",
+  "start": "2027-01-01T00:00:00+08:00",
+  "timezone": "Asia/Shanghai",
+  "window_s": 900
+ },
+ "files": {
+  "binding.json": {
+   "bytes": 850,
+   "sha256": "7f17afeb45050f18ed3f7caf6e3e4c25f0f27ce5efdb62ce7149be53dc6eab8c"
+  },
+  "business_index.csv": {
+   "bytes": 1101,
+   "sha256": "32f1a4429a1249a297de3f09cba59a62281a90f245ff0c42db5f4f566fa350e7"
+  },
+  "inventory.csv": {
+   "bytes": 484,
+   "sha256": "0aa26b80ab7e3226191ca47a6d73b8fb69ee483622642832a8316fb264064890"
+  },
+  "business/card_states.csv": {
+   "bytes": 543,
+   "sha256": "c6adf6088d3c4ecce67ab73a1cde6b5bb38ef587028b0f8dc0ee49ae84e433a1",
+   "rows": 6
+  },
+  "business/host_states.csv": {
+   "bytes": 697,
+   "sha256": "b5a1379abc3092808acb837049c62663b3e16b5ce189f60bcd6d8da3ec9e32f5",
+   "rows": 9
+  },
+  "business/hosts.csv": {
+   "bytes": 428,
+   "sha256": "129e8522fed55d77e1798ac6826759cc60331e3672f3b57b3deaf9bcdb0203c3",
+   "rows": 5
+  },
+  "business/inference_groups.csv": {
+   "bytes": 559,
+   "sha256": "7e79f7aa6ae02824f97972ac90c57fd162a1eaea4a32e064d617842272a458f6",
+   "rows": 3
+  },
+  "business/inference_load.csv": {
+   "bytes": 16939,
+   "sha256": "fcb29213b33bce2c89e46c516a95dbd0b3b6a7e0a89e278acd5c5e5afcc9d5d3",
+   "rows": 216
+  },
+  "business/inference_slots.csv": {
+   "bytes": 230,
+   "sha256": "f83f9b5195b1565671cc3da6f23cccfdeb85c6df0c0f8d4157aa18aafdd6c438",
+   "rows": 8
+  },
+  "business/manifest.json": {
+   "bytes": 501,
+   "sha256": "33a59d17f26c0423d60396273eccbcc9092fc84a71c669a05c2261e44922a08d",
+   "rows": 1
+  },
+  "business/training_jobs.csv": {
+   "bytes": 485,
+   "sha256": "7e8b5999391699b5f983b126e86b0713bde5d71614f4125851c9ba9c674b557e",
+   "rows": 3
+  },
+  "business/training_slots.csv": {
+   "bytes": 884,
+   "sha256": "b6c433ae4c1e2398545aa9c38a5b706ed0dc4061a72ce6c0931ac4190eab7ea5",
+   "rows": 14
+  }
+ },
+ "fingerprint": "8cea053b04ee1cb040fa25da8c5a5c7f0a1b663ae63897d4008668bbb2a0c772",
+ "seconds": 259200,
+ "routing": {
+  "groups": {
+   "Mixed": {
+    "key": [
+     "wl2_499059c07199d10e93e49eb6",
+     "deploy_Mixed",
+     "Mixed"
+    ],
+    "model_path": "artifact",
+    "consumer": "S8R2.1 + raw_ratio_v2",
+    "selector": "groups.Mixed.profile/L/B"
+   },
+   "Live": {
+    "key": [
+     "wl2_499059c07199d10e93e49eb6",
+     "deploy_Live",
+     "Live"
+    ],
+    "model_path": "artifact",
+    "consumer": "S8R2.1 + raw_ratio_v2",
+    "selector": "groups.Live.profile/L/B"
+   },
+   "Batch": {
+    "key": [
+     "wl2_499059c07199d10e93e49eb6",
+     "deploy_Batch",
+     "Batch"
+    ],
+    "model_path": "artifact",
+    "consumer": "S8R2.1 + raw_ratio_v2",
+    "selector": "groups.Batch.profile/L/B"
+   }
+  },
+  "power_keys": {
+   "pending_inactive": "states_W.inactive"
+  },
+  "template": "pending_training_<N> -> S01 F B0 + C0 via hardware.training",
+  "labels": [
+   "binding.station",
+   "binding.training",
+   "host_states.source"
+  ]
+ },
+ "identify_s": 0.08535400009714067,
+ "index_s": 0.009694000007584691,
+ "events": 3,
+ "jobs": 3,
+ "cache_hit": true,
+ "cache": {
+  "identity": {
+   "source": "8cea053b04ee1cb040fa25da8c5a5c7f0a1b663ae63897d4008668bbb2a0c772",
+   "version": "JP2R-slot-2",
+   "decoder": "ae924d98ebddd0b12ec7a29e21ff71d05cf53ee754502f03c83e724a65a970eb",
+   "endian": "little",
+   "widths": [
+    4,
+    1,
+    2
+   ]
+  },
+  "bytes": 1622,
+  "sha256": "2fe62e9cc60746ab605695c5dd131b58be7ee7bbf5f28cff6c2a21dbeee9f437"
+ }
+}

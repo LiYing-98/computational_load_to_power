@@ -1,0 +1,989 @@
+{
+ "version": "LOG111.1",
+ "purpose": "JP2R-state-4，真实 C 一小时专业调用，可信本地目录、单写者与异常中断。旧 state-3 只读，旧业务输入、公式和模型不变。",
+ "registered": "2026-12-31T14:03:14.553Z",
+ "evidence": "audit/log111/raw.json.gz#cases, audit/log111/cases.json",
+ "command": "python -B -X utf8 tests/log111_run.py",
+ "offline": "python -I -S -B -X utf8 tests/log111_check.py",
+ "oracle": "执行包第五节、prior/checks/recover.py、controls/compare16.py，单次调用计数按部署组、组内 rho_exec 去重、训练查表与区间事件重建。错误必须在业务校验拒绝，禁止靠包外清单失效通过。恢复时必须保留历史，完整量与热态分别校验。",
+ "tolerance": {
+  "kWh": 1e-8
+ },
+ "cases": [
+  {
+   "id": "LOG-01/reference/missing",
+   "group": "reference",
+   "name": "missing",
+   "expected": "reject:missing",
+   "negative": true
+  },
+  {
+   "id": "LOG-01/reference/surplus",
+   "group": "reference",
+   "name": "surplus",
+   "expected": "reject:surplus",
+   "negative": true
+  },
+  {
+   "id": "LOG-01/reference/duplicate",
+   "group": "reference",
+   "name": "duplicate",
+   "expected": "reject:duplicate",
+   "negative": true
+  },
+  {
+   "id": "LOG-01/reference/bad_version",
+   "group": "reference",
+   "name": "bad_version",
+   "expected": "reject:bad_version",
+   "negative": true
+  },
+  {
+   "id": "LOG-01/reference/bad_run",
+   "group": "reference",
+   "name": "bad_run",
+   "expected": "reject:bad_run",
+   "negative": true
+  },
+  {
+   "id": "LOG-01/reference/bad_lock",
+   "group": "reference",
+   "name": "bad_lock",
+   "expected": "reject:bad_lock",
+   "negative": true
+  },
+  {
+   "id": "LOG-01/reference/bad_seal",
+   "group": "reference",
+   "name": "bad_seal",
+   "expected": "reject:bad_seal",
+   "negative": true
+  },
+  {
+   "id": "LOG-01/reference/bad_status",
+   "group": "reference",
+   "name": "bad_status",
+   "expected": "reject:bad_status",
+   "negative": true
+  },
+  {
+   "id": "LOG-01/reference/nonfinite",
+   "group": "reference",
+   "name": "nonfinite",
+   "expected": "reject:nonfinite",
+   "negative": true
+  },
+  {
+   "id": "LOG-01/reference/overflow",
+   "group": "reference",
+   "name": "overflow",
+   "expected": "reject:overflow",
+   "negative": true
+  },
+  {
+   "id": "LOG-01/reference/object_as_flag",
+   "group": "reference",
+   "name": "object_as_flag",
+   "expected": "reject:object_as_flag",
+   "negative": true
+  },
+  {
+   "id": "LOG-01/reference/old_cp",
+   "group": "reference",
+   "name": "old_cp",
+   "expected": "reject:old_cp",
+   "negative": true
+  },
+  {
+   "id": "LOG-02/reference/one",
+   "group": "reference",
+   "name": "one",
+   "expected": "reject:energy_complete",
+   "negative": true
+  },
+  {
+   "id": "LOG-02/reference/float",
+   "group": "reference",
+   "name": "float",
+   "expected": "reject:energy_complete",
+   "negative": true
+  },
+  {
+   "id": "LOG-02/reference/string",
+   "group": "reference",
+   "name": "string",
+   "expected": "reject:energy_complete",
+   "negative": true
+  },
+  {
+   "id": "LOG-02/reference/null",
+   "group": "reference",
+   "name": "null",
+   "expected": "reject:energy_complete",
+   "negative": true
+  },
+  {
+   "id": "LOG-02/reference/false",
+   "group": "reference",
+   "name": "false",
+   "expected": "reject:energy_complete",
+   "negative": true
+  },
+  {
+   "id": "LOG-03/reference/live",
+   "group": "reference",
+   "name": "live",
+   "expected": {
+    "center_kWh": 15.005264378628858,
+    "points": [
+     4
+    ]
+   },
+   "negative": false
+  },
+  {
+   "id": "LOG-05/reference/after_pointer",
+   "group": "reference",
+   "name": "after_pointer",
+   "expected": {
+    "mode": "after_pointer",
+    "center_kWh": 15.005264378628858
+   },
+   "negative": false
+  },
+  {
+   "id": "LOG-05/reference/missing_complete",
+   "group": "reference",
+   "name": "missing_complete",
+   "expected": {
+    "mode": "missing_complete",
+    "center_kWh": 15.005264378628858
+   },
+   "negative": false
+  },
+  {
+   "id": "LOG-05/reference/finalize",
+   "group": "reference",
+   "name": "finalize",
+   "expected": {
+    "mode": "finalize",
+    "center_kWh": 15.005264378628858
+   },
+   "negative": false
+  },
+  {
+   "id": "LOG-05/reference/duplicate_resume",
+   "group": "reference",
+   "name": "duplicate_resume",
+   "expected": "reject:duplicate_resume",
+   "negative": true
+  },
+  {
+   "id": "LOG-05/reference/first_last",
+   "group": "reference",
+   "name": "first_last",
+   "expected": {
+    "mode": "first_last",
+    "center_kWh": 15.005264378628858
+   },
+   "negative": false
+  },
+  {
+   "id": "LOG-05/reference/sealed_missing_timing",
+   "group": "reference",
+   "name": "sealed_missing_timing",
+   "expected": "reject:sealed_missing_timing",
+   "negative": true
+  },
+  {
+   "id": "LOG-05/reference/seal_corrupt",
+   "group": "reference",
+   "name": "seal_corrupt",
+   "expected": "reject:seal_corrupt",
+   "negative": true
+  },
+  {
+   "id": "LOG-02/combined/one",
+   "group": "combined",
+   "name": "one",
+   "expected": "reject:energy_complete",
+   "negative": true
+  },
+  {
+   "id": "LOG-02/combined/float",
+   "group": "combined",
+   "name": "float",
+   "expected": "reject:energy_complete",
+   "negative": true
+  },
+  {
+   "id": "LOG-02/combined/string",
+   "group": "combined",
+   "name": "string",
+   "expected": "reject:energy_complete",
+   "negative": true
+  },
+  {
+   "id": "LOG-02/combined/null",
+   "group": "combined",
+   "name": "null",
+   "expected": "reject:energy_complete",
+   "negative": true
+  },
+  {
+   "id": "LOG-02/combined/false",
+   "group": "combined",
+   "name": "false",
+   "expected": "reject:energy_complete",
+   "negative": true
+  },
+  {
+   "id": "LOG-03/combined/live",
+   "group": "combined",
+   "name": "live",
+   "expected": {
+    "center_kWh": 15.776096517406021,
+    "points": [
+     1,
+     4
+    ]
+   },
+   "negative": false
+  },
+  {
+   "id": "LOG-05/combined/after_pointer",
+   "group": "combined",
+   "name": "after_pointer",
+   "expected": {
+    "mode": "after_pointer",
+    "center_kWh": 15.776096517406021
+   },
+   "negative": false
+  },
+  {
+   "id": "LOG-05/combined/missing_complete",
+   "group": "combined",
+   "name": "missing_complete",
+   "expected": {
+    "mode": "missing_complete",
+    "center_kWh": 15.776096517406021
+   },
+   "negative": false
+  },
+  {
+   "id": "LOG-05/combined/finalize",
+   "group": "combined",
+   "name": "finalize",
+   "expected": {
+    "mode": "finalize",
+    "center_kWh": 15.776096517406021
+   },
+   "negative": false
+  },
+  {
+   "id": "LOG-05/combined/duplicate_resume",
+   "group": "combined",
+   "name": "duplicate_resume",
+   "expected": "reject:duplicate_resume",
+   "negative": true
+  },
+  {
+   "id": "LOG-05/combined/first_last",
+   "group": "combined",
+   "name": "first_last",
+   "expected": {
+    "mode": "first_last",
+    "center_kWh": 15.776096517406021
+   },
+   "negative": false
+  },
+  {
+   "id": "LOG-05/combined/rollback",
+   "group": "combined",
+   "name": "rollback",
+   "expected": "reject:rollback",
+   "negative": true
+  },
+  {
+   "id": "LOG-05/combined/pause_terminal",
+   "group": "combined",
+   "name": "pause_terminal",
+   "expected": {
+    "mode": "pause_terminal",
+    "center_kWh": 15.776096517406021
+   },
+   "negative": false
+  },
+  {
+   "id": "LOG-05/combined/sealed_missing_timing",
+   "group": "combined",
+   "name": "sealed_missing_timing",
+   "expected": "reject:sealed_missing_timing",
+   "negative": true
+  },
+  {
+   "id": "LOG-05/combined/seal_corrupt",
+   "group": "combined",
+   "name": "seal_corrupt",
+   "expected": "reject:seal_corrupt",
+   "negative": true
+  },
+  {
+   "id": "LOG-02/unknown/zero",
+   "group": "unknown",
+   "name": "zero",
+   "expected": "reject:energy_complete",
+   "negative": true
+  },
+  {
+   "id": "LOG-02/unknown/normal",
+   "group": "unknown",
+   "name": "normal",
+   "expected": "reject:incomplete",
+   "negative": true
+  },
+  {
+   "id": "LOG-02/unknown/diagnostic",
+   "group": "unknown",
+   "name": "diagnostic",
+   "expected": {
+    "energy_complete": false,
+    "thermal_complete": true
+   },
+   "negative": false
+  },
+  {
+   "id": "LOG-02/invalid_thermal/zero",
+   "group": "invalid_thermal",
+   "name": "zero",
+   "expected": "reject:energy_complete",
+   "negative": true
+  },
+  {
+   "id": "LOG-02/invalid_thermal/normal",
+   "group": "invalid_thermal",
+   "name": "normal",
+   "expected": "reject:incomplete",
+   "negative": true
+  },
+  {
+   "id": "LOG-02/invalid_thermal/diagnostic",
+   "group": "invalid_thermal",
+   "name": "diagnostic",
+   "expected": {
+    "energy_complete": false,
+    "thermal_complete": false
+   },
+   "negative": false
+  },
+  {
+   "id": "LOG-04/postwrite/dummy",
+   "group": "postwrite",
+   "name": "dummy",
+   "expected": "reject:dummy",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/postwrite/L",
+   "group": "postwrite",
+   "name": "L",
+   "expected": "reject:L",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/postwrite/B_rows",
+   "group": "postwrite",
+   "name": "B_rows",
+   "expected": "reject:B_rows",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/postwrite/pid",
+   "group": "postwrite",
+   "name": "pid",
+   "expected": "reject:pid",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/postwrite/start",
+   "group": "postwrite",
+   "name": "start",
+   "expected": "reject:start",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/postwrite/missing",
+   "group": "postwrite",
+   "name": "missing",
+   "expected": "reject:missing",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/postwrite/duplicate",
+   "group": "postwrite",
+   "name": "duplicate",
+   "expected": "reject:duplicate",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/postwrite/negative",
+   "group": "postwrite",
+   "name": "negative",
+   "expected": "reject:negative",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/postwrite/duplicate_key",
+   "group": "postwrite",
+   "name": "duplicate_key",
+   "expected": "reject:duplicate_key",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/postwrite/bool_counter",
+   "group": "postwrite",
+   "name": "bool_counter",
+   "expected": "reject:bool_counter",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/postwrite/event_count",
+   "group": "postwrite",
+   "name": "event_count",
+   "expected": "reject:event_count",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/postwrite/wrong_until",
+   "group": "postwrite",
+   "name": "wrong_until",
+   "expected": "reject:wrong_until",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/postwrite/raw_reuse",
+   "group": "postwrite",
+   "name": "raw_reuse",
+   "expected": "reject:raw_reuse",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/postwrite/phase",
+   "group": "postwrite",
+   "name": "phase",
+   "expected": "reject:phase",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/postwrite/training",
+   "group": "postwrite",
+   "name": "training",
+   "expected": "reject:training",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/postwrite/missing_timing",
+   "group": "postwrite",
+   "name": "missing_timing",
+   "expected": "reject:missing_timing",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/postwrite/recovery_pid",
+   "group": "postwrite",
+   "name": "recovery_pid",
+   "expected": "reject:recovery_pid",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/postwrite/recovery_from",
+   "group": "postwrite",
+   "name": "recovery_from",
+   "expected": "reject:recovery_from",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/postwrite/recovery_calls",
+   "group": "postwrite",
+   "name": "recovery_calls",
+   "expected": "reject:recovery_calls",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/postwrite/recovery_duplicate",
+   "group": "postwrite",
+   "name": "recovery_duplicate",
+   "expected": "reject:recovery_duplicate",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/postwrite/recovery_negative",
+   "group": "postwrite",
+   "name": "recovery_negative",
+   "expected": "reject:recovery_negative",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/postwrite/recovery_missing",
+   "group": "postwrite",
+   "name": "recovery_missing",
+   "expected": "reject:recovery_missing",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/postwrite/recovery_key",
+   "group": "postwrite",
+   "name": "recovery_key",
+   "expected": "reject:recovery_key",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/postwrite/recovery_dispatch",
+   "group": "postwrite",
+   "name": "recovery_dispatch",
+   "expected": "reject:recovery_dispatch",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/finalize/dummy",
+   "group": "finalize",
+   "name": "dummy",
+   "expected": "reject:dummy",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/finalize/L",
+   "group": "finalize",
+   "name": "L",
+   "expected": "reject:L",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/finalize/B_rows",
+   "group": "finalize",
+   "name": "B_rows",
+   "expected": "reject:B_rows",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/finalize/pid",
+   "group": "finalize",
+   "name": "pid",
+   "expected": "reject:pid",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/finalize/start",
+   "group": "finalize",
+   "name": "start",
+   "expected": "reject:start",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/finalize/missing",
+   "group": "finalize",
+   "name": "missing",
+   "expected": "reject:missing",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/finalize/duplicate",
+   "group": "finalize",
+   "name": "duplicate",
+   "expected": "reject:duplicate",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/finalize/negative",
+   "group": "finalize",
+   "name": "negative",
+   "expected": "reject:negative",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/finalize/duplicate_key",
+   "group": "finalize",
+   "name": "duplicate_key",
+   "expected": "reject:duplicate_key",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/finalize/bool_counter",
+   "group": "finalize",
+   "name": "bool_counter",
+   "expected": "reject:bool_counter",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/finalize/event_count",
+   "group": "finalize",
+   "name": "event_count",
+   "expected": "reject:event_count",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/finalize/wrong_until",
+   "group": "finalize",
+   "name": "wrong_until",
+   "expected": "reject:wrong_until",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/finalize/raw_reuse",
+   "group": "finalize",
+   "name": "raw_reuse",
+   "expected": "reject:raw_reuse",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/finalize/phase",
+   "group": "finalize",
+   "name": "phase",
+   "expected": "reject:phase",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/finalize/training",
+   "group": "finalize",
+   "name": "training",
+   "expected": "reject:training",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/finalize/missing_timing",
+   "group": "finalize",
+   "name": "missing_timing",
+   "expected": "reject:missing_timing",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/finalize/recovery_pid",
+   "group": "finalize",
+   "name": "recovery_pid",
+   "expected": "reject:recovery_pid",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/finalize/recovery_from",
+   "group": "finalize",
+   "name": "recovery_from",
+   "expected": "reject:recovery_from",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/finalize/recovery_calls",
+   "group": "finalize",
+   "name": "recovery_calls",
+   "expected": "reject:recovery_calls",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/finalize/recovery_duplicate",
+   "group": "finalize",
+   "name": "recovery_duplicate",
+   "expected": "reject:recovery_duplicate",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/finalize/recovery_negative",
+   "group": "finalize",
+   "name": "recovery_negative",
+   "expected": "reject:recovery_negative",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/finalize/recovery_missing",
+   "group": "finalize",
+   "name": "recovery_missing",
+   "expected": "reject:recovery_missing",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/finalize/recovery_key",
+   "group": "finalize",
+   "name": "recovery_key",
+   "expected": "reject:recovery_key",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/finalize/recovery_dispatch",
+   "group": "finalize",
+   "name": "recovery_dispatch",
+   "expected": "reject:recovery_dispatch",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/sealed/dummy",
+   "group": "sealed",
+   "name": "dummy",
+   "expected": "reject:dummy",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/sealed/L",
+   "group": "sealed",
+   "name": "L",
+   "expected": "reject:L",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/sealed/B_rows",
+   "group": "sealed",
+   "name": "B_rows",
+   "expected": "reject:B_rows",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/sealed/pid",
+   "group": "sealed",
+   "name": "pid",
+   "expected": "reject:pid",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/sealed/start",
+   "group": "sealed",
+   "name": "start",
+   "expected": "reject:start",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/sealed/missing",
+   "group": "sealed",
+   "name": "missing",
+   "expected": "reject:missing",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/sealed/duplicate",
+   "group": "sealed",
+   "name": "duplicate",
+   "expected": "reject:duplicate",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/sealed/negative",
+   "group": "sealed",
+   "name": "negative",
+   "expected": "reject:negative",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/sealed/duplicate_key",
+   "group": "sealed",
+   "name": "duplicate_key",
+   "expected": "reject:duplicate_key",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/sealed/bool_counter",
+   "group": "sealed",
+   "name": "bool_counter",
+   "expected": "reject:bool_counter",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/sealed/event_count",
+   "group": "sealed",
+   "name": "event_count",
+   "expected": "reject:event_count",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/sealed/wrong_until",
+   "group": "sealed",
+   "name": "wrong_until",
+   "expected": "reject:wrong_until",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/sealed/raw_reuse",
+   "group": "sealed",
+   "name": "raw_reuse",
+   "expected": "reject:raw_reuse",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/sealed/phase",
+   "group": "sealed",
+   "name": "phase",
+   "expected": "reject:phase",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/sealed/training",
+   "group": "sealed",
+   "name": "training",
+   "expected": "reject:training",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/sealed/missing_timing",
+   "group": "sealed",
+   "name": "missing_timing",
+   "expected": "reject:missing_timing",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/sealed/recovery_pid",
+   "group": "sealed",
+   "name": "recovery_pid",
+   "expected": "reject:recovery_pid",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/sealed/recovery_from",
+   "group": "sealed",
+   "name": "recovery_from",
+   "expected": "reject:recovery_from",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/sealed/recovery_calls",
+   "group": "sealed",
+   "name": "recovery_calls",
+   "expected": "reject:recovery_calls",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/sealed/recovery_duplicate",
+   "group": "sealed",
+   "name": "recovery_duplicate",
+   "expected": "reject:recovery_duplicate",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/sealed/recovery_negative",
+   "group": "sealed",
+   "name": "recovery_negative",
+   "expected": "reject:recovery_negative",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/sealed/recovery_missing",
+   "group": "sealed",
+   "name": "recovery_missing",
+   "expected": "reject:recovery_missing",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/sealed/recovery_key",
+   "group": "sealed",
+   "name": "recovery_key",
+   "expected": "reject:recovery_key",
+   "negative": true
+  },
+  {
+   "id": "LOG-04/sealed/recovery_dispatch",
+   "group": "sealed",
+   "name": "recovery_dispatch",
+   "expected": "reject:recovery_dispatch",
+   "negative": true
+  },
+  {
+   "id": "LOG-03/identity/pause_pid",
+   "group": "identity",
+   "name": "pause_pid",
+   "expected": "reject:pause_pid",
+   "negative": true
+  },
+  {
+   "id": "LOG-03/identity/wrong_b_rows",
+   "group": "identity",
+   "name": "wrong_b_rows",
+   "expected": "reject:wrong_b_rows",
+   "negative": true
+  },
+  {
+   "id": "LOG-03/identity/borrowed_timing",
+   "group": "identity",
+   "name": "borrowed_timing",
+   "expected": "reject:borrowed_timing",
+   "negative": true
+  },
+  {
+   "id": "LOG-03/identity/unknown_cursor",
+   "group": "identity",
+   "name": "unknown_cursor",
+   "expected": "reject:unknown_cursor",
+   "negative": true
+  },
+  {
+   "id": "LOG-03/identity/fake_final",
+   "group": "identity",
+   "name": "fake_final",
+   "expected": "reject:fake_final",
+   "negative": true
+  },
+  {
+   "id": "LOG-03/identity/masked_digest",
+   "group": "identity",
+   "name": "masked_digest",
+   "expected": "reject:masked_digest",
+   "negative": true
+  },
+  {
+   "id": "LOG-03/identity/missing_receipt",
+   "group": "identity",
+   "name": "missing_receipt",
+   "expected": "reject:missing_receipt",
+   "negative": true
+  },
+  {
+   "id": "LOG-03/identity/fake_pause",
+   "group": "identity",
+   "name": "fake_pause",
+   "expected": "reject:fake_pause",
+   "negative": true
+  },
+  {
+   "id": "LOG-03/identity/fake_calls",
+   "group": "identity",
+   "name": "fake_calls",
+   "expected": "reject:fake_calls",
+   "negative": true
+  },
+  {
+   "id": "LOG-03/mode/normal",
+   "group": "mode",
+   "name": "normal",
+   "expected": "exact lock, pid, cursor, scope and calls",
+   "negative": false
+  },
+  {
+   "id": "LOG-03/mode/paused",
+   "group": "mode",
+   "name": "paused",
+   "expected": "exact lock, pid, cursor, scope and calls",
+   "negative": false
+  },
+  {
+   "id": "LOG-03/mode/resumed",
+   "group": "mode",
+   "name": "resumed",
+   "expected": "exact lock, pid, cursor, scope and calls",
+   "negative": false
+  },
+  {
+   "id": "LOG-03/mode/finalize",
+   "group": "mode",
+   "name": "finalize",
+   "expected": "exact lock, pid, cursor, scope and calls",
+   "negative": false
+  },
+  {
+   "id": "LOG-05/combined/new_process_tail",
+   "group": "combined",
+   "name": "new_process_tail",
+   "expected": "same run, new pid, truncate only uncommitted suffix",
+   "negative": false
+  },
+  {
+   "id": "LOG-05/reference/missing_with_intent",
+   "group": "reference",
+   "name": "missing_with_intent",
+   "expected": "explicit interrupted timing, no invented calls",
+   "negative": false
+  }
+ ]
+}

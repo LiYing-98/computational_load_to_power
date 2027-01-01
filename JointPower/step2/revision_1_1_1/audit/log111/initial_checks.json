@@ -1,0 +1,22 @@
+[
+ {
+  "command": "python -I -S -B -X utf8 tests/rec_check.py --stage 1798726080509592600",
+  "result": 1,
+  "failed": "checkpoint.ok",
+  "reason": "AssertionError: checkpoints/3600.json",
+  "initial": "4492caa40b80d5d32df2ba2adad294920b33cde00fd6b8d90fe59616f8c8c5ef",
+  "corrected": "f5bcde69466c72852400aa480524198176fd8e958e13cfd7223eb1d0d29b95f6",
+  "evidence": "audit/rec/trip_checkpoint.json.gz and audit/rec/recover.json.gz",
+  "action": "仅未提交尾断点复现改按同一物理内容、新进程身份核对，450 秒已提交前缀仍逐字节保护。"
+ },
+ {
+  "command": "python -I -S -B -X utf8 tests/log111_check.py --record",
+  "result": 1,
+  "failed": "LOG-05/reference/missing_with_intent",
+  "reason": "TypeError: string indices must be integers, not str",
+  "initial": "19f1a93d4f9755f7b9e4cf1f391db0584441191d93f087d65ed69c24f262a97d",
+  "corrected": "7892770012eef1ecce7c9c997d0218ce2b28526f75fccc984c459adbb5324401",
+  "evidence": "audit/log111/raw.json.gz",
+  "action": "该项登记为文本，直接使用事先已登记的 reference 原始精度，缺失和不虚构条件同时验证。"
+ }
+]

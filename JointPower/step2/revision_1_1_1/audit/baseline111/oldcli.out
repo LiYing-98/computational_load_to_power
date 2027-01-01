@@ -1,0 +1,157 @@
+{
+  "original_cli": {
+    "query_cli_0": {
+      "exit": 1,
+      "reason": "integrity training.json"
+    },
+    "query_cli_1": {
+      "exit": 1,
+      "reason": "integrity inference.csv.gz"
+    },
+    "query_cli_2": {
+      "exit": 1,
+      "reason": "integrity training.csv.gz"
+    },
+    "query_cli_3": {
+      "exit": 1,
+      "reason": "integrity deployments.json.gz"
+    },
+    "query_cli_4": {
+      "exit": 1,
+      "reason": "integrity weather.csv.gz"
+    },
+    "query_cli_5": {
+      "exit": 1,
+      "reason": "integrity binding.json"
+    },
+    "query_cli_6": {
+      "exit": 1,
+      "reason": "integrity summary.json"
+    },
+    "query_cli_7": {
+      "exit": 1,
+      "reason": "integrity segments.csv.gz"
+    },
+    "query_cli_8": {
+      "exit": 1,
+      "reason": "integrity binding_ledger.csv"
+    },
+    "query_cli_9": {
+      "exit": 1,
+      "reason": "missing or foreign input.json"
+    },
+    "query_cli_10": {
+      "exit": 1,
+      "reason": "integrity selection.json.gz"
+    },
+    "query_cli_11": {
+      "exit": 1,
+      "reason": "integrity effective.json"
+    },
+    "query_cli_12": {
+      "exit": 1,
+      "reason": "integrity blocks/259200.json.gz"
+    },
+    "query_cli_13": {
+      "exit": 1,
+      "reason": "integrity checkpoints/259200.json"
+    },
+    "query_cli_14": {
+      "exit": 1,
+      "reason": "integrity static.json"
+    },
+    "query_cli_15": {
+      "exit": 1,
+      "reason": "integrity seal.json"
+    },
+    "query_cli_16": {
+      "exit": 1,
+      "reason": "integrity quarter.csv"
+    },
+    "query_cli_17": {
+      "exit": 1,
+      "reason": "no final receipt"
+    },
+    "option_cli_0": {
+      "exit": 1,
+      "reason": "seconds: positive integer"
+    },
+    "option_cli_1": {
+      "exit": 1,
+      "reason": "requested run mismatch"
+    },
+    "option_cli_2": {
+      "exit": 2,
+      "reason": "unrecognized arguments"
+    },
+    "option_cli_3": {
+      "exit": 1,
+      "reason": "hours: positive integer"
+    },
+    "option_cli_4": {
+      "exit": 2,
+      "reason": "duplicate flag"
+    }
+  },
+  "experiment": {
+    "pristine": {
+      "script": "judge",
+      "options": [],
+      "returncode": 0,
+      "stdout": " 99460eb974954607bc49690efbbe80b57a8717bf82038a598db03b142dcf8d5d\nPASS 769 expected rejections 288\n{\"status\": \"PASS\", \"requirements\": 94, \"tested\": 3419, \"passed\": 3419, \"failed\": 0, \"blocked\": 0, \"not_run\": 0, \"expected_rejections\": 1470}\n",
+      "stderr": ""
+    },
+    "change": "option_cli_0: --seconds 0 to --seconds 1; retained error output and exit 1",
+    "independent_rejection": "option_cli_0 arguments",
+    "existing_receipt_check": {
+      "script": "judge",
+      "options": [],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "d0c76g0\\AC\\#!sandbox.{ed0c3fb2-3dd0-4983-b281-324f25cb1949}\\Temp\\tmp9689bww1\\copy\\tests\\evidence.py\", line 6, in need\n    if not b:raise ValueError(why)\n             ^^^^^^^^^^^^^^^^^^^^^\nValueError: stale EVD\n"
+    },
+    "before_aggregation_remove_only": [
+      "audit/evd11/check.json",
+      "audit/tests.json",
+      "acceptance_matrix.csv",
+      "acceptance.json",
+      "audit/case_mapping.csv",
+      "audit/observations.csv"
+    ],
+    "runs": [
+      {
+        "script": "corecheck",
+        "options": [],
+        "returncode": 0,
+        "stdout": "core 232 157\n",
+        "stderr": ""
+      },
+      {
+        "script": "evd_check11",
+        "options": [
+          "--record"
+        ],
+        "returncode": 0,
+        "stdout": "EVD 18 2165 plus 74 mutations\n",
+        "stderr": ""
+      },
+      {
+        "script": "judge",
+        "options": [
+          "--record"
+        ],
+        "returncode": 0,
+        "stdout": " 99460eb974954607bc49690efbbe80b57a8717bf82038a598db03b142dcf8d5d\nPASS 769 expected rejections 288\n{\"status\": \"PASS\", \"requirements\": 94, \"tested\": 3419, \"passed\": 3419, \"failed\": 0, \"blocked\": 0, \"not_run\": 0, \"expected_rejections\": 1470}\n",
+        "stderr": ""
+      },
+      {
+        "script": "judge",
+        "options": [],
+        "returncode": 0,
+        "stdout": " 99460eb974954607bc49690efbbe80b57a8717bf82038a598db03b142dcf8d5d\nPASS 769 expected rejections 288\n{\"status\": \"PASS\", \"requirements\": 94, \"tested\": 3419, \"passed\": 3419, \"failed\": 0, \"blocked\": 0, \"not_run\": 0, \"expected_rejections\": 1470}\n",
+        "stderr": ""
+      }
+    ],
+    "false_acceptance": true
+  }
+}

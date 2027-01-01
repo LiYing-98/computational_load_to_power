@@ -1,0 +1,6869 @@
+[
+ {
+  "file": "A.json",
+  "path": "scenario_id",
+  "value": "A_baseline_2025",
+  "state": "绑定一致性",
+  "rule": "对应续7场景，不能手改后覆写排程。",
+  "ref": "bridge.py 39–51",
+  "evidence": ""
+ },
+ {
+  "file": "A.json",
+  "path": "version",
+  "value": "JP2.0-planning-1",
+  "state": "来源说明",
+  "rule": "版本或工程口径。配置变更时需要独立记录。",
+  "ref": "bridge.py 59–62 / profiles.py 66–81",
+  "evidence": ""
+ },
+ {
+  "file": "A.json",
+  "path": "business_version",
+  "value": "wl2_db697ce45a26cdc422184915",
+  "state": "绑定一致性",
+  "rule": "对应续7场景，不能手改后覆写排程。",
+  "ref": "bridge.py 39–51",
+  "evidence": ""
+ },
+ {
+  "file": "A.json",
+  "path": "layout_version",
+  "value": "layout_baa0c4fd9c8c79ad98e2",
+  "state": "绑定一致性",
+  "rule": "对应续7场景，不能手改后覆写排程。",
+  "ref": "bridge.py 39–51",
+  "evidence": ""
+ },
+ {
+  "file": "A.json",
+  "path": "site",
+  "value": "site_A.json",
+  "state": "可配置",
+  "rule": "相对于情景文件目录的独立站点或主机配置文件。",
+  "ref": "bridge.py 39–45",
+  "evidence": "C_original"
+ },
+ {
+  "file": "A.json",
+  "path": "hardware",
+  "value": "hosts_A.json",
+  "state": "可配置",
+  "rule": "相对于情景文件目录的独立站点或主机配置文件。",
+  "ref": "bridge.py 39–45",
+  "evidence": "C_original"
+ },
+ {
+  "file": "A.json",
+  "path": "source",
+  "value": "step8_exp_1_2/01_data/reference_features.parquet",
+  "state": "来源校验有限",
+  "rule": "校验引用文件摘要，未逐一验证手工改写后的特征与原行相符。",
+  "ref": "bridge.py 49 / profiles.py 74–78",
+  "evidence": "profile_change"
+ },
+ {
+  "file": "A.json",
+  "path": "sha256",
+  "value": "c58ef613f1a82d33b84511c9be1f5a34e849ba955d5f225f687fd85ac8d89281",
+  "state": "来源校验有限",
+  "rule": "校验引用文件摘要，未逐一验证手工改写后的特征与原行相符。",
+  "ref": "bridge.py 49 / profiles.py 74–78",
+  "evidence": "profile_change"
+ },
+ {
+  "file": "A.json",
+  "path": "groups.G01.profile",
+  "value": "P0016",
+  "state": "可配置",
+  "rule": "选择配置内档案，共用同一档案的组将同步变化。",
+  "ref": "bridge.py 51–61",
+  "evidence": "override_feature"
+ },
+ {
+  "file": "A.json",
+  "path": "groups.G01.L",
+  "value": "L3",
+  "state": "可配置",
+  "rule": "组级显式选择。输入是否满足、权重是否存在分别判断。",
+  "ref": "bridge.py 51–61 / profiles.py 15–27",
+  "evidence": "group_explicit / levels_L0_B0"
+ },
+ {
+  "file": "A.json",
+  "path": "groups.G01.B",
+  "value": "B3",
+  "state": "可配置",
+  "rule": "组级显式选择。输入是否满足、权重是否存在分别判断。",
+  "ref": "bridge.py 51–61 / profiles.py 15–27",
+  "evidence": "group_explicit / levels_L0_B0"
+ },
+ {
+  "file": "A.json",
+  "path": "groups.G01.features_key",
+  "value": "pending_features_G01",
+  "state": "绑定一致性",
+  "rule": "需与上游推理组身份及共池模式一致。",
+  "ref": "bridge.py 53–55 / profiles.py 6–12",
+  "evidence": "binding_conflict_control"
+ },
+ {
+  "file": "A.json",
+  "path": "groups.G01.ref_id",
+  "value": "scenario_ref_G01",
+  "state": "绑定一致性",
+  "rule": "需与上游推理组身份及共池模式一致。",
+  "ref": "bridge.py 53–55 / profiles.py 6–12",
+  "evidence": "binding_conflict_control"
+ },
+ {
+  "file": "A.json",
+  "path": "groups.G01.deployment_id",
+  "value": "deploy_G01",
+  "state": "绑定一致性",
+  "rule": "需与上游推理组身份及共池模式一致。",
+  "ref": "bridge.py 53–55 / profiles.py 6–12",
+  "evidence": "binding_conflict_control"
+ },
+ {
+  "file": "A.json",
+  "path": "groups.G01.service_id",
+  "value": "service_G01",
+  "state": "绑定一致性",
+  "rule": "需与上游推理组身份及共池模式一致。",
+  "ref": "bridge.py 53–55 / profiles.py 6–12",
+  "evidence": "binding_conflict_control"
+ },
+ {
+  "file": "A.json",
+  "path": "groups.G01.pool_mode",
+  "value": "shared",
+  "state": "绑定一致性",
+  "rule": "需与上游推理组身份及共池模式一致。",
+  "ref": "bridge.py 53–55 / profiles.py 6–12",
+  "evidence": "binding_conflict_control"
+ },
+ {
+  "file": "A.json",
+  "path": "profiles.P0016.features.diag_architecture_class",
+  "value": "MoE",
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "A.json",
+  "path": "profiles.P0016.features.x_model_benchmark_weight_precision",
+  "value": "bfloat16",
+  "state": "年度路径受限",
+  "rule": "年度提前要求显式精度，即使原专业模型可以经授权从版本档案推导。",
+  "ref": "bridge.py 58 / catalog.py 105–155",
+  "evidence": "Qwen_auto_precision"
+ },
+ {
+  "file": "A.json",
+  "path": "profiles.P0016.features.x_model_benchmark_total_params_billions",
+  "value": 235.0,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "A.json",
+  "path": "profiles.P0016.features.x_model_benchmark_activated_params_billions",
+  "value": 22.0,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "A.json",
+  "path": "profiles.P0016.features.x_deployment_max_num_seqs",
+  "value": 128,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "override_feature"
+ },
+ {
+  "file": "A.json",
+  "path": "profiles.P0016.features.x_deployment_tensor_parallel",
+  "value": 1,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "A.json",
+  "path": "profiles.P0016.features.x_deployment_data_parallel",
+  "value": 1,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "A.json",
+  "path": "profiles.P0016.features.x_deployment_expert_parallel",
+  "value": 8,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "A.json",
+  "path": "profiles.P0016.features.x_model_attention_variant",
+  "value": "gqa",
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "A.json",
+  "path": "profiles.P0016.features.x_model_mlp_structure",
+  "value": "gated",
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "A.json",
+  "path": "profiles.P0016.features.x_model_num_layers",
+  "value": 94.0,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "A.json",
+  "path": "profiles.P0016.features.x_model_hidden_size",
+  "value": 4096.0,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "A.json",
+  "path": "profiles.P0016.features.x_model_intermediate_size",
+  "value": 12288.0,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "A.json",
+  "path": "profiles.P0016.features.x_model_head_dim",
+  "value": 128.0,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "A.json",
+  "path": "profiles.P0016.features.x_model_context_length",
+  "value": 262144.0,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "A.json",
+  "path": "profiles.P0016.features.x_model_num_attention_heads",
+  "value": 64.0,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "A.json",
+  "path": "profiles.P0016.features.x_model_num_key_value_heads",
+  "value": 4.0,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "A.json",
+  "path": "profiles.P0016.features.x_model_dense_layer_count",
+  "value": 0.0,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "A.json",
+  "path": "profiles.P0016.features.x_model_moe_layer_count",
+  "value": 94.0,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "A.json",
+  "path": "profiles.P0016.features.x_workload_max_output_tokens",
+  "value": 32768,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "A.json",
+  "path": "profiles.P0016.features.x_workload_benchmark_input_tokens_mean",
+  "value": 224.61111111111111,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "A.json",
+  "path": "profiles.P0016.features.x_workload_benchmark_input_tokens_p50",
+  "value": 189.0,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "A.json",
+  "path": "profiles.P0016.features.x_workload_benchmark_input_tokens_p90",
+  "value": 347.20000000000005,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "A.json",
+  "path": "profiles.P0016.features.x_workload_benchmark_input_tokens_p95",
+  "value": 434.15,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "A.json",
+  "path": "profiles.P0016.features.x_workload_benchmark_input_tokens_min",
+  "value": 50.0,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "A.json",
+  "path": "profiles.P0016.features.x_workload_benchmark_input_tokens_max",
+  "value": 2777.0,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "A.json",
+  "path": "profiles.P0016.features.x_workload_benchmark_input_tokens_std",
+  "value": 214.37768822775504,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "A.json",
+  "path": "profiles.P0016.gpu_profile_id",
+  "value": "nvidia_b200_sxm6_180gb_reference_proxy",
+  "state": "专业档案",
+  "rule": "匹配专业档案以提供静态特征。与物理单卡限值分开核对。",
+  "ref": "catalog.py 66–80 / features.py 610–632",
+  "evidence": "actual_tdp"
+ },
+ {
+  "file": "A.json",
+  "path": "profiles.P0016.cards",
+  "value": 8,
+  "state": "绑定一致性",
+  "rule": "每个实例的卡数。与业务分配一致。",
+  "ref": "bridge.py 57 / gpu.py 62–97",
+  "evidence": ""
+ },
+ {
+  "file": "A.json",
+  "path": "basis",
+  "value": "Same profile, parallelism, nominal service and concurrency for every instance in group. Synthetic capacity reference.",
+  "state": "来源说明",
+  "rule": "版本或工程口径。配置变更时需要独立记录。",
+  "ref": "bridge.py 59–62 / profiles.py 66–81",
+  "evidence": ""
+ },
+ {
+  "file": "B.json",
+  "path": "scenario_id",
+  "value": "B_leap_2040",
+  "state": "绑定一致性",
+  "rule": "对应续7场景，不能手改后覆写排程。",
+  "ref": "bridge.py 39–51",
+  "evidence": ""
+ },
+ {
+  "file": "B.json",
+  "path": "version",
+  "value": "JP2.0-planning-1",
+  "state": "来源说明",
+  "rule": "版本或工程口径。配置变更时需要独立记录。",
+  "ref": "bridge.py 59–62 / profiles.py 66–81",
+  "evidence": ""
+ },
+ {
+  "file": "B.json",
+  "path": "business_version",
+  "value": "wl2_400540cd1786673817ccbe6d",
+  "state": "绑定一致性",
+  "rule": "对应续7场景，不能手改后覆写排程。",
+  "ref": "bridge.py 39–51",
+  "evidence": ""
+ },
+ {
+  "file": "B.json",
+  "path": "layout_version",
+  "value": "layout_4f526076ab2c8ff1336b",
+  "state": "绑定一致性",
+  "rule": "对应续7场景，不能手改后覆写排程。",
+  "ref": "bridge.py 39–51",
+  "evidence": ""
+ },
+ {
+  "file": "B.json",
+  "path": "site",
+  "value": "site_B.json",
+  "state": "可配置",
+  "rule": "相对于情景文件目录的独立站点或主机配置文件。",
+  "ref": "bridge.py 39–45",
+  "evidence": "C_original"
+ },
+ {
+  "file": "B.json",
+  "path": "hardware",
+  "value": "hosts_B.json",
+  "state": "可配置",
+  "rule": "相对于情景文件目录的独立站点或主机配置文件。",
+  "ref": "bridge.py 39–45",
+  "evidence": "C_original"
+ },
+ {
+  "file": "B.json",
+  "path": "source",
+  "value": "step8_exp_1_2/01_data/reference_features.parquet",
+  "state": "来源校验有限",
+  "rule": "校验引用文件摘要，未逐一验证手工改写后的特征与原行相符。",
+  "ref": "bridge.py 49 / profiles.py 74–78",
+  "evidence": "profile_change"
+ },
+ {
+  "file": "B.json",
+  "path": "sha256",
+  "value": "c58ef613f1a82d33b84511c9be1f5a34e849ba955d5f225f687fd85ac8d89281",
+  "state": "来源校验有限",
+  "rule": "校验引用文件摘要，未逐一验证手工改写后的特征与原行相符。",
+  "ref": "bridge.py 49 / profiles.py 74–78",
+  "evidence": "profile_change"
+ },
+ {
+  "file": "B.json",
+  "path": "groups.G01.profile",
+  "value": "P0010",
+  "state": "可配置",
+  "rule": "选择配置内档案，共用同一档案的组将同步变化。",
+  "ref": "bridge.py 51–61",
+  "evidence": "override_feature"
+ },
+ {
+  "file": "B.json",
+  "path": "groups.G01.L",
+  "value": "L3",
+  "state": "可配置",
+  "rule": "组级显式选择。输入是否满足、权重是否存在分别判断。",
+  "ref": "bridge.py 51–61 / profiles.py 15–27",
+  "evidence": "group_explicit / levels_L0_B0"
+ },
+ {
+  "file": "B.json",
+  "path": "groups.G01.B",
+  "value": "B3",
+  "state": "可配置",
+  "rule": "组级显式选择。输入是否满足、权重是否存在分别判断。",
+  "ref": "bridge.py 51–61 / profiles.py 15–27",
+  "evidence": "group_explicit / levels_L0_B0"
+ },
+ {
+  "file": "B.json",
+  "path": "groups.G01.features_key",
+  "value": "pending_features_G01",
+  "state": "绑定一致性",
+  "rule": "需与上游推理组身份及共池模式一致。",
+  "ref": "bridge.py 53–55 / profiles.py 6–12",
+  "evidence": "binding_conflict_control"
+ },
+ {
+  "file": "B.json",
+  "path": "groups.G01.ref_id",
+  "value": "scenario_ref_G01",
+  "state": "绑定一致性",
+  "rule": "需与上游推理组身份及共池模式一致。",
+  "ref": "bridge.py 53–55 / profiles.py 6–12",
+  "evidence": "binding_conflict_control"
+ },
+ {
+  "file": "B.json",
+  "path": "groups.G01.deployment_id",
+  "value": "deploy_G01",
+  "state": "绑定一致性",
+  "rule": "需与上游推理组身份及共池模式一致。",
+  "ref": "bridge.py 53–55 / profiles.py 6–12",
+  "evidence": "binding_conflict_control"
+ },
+ {
+  "file": "B.json",
+  "path": "groups.G01.service_id",
+  "value": "service_G01",
+  "state": "绑定一致性",
+  "rule": "需与上游推理组身份及共池模式一致。",
+  "ref": "bridge.py 53–55 / profiles.py 6–12",
+  "evidence": "binding_conflict_control"
+ },
+ {
+  "file": "B.json",
+  "path": "groups.G01.pool_mode",
+  "value": "shared",
+  "state": "绑定一致性",
+  "rule": "需与上游推理组身份及共池模式一致。",
+  "ref": "bridge.py 53–55 / profiles.py 6–12",
+  "evidence": "binding_conflict_control"
+ },
+ {
+  "file": "B.json",
+  "path": "profiles.P0010.features.diag_architecture_class",
+  "value": "MoE",
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "B.json",
+  "path": "profiles.P0010.features.x_model_benchmark_weight_precision",
+  "value": "bfloat16",
+  "state": "年度路径受限",
+  "rule": "年度提前要求显式精度，即使原专业模型可以经授权从版本档案推导。",
+  "ref": "bridge.py 58 / catalog.py 105–155",
+  "evidence": "Qwen_auto_precision"
+ },
+ {
+  "file": "B.json",
+  "path": "profiles.P0010.features.x_model_benchmark_total_params_billions",
+  "value": 235.0,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "B.json",
+  "path": "profiles.P0010.features.x_model_benchmark_activated_params_billions",
+  "value": 22.0,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "B.json",
+  "path": "profiles.P0010.features.x_deployment_max_num_seqs",
+  "value": 128,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "override_feature"
+ },
+ {
+  "file": "B.json",
+  "path": "profiles.P0010.features.x_deployment_tensor_parallel",
+  "value": 1,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "B.json",
+  "path": "profiles.P0010.features.x_deployment_data_parallel",
+  "value": 1,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "B.json",
+  "path": "profiles.P0010.features.x_deployment_expert_parallel",
+  "value": 4,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "B.json",
+  "path": "profiles.P0010.features.x_model_attention_variant",
+  "value": "gqa",
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "B.json",
+  "path": "profiles.P0010.features.x_model_mlp_structure",
+  "value": "gated",
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "B.json",
+  "path": "profiles.P0010.features.x_model_num_layers",
+  "value": 94.0,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "B.json",
+  "path": "profiles.P0010.features.x_model_hidden_size",
+  "value": 4096.0,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "B.json",
+  "path": "profiles.P0010.features.x_model_intermediate_size",
+  "value": 12288.0,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "B.json",
+  "path": "profiles.P0010.features.x_model_head_dim",
+  "value": 128.0,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "B.json",
+  "path": "profiles.P0010.features.x_model_context_length",
+  "value": 262144.0,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "B.json",
+  "path": "profiles.P0010.features.x_model_num_attention_heads",
+  "value": 64.0,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "B.json",
+  "path": "profiles.P0010.features.x_model_num_key_value_heads",
+  "value": 4.0,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "B.json",
+  "path": "profiles.P0010.features.x_model_dense_layer_count",
+  "value": 0.0,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "B.json",
+  "path": "profiles.P0010.features.x_model_moe_layer_count",
+  "value": 94.0,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "B.json",
+  "path": "profiles.P0010.features.x_workload_max_output_tokens",
+  "value": 32768,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "B.json",
+  "path": "profiles.P0010.features.x_workload_benchmark_input_tokens_mean",
+  "value": 224.61111111111111,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "B.json",
+  "path": "profiles.P0010.features.x_workload_benchmark_input_tokens_p50",
+  "value": 189.0,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "B.json",
+  "path": "profiles.P0010.features.x_workload_benchmark_input_tokens_p90",
+  "value": 347.20000000000005,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "B.json",
+  "path": "profiles.P0010.features.x_workload_benchmark_input_tokens_p95",
+  "value": 434.15,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "B.json",
+  "path": "profiles.P0010.features.x_workload_benchmark_input_tokens_min",
+  "value": 50.0,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "B.json",
+  "path": "profiles.P0010.features.x_workload_benchmark_input_tokens_max",
+  "value": 2777.0,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "B.json",
+  "path": "profiles.P0010.features.x_workload_benchmark_input_tokens_std",
+  "value": 214.37768822775504,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "B.json",
+  "path": "profiles.P0010.gpu_profile_id",
+  "value": "nvidia_b200_sxm6_180gb_reference_proxy",
+  "state": "专业档案",
+  "rule": "匹配专业档案以提供静态特征。与物理单卡限值分开核对。",
+  "ref": "catalog.py 66–80 / features.py 610–632",
+  "evidence": "actual_tdp"
+ },
+ {
+  "file": "B.json",
+  "path": "profiles.P0010.cards",
+  "value": 4,
+  "state": "绑定一致性",
+  "rule": "每个实例的卡数。与业务分配一致。",
+  "ref": "bridge.py 57 / gpu.py 62–97",
+  "evidence": ""
+ },
+ {
+  "file": "B.json",
+  "path": "basis",
+  "value": "Same profile, parallelism, nominal service and concurrency for every instance in group. Synthetic capacity reference.",
+  "state": "来源说明",
+  "rule": "版本或工程口径。配置变更时需要独立记录。",
+  "ref": "bridge.py 59–62 / profiles.py 66–81",
+  "evidence": ""
+ },
+ {
+  "file": "C.json",
+  "path": "scenario_id",
+  "value": "C_crossday",
+  "state": "绑定一致性",
+  "rule": "对应续7场景，不能手改后覆写排程。",
+  "ref": "bridge.py 39–51",
+  "evidence": ""
+ },
+ {
+  "file": "C.json",
+  "path": "version",
+  "value": "JP2.0-planning-1",
+  "state": "来源说明",
+  "rule": "版本或工程口径。配置变更时需要独立记录。",
+  "ref": "bridge.py 59–62 / profiles.py 66–81",
+  "evidence": ""
+ },
+ {
+  "file": "C.json",
+  "path": "business_version",
+  "value": "wl2_499059c07199d10e93e49eb6",
+  "state": "绑定一致性",
+  "rule": "对应续7场景，不能手改后覆写排程。",
+  "ref": "bridge.py 39–51",
+  "evidence": ""
+ },
+ {
+  "file": "C.json",
+  "path": "layout_version",
+  "value": "layout_7485f62ca44609635832",
+  "state": "绑定一致性",
+  "rule": "对应续7场景，不能手改后覆写排程。",
+  "ref": "bridge.py 39–51",
+  "evidence": ""
+ },
+ {
+  "file": "C.json",
+  "path": "site",
+  "value": "site_C.json",
+  "state": "可配置",
+  "rule": "相对于情景文件目录的独立站点或主机配置文件。",
+  "ref": "bridge.py 39–45",
+  "evidence": "C_original"
+ },
+ {
+  "file": "C.json",
+  "path": "hardware",
+  "value": "hosts_C.json",
+  "state": "可配置",
+  "rule": "相对于情景文件目录的独立站点或主机配置文件。",
+  "ref": "bridge.py 39–45",
+  "evidence": "C_original"
+ },
+ {
+  "file": "C.json",
+  "path": "source",
+  "value": "step8_exp_1_2/01_data/reference_features.parquet",
+  "state": "来源校验有限",
+  "rule": "校验引用文件摘要，未逐一验证手工改写后的特征与原行相符。",
+  "ref": "bridge.py 49 / profiles.py 74–78",
+  "evidence": "profile_change"
+ },
+ {
+  "file": "C.json",
+  "path": "sha256",
+  "value": "c58ef613f1a82d33b84511c9be1f5a34e849ba955d5f225f687fd85ac8d89281",
+  "state": "来源校验有限",
+  "rule": "校验引用文件摘要，未逐一验证手工改写后的特征与原行相符。",
+  "ref": "bridge.py 49 / profiles.py 74–78",
+  "evidence": "profile_change"
+ },
+ {
+  "file": "C.json",
+  "path": "groups.Mixed.profile",
+  "value": "P0399",
+  "state": "可配置",
+  "rule": "选择配置内档案，共用同一档案的组将同步变化。",
+  "ref": "bridge.py 51–61",
+  "evidence": "override_feature"
+ },
+ {
+  "file": "C.json",
+  "path": "groups.Mixed.L",
+  "value": "L1",
+  "state": "可配置",
+  "rule": "组级显式选择。输入是否满足、权重是否存在分别判断。",
+  "ref": "bridge.py 51–61 / profiles.py 15–27",
+  "evidence": "group_explicit / levels_L0_B0"
+ },
+ {
+  "file": "C.json",
+  "path": "groups.Mixed.B",
+  "value": "B3",
+  "state": "可配置",
+  "rule": "组级显式选择。输入是否满足、权重是否存在分别判断。",
+  "ref": "bridge.py 51–61 / profiles.py 15–27",
+  "evidence": "group_explicit / levels_L0_B0"
+ },
+ {
+  "file": "C.json",
+  "path": "groups.Mixed.features_key",
+  "value": "pending_features_Mixed",
+  "state": "绑定一致性",
+  "rule": "需与上游推理组身份及共池模式一致。",
+  "ref": "bridge.py 53–55 / profiles.py 6–12",
+  "evidence": "binding_conflict_control"
+ },
+ {
+  "file": "C.json",
+  "path": "groups.Mixed.ref_id",
+  "value": "scenario_ref_Mixed",
+  "state": "绑定一致性",
+  "rule": "需与上游推理组身份及共池模式一致。",
+  "ref": "bridge.py 53–55 / profiles.py 6–12",
+  "evidence": "binding_conflict_control"
+ },
+ {
+  "file": "C.json",
+  "path": "groups.Mixed.deployment_id",
+  "value": "deploy_Mixed",
+  "state": "绑定一致性",
+  "rule": "需与上游推理组身份及共池模式一致。",
+  "ref": "bridge.py 53–55 / profiles.py 6–12",
+  "evidence": "binding_conflict_control"
+ },
+ {
+  "file": "C.json",
+  "path": "groups.Mixed.service_id",
+  "value": "service_Mixed",
+  "state": "绑定一致性",
+  "rule": "需与上游推理组身份及共池模式一致。",
+  "ref": "bridge.py 53–55 / profiles.py 6–12",
+  "evidence": "binding_conflict_control"
+ },
+ {
+  "file": "C.json",
+  "path": "groups.Mixed.pool_mode",
+  "value": "shared",
+  "state": "绑定一致性",
+  "rule": "需与上游推理组身份及共池模式一致。",
+  "ref": "bridge.py 53–55 / profiles.py 6–12",
+  "evidence": "binding_conflict_control"
+ },
+ {
+  "file": "C.json",
+  "path": "groups.Live.profile",
+  "value": "P0399",
+  "state": "可配置",
+  "rule": "选择配置内档案，共用同一档案的组将同步变化。",
+  "ref": "bridge.py 51–61",
+  "evidence": "override_feature"
+ },
+ {
+  "file": "C.json",
+  "path": "groups.Live.L",
+  "value": "L1",
+  "state": "可配置",
+  "rule": "组级显式选择。输入是否满足、权重是否存在分别判断。",
+  "ref": "bridge.py 51–61 / profiles.py 15–27",
+  "evidence": "group_explicit / levels_L0_B0"
+ },
+ {
+  "file": "C.json",
+  "path": "groups.Live.B",
+  "value": "B3",
+  "state": "可配置",
+  "rule": "组级显式选择。输入是否满足、权重是否存在分别判断。",
+  "ref": "bridge.py 51–61 / profiles.py 15–27",
+  "evidence": "group_explicit / levels_L0_B0"
+ },
+ {
+  "file": "C.json",
+  "path": "groups.Live.features_key",
+  "value": "pending_features_Live",
+  "state": "绑定一致性",
+  "rule": "需与上游推理组身份及共池模式一致。",
+  "ref": "bridge.py 53–55 / profiles.py 6–12",
+  "evidence": "binding_conflict_control"
+ },
+ {
+  "file": "C.json",
+  "path": "groups.Live.ref_id",
+  "value": "scenario_ref_Live",
+  "state": "绑定一致性",
+  "rule": "需与上游推理组身份及共池模式一致。",
+  "ref": "bridge.py 53–55 / profiles.py 6–12",
+  "evidence": "binding_conflict_control"
+ },
+ {
+  "file": "C.json",
+  "path": "groups.Live.deployment_id",
+  "value": "deploy_Live",
+  "state": "绑定一致性",
+  "rule": "需与上游推理组身份及共池模式一致。",
+  "ref": "bridge.py 53–55 / profiles.py 6–12",
+  "evidence": "binding_conflict_control"
+ },
+ {
+  "file": "C.json",
+  "path": "groups.Live.service_id",
+  "value": "service_Live",
+  "state": "绑定一致性",
+  "rule": "需与上游推理组身份及共池模式一致。",
+  "ref": "bridge.py 53–55 / profiles.py 6–12",
+  "evidence": "binding_conflict_control"
+ },
+ {
+  "file": "C.json",
+  "path": "groups.Live.pool_mode",
+  "value": "online_only",
+  "state": "绑定一致性",
+  "rule": "需与上游推理组身份及共池模式一致。",
+  "ref": "bridge.py 53–55 / profiles.py 6–12",
+  "evidence": "binding_conflict_control"
+ },
+ {
+  "file": "C.json",
+  "path": "groups.Batch.profile",
+  "value": "P0399",
+  "state": "可配置",
+  "rule": "选择配置内档案，共用同一档案的组将同步变化。",
+  "ref": "bridge.py 51–61",
+  "evidence": "override_feature"
+ },
+ {
+  "file": "C.json",
+  "path": "groups.Batch.L",
+  "value": "L1",
+  "state": "可配置",
+  "rule": "组级显式选择。输入是否满足、权重是否存在分别判断。",
+  "ref": "bridge.py 51–61 / profiles.py 15–27",
+  "evidence": "group_explicit / levels_L0_B0"
+ },
+ {
+  "file": "C.json",
+  "path": "groups.Batch.B",
+  "value": "B3",
+  "state": "可配置",
+  "rule": "组级显式选择。输入是否满足、权重是否存在分别判断。",
+  "ref": "bridge.py 51–61 / profiles.py 15–27",
+  "evidence": "group_explicit / levels_L0_B0"
+ },
+ {
+  "file": "C.json",
+  "path": "groups.Batch.features_key",
+  "value": "pending_features_Batch",
+  "state": "绑定一致性",
+  "rule": "需与上游推理组身份及共池模式一致。",
+  "ref": "bridge.py 53–55 / profiles.py 6–12",
+  "evidence": "binding_conflict_control"
+ },
+ {
+  "file": "C.json",
+  "path": "groups.Batch.ref_id",
+  "value": "scenario_ref_Batch",
+  "state": "绑定一致性",
+  "rule": "需与上游推理组身份及共池模式一致。",
+  "ref": "bridge.py 53–55 / profiles.py 6–12",
+  "evidence": "binding_conflict_control"
+ },
+ {
+  "file": "C.json",
+  "path": "groups.Batch.deployment_id",
+  "value": "deploy_Batch",
+  "state": "绑定一致性",
+  "rule": "需与上游推理组身份及共池模式一致。",
+  "ref": "bridge.py 53–55 / profiles.py 6–12",
+  "evidence": "binding_conflict_control"
+ },
+ {
+  "file": "C.json",
+  "path": "groups.Batch.service_id",
+  "value": "service_Batch",
+  "state": "绑定一致性",
+  "rule": "需与上游推理组身份及共池模式一致。",
+  "ref": "bridge.py 53–55 / profiles.py 6–12",
+  "evidence": "binding_conflict_control"
+ },
+ {
+  "file": "C.json",
+  "path": "groups.Batch.pool_mode",
+  "value": "batch_only",
+  "state": "绑定一致性",
+  "rule": "需与上游推理组身份及共池模式一致。",
+  "ref": "bridge.py 53–55 / profiles.py 6–12",
+  "evidence": "binding_conflict_control"
+ },
+ {
+  "file": "C.json",
+  "path": "profiles.P0399.features.diag_architecture_class",
+  "value": "Dense Transformer",
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "C.json",
+  "path": "profiles.P0399.features.x_model_benchmark_weight_precision",
+  "value": "bfloat16",
+  "state": "年度路径受限",
+  "rule": "年度提前要求显式精度，即使原专业模型可以经授权从版本档案推导。",
+  "ref": "bridge.py 58 / catalog.py 105–155",
+  "evidence": "Qwen_auto_precision"
+ },
+ {
+  "file": "C.json",
+  "path": "profiles.P0399.features.x_model_benchmark_total_params_billions",
+  "value": 70.0,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "C.json",
+  "path": "profiles.P0399.features.x_model_benchmark_activated_params_billions",
+  "value": 70.0,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "C.json",
+  "path": "profiles.P0399.features.x_deployment_max_num_seqs",
+  "value": 128,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "override_feature"
+ },
+ {
+  "file": "C.json",
+  "path": "profiles.P0399.features.x_deployment_tensor_parallel",
+  "value": 2,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "C.json",
+  "path": "profiles.P0399.features.x_deployment_data_parallel",
+  "value": 1,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "C.json",
+  "path": "profiles.P0399.features.x_deployment_expert_parallel",
+  "value": 1,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "C.json",
+  "path": "profiles.P0399.features.x_workload_max_output_tokens",
+  "value": 4096,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "C.json",
+  "path": "profiles.P0399.gpu_profile_id",
+  "value": "nvidia_b200_sxm6_180gb_reference_proxy",
+  "state": "专业档案",
+  "rule": "匹配专业档案以提供静态特征。与物理单卡限值分开核对。",
+  "ref": "catalog.py 66–80 / features.py 610–632",
+  "evidence": "actual_tdp"
+ },
+ {
+  "file": "C.json",
+  "path": "profiles.P0399.cards",
+  "value": 2,
+  "state": "绑定一致性",
+  "rule": "每个实例的卡数。与业务分配一致。",
+  "ref": "bridge.py 57 / gpu.py 62–97",
+  "evidence": ""
+ },
+ {
+  "file": "C.json",
+  "path": "basis",
+  "value": "Same profile, parallelism, nominal service and concurrency for every instance in group. Synthetic capacity reference.",
+  "state": "来源说明",
+  "rule": "版本或工程口径。配置变更时需要独立记录。",
+  "ref": "bridge.py 59–62 / profiles.py 66–81",
+  "evidence": ""
+ },
+ {
+  "file": "D.json",
+  "path": "scenario_id",
+  "value": "custom_example",
+  "state": "绑定一致性",
+  "rule": "对应续7场景，不能手改后覆写排程。",
+  "ref": "bridge.py 39–51",
+  "evidence": ""
+ },
+ {
+  "file": "D.json",
+  "path": "version",
+  "value": "JP2.0-planning-1",
+  "state": "来源说明",
+  "rule": "版本或工程口径。配置变更时需要独立记录。",
+  "ref": "bridge.py 59–62 / profiles.py 66–81",
+  "evidence": ""
+ },
+ {
+  "file": "D.json",
+  "path": "business_version",
+  "value": "wl2_75316875990b6f897bf6818d",
+  "state": "绑定一致性",
+  "rule": "对应续7场景，不能手改后覆写排程。",
+  "ref": "bridge.py 39–51",
+  "evidence": ""
+ },
+ {
+  "file": "D.json",
+  "path": "layout_version",
+  "value": "layout_14a8835eeb24fbe374f9",
+  "state": "绑定一致性",
+  "rule": "对应续7场景，不能手改后覆写排程。",
+  "ref": "bridge.py 39–51",
+  "evidence": ""
+ },
+ {
+  "file": "D.json",
+  "path": "site",
+  "value": "site_D.json",
+  "state": "可配置",
+  "rule": "相对于情景文件目录的独立站点或主机配置文件。",
+  "ref": "bridge.py 39–45",
+  "evidence": "C_original"
+ },
+ {
+  "file": "D.json",
+  "path": "hardware",
+  "value": "hosts_D.json",
+  "state": "可配置",
+  "rule": "相对于情景文件目录的独立站点或主机配置文件。",
+  "ref": "bridge.py 39–45",
+  "evidence": "C_original"
+ },
+ {
+  "file": "D.json",
+  "path": "source",
+  "value": "step8_exp_1_2/01_data/reference_features.parquet",
+  "state": "来源校验有限",
+  "rule": "校验引用文件摘要，未逐一验证手工改写后的特征与原行相符。",
+  "ref": "bridge.py 49 / profiles.py 74–78",
+  "evidence": "profile_change"
+ },
+ {
+  "file": "D.json",
+  "path": "sha256",
+  "value": "c58ef613f1a82d33b84511c9be1f5a34e849ba955d5f225f687fd85ac8d89281",
+  "state": "来源校验有限",
+  "rule": "校验引用文件摘要，未逐一验证手工改写后的特征与原行相符。",
+  "ref": "bridge.py 49 / profiles.py 74–78",
+  "evidence": "profile_change"
+ },
+ {
+  "file": "D.json",
+  "path": "groups.Q1.profile",
+  "value": "P0399",
+  "state": "可配置",
+  "rule": "选择配置内档案，共用同一档案的组将同步变化。",
+  "ref": "bridge.py 51–61",
+  "evidence": "override_feature"
+ },
+ {
+  "file": "D.json",
+  "path": "groups.Q1.L",
+  "value": "L1",
+  "state": "可配置",
+  "rule": "组级显式选择。输入是否满足、权重是否存在分别判断。",
+  "ref": "bridge.py 51–61 / profiles.py 15–27",
+  "evidence": "group_explicit / levels_L0_B0"
+ },
+ {
+  "file": "D.json",
+  "path": "groups.Q1.B",
+  "value": "B3",
+  "state": "可配置",
+  "rule": "组级显式选择。输入是否满足、权重是否存在分别判断。",
+  "ref": "bridge.py 51–61 / profiles.py 15–27",
+  "evidence": "group_explicit / levels_L0_B0"
+ },
+ {
+  "file": "D.json",
+  "path": "groups.Q1.features_key",
+  "value": "pending_features",
+  "state": "绑定一致性",
+  "rule": "需与上游推理组身份及共池模式一致。",
+  "ref": "bridge.py 53–55 / profiles.py 6–12",
+  "evidence": "binding_conflict_control"
+ },
+ {
+  "file": "D.json",
+  "path": "groups.Q1.ref_id",
+  "value": "pending_reference",
+  "state": "绑定一致性",
+  "rule": "需与上游推理组身份及共池模式一致。",
+  "ref": "bridge.py 53–55 / profiles.py 6–12",
+  "evidence": "binding_conflict_control"
+ },
+ {
+  "file": "D.json",
+  "path": "groups.Q1.deployment_id",
+  "value": "deploy_Q1",
+  "state": "绑定一致性",
+  "rule": "需与上游推理组身份及共池模式一致。",
+  "ref": "bridge.py 53–55 / profiles.py 6–12",
+  "evidence": "binding_conflict_control"
+ },
+ {
+  "file": "D.json",
+  "path": "groups.Q1.service_id",
+  "value": "scenario_chat",
+  "state": "绑定一致性",
+  "rule": "需与上游推理组身份及共池模式一致。",
+  "ref": "bridge.py 53–55 / profiles.py 6–12",
+  "evidence": "binding_conflict_control"
+ },
+ {
+  "file": "D.json",
+  "path": "groups.Q1.pool_mode",
+  "value": "shared",
+  "state": "绑定一致性",
+  "rule": "需与上游推理组身份及共池模式一致。",
+  "ref": "bridge.py 53–55 / profiles.py 6–12",
+  "evidence": "binding_conflict_control"
+ },
+ {
+  "file": "D.json",
+  "path": "profiles.P0399.features.diag_architecture_class",
+  "value": "Dense Transformer",
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "D.json",
+  "path": "profiles.P0399.features.x_model_benchmark_weight_precision",
+  "value": "bfloat16",
+  "state": "年度路径受限",
+  "rule": "年度提前要求显式精度，即使原专业模型可以经授权从版本档案推导。",
+  "ref": "bridge.py 58 / catalog.py 105–155",
+  "evidence": "Qwen_auto_precision"
+ },
+ {
+  "file": "D.json",
+  "path": "profiles.P0399.features.x_model_benchmark_total_params_billions",
+  "value": 70.0,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "D.json",
+  "path": "profiles.P0399.features.x_model_benchmark_activated_params_billions",
+  "value": 70.0,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "D.json",
+  "path": "profiles.P0399.features.x_deployment_max_num_seqs",
+  "value": 128,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "override_feature"
+ },
+ {
+  "file": "D.json",
+  "path": "profiles.P0399.features.x_deployment_tensor_parallel",
+  "value": 2,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "D.json",
+  "path": "profiles.P0399.features.x_deployment_data_parallel",
+  "value": 1,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "D.json",
+  "path": "profiles.P0399.features.x_deployment_expert_parallel",
+  "value": 1,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "D.json",
+  "path": "profiles.P0399.features.x_workload_max_output_tokens",
+  "value": 4096,
+  "state": "条件生效",
+  "rule": "按所选 L/B 的特征投影和派生依赖读取，不能从单次功率不变判断被忽略。手工覆盖需单列来源。",
+  "ref": "bridge.py 56–61 / profiles.py 15–26",
+  "evidence": "source_originals"
+ },
+ {
+  "file": "D.json",
+  "path": "profiles.P0399.gpu_profile_id",
+  "value": "nvidia_b200_sxm6_180gb_reference_proxy",
+  "state": "专业档案",
+  "rule": "匹配专业档案以提供静态特征。与物理单卡限值分开核对。",
+  "ref": "catalog.py 66–80 / features.py 610–632",
+  "evidence": "actual_tdp"
+ },
+ {
+  "file": "D.json",
+  "path": "profiles.P0399.cards",
+  "value": 2,
+  "state": "绑定一致性",
+  "rule": "每个实例的卡数。与业务分配一致。",
+  "ref": "bridge.py 57 / gpu.py 62–97",
+  "evidence": ""
+ },
+ {
+  "file": "D.json",
+  "path": "basis",
+  "value": "Same profile, parallelism, nominal service and concurrency for every instance in group. Synthetic capacity reference.",
+  "state": "来源说明",
+  "rule": "版本或工程口径。配置变更时需要独立记录。",
+  "ref": "bridge.py 59–62 / profiles.py 66–81",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_A.json",
+  "path": "version",
+  "value": "JP2-host-1",
+  "state": "接口边界",
+  "rule": "当前限定 JP2-host-1 合成规划。",
+  "ref": "hosts.py 24–26",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_A.json",
+  "path": "source",
+  "value": "synthetic",
+  "state": "接口边界",
+  "rule": "当前限定 JP2-host-1 合成规划。",
+  "ref": "hosts.py 24–26",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_A.json",
+  "path": "formal",
+  "value": false,
+  "state": "接口边界",
+  "rule": "当前限定 JP2-host-1 合成规划。",
+  "ref": "hosts.py 24–26",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_A.json",
+  "path": "scenario",
+  "value": "A",
+  "state": "来源说明",
+  "rule": "场景标签未用于交叉验证，绑定以业务版本与硬件事实为准。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": "wrong_scenario_label"
+ },
+ {
+  "file": "hosts_A.json",
+  "path": "business_version",
+  "value": "wl2_db697ce45a26cdc422184915",
+  "state": "绑定一致性",
+  "rule": "须与库存及业务版本一致。GPU 型号还需与推理硬件档案一致。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_A.json",
+  "path": "hardware_id",
+  "value": "JP2-B200x8-9554x2",
+  "state": "绑定一致性",
+  "rule": "绑定主机身份或平台。单改标签不会自动选择新功率表、冷源或 CPU 参数。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_A.json",
+  "path": "cards",
+  "value": 8,
+  "state": "绑定一致性",
+  "rule": "须与库存及业务版本一致。GPU 型号还需与推理硬件档案一致。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_A.json",
+  "path": "gpu_model",
+  "value": "B200",
+  "state": "绑定一致性",
+  "rule": "须与库存及业务版本一致。GPU 型号还需与推理硬件档案一致。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_A.json",
+  "path": "gpu_tdp_W",
+  "value": 1000,
+  "state": "条件生效",
+  "rule": "用于训练迁移和实际限值未知时的限功。推理参考档案的额定特征独立。",
+  "ref": "hosts.py 38–40 / train.py 138–206",
+  "evidence": "gpu_tdp_900 / actual_tdp"
+ },
+ {
+  "file": "hosts_A.json",
+  "path": "cpu_model",
+  "value": "EPYC9554",
+  "state": "绑定一致性",
+  "rule": "绑定主机身份或平台。单改标签不会自动选择新功率表、冷源或 CPU 参数。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": "cpu_name_only"
+ },
+ {
+  "file": "hosts_A.json",
+  "path": "cpu_tdps_W.0",
+  "value": 360,
+  "state": "条件生效",
+  "rule": "目标 CPU 的额定功率列表。ratio 按总和迁移，keep 沿用原值。与插槽数核对。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": "cpu_ratio_2x300 / cpu_keep_2x300"
+ },
+ {
+  "file": "hosts_A.json",
+  "path": "cpu_tdps_W.1",
+  "value": 360,
+  "state": "条件生效",
+  "rule": "目标 CPU 的额定功率列表。ratio 按总和迁移，keep 沿用原值。与插槽数核对。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": "cpu_ratio_2x300 / cpu_keep_2x300"
+ },
+ {
+  "file": "hosts_A.json",
+  "path": "cooling",
+  "value": "air",
+  "state": "绑定一致性",
+  "rule": "绑定主机身份或平台。单改标签不会自动选择新功率表、冷源或 CPU 参数。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_A.json",
+  "path": "platform",
+  "value": "scenario",
+  "state": "绑定一致性",
+  "rule": "绑定主机身份或平台。单改标签不会自动选择新功率表、冷源或 CPU 参数。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_A.json",
+  "path": "power_profile_id",
+  "value": "JP2-split-A",
+  "state": "绑定一致性",
+  "rule": "绑定主机身份或平台。单改标签不会自动选择新功率表、冷源或 CPU 参数。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_A.json",
+  "path": "limit_W",
+  "value": 750,
+  "state": "可配置",
+  "rule": "实际限值按统一标量填写。显式 null 回退至额定功率，省略键被拒绝。",
+  "ref": "hosts.py 27–44 / schema.py 65–69",
+  "evidence": "null_cap / missing_cap_key / cap_650"
+ },
+ {
+  "file": "hosts_A.json",
+  "path": "limit_basis",
+  "value": "Synthetic power-cap experiment only: 75% of target TDP, not supplied by Workload. No performance feedback.",
+  "state": "来源说明",
+  "rule": "需记录依据。更换数值后原说明可能不再适用，不能代替数值校验。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_A.json",
+  "path": "sockets_placeholder",
+  "value": true,
+  "state": "绑定一致性",
+  "rule": "须与库存及业务版本一致。GPU 型号还需与推理硬件档案一致。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_A.json",
+  "path": "hardware_source",
+  "value": "JointPower/step1/revision_1_3_2/cases/engineering.json#T8 plus JointPower/step1/revision_1_3_2/cases/engineering.json#Kestrel CPU. Composite design, not observed system.",
+  "state": "来源说明",
+  "rule": "需记录依据。更换数值后原说明可能不再适用，不能代替数值校验。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_A.json",
+  "path": "states_W.idle",
+  "value": 300,
+  "state": "条件生效",
+  "rule": "idle、standby、off 按整机。bare、inactive 按活动机相应槽位。须命中该状态。",
+  "ref": "engine.py 23–36",
+  "evidence": "idle_plus_10"
+ },
+ {
+  "file": "hosts_A.json",
+  "path": "states_W.standby",
+  "value": 170,
+  "state": "条件生效",
+  "rule": "idle、standby、off 按整机。bare、inactive 按活动机相应槽位。须命中该状态。",
+  "ref": "engine.py 23–36",
+  "evidence": "standby_plus_10"
+ },
+ {
+  "file": "hosts_A.json",
+  "path": "states_W.off",
+  "value": 0,
+  "state": "条件生效",
+  "rule": "idle、standby、off 按整机。bare、inactive 按活动机相应槽位。须命中该状态。",
+  "ref": "engine.py 23–36",
+  "evidence": "off_plus_10"
+ },
+ {
+  "file": "hosts_A.json",
+  "path": "states_W.bare",
+  "value": 60,
+  "state": "条件生效",
+  "rule": "idle、standby、off 按整机。bare、inactive 按活动机相应槽位。须命中该状态。",
+  "ref": "engine.py 23–36",
+  "evidence": "bare_plus_10"
+ },
+ {
+  "file": "hosts_A.json",
+  "path": "states_W.inactive",
+  "value": 60,
+  "state": "条件生效",
+  "rule": "idle、standby、off 按整机。bare、inactive 按活动机相应槽位。须命中该状态。",
+  "ref": "engine.py 23–36",
+  "evidence": "inactive_plus_10"
+ },
+ {
+  "file": "hosts_A.json",
+  "path": "states_source",
+  "value": "JointPower/step1/revision_1_3_2/cases/cross.json#H1.states_W. Inactive on an active training host assumed powered like bare. Whole off is disconnected. Scenario transfer across chassis.",
+  "state": "来源说明",
+  "rule": "需记录依据。更换数值后原说明可能不再适用，不能代替数值校验。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_A.json",
+  "path": "inference.C_W",
+  "value": 320,
+  "state": "可配置",
+  "rule": "推理每台运行主机计一次。R_W 还会作为训练每台主机的 Rp_W，改动同时影响两池。",
+  "ref": "engine.py 33–35 / hosts.py 80–106",
+  "evidence": "C_W_plus_50"
+ },
+ {
+  "file": "hosts_A.json",
+  "path": "inference.R_W",
+  "value": 280,
+  "state": "可配置",
+  "rule": "推理每台运行主机计一次。R_W 还会作为训练每台主机的 Rp_W，改动同时影响两池。",
+  "ref": "engine.py 33–35 / hosts.py 80–106",
+  "evidence": "R_W_plus_100"
+ },
+ {
+  "file": "hosts_A.json",
+  "path": "inference.source",
+  "value": "JointPower/step1/revision_1_3_2/cases/engineering.json#catalog/P_H1. Scenario AC split transferred to explicit dual socket configuration, not observed.",
+  "state": "来源说明",
+  "rule": "需记录依据。更换数值后原说明可能不再适用，不能代替数值校验。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_A.json",
+  "path": "residual.donor",
+  "value": "inference",
+  "state": "年度路径受限",
+  "rule": "只允许 inference，训练没有独立 Rp 输入。",
+  "ref": "hosts.py 48–50,86–98",
+  "evidence": "unsupported_Rp_mode"
+ },
+ {
+  "file": "hosts_A.json",
+  "path": "residual.difference",
+  "value": "Inference R subtracts C, training uses RAPL_top0+2_proxy. Same target hardware, different workload, fan speed, PSU operating point and proxy boundary, no measured transfer.",
+  "state": "来源说明",
+  "rule": "需记录依据。更换数值后原说明可能不再适用，不能代替数值校验。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_A.json",
+  "path": "training.template",
+  "value": "B0",
+  "state": "年度路径受限",
+  "rule": "年度只接缺类别的 B0+C0；SD/LoRA 不能在此快速路径年算。",
+  "ref": "engine.py 70 / hosts.py 143–176",
+  "evidence": "unsupported_trained_template"
+ },
+ {
+  "file": "hosts_A.json",
+  "path": "training.gpu_policy",
+  "value": "ratio",
+  "state": "可配置",
+  "rule": "两者分别可选 keep、ratio，作用于训练功率。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": "gpu_keep"
+ },
+ {
+  "file": "hosts_A.json",
+  "path": "training.cpu_policy",
+  "value": "ratio",
+  "state": "可配置",
+  "rule": "两者分别可选 keep、ratio，作用于训练功率。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": "cpu_keep_2x300"
+ },
+ {
+  "file": "hosts_A.json",
+  "path": "training.source_gpu_tdp_W",
+  "value": 700,
+  "state": "条件生效",
+  "rule": "训练源平台额定值，ratio 用作分母。keep 仍要求提供。源 CPU 约定两路。",
+  "ref": "hosts.py 54–61 / train.py 128–172",
+  "evidence": "gpu_source_800"
+ },
+ {
+  "file": "hosts_A.json",
+  "path": "training.source_cpu_tdps_W.0",
+  "value": 360,
+  "state": "条件生效",
+  "rule": "训练源平台额定值，ratio 用作分母。keep 仍要求提供。源 CPU 约定两路。",
+  "ref": "hosts.py 54–61 / train.py 128–172",
+  "evidence": "cpu_source_2x400"
+ },
+ {
+  "file": "hosts_A.json",
+  "path": "training.source_cpu_tdps_W.1",
+  "value": 360,
+  "state": "条件生效",
+  "rule": "训练源平台额定值，ratio 用作分母。keep 仍要求提供。源 CPU 约定两路。",
+  "ref": "hosts.py 54–61 / train.py 128–172",
+  "evidence": "cpu_source_2x400"
+ },
+ {
+  "file": "hosts_A.json",
+  "path": "training.basis",
+  "value": "S01 F pooled B0 + C0. Unclassified jobs, fixed duration scenario. Source TDP from JointPower/step1/revision_1_3_2/cases/engineering.json#Kestrel. No task type inferred.",
+  "state": "来源说明",
+  "rule": "需记录依据。更换数值后原说明可能不再适用，不能代替数值校验。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_B.json",
+  "path": "version",
+  "value": "JP2-host-1",
+  "state": "接口边界",
+  "rule": "当前限定 JP2-host-1 合成规划。",
+  "ref": "hosts.py 24–26",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_B.json",
+  "path": "source",
+  "value": "synthetic",
+  "state": "接口边界",
+  "rule": "当前限定 JP2-host-1 合成规划。",
+  "ref": "hosts.py 24–26",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_B.json",
+  "path": "formal",
+  "value": false,
+  "state": "接口边界",
+  "rule": "当前限定 JP2-host-1 合成规划。",
+  "ref": "hosts.py 24–26",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_B.json",
+  "path": "scenario",
+  "value": "B",
+  "state": "来源说明",
+  "rule": "场景标签未用于交叉验证，绑定以业务版本与硬件事实为准。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": "wrong_scenario_label"
+ },
+ {
+  "file": "hosts_B.json",
+  "path": "business_version",
+  "value": "wl2_400540cd1786673817ccbe6d",
+  "state": "绑定一致性",
+  "rule": "须与库存及业务版本一致。GPU 型号还需与推理硬件档案一致。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_B.json",
+  "path": "hardware_id",
+  "value": "JP2-B200x8-9554x2",
+  "state": "绑定一致性",
+  "rule": "绑定主机身份或平台。单改标签不会自动选择新功率表、冷源或 CPU 参数。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_B.json",
+  "path": "cards",
+  "value": 8,
+  "state": "绑定一致性",
+  "rule": "须与库存及业务版本一致。GPU 型号还需与推理硬件档案一致。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_B.json",
+  "path": "gpu_model",
+  "value": "B200",
+  "state": "绑定一致性",
+  "rule": "须与库存及业务版本一致。GPU 型号还需与推理硬件档案一致。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_B.json",
+  "path": "gpu_tdp_W",
+  "value": 1000,
+  "state": "条件生效",
+  "rule": "用于训练迁移和实际限值未知时的限功。推理参考档案的额定特征独立。",
+  "ref": "hosts.py 38–40 / train.py 138–206",
+  "evidence": "gpu_tdp_900 / actual_tdp"
+ },
+ {
+  "file": "hosts_B.json",
+  "path": "cpu_model",
+  "value": "EPYC9554",
+  "state": "绑定一致性",
+  "rule": "绑定主机身份或平台。单改标签不会自动选择新功率表、冷源或 CPU 参数。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": "cpu_name_only"
+ },
+ {
+  "file": "hosts_B.json",
+  "path": "cpu_tdps_W.0",
+  "value": 360,
+  "state": "条件生效",
+  "rule": "目标 CPU 的额定功率列表。ratio 按总和迁移，keep 沿用原值。与插槽数核对。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": "cpu_ratio_2x300 / cpu_keep_2x300"
+ },
+ {
+  "file": "hosts_B.json",
+  "path": "cpu_tdps_W.1",
+  "value": 360,
+  "state": "条件生效",
+  "rule": "目标 CPU 的额定功率列表。ratio 按总和迁移，keep 沿用原值。与插槽数核对。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": "cpu_ratio_2x300 / cpu_keep_2x300"
+ },
+ {
+  "file": "hosts_B.json",
+  "path": "cooling",
+  "value": "air",
+  "state": "绑定一致性",
+  "rule": "绑定主机身份或平台。单改标签不会自动选择新功率表、冷源或 CPU 参数。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_B.json",
+  "path": "platform",
+  "value": "scenario",
+  "state": "绑定一致性",
+  "rule": "绑定主机身份或平台。单改标签不会自动选择新功率表、冷源或 CPU 参数。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_B.json",
+  "path": "power_profile_id",
+  "value": "JP2-split-B",
+  "state": "绑定一致性",
+  "rule": "绑定主机身份或平台。单改标签不会自动选择新功率表、冷源或 CPU 参数。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_B.json",
+  "path": "limit_W",
+  "value": 750,
+  "state": "可配置",
+  "rule": "实际限值按统一标量填写。显式 null 回退至额定功率，省略键被拒绝。",
+  "ref": "hosts.py 27–44 / schema.py 65–69",
+  "evidence": "null_cap / missing_cap_key / cap_650"
+ },
+ {
+  "file": "hosts_B.json",
+  "path": "limit_basis",
+  "value": "Synthetic power-cap experiment only: 75% of target TDP, not supplied by Workload. No performance feedback.",
+  "state": "来源说明",
+  "rule": "需记录依据。更换数值后原说明可能不再适用，不能代替数值校验。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_B.json",
+  "path": "sockets_placeholder",
+  "value": true,
+  "state": "绑定一致性",
+  "rule": "须与库存及业务版本一致。GPU 型号还需与推理硬件档案一致。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_B.json",
+  "path": "hardware_source",
+  "value": "JointPower/step1/revision_1_3_2/cases/engineering.json#T8 plus JointPower/step1/revision_1_3_2/cases/engineering.json#Kestrel CPU. Composite design, not observed system.",
+  "state": "来源说明",
+  "rule": "需记录依据。更换数值后原说明可能不再适用，不能代替数值校验。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_B.json",
+  "path": "states_W.idle",
+  "value": 300,
+  "state": "条件生效",
+  "rule": "idle、standby、off 按整机。bare、inactive 按活动机相应槽位。须命中该状态。",
+  "ref": "engine.py 23–36",
+  "evidence": "idle_plus_10"
+ },
+ {
+  "file": "hosts_B.json",
+  "path": "states_W.standby",
+  "value": 170,
+  "state": "条件生效",
+  "rule": "idle、standby、off 按整机。bare、inactive 按活动机相应槽位。须命中该状态。",
+  "ref": "engine.py 23–36",
+  "evidence": "standby_plus_10"
+ },
+ {
+  "file": "hosts_B.json",
+  "path": "states_W.off",
+  "value": 0,
+  "state": "条件生效",
+  "rule": "idle、standby、off 按整机。bare、inactive 按活动机相应槽位。须命中该状态。",
+  "ref": "engine.py 23–36",
+  "evidence": "off_plus_10"
+ },
+ {
+  "file": "hosts_B.json",
+  "path": "states_W.bare",
+  "value": 60,
+  "state": "条件生效",
+  "rule": "idle、standby、off 按整机。bare、inactive 按活动机相应槽位。须命中该状态。",
+  "ref": "engine.py 23–36",
+  "evidence": "bare_plus_10"
+ },
+ {
+  "file": "hosts_B.json",
+  "path": "states_W.inactive",
+  "value": 60,
+  "state": "条件生效",
+  "rule": "idle、standby、off 按整机。bare、inactive 按活动机相应槽位。须命中该状态。",
+  "ref": "engine.py 23–36",
+  "evidence": "inactive_plus_10"
+ },
+ {
+  "file": "hosts_B.json",
+  "path": "states_source",
+  "value": "JointPower/step1/revision_1_3_2/cases/cross.json#H1.states_W. Inactive on an active training host assumed powered like bare. Whole off is disconnected. Scenario transfer across chassis.",
+  "state": "来源说明",
+  "rule": "需记录依据。更换数值后原说明可能不再适用，不能代替数值校验。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_B.json",
+  "path": "inference.C_W",
+  "value": 320,
+  "state": "可配置",
+  "rule": "推理每台运行主机计一次。R_W 还会作为训练每台主机的 Rp_W，改动同时影响两池。",
+  "ref": "engine.py 33–35 / hosts.py 80–106",
+  "evidence": "C_W_plus_50"
+ },
+ {
+  "file": "hosts_B.json",
+  "path": "inference.R_W",
+  "value": 280,
+  "state": "可配置",
+  "rule": "推理每台运行主机计一次。R_W 还会作为训练每台主机的 Rp_W，改动同时影响两池。",
+  "ref": "engine.py 33–35 / hosts.py 80–106",
+  "evidence": "R_W_plus_100"
+ },
+ {
+  "file": "hosts_B.json",
+  "path": "inference.source",
+  "value": "JointPower/step1/revision_1_3_2/cases/engineering.json#catalog/P_H1. Scenario AC split transferred to explicit dual socket configuration, not observed.",
+  "state": "来源说明",
+  "rule": "需记录依据。更换数值后原说明可能不再适用，不能代替数值校验。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_B.json",
+  "path": "residual.donor",
+  "value": "inference",
+  "state": "年度路径受限",
+  "rule": "只允许 inference，训练没有独立 Rp 输入。",
+  "ref": "hosts.py 48–50,86–98",
+  "evidence": "unsupported_Rp_mode"
+ },
+ {
+  "file": "hosts_B.json",
+  "path": "residual.difference",
+  "value": "Inference R subtracts C, training uses RAPL_top0+2_proxy. Same target hardware, different workload, fan speed, PSU operating point and proxy boundary, no measured transfer.",
+  "state": "来源说明",
+  "rule": "需记录依据。更换数值后原说明可能不再适用，不能代替数值校验。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_B.json",
+  "path": "training.template",
+  "value": "B0",
+  "state": "年度路径受限",
+  "rule": "年度只接缺类别的 B0+C0；SD/LoRA 不能在此快速路径年算。",
+  "ref": "engine.py 70 / hosts.py 143–176",
+  "evidence": "unsupported_trained_template"
+ },
+ {
+  "file": "hosts_B.json",
+  "path": "training.gpu_policy",
+  "value": "ratio",
+  "state": "可配置",
+  "rule": "两者分别可选 keep、ratio，作用于训练功率。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": "gpu_keep"
+ },
+ {
+  "file": "hosts_B.json",
+  "path": "training.cpu_policy",
+  "value": "ratio",
+  "state": "可配置",
+  "rule": "两者分别可选 keep、ratio，作用于训练功率。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": "cpu_keep_2x300"
+ },
+ {
+  "file": "hosts_B.json",
+  "path": "training.source_gpu_tdp_W",
+  "value": 700,
+  "state": "条件生效",
+  "rule": "训练源平台额定值，ratio 用作分母。keep 仍要求提供。源 CPU 约定两路。",
+  "ref": "hosts.py 54–61 / train.py 128–172",
+  "evidence": "gpu_source_800"
+ },
+ {
+  "file": "hosts_B.json",
+  "path": "training.source_cpu_tdps_W.0",
+  "value": 360,
+  "state": "条件生效",
+  "rule": "训练源平台额定值，ratio 用作分母。keep 仍要求提供。源 CPU 约定两路。",
+  "ref": "hosts.py 54–61 / train.py 128–172",
+  "evidence": "cpu_source_2x400"
+ },
+ {
+  "file": "hosts_B.json",
+  "path": "training.source_cpu_tdps_W.1",
+  "value": 360,
+  "state": "条件生效",
+  "rule": "训练源平台额定值，ratio 用作分母。keep 仍要求提供。源 CPU 约定两路。",
+  "ref": "hosts.py 54–61 / train.py 128–172",
+  "evidence": "cpu_source_2x400"
+ },
+ {
+  "file": "hosts_B.json",
+  "path": "training.basis",
+  "value": "S01 F pooled B0 + C0. Unclassified jobs, fixed duration scenario. Source TDP from JointPower/step1/revision_1_3_2/cases/engineering.json#Kestrel. No task type inferred.",
+  "state": "来源说明",
+  "rule": "需记录依据。更换数值后原说明可能不再适用，不能代替数值校验。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_C.json",
+  "path": "version",
+  "value": "JP2-host-1",
+  "state": "接口边界",
+  "rule": "当前限定 JP2-host-1 合成规划。",
+  "ref": "hosts.py 24–26",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_C.json",
+  "path": "source",
+  "value": "synthetic",
+  "state": "接口边界",
+  "rule": "当前限定 JP2-host-1 合成规划。",
+  "ref": "hosts.py 24–26",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_C.json",
+  "path": "formal",
+  "value": false,
+  "state": "接口边界",
+  "rule": "当前限定 JP2-host-1 合成规划。",
+  "ref": "hosts.py 24–26",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_C.json",
+  "path": "scenario",
+  "value": "C",
+  "state": "来源说明",
+  "rule": "场景标签未用于交叉验证，绑定以业务版本与硬件事实为准。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": "wrong_scenario_label"
+ },
+ {
+  "file": "hosts_C.json",
+  "path": "business_version",
+  "value": "wl2_499059c07199d10e93e49eb6",
+  "state": "绑定一致性",
+  "rule": "须与库存及业务版本一致。GPU 型号还需与推理硬件档案一致。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_C.json",
+  "path": "hardware_id",
+  "value": "JP2-B200x4-9554x2",
+  "state": "绑定一致性",
+  "rule": "绑定主机身份或平台。单改标签不会自动选择新功率表、冷源或 CPU 参数。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_C.json",
+  "path": "cards",
+  "value": 4,
+  "state": "绑定一致性",
+  "rule": "须与库存及业务版本一致。GPU 型号还需与推理硬件档案一致。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_C.json",
+  "path": "gpu_model",
+  "value": "B200",
+  "state": "绑定一致性",
+  "rule": "须与库存及业务版本一致。GPU 型号还需与推理硬件档案一致。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_C.json",
+  "path": "gpu_tdp_W",
+  "value": 1000,
+  "state": "条件生效",
+  "rule": "用于训练迁移和实际限值未知时的限功。推理参考档案的额定特征独立。",
+  "ref": "hosts.py 38–40 / train.py 138–206",
+  "evidence": "gpu_tdp_900 / actual_tdp"
+ },
+ {
+  "file": "hosts_C.json",
+  "path": "cpu_model",
+  "value": "EPYC9554",
+  "state": "绑定一致性",
+  "rule": "绑定主机身份或平台。单改标签不会自动选择新功率表、冷源或 CPU 参数。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": "cpu_name_only"
+ },
+ {
+  "file": "hosts_C.json",
+  "path": "cpu_tdps_W.0",
+  "value": 360,
+  "state": "条件生效",
+  "rule": "目标 CPU 的额定功率列表。ratio 按总和迁移，keep 沿用原值。与插槽数核对。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": "cpu_ratio_2x300 / cpu_keep_2x300"
+ },
+ {
+  "file": "hosts_C.json",
+  "path": "cpu_tdps_W.1",
+  "value": 360,
+  "state": "条件生效",
+  "rule": "目标 CPU 的额定功率列表。ratio 按总和迁移，keep 沿用原值。与插槽数核对。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": "cpu_ratio_2x300 / cpu_keep_2x300"
+ },
+ {
+  "file": "hosts_C.json",
+  "path": "cooling",
+  "value": "air",
+  "state": "绑定一致性",
+  "rule": "绑定主机身份或平台。单改标签不会自动选择新功率表、冷源或 CPU 参数。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_C.json",
+  "path": "platform",
+  "value": "scenario",
+  "state": "绑定一致性",
+  "rule": "绑定主机身份或平台。单改标签不会自动选择新功率表、冷源或 CPU 参数。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_C.json",
+  "path": "power_profile_id",
+  "value": "JP2-split-C",
+  "state": "绑定一致性",
+  "rule": "绑定主机身份或平台。单改标签不会自动选择新功率表、冷源或 CPU 参数。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_C.json",
+  "path": "limit_W",
+  "value": 750,
+  "state": "可配置",
+  "rule": "实际限值按统一标量填写。显式 null 回退至额定功率，省略键被拒绝。",
+  "ref": "hosts.py 27–44 / schema.py 65–69",
+  "evidence": "null_cap / missing_cap_key / cap_650"
+ },
+ {
+  "file": "hosts_C.json",
+  "path": "limit_basis",
+  "value": "Synthetic power-cap experiment only: 75% of target TDP, not supplied by Workload. No performance feedback.",
+  "state": "来源说明",
+  "rule": "需记录依据。更换数值后原说明可能不再适用，不能代替数值校验。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_C.json",
+  "path": "sockets_placeholder",
+  "value": false,
+  "state": "绑定一致性",
+  "rule": "须与库存及业务版本一致。GPU 型号还需与推理硬件档案一致。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_C.json",
+  "path": "hardware_source",
+  "value": "JointPower/step1/revision_1_3_2/configs/L4_B5.json#H1 plus JointPower/step1/revision_1_3_2/cases/engineering.json#Kestrel CPU. Composite design, not observed system.",
+  "state": "来源说明",
+  "rule": "需记录依据。更换数值后原说明可能不再适用，不能代替数值校验。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_C.json",
+  "path": "states_W.idle",
+  "value": 300,
+  "state": "条件生效",
+  "rule": "idle、standby、off 按整机。bare、inactive 按活动机相应槽位。须命中该状态。",
+  "ref": "engine.py 23–36",
+  "evidence": "idle_plus_10"
+ },
+ {
+  "file": "hosts_C.json",
+  "path": "states_W.standby",
+  "value": 170,
+  "state": "条件生效",
+  "rule": "idle、standby、off 按整机。bare、inactive 按活动机相应槽位。须命中该状态。",
+  "ref": "engine.py 23–36",
+  "evidence": "standby_plus_10"
+ },
+ {
+  "file": "hosts_C.json",
+  "path": "states_W.off",
+  "value": 0,
+  "state": "条件生效",
+  "rule": "idle、standby、off 按整机。bare、inactive 按活动机相应槽位。须命中该状态。",
+  "ref": "engine.py 23–36",
+  "evidence": "off_plus_10"
+ },
+ {
+  "file": "hosts_C.json",
+  "path": "states_W.bare",
+  "value": 60,
+  "state": "条件生效",
+  "rule": "idle、standby、off 按整机。bare、inactive 按活动机相应槽位。须命中该状态。",
+  "ref": "engine.py 23–36",
+  "evidence": "bare_plus_10"
+ },
+ {
+  "file": "hosts_C.json",
+  "path": "states_W.inactive",
+  "value": 60,
+  "state": "条件生效",
+  "rule": "idle、standby、off 按整机。bare、inactive 按活动机相应槽位。须命中该状态。",
+  "ref": "engine.py 23–36",
+  "evidence": "inactive_plus_10"
+ },
+ {
+  "file": "hosts_C.json",
+  "path": "states_source",
+  "value": "JointPower/step1/revision_1_3_2/cases/cross.json#H1.states_W. Inactive on an active training host assumed powered like bare. Whole off is disconnected. Scenario transfer across chassis.",
+  "state": "来源说明",
+  "rule": "需记录依据。更换数值后原说明可能不再适用，不能代替数值校验。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_C.json",
+  "path": "inference.C_W",
+  "value": 200,
+  "state": "可配置",
+  "rule": "推理每台运行主机计一次。R_W 还会作为训练每台主机的 Rp_W，改动同时影响两池。",
+  "ref": "engine.py 33–35 / hosts.py 80–106",
+  "evidence": "C_W_plus_50"
+ },
+ {
+  "file": "hosts_C.json",
+  "path": "inference.R_W",
+  "value": 150,
+  "state": "可配置",
+  "rule": "推理每台运行主机计一次。R_W 还会作为训练每台主机的 Rp_W，改动同时影响两池。",
+  "ref": "engine.py 33–35 / hosts.py 80–106",
+  "evidence": "R_W_plus_100"
+ },
+ {
+  "file": "hosts_C.json",
+  "path": "inference.source",
+  "value": "JointPower/step1/revision_1_3_2/configs/L4_B5.json#config/hosts/H1/power. Scenario AC split transferred to explicit dual socket configuration, not observed.",
+  "state": "来源说明",
+  "rule": "需记录依据。更换数值后原说明可能不再适用，不能代替数值校验。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_C.json",
+  "path": "residual.donor",
+  "value": "inference",
+  "state": "年度路径受限",
+  "rule": "只允许 inference，训练没有独立 Rp 输入。",
+  "ref": "hosts.py 48–50,86–98",
+  "evidence": "unsupported_Rp_mode"
+ },
+ {
+  "file": "hosts_C.json",
+  "path": "residual.difference",
+  "value": "Inference R subtracts C, training uses RAPL_top0+2_proxy. Same target hardware, different workload, fan speed, PSU operating point and proxy boundary, no measured transfer.",
+  "state": "来源说明",
+  "rule": "需记录依据。更换数值后原说明可能不再适用，不能代替数值校验。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_C.json",
+  "path": "training.template",
+  "value": "B0",
+  "state": "年度路径受限",
+  "rule": "年度只接缺类别的 B0+C0；SD/LoRA 不能在此快速路径年算。",
+  "ref": "engine.py 70 / hosts.py 143–176",
+  "evidence": "unsupported_trained_template"
+ },
+ {
+  "file": "hosts_C.json",
+  "path": "training.gpu_policy",
+  "value": "ratio",
+  "state": "可配置",
+  "rule": "两者分别可选 keep、ratio，作用于训练功率。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": "gpu_keep"
+ },
+ {
+  "file": "hosts_C.json",
+  "path": "training.cpu_policy",
+  "value": "ratio",
+  "state": "可配置",
+  "rule": "两者分别可选 keep、ratio，作用于训练功率。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": "cpu_keep_2x300"
+ },
+ {
+  "file": "hosts_C.json",
+  "path": "training.source_gpu_tdp_W",
+  "value": 700,
+  "state": "条件生效",
+  "rule": "训练源平台额定值，ratio 用作分母。keep 仍要求提供。源 CPU 约定两路。",
+  "ref": "hosts.py 54–61 / train.py 128–172",
+  "evidence": "gpu_source_800"
+ },
+ {
+  "file": "hosts_C.json",
+  "path": "training.source_cpu_tdps_W.0",
+  "value": 360,
+  "state": "条件生效",
+  "rule": "训练源平台额定值，ratio 用作分母。keep 仍要求提供。源 CPU 约定两路。",
+  "ref": "hosts.py 54–61 / train.py 128–172",
+  "evidence": "cpu_source_2x400"
+ },
+ {
+  "file": "hosts_C.json",
+  "path": "training.source_cpu_tdps_W.1",
+  "value": 360,
+  "state": "条件生效",
+  "rule": "训练源平台额定值，ratio 用作分母。keep 仍要求提供。源 CPU 约定两路。",
+  "ref": "hosts.py 54–61 / train.py 128–172",
+  "evidence": "cpu_source_2x400"
+ },
+ {
+  "file": "hosts_C.json",
+  "path": "training.basis",
+  "value": "S01 F pooled B0 + C0. Unclassified jobs, fixed duration scenario. Source TDP from JointPower/step1/revision_1_3_2/cases/engineering.json#Kestrel. No task type inferred.",
+  "state": "来源说明",
+  "rule": "需记录依据。更换数值后原说明可能不再适用，不能代替数值校验。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_D.json",
+  "path": "version",
+  "value": "JP2-host-1",
+  "state": "接口边界",
+  "rule": "当前限定 JP2-host-1 合成规划。",
+  "ref": "hosts.py 24–26",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_D.json",
+  "path": "source",
+  "value": "synthetic",
+  "state": "接口边界",
+  "rule": "当前限定 JP2-host-1 合成规划。",
+  "ref": "hosts.py 24–26",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_D.json",
+  "path": "formal",
+  "value": false,
+  "state": "接口边界",
+  "rule": "当前限定 JP2-host-1 合成规划。",
+  "ref": "hosts.py 24–26",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_D.json",
+  "path": "scenario",
+  "value": "D",
+  "state": "来源说明",
+  "rule": "场景标签未用于交叉验证，绑定以业务版本与硬件事实为准。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": "wrong_scenario_label"
+ },
+ {
+  "file": "hosts_D.json",
+  "path": "business_version",
+  "value": "wl2_75316875990b6f897bf6818d",
+  "state": "绑定一致性",
+  "rule": "须与库存及业务版本一致。GPU 型号还需与推理硬件档案一致。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_D.json",
+  "path": "hardware_id",
+  "value": "JP2-B200x4-9554x2",
+  "state": "绑定一致性",
+  "rule": "绑定主机身份或平台。单改标签不会自动选择新功率表、冷源或 CPU 参数。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_D.json",
+  "path": "cards",
+  "value": 4,
+  "state": "绑定一致性",
+  "rule": "须与库存及业务版本一致。GPU 型号还需与推理硬件档案一致。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_D.json",
+  "path": "gpu_model",
+  "value": "B200",
+  "state": "绑定一致性",
+  "rule": "须与库存及业务版本一致。GPU 型号还需与推理硬件档案一致。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_D.json",
+  "path": "gpu_tdp_W",
+  "value": 1000,
+  "state": "条件生效",
+  "rule": "用于训练迁移和实际限值未知时的限功。推理参考档案的额定特征独立。",
+  "ref": "hosts.py 38–40 / train.py 138–206",
+  "evidence": "gpu_tdp_900 / actual_tdp"
+ },
+ {
+  "file": "hosts_D.json",
+  "path": "cpu_model",
+  "value": "EPYC9554",
+  "state": "绑定一致性",
+  "rule": "绑定主机身份或平台。单改标签不会自动选择新功率表、冷源或 CPU 参数。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": "cpu_name_only"
+ },
+ {
+  "file": "hosts_D.json",
+  "path": "cpu_tdps_W.0",
+  "value": 360,
+  "state": "条件生效",
+  "rule": "目标 CPU 的额定功率列表。ratio 按总和迁移，keep 沿用原值。与插槽数核对。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": "cpu_ratio_2x300 / cpu_keep_2x300"
+ },
+ {
+  "file": "hosts_D.json",
+  "path": "cpu_tdps_W.1",
+  "value": 360,
+  "state": "条件生效",
+  "rule": "目标 CPU 的额定功率列表。ratio 按总和迁移，keep 沿用原值。与插槽数核对。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": "cpu_ratio_2x300 / cpu_keep_2x300"
+ },
+ {
+  "file": "hosts_D.json",
+  "path": "cooling",
+  "value": "air",
+  "state": "绑定一致性",
+  "rule": "绑定主机身份或平台。单改标签不会自动选择新功率表、冷源或 CPU 参数。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_D.json",
+  "path": "platform",
+  "value": "scenario",
+  "state": "绑定一致性",
+  "rule": "绑定主机身份或平台。单改标签不会自动选择新功率表、冷源或 CPU 参数。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_D.json",
+  "path": "power_profile_id",
+  "value": "JP2-split-D",
+  "state": "绑定一致性",
+  "rule": "绑定主机身份或平台。单改标签不会自动选择新功率表、冷源或 CPU 参数。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_D.json",
+  "path": "limit_W",
+  "value": 750,
+  "state": "可配置",
+  "rule": "实际限值按统一标量填写。显式 null 回退至额定功率，省略键被拒绝。",
+  "ref": "hosts.py 27–44 / schema.py 65–69",
+  "evidence": "null_cap / missing_cap_key / cap_650"
+ },
+ {
+  "file": "hosts_D.json",
+  "path": "limit_basis",
+  "value": "Synthetic power-cap experiment only: 75% of target TDP, not supplied by Workload. No performance feedback.",
+  "state": "来源说明",
+  "rule": "需记录依据。更换数值后原说明可能不再适用，不能代替数值校验。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_D.json",
+  "path": "sockets_placeholder",
+  "value": false,
+  "state": "绑定一致性",
+  "rule": "须与库存及业务版本一致。GPU 型号还需与推理硬件档案一致。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_D.json",
+  "path": "hardware_source",
+  "value": "JointPower/step1/revision_1_3_2/configs/L4_B5.json#H1 plus JointPower/step1/revision_1_3_2/cases/engineering.json#Kestrel CPU. Composite design, not observed system.",
+  "state": "来源说明",
+  "rule": "需记录依据。更换数值后原说明可能不再适用，不能代替数值校验。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_D.json",
+  "path": "states_W.idle",
+  "value": 300,
+  "state": "条件生效",
+  "rule": "idle、standby、off 按整机。bare、inactive 按活动机相应槽位。须命中该状态。",
+  "ref": "engine.py 23–36",
+  "evidence": "idle_plus_10"
+ },
+ {
+  "file": "hosts_D.json",
+  "path": "states_W.standby",
+  "value": 170,
+  "state": "条件生效",
+  "rule": "idle、standby、off 按整机。bare、inactive 按活动机相应槽位。须命中该状态。",
+  "ref": "engine.py 23–36",
+  "evidence": "standby_plus_10"
+ },
+ {
+  "file": "hosts_D.json",
+  "path": "states_W.off",
+  "value": 0,
+  "state": "条件生效",
+  "rule": "idle、standby、off 按整机。bare、inactive 按活动机相应槽位。须命中该状态。",
+  "ref": "engine.py 23–36",
+  "evidence": "off_plus_10"
+ },
+ {
+  "file": "hosts_D.json",
+  "path": "states_W.bare",
+  "value": 60,
+  "state": "条件生效",
+  "rule": "idle、standby、off 按整机。bare、inactive 按活动机相应槽位。须命中该状态。",
+  "ref": "engine.py 23–36",
+  "evidence": "bare_plus_10"
+ },
+ {
+  "file": "hosts_D.json",
+  "path": "states_W.inactive",
+  "value": 60,
+  "state": "条件生效",
+  "rule": "idle、standby、off 按整机。bare、inactive 按活动机相应槽位。须命中该状态。",
+  "ref": "engine.py 23–36",
+  "evidence": "inactive_plus_10"
+ },
+ {
+  "file": "hosts_D.json",
+  "path": "states_source",
+  "value": "JointPower/step1/revision_1_3_2/cases/cross.json#H1.states_W. Inactive on an active training host assumed powered like bare. Whole off is disconnected. Scenario transfer across chassis.",
+  "state": "来源说明",
+  "rule": "需记录依据。更换数值后原说明可能不再适用，不能代替数值校验。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_D.json",
+  "path": "inference.C_W",
+  "value": 200,
+  "state": "可配置",
+  "rule": "推理每台运行主机计一次。R_W 还会作为训练每台主机的 Rp_W，改动同时影响两池。",
+  "ref": "engine.py 33–35 / hosts.py 80–106",
+  "evidence": "C_W_plus_50"
+ },
+ {
+  "file": "hosts_D.json",
+  "path": "inference.R_W",
+  "value": 150,
+  "state": "可配置",
+  "rule": "推理每台运行主机计一次。R_W 还会作为训练每台主机的 Rp_W，改动同时影响两池。",
+  "ref": "engine.py 33–35 / hosts.py 80–106",
+  "evidence": "R_W_plus_100"
+ },
+ {
+  "file": "hosts_D.json",
+  "path": "inference.source",
+  "value": "JointPower/step1/revision_1_3_2/configs/L4_B5.json#config/hosts/H1/power. Scenario AC split transferred to explicit dual socket configuration, not observed.",
+  "state": "来源说明",
+  "rule": "需记录依据。更换数值后原说明可能不再适用，不能代替数值校验。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_D.json",
+  "path": "residual.donor",
+  "value": "inference",
+  "state": "年度路径受限",
+  "rule": "只允许 inference，训练没有独立 Rp 输入。",
+  "ref": "hosts.py 48–50,86–98",
+  "evidence": "unsupported_Rp_mode"
+ },
+ {
+  "file": "hosts_D.json",
+  "path": "residual.difference",
+  "value": "Inference R subtracts C, training uses RAPL_top0+2_proxy. Same target hardware, different workload, fan speed, PSU operating point and proxy boundary, no measured transfer.",
+  "state": "来源说明",
+  "rule": "需记录依据。更换数值后原说明可能不再适用，不能代替数值校验。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "hosts_D.json",
+  "path": "training.template",
+  "value": "B0",
+  "state": "年度路径受限",
+  "rule": "年度只接缺类别的 B0+C0；SD/LoRA 不能在此快速路径年算。",
+  "ref": "engine.py 70 / hosts.py 143–176",
+  "evidence": "unsupported_trained_template"
+ },
+ {
+  "file": "hosts_D.json",
+  "path": "training.gpu_policy",
+  "value": "ratio",
+  "state": "可配置",
+  "rule": "两者分别可选 keep、ratio，作用于训练功率。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": "gpu_keep"
+ },
+ {
+  "file": "hosts_D.json",
+  "path": "training.cpu_policy",
+  "value": "ratio",
+  "state": "可配置",
+  "rule": "两者分别可选 keep、ratio，作用于训练功率。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": "cpu_keep_2x300"
+ },
+ {
+  "file": "hosts_D.json",
+  "path": "training.source_gpu_tdp_W",
+  "value": 700,
+  "state": "条件生效",
+  "rule": "训练源平台额定值，ratio 用作分母。keep 仍要求提供。源 CPU 约定两路。",
+  "ref": "hosts.py 54–61 / train.py 128–172",
+  "evidence": "gpu_source_800"
+ },
+ {
+  "file": "hosts_D.json",
+  "path": "training.source_cpu_tdps_W.0",
+  "value": 360,
+  "state": "条件生效",
+  "rule": "训练源平台额定值，ratio 用作分母。keep 仍要求提供。源 CPU 约定两路。",
+  "ref": "hosts.py 54–61 / train.py 128–172",
+  "evidence": "cpu_source_2x400"
+ },
+ {
+  "file": "hosts_D.json",
+  "path": "training.source_cpu_tdps_W.1",
+  "value": 360,
+  "state": "条件生效",
+  "rule": "训练源平台额定值，ratio 用作分母。keep 仍要求提供。源 CPU 约定两路。",
+  "ref": "hosts.py 54–61 / train.py 128–172",
+  "evidence": "cpu_source_2x400"
+ },
+ {
+  "file": "hosts_D.json",
+  "path": "training.basis",
+  "value": "S01 F pooled B0 + C0. Unclassified jobs, fixed duration scenario. Source TDP from JointPower/step1/revision_1_3_2/cases/engineering.json#Kestrel. No task type inferred.",
+  "state": "来源说明",
+  "rule": "需记录依据。更换数值后原说明可能不再适用，不能代替数值校验。",
+  "ref": "hosts.py 22–61 / 78–127",
+  "evidence": ""
+ },
+ {
+  "file": "precision.json",
+  "path": "version",
+  "value": "JP2-precision-1",
+  "state": "来源说明",
+  "rule": "精度表版本及来源。实际取词表和别名，不据来源文本自动载入。",
+  "ref": "bridge.py 35–38",
+  "evidence": ""
+ },
+ {
+  "file": "precision.json",
+  "path": "source",
+  "value": "step8_exp_1_2/01_data/reference_features.parquet",
+  "state": "来源说明",
+  "rule": "精度表版本及来源。实际取词表和别名，不据来源文本自动载入。",
+  "ref": "bridge.py 35–38",
+  "evidence": ""
+ },
+ {
+  "file": "precision.json",
+  "path": "vocabulary.0",
+  "value": "bfloat16",
+  "state": "专业词表",
+  "rule": "仓库全局精度词表。必须符合专业工件编码。别名先小写查表，未命中时返回原拼写。",
+  "ref": "bridge.py 35–38",
+  "evidence": "binding_checks"
+ },
+ {
+  "file": "precision.json",
+  "path": "vocabulary.1",
+  "value": "fp8",
+  "state": "专业词表",
+  "rule": "仓库全局精度词表。必须符合专业工件编码。别名先小写查表，未命中时返回原拼写。",
+  "ref": "bridge.py 35–38",
+  "evidence": "binding_checks"
+ },
+ {
+  "file": "precision.json",
+  "path": "vocabulary.2",
+  "value": "mxfp4",
+  "state": "专业词表",
+  "rule": "仓库全局精度词表。必须符合专业工件编码。别名先小写查表，未命中时返回原拼写。",
+  "ref": "bridge.py 35–38",
+  "evidence": "binding_checks"
+ },
+ {
+  "file": "precision.json",
+  "path": "aliases.bf16",
+  "value": "bfloat16",
+  "state": "专业词表",
+  "rule": "仓库全局精度词表。必须符合专业工件编码。别名先小写查表，未命中时返回原拼写。",
+  "ref": "bridge.py 35–38",
+  "evidence": "binding_checks"
+ },
+ {
+  "file": "precision.json",
+  "path": "aliases.bfloat16",
+  "value": "bfloat16",
+  "state": "专业词表",
+  "rule": "仓库全局精度词表。必须符合专业工件编码。别名先小写查表，未命中时返回原拼写。",
+  "ref": "bridge.py 35–38",
+  "evidence": "binding_checks"
+ },
+ {
+  "file": "site_A.json",
+  "path": "site_id",
+  "value": "JP2-A_baseline_2025",
+  "state": "绑定一致性",
+  "rule": "实装量和身份必须对应上游业务与热模型。",
+  "ref": "bridge.py:39-50；facility.py:118-125",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "facility_id",
+  "value": "JP2-A_baseline_2025-facility",
+  "state": "绑定一致性",
+  "rule": "实装量和身份必须对应上游业务与热模型。",
+  "ref": "bridge.py:39-50；facility.py:118-125",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "layout_version",
+  "value": "layout_baa0c4fd9c8c79ad98e2",
+  "state": "绑定一致性",
+  "rule": "实装量和身份必须对应上游业务与热模型。",
+  "ref": "bridge.py:39-50；facility.py:118-125",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "n_hosts",
+  "value": 2304,
+  "state": "绑定一致性",
+  "rule": "实装量和身份必须对应上游业务与热模型。",
+  "ref": "bridge.py:39-50；facility.py:118-125",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "n_cards",
+  "value": 18432,
+  "state": "绑定一致性",
+  "rule": "实装量和身份必须对应上游业务与热模型。",
+  "ref": "bridge.py:39-50；facility.py:118-125",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "thermal_id",
+  "value": "JP2-A_baseline_2025-air",
+  "state": "绑定一致性",
+  "rule": "实装量和身份必须对应上游业务与热模型。",
+  "ref": "bridge.py:39-50；facility.py:118-125",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "legacy",
+  "value": false,
+  "state": "兼容分支",
+  "rule": "旧版样例映射标记，非通用情景参数。",
+  "ref": "facility.py:136-148",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.case_id",
+  "value": "JP2-A_baseline_2025-air",
+  "state": "绑定一致性",
+  "rule": "实装量和身份必须对应上游业务与热模型。",
+  "ref": "bridge.py:39-50；facility.py:118-125",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.site_id",
+  "value": "JP2-A_baseline_2025",
+  "state": "绑定一致性",
+  "rule": "实装量和身份必须对应上游业务与热模型。",
+  "ref": "bridge.py:39-50；facility.py:118-125",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.evidence",
+  "value": "synthetic_scenario",
+  "state": "来源说明",
+  "rule": "用于说明参数来源和适用口径，不直接计算功率。",
+  "ref": "facility.py:118-128；settings21.py:185-200",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.formal",
+  "value": false,
+  "state": "模型边界",
+  "rule": "单区、IT 交流输入、全部 IT 转为区内热量，仅研究情景。",
+  "ref": "facility.py:118-129；settings21.py:190-193",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.template_note",
+  "value": "Synthetic single zone. See JointPower/step2/contracts/plant.md",
+  "state": "来源说明",
+  "rule": "用于说明参数来源和适用口径，不直接计算功率。",
+  "ref": "facility.py:118-128；settings21.py:185-200",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.room.length_m",
+  "value": 300,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.room.width_m",
+  "value": 120,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.room.height_m",
+  "value": 5,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.room.wall_exposed_m2",
+  "value": 4200,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.room.roof_exposed_m2",
+  "value": 36000,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.room.wall_U_W_m2K",
+  "value": 0.5,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.room.roof_U_W_m2K",
+  "value": 0.5,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.room.solar_area_m2",
+  "value": 36000,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.room.solar_effective_fraction",
+  "value": 0.02,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.room.ach_per_h",
+  "value": 0.2,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.room.light_W_m2",
+  "value": 3,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": "spec.room.light_W_m2"
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.room.other_sensible_kW",
+  "value": 36,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.room.it_heat_fraction",
+  "value": 1,
+  "state": "模型边界",
+  "rule": "单区、IT 交流输入、全部 IT 转为区内热量，仅研究情景。",
+  "ref": "facility.py:118-129；settings21.py:190-193",
+  "evidence": "spec.room.it_heat_fraction"
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.room.air_volume_m3",
+  "value": 180000,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.room.rho_kg_m3",
+  "value": 1.2,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.room.cp_kJ_kgK",
+  "value": 1.005,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.mass.mode",
+  "value": "C1",
+  "state": "条件生效",
+  "rule": "C0 为空气，C1 使用 k_C，C2 使用 components，三者互斥。",
+  "ref": "settings21.py:281-294",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.mass.k_C",
+  "value": 5,
+  "state": "条件生效",
+  "rule": "C0 为空气，C1 使用 k_C，C2 使用 components，三者互斥。",
+  "ref": "settings21.py:281-294",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.mass.components",
+  "value": null,
+  "state": "条件生效",
+  "rule": "C0 为空气，C1 使用 k_C，C2 使用 components，三者互斥。",
+  "ref": "settings21.py:281-294",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.dx.kind",
+  "value": "equivalent_air_cooled_DX_net_sensible_inclusive",
+  "state": "模型边界",
+  "rule": "原专业算法要求的 DX 净显热且含辅机、PLF=1，以及干式间接自然冷却物理参数口径。",
+  "ref": "settings21.py:67-71,312-314,341-344",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.dx.n_enabled",
+  "value": 288,
+  "state": "容量校验",
+  "rule": "启用台数限制可用冷量上限；不自动重算 available_cooling_kW。",
+  "ref": "settings21.py:318-321",
+  "evidence": "spec.dx.n_enabled"
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.dx.q_rated_per_unit_kW",
+  "value": 100,
+  "state": "条件生效",
+  "rule": "额定冷量、电功率和温差计算 DX 性能，室内外温域及可用能力限制运行。",
+  "ref": "settings21.py:296-332",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.dx.p_rated_per_unit_kW",
+  "value": 25,
+  "state": "条件生效",
+  "rule": "额定冷量、电功率和温差计算 DX 性能，室内外温域及可用能力限制运行。",
+  "ref": "settings21.py:296-332",
+  "evidence": "warm_dx_power"
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.dx.t_in_rated_C",
+  "value": 24,
+  "state": "条件生效",
+  "rule": "额定冷量、电功率和温差计算 DX 性能，室内外温域及可用能力限制运行。",
+  "ref": "settings21.py:296-332",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.dx.t_out_rated_C",
+  "value": 35,
+  "state": "条件生效",
+  "rule": "额定冷量、电功率和温差计算 DX 性能，室内外温域及可用能力限制运行。",
+  "ref": "settings21.py:296-332",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.dx.evap_gap_K",
+  "value": 12,
+  "state": "条件生效",
+  "rule": "额定冷量、电功率和温差计算 DX 性能，室内外温域及可用能力限制运行。",
+  "ref": "settings21.py:296-332",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.dx.cond_gap_K",
+  "value": 10,
+  "state": "条件生效",
+  "rule": "额定冷量、电功率和温差计算 DX 性能，室内外温域及可用能力限制运行。",
+  "ref": "settings21.py:296-332",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.dx.room_domain_C.0",
+  "value": 20,
+  "state": "条件生效",
+  "rule": "额定冷量、电功率和温差计算 DX 性能，室内外温域及可用能力限制运行。",
+  "ref": "settings21.py:296-332",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.dx.room_domain_C.1",
+  "value": 30,
+  "state": "条件生效",
+  "rule": "额定冷量、电功率和温差计算 DX 性能，室内外温域及可用能力限制运行。",
+  "ref": "settings21.py:296-332",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.dx.outside_domain_C.0",
+  "value": -10,
+  "state": "条件生效",
+  "rule": "额定冷量、电功率和温差计算 DX 性能，室内外温域及可用能力限制运行。",
+  "ref": "settings21.py:296-332",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.dx.outside_domain_C.1",
+  "value": 45,
+  "state": "条件生效",
+  "rule": "额定冷量、电功率和温差计算 DX 性能，室内外温域及可用能力限制运行。",
+  "ref": "settings21.py:296-332",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.dx.available_cooling_kW",
+  "value": 28800,
+  "state": "条件生效",
+  "rule": "额定冷量、电功率和温差计算 DX 性能，室内外温域及可用能力限制运行。",
+  "ref": "settings21.py:296-332",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.dx.auxiliary_included",
+  "value": true,
+  "state": "模型边界",
+  "rule": "原专业算法要求的 DX 净显热且含辅机、PLF=1，以及干式间接自然冷却物理参数口径。",
+  "ref": "settings21.py:67-71,312-314,341-344",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.dx.part_load_factor",
+  "value": 1,
+  "state": "模型边界",
+  "rule": "原专业算法要求的 DX 净显热且含辅机、PLF=1，以及干式间接自然冷却物理参数口径。",
+  "ref": "settings21.py:67-71,312-314,341-344",
+  "evidence": "spec.dx.part_load_factor"
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.dx.cop_min_outdoor_C",
+  "value": 10,
+  "state": "可覆盖默认值",
+  "rule": "显式优先，省略读取 compatibility.json 的 15℃。不等同于可运行室外温度下限。",
+  "ref": "settings21.py:304-306,348-349",
+  "evidence": "spec.dx.cop_min_outdoor_C"
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.fc.kind",
+  "value": "equivalent_dry_indirect_air_net_sensible",
+  "state": "模型边界",
+  "rule": "原专业算法要求的 DX 净显热且含辅机、PLF=1，以及干式间接自然冷却物理参数口径。",
+  "ref": "settings21.py:67-71,312-314,341-344",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.fc.enabled",
+  "value": true,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": "spec.fc.enabled"
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.fc.room_domain_C.0",
+  "value": 20,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.fc.room_domain_C.1",
+  "value": 30,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.fc.outside_domain_C.0",
+  "value": -10,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.fc.outside_domain_C.1",
+  "value": 25,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.fc.Q_limit_kWth",
+  "value": 28800,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.fc.parameter_source",
+  "value": "physical",
+  "state": "模型边界",
+  "rule": "原专业算法要求的 DX 净显热且含辅机、PLF=1，以及干式间接自然冷却物理参数口径。",
+  "ref": "settings21.py:67-71,312-314,341-344",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.fc.unit_m3_s",
+  "value": 34,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.fc.n_enabled",
+  "value": 108,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.fc.epsilon_net",
+  "value": 0.55,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.fc.rho_kg_m3",
+  "value": 1.2,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.fc.cp_J_kgK",
+  "value": 1005,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.fc.dp_eq_Pa",
+  "value": 700,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": "spec.fc.dp_eq_Pa"
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.fc.eta_eq",
+  "value": 0.65,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.fc.Vmax_m3_s",
+  "value": 3672,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.shared_capacity_kWth",
+  "value": 28800,
+  "state": "可配置",
+  "rule": "共享冷量热功率限制。",
+  "ref": "settings21.py:296-297；cooling21.py:27-32",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.control.initial_C",
+  "value": 24,
+  "state": "校验后被覆盖",
+  "rule": "配置通过范围校验。JP2 实际初态由顶层 initial 给定，二者冲突未拒绝。",
+  "ref": "settings21.py:254-257；facility.py:136-148,197-202",
+  "evidence": "spec.control.initial_C"
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.control.normal_target_C",
+  "value": 24,
+  "state": "可配置",
+  "rule": "恢复时间、爬坡限制、实际控制步长、常规目标温度由原求解器读取。",
+  "ref": "settings21.py:244-253；cooling21.py:135-150,290-350",
+  "evidence": "spec.control.normal_target_C"
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.control.scenario_band_C.0",
+  "value": 22,
+  "state": "评价参数",
+  "rule": "判定室温越带，非直接改目标温度。",
+  "ref": "settings21.py:252；cooling21.py:305-364",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.control.scenario_band_C.1",
+  "value": 26,
+  "state": "评价参数",
+  "rule": "判定室温越带，非直接改目标温度。",
+  "ref": "settings21.py:252；cooling21.py:305-364",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.control.restore_tau_s",
+  "value": 180,
+  "state": "可配置",
+  "rule": "恢复时间、爬坡限制、实际控制步长、常规目标温度由原求解器读取。",
+  "ref": "settings21.py:244-253；cooling21.py:135-150,290-350",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.control.ramp_kWth_s",
+  "value": 5760.0,
+  "state": "可配置",
+  "rule": "恢复时间、爬坡限制、实际控制步长、常规目标温度由原求解器读取。",
+  "ref": "settings21.py:244-253；cooling21.py:135-150,290-350",
+  "evidence": "spec.control.ramp_kWth_s"
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.control.q_initial",
+  "value": 0,
+  "state": "校验后被覆盖",
+  "rule": "配置通过范围校验。JP2 实际初态由顶层 initial 给定，二者冲突未拒绝。",
+  "ref": "settings21.py:254-257；facility.py:136-148,197-202",
+  "evidence": "spec.control.q_initial"
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.control.dt_s",
+  "value": 5,
+  "state": "可配置",
+  "rule": "恢复时间、爬坡限制、实际控制步长、常规目标温度由原求解器读取。",
+  "ref": "settings21.py:244-253；cooling21.py:135-150,290-350",
+  "evidence": "spec.control.dt_s"
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.control.refine_dt_s",
+  "value": 2.5,
+  "state": "仅校验",
+  "rule": "仅校验不超稳定步长，主路径实际步长为 dt_s。",
+  "ref": "settings21.py:245-251；cooling21.py:305-364",
+  "evidence": "spec.control.refine_dt_s"
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.control.recovery_tol_K",
+  "value": 0.1,
+  "state": "未参与当前求解",
+  "rule": "原控制模板携带，当前 JP2 所接专业求解未读取，修改会改变配置身份。",
+  "ref": "settings21.py:226,244-257；cooling21.py:248-364",
+  "evidence": "spec.control.recovery_tol_K"
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.control.recovery_tol_kWe",
+  "value": 1,
+  "state": "未参与当前求解",
+  "rule": "原控制模板携带，当前 JP2 所接专业求解未读取，修改会改变配置身份。",
+  "ref": "settings21.py:226,244-257；cooling21.py:248-364",
+  "evidence": "spec.control.recovery_tol_kWe"
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.control.hold_s",
+  "value": 300,
+  "state": "未参与当前求解",
+  "rule": "原控制模板携带，当前 JP2 所接专业求解未读取，修改会改变配置身份。",
+  "ref": "settings21.py:226,244-257；cooling21.py:248-364",
+  "evidence": "spec.control.hold_s"
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.control_mode",
+  "value": "A",
+  "state": "年度未接入",
+  "rule": "年度动作恒为空，实际标签 A。标签本身不能替代限电、设温、可用冷量动作，也不同于设备切换策略。",
+  "ref": "bridge.py:71；engine.py:40,91；cooling21.py:256-258,290-300",
+  "evidence": "spec.control_mode"
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.initial_preference",
+  "value": "DX",
+  "state": "条件生效",
+  "rule": "冷启动双冷源均不足且试算同量时的偏好，与实际 initial.mode 有别。",
+  "ref": "settings21.py:227-228；cooling21.py:63-69",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.strategies.fixed.center_C",
+  "value": 13,
+  "state": "条件生效",
+  "rule": "按顶层切换策略取温度门槛、迟滞宽度和进入温差裕量。",
+  "ref": "settings21.py:204-229；cooling21.py:42-55",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.strategies.fixed.half_band_K",
+  "value": 1,
+  "state": "条件生效",
+  "rule": "按顶层切换策略取温度门槛、迟滞宽度和进入温差裕量。",
+  "ref": "settings21.py:204-229；cooling21.py:42-55",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.strategies.fixed.entry_margin_K",
+  "value": 2,
+  "state": "条件生效",
+  "rule": "按顶层切换策略取温度门槛、迟滞宽度和进入温差裕量。",
+  "ref": "settings21.py:204-229；cooling21.py:42-55",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.strategies.fixed.cap_reentry_fraction",
+  "value": 0.005,
+  "state": "可覆盖默认值",
+  "rule": "按生效策略读取，省略时兼容默认 0.005，用于自然冷却复入。",
+  "ref": "settings21.py:217-225",
+  "evidence": "spec.strategies.fixed.cap_reentry_fraction"
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.strategies.capacity.entry_margin_K",
+  "value": 2,
+  "state": "条件生效",
+  "rule": "按顶层切换策略取温度门槛、迟滞宽度和进入温差裕量。",
+  "ref": "settings21.py:204-229；cooling21.py:42-55",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.strategies.capacity.cap_reentry_fraction",
+  "value": 0.005,
+  "state": "可覆盖默认值",
+  "rule": "按生效策略读取，省略时兼容默认 0.005，用于自然冷却复入。",
+  "ref": "settings21.py:217-225",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.weather_source",
+  "value": "synthetic_hourly_hold",
+  "state": "年度固定来源",
+  "rule": "改字段不会切换气象，实际锁定 2026 合成逐时数据及 SHA-256。",
+  "ref": "plant.py:13-15,32-51,62-84；engine.py:65",
+  "evidence": "spec.weather_source"
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.timezone",
+  "value": "+08:00",
+  "state": "接口边界",
+  "rule": "当前 ISO 时间显式要求 +08:00，与业务端统一。",
+  "ref": "facility.py:108-122；plant.py:59-62",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.start",
+  "value": "2025-01-01T00:00:00+08:00",
+  "state": "业务起点覆盖",
+  "rule": "读取时校验时间格式，实际取业务报告起点，建议检查冲突。",
+  "ref": "plant.py:25；engine.py:109；facility.py:128",
+  "evidence": "spec.start"
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.it_boundary",
+  "value": "site_IT_AC_input",
+  "state": "模型边界",
+  "rule": "单区、IT 交流输入、全部 IT 转为区内热量，仅研究情景。",
+  "ref": "facility.py:118-129；settings21.py:190-193",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "spec.parameter_role",
+  "value": "engineering_estimate",
+  "state": "来源说明",
+  "rule": "用于说明参数来源和适用口径，不直接计算功率。",
+  "ref": "facility.py:118-128；settings21.py:185-200",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "strategy",
+  "value": "fixed",
+  "state": "可配置",
+  "rule": "顶层 fixed 或 capacity 切换策略。",
+  "ref": "facility.py:128；settings21.py:186-190；cooling21.py:42-55",
+  "evidence": "mild_capacity"
+ },
+ {
+  "file": "site_A.json",
+  "path": "initial.T_C",
+  "value": 24.0,
+  "state": "可配置",
+  "rule": "四项共同决定首次热态；恢复时读断点。无初态时不自动冷启动。",
+  "ref": "facility.py:136-148,197-202；engine.py:109",
+  "evidence": "initial.T_C"
+ },
+ {
+  "file": "site_A.json",
+  "path": "initial.Q_prev_kW",
+  "value": 0.0,
+  "state": "可配置",
+  "rule": "四项共同决定首次热态；恢复时读断点。无初态时不自动冷启动。",
+  "ref": "facility.py:136-148,197-202；engine.py:109",
+  "evidence": "initial_Q"
+ },
+ {
+  "file": "site_A.json",
+  "path": "initial.mode",
+  "value": "DX",
+  "state": "可配置",
+  "rule": "四项共同决定首次热态；恢复时读断点。无初态时不自动冷启动。",
+  "ref": "facility.py:136-148,197-202；engine.py:109",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "initial.started",
+  "value": false,
+  "state": "可配置",
+  "rule": "四项共同决定首次热态；恢复时读断点。无初态时不自动冷启动。",
+  "ref": "facility.py:136-148,197-202；engine.py:109",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "plan.groups.network.0.id",
+  "value": "JP2-A_baseline_2025-network",
+  "state": "绑定一致性",
+  "rule": "物理组标识须唯一。",
+  "ref": "external.py:165-169",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "plan.groups.network.0.count",
+  "value": 144,
+  "state": "可配置",
+  "rule": "按数量及型号目录计入，也可同时去除型号并改填单台瓦数，或整组功率。",
+  "ref": "external.py:165-217,220-260",
+  "evidence": "plan.groups.network.0.count"
+ },
+ {
+  "file": "site_A.json",
+  "path": "plan.groups.network.0.device",
+  "value": "dell_z9864f_atis",
+  "state": "可配置",
+  "rule": "按数量及型号目录计入，也可同时去除型号并改填单台瓦数，或整组功率。",
+  "ref": "external.py:165-217,220-260",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "plan.groups.storage.0.id",
+  "value": "JP2-A_baseline_2025-storage",
+  "state": "绑定一致性",
+  "rule": "物理组标识须唯一。",
+  "ref": "external.py:165-169",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "plan.groups.storage.0.count",
+  "value": 144,
+  "state": "可配置",
+  "rule": "按数量及型号目录计入，也可同时去除型号并改填单台瓦数，或整组功率。",
+  "ref": "external.py:165-217,220-260",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "plan.groups.storage.0.device",
+  "value": "ibm_fs5300_12",
+  "state": "可配置",
+  "rule": "按数量及型号目录计入，也可同时去除型号并改填单台瓦数，或整组功率。",
+  "ref": "external.py:165-217,220-260",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "plan.groups.rack_it.0.id",
+  "value": "JP2-A_baseline_2025-rack_it",
+  "state": "绑定一致性",
+  "rule": "物理组标识须唯一。",
+  "ref": "external.py:165-169",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "plan.groups.rack_it.0.count",
+  "value": 144,
+  "state": "可配置",
+  "rule": "按数量及型号目录计入，也可同时去除型号并改填单台瓦数，或整组功率。",
+  "ref": "external.py:165-217,220-260",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "plan.groups.rack_it.0.device",
+  "value": "aten_kg0016_220",
+  "state": "可配置",
+  "rule": "按数量及型号目录计入，也可同时去除型号并改填单台瓦数，或整组功率。",
+  "ref": "external.py:165-217,220-260",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "eta_IT",
+  "value": 0.95,
+  "state": "可配置",
+  "rule": "显式送入双支路供电损耗计算，专业函数默认值被实际参数覆盖。",
+  "ref": "facility.py:126-127,206-212；psd.py:38-61",
+  "evidence": "eta_IT"
+ },
+ {
+  "file": "site_A.json",
+  "path": "eta_nonIT",
+  "value": 0.98,
+  "state": "可配置",
+  "rule": "显式送入双支路供电损耗计算，专业函数默认值被实际参数覆盖。",
+  "ref": "facility.py:126-127,206-212；psd.py:38-61",
+  "evidence": "eta_nonIT"
+ },
+ {
+  "file": "site_A.json",
+  "path": "aux_kW",
+  "value": 144.0,
+  "state": "可配置",
+  "rule": "固定辅助功率可改，且须覆盖照明和其他显热。原辅助模块面积法未接至该入口。",
+  "ref": "facility.py:130-132,204；auxiliary.py:37-50",
+  "evidence": "aux_kW"
+ },
+ {
+  "file": "site_A.json",
+  "path": "evidence",
+  "value": "JP2 synthetic planning only. Cooling v2.1.2 C_winter and Step1 JP-1.3.2, contracts/plant.md",
+  "state": "来源说明",
+  "rule": "用于说明参数来源和适用口径，不直接计算功率。",
+  "ref": "facility.py:118-128；settings21.py:185-200",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "conditioned_zones",
+  "value": 1,
+  "state": "模型边界",
+  "rule": "单区、IT 交流输入、全部 IT 转为区内热量，仅研究情景。",
+  "ref": "facility.py:118-129；settings21.py:190-193",
+  "evidence": "conditioned_zones"
+ },
+ {
+  "file": "site_A.json",
+  "path": "formal",
+  "value": false,
+  "state": "模型边界",
+  "rule": "单区、IT 交流输入、全部 IT 转为区内热量，仅研究情景。",
+  "ref": "facility.py:118-129；settings21.py:190-193",
+  "evidence": ""
+ },
+ {
+  "file": "site_A.json",
+  "path": "timezone",
+  "value": "+08:00",
+  "state": "接口边界",
+  "rule": "当前 ISO 时间显式要求 +08:00，与业务端统一。",
+  "ref": "facility.py:108-122；plant.py:59-62",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "site_id",
+  "value": "JP2-B_leap_2040",
+  "state": "绑定一致性",
+  "rule": "实装量和身份必须对应上游业务与热模型。",
+  "ref": "bridge.py:39-50；facility.py:118-125",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "facility_id",
+  "value": "JP2-B_leap_2040-facility",
+  "state": "绑定一致性",
+  "rule": "实装量和身份必须对应上游业务与热模型。",
+  "ref": "bridge.py:39-50；facility.py:118-125",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "layout_version",
+  "value": "layout_4f526076ab2c8ff1336b",
+  "state": "绑定一致性",
+  "rule": "实装量和身份必须对应上游业务与热模型。",
+  "ref": "bridge.py:39-50；facility.py:118-125",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "n_hosts",
+  "value": 162,
+  "state": "绑定一致性",
+  "rule": "实装量和身份必须对应上游业务与热模型。",
+  "ref": "bridge.py:39-50；facility.py:118-125",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "n_cards",
+  "value": 1296,
+  "state": "绑定一致性",
+  "rule": "实装量和身份必须对应上游业务与热模型。",
+  "ref": "bridge.py:39-50；facility.py:118-125",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "thermal_id",
+  "value": "JP2-B_leap_2040-air",
+  "state": "绑定一致性",
+  "rule": "实装量和身份必须对应上游业务与热模型。",
+  "ref": "bridge.py:39-50；facility.py:118-125",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "legacy",
+  "value": false,
+  "state": "兼容分支",
+  "rule": "旧版样例映射标记，非通用情景参数。",
+  "ref": "facility.py:136-148",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.case_id",
+  "value": "JP2-B_leap_2040-air",
+  "state": "绑定一致性",
+  "rule": "实装量和身份必须对应上游业务与热模型。",
+  "ref": "bridge.py:39-50；facility.py:118-125",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.site_id",
+  "value": "JP2-B_leap_2040",
+  "state": "绑定一致性",
+  "rule": "实装量和身份必须对应上游业务与热模型。",
+  "ref": "bridge.py:39-50；facility.py:118-125",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.evidence",
+  "value": "synthetic_scenario",
+  "state": "来源说明",
+  "rule": "用于说明参数来源和适用口径，不直接计算功率。",
+  "ref": "facility.py:118-128；settings21.py:185-200",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.formal",
+  "value": false,
+  "state": "模型边界",
+  "rule": "单区、IT 交流输入、全部 IT 转为区内热量，仅研究情景。",
+  "ref": "facility.py:118-129；settings21.py:190-193",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.template_note",
+  "value": "Synthetic single zone. See JointPower/step2/contracts/plant.md",
+  "state": "来源说明",
+  "rule": "用于说明参数来源和适用口径，不直接计算功率。",
+  "ref": "facility.py:118-128；settings21.py:185-200",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.room.length_m",
+  "value": 50,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.room.width_m",
+  "value": 60,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.room.height_m",
+  "value": 5,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.room.wall_exposed_m2",
+  "value": 1100,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.room.roof_exposed_m2",
+  "value": 3000,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.room.wall_U_W_m2K",
+  "value": 0.5,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.room.roof_U_W_m2K",
+  "value": 0.5,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.room.solar_area_m2",
+  "value": 3000,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.room.solar_effective_fraction",
+  "value": 0.02,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.room.ach_per_h",
+  "value": 0.2,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.room.light_W_m2",
+  "value": 3,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": "spec.room.light_W_m2"
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.room.other_sensible_kW",
+  "value": 3,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.room.it_heat_fraction",
+  "value": 1,
+  "state": "模型边界",
+  "rule": "单区、IT 交流输入、全部 IT 转为区内热量，仅研究情景。",
+  "ref": "facility.py:118-129；settings21.py:190-193",
+  "evidence": "spec.room.it_heat_fraction"
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.room.air_volume_m3",
+  "value": 15000,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.room.rho_kg_m3",
+  "value": 1.2,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.room.cp_kJ_kgK",
+  "value": 1.005,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.mass.mode",
+  "value": "C1",
+  "state": "条件生效",
+  "rule": "C0 为空气，C1 使用 k_C，C2 使用 components，三者互斥。",
+  "ref": "settings21.py:281-294",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.mass.k_C",
+  "value": 5,
+  "state": "条件生效",
+  "rule": "C0 为空气，C1 使用 k_C，C2 使用 components，三者互斥。",
+  "ref": "settings21.py:281-294",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.mass.components",
+  "value": null,
+  "state": "条件生效",
+  "rule": "C0 为空气，C1 使用 k_C，C2 使用 components，三者互斥。",
+  "ref": "settings21.py:281-294",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.dx.kind",
+  "value": "equivalent_air_cooled_DX_net_sensible_inclusive",
+  "state": "模型边界",
+  "rule": "原专业算法要求的 DX 净显热且含辅机、PLF=1，以及干式间接自然冷却物理参数口径。",
+  "ref": "settings21.py:67-71,312-314,341-344",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.dx.n_enabled",
+  "value": 24,
+  "state": "容量校验",
+  "rule": "启用台数限制可用冷量上限；不自动重算 available_cooling_kW。",
+  "ref": "settings21.py:318-321",
+  "evidence": "spec.dx.n_enabled"
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.dx.q_rated_per_unit_kW",
+  "value": 100,
+  "state": "条件生效",
+  "rule": "额定冷量、电功率和温差计算 DX 性能，室内外温域及可用能力限制运行。",
+  "ref": "settings21.py:296-332",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.dx.p_rated_per_unit_kW",
+  "value": 25,
+  "state": "条件生效",
+  "rule": "额定冷量、电功率和温差计算 DX 性能，室内外温域及可用能力限制运行。",
+  "ref": "settings21.py:296-332",
+  "evidence": "warm_dx_power"
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.dx.t_in_rated_C",
+  "value": 24,
+  "state": "条件生效",
+  "rule": "额定冷量、电功率和温差计算 DX 性能，室内外温域及可用能力限制运行。",
+  "ref": "settings21.py:296-332",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.dx.t_out_rated_C",
+  "value": 35,
+  "state": "条件生效",
+  "rule": "额定冷量、电功率和温差计算 DX 性能，室内外温域及可用能力限制运行。",
+  "ref": "settings21.py:296-332",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.dx.evap_gap_K",
+  "value": 12,
+  "state": "条件生效",
+  "rule": "额定冷量、电功率和温差计算 DX 性能，室内外温域及可用能力限制运行。",
+  "ref": "settings21.py:296-332",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.dx.cond_gap_K",
+  "value": 10,
+  "state": "条件生效",
+  "rule": "额定冷量、电功率和温差计算 DX 性能，室内外温域及可用能力限制运行。",
+  "ref": "settings21.py:296-332",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.dx.room_domain_C.0",
+  "value": 20,
+  "state": "条件生效",
+  "rule": "额定冷量、电功率和温差计算 DX 性能，室内外温域及可用能力限制运行。",
+  "ref": "settings21.py:296-332",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.dx.room_domain_C.1",
+  "value": 30,
+  "state": "条件生效",
+  "rule": "额定冷量、电功率和温差计算 DX 性能，室内外温域及可用能力限制运行。",
+  "ref": "settings21.py:296-332",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.dx.outside_domain_C.0",
+  "value": -10,
+  "state": "条件生效",
+  "rule": "额定冷量、电功率和温差计算 DX 性能，室内外温域及可用能力限制运行。",
+  "ref": "settings21.py:296-332",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.dx.outside_domain_C.1",
+  "value": 45,
+  "state": "条件生效",
+  "rule": "额定冷量、电功率和温差计算 DX 性能，室内外温域及可用能力限制运行。",
+  "ref": "settings21.py:296-332",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.dx.available_cooling_kW",
+  "value": 2400,
+  "state": "条件生效",
+  "rule": "额定冷量、电功率和温差计算 DX 性能，室内外温域及可用能力限制运行。",
+  "ref": "settings21.py:296-332",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.dx.auxiliary_included",
+  "value": true,
+  "state": "模型边界",
+  "rule": "原专业算法要求的 DX 净显热且含辅机、PLF=1，以及干式间接自然冷却物理参数口径。",
+  "ref": "settings21.py:67-71,312-314,341-344",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.dx.part_load_factor",
+  "value": 1,
+  "state": "模型边界",
+  "rule": "原专业算法要求的 DX 净显热且含辅机、PLF=1，以及干式间接自然冷却物理参数口径。",
+  "ref": "settings21.py:67-71,312-314,341-344",
+  "evidence": "spec.dx.part_load_factor"
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.dx.cop_min_outdoor_C",
+  "value": 10,
+  "state": "可覆盖默认值",
+  "rule": "显式优先，省略读取 compatibility.json 的 15℃。不等同于可运行室外温度下限。",
+  "ref": "settings21.py:304-306,348-349",
+  "evidence": "spec.dx.cop_min_outdoor_C"
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.fc.kind",
+  "value": "equivalent_dry_indirect_air_net_sensible",
+  "state": "模型边界",
+  "rule": "原专业算法要求的 DX 净显热且含辅机、PLF=1，以及干式间接自然冷却物理参数口径。",
+  "ref": "settings21.py:67-71,312-314,341-344",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.fc.enabled",
+  "value": true,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": "spec.fc.enabled"
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.fc.room_domain_C.0",
+  "value": 20,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.fc.room_domain_C.1",
+  "value": 30,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.fc.outside_domain_C.0",
+  "value": -10,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.fc.outside_domain_C.1",
+  "value": 25,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.fc.Q_limit_kWth",
+  "value": 2400,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.fc.parameter_source",
+  "value": "physical",
+  "state": "模型边界",
+  "rule": "原专业算法要求的 DX 净显热且含辅机、PLF=1，以及干式间接自然冷却物理参数口径。",
+  "ref": "settings21.py:67-71,312-314,341-344",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.fc.unit_m3_s",
+  "value": 34,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.fc.n_enabled",
+  "value": 9,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.fc.epsilon_net",
+  "value": 0.55,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.fc.rho_kg_m3",
+  "value": 1.2,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.fc.cp_J_kgK",
+  "value": 1005,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.fc.dp_eq_Pa",
+  "value": 700,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": "spec.fc.dp_eq_Pa"
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.fc.eta_eq",
+  "value": 0.65,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.fc.Vmax_m3_s",
+  "value": 306,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.shared_capacity_kWth",
+  "value": 2400,
+  "state": "可配置",
+  "rule": "共享冷量热功率限制。",
+  "ref": "settings21.py:296-297；cooling21.py:27-32",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.control.initial_C",
+  "value": 24,
+  "state": "校验后被覆盖",
+  "rule": "配置通过范围校验。JP2 实际初态由顶层 initial 给定，二者冲突未拒绝。",
+  "ref": "settings21.py:254-257；facility.py:136-148,197-202",
+  "evidence": "spec.control.initial_C"
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.control.normal_target_C",
+  "value": 24,
+  "state": "可配置",
+  "rule": "恢复时间、爬坡限制、实际控制步长、常规目标温度由原求解器读取。",
+  "ref": "settings21.py:244-253；cooling21.py:135-150,290-350",
+  "evidence": "spec.control.normal_target_C"
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.control.scenario_band_C.0",
+  "value": 22,
+  "state": "评价参数",
+  "rule": "判定室温越带，非直接改目标温度。",
+  "ref": "settings21.py:252；cooling21.py:305-364",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.control.scenario_band_C.1",
+  "value": 26,
+  "state": "评价参数",
+  "rule": "判定室温越带，非直接改目标温度。",
+  "ref": "settings21.py:252；cooling21.py:305-364",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.control.restore_tau_s",
+  "value": 180,
+  "state": "可配置",
+  "rule": "恢复时间、爬坡限制、实际控制步长、常规目标温度由原求解器读取。",
+  "ref": "settings21.py:244-253；cooling21.py:135-150,290-350",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.control.ramp_kWth_s",
+  "value": 480.0,
+  "state": "可配置",
+  "rule": "恢复时间、爬坡限制、实际控制步长、常规目标温度由原求解器读取。",
+  "ref": "settings21.py:244-253；cooling21.py:135-150,290-350",
+  "evidence": "spec.control.ramp_kWth_s"
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.control.q_initial",
+  "value": 0,
+  "state": "校验后被覆盖",
+  "rule": "配置通过范围校验。JP2 实际初态由顶层 initial 给定，二者冲突未拒绝。",
+  "ref": "settings21.py:254-257；facility.py:136-148,197-202",
+  "evidence": "spec.control.q_initial"
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.control.dt_s",
+  "value": 5,
+  "state": "可配置",
+  "rule": "恢复时间、爬坡限制、实际控制步长、常规目标温度由原求解器读取。",
+  "ref": "settings21.py:244-253；cooling21.py:135-150,290-350",
+  "evidence": "spec.control.dt_s"
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.control.refine_dt_s",
+  "value": 2.5,
+  "state": "仅校验",
+  "rule": "仅校验不超稳定步长，主路径实际步长为 dt_s。",
+  "ref": "settings21.py:245-251；cooling21.py:305-364",
+  "evidence": "spec.control.refine_dt_s"
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.control.recovery_tol_K",
+  "value": 0.1,
+  "state": "未参与当前求解",
+  "rule": "原控制模板携带，当前 JP2 所接专业求解未读取，修改会改变配置身份。",
+  "ref": "settings21.py:226,244-257；cooling21.py:248-364",
+  "evidence": "spec.control.recovery_tol_K"
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.control.recovery_tol_kWe",
+  "value": 1,
+  "state": "未参与当前求解",
+  "rule": "原控制模板携带，当前 JP2 所接专业求解未读取，修改会改变配置身份。",
+  "ref": "settings21.py:226,244-257；cooling21.py:248-364",
+  "evidence": "spec.control.recovery_tol_kWe"
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.control.hold_s",
+  "value": 300,
+  "state": "未参与当前求解",
+  "rule": "原控制模板携带，当前 JP2 所接专业求解未读取，修改会改变配置身份。",
+  "ref": "settings21.py:226,244-257；cooling21.py:248-364",
+  "evidence": "spec.control.hold_s"
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.control_mode",
+  "value": "A",
+  "state": "年度未接入",
+  "rule": "年度动作恒为空，实际标签 A。标签本身不能替代限电、设温、可用冷量动作，也不同于设备切换策略。",
+  "ref": "bridge.py:71；engine.py:40,91；cooling21.py:256-258,290-300",
+  "evidence": "spec.control_mode"
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.initial_preference",
+  "value": "DX",
+  "state": "条件生效",
+  "rule": "冷启动双冷源均不足且试算同量时的偏好，与实际 initial.mode 有别。",
+  "ref": "settings21.py:227-228；cooling21.py:63-69",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.strategies.fixed.center_C",
+  "value": 13,
+  "state": "条件生效",
+  "rule": "按顶层切换策略取温度门槛、迟滞宽度和进入温差裕量。",
+  "ref": "settings21.py:204-229；cooling21.py:42-55",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.strategies.fixed.half_band_K",
+  "value": 1,
+  "state": "条件生效",
+  "rule": "按顶层切换策略取温度门槛、迟滞宽度和进入温差裕量。",
+  "ref": "settings21.py:204-229；cooling21.py:42-55",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.strategies.fixed.entry_margin_K",
+  "value": 2,
+  "state": "条件生效",
+  "rule": "按顶层切换策略取温度门槛、迟滞宽度和进入温差裕量。",
+  "ref": "settings21.py:204-229；cooling21.py:42-55",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.strategies.fixed.cap_reentry_fraction",
+  "value": 0.005,
+  "state": "可覆盖默认值",
+  "rule": "按生效策略读取，省略时兼容默认 0.005，用于自然冷却复入。",
+  "ref": "settings21.py:217-225",
+  "evidence": "spec.strategies.fixed.cap_reentry_fraction"
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.strategies.capacity.entry_margin_K",
+  "value": 2,
+  "state": "条件生效",
+  "rule": "按顶层切换策略取温度门槛、迟滞宽度和进入温差裕量。",
+  "ref": "settings21.py:204-229；cooling21.py:42-55",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.strategies.capacity.cap_reentry_fraction",
+  "value": 0.005,
+  "state": "可覆盖默认值",
+  "rule": "按生效策略读取，省略时兼容默认 0.005，用于自然冷却复入。",
+  "ref": "settings21.py:217-225",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.weather_source",
+  "value": "synthetic_hourly_hold",
+  "state": "年度固定来源",
+  "rule": "改字段不会切换气象，实际锁定 2026 合成逐时数据及 SHA-256。",
+  "ref": "plant.py:13-15,32-51,62-84；engine.py:65",
+  "evidence": "spec.weather_source"
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.timezone",
+  "value": "+08:00",
+  "state": "接口边界",
+  "rule": "当前 ISO 时间显式要求 +08:00，与业务端统一。",
+  "ref": "facility.py:108-122；plant.py:59-62",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.start",
+  "value": "2040-01-01T00:00:00+08:00",
+  "state": "业务起点覆盖",
+  "rule": "读取时校验时间格式，实际取业务报告起点，建议检查冲突。",
+  "ref": "plant.py:25；engine.py:109；facility.py:128",
+  "evidence": "spec.start"
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.it_boundary",
+  "value": "site_IT_AC_input",
+  "state": "模型边界",
+  "rule": "单区、IT 交流输入、全部 IT 转为区内热量，仅研究情景。",
+  "ref": "facility.py:118-129；settings21.py:190-193",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "spec.parameter_role",
+  "value": "engineering_estimate",
+  "state": "来源说明",
+  "rule": "用于说明参数来源和适用口径，不直接计算功率。",
+  "ref": "facility.py:118-128；settings21.py:185-200",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "strategy",
+  "value": "fixed",
+  "state": "可配置",
+  "rule": "顶层 fixed 或 capacity 切换策略。",
+  "ref": "facility.py:128；settings21.py:186-190；cooling21.py:42-55",
+  "evidence": "mild_capacity"
+ },
+ {
+  "file": "site_B.json",
+  "path": "initial.T_C",
+  "value": 24.0,
+  "state": "可配置",
+  "rule": "四项共同决定首次热态；恢复时读断点。无初态时不自动冷启动。",
+  "ref": "facility.py:136-148,197-202；engine.py:109",
+  "evidence": "initial.T_C"
+ },
+ {
+  "file": "site_B.json",
+  "path": "initial.Q_prev_kW",
+  "value": 0.0,
+  "state": "可配置",
+  "rule": "四项共同决定首次热态；恢复时读断点。无初态时不自动冷启动。",
+  "ref": "facility.py:136-148,197-202；engine.py:109",
+  "evidence": "initial_Q"
+ },
+ {
+  "file": "site_B.json",
+  "path": "initial.mode",
+  "value": "DX",
+  "state": "可配置",
+  "rule": "四项共同决定首次热态；恢复时读断点。无初态时不自动冷启动。",
+  "ref": "facility.py:136-148,197-202；engine.py:109",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "initial.started",
+  "value": false,
+  "state": "可配置",
+  "rule": "四项共同决定首次热态；恢复时读断点。无初态时不自动冷启动。",
+  "ref": "facility.py:136-148,197-202；engine.py:109",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "plan.groups.network.0.id",
+  "value": "JP2-B_leap_2040-network",
+  "state": "绑定一致性",
+  "rule": "物理组标识须唯一。",
+  "ref": "external.py:165-169",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "plan.groups.network.0.count",
+  "value": 11,
+  "state": "可配置",
+  "rule": "按数量及型号目录计入，也可同时去除型号并改填单台瓦数，或整组功率。",
+  "ref": "external.py:165-217,220-260",
+  "evidence": "plan.groups.network.0.count"
+ },
+ {
+  "file": "site_B.json",
+  "path": "plan.groups.network.0.device",
+  "value": "dell_z9864f_atis",
+  "state": "可配置",
+  "rule": "按数量及型号目录计入，也可同时去除型号并改填单台瓦数，或整组功率。",
+  "ref": "external.py:165-217,220-260",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "plan.groups.storage.0.id",
+  "value": "JP2-B_leap_2040-storage",
+  "state": "绑定一致性",
+  "rule": "物理组标识须唯一。",
+  "ref": "external.py:165-169",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "plan.groups.storage.0.count",
+  "value": 11,
+  "state": "可配置",
+  "rule": "按数量及型号目录计入，也可同时去除型号并改填单台瓦数，或整组功率。",
+  "ref": "external.py:165-217,220-260",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "plan.groups.storage.0.device",
+  "value": "ibm_fs5300_12",
+  "state": "可配置",
+  "rule": "按数量及型号目录计入，也可同时去除型号并改填单台瓦数，或整组功率。",
+  "ref": "external.py:165-217,220-260",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "plan.groups.rack_it.0.id",
+  "value": "JP2-B_leap_2040-rack_it",
+  "state": "绑定一致性",
+  "rule": "物理组标识须唯一。",
+  "ref": "external.py:165-169",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "plan.groups.rack_it.0.count",
+  "value": 11,
+  "state": "可配置",
+  "rule": "按数量及型号目录计入，也可同时去除型号并改填单台瓦数，或整组功率。",
+  "ref": "external.py:165-217,220-260",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "plan.groups.rack_it.0.device",
+  "value": "aten_kg0016_220",
+  "state": "可配置",
+  "rule": "按数量及型号目录计入，也可同时去除型号并改填单台瓦数，或整组功率。",
+  "ref": "external.py:165-217,220-260",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "eta_IT",
+  "value": 0.95,
+  "state": "可配置",
+  "rule": "显式送入双支路供电损耗计算，专业函数默认值被实际参数覆盖。",
+  "ref": "facility.py:126-127,206-212；psd.py:38-61",
+  "evidence": "eta_IT"
+ },
+ {
+  "file": "site_B.json",
+  "path": "eta_nonIT",
+  "value": 0.98,
+  "state": "可配置",
+  "rule": "显式送入双支路供电损耗计算，专业函数默认值被实际参数覆盖。",
+  "ref": "facility.py:126-127,206-212；psd.py:38-61",
+  "evidence": "eta_nonIT"
+ },
+ {
+  "file": "site_B.json",
+  "path": "aux_kW",
+  "value": 12.0,
+  "state": "可配置",
+  "rule": "固定辅助功率可改，且须覆盖照明和其他显热。原辅助模块面积法未接至该入口。",
+  "ref": "facility.py:130-132,204；auxiliary.py:37-50",
+  "evidence": "aux_kW"
+ },
+ {
+  "file": "site_B.json",
+  "path": "evidence",
+  "value": "JP2 synthetic planning only. Cooling v2.1.2 C_winter and Step1 JP-1.3.2, contracts/plant.md",
+  "state": "来源说明",
+  "rule": "用于说明参数来源和适用口径，不直接计算功率。",
+  "ref": "facility.py:118-128；settings21.py:185-200",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "conditioned_zones",
+  "value": 1,
+  "state": "模型边界",
+  "rule": "单区、IT 交流输入、全部 IT 转为区内热量，仅研究情景。",
+  "ref": "facility.py:118-129；settings21.py:190-193",
+  "evidence": "conditioned_zones"
+ },
+ {
+  "file": "site_B.json",
+  "path": "formal",
+  "value": false,
+  "state": "模型边界",
+  "rule": "单区、IT 交流输入、全部 IT 转为区内热量，仅研究情景。",
+  "ref": "facility.py:118-129；settings21.py:190-193",
+  "evidence": ""
+ },
+ {
+  "file": "site_B.json",
+  "path": "timezone",
+  "value": "+08:00",
+  "state": "接口边界",
+  "rule": "当前 ISO 时间显式要求 +08:00，与业务端统一。",
+  "ref": "facility.py:108-122；plant.py:59-62",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "site_id",
+  "value": "JP2-C_crossday",
+  "state": "绑定一致性",
+  "rule": "实装量和身份必须对应上游业务与热模型。",
+  "ref": "bridge.py:39-50；facility.py:118-125",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "facility_id",
+  "value": "JP2-C_crossday-facility",
+  "state": "绑定一致性",
+  "rule": "实装量和身份必须对应上游业务与热模型。",
+  "ref": "bridge.py:39-50；facility.py:118-125",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "layout_version",
+  "value": "layout_7485f62ca44609635832",
+  "state": "绑定一致性",
+  "rule": "实装量和身份必须对应上游业务与热模型。",
+  "ref": "bridge.py:39-50；facility.py:118-125",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "n_hosts",
+  "value": 5,
+  "state": "绑定一致性",
+  "rule": "实装量和身份必须对应上游业务与热模型。",
+  "ref": "bridge.py:39-50；facility.py:118-125",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "n_cards",
+  "value": 20,
+  "state": "绑定一致性",
+  "rule": "实装量和身份必须对应上游业务与热模型。",
+  "ref": "bridge.py:39-50；facility.py:118-125",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "thermal_id",
+  "value": "JP2-C_crossday-air",
+  "state": "绑定一致性",
+  "rule": "实装量和身份必须对应上游业务与热模型。",
+  "ref": "bridge.py:39-50；facility.py:118-125",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "legacy",
+  "value": false,
+  "state": "兼容分支",
+  "rule": "旧版样例映射标记，非通用情景参数。",
+  "ref": "facility.py:136-148",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.case_id",
+  "value": "JP2-C_crossday-air",
+  "state": "绑定一致性",
+  "rule": "实装量和身份必须对应上游业务与热模型。",
+  "ref": "bridge.py:39-50；facility.py:118-125",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.site_id",
+  "value": "JP2-C_crossday",
+  "state": "绑定一致性",
+  "rule": "实装量和身份必须对应上游业务与热模型。",
+  "ref": "bridge.py:39-50；facility.py:118-125",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.evidence",
+  "value": "synthetic_scenario",
+  "state": "来源说明",
+  "rule": "用于说明参数来源和适用口径，不直接计算功率。",
+  "ref": "facility.py:118-128；settings21.py:185-200",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.formal",
+  "value": false,
+  "state": "模型边界",
+  "rule": "单区、IT 交流输入、全部 IT 转为区内热量，仅研究情景。",
+  "ref": "facility.py:118-129；settings21.py:190-193",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.template_note",
+  "value": "Synthetic single zone. See JointPower/step2/contracts/plant.md",
+  "state": "来源说明",
+  "rule": "用于说明参数来源和适用口径，不直接计算功率。",
+  "ref": "facility.py:118-128；settings21.py:185-200",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.room.length_m",
+  "value": 10.5,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.room.width_m",
+  "value": 4,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.room.height_m",
+  "value": 3,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.room.wall_exposed_m2",
+  "value": 31.5,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.room.roof_exposed_m2",
+  "value": 0,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.room.wall_U_W_m2K",
+  "value": 0.5,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.room.roof_U_W_m2K",
+  "value": 0.5,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.room.solar_area_m2",
+  "value": 31.5,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.room.solar_effective_fraction",
+  "value": 0.02,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.room.ach_per_h",
+  "value": 0.2,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.room.light_W_m2",
+  "value": 3,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": "spec.room.light_W_m2"
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.room.other_sensible_kW",
+  "value": 0.1,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.room.it_heat_fraction",
+  "value": 1,
+  "state": "模型边界",
+  "rule": "单区、IT 交流输入、全部 IT 转为区内热量，仅研究情景。",
+  "ref": "facility.py:118-129；settings21.py:190-193",
+  "evidence": "spec.room.it_heat_fraction"
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.room.air_volume_m3",
+  "value": 126.0,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.room.rho_kg_m3",
+  "value": 1.2,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.room.cp_kJ_kgK",
+  "value": 1.005,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.mass.mode",
+  "value": "C1",
+  "state": "条件生效",
+  "rule": "C0 为空气，C1 使用 k_C，C2 使用 components，三者互斥。",
+  "ref": "settings21.py:281-294",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.mass.k_C",
+  "value": 5,
+  "state": "条件生效",
+  "rule": "C0 为空气，C1 使用 k_C，C2 使用 components，三者互斥。",
+  "ref": "settings21.py:281-294",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.mass.components",
+  "value": null,
+  "state": "条件生效",
+  "rule": "C0 为空气，C1 使用 k_C，C2 使用 components，三者互斥。",
+  "ref": "settings21.py:281-294",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.dx.kind",
+  "value": "equivalent_air_cooled_DX_net_sensible_inclusive",
+  "state": "模型边界",
+  "rule": "原专业算法要求的 DX 净显热且含辅机、PLF=1，以及干式间接自然冷却物理参数口径。",
+  "ref": "settings21.py:67-71,312-314,341-344",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.dx.n_enabled",
+  "value": 4,
+  "state": "容量校验",
+  "rule": "启用台数限制可用冷量上限；不自动重算 available_cooling_kW。",
+  "ref": "settings21.py:318-321",
+  "evidence": "spec.dx.n_enabled"
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.dx.q_rated_per_unit_kW",
+  "value": 10,
+  "state": "条件生效",
+  "rule": "额定冷量、电功率和温差计算 DX 性能，室内外温域及可用能力限制运行。",
+  "ref": "settings21.py:296-332",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.dx.p_rated_per_unit_kW",
+  "value": 2.5,
+  "state": "条件生效",
+  "rule": "额定冷量、电功率和温差计算 DX 性能，室内外温域及可用能力限制运行。",
+  "ref": "settings21.py:296-332",
+  "evidence": "warm_dx_power"
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.dx.t_in_rated_C",
+  "value": 24,
+  "state": "条件生效",
+  "rule": "额定冷量、电功率和温差计算 DX 性能，室内外温域及可用能力限制运行。",
+  "ref": "settings21.py:296-332",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.dx.t_out_rated_C",
+  "value": 35,
+  "state": "条件生效",
+  "rule": "额定冷量、电功率和温差计算 DX 性能，室内外温域及可用能力限制运行。",
+  "ref": "settings21.py:296-332",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.dx.evap_gap_K",
+  "value": 12,
+  "state": "条件生效",
+  "rule": "额定冷量、电功率和温差计算 DX 性能，室内外温域及可用能力限制运行。",
+  "ref": "settings21.py:296-332",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.dx.cond_gap_K",
+  "value": 10,
+  "state": "条件生效",
+  "rule": "额定冷量、电功率和温差计算 DX 性能，室内外温域及可用能力限制运行。",
+  "ref": "settings21.py:296-332",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.dx.room_domain_C.0",
+  "value": 20,
+  "state": "条件生效",
+  "rule": "额定冷量、电功率和温差计算 DX 性能，室内外温域及可用能力限制运行。",
+  "ref": "settings21.py:296-332",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.dx.room_domain_C.1",
+  "value": 30,
+  "state": "条件生效",
+  "rule": "额定冷量、电功率和温差计算 DX 性能，室内外温域及可用能力限制运行。",
+  "ref": "settings21.py:296-332",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.dx.outside_domain_C.0",
+  "value": -10,
+  "state": "条件生效",
+  "rule": "额定冷量、电功率和温差计算 DX 性能，室内外温域及可用能力限制运行。",
+  "ref": "settings21.py:296-332",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.dx.outside_domain_C.1",
+  "value": 45,
+  "state": "条件生效",
+  "rule": "额定冷量、电功率和温差计算 DX 性能，室内外温域及可用能力限制运行。",
+  "ref": "settings21.py:296-332",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.dx.available_cooling_kW",
+  "value": 40,
+  "state": "条件生效",
+  "rule": "额定冷量、电功率和温差计算 DX 性能，室内外温域及可用能力限制运行。",
+  "ref": "settings21.py:296-332",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.dx.auxiliary_included",
+  "value": true,
+  "state": "模型边界",
+  "rule": "原专业算法要求的 DX 净显热且含辅机、PLF=1，以及干式间接自然冷却物理参数口径。",
+  "ref": "settings21.py:67-71,312-314,341-344",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.dx.part_load_factor",
+  "value": 1,
+  "state": "模型边界",
+  "rule": "原专业算法要求的 DX 净显热且含辅机、PLF=1，以及干式间接自然冷却物理参数口径。",
+  "ref": "settings21.py:67-71,312-314,341-344",
+  "evidence": "spec.dx.part_load_factor"
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.dx.cop_min_outdoor_C",
+  "value": 10,
+  "state": "可覆盖默认值",
+  "rule": "显式优先，省略读取 compatibility.json 的 15℃。不等同于可运行室外温度下限。",
+  "ref": "settings21.py:304-306,348-349",
+  "evidence": "spec.dx.cop_min_outdoor_C"
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.fc.kind",
+  "value": "equivalent_dry_indirect_air_net_sensible",
+  "state": "模型边界",
+  "rule": "原专业算法要求的 DX 净显热且含辅机、PLF=1，以及干式间接自然冷却物理参数口径。",
+  "ref": "settings21.py:67-71,312-314,341-344",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.fc.enabled",
+  "value": true,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": "spec.fc.enabled"
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.fc.room_domain_C.0",
+  "value": 20,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.fc.room_domain_C.1",
+  "value": 30,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.fc.outside_domain_C.0",
+  "value": -10,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.fc.outside_domain_C.1",
+  "value": 25,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.fc.Q_limit_kWth",
+  "value": 40,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.fc.parameter_source",
+  "value": "physical",
+  "state": "模型边界",
+  "rule": "原专业算法要求的 DX 净显热且含辅机、PLF=1，以及干式间接自然冷却物理参数口径。",
+  "ref": "settings21.py:67-71,312-314,341-344",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.fc.unit_m3_s",
+  "value": 5,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.fc.n_enabled",
+  "value": 1,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.fc.epsilon_net",
+  "value": 0.55,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.fc.rho_kg_m3",
+  "value": 1.2,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.fc.cp_J_kgK",
+  "value": 1005,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.fc.dp_eq_Pa",
+  "value": 700,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": "spec.fc.dp_eq_Pa"
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.fc.eta_eq",
+  "value": 0.65,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.fc.Vmax_m3_s",
+  "value": 5,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.shared_capacity_kWth",
+  "value": 40,
+  "state": "可配置",
+  "rule": "共享冷量热功率限制。",
+  "ref": "settings21.py:296-297；cooling21.py:27-32",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.control.initial_C",
+  "value": 24,
+  "state": "校验后被覆盖",
+  "rule": "配置通过范围校验。JP2 实际初态由顶层 initial 给定，二者冲突未拒绝。",
+  "ref": "settings21.py:254-257；facility.py:136-148,197-202",
+  "evidence": "spec.control.initial_C"
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.control.normal_target_C",
+  "value": 24,
+  "state": "可配置",
+  "rule": "恢复时间、爬坡限制、实际控制步长、常规目标温度由原求解器读取。",
+  "ref": "settings21.py:244-253；cooling21.py:135-150,290-350",
+  "evidence": "spec.control.normal_target_C"
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.control.scenario_band_C.0",
+  "value": 22,
+  "state": "评价参数",
+  "rule": "判定室温越带，非直接改目标温度。",
+  "ref": "settings21.py:252；cooling21.py:305-364",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.control.scenario_band_C.1",
+  "value": 26,
+  "state": "评价参数",
+  "rule": "判定室温越带，非直接改目标温度。",
+  "ref": "settings21.py:252；cooling21.py:305-364",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.control.restore_tau_s",
+  "value": 180,
+  "state": "可配置",
+  "rule": "恢复时间、爬坡限制、实际控制步长、常规目标温度由原求解器读取。",
+  "ref": "settings21.py:244-253；cooling21.py:135-150,290-350",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.control.ramp_kWth_s",
+  "value": 8.0,
+  "state": "可配置",
+  "rule": "恢复时间、爬坡限制、实际控制步长、常规目标温度由原求解器读取。",
+  "ref": "settings21.py:244-253；cooling21.py:135-150,290-350",
+  "evidence": "spec.control.ramp_kWth_s"
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.control.q_initial",
+  "value": 0,
+  "state": "校验后被覆盖",
+  "rule": "配置通过范围校验。JP2 实际初态由顶层 initial 给定，二者冲突未拒绝。",
+  "ref": "settings21.py:254-257；facility.py:136-148,197-202",
+  "evidence": "spec.control.q_initial"
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.control.dt_s",
+  "value": 5,
+  "state": "可配置",
+  "rule": "恢复时间、爬坡限制、实际控制步长、常规目标温度由原求解器读取。",
+  "ref": "settings21.py:244-253；cooling21.py:135-150,290-350",
+  "evidence": "spec.control.dt_s"
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.control.refine_dt_s",
+  "value": 2.5,
+  "state": "仅校验",
+  "rule": "仅校验不超稳定步长，主路径实际步长为 dt_s。",
+  "ref": "settings21.py:245-251；cooling21.py:305-364",
+  "evidence": "spec.control.refine_dt_s"
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.control.recovery_tol_K",
+  "value": 0.1,
+  "state": "未参与当前求解",
+  "rule": "原控制模板携带，当前 JP2 所接专业求解未读取，修改会改变配置身份。",
+  "ref": "settings21.py:226,244-257；cooling21.py:248-364",
+  "evidence": "spec.control.recovery_tol_K"
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.control.recovery_tol_kWe",
+  "value": 1,
+  "state": "未参与当前求解",
+  "rule": "原控制模板携带，当前 JP2 所接专业求解未读取，修改会改变配置身份。",
+  "ref": "settings21.py:226,244-257；cooling21.py:248-364",
+  "evidence": "spec.control.recovery_tol_kWe"
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.control.hold_s",
+  "value": 300,
+  "state": "未参与当前求解",
+  "rule": "原控制模板携带，当前 JP2 所接专业求解未读取，修改会改变配置身份。",
+  "ref": "settings21.py:226,244-257；cooling21.py:248-364",
+  "evidence": "spec.control.hold_s"
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.control_mode",
+  "value": "A",
+  "state": "年度未接入",
+  "rule": "年度动作恒为空，实际标签 A。标签本身不能替代限电、设温、可用冷量动作，也不同于设备切换策略。",
+  "ref": "bridge.py:71；engine.py:40,91；cooling21.py:256-258,290-300",
+  "evidence": "spec.control_mode"
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.initial_preference",
+  "value": "DX",
+  "state": "条件生效",
+  "rule": "冷启动双冷源均不足且试算同量时的偏好，与实际 initial.mode 有别。",
+  "ref": "settings21.py:227-228；cooling21.py:63-69",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.strategies.fixed.center_C",
+  "value": 13,
+  "state": "条件生效",
+  "rule": "按顶层切换策略取温度门槛、迟滞宽度和进入温差裕量。",
+  "ref": "settings21.py:204-229；cooling21.py:42-55",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.strategies.fixed.half_band_K",
+  "value": 1,
+  "state": "条件生效",
+  "rule": "按顶层切换策略取温度门槛、迟滞宽度和进入温差裕量。",
+  "ref": "settings21.py:204-229；cooling21.py:42-55",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.strategies.fixed.entry_margin_K",
+  "value": 2,
+  "state": "条件生效",
+  "rule": "按顶层切换策略取温度门槛、迟滞宽度和进入温差裕量。",
+  "ref": "settings21.py:204-229；cooling21.py:42-55",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.strategies.fixed.cap_reentry_fraction",
+  "value": 0.005,
+  "state": "可覆盖默认值",
+  "rule": "按生效策略读取，省略时兼容默认 0.005，用于自然冷却复入。",
+  "ref": "settings21.py:217-225",
+  "evidence": "spec.strategies.fixed.cap_reentry_fraction"
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.strategies.capacity.entry_margin_K",
+  "value": 2,
+  "state": "条件生效",
+  "rule": "按顶层切换策略取温度门槛、迟滞宽度和进入温差裕量。",
+  "ref": "settings21.py:204-229；cooling21.py:42-55",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.strategies.capacity.cap_reentry_fraction",
+  "value": 0.005,
+  "state": "可覆盖默认值",
+  "rule": "按生效策略读取，省略时兼容默认 0.005，用于自然冷却复入。",
+  "ref": "settings21.py:217-225",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.weather_source",
+  "value": "synthetic_hourly_hold",
+  "state": "年度固定来源",
+  "rule": "改字段不会切换气象，实际锁定 2026 合成逐时数据及 SHA-256。",
+  "ref": "plant.py:13-15,32-51,62-84；engine.py:65",
+  "evidence": "spec.weather_source"
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.timezone",
+  "value": "+08:00",
+  "state": "接口边界",
+  "rule": "当前 ISO 时间显式要求 +08:00，与业务端统一。",
+  "ref": "facility.py:108-122；plant.py:59-62",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.start",
+  "value": "2027-01-01T00:00:00+08:00",
+  "state": "业务起点覆盖",
+  "rule": "读取时校验时间格式，实际取业务报告起点，建议检查冲突。",
+  "ref": "plant.py:25；engine.py:109；facility.py:128",
+  "evidence": "spec.start"
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.it_boundary",
+  "value": "site_IT_AC_input",
+  "state": "模型边界",
+  "rule": "单区、IT 交流输入、全部 IT 转为区内热量，仅研究情景。",
+  "ref": "facility.py:118-129；settings21.py:190-193",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "spec.parameter_role",
+  "value": "engineering_estimate",
+  "state": "来源说明",
+  "rule": "用于说明参数来源和适用口径，不直接计算功率。",
+  "ref": "facility.py:118-128；settings21.py:185-200",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "strategy",
+  "value": "fixed",
+  "state": "可配置",
+  "rule": "顶层 fixed 或 capacity 切换策略。",
+  "ref": "facility.py:128；settings21.py:186-190；cooling21.py:42-55",
+  "evidence": "mild_capacity"
+ },
+ {
+  "file": "site_C.json",
+  "path": "initial.T_C",
+  "value": 24.0,
+  "state": "可配置",
+  "rule": "四项共同决定首次热态；恢复时读断点。无初态时不自动冷启动。",
+  "ref": "facility.py:136-148,197-202；engine.py:109",
+  "evidence": "initial.T_C"
+ },
+ {
+  "file": "site_C.json",
+  "path": "initial.Q_prev_kW",
+  "value": 0.0,
+  "state": "可配置",
+  "rule": "四项共同决定首次热态；恢复时读断点。无初态时不自动冷启动。",
+  "ref": "facility.py:136-148,197-202；engine.py:109",
+  "evidence": "initial_Q"
+ },
+ {
+  "file": "site_C.json",
+  "path": "initial.mode",
+  "value": "DX",
+  "state": "可配置",
+  "rule": "四项共同决定首次热态；恢复时读断点。无初态时不自动冷启动。",
+  "ref": "facility.py:136-148,197-202；engine.py:109",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "initial.started",
+  "value": false,
+  "state": "可配置",
+  "rule": "四项共同决定首次热态；恢复时读断点。无初态时不自动冷启动。",
+  "ref": "facility.py:136-148,197-202；engine.py:109",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "plan.groups.network.0.id",
+  "value": "JP2-C_crossday-network",
+  "state": "绑定一致性",
+  "rule": "物理组标识须唯一。",
+  "ref": "external.py:165-169",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "plan.groups.network.0.count",
+  "value": 1,
+  "state": "可配置",
+  "rule": "按数量及型号目录计入，也可同时去除型号并改填单台瓦数，或整组功率。",
+  "ref": "external.py:165-217,220-260",
+  "evidence": "plan.groups.network.0.count"
+ },
+ {
+  "file": "site_C.json",
+  "path": "plan.groups.network.0.device",
+  "value": "dell_z9864f_atis",
+  "state": "可配置",
+  "rule": "按数量及型号目录计入，也可同时去除型号并改填单台瓦数，或整组功率。",
+  "ref": "external.py:165-217,220-260",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "plan.groups.storage.0.id",
+  "value": "JP2-C_crossday-storage",
+  "state": "绑定一致性",
+  "rule": "物理组标识须唯一。",
+  "ref": "external.py:165-169",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "plan.groups.storage.0.count",
+  "value": 1,
+  "state": "可配置",
+  "rule": "按数量及型号目录计入，也可同时去除型号并改填单台瓦数，或整组功率。",
+  "ref": "external.py:165-217,220-260",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "plan.groups.storage.0.device",
+  "value": "ibm_fs5300_12",
+  "state": "可配置",
+  "rule": "按数量及型号目录计入，也可同时去除型号并改填单台瓦数，或整组功率。",
+  "ref": "external.py:165-217,220-260",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "plan.groups.rack_it.0.id",
+  "value": "JP2-C_crossday-rack_it",
+  "state": "绑定一致性",
+  "rule": "物理组标识须唯一。",
+  "ref": "external.py:165-169",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "plan.groups.rack_it.0.count",
+  "value": 1,
+  "state": "可配置",
+  "rule": "按数量及型号目录计入，也可同时去除型号并改填单台瓦数，或整组功率。",
+  "ref": "external.py:165-217,220-260",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "plan.groups.rack_it.0.device",
+  "value": "aten_kg0016_220",
+  "state": "可配置",
+  "rule": "按数量及型号目录计入，也可同时去除型号并改填单台瓦数，或整组功率。",
+  "ref": "external.py:165-217,220-260",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "eta_IT",
+  "value": 0.95,
+  "state": "可配置",
+  "rule": "显式送入双支路供电损耗计算，专业函数默认值被实际参数覆盖。",
+  "ref": "facility.py:126-127,206-212；psd.py:38-61",
+  "evidence": "eta_IT"
+ },
+ {
+  "file": "site_C.json",
+  "path": "eta_nonIT",
+  "value": 0.98,
+  "state": "可配置",
+  "rule": "显式送入双支路供电损耗计算，专业函数默认值被实际参数覆盖。",
+  "ref": "facility.py:126-127,206-212；psd.py:38-61",
+  "evidence": "eta_nonIT"
+ },
+ {
+  "file": "site_C.json",
+  "path": "aux_kW",
+  "value": 0.226,
+  "state": "可配置",
+  "rule": "固定辅助功率可改，且须覆盖照明和其他显热。原辅助模块面积法未接至该入口。",
+  "ref": "facility.py:130-132,204；auxiliary.py:37-50",
+  "evidence": "aux_kW"
+ },
+ {
+  "file": "site_C.json",
+  "path": "evidence",
+  "value": "JP2 synthetic planning only. Cooling v2.1.2 C_winter and Step1 JP-1.3.2, contracts/plant.md",
+  "state": "来源说明",
+  "rule": "用于说明参数来源和适用口径，不直接计算功率。",
+  "ref": "facility.py:118-128；settings21.py:185-200",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "conditioned_zones",
+  "value": 1,
+  "state": "模型边界",
+  "rule": "单区、IT 交流输入、全部 IT 转为区内热量，仅研究情景。",
+  "ref": "facility.py:118-129；settings21.py:190-193",
+  "evidence": "conditioned_zones"
+ },
+ {
+  "file": "site_C.json",
+  "path": "formal",
+  "value": false,
+  "state": "模型边界",
+  "rule": "单区、IT 交流输入、全部 IT 转为区内热量，仅研究情景。",
+  "ref": "facility.py:118-129；settings21.py:190-193",
+  "evidence": ""
+ },
+ {
+  "file": "site_C.json",
+  "path": "timezone",
+  "value": "+08:00",
+  "state": "接口边界",
+  "rule": "当前 ISO 时间显式要求 +08:00，与业务端统一。",
+  "ref": "facility.py:108-122；plant.py:59-62",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "site_id",
+  "value": "JP2-custom_example",
+  "state": "绑定一致性",
+  "rule": "实装量和身份必须对应上游业务与热模型。",
+  "ref": "bridge.py:39-50；facility.py:118-125",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "facility_id",
+  "value": "JP2-custom_example-facility",
+  "state": "绑定一致性",
+  "rule": "实装量和身份必须对应上游业务与热模型。",
+  "ref": "bridge.py:39-50；facility.py:118-125",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "layout_version",
+  "value": "layout_14a8835eeb24fbe374f9",
+  "state": "绑定一致性",
+  "rule": "实装量和身份必须对应上游业务与热模型。",
+  "ref": "bridge.py:39-50；facility.py:118-125",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "n_hosts",
+  "value": 100,
+  "state": "绑定一致性",
+  "rule": "实装量和身份必须对应上游业务与热模型。",
+  "ref": "bridge.py:39-50；facility.py:118-125",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "n_cards",
+  "value": 400,
+  "state": "绑定一致性",
+  "rule": "实装量和身份必须对应上游业务与热模型。",
+  "ref": "bridge.py:39-50；facility.py:118-125",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "thermal_id",
+  "value": "JP2-custom_example-air",
+  "state": "绑定一致性",
+  "rule": "实装量和身份必须对应上游业务与热模型。",
+  "ref": "bridge.py:39-50；facility.py:118-125",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "legacy",
+  "value": false,
+  "state": "兼容分支",
+  "rule": "旧版样例映射标记，非通用情景参数。",
+  "ref": "facility.py:136-148",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.case_id",
+  "value": "JP2-custom_example-air",
+  "state": "绑定一致性",
+  "rule": "实装量和身份必须对应上游业务与热模型。",
+  "ref": "bridge.py:39-50；facility.py:118-125",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.site_id",
+  "value": "JP2-custom_example",
+  "state": "绑定一致性",
+  "rule": "实装量和身份必须对应上游业务与热模型。",
+  "ref": "bridge.py:39-50；facility.py:118-125",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.evidence",
+  "value": "synthetic_scenario",
+  "state": "来源说明",
+  "rule": "用于说明参数来源和适用口径，不直接计算功率。",
+  "ref": "facility.py:118-128；settings21.py:185-200",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.formal",
+  "value": false,
+  "state": "模型边界",
+  "rule": "单区、IT 交流输入、全部 IT 转为区内热量，仅研究情景。",
+  "ref": "facility.py:118-129；settings21.py:190-193",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.template_note",
+  "value": "Synthetic single zone. See JointPower/step2/contracts/plant.md",
+  "state": "来源说明",
+  "rule": "用于说明参数来源和适用口径，不直接计算功率。",
+  "ref": "facility.py:118-128；settings21.py:185-200",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.room.length_m",
+  "value": 50,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.room.width_m",
+  "value": 20,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.room.height_m",
+  "value": 5,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.room.wall_exposed_m2",
+  "value": 700,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.room.roof_exposed_m2",
+  "value": 1000,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.room.wall_U_W_m2K",
+  "value": 0.5,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.room.roof_U_W_m2K",
+  "value": 0.5,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.room.solar_area_m2",
+  "value": 1000,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.room.solar_effective_fraction",
+  "value": 0.02,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.room.ach_per_h",
+  "value": 0.2,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.room.light_W_m2",
+  "value": 3,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": "spec.room.light_W_m2"
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.room.other_sensible_kW",
+  "value": 1,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.room.it_heat_fraction",
+  "value": 1,
+  "state": "模型边界",
+  "rule": "单区、IT 交流输入、全部 IT 转为区内热量，仅研究情景。",
+  "ref": "facility.py:118-129；settings21.py:190-193",
+  "evidence": "spec.room.it_heat_fraction"
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.room.air_volume_m3",
+  "value": 5000,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.room.rho_kg_m3",
+  "value": 1.2,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.room.cp_kJ_kgK",
+  "value": 1.005,
+  "state": "可配置",
+  "rule": "几何、传热、渗透、日照、内热与热容量输入。显式有效体积、暴露面积不会随尺寸自动同比重算，需校验。",
+  "ref": "settings21.py:259-281；facility.py:130-132",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.mass.mode",
+  "value": "C1",
+  "state": "条件生效",
+  "rule": "C0 为空气，C1 使用 k_C，C2 使用 components，三者互斥。",
+  "ref": "settings21.py:281-294",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.mass.k_C",
+  "value": 5,
+  "state": "条件生效",
+  "rule": "C0 为空气，C1 使用 k_C，C2 使用 components，三者互斥。",
+  "ref": "settings21.py:281-294",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.mass.components",
+  "value": null,
+  "state": "条件生效",
+  "rule": "C0 为空气，C1 使用 k_C，C2 使用 components，三者互斥。",
+  "ref": "settings21.py:281-294",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.dx.kind",
+  "value": "equivalent_air_cooled_DX_net_sensible_inclusive",
+  "state": "模型边界",
+  "rule": "原专业算法要求的 DX 净显热且含辅机、PLF=1，以及干式间接自然冷却物理参数口径。",
+  "ref": "settings21.py:67-71,312-314,341-344",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.dx.n_enabled",
+  "value": 8,
+  "state": "容量校验",
+  "rule": "启用台数限制可用冷量上限；不自动重算 available_cooling_kW。",
+  "ref": "settings21.py:318-321",
+  "evidence": "spec.dx.n_enabled"
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.dx.q_rated_per_unit_kW",
+  "value": 100,
+  "state": "条件生效",
+  "rule": "额定冷量、电功率和温差计算 DX 性能，室内外温域及可用能力限制运行。",
+  "ref": "settings21.py:296-332",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.dx.p_rated_per_unit_kW",
+  "value": 25,
+  "state": "条件生效",
+  "rule": "额定冷量、电功率和温差计算 DX 性能，室内外温域及可用能力限制运行。",
+  "ref": "settings21.py:296-332",
+  "evidence": "warm_dx_power"
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.dx.t_in_rated_C",
+  "value": 24,
+  "state": "条件生效",
+  "rule": "额定冷量、电功率和温差计算 DX 性能，室内外温域及可用能力限制运行。",
+  "ref": "settings21.py:296-332",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.dx.t_out_rated_C",
+  "value": 35,
+  "state": "条件生效",
+  "rule": "额定冷量、电功率和温差计算 DX 性能，室内外温域及可用能力限制运行。",
+  "ref": "settings21.py:296-332",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.dx.evap_gap_K",
+  "value": 12,
+  "state": "条件生效",
+  "rule": "额定冷量、电功率和温差计算 DX 性能，室内外温域及可用能力限制运行。",
+  "ref": "settings21.py:296-332",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.dx.cond_gap_K",
+  "value": 10,
+  "state": "条件生效",
+  "rule": "额定冷量、电功率和温差计算 DX 性能，室内外温域及可用能力限制运行。",
+  "ref": "settings21.py:296-332",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.dx.room_domain_C.0",
+  "value": 20,
+  "state": "条件生效",
+  "rule": "额定冷量、电功率和温差计算 DX 性能，室内外温域及可用能力限制运行。",
+  "ref": "settings21.py:296-332",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.dx.room_domain_C.1",
+  "value": 30,
+  "state": "条件生效",
+  "rule": "额定冷量、电功率和温差计算 DX 性能，室内外温域及可用能力限制运行。",
+  "ref": "settings21.py:296-332",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.dx.outside_domain_C.0",
+  "value": -10,
+  "state": "条件生效",
+  "rule": "额定冷量、电功率和温差计算 DX 性能，室内外温域及可用能力限制运行。",
+  "ref": "settings21.py:296-332",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.dx.outside_domain_C.1",
+  "value": 45,
+  "state": "条件生效",
+  "rule": "额定冷量、电功率和温差计算 DX 性能，室内外温域及可用能力限制运行。",
+  "ref": "settings21.py:296-332",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.dx.available_cooling_kW",
+  "value": 800,
+  "state": "条件生效",
+  "rule": "额定冷量、电功率和温差计算 DX 性能，室内外温域及可用能力限制运行。",
+  "ref": "settings21.py:296-332",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.dx.auxiliary_included",
+  "value": true,
+  "state": "模型边界",
+  "rule": "原专业算法要求的 DX 净显热且含辅机、PLF=1，以及干式间接自然冷却物理参数口径。",
+  "ref": "settings21.py:67-71,312-314,341-344",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.dx.part_load_factor",
+  "value": 1,
+  "state": "模型边界",
+  "rule": "原专业算法要求的 DX 净显热且含辅机、PLF=1，以及干式间接自然冷却物理参数口径。",
+  "ref": "settings21.py:67-71,312-314,341-344",
+  "evidence": "spec.dx.part_load_factor"
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.dx.cop_min_outdoor_C",
+  "value": 10,
+  "state": "可覆盖默认值",
+  "rule": "显式优先，省略读取 compatibility.json 的 15℃。不等同于可运行室外温度下限。",
+  "ref": "settings21.py:304-306,348-349",
+  "evidence": "spec.dx.cop_min_outdoor_C"
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.fc.kind",
+  "value": "equivalent_dry_indirect_air_net_sensible",
+  "state": "模型边界",
+  "rule": "原专业算法要求的 DX 净显热且含辅机、PLF=1，以及干式间接自然冷却物理参数口径。",
+  "ref": "settings21.py:67-71,312-314,341-344",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.fc.enabled",
+  "value": true,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": "spec.fc.enabled"
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.fc.room_domain_C.0",
+  "value": 20,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.fc.room_domain_C.1",
+  "value": 30,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.fc.outside_domain_C.0",
+  "value": -10,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.fc.outside_domain_C.1",
+  "value": 25,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.fc.Q_limit_kWth",
+  "value": 800,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.fc.parameter_source",
+  "value": "physical",
+  "state": "模型边界",
+  "rule": "原专业算法要求的 DX 净显热且含辅机、PLF=1，以及干式间接自然冷却物理参数口径。",
+  "ref": "settings21.py:67-71,312-314,341-344",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.fc.unit_m3_s",
+  "value": 34,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.fc.n_enabled",
+  "value": 3,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.fc.epsilon_net",
+  "value": 0.55,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.fc.rho_kg_m3",
+  "value": 1.2,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.fc.cp_J_kgK",
+  "value": 1005,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.fc.dp_eq_Pa",
+  "value": 700,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": "spec.fc.dp_eq_Pa"
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.fc.eta_eq",
+  "value": 0.65,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.fc.Vmax_m3_s",
+  "value": 102,
+  "state": "条件生效",
+  "rule": "FC 启用及工况满足时使用。总风量与台数乘单机风量同时提供时校验一致。",
+  "ref": "settings21.py:67-108,146-180,333-346",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.shared_capacity_kWth",
+  "value": 800,
+  "state": "可配置",
+  "rule": "共享冷量热功率限制。",
+  "ref": "settings21.py:296-297；cooling21.py:27-32",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.control.initial_C",
+  "value": 24,
+  "state": "校验后被覆盖",
+  "rule": "配置通过范围校验。JP2 实际初态由顶层 initial 给定，二者冲突未拒绝。",
+  "ref": "settings21.py:254-257；facility.py:136-148,197-202",
+  "evidence": "spec.control.initial_C"
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.control.normal_target_C",
+  "value": 24,
+  "state": "可配置",
+  "rule": "恢复时间、爬坡限制、实际控制步长、常规目标温度由原求解器读取。",
+  "ref": "settings21.py:244-253；cooling21.py:135-150,290-350",
+  "evidence": "spec.control.normal_target_C"
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.control.scenario_band_C.0",
+  "value": 22,
+  "state": "评价参数",
+  "rule": "判定室温越带，非直接改目标温度。",
+  "ref": "settings21.py:252；cooling21.py:305-364",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.control.scenario_band_C.1",
+  "value": 26,
+  "state": "评价参数",
+  "rule": "判定室温越带，非直接改目标温度。",
+  "ref": "settings21.py:252；cooling21.py:305-364",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.control.restore_tau_s",
+  "value": 180,
+  "state": "可配置",
+  "rule": "恢复时间、爬坡限制、实际控制步长、常规目标温度由原求解器读取。",
+  "ref": "settings21.py:244-253；cooling21.py:135-150,290-350",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.control.ramp_kWth_s",
+  "value": 160.0,
+  "state": "可配置",
+  "rule": "恢复时间、爬坡限制、实际控制步长、常规目标温度由原求解器读取。",
+  "ref": "settings21.py:244-253；cooling21.py:135-150,290-350",
+  "evidence": "spec.control.ramp_kWth_s"
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.control.q_initial",
+  "value": 0,
+  "state": "校验后被覆盖",
+  "rule": "配置通过范围校验。JP2 实际初态由顶层 initial 给定，二者冲突未拒绝。",
+  "ref": "settings21.py:254-257；facility.py:136-148,197-202",
+  "evidence": "spec.control.q_initial"
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.control.dt_s",
+  "value": 5,
+  "state": "可配置",
+  "rule": "恢复时间、爬坡限制、实际控制步长、常规目标温度由原求解器读取。",
+  "ref": "settings21.py:244-253；cooling21.py:135-150,290-350",
+  "evidence": "spec.control.dt_s"
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.control.refine_dt_s",
+  "value": 2.5,
+  "state": "仅校验",
+  "rule": "仅校验不超稳定步长，主路径实际步长为 dt_s。",
+  "ref": "settings21.py:245-251；cooling21.py:305-364",
+  "evidence": "spec.control.refine_dt_s"
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.control.recovery_tol_K",
+  "value": 0.1,
+  "state": "未参与当前求解",
+  "rule": "原控制模板携带，当前 JP2 所接专业求解未读取，修改会改变配置身份。",
+  "ref": "settings21.py:226,244-257；cooling21.py:248-364",
+  "evidence": "spec.control.recovery_tol_K"
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.control.recovery_tol_kWe",
+  "value": 1,
+  "state": "未参与当前求解",
+  "rule": "原控制模板携带，当前 JP2 所接专业求解未读取，修改会改变配置身份。",
+  "ref": "settings21.py:226,244-257；cooling21.py:248-364",
+  "evidence": "spec.control.recovery_tol_kWe"
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.control.hold_s",
+  "value": 300,
+  "state": "未参与当前求解",
+  "rule": "原控制模板携带，当前 JP2 所接专业求解未读取，修改会改变配置身份。",
+  "ref": "settings21.py:226,244-257；cooling21.py:248-364",
+  "evidence": "spec.control.hold_s"
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.control_mode",
+  "value": "A",
+  "state": "年度未接入",
+  "rule": "年度动作恒为空，实际标签 A。标签本身不能替代限电、设温、可用冷量动作，也不同于设备切换策略。",
+  "ref": "bridge.py:71；engine.py:40,91；cooling21.py:256-258,290-300",
+  "evidence": "spec.control_mode"
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.initial_preference",
+  "value": "DX",
+  "state": "条件生效",
+  "rule": "冷启动双冷源均不足且试算同量时的偏好，与实际 initial.mode 有别。",
+  "ref": "settings21.py:227-228；cooling21.py:63-69",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.strategies.fixed.center_C",
+  "value": 13,
+  "state": "条件生效",
+  "rule": "按顶层切换策略取温度门槛、迟滞宽度和进入温差裕量。",
+  "ref": "settings21.py:204-229；cooling21.py:42-55",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.strategies.fixed.half_band_K",
+  "value": 1,
+  "state": "条件生效",
+  "rule": "按顶层切换策略取温度门槛、迟滞宽度和进入温差裕量。",
+  "ref": "settings21.py:204-229；cooling21.py:42-55",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.strategies.fixed.entry_margin_K",
+  "value": 2,
+  "state": "条件生效",
+  "rule": "按顶层切换策略取温度门槛、迟滞宽度和进入温差裕量。",
+  "ref": "settings21.py:204-229；cooling21.py:42-55",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.strategies.fixed.cap_reentry_fraction",
+  "value": 0.005,
+  "state": "可覆盖默认值",
+  "rule": "按生效策略读取，省略时兼容默认 0.005，用于自然冷却复入。",
+  "ref": "settings21.py:217-225",
+  "evidence": "spec.strategies.fixed.cap_reentry_fraction"
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.strategies.capacity.entry_margin_K",
+  "value": 2,
+  "state": "条件生效",
+  "rule": "按顶层切换策略取温度门槛、迟滞宽度和进入温差裕量。",
+  "ref": "settings21.py:204-229；cooling21.py:42-55",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.strategies.capacity.cap_reentry_fraction",
+  "value": 0.005,
+  "state": "可覆盖默认值",
+  "rule": "按生效策略读取，省略时兼容默认 0.005，用于自然冷却复入。",
+  "ref": "settings21.py:217-225",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.weather_source",
+  "value": "synthetic_hourly_hold",
+  "state": "年度固定来源",
+  "rule": "改字段不会切换气象，实际锁定 2026 合成逐时数据及 SHA-256。",
+  "ref": "plant.py:13-15,32-51,62-84；engine.py:65",
+  "evidence": "spec.weather_source"
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.timezone",
+  "value": "+08:00",
+  "state": "接口边界",
+  "rule": "当前 ISO 时间显式要求 +08:00，与业务端统一。",
+  "ref": "facility.py:108-122；plant.py:59-62",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.start",
+  "value": "2029-01-01T00:00:00+08:00",
+  "state": "业务起点覆盖",
+  "rule": "读取时校验时间格式，实际取业务报告起点，建议检查冲突。",
+  "ref": "plant.py:25；engine.py:109；facility.py:128",
+  "evidence": "spec.start"
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.it_boundary",
+  "value": "site_IT_AC_input",
+  "state": "模型边界",
+  "rule": "单区、IT 交流输入、全部 IT 转为区内热量，仅研究情景。",
+  "ref": "facility.py:118-129；settings21.py:190-193",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "spec.parameter_role",
+  "value": "engineering_estimate",
+  "state": "来源说明",
+  "rule": "用于说明参数来源和适用口径，不直接计算功率。",
+  "ref": "facility.py:118-128；settings21.py:185-200",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "strategy",
+  "value": "fixed",
+  "state": "可配置",
+  "rule": "顶层 fixed 或 capacity 切换策略。",
+  "ref": "facility.py:128；settings21.py:186-190；cooling21.py:42-55",
+  "evidence": "mild_capacity"
+ },
+ {
+  "file": "site_D.json",
+  "path": "initial.T_C",
+  "value": 24.0,
+  "state": "可配置",
+  "rule": "四项共同决定首次热态；恢复时读断点。无初态时不自动冷启动。",
+  "ref": "facility.py:136-148,197-202；engine.py:109",
+  "evidence": "initial.T_C"
+ },
+ {
+  "file": "site_D.json",
+  "path": "initial.Q_prev_kW",
+  "value": 0.0,
+  "state": "可配置",
+  "rule": "四项共同决定首次热态；恢复时读断点。无初态时不自动冷启动。",
+  "ref": "facility.py:136-148,197-202；engine.py:109",
+  "evidence": "initial_Q"
+ },
+ {
+  "file": "site_D.json",
+  "path": "initial.mode",
+  "value": "DX",
+  "state": "可配置",
+  "rule": "四项共同决定首次热态；恢复时读断点。无初态时不自动冷启动。",
+  "ref": "facility.py:136-148,197-202；engine.py:109",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "initial.started",
+  "value": false,
+  "state": "可配置",
+  "rule": "四项共同决定首次热态；恢复时读断点。无初态时不自动冷启动。",
+  "ref": "facility.py:136-148,197-202；engine.py:109",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "plan.groups.network.0.id",
+  "value": "JP2-custom_example-network",
+  "state": "绑定一致性",
+  "rule": "物理组标识须唯一。",
+  "ref": "external.py:165-169",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "plan.groups.network.0.count",
+  "value": 7,
+  "state": "可配置",
+  "rule": "按数量及型号目录计入，也可同时去除型号并改填单台瓦数，或整组功率。",
+  "ref": "external.py:165-217,220-260",
+  "evidence": "plan.groups.network.0.count"
+ },
+ {
+  "file": "site_D.json",
+  "path": "plan.groups.network.0.device",
+  "value": "dell_z9864f_atis",
+  "state": "可配置",
+  "rule": "按数量及型号目录计入，也可同时去除型号并改填单台瓦数，或整组功率。",
+  "ref": "external.py:165-217,220-260",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "plan.groups.storage.0.id",
+  "value": "JP2-custom_example-storage",
+  "state": "绑定一致性",
+  "rule": "物理组标识须唯一。",
+  "ref": "external.py:165-169",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "plan.groups.storage.0.count",
+  "value": 7,
+  "state": "可配置",
+  "rule": "按数量及型号目录计入，也可同时去除型号并改填单台瓦数，或整组功率。",
+  "ref": "external.py:165-217,220-260",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "plan.groups.storage.0.device",
+  "value": "ibm_fs5300_12",
+  "state": "可配置",
+  "rule": "按数量及型号目录计入，也可同时去除型号并改填单台瓦数，或整组功率。",
+  "ref": "external.py:165-217,220-260",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "plan.groups.rack_it.0.id",
+  "value": "JP2-custom_example-rack_it",
+  "state": "绑定一致性",
+  "rule": "物理组标识须唯一。",
+  "ref": "external.py:165-169",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "plan.groups.rack_it.0.count",
+  "value": 7,
+  "state": "可配置",
+  "rule": "按数量及型号目录计入，也可同时去除型号并改填单台瓦数，或整组功率。",
+  "ref": "external.py:165-217,220-260",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "plan.groups.rack_it.0.device",
+  "value": "aten_kg0016_220",
+  "state": "可配置",
+  "rule": "按数量及型号目录计入，也可同时去除型号并改填单台瓦数，或整组功率。",
+  "ref": "external.py:165-217,220-260",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "eta_IT",
+  "value": 0.95,
+  "state": "可配置",
+  "rule": "显式送入双支路供电损耗计算，专业函数默认值被实际参数覆盖。",
+  "ref": "facility.py:126-127,206-212；psd.py:38-61",
+  "evidence": "eta_IT"
+ },
+ {
+  "file": "site_D.json",
+  "path": "eta_nonIT",
+  "value": 0.98,
+  "state": "可配置",
+  "rule": "显式送入双支路供电损耗计算，专业函数默认值被实际参数覆盖。",
+  "ref": "facility.py:126-127,206-212；psd.py:38-61",
+  "evidence": "eta_nonIT"
+ },
+ {
+  "file": "site_D.json",
+  "path": "aux_kW",
+  "value": 4.0,
+  "state": "可配置",
+  "rule": "固定辅助功率可改，且须覆盖照明和其他显热。原辅助模块面积法未接至该入口。",
+  "ref": "facility.py:130-132,204；auxiliary.py:37-50",
+  "evidence": "aux_kW"
+ },
+ {
+  "file": "site_D.json",
+  "path": "evidence",
+  "value": "JP2 synthetic planning only. Cooling v2.1.2 C_winter and Step1 JP-1.3.2, contracts/plant.md",
+  "state": "来源说明",
+  "rule": "用于说明参数来源和适用口径，不直接计算功率。",
+  "ref": "facility.py:118-128；settings21.py:185-200",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "conditioned_zones",
+  "value": 1,
+  "state": "模型边界",
+  "rule": "单区、IT 交流输入、全部 IT 转为区内热量，仅研究情景。",
+  "ref": "facility.py:118-129；settings21.py:190-193",
+  "evidence": "conditioned_zones"
+ },
+ {
+  "file": "site_D.json",
+  "path": "formal",
+  "value": false,
+  "state": "模型边界",
+  "rule": "单区、IT 交流输入、全部 IT 转为区内热量，仅研究情景。",
+  "ref": "facility.py:118-129；settings21.py:190-193",
+  "evidence": ""
+ },
+ {
+  "file": "site_D.json",
+  "path": "timezone",
+  "value": "+08:00",
+  "state": "接口边界",
+  "rule": "当前 ISO 时间显式要求 +08:00，与业务端统一。",
+  "ref": "facility.py:108-122；plant.py:59-62",
+  "evidence": ""
+ },
+ {
+  "file": "stress.json",
+  "path": "low",
+  "value": 0.9,
+  "state": "全局试验值",
+  "rule": "按 run 取倍率，仅作用于超档借用，缺键时回退 1。基准路径也读取同一文件。",
+  "ref": "engine.py 60–74",
+  "evidence": "stress_replay"
+ },
+ {
+  "file": "stress.json",
+  "path": "high",
+  "value": 1.1,
+  "state": "全局试验值",
+  "rule": "按 run 取倍率，仅作用于超档借用，缺键时回退 1。基准路径也读取同一文件。",
+  "ref": "engine.py 60–74",
+  "evidence": "stress_replay"
+ },
+ {
+  "file": "stress.json",
+  "path": "only_above",
+  "value": 64,
+  "state": "模型边界",
+  "rule": "须等于 64，统计分组另写有 64。应核对训练档案上界，避免换版本后脱节。",
+  "ref": "engine.py 63 / profiles.py 44–64",
+  "evidence": "stress"
+ },
+ {
+  "file": "stress.json",
+  "path": "method",
+  "value": "upper only",
+  "state": "未参与当前求解",
+  "rule": "仅登记设计。设置 disabled 也不会关闭上调。",
+  "ref": "engine.py 60–74",
+  "evidence": "stress"
+ }
+]

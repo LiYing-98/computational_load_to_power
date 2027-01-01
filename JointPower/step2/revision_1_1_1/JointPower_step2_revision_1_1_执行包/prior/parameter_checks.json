@@ -1,0 +1,519 @@
+{
+ "scope": "C, original business, static parser + B3 + training + professional facility + input parameter ledger only",
+ "coverage": {
+  "categories": {
+   "input": 171,
+   "contract": 54,
+   "metadata": 17,
+   "upstream": 111,
+   "model": 21,
+   "derived": 31,
+   "retired": 3,
+   "recommended": 1,
+   "experiment": 2
+  },
+  "references": 696,
+  "unique": 696,
+  "wrong_polarity": [
+   {
+    "parameter": "profiles.context.model_profile.config_revision",
+    "test": "H4.profiles.context.model_profile.config_revision.change",
+    "negative": true,
+    "expected": "reject: version/status",
+    "actual": "profiles.P0399.context.model_profile version/status=unknown expected registered version"
+   },
+   {
+    "parameter": "profiles.context.model_profile.model_id",
+    "test": "H4.profiles.context.model_profile.model_id.change",
+    "negative": true,
+    "expected": "reject: version/status",
+    "actual": "profiles.P0399.context.model_profile version/status=unknown expected registered version"
+   }
+  ]
+ },
+ "legal_joint_change": {
+  "Qwen/Qwen3-14B": {
+   "version": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+   "static": true,
+   "precision": "bfloat16",
+   "params_B": 14.0,
+   "shape": 40.0
+  },
+  "Qwen/Qwen3-8B": {
+   "version": "b968826d9c46dd6066d109eabc6255188de91218",
+   "static": true,
+   "precision": "bfloat16",
+   "params_B": 8.0,
+   "shape": 36.0
+  }
+ },
+ "unused_nested_basis": {
+  "accepted": true,
+  "static": true,
+  "profile_adopt": false,
+  "receipt": [
+   {
+    "path": "profiles.P0399.context.model_profile.basis.limit_W",
+    "raw": 1,
+    "effective": 1,
+    "status": "used",
+    "consumer": "catalog.resolve_profile",
+    "reason": "pre-run profile",
+    "unit": "1",
+    "source": "profiles.P0399.context.model_profile.basis.limit_W",
+    "group": "Mixed",
+    "scope": "1 instances",
+    "version": "95295bace2f96c86d87b42cdd4db260616ea9e164c783afde1e1d851d398948a",
+    "evidence": "selection.json.gz#Mixed",
+    "reference_row": "P0399",
+    "reference_sha256": "c58ef613f1a82d33b84511c9be1f5a34e849ba955d5f225f687fd85ac8d89281"
+   }
+  ]
+ },
+ "concurrency": {
+  "128": {
+   "k": 0.9606496369963422,
+   "derived": 64.0,
+   "raw": [
+    128,
+    128,
+    128
+   ]
+  },
+  "64": {
+   "k": 0.9599279754299829,
+   "derived": 32.0,
+   "raw": [
+    128,
+    128,
+    128
+   ]
+  }
+ },
+ "limits": {
+  "omitted": {
+   "limit_W": 1000,
+   "limit_source": "gpu_tdp_W",
+   "precap_W": 875.230729010486,
+   "used_W": 875.230729010486,
+   "Cp_W": 250.11489420431087
+  },
+  "None": {
+   "limit_W": 1000,
+   "limit_source": "gpu_tdp_W",
+   "precap_W": 875.230729010486,
+   "used_W": 875.230729010486,
+   "Cp_W": 250.11489420431087
+  },
+  "750": {
+   "limit_W": 750.0,
+   "limit_source": "limit_W",
+   "precap_W": 875.230729010486,
+   "used_W": 750.0,
+   "Cp_W": 250.11489420431087
+  },
+  "650": {
+   "limit_W": 650.0,
+   "limit_source": "limit_W",
+   "precap_W": 875.230729010486,
+   "used_W": 650.0,
+   "Cp_W": 250.11489420431087
+  },
+  "1000": {
+   "limit_W": 1000.0,
+   "limit_source": "limit_W",
+   "precap_W": 875.230729010486,
+   "used_W": 875.230729010486,
+   "Cp_W": 250.11489420431087
+  },
+  "0": "hosts_C.json hardware: hardware.limit_W=0 expected finite positive W",
+  "True": "hosts_C.json hardware: hardware.limit_W=True expected finite positive W"
+ },
+ "stress": {
+  "None": {
+   "63": [
+    "interpolation",
+    1.0,
+    716.1904219532877,
+    716.1904219532877
+   ],
+   "64": [
+    "exact",
+    1.0,
+    714.9913011105075,
+    714.9913011105075
+   ],
+   "65": [
+    "above",
+    1.0,
+    714.9913011105075,
+    714.9913011105075
+   ],
+   "128": [
+    "above",
+    1.0,
+    714.9913011105075,
+    714.9913011105075
+   ],
+   "1024": [
+    "above",
+    1.0,
+    714.9913011105075,
+    714.9913011105075
+   ]
+  },
+  "low": {
+   "63": [
+    "interpolation",
+    1.0,
+    716.1904219532877,
+    716.1904219532877
+   ],
+   "64": [
+    "exact",
+    1.0,
+    714.9913011105075,
+    714.9913011105075
+   ],
+   "65": [
+    "above",
+    0.9,
+    643.4921709994568,
+    643.4921709994568
+   ],
+   "128": [
+    "above",
+    0.9,
+    643.4921709994568,
+    643.4921709994568
+   ],
+   "1024": [
+    "above",
+    0.9,
+    643.4921709994568,
+    643.4921709994568
+   ]
+  },
+  "high": {
+   "63": [
+    "interpolation",
+    1.0,
+    716.1904219532877,
+    716.1904219532877
+   ],
+   "64": [
+    "exact",
+    1.0,
+    714.9913011105075,
+    714.9913011105075
+   ],
+   "65": [
+    "above",
+    1.1,
+    786.4904312215583,
+    750.0
+   ],
+   "128": [
+    "above",
+    1.1,
+    786.4904312215583,
+    750.0
+   ],
+   "1024": [
+    "above",
+    1.1,
+    786.4904312215583,
+    750.0
+   ]
+  }
+ },
+ "start_C": {
+  "24": 15.005264378628858,
+  "25": 15.045965083937269
+ },
+ "dtype_checks": {
+  "{'dtype': 'bf61'}": {
+   "accepted": true,
+   "static": true,
+   "kv_status": "unsupported_or_missing_dtype",
+   "kv_bytes": null,
+   "kv_source": "dtype",
+   "receipt": [
+    {
+     "path": "profiles.P0399.context.deployment_dtype.dtype",
+     "effective": "bf61",
+     "consumer": "features.resolve_source",
+     "status": "used"
+    }
+   ]
+  },
+  "{'kv-cache-dtype': 'bfloat16', 'dtype': 'fp8'}": {
+   "accepted": true,
+   "static": true,
+   "kv_status": "resolved",
+   "kv_bytes": 2,
+   "kv_source": "kv-cache-dtype",
+   "receipt": [
+    {
+     "path": "profiles.P0399.context.deployment_dtype.kv-cache-dtype",
+     "effective": "bfloat16",
+     "consumer": "features.resolve_source",
+     "status": "used"
+    },
+    {
+     "path": "profiles.P0399.context.deployment_dtype.dtype",
+     "effective": "fp8",
+     "consumer": "features.resolve_source",
+     "status": "used"
+    }
+   ]
+  },
+  "{'dtype': 'bfloat16'}": {
+   "accepted": true,
+   "static": true,
+   "kv_status": "resolved",
+   "kv_bytes": 2,
+   "kv_source": "dtype",
+   "receipt": [
+    {
+     "path": "profiles.P0399.context.deployment_dtype.dtype",
+     "effective": "bfloat16",
+     "consumer": "features.resolve_source",
+     "status": "used"
+    }
+   ]
+  }
+ },
+ "thermal_ledger": {
+  "A/compat750": {
+   "mode": [
+    "C1",
+    "used"
+   ],
+   "k_C": [
+    5,
+    "used"
+   ],
+   "components": [
+    null,
+    "used"
+   ]
+  },
+  "A/compat750_resume": {
+   "mode": [
+    "C1",
+    "used"
+   ],
+   "k_C": [
+    5,
+    "used"
+   ],
+   "components": [
+    null,
+    "used"
+   ]
+  },
+  "A/rated": {
+   "mode": [
+    "C1",
+    "used"
+   ],
+   "k_C": [
+    5,
+    "used"
+   ],
+   "components": [
+    null,
+    "used"
+   ]
+  },
+  "A/rated_resume": {
+   "mode": [
+    "C1",
+    "used"
+   ],
+   "k_C": [
+    5,
+    "used"
+   ],
+   "components": [
+    null,
+    "used"
+   ]
+  },
+  "A/stress_high750": {
+   "mode": [
+    "C1",
+    "used"
+   ],
+   "k_C": [
+    5,
+    "used"
+   ],
+   "components": [
+    null,
+    "used"
+   ]
+  },
+  "A/stress_low750": {
+   "mode": [
+    "C1",
+    "used"
+   ],
+   "k_C": [
+    5,
+    "used"
+   ],
+   "components": [
+    null,
+    "used"
+   ]
+  },
+  "B/compat750": {
+   "mode": [
+    "C1",
+    "used"
+   ],
+   "k_C": [
+    5,
+    "used"
+   ],
+   "components": [
+    null,
+    "used"
+   ]
+  },
+  "B/compat750_resume": {
+   "mode": [
+    "C1",
+    "used"
+   ],
+   "k_C": [
+    5,
+    "used"
+   ],
+   "components": [
+    null,
+    "used"
+   ]
+  },
+  "B/rated": {
+   "mode": [
+    "C1",
+    "used"
+   ],
+   "k_C": [
+    5,
+    "used"
+   ],
+   "components": [
+    null,
+    "used"
+   ]
+  },
+  "B/rated_resume": {
+   "mode": [
+    "C1",
+    "used"
+   ],
+   "k_C": [
+    5,
+    "used"
+   ],
+   "components": [
+    null,
+    "used"
+   ]
+  },
+  "B/stress_high750": {
+   "mode": [
+    "C1",
+    "used"
+   ],
+   "k_C": [
+    5,
+    "used"
+   ],
+   "components": [
+    null,
+    "used"
+   ]
+  },
+  "B/stress_low750": {
+   "mode": [
+    "C1",
+    "used"
+   ],
+   "k_C": [
+    5,
+    "used"
+   ],
+   "components": [
+    null,
+    "used"
+   ]
+  },
+  "C/compat750": {
+   "mode": [
+    "C1",
+    "used"
+   ],
+   "k_C": [
+    5,
+    "used"
+   ],
+   "components": [
+    null,
+    "used"
+   ]
+  },
+  "C/rated": {
+   "mode": [
+    "C1",
+    "used"
+   ],
+   "k_C": [
+    5,
+    "used"
+   ],
+   "components": [
+    null,
+    "used"
+   ]
+  },
+  "D/compat750": {
+   "mode": [
+    "C1",
+    "used"
+   ],
+   "k_C": [
+    5,
+    "used"
+   ],
+   "components": [
+    null,
+    "used"
+   ]
+  },
+  "D/rated": {
+   "mode": [
+    "C1",
+    "used"
+   ],
+   "k_C": [
+    5,
+    "used"
+   ],
+   "components": [
+    null,
+    "used"
+   ]
+  }
+ },
+ "metadata_marked_used": {
+  "hardware.residual.difference": 16,
+  "site.plan.groups.network.0.id": 16,
+  "site.plan.groups.storage.0.id": 16,
+  "site.plan.groups.rack_it.0.id": 16
+ }
+}

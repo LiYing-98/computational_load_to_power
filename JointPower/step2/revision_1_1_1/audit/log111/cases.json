@@ -1,0 +1,3026 @@
+[
+ {
+  "id": "LOG-01/reference/missing",
+  "expected": "reject:missing",
+  "actual": {
+   "entries": [
+    "sealed",
+    "ordinary",
+    "diagnostic",
+    "resume",
+    "offline"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 0.0767016,
+   "reasons": [
+    "complete.json fields ['lock']",
+    "complete.json fields ['lock']",
+    "complete.json fields ['lock']",
+    "complete.json fields ['lock']",
+    "complete.json fields ['lock']"
+   ]
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-01/reference/missing"
+ },
+ {
+  "id": "LOG-01/reference/surplus",
+  "expected": "reject:surplus",
+  "actual": {
+   "entries": [
+    "sealed",
+    "ordinary",
+    "diagnostic",
+    "resume",
+    "offline"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 0.0502942,
+   "reasons": [
+    "complete.json fields ['note']",
+    "complete.json fields ['note']",
+    "complete.json fields ['note']",
+    "complete.json fields ['note']",
+    "complete.json fields ['note']"
+   ]
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-01/reference/surplus"
+ },
+ {
+  "id": "LOG-01/reference/duplicate",
+  "expected": "reject:duplicate",
+  "actual": {
+   "entries": [
+    "sealed",
+    "ordinary",
+    "diagnostic",
+    "resume",
+    "offline"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 0.0503283,
+   "reasons": [
+    "complete.json: duplicate key",
+    "complete.json: duplicate key",
+    "complete.json: duplicate key",
+    "complete.json: duplicate key",
+    "complete.json: duplicate key"
+   ]
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-01/reference/duplicate"
+ },
+ {
+  "id": "LOG-01/reference/bad_version",
+  "expected": "reject:bad_version",
+  "actual": {
+   "entries": [
+    "sealed",
+    "ordinary",
+    "diagnostic",
+    "resume",
+    "offline"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 0.052952,
+   "reasons": [
+    "complete.json completion version expected 'JP2R-state-4' found 'JP2R-state-3'",
+    "complete.json completion version expected 'JP2R-state-4' found 'JP2R-state-3'",
+    "complete.json completion version expected 'JP2R-state-4' found 'JP2R-state-3'",
+    "complete.json completion version expected 'JP2R-state-4' found 'JP2R-state-3'",
+    "complete.json completion version expected 'JP2R-state-4' found 'JP2R-state-3'"
+   ]
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-01/reference/bad_version"
+ },
+ {
+  "id": "LOG-01/reference/bad_run",
+  "expected": "reject:bad_run",
+  "actual": {
+   "entries": [
+    "sealed",
+    "ordinary",
+    "diagnostic",
+    "resume",
+    "offline"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 2.7179665,
+   "reasons": [
+    "complete.json run_id expected '344b4ac2dee347e0877437fb7055e916' found '00000000000000000000000000000000'",
+    "complete.json run_id expected '344b4ac2dee347e0877437fb7055e916' found '00000000000000000000000000000000'",
+    "complete.json run_id expected '344b4ac2dee347e0877437fb7055e916' found '00000000000000000000000000000000'",
+    "complete.json run_id expected '344b4ac2dee347e0877437fb7055e916' found '00000000000000000000000000000000'",
+    "complete.json run_id expected '344b4ac2dee347e0877437fb7055e916' found '00000000000000000000000000000000'"
+   ]
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-01/reference/bad_run"
+ },
+ {
+  "id": "LOG-01/reference/bad_lock",
+  "expected": "reject:bad_lock",
+  "actual": {
+   "entries": [
+    "sealed",
+    "ordinary",
+    "diagnostic",
+    "resume",
+    "offline"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 2.4222403,
+   "reasons": [
+    "complete.json lock expected 'b365f0643b0bdee949081eb7b18fc3adff5d6669f2895566bb7d14c54fd8673f' found 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'",
+    "complete.json lock expected 'b365f0643b0bdee949081eb7b18fc3adff5d6669f2895566bb7d14c54fd8673f' found 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'",
+    "complete.json lock expected 'b365f0643b0bdee949081eb7b18fc3adff5d6669f2895566bb7d14c54fd8673f' found 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'",
+    "complete.json lock expected 'b365f0643b0bdee949081eb7b18fc3adff5d6669f2895566bb7d14c54fd8673f' found 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'",
+    "complete.json lock expected 'b365f0643b0bdee949081eb7b18fc3adff5d6669f2895566bb7d14c54fd8673f' found 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'"
+   ]
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-01/reference/bad_lock"
+ },
+ {
+  "id": "LOG-01/reference/bad_seal",
+  "expected": "reject:bad_seal",
+  "actual": {
+   "entries": [
+    "sealed",
+    "ordinary",
+    "diagnostic",
+    "resume",
+    "offline"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 0.1695167,
+   "reasons": [
+    "integrity seal.json expected 0000000000000000000000000000000000000000000000000000000000000000 found 975a4d70832d661efc1ef3747280ed30f0f8654392dec6da6f84444acf90d238",
+    "integrity seal.json expected 0000000000000000000000000000000000000000000000000000000000000000 found 975a4d70832d661efc1ef3747280ed30f0f8654392dec6da6f84444acf90d238",
+    "integrity seal.json expected 0000000000000000000000000000000000000000000000000000000000000000 found 975a4d70832d661efc1ef3747280ed30f0f8654392dec6da6f84444acf90d238",
+    "integrity seal.json expected 0000000000000000000000000000000000000000000000000000000000000000 found 975a4d70832d661efc1ef3747280ed30f0f8654392dec6da6f84444acf90d238",
+    "complete.json seal expected '975a4d70832d661efc1ef3747280ed30f0f8654392dec6da6f84444acf90d238' found '0000000000000000000000000000000000000000000000000000000000000000'"
+   ]
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-01/reference/bad_seal"
+ },
+ {
+  "id": "LOG-01/reference/bad_status",
+  "expected": "reject:bad_status",
+  "actual": {
+   "entries": [
+    "sealed",
+    "ordinary",
+    "diagnostic",
+    "resume",
+    "offline"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 0.0409595,
+   "reasons": [
+    "complete.json status expected 'complete' found 'partial'",
+    "complete.json status expected 'complete' found 'partial'",
+    "complete.json status expected 'complete' found 'partial'",
+    "complete.json status expected 'complete' found 'partial'",
+    "complete.json status expected 'complete' found 'partial'"
+   ]
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-01/reference/bad_status"
+ },
+ {
+  "id": "LOG-01/reference/nonfinite",
+  "expected": "reject:nonfinite",
+  "actual": {
+   "entries": [
+    "sealed",
+    "ordinary",
+    "diagnostic",
+    "resume",
+    "offline"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 0.0623518,
+   "reasons": [
+    "complete.json: nonfinite",
+    "complete.json: nonfinite",
+    "complete.json: nonfinite",
+    "complete.json: nonfinite",
+    "complete.json: nonfinite"
+   ]
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-01/reference/nonfinite"
+ },
+ {
+  "id": "LOG-01/reference/overflow",
+  "expected": "reject:overflow",
+  "actual": {
+   "entries": [
+    "sealed",
+    "ordinary",
+    "diagnostic",
+    "resume",
+    "offline"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 0.0599296,
+   "reasons": [
+    "complete.json: nonfinite",
+    "complete.json: nonfinite",
+    "complete.json: nonfinite",
+    "complete.json: nonfinite",
+    "complete.json: nonfinite"
+   ]
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-01/reference/overflow"
+ },
+ {
+  "id": "LOG-01/reference/object_as_flag",
+  "expected": "reject:object_as_flag",
+  "actual": {
+   "entries": [
+    "sealed",
+    "ordinary",
+    "diagnostic",
+    "resume",
+    "offline"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 0.0271716,
+   "reasons": [
+    "complete.json energy_complete Boolean",
+    "complete.json energy_complete Boolean",
+    "complete.json energy_complete Boolean",
+    "complete.json energy_complete Boolean",
+    "complete.json energy_complete Boolean"
+   ]
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-01/reference/object_as_flag"
+ },
+ {
+  "id": "LOG-01/reference/old_cp",
+  "expected": "reject:old_cp",
+  "actual": {
+   "entries": [
+    "resume_450"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 0.0247769,
+   "reasons": [
+    "checkpoint version mismatch, require JP2R-state-4"
+   ]
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-01/reference/old_cp"
+ },
+ {
+  "id": "LOG-02/reference/one",
+  "expected": "reject:energy_complete",
+  "actual": {
+   "entries": [
+    "sealed",
+    "ordinary",
+    "diagnostic",
+    "resume",
+    "offline"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 0.0303792,
+   "reasons": [
+    "complete.json energy_complete Boolean",
+    "complete.json energy_complete Boolean",
+    "complete.json energy_complete Boolean",
+    "complete.json energy_complete Boolean",
+    "complete.json energy_complete Boolean"
+   ]
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-02/reference/one"
+ },
+ {
+  "id": "LOG-02/reference/float",
+  "expected": "reject:energy_complete",
+  "actual": {
+   "entries": [
+    "sealed",
+    "ordinary",
+    "diagnostic",
+    "resume",
+    "offline"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 0.0291143,
+   "reasons": [
+    "complete.json energy_complete Boolean",
+    "complete.json energy_complete Boolean",
+    "complete.json energy_complete Boolean",
+    "complete.json energy_complete Boolean",
+    "complete.json energy_complete Boolean"
+   ]
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-02/reference/float"
+ },
+ {
+  "id": "LOG-02/reference/string",
+  "expected": "reject:energy_complete",
+  "actual": {
+   "entries": [
+    "sealed",
+    "ordinary",
+    "diagnostic",
+    "resume",
+    "offline"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 0.0307737,
+   "reasons": [
+    "complete.json energy_complete Boolean",
+    "complete.json energy_complete Boolean",
+    "complete.json energy_complete Boolean",
+    "complete.json energy_complete Boolean",
+    "complete.json energy_complete Boolean"
+   ]
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-02/reference/string"
+ },
+ {
+  "id": "LOG-02/reference/null",
+  "expected": "reject:energy_complete",
+  "actual": {
+   "entries": [
+    "sealed",
+    "ordinary",
+    "diagnostic",
+    "resume",
+    "offline"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 0.068608,
+   "reasons": [
+    "complete.json energy_complete Boolean",
+    "complete.json energy_complete Boolean",
+    "complete.json energy_complete Boolean",
+    "complete.json energy_complete Boolean",
+    "complete.json energy_complete Boolean"
+   ]
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-02/reference/null"
+ },
+ {
+  "id": "LOG-02/reference/false",
+  "expected": "reject:energy_complete",
+  "actual": {
+   "entries": [
+    "sealed",
+    "ordinary",
+    "diagnostic",
+    "resume",
+    "offline"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 2.6537213,
+   "reasons": [
+    "complete.json energy_complete expected True found False",
+    "complete.json energy_complete expected True found False",
+    "complete.json energy_complete expected True found False",
+    "complete.json energy_complete expected True found False",
+    "complete.json energy_complete expected True found False"
+   ]
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-02/reference/false"
+ },
+ {
+  "id": "LOG-03/reference/live",
+  "expected": {
+   "center_kWh": 15.005264378628858,
+   "points": [
+    4
+   ]
+  },
+  "actual": {
+   "entries": [
+    "simulate",
+    "ordinary"
+   ],
+   "accepted": true,
+   "pid": 13668,
+   "elapsed_s": 6.0781881,
+   "run_id": "344b4ac2dee347e0877437fb7055e916",
+   "center_kWh": 15.005264378628858,
+   "points": [
+    4
+   ],
+   "energy_complete": true,
+   "thermal_complete": true,
+   "missing": [],
+   "finalized_later": false
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-03/reference/live"
+ },
+ {
+  "id": "LOG-05/reference/after_pointer",
+  "expected": {
+   "mode": "after_pointer",
+   "center_kWh": 15.005264378628858
+  },
+  "actual": {
+   "entries": [
+    "resume"
+   ],
+   "accepted": true,
+   "pid": 13668,
+   "elapsed_s": 3.1206281,
+   "run_id": "77165a09279143979afc8a60b19bd0eb",
+   "center_kWh": 15.005264378628858,
+   "points": [],
+   "energy_complete": true,
+   "thermal_complete": true,
+   "missing": [
+    "timing_0.json"
+   ],
+   "finalized_later": true
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-05/reference/after_pointer"
+ },
+ {
+  "id": "LOG-05/reference/missing_complete",
+  "expected": {
+   "mode": "missing_complete",
+   "center_kWh": 15.005264378628858
+  },
+  "actual": {
+   "entries": [
+    "resume"
+   ],
+   "accepted": true,
+   "pid": 13668,
+   "elapsed_s": 4.2620569,
+   "run_id": "344b4ac2dee347e0877437fb7055e916",
+   "center_kWh": 15.005264378628858,
+   "points": [
+    4
+   ],
+   "energy_complete": true,
+   "thermal_complete": true,
+   "missing": [],
+   "finalized_later": false
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-05/reference/missing_complete"
+ },
+ {
+  "id": "LOG-05/reference/finalize",
+  "expected": {
+   "mode": "finalize",
+   "center_kWh": 15.005264378628858
+  },
+  "actual": {
+   "entries": [
+    "resume"
+   ],
+   "accepted": true,
+   "pid": 13668,
+   "elapsed_s": 3.5873747,
+   "run_id": "55044dae6e924083895ae89024aadd8e",
+   "center_kWh": 15.005264378628858,
+   "points": [
+    4
+   ],
+   "energy_complete": true,
+   "thermal_complete": true,
+   "missing": [],
+   "finalized_later": true
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-05/reference/finalize"
+ },
+ {
+  "id": "LOG-05/reference/duplicate_resume",
+  "expected": "reject:duplicate_resume",
+  "actual": {
+   "entries": [
+    "resume"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 0.9753092,
+   "reasons": [
+    "sealed output"
+   ]
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-05/reference/duplicate_resume"
+ },
+ {
+  "id": "LOG-05/reference/first_last",
+  "expected": {
+   "mode": "first_last",
+   "center_kWh": 15.005264378628858
+  },
+  "actual": {
+   "entries": [
+    "first",
+    "last"
+   ],
+   "accepted": true,
+   "pid": 13668,
+   "elapsed_s": 2.685059,
+   "run_id": "344b4ac2dee347e0877437fb7055e916",
+   "center_kWh": 15.005264378628858,
+   "points": [
+    4
+   ],
+   "energy_complete": true,
+   "thermal_complete": true,
+   "missing": [],
+   "finalized_later": false
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-05/reference/first_last"
+ },
+ {
+  "id": "LOG-05/reference/sealed_missing_timing",
+  "expected": "reject:sealed_missing_timing",
+  "actual": {
+   "entries": [
+    "resume"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 1.7115144,
+   "reasons": [
+    "missing or foreign timing_0.json"
+   ]
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-05/reference/sealed_missing_timing"
+ },
+ {
+  "id": "LOG-05/reference/seal_corrupt",
+  "expected": "reject:seal_corrupt",
+  "actual": {
+   "entries": [
+    "resume"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 1.5238822,
+   "reasons": [
+    "integrity hour.csv expected 2228e723d8266f62183964c9a9f86c1bd1213a2330ee2137b71b62b032d5eff5 found b3d71091a31b72ec52ed4aa5aa674f5f74ce43ce09e183f0d6d3cef0e818ea29"
+   ]
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-05/reference/seal_corrupt"
+ },
+ {
+  "id": "LOG-02/combined/one",
+  "expected": "reject:energy_complete",
+  "actual": {
+   "entries": [
+    "sealed",
+    "ordinary",
+    "diagnostic",
+    "resume",
+    "offline"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 0.0675723,
+   "reasons": [
+    "complete.json energy_complete Boolean",
+    "complete.json energy_complete Boolean",
+    "complete.json energy_complete Boolean",
+    "complete.json energy_complete Boolean",
+    "complete.json energy_complete Boolean"
+   ]
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-02/combined/one"
+ },
+ {
+  "id": "LOG-02/combined/float",
+  "expected": "reject:energy_complete",
+  "actual": {
+   "entries": [
+    "sealed",
+    "ordinary",
+    "diagnostic",
+    "resume",
+    "offline"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 0.2594557,
+   "reasons": [
+    "complete.json energy_complete Boolean",
+    "complete.json energy_complete Boolean",
+    "complete.json energy_complete Boolean",
+    "complete.json energy_complete Boolean",
+    "complete.json energy_complete Boolean"
+   ]
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-02/combined/float"
+ },
+ {
+  "id": "LOG-02/combined/string",
+  "expected": "reject:energy_complete",
+  "actual": {
+   "entries": [
+    "sealed",
+    "ordinary",
+    "diagnostic",
+    "resume",
+    "offline"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 0.0918733,
+   "reasons": [
+    "complete.json energy_complete Boolean",
+    "complete.json energy_complete Boolean",
+    "complete.json energy_complete Boolean",
+    "complete.json energy_complete Boolean",
+    "complete.json energy_complete Boolean"
+   ]
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-02/combined/string"
+ },
+ {
+  "id": "LOG-02/combined/null",
+  "expected": "reject:energy_complete",
+  "actual": {
+   "entries": [
+    "sealed",
+    "ordinary",
+    "diagnostic",
+    "resume",
+    "offline"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 0.1188286,
+   "reasons": [
+    "complete.json energy_complete Boolean",
+    "complete.json energy_complete Boolean",
+    "complete.json energy_complete Boolean",
+    "complete.json energy_complete Boolean",
+    "complete.json energy_complete Boolean"
+   ]
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-02/combined/null"
+ },
+ {
+  "id": "LOG-02/combined/false",
+  "expected": "reject:energy_complete",
+  "actual": {
+   "entries": [
+    "sealed",
+    "ordinary",
+    "diagnostic",
+    "resume",
+    "offline"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 4.2476795,
+   "reasons": [
+    "complete.json energy_complete expected True found False",
+    "complete.json energy_complete expected True found False",
+    "complete.json energy_complete expected True found False",
+    "complete.json energy_complete expected True found False",
+    "complete.json energy_complete expected True found False"
+   ]
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-02/combined/false"
+ },
+ {
+  "id": "LOG-03/combined/live",
+  "expected": {
+   "center_kWh": 15.776096517406021,
+   "points": [
+    1,
+    4
+   ]
+  },
+  "actual": {
+   "entries": [
+    "resume_450",
+    "ordinary"
+   ],
+   "accepted": true,
+   "pid": 13668,
+   "elapsed_s": 6.1459117,
+   "run_id": "f7a7bcb7063d463595c6e20366a3f725",
+   "center_kWh": 15.776096517406021,
+   "points": [
+    1,
+    4
+   ],
+   "energy_complete": true,
+   "thermal_complete": true,
+   "missing": [],
+   "finalized_later": false
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-03/combined/live"
+ },
+ {
+  "id": "LOG-05/combined/after_pointer",
+  "expected": {
+   "mode": "after_pointer",
+   "center_kWh": 15.776096517406021
+  },
+  "actual": {
+   "entries": [
+    "resume"
+   ],
+   "accepted": true,
+   "pid": 13668,
+   "elapsed_s": 4.4501938,
+   "run_id": "f7a7bcb7063d463595c6e20366a3f725",
+   "center_kWh": 15.776096517406021,
+   "points": [
+    1
+   ],
+   "energy_complete": true,
+   "thermal_complete": true,
+   "missing": [
+    "timing_450.json",
+    "recovery_450.json"
+   ],
+   "finalized_later": true
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-05/combined/after_pointer"
+ },
+ {
+  "id": "LOG-05/combined/missing_complete",
+  "expected": {
+   "mode": "missing_complete",
+   "center_kWh": 15.776096517406021
+  },
+  "actual": {
+   "entries": [
+    "resume"
+   ],
+   "accepted": true,
+   "pid": 13668,
+   "elapsed_s": 5.7707533,
+   "run_id": "f7a7bcb7063d463595c6e20366a3f725",
+   "center_kWh": 15.776096517406021,
+   "points": [
+    1,
+    4
+   ],
+   "energy_complete": true,
+   "thermal_complete": true,
+   "missing": [],
+   "finalized_later": false
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-05/combined/missing_complete"
+ },
+ {
+  "id": "LOG-05/combined/finalize",
+  "expected": {
+   "mode": "finalize",
+   "center_kWh": 15.776096517406021
+  },
+  "actual": {
+   "entries": [
+    "resume"
+   ],
+   "accepted": true,
+   "pid": 13668,
+   "elapsed_s": 4.9104175,
+   "run_id": "f7a7bcb7063d463595c6e20366a3f725",
+   "center_kWh": 15.776096517406021,
+   "points": [
+    1,
+    4
+   ],
+   "energy_complete": true,
+   "thermal_complete": true,
+   "missing": [],
+   "finalized_later": true
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-05/combined/finalize"
+ },
+ {
+  "id": "LOG-05/combined/duplicate_resume",
+  "expected": "reject:duplicate_resume",
+  "actual": {
+   "entries": [
+    "resume"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 1.054595,
+   "reasons": [
+    "sealed output"
+   ]
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-05/combined/duplicate_resume"
+ },
+ {
+  "id": "LOG-05/combined/first_last",
+  "expected": {
+   "mode": "first_last",
+   "center_kWh": 15.776096517406021
+  },
+  "actual": {
+   "entries": [
+    "first",
+    "last"
+   ],
+   "accepted": true,
+   "pid": 13668,
+   "elapsed_s": 2.9229607,
+   "run_id": "f7a7bcb7063d463595c6e20366a3f725",
+   "center_kWh": 15.776096517406021,
+   "points": [
+    1,
+    4
+   ],
+   "energy_complete": true,
+   "thermal_complete": true,
+   "missing": [],
+   "finalized_later": false
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-05/combined/first_last"
+ },
+ {
+  "id": "LOG-05/combined/rollback",
+  "expected": "reject:rollback",
+  "actual": {
+   "entries": [
+    "resume_old"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 0.0094655,
+   "reasons": [
+    "uncommitted or altered checkpoint path 450.json"
+   ]
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-05/combined/rollback"
+ },
+ {
+  "id": "LOG-05/combined/pause_terminal",
+  "expected": {
+   "mode": "pause_terminal",
+   "center_kWh": 15.776096517406021
+  },
+  "actual": {
+   "entries": [
+    "resume"
+   ],
+   "accepted": true,
+   "pid": 13668,
+   "elapsed_s": 5.2273351,
+   "run_id": "f7a7bcb7063d463595c6e20366a3f725",
+   "center_kWh": 15.776096517406021,
+   "points": [
+    1,
+    4
+   ],
+   "energy_complete": true,
+   "thermal_complete": true,
+   "missing": [],
+   "finalized_later": true
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-05/combined/pause_terminal"
+ },
+ {
+  "id": "LOG-05/combined/sealed_missing_timing",
+  "expected": "reject:sealed_missing_timing",
+  "actual": {
+   "entries": [
+    "resume"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 2.0267978,
+   "reasons": [
+    "missing or foreign timing_0.json"
+   ]
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-05/combined/sealed_missing_timing"
+ },
+ {
+  "id": "LOG-05/combined/seal_corrupt",
+  "expected": "reject:seal_corrupt",
+  "actual": {
+   "entries": [
+    "resume"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 1.8927905,
+   "reasons": [
+    "integrity hour.csv expected 6db347b8b530e2f7f531da7c255e22eb8b339c8f7c5823ad5a06149635386bd2 found 407efe25b5ee08d55be2a27e989007c823a467d26056f76ccbd549215a9a259f"
+   ]
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-05/combined/seal_corrupt"
+ },
+ {
+  "id": "LOG-02/unknown/zero",
+  "expected": "reject:energy_complete",
+  "actual": {
+   "entries": [
+    "sealed",
+    "ordinary",
+    "diagnostic",
+    "resume",
+    "offline"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 0.0524375,
+   "reasons": [
+    "complete.json energy_complete Boolean",
+    "complete.json energy_complete Boolean",
+    "complete.json energy_complete Boolean",
+    "complete.json energy_complete Boolean",
+    "complete.json energy_complete Boolean"
+   ]
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-02/unknown/zero"
+ },
+ {
+  "id": "LOG-02/unknown/normal",
+  "expected": "reject:incomplete",
+  "actual": {
+   "entries": [
+    "normal"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 0.597493,
+   "reasons": [
+    "incomplete: request diagnostic=True"
+   ]
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-02/unknown/normal"
+ },
+ {
+  "id": "LOG-02/unknown/diagnostic",
+  "expected": {
+   "energy_complete": false,
+   "thermal_complete": true
+  },
+  "actual": {
+   "entries": [
+    "diagnostic"
+   ],
+   "accepted": true,
+   "pid": 13668,
+   "elapsed_s": 0.9391449,
+   "run_id": "2b553b996207487e954b9c11cba3be9b",
+   "center_kWh": null,
+   "points": [
+    4
+   ],
+   "energy_complete": false,
+   "thermal_complete": true,
+   "missing": [],
+   "finalized_later": false
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-02/unknown/diagnostic"
+ },
+ {
+  "id": "LOG-02/invalid_thermal/zero",
+  "expected": "reject:energy_complete",
+  "actual": {
+   "entries": [
+    "sealed",
+    "ordinary",
+    "diagnostic",
+    "resume",
+    "offline"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 0.0545834,
+   "reasons": [
+    "complete.json energy_complete Boolean",
+    "complete.json energy_complete Boolean",
+    "complete.json energy_complete Boolean",
+    "complete.json energy_complete Boolean",
+    "complete.json energy_complete Boolean"
+   ]
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-02/invalid_thermal/zero"
+ },
+ {
+  "id": "LOG-02/invalid_thermal/normal",
+  "expected": "reject:incomplete",
+  "actual": {
+   "entries": [
+    "normal"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 0.2602375,
+   "reasons": [
+    "incomplete: request diagnostic=True"
+   ]
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-02/invalid_thermal/normal"
+ },
+ {
+  "id": "LOG-02/invalid_thermal/diagnostic",
+  "expected": {
+   "energy_complete": false,
+   "thermal_complete": false
+  },
+  "actual": {
+   "entries": [
+    "diagnostic"
+   ],
+   "accepted": true,
+   "pid": 13668,
+   "elapsed_s": 0.669074,
+   "run_id": "67d56b0e3d2444919b29b1ab8ad1e953",
+   "center_kWh": null,
+   "points": [
+    1
+   ],
+   "energy_complete": false,
+   "thermal_complete": false,
+   "missing": [],
+   "finalized_later": false
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-02/invalid_thermal/diagnostic"
+ },
+ {
+  "id": "LOG-04/postwrite/dummy",
+  "expected": "reject:dummy",
+  "actual": {
+   "entries": [
+    "resume_with_write_hook"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 5.06067,
+   "reasons": [
+    "integrity timing_450.json expected 6b46ea7d0b4b2a8ac8791dd118f1158cd4f7b9ca1fa86f6c7798b449f1b21951 found 9fd8cccd38fe48a47a1d4c7fc6ab6cf388eaba0ae087d292b705d63db254a6ca"
+   ],
+   "target": "timing_450.json",
+   "before": "6b46ea7d0b4b2a8ac8791dd118f1158cd4f7b9ca1fa86f6c7798b449f1b21951",
+   "after": "9fd8cccd38fe48a47a1d4c7fc6ab6cf388eaba0ae087d292b705d63db254a6ca"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/postwrite/dummy"
+ },
+ {
+  "id": "LOG-04/postwrite/L",
+  "expected": "reject:L",
+  "actual": {
+   "entries": [
+    "resume_with_write_hook"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 5.369315,
+   "reasons": [
+    "integrity timing_450.json expected 96bb989b34da4016d97a6e2c7fc2f2c12637a79a806913663c73fcfe959b85ef found 6ca9f187db47d3e150ea12e0eedeb5459eadcd0d4be2d4f274d8073c3b6b4b49"
+   ],
+   "target": "timing_450.json",
+   "before": "96bb989b34da4016d97a6e2c7fc2f2c12637a79a806913663c73fcfe959b85ef",
+   "after": "6ca9f187db47d3e150ea12e0eedeb5459eadcd0d4be2d4f274d8073c3b6b4b49"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/postwrite/L"
+ },
+ {
+  "id": "LOG-04/postwrite/B_rows",
+  "expected": "reject:B_rows",
+  "actual": {
+   "entries": [
+    "resume_with_write_hook"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 5.9744122,
+   "reasons": [
+    "integrity timing_450.json expected ef2268de4737455a2fdaa5ffa9a11cca18232d4ae9328afb054cca8c28ea7265 found 89908b6a98d3649e232d35a000bd81eae847749042664d3a554f132b6bca6d68"
+   ],
+   "target": "timing_450.json",
+   "before": "ef2268de4737455a2fdaa5ffa9a11cca18232d4ae9328afb054cca8c28ea7265",
+   "after": "89908b6a98d3649e232d35a000bd81eae847749042664d3a554f132b6bca6d68"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/postwrite/B_rows"
+ },
+ {
+  "id": "LOG-04/postwrite/pid",
+  "expected": "reject:pid",
+  "actual": {
+   "entries": [
+    "resume_with_write_hook"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 5.0959226,
+   "reasons": [
+    "integrity timing_450.json expected 01fce3860f5601f795e890a6a271a3e193df785b0f5be776ddf577e0ced08c5c found 4da28c14996b2be5574a48a3464d7f0cc5cf5592326950a40bd6c7b6c511f6e7"
+   ],
+   "target": "timing_450.json",
+   "before": "01fce3860f5601f795e890a6a271a3e193df785b0f5be776ddf577e0ced08c5c",
+   "after": "4da28c14996b2be5574a48a3464d7f0cc5cf5592326950a40bd6c7b6c511f6e7"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/postwrite/pid"
+ },
+ {
+  "id": "LOG-04/postwrite/start",
+  "expected": "reject:start",
+  "actual": {
+   "entries": [
+    "resume_with_write_hook"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 5.0781145,
+   "reasons": [
+    "integrity timing_450.json expected 019db675d4dd780695d9e9bab01558136a3fc589261baeb562153d5fd199ae5a found 410220996ff09bd8ea6535f61ca4c3217af495f8d4765d712b5959074698d816"
+   ],
+   "target": "timing_450.json",
+   "before": "019db675d4dd780695d9e9bab01558136a3fc589261baeb562153d5fd199ae5a",
+   "after": "410220996ff09bd8ea6535f61ca4c3217af495f8d4765d712b5959074698d816"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/postwrite/start"
+ },
+ {
+  "id": "LOG-04/postwrite/missing",
+  "expected": "reject:missing",
+  "actual": {
+   "entries": [
+    "resume_with_write_hook"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 5.0854037,
+   "reasons": [
+    "integrity timing_450.json expected 6db471daa4207fa5ac0be9998b4c721b87837ecad5b3d1114659fe4fac606091 found 942bc092eca05dbd2c1e30658a4073b28023f8ef80ddd2e3000e5f2a2fbc7438"
+   ],
+   "target": "timing_450.json",
+   "before": "6db471daa4207fa5ac0be9998b4c721b87837ecad5b3d1114659fe4fac606091",
+   "after": "942bc092eca05dbd2c1e30658a4073b28023f8ef80ddd2e3000e5f2a2fbc7438"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/postwrite/missing"
+ },
+ {
+  "id": "LOG-04/postwrite/duplicate",
+  "expected": "reject:duplicate",
+  "actual": {
+   "entries": [
+    "resume_with_write_hook"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 5.515741,
+   "reasons": [
+    "unregistered process record ['timing_451.json']"
+   ],
+   "target": "timing_451.json",
+   "before": null,
+   "after": "d825958237a848fde2f881c0c8c1ef50799ba01602dfb02cc36c3e93c676e8e6"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/postwrite/duplicate"
+ },
+ {
+  "id": "LOG-04/postwrite/negative",
+  "expected": "reject:negative",
+  "actual": {
+   "entries": [
+    "resume_with_write_hook"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 6.1906181,
+   "reasons": [
+    "integrity timing_450.json expected 35467dd75f70fb8933625deb3a121f691f65c5b8954d8fccdf711849e03ce33f found c91cc14fde23fbfca3be911e14b309650626146c0e854048916f7a845743fb2d"
+   ],
+   "target": "timing_450.json",
+   "before": "35467dd75f70fb8933625deb3a121f691f65c5b8954d8fccdf711849e03ce33f",
+   "after": "c91cc14fde23fbfca3be911e14b309650626146c0e854048916f7a845743fb2d"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/postwrite/negative"
+ },
+ {
+  "id": "LOG-04/postwrite/duplicate_key",
+  "expected": "reject:duplicate_key",
+  "actual": {
+   "entries": [
+    "resume_with_write_hook"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 6.0629386,
+   "reasons": [
+    "integrity timing_450.json expected 542ca94ba0593f498ca185c09b2a42f148ca15a772ea4c1eee95acba2389c087 found 9b7c38807cdc2d5931f774122885f85f8e2b36eb5d77d2bb2986bcdb1de36ef2"
+   ],
+   "target": "timing_450.json",
+   "before": "542ca94ba0593f498ca185c09b2a42f148ca15a772ea4c1eee95acba2389c087",
+   "after": "9b7c38807cdc2d5931f774122885f85f8e2b36eb5d77d2bb2986bcdb1de36ef2"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/postwrite/duplicate_key"
+ },
+ {
+  "id": "LOG-04/postwrite/bool_counter",
+  "expected": "reject:bool_counter",
+  "actual": {
+   "entries": [
+    "resume_with_write_hook"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 5.6200128,
+   "reasons": [
+    "integrity timing_450.json expected c1ef36dbf489a2741ed0c9fe943ad066eb7c6b02e3986b521d4caf7f9b690654 found a559a667da5bcb5fe674e38742e637328ec535f11b32c01a6f85e972e80e1eb7"
+   ],
+   "target": "timing_450.json",
+   "before": "c1ef36dbf489a2741ed0c9fe943ad066eb7c6b02e3986b521d4caf7f9b690654",
+   "after": "a559a667da5bcb5fe674e38742e637328ec535f11b32c01a6f85e972e80e1eb7"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/postwrite/bool_counter"
+ },
+ {
+  "id": "LOG-04/postwrite/event_count",
+  "expected": "reject:event_count",
+  "actual": {
+   "entries": [
+    "resume_with_write_hook"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 5.4282925,
+   "reasons": [
+    "integrity timing_450.json expected 55f2f90c489b858f7b4c3d3f4fa8874d688008672331a096b4111b971be66dc7 found 0855d34a9d6005811ff3afa24146b068286686def069884f0a2b3e3536fc7cde"
+   ],
+   "target": "timing_450.json",
+   "before": "55f2f90c489b858f7b4c3d3f4fa8874d688008672331a096b4111b971be66dc7",
+   "after": "0855d34a9d6005811ff3afa24146b068286686def069884f0a2b3e3536fc7cde"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/postwrite/event_count"
+ },
+ {
+  "id": "LOG-04/postwrite/wrong_until",
+  "expected": "reject:wrong_until",
+  "actual": {
+   "entries": [
+    "resume_with_write_hook"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 4.7023855,
+   "reasons": [
+    "integrity timing_450.json expected ba93064cab8e29564f838c5a731b00260b2304cc51205bebe52261e6607eb4c7 found c37f9514a2d69c52bf2d7ef243776251f6848f6bd4a482f8f754813c8ce84dcf"
+   ],
+   "target": "timing_450.json",
+   "before": "ba93064cab8e29564f838c5a731b00260b2304cc51205bebe52261e6607eb4c7",
+   "after": "c37f9514a2d69c52bf2d7ef243776251f6848f6bd4a482f8f754813c8ce84dcf"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/postwrite/wrong_until"
+ },
+ {
+  "id": "LOG-04/postwrite/raw_reuse",
+  "expected": "reject:raw_reuse",
+  "actual": {
+   "entries": [
+    "resume_with_write_hook"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 5.1135767,
+   "reasons": [
+    "integrity timing_450.json expected eacacd20da41e6e07370bddae42aa973ded27b366ff165b112039a1ddbc742fa found e110c2f83bbdce312a7470ce83f6c51f73bbf0f2ed032838130d2e4649cad140"
+   ],
+   "target": "timing_450.json",
+   "before": "eacacd20da41e6e07370bddae42aa973ded27b366ff165b112039a1ddbc742fa",
+   "after": "e110c2f83bbdce312a7470ce83f6c51f73bbf0f2ed032838130d2e4649cad140"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/postwrite/raw_reuse"
+ },
+ {
+  "id": "LOG-04/postwrite/phase",
+  "expected": "reject:phase",
+  "actual": {
+   "entries": [
+    "resume_with_write_hook"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 5.0527205,
+   "reasons": [
+    "integrity timing_450.json expected d6071da598408d80e0e160b567993a8ee7d51660b2d2e0712a1517b7c4601095 found 3a490b7c62e5457326ad0a8c2ccc742dc2c6241c7bb4342dade515bd8f9e6e56"
+   ],
+   "target": "timing_450.json",
+   "before": "d6071da598408d80e0e160b567993a8ee7d51660b2d2e0712a1517b7c4601095",
+   "after": "3a490b7c62e5457326ad0a8c2ccc742dc2c6241c7bb4342dade515bd8f9e6e56"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/postwrite/phase"
+ },
+ {
+  "id": "LOG-04/postwrite/training",
+  "expected": "reject:training",
+  "actual": {
+   "entries": [
+    "resume_with_write_hook"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 4.808815,
+   "reasons": [
+    "integrity timing_450.json expected b252066fbecaf09fcb8488963c25e76c4f8929ef35dddfe8332b68f73e0d7e11 found 04c4cc02f0b5466d7aae8cc63d3ca3e13b5e5ec03809291bc68bb4e5e060061e"
+   ],
+   "target": "timing_450.json",
+   "before": "b252066fbecaf09fcb8488963c25e76c4f8929ef35dddfe8332b68f73e0d7e11",
+   "after": "04c4cc02f0b5466d7aae8cc63d3ca3e13b5e5ec03809291bc68bb4e5e060061e"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/postwrite/training"
+ },
+ {
+  "id": "LOG-04/postwrite/missing_timing",
+  "expected": "reject:missing_timing",
+  "actual": {
+   "entries": [
+    "resume_with_write_hook"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 4.5634014,
+   "reasons": [
+    "missing or foreign timing_450.json"
+   ],
+   "target": "timing_450.json",
+   "before": "c1c88dae349a731dbbc5bd3be9385965e223b689c9a1683b198f2c06bf2fe039",
+   "after": null
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/postwrite/missing_timing"
+ },
+ {
+  "id": "LOG-04/postwrite/recovery_pid",
+  "expected": "reject:recovery_pid",
+  "actual": {
+   "entries": [
+    "resume_with_write_hook"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 3.8189736,
+   "reasons": [
+    "write receipt recovery_450.json expected 'e500983f85517a9e868da0eb4ef20d2301e176bbc2f36d06c05149d679b29802' found '5bf3db525f1962dabf97a169b9a2d1068d0f1c4855ccfa54fefddd72d498cd9d'"
+   ],
+   "target": "recovery_450.json",
+   "before": "e500983f85517a9e868da0eb4ef20d2301e176bbc2f36d06c05149d679b29802",
+   "after": "5bf3db525f1962dabf97a169b9a2d1068d0f1c4855ccfa54fefddd72d498cd9d"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/postwrite/recovery_pid"
+ },
+ {
+  "id": "LOG-04/postwrite/recovery_from",
+  "expected": "reject:recovery_from",
+  "actual": {
+   "entries": [
+    "resume_with_write_hook"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 4.3448733,
+   "reasons": [
+    "write receipt recovery_450.json expected 'db731f2e903512cb2cd6fa1d626745b7d8c53dfb971646703837aa97f24e2117' found 'dee1bb2f9acf10dc66a26a1900505e2ac9b1ea20bd264ae42c2b8872b94a6dfd'"
+   ],
+   "target": "recovery_450.json",
+   "before": "db731f2e903512cb2cd6fa1d626745b7d8c53dfb971646703837aa97f24e2117",
+   "after": "dee1bb2f9acf10dc66a26a1900505e2ac9b1ea20bd264ae42c2b8872b94a6dfd"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/postwrite/recovery_from"
+ },
+ {
+  "id": "LOG-04/postwrite/recovery_calls",
+  "expected": "reject:recovery_calls",
+  "actual": {
+   "entries": [
+    "resume_with_write_hook"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 4.262366,
+   "reasons": [
+    "write receipt recovery_450.json expected '2a44409dea73b6562d7eaa90bdc10bb85e37751bda3731a45a6d2190ef2dc7a1' found 'e76bd2f8478336fa39a0404409ffbee2d0f5b06e5fc1b57f8ee178d5c5a3997d'"
+   ],
+   "target": "recovery_450.json",
+   "before": "2a44409dea73b6562d7eaa90bdc10bb85e37751bda3731a45a6d2190ef2dc7a1",
+   "after": "e76bd2f8478336fa39a0404409ffbee2d0f5b06e5fc1b57f8ee178d5c5a3997d"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/postwrite/recovery_calls"
+ },
+ {
+  "id": "LOG-04/postwrite/recovery_duplicate",
+  "expected": "reject:recovery_duplicate",
+  "actual": {
+   "entries": [
+    "resume_with_write_hook"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 5.2679632,
+   "reasons": [
+    "unregistered process record ['recovery_451.json']"
+   ],
+   "target": "recovery_451.json",
+   "before": null,
+   "after": "14adb62e7d2cbf025b16bb1fe06dadec0e974b31d152a3a7274874825b3fb907"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/postwrite/recovery_duplicate"
+ },
+ {
+  "id": "LOG-04/postwrite/recovery_negative",
+  "expected": "reject:recovery_negative",
+  "actual": {
+   "entries": [
+    "resume_with_write_hook"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 4.8861803,
+   "reasons": [
+    "write receipt recovery_450.json expected '93fc7ba7b4847a69a7f8ee275b4d25fc3c7c0c4e03b2dcce61bf06495366502a' found '3f62e655355bb91ad2ba577666083af3f653f69cdb45a8315acaee7d6174ff45'"
+   ],
+   "target": "recovery_450.json",
+   "before": "93fc7ba7b4847a69a7f8ee275b4d25fc3c7c0c4e03b2dcce61bf06495366502a",
+   "after": "3f62e655355bb91ad2ba577666083af3f653f69cdb45a8315acaee7d6174ff45"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/postwrite/recovery_negative"
+ },
+ {
+  "id": "LOG-04/postwrite/recovery_missing",
+  "expected": "reject:recovery_missing",
+  "actual": {
+   "entries": [
+    "resume_with_write_hook"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 4.3873697,
+   "reasons": [
+    "write receipt recovery_450.json expected 'b76575cc36d63c9869e3f65d696162071d3b7719cb2c48caa9a25f89f88fb74c' found 'b99707a55ed49dc95ddb8e26f5144c124d4466b2ef8a361d748f70d38ba81441'"
+   ],
+   "target": "recovery_450.json",
+   "before": "b76575cc36d63c9869e3f65d696162071d3b7719cb2c48caa9a25f89f88fb74c",
+   "after": "b99707a55ed49dc95ddb8e26f5144c124d4466b2ef8a361d748f70d38ba81441"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/postwrite/recovery_missing"
+ },
+ {
+  "id": "LOG-04/postwrite/recovery_key",
+  "expected": "reject:recovery_key",
+  "actual": {
+   "entries": [
+    "resume_with_write_hook"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 4.4731456,
+   "reasons": [
+    "write receipt recovery_450.json expected 'b8073d3a5b2a0d0c60ab2f030467b1cc6679b0772dea67ba1cdc1e8bd7a8fc76' found '370e24a6f3c2d53e41e9f0077b128236637589c6277e6803cb000e3e9364b522'"
+   ],
+   "target": "recovery_450.json",
+   "before": "b8073d3a5b2a0d0c60ab2f030467b1cc6679b0772dea67ba1cdc1e8bd7a8fc76",
+   "after": "370e24a6f3c2d53e41e9f0077b128236637589c6277e6803cb000e3e9364b522"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/postwrite/recovery_key"
+ },
+ {
+  "id": "LOG-04/postwrite/recovery_dispatch",
+  "expected": "reject:recovery_dispatch",
+  "actual": {
+   "entries": [
+    "resume_with_write_hook"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 4.3767101,
+   "reasons": [
+    "write receipt recovery_450.json expected '23404d580a86f5b0019644cc4c275f8012708c6fb00aaa561d1cd941cf30adcd' found 'e8535bab61ba7f072eeeb9e9f4d70b4f78b28ef1be09ebd6c7d1ed964f89d29d'"
+   ],
+   "target": "recovery_450.json",
+   "before": "23404d580a86f5b0019644cc4c275f8012708c6fb00aaa561d1cd941cf30adcd",
+   "after": "e8535bab61ba7f072eeeb9e9f4d70b4f78b28ef1be09ebd6c7d1ed964f89d29d"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/postwrite/recovery_dispatch"
+ },
+ {
+  "id": "LOG-04/finalize/dummy",
+  "expected": "reject:dummy",
+  "actual": {
+   "entries": [
+    "resume"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 1.250546,
+   "reasons": [
+    "timing_450.json calls fields ['B_batch', 'B_rows', 'L', 'bound_points', 'catalog_hits', 'catalog_reads', 'config_hits', 'config_reads', 'dummy', 'instance_hours', 'meter_vectors', 'raw_reuse', 'training', 'unavailable_state_fallbacks']"
+   ],
+   "target": "timing_450.json",
+   "before": "ae599b1f6771f239c7d55f100b91e68f8fee55d955fe4fa560b43fc6c4249d83",
+   "after": "80861325368e26d214230f2eb21b28371443d50c5e3f96c0d0d24c8dbd8fc71e"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/finalize/dummy"
+ },
+ {
+  "id": "LOG-04/finalize/L",
+  "expected": "reject:L",
+  "actual": {
+   "entries": [
+    "resume"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 1.254663,
+   "reasons": [
+    "timing_450.json calls.L expected 3 found 4"
+   ],
+   "target": "timing_450.json",
+   "before": "ae599b1f6771f239c7d55f100b91e68f8fee55d955fe4fa560b43fc6c4249d83",
+   "after": "1e93ea172eda877c66b02d3f5c12151bbbd2d63e94c608d2a7d2c4876ebce23c"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/finalize/L"
+ },
+ {
+  "id": "LOG-04/finalize/B_rows",
+  "expected": "reject:B_rows",
+  "actual": {
+   "entries": [
+    "resume"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 0.9650127,
+   "reasons": [
+    "timing_450.json calls.B_rows expected 3 found 4"
+   ],
+   "target": "timing_450.json",
+   "before": "ae599b1f6771f239c7d55f100b91e68f8fee55d955fe4fa560b43fc6c4249d83",
+   "after": "5b38c4c142dc29c450b6e087165eeb5b5711a6dee926f3e5596a55d4e393ab60"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/finalize/B_rows"
+ },
+ {
+  "id": "LOG-04/finalize/pid",
+  "expected": "reject:pid",
+  "actual": {
+   "entries": [
+    "resume"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 0.9504974,
+   "reasons": [
+    "timing_450.json pid expected 13668 found 13669"
+   ],
+   "target": "timing_450.json",
+   "before": "ae599b1f6771f239c7d55f100b91e68f8fee55d955fe4fa560b43fc6c4249d83",
+   "after": "358e218df692a5d7b88d6c7a9dbd46a5b5af252878fac05e94394876e59a5a93"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/finalize/pid"
+ },
+ {
+  "id": "LOG-04/finalize/start",
+  "expected": "reject:start",
+  "actual": {
+   "entries": [
+    "resume"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 0.9182154,
+   "reasons": [
+    "timing_450.json start expected 450 found 0"
+   ],
+   "target": "timing_450.json",
+   "before": "ae599b1f6771f239c7d55f100b91e68f8fee55d955fe4fa560b43fc6c4249d83",
+   "after": "dc11fb11eb563cea849c6ba4c0c1907d7869c23c309e72bf71a194ce2a309df4"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/finalize/start"
+ },
+ {
+  "id": "LOG-04/finalize/missing",
+  "expected": "reject:missing",
+  "actual": {
+   "entries": [
+    "resume"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 1.6245173,
+   "reasons": [
+    "timing_450.json fields ['phases']"
+   ],
+   "target": "timing_450.json",
+   "before": "ae599b1f6771f239c7d55f100b91e68f8fee55d955fe4fa560b43fc6c4249d83",
+   "after": "b94083ad53615bf26f396573d944a693c0d6ce505fb6a28363ab255b4ff2f9d1"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/finalize/missing"
+ },
+ {
+  "id": "LOG-04/finalize/duplicate",
+  "expected": "reject:duplicate",
+  "actual": {
+   "entries": [
+    "resume"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 1.1495787,
+   "reasons": [
+    "unregistered process record ['timing_451.json']"
+   ],
+   "target": "timing_451.json",
+   "before": null,
+   "after": "ae599b1f6771f239c7d55f100b91e68f8fee55d955fe4fa560b43fc6c4249d83"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/finalize/duplicate"
+ },
+ {
+  "id": "LOG-04/finalize/negative",
+  "expected": "reject:negative",
+  "actual": {
+   "entries": [
+    "resume"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 1.2916435,
+   "reasons": [
+    "timing_450.json calls.training expected 1 found -1"
+   ],
+   "target": "timing_450.json",
+   "before": "ae599b1f6771f239c7d55f100b91e68f8fee55d955fe4fa560b43fc6c4249d83",
+   "after": "93ff0248a9a04a27d259cf617a19988d1ffae991354c9981620b63db5c5f3b61"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/finalize/negative"
+ },
+ {
+  "id": "LOG-04/finalize/duplicate_key",
+  "expected": "reject:duplicate_key",
+  "actual": {
+   "entries": [
+    "resume"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 1.5433516,
+   "reasons": [
+    "timing_450.json: duplicate key"
+   ],
+   "target": "timing_450.json",
+   "before": "ae599b1f6771f239c7d55f100b91e68f8fee55d955fe4fa560b43fc6c4249d83",
+   "after": "6b00a85f3a78e15f46449d44e7c529f78f0513808fc03c91ef4a8c0b6c0e0659"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/finalize/duplicate_key"
+ },
+ {
+  "id": "LOG-04/finalize/bool_counter",
+  "expected": "reject:bool_counter",
+  "actual": {
+   "entries": [
+    "resume"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 1.2951364,
+   "reasons": [
+    "timing_450.json calls.training expected 1 found True"
+   ],
+   "target": "timing_450.json",
+   "before": "ae599b1f6771f239c7d55f100b91e68f8fee55d955fe4fa560b43fc6c4249d83",
+   "after": "371d2bd8d6458cd8f7c4a284047d0e2d42db28f858068f0b80c702068dd0055c"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/finalize/bool_counter"
+ },
+ {
+  "id": "LOG-04/finalize/event_count",
+  "expected": "reject:event_count",
+  "actual": {
+   "entries": [
+    "resume"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 1.6759225,
+   "reasons": [
+    "timing_450.json progress.events expected 4 found 5"
+   ],
+   "target": "timing_450.json",
+   "before": "ae599b1f6771f239c7d55f100b91e68f8fee55d955fe4fa560b43fc6c4249d83",
+   "after": "72e555f93d338ee6b118872599b23d2e997200781e8553797df2b8ad837c9964"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/finalize/event_count"
+ },
+ {
+  "id": "LOG-04/finalize/wrong_until",
+  "expected": "reject:wrong_until",
+  "actual": {
+   "entries": [
+    "resume"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 1.2777308,
+   "reasons": [
+    "timing_450.json progress.until expected '2027-01-01T01:00:00+08:00' found '2027-01-01T00:30:00+08:00'"
+   ],
+   "target": "timing_450.json",
+   "before": "ae599b1f6771f239c7d55f100b91e68f8fee55d955fe4fa560b43fc6c4249d83",
+   "after": "874987e63ccd163cfc333e195ff4273df040dbd2e4dd73b3ff21af3aa5b23b4f"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/finalize/wrong_until"
+ },
+ {
+  "id": "LOG-04/finalize/raw_reuse",
+  "expected": "reject:raw_reuse",
+  "actual": {
+   "entries": [
+    "resume"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 1.4109704,
+   "reasons": [
+    "timing_450.json calls.raw_reuse expected 1 found 2"
+   ],
+   "target": "timing_450.json",
+   "before": "ae599b1f6771f239c7d55f100b91e68f8fee55d955fe4fa560b43fc6c4249d83",
+   "after": "7edcee732f0aed7a90228a04669bf349fc57b37a87e0b53d48c5233979cb0271"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/finalize/raw_reuse"
+ },
+ {
+  "id": "LOG-04/finalize/phase",
+  "expected": "reject:phase",
+  "actual": {
+   "entries": [
+    "resume"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 1.2420631,
+   "reasons": [
+    "timing_450.json input_s seconds"
+   ],
+   "target": "timing_450.json",
+   "before": "ae599b1f6771f239c7d55f100b91e68f8fee55d955fe4fa560b43fc6c4249d83",
+   "after": "187889e8802cfa1f3dbdde10174483b46d191034d33c06744a2e22b39b8696e1"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/finalize/phase"
+ },
+ {
+  "id": "LOG-04/finalize/training",
+  "expected": "reject:training",
+  "actual": {
+   "entries": [
+    "resume"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 1.1766385,
+   "reasons": [
+    "timing_450.json calls.training expected 1 found 2"
+   ],
+   "target": "timing_450.json",
+   "before": "ae599b1f6771f239c7d55f100b91e68f8fee55d955fe4fa560b43fc6c4249d83",
+   "after": "f27932f9cdcf5f3deca917d2352f415e683386a72b3a2511ab60fa0de83b3542"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/finalize/training"
+ },
+ {
+  "id": "LOG-04/finalize/missing_timing",
+  "expected": "reject:missing_timing",
+  "actual": {
+   "entries": [
+    "resume"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 1.3310842,
+   "reasons": [
+    "missing or foreign timing_450.json"
+   ],
+   "target": "timing_450.json",
+   "before": "ae599b1f6771f239c7d55f100b91e68f8fee55d955fe4fa560b43fc6c4249d83",
+   "after": null
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/finalize/missing_timing"
+ },
+ {
+  "id": "LOG-04/finalize/recovery_pid",
+  "expected": "reject:recovery_pid",
+  "actual": {
+   "entries": [
+    "resume"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 1.2575601,
+   "reasons": [
+    "recovery_450.json pid expected 13668 found 13669"
+   ],
+   "target": "recovery_450.json",
+   "before": "6e1bbdfaa6414539c4a5128570115090a25951358d49121a93d4e16c4667be6d",
+   "after": "bbfbb665a56d3864f75bc90b22233803f646ea81d1b093802408cc7d6f1278ed"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/finalize/recovery_pid"
+ },
+ {
+  "id": "LOG-04/finalize/recovery_from",
+  "expected": "reject:recovery_from",
+  "actual": {
+   "entries": [
+    "resume"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 1.2182739,
+   "reasons": [
+    "recovery_450.json resume_from expected 450 found 0"
+   ],
+   "target": "recovery_450.json",
+   "before": "6e1bbdfaa6414539c4a5128570115090a25951358d49121a93d4e16c4667be6d",
+   "after": "661c9d283b7e2b8b3e1850d7fae8a63b5302afb834e61664caf8157ddbb17c57"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/finalize/recovery_from"
+ },
+ {
+  "id": "LOG-04/finalize/recovery_calls",
+  "expected": "reject:recovery_calls",
+  "actual": {
+   "entries": [
+    "resume"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 1.3171212,
+   "reasons": [
+    "recovery_450.json estimated_calls expected 3 found 4"
+   ],
+   "target": "recovery_450.json",
+   "before": "6e1bbdfaa6414539c4a5128570115090a25951358d49121a93d4e16c4667be6d",
+   "after": "5d493e8e8f9cfaebda096c9ce6e1c31264d827034de0830a45dec5a8620b2952"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/finalize/recovery_calls"
+ },
+ {
+  "id": "LOG-04/finalize/recovery_duplicate",
+  "expected": "reject:recovery_duplicate",
+  "actual": {
+   "entries": [
+    "resume"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 1.4749013,
+   "reasons": [
+    "unregistered process record ['recovery_451.json']"
+   ],
+   "target": "recovery_451.json",
+   "before": null,
+   "after": "6e1bbdfaa6414539c4a5128570115090a25951358d49121a93d4e16c4667be6d"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/finalize/recovery_duplicate"
+ },
+ {
+  "id": "LOG-04/finalize/recovery_negative",
+  "expected": "reject:recovery_negative",
+  "actual": {
+   "entries": [
+    "resume"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 1.2992099,
+   "reasons": [
+    "recovery_450.json elapsed_s seconds"
+   ],
+   "target": "recovery_450.json",
+   "before": "6e1bbdfaa6414539c4a5128570115090a25951358d49121a93d4e16c4667be6d",
+   "after": "3f62e655355bb91ad2ba577666083af3f653f69cdb45a8315acaee7d6174ff45"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/finalize/recovery_negative"
+ },
+ {
+  "id": "LOG-04/finalize/recovery_missing",
+  "expected": "reject:recovery_missing",
+  "actual": {
+   "entries": [
+    "resume"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 1.2190275,
+   "reasons": [
+    "recovery_450.json fields ['elapsed_s']"
+   ],
+   "target": "recovery_450.json",
+   "before": "6e1bbdfaa6414539c4a5128570115090a25951358d49121a93d4e16c4667be6d",
+   "after": "b99707a55ed49dc95ddb8e26f5144c124d4466b2ef8a361d748f70d38ba81441"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/finalize/recovery_missing"
+ },
+ {
+  "id": "LOG-04/finalize/recovery_key",
+  "expected": "reject:recovery_key",
+  "actual": {
+   "entries": [
+    "resume"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 1.4345032,
+   "reasons": [
+    "recovery_450.json: duplicate key"
+   ],
+   "target": "recovery_450.json",
+   "before": "6e1bbdfaa6414539c4a5128570115090a25951358d49121a93d4e16c4667be6d",
+   "after": "ebfc4044a672becba714b341e0508fd332c281b944a854dbcd9f3240817177b3"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/finalize/recovery_key"
+ },
+ {
+  "id": "LOG-04/finalize/recovery_dispatch",
+  "expected": "reject:recovery_dispatch",
+  "actual": {
+   "entries": [
+    "resume"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 1.3008039,
+   "reasons": [
+    "recovery_450.json dispatches expected 4 found 5"
+   ],
+   "target": "recovery_450.json",
+   "before": "6e1bbdfaa6414539c4a5128570115090a25951358d49121a93d4e16c4667be6d",
+   "after": "6d57e9ed5ad1b64566688eebfa11c7be96a57001e7ea98bdea18fbb02409c178"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/finalize/recovery_dispatch"
+ },
+ {
+  "id": "LOG-04/sealed/dummy",
+  "expected": "reject:dummy",
+  "actual": {
+   "entries": [
+    "ordinary",
+    "offline"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 0.6138156,
+   "reasons": [
+    "integrity timing_450.json expected b0dc3093638f429f107118226d28b14a354f040aaa11865584b326a5c9bb7dee found 9ad322da2ee70bce017dcfcae9e675d5cd001823163381591554b930d2471744",
+    "integrity timing_450.json expected 'b0dc3093638f429f107118226d28b14a354f040aaa11865584b326a5c9bb7dee' found '9ad322da2ee70bce017dcfcae9e675d5cd001823163381591554b930d2471744'"
+   ],
+   "target": "timing_450.json",
+   "before": "b0dc3093638f429f107118226d28b14a354f040aaa11865584b326a5c9bb7dee",
+   "after": "9ad322da2ee70bce017dcfcae9e675d5cd001823163381591554b930d2471744"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/sealed/dummy"
+ },
+ {
+  "id": "LOG-04/sealed/L",
+  "expected": "reject:L",
+  "actual": {
+   "entries": [
+    "ordinary",
+    "offline"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 0.4169724,
+   "reasons": [
+    "integrity timing_450.json expected b0dc3093638f429f107118226d28b14a354f040aaa11865584b326a5c9bb7dee found d111717277d7a3828b1b5bd39ed241d4ee57cc6401774d6474ba018609bd5a26",
+    "integrity timing_450.json expected 'b0dc3093638f429f107118226d28b14a354f040aaa11865584b326a5c9bb7dee' found 'd111717277d7a3828b1b5bd39ed241d4ee57cc6401774d6474ba018609bd5a26'"
+   ],
+   "target": "timing_450.json",
+   "before": "b0dc3093638f429f107118226d28b14a354f040aaa11865584b326a5c9bb7dee",
+   "after": "d111717277d7a3828b1b5bd39ed241d4ee57cc6401774d6474ba018609bd5a26"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/sealed/L"
+ },
+ {
+  "id": "LOG-04/sealed/B_rows",
+  "expected": "reject:B_rows",
+  "actual": {
+   "entries": [
+    "ordinary",
+    "offline"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 0.6812566,
+   "reasons": [
+    "integrity timing_450.json expected b0dc3093638f429f107118226d28b14a354f040aaa11865584b326a5c9bb7dee found 4278fa943416e5a353876a83aed17a36664f4f21392141cdf5deb60ff3f09bc8",
+    "integrity timing_450.json expected 'b0dc3093638f429f107118226d28b14a354f040aaa11865584b326a5c9bb7dee' found '4278fa943416e5a353876a83aed17a36664f4f21392141cdf5deb60ff3f09bc8'"
+   ],
+   "target": "timing_450.json",
+   "before": "b0dc3093638f429f107118226d28b14a354f040aaa11865584b326a5c9bb7dee",
+   "after": "4278fa943416e5a353876a83aed17a36664f4f21392141cdf5deb60ff3f09bc8"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/sealed/B_rows"
+ },
+ {
+  "id": "LOG-04/sealed/pid",
+  "expected": "reject:pid",
+  "actual": {
+   "entries": [
+    "ordinary",
+    "offline"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 0.6958718,
+   "reasons": [
+    "integrity timing_450.json expected b0dc3093638f429f107118226d28b14a354f040aaa11865584b326a5c9bb7dee found 96cc3d72cc2b9b3d3dffe53a34ebe84b99d8880d3ba3f210276417ab82a249ba",
+    "integrity timing_450.json expected 'b0dc3093638f429f107118226d28b14a354f040aaa11865584b326a5c9bb7dee' found '96cc3d72cc2b9b3d3dffe53a34ebe84b99d8880d3ba3f210276417ab82a249ba'"
+   ],
+   "target": "timing_450.json",
+   "before": "b0dc3093638f429f107118226d28b14a354f040aaa11865584b326a5c9bb7dee",
+   "after": "96cc3d72cc2b9b3d3dffe53a34ebe84b99d8880d3ba3f210276417ab82a249ba"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/sealed/pid"
+ },
+ {
+  "id": "LOG-04/sealed/start",
+  "expected": "reject:start",
+  "actual": {
+   "entries": [
+    "ordinary",
+    "offline"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 0.5846559,
+   "reasons": [
+    "integrity timing_450.json expected b0dc3093638f429f107118226d28b14a354f040aaa11865584b326a5c9bb7dee found 2d9dbef44e6ceb6ad2710dca804941e1dabab45033eb5987f2599ed71300f293",
+    "integrity timing_450.json expected 'b0dc3093638f429f107118226d28b14a354f040aaa11865584b326a5c9bb7dee' found '2d9dbef44e6ceb6ad2710dca804941e1dabab45033eb5987f2599ed71300f293'"
+   ],
+   "target": "timing_450.json",
+   "before": "b0dc3093638f429f107118226d28b14a354f040aaa11865584b326a5c9bb7dee",
+   "after": "2d9dbef44e6ceb6ad2710dca804941e1dabab45033eb5987f2599ed71300f293"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/sealed/start"
+ },
+ {
+  "id": "LOG-04/sealed/missing",
+  "expected": "reject:missing",
+  "actual": {
+   "entries": [
+    "ordinary",
+    "offline"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 0.6081509,
+   "reasons": [
+    "integrity timing_450.json expected b0dc3093638f429f107118226d28b14a354f040aaa11865584b326a5c9bb7dee found d4f9b32d17f939598a3ed837c0b2f5a7f2b35255f36f81c57dbfed5cd97c3933",
+    "integrity timing_450.json expected 'b0dc3093638f429f107118226d28b14a354f040aaa11865584b326a5c9bb7dee' found 'd4f9b32d17f939598a3ed837c0b2f5a7f2b35255f36f81c57dbfed5cd97c3933'"
+   ],
+   "target": "timing_450.json",
+   "before": "b0dc3093638f429f107118226d28b14a354f040aaa11865584b326a5c9bb7dee",
+   "after": "d4f9b32d17f939598a3ed837c0b2f5a7f2b35255f36f81c57dbfed5cd97c3933"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/sealed/missing"
+ },
+ {
+  "id": "LOG-04/sealed/duplicate",
+  "expected": "reject:duplicate",
+  "actual": {
+   "entries": [
+    "ordinary",
+    "offline"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 1.1700652,
+   "reasons": [
+    "unregistered process record ['timing_451.json']",
+    "unregistered process record ['timing_451.json']"
+   ],
+   "target": "timing_451.json",
+   "before": null,
+   "after": "b0dc3093638f429f107118226d28b14a354f040aaa11865584b326a5c9bb7dee"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/sealed/duplicate"
+ },
+ {
+  "id": "LOG-04/sealed/negative",
+  "expected": "reject:negative",
+  "actual": {
+   "entries": [
+    "ordinary",
+    "offline"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 0.5948258,
+   "reasons": [
+    "integrity timing_450.json expected b0dc3093638f429f107118226d28b14a354f040aaa11865584b326a5c9bb7dee found d1979669349b4e836047f023945d89c9a179c1dbdb98ecc19d5886793a084bdb",
+    "integrity timing_450.json expected 'b0dc3093638f429f107118226d28b14a354f040aaa11865584b326a5c9bb7dee' found 'd1979669349b4e836047f023945d89c9a179c1dbdb98ecc19d5886793a084bdb'"
+   ],
+   "target": "timing_450.json",
+   "before": "b0dc3093638f429f107118226d28b14a354f040aaa11865584b326a5c9bb7dee",
+   "after": "d1979669349b4e836047f023945d89c9a179c1dbdb98ecc19d5886793a084bdb"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/sealed/negative"
+ },
+ {
+  "id": "LOG-04/sealed/duplicate_key",
+  "expected": "reject:duplicate_key",
+  "actual": {
+   "entries": [
+    "ordinary",
+    "offline"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 0.9139509,
+   "reasons": [
+    "integrity timing_450.json expected b0dc3093638f429f107118226d28b14a354f040aaa11865584b326a5c9bb7dee found b9dd10ea317998eebf0f3d1e4d2803573f24d6b4e9f12e83fd09f66c86f129b7",
+    "integrity timing_450.json expected 'b0dc3093638f429f107118226d28b14a354f040aaa11865584b326a5c9bb7dee' found 'b9dd10ea317998eebf0f3d1e4d2803573f24d6b4e9f12e83fd09f66c86f129b7'"
+   ],
+   "target": "timing_450.json",
+   "before": "b0dc3093638f429f107118226d28b14a354f040aaa11865584b326a5c9bb7dee",
+   "after": "b9dd10ea317998eebf0f3d1e4d2803573f24d6b4e9f12e83fd09f66c86f129b7"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/sealed/duplicate_key"
+ },
+ {
+  "id": "LOG-04/sealed/bool_counter",
+  "expected": "reject:bool_counter",
+  "actual": {
+   "entries": [
+    "ordinary",
+    "offline"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 0.7212744,
+   "reasons": [
+    "integrity timing_450.json expected b0dc3093638f429f107118226d28b14a354f040aaa11865584b326a5c9bb7dee found d4b7e46cf02be5bf5f3d7674dfbac454c61e3051544a145e50c06398c0b54b4c",
+    "integrity timing_450.json expected 'b0dc3093638f429f107118226d28b14a354f040aaa11865584b326a5c9bb7dee' found 'd4b7e46cf02be5bf5f3d7674dfbac454c61e3051544a145e50c06398c0b54b4c'"
+   ],
+   "target": "timing_450.json",
+   "before": "b0dc3093638f429f107118226d28b14a354f040aaa11865584b326a5c9bb7dee",
+   "after": "d4b7e46cf02be5bf5f3d7674dfbac454c61e3051544a145e50c06398c0b54b4c"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/sealed/bool_counter"
+ },
+ {
+  "id": "LOG-04/sealed/event_count",
+  "expected": "reject:event_count",
+  "actual": {
+   "entries": [
+    "ordinary",
+    "offline"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 0.7073868,
+   "reasons": [
+    "integrity timing_450.json expected b0dc3093638f429f107118226d28b14a354f040aaa11865584b326a5c9bb7dee found ee86ec612fe2ac6ae3fc999100be921fe97bfb17be7daa96f68e84a08d07ab21",
+    "integrity timing_450.json expected 'b0dc3093638f429f107118226d28b14a354f040aaa11865584b326a5c9bb7dee' found 'ee86ec612fe2ac6ae3fc999100be921fe97bfb17be7daa96f68e84a08d07ab21'"
+   ],
+   "target": "timing_450.json",
+   "before": "b0dc3093638f429f107118226d28b14a354f040aaa11865584b326a5c9bb7dee",
+   "after": "ee86ec612fe2ac6ae3fc999100be921fe97bfb17be7daa96f68e84a08d07ab21"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/sealed/event_count"
+ },
+ {
+  "id": "LOG-04/sealed/wrong_until",
+  "expected": "reject:wrong_until",
+  "actual": {
+   "entries": [
+    "ordinary",
+    "offline"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 0.5504599,
+   "reasons": [
+    "integrity timing_450.json expected b0dc3093638f429f107118226d28b14a354f040aaa11865584b326a5c9bb7dee found ae2e4789c6ad87ddcfd9e0b521a56de5c9db035773b35958582227dc3ad5880b",
+    "integrity timing_450.json expected 'b0dc3093638f429f107118226d28b14a354f040aaa11865584b326a5c9bb7dee' found 'ae2e4789c6ad87ddcfd9e0b521a56de5c9db035773b35958582227dc3ad5880b'"
+   ],
+   "target": "timing_450.json",
+   "before": "b0dc3093638f429f107118226d28b14a354f040aaa11865584b326a5c9bb7dee",
+   "after": "ae2e4789c6ad87ddcfd9e0b521a56de5c9db035773b35958582227dc3ad5880b"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/sealed/wrong_until"
+ },
+ {
+  "id": "LOG-04/sealed/raw_reuse",
+  "expected": "reject:raw_reuse",
+  "actual": {
+   "entries": [
+    "ordinary",
+    "offline"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 0.66377,
+   "reasons": [
+    "integrity timing_450.json expected b0dc3093638f429f107118226d28b14a354f040aaa11865584b326a5c9bb7dee found 0d9156730270cbb85839df768fe2b9a454253490fc720a5c333347c4b7e06eba",
+    "integrity timing_450.json expected 'b0dc3093638f429f107118226d28b14a354f040aaa11865584b326a5c9bb7dee' found '0d9156730270cbb85839df768fe2b9a454253490fc720a5c333347c4b7e06eba'"
+   ],
+   "target": "timing_450.json",
+   "before": "b0dc3093638f429f107118226d28b14a354f040aaa11865584b326a5c9bb7dee",
+   "after": "0d9156730270cbb85839df768fe2b9a454253490fc720a5c333347c4b7e06eba"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/sealed/raw_reuse"
+ },
+ {
+  "id": "LOG-04/sealed/phase",
+  "expected": "reject:phase",
+  "actual": {
+   "entries": [
+    "ordinary",
+    "offline"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 0.7425298,
+   "reasons": [
+    "integrity timing_450.json expected b0dc3093638f429f107118226d28b14a354f040aaa11865584b326a5c9bb7dee found ded4bf4f1a325e8a5f363946d92a06aa1e76cb951a06b9632ce224424a675b42",
+    "integrity timing_450.json expected 'b0dc3093638f429f107118226d28b14a354f040aaa11865584b326a5c9bb7dee' found 'ded4bf4f1a325e8a5f363946d92a06aa1e76cb951a06b9632ce224424a675b42'"
+   ],
+   "target": "timing_450.json",
+   "before": "b0dc3093638f429f107118226d28b14a354f040aaa11865584b326a5c9bb7dee",
+   "after": "ded4bf4f1a325e8a5f363946d92a06aa1e76cb951a06b9632ce224424a675b42"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/sealed/phase"
+ },
+ {
+  "id": "LOG-04/sealed/training",
+  "expected": "reject:training",
+  "actual": {
+   "entries": [
+    "ordinary",
+    "offline"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 0.7761895,
+   "reasons": [
+    "integrity timing_450.json expected b0dc3093638f429f107118226d28b14a354f040aaa11865584b326a5c9bb7dee found 888db37d204db4fa02348a6a89baee305ecebc70fc559c02d460e871cb4c4414",
+    "integrity timing_450.json expected 'b0dc3093638f429f107118226d28b14a354f040aaa11865584b326a5c9bb7dee' found '888db37d204db4fa02348a6a89baee305ecebc70fc559c02d460e871cb4c4414'"
+   ],
+   "target": "timing_450.json",
+   "before": "b0dc3093638f429f107118226d28b14a354f040aaa11865584b326a5c9bb7dee",
+   "after": "888db37d204db4fa02348a6a89baee305ecebc70fc559c02d460e871cb4c4414"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/sealed/training"
+ },
+ {
+  "id": "LOG-04/sealed/missing_timing",
+  "expected": "reject:missing_timing",
+  "actual": {
+   "entries": [
+    "ordinary",
+    "offline"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 0.6108489,
+   "reasons": [
+    "missing or foreign timing_450.json",
+    "missing or foreign timing_450.json"
+   ],
+   "target": "timing_450.json",
+   "before": "b0dc3093638f429f107118226d28b14a354f040aaa11865584b326a5c9bb7dee",
+   "after": null
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/sealed/missing_timing"
+ },
+ {
+  "id": "LOG-04/sealed/recovery_pid",
+  "expected": "reject:recovery_pid",
+  "actual": {
+   "entries": [
+    "ordinary",
+    "offline"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 0.4396508,
+   "reasons": [
+    "integrity recovery_450.json expected 78e50e626c3547dc1e1f311d1c9cd6605c2e15380e936c84614315b158287d98 found 9b19b5f9716f79225a846069b9fc2431a3473d0518d99731e589705671b009b0",
+    "integrity recovery_450.json expected '78e50e626c3547dc1e1f311d1c9cd6605c2e15380e936c84614315b158287d98' found '9b19b5f9716f79225a846069b9fc2431a3473d0518d99731e589705671b009b0'"
+   ],
+   "target": "recovery_450.json",
+   "before": "78e50e626c3547dc1e1f311d1c9cd6605c2e15380e936c84614315b158287d98",
+   "after": "9b19b5f9716f79225a846069b9fc2431a3473d0518d99731e589705671b009b0"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/sealed/recovery_pid"
+ },
+ {
+  "id": "LOG-04/sealed/recovery_from",
+  "expected": "reject:recovery_from",
+  "actual": {
+   "entries": [
+    "ordinary",
+    "offline"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 0.3783397,
+   "reasons": [
+    "integrity recovery_450.json expected 78e50e626c3547dc1e1f311d1c9cd6605c2e15380e936c84614315b158287d98 found da51b68c8c4791d6919e31e982a14208aa3103a845f37f5efc872c86e74c8fec",
+    "integrity recovery_450.json expected '78e50e626c3547dc1e1f311d1c9cd6605c2e15380e936c84614315b158287d98' found 'da51b68c8c4791d6919e31e982a14208aa3103a845f37f5efc872c86e74c8fec'"
+   ],
+   "target": "recovery_450.json",
+   "before": "78e50e626c3547dc1e1f311d1c9cd6605c2e15380e936c84614315b158287d98",
+   "after": "da51b68c8c4791d6919e31e982a14208aa3103a845f37f5efc872c86e74c8fec"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/sealed/recovery_from"
+ },
+ {
+  "id": "LOG-04/sealed/recovery_calls",
+  "expected": "reject:recovery_calls",
+  "actual": {
+   "entries": [
+    "ordinary",
+    "offline"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 0.4869179,
+   "reasons": [
+    "integrity recovery_450.json expected 78e50e626c3547dc1e1f311d1c9cd6605c2e15380e936c84614315b158287d98 found 7f3a58e3b3ddd2d0870897200f82059d381129c04a7f44ee28761cc57c953323",
+    "integrity recovery_450.json expected '78e50e626c3547dc1e1f311d1c9cd6605c2e15380e936c84614315b158287d98' found '7f3a58e3b3ddd2d0870897200f82059d381129c04a7f44ee28761cc57c953323'"
+   ],
+   "target": "recovery_450.json",
+   "before": "78e50e626c3547dc1e1f311d1c9cd6605c2e15380e936c84614315b158287d98",
+   "after": "7f3a58e3b3ddd2d0870897200f82059d381129c04a7f44ee28761cc57c953323"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/sealed/recovery_calls"
+ },
+ {
+  "id": "LOG-04/sealed/recovery_duplicate",
+  "expected": "reject:recovery_duplicate",
+  "actual": {
+   "entries": [
+    "ordinary",
+    "offline"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 1.6117872,
+   "reasons": [
+    "unregistered process record ['recovery_451.json']",
+    "unregistered process record ['recovery_451.json']"
+   ],
+   "target": "recovery_451.json",
+   "before": null,
+   "after": "78e50e626c3547dc1e1f311d1c9cd6605c2e15380e936c84614315b158287d98"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/sealed/recovery_duplicate"
+ },
+ {
+  "id": "LOG-04/sealed/recovery_negative",
+  "expected": "reject:recovery_negative",
+  "actual": {
+   "entries": [
+    "ordinary",
+    "offline"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 0.4594553,
+   "reasons": [
+    "integrity recovery_450.json expected 78e50e626c3547dc1e1f311d1c9cd6605c2e15380e936c84614315b158287d98 found 3f62e655355bb91ad2ba577666083af3f653f69cdb45a8315acaee7d6174ff45",
+    "integrity recovery_450.json expected '78e50e626c3547dc1e1f311d1c9cd6605c2e15380e936c84614315b158287d98' found '3f62e655355bb91ad2ba577666083af3f653f69cdb45a8315acaee7d6174ff45'"
+   ],
+   "target": "recovery_450.json",
+   "before": "78e50e626c3547dc1e1f311d1c9cd6605c2e15380e936c84614315b158287d98",
+   "after": "3f62e655355bb91ad2ba577666083af3f653f69cdb45a8315acaee7d6174ff45"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/sealed/recovery_negative"
+ },
+ {
+  "id": "LOG-04/sealed/recovery_missing",
+  "expected": "reject:recovery_missing",
+  "actual": {
+   "entries": [
+    "ordinary",
+    "offline"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 0.3367265,
+   "reasons": [
+    "integrity recovery_450.json expected 78e50e626c3547dc1e1f311d1c9cd6605c2e15380e936c84614315b158287d98 found b99707a55ed49dc95ddb8e26f5144c124d4466b2ef8a361d748f70d38ba81441",
+    "integrity recovery_450.json expected '78e50e626c3547dc1e1f311d1c9cd6605c2e15380e936c84614315b158287d98' found 'b99707a55ed49dc95ddb8e26f5144c124d4466b2ef8a361d748f70d38ba81441'"
+   ],
+   "target": "recovery_450.json",
+   "before": "78e50e626c3547dc1e1f311d1c9cd6605c2e15380e936c84614315b158287d98",
+   "after": "b99707a55ed49dc95ddb8e26f5144c124d4466b2ef8a361d748f70d38ba81441"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/sealed/recovery_missing"
+ },
+ {
+  "id": "LOG-04/sealed/recovery_key",
+  "expected": "reject:recovery_key",
+  "actual": {
+   "entries": [
+    "ordinary",
+    "offline"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 0.402057,
+   "reasons": [
+    "integrity recovery_450.json expected 78e50e626c3547dc1e1f311d1c9cd6605c2e15380e936c84614315b158287d98 found 2930f3848d974dfe63b59bb8f4da1399dda12afa98bf91e64e7cdd4a282eb7d9",
+    "integrity recovery_450.json expected '78e50e626c3547dc1e1f311d1c9cd6605c2e15380e936c84614315b158287d98' found '2930f3848d974dfe63b59bb8f4da1399dda12afa98bf91e64e7cdd4a282eb7d9'"
+   ],
+   "target": "recovery_450.json",
+   "before": "78e50e626c3547dc1e1f311d1c9cd6605c2e15380e936c84614315b158287d98",
+   "after": "2930f3848d974dfe63b59bb8f4da1399dda12afa98bf91e64e7cdd4a282eb7d9"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/sealed/recovery_key"
+ },
+ {
+  "id": "LOG-04/sealed/recovery_dispatch",
+  "expected": "reject:recovery_dispatch",
+  "actual": {
+   "entries": [
+    "ordinary",
+    "offline"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 0.4872507,
+   "reasons": [
+    "integrity recovery_450.json expected 78e50e626c3547dc1e1f311d1c9cd6605c2e15380e936c84614315b158287d98 found f45141a689cc98de904a8d6b2066db158d6ed967ff5d01224f46f23f8e03e300",
+    "integrity recovery_450.json expected '78e50e626c3547dc1e1f311d1c9cd6605c2e15380e936c84614315b158287d98' found 'f45141a689cc98de904a8d6b2066db158d6ed967ff5d01224f46f23f8e03e300'"
+   ],
+   "target": "recovery_450.json",
+   "before": "78e50e626c3547dc1e1f311d1c9cd6605c2e15380e936c84614315b158287d98",
+   "after": "f45141a689cc98de904a8d6b2066db158d6ed967ff5d01224f46f23f8e03e300"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-04/sealed/recovery_dispatch"
+ },
+ {
+  "id": "LOG-03/identity/pause_pid",
+  "expected": "reject:pause_pid",
+  "actual": {
+   "entries": [
+    "resume"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 2.1321332,
+   "reasons": [
+    "timing_0.json pid expected 13668 found 13669"
+   ]
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-03/identity/pause_pid"
+ },
+ {
+  "id": "LOG-03/identity/wrong_b_rows",
+  "expected": "reject:wrong_b_rows",
+  "actual": {
+   "entries": [
+    "resume"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 1.8291753,
+   "reasons": [
+    "timing_0.json calls.B_rows expected 3 found 4"
+   ]
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-03/identity/wrong_b_rows"
+ },
+ {
+  "id": "LOG-03/identity/borrowed_timing",
+  "expected": "reject:borrowed_timing",
+  "actual": {
+   "entries": [
+    "resume"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 1.3790934,
+   "reasons": [
+    "timing_0.json fields ['disk_bytes', 'peak_RSS', 'total_s']"
+   ]
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-03/identity/borrowed_timing"
+ },
+ {
+  "id": "LOG-03/identity/unknown_cursor",
+  "expected": "reject:unknown_cursor",
+  "actual": {
+   "entries": [
+    "resume"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 1.6873075,
+   "reasons": [
+    "unregistered process record ['timing_451.json']"
+   ]
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-03/identity/unknown_cursor"
+ },
+ {
+  "id": "LOG-03/identity/fake_final",
+  "expected": "reject:fake_final",
+  "actual": {
+   "entries": [
+    "resume"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 1.5273572,
+   "reasons": [
+    "unregistered process record ['recovery_3600.json']"
+   ]
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-03/identity/fake_final"
+ },
+ {
+  "id": "LOG-03/identity/masked_digest",
+  "expected": "reject:masked_digest",
+  "actual": {
+   "entries": [
+    "resume"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 1.503213,
+   "reasons": [
+    "timing_450.json calls.L expected 3 found 4"
+   ]
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-03/identity/masked_digest"
+ },
+ {
+  "id": "LOG-03/identity/missing_receipt",
+  "expected": "reject:missing_receipt",
+  "actual": {
+   "entries": [
+    "resume"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 1.7199164,
+   "reasons": [
+    "unregistered process record ['recovery_450.json', 'timing_450.json']"
+   ]
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-03/identity/missing_receipt"
+ },
+ {
+  "id": "LOG-03/identity/fake_pause",
+  "expected": "reject:fake_pause",
+  "actual": {
+   "entries": [
+    "resume"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 1.865425,
+   "reasons": [
+    "timing_0.json calls fields ['B_batch', 'B_rows', 'L', 'bound_points', 'catalog_hits', 'catalog_reads', 'config_hits', 'config_reads', 'dummy', 'instance_hours', 'meter_vectors', 'raw_reuse', 'training', 'unavailable_state_fallbacks']"
+   ]
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-03/identity/fake_pause"
+ },
+ {
+  "id": "LOG-03/identity/fake_calls",
+  "expected": "reject:fake_calls",
+  "actual": {
+   "entries": [
+    "simulate_count_fault"
+   ],
+   "accepted": false,
+   "pid": 13668,
+   "elapsed_s": 2.1159892,
+   "reasons": [
+    "dispatch calls.L expected 3 found 4"
+   ]
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-03/identity/fake_calls"
+ },
+ {
+  "id": "LOG-03/mode/normal",
+  "expected": "exact lock, pid, cursor, scope and calls",
+  "actual": {
+   "entries": [
+    "readback"
+   ],
+   "accepted": true,
+   "pid": 13668,
+   "elapsed_s": 0.3704423,
+   "run_id": "344b4ac2dee347e0877437fb7055e916",
+   "center_kWh": 15.005264378628858,
+   "points": [
+    4
+   ],
+   "energy_complete": true,
+   "thermal_complete": true,
+   "missing": [],
+   "finalized_later": false
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-03/mode/normal"
+ },
+ {
+  "id": "LOG-03/mode/paused",
+  "expected": "exact lock, pid, cursor, scope and calls",
+  "actual": {
+   "entries": [
+    "pause_check"
+   ],
+   "accepted": true,
+   "pid": 13668,
+   "elapsed_s": 0.1624656,
+   "calls": {
+    "L": 3,
+    "B_batch": 3,
+    "B_rows": 3,
+    "instance_hours": 4,
+    "raw_reuse": 1,
+    "meter_vectors": 3,
+    "training": 1,
+    "bound_points": 1,
+    "config_reads": 1,
+    "catalog_reads": 1,
+    "config_hits": 1,
+    "catalog_hits": 1,
+    "unavailable_state_fallbacks": 0
+   }
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-03/mode/paused"
+ },
+ {
+  "id": "LOG-03/mode/resumed",
+  "expected": "exact lock, pid, cursor, scope and calls",
+  "actual": {
+   "entries": [
+    "readback"
+   ],
+   "accepted": true,
+   "pid": 13668,
+   "elapsed_s": 0.4228707,
+   "run_id": "f7a7bcb7063d463595c6e20366a3f725",
+   "center_kWh": 15.776096517406021,
+   "points": [
+    1,
+    4
+   ],
+   "energy_complete": true,
+   "thermal_complete": true,
+   "missing": [],
+   "finalized_later": false
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-03/mode/resumed"
+ },
+ {
+  "id": "LOG-03/mode/finalize",
+  "expected": "exact lock, pid, cursor, scope and calls",
+  "actual": {
+   "entries": [
+    "readback"
+   ],
+   "accepted": true,
+   "pid": 13668,
+   "elapsed_s": 0.4856449,
+   "run_id": "77165a09279143979afc8a60b19bd0eb",
+   "center_kWh": 15.005264378628858,
+   "points": [],
+   "energy_complete": true,
+   "thermal_complete": true,
+   "missing": [
+    "timing_0.json"
+   ],
+   "finalized_later": true
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-03/mode/finalize"
+ },
+ {
+  "id": "LOG-05/combined/new_process_tail",
+  "expected": "same run, new pid, truncate only uncommitted suffix",
+  "actual": {
+   "entries": [
+    "resume_cli"
+   ],
+   "accepted": true,
+   "pid": 13668,
+   "elapsed_s": 27.7819572,
+   "run_id": "f7a7bcb7063d463595c6e20366a3f725",
+   "center_kWh": 15.776096517406021,
+   "points": [
+    1,
+    4
+   ],
+   "energy_complete": true,
+   "thermal_complete": true,
+   "missing": [],
+   "finalized_later": false,
+   "process_route": "forwarded",
+   "launcher": 47900,
+   "worker": 35340,
+   "tail": 11
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-05/combined/new_process_tail"
+ },
+ {
+  "id": "LOG-05/reference/missing_with_intent",
+  "expected": "explicit interrupted timing, no invented calls",
+  "actual": {
+   "entries": [
+    "resume"
+   ],
+   "accepted": true,
+   "pid": 13668,
+   "elapsed_s": 4.1589571,
+   "run_id": "f080e973128b4b188903ae3bc8cfb47b",
+   "center_kWh": 15.005264378628858,
+   "points": [],
+   "energy_complete": true,
+   "thermal_complete": true,
+   "missing": [
+    "timing_0.json"
+   ],
+   "finalized_later": true
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/log111/raw.json.gz#cases/LOG-05/reference/missing_with_intent"
+ }
+]

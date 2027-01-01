@@ -1,0 +1,26 @@
+{
+ "start_ns": 1798727795433954000,
+ "end_ns": 1798727797479385500,
+ "command": [
+  "python",
+  "-I",
+  "-S",
+  "-B",
+  "-X",
+  "utf8",
+  "ROOT/JointPower/step2/revision_1_1_1/local/judge_1798727736706030700/tests/judge.py",
+  "--stage",
+  "--record"
+ ],
+ "cwd": "ROOT/JointPower/step2/revision_1_1_1/local/judge_1798727736706030700",
+ "version": "3.12.14",
+ "script_sha256": "78e33843cac9203513f517844fdec760d0a35771a7b1ba9c3a34ee3930045b5e",
+ "time": "2026-12-31T22:36:37.480398+08:00",
+ "pid": 58624,
+ "elapsed": 2.046465399907902,
+ "exit": 1,
+ "stdout": "",
+ "stderr": "{\"status\": \"FAIL\", \"reason\": \"R1.03/host.H4.hardware.limit_W.change actual differs from prescribed reference\"}\r\nTraceback (most recent call last):\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1_1\\local\\judge_1798727736706030700\\tests\\judge.py\", line 15, in <module>\r\n    try:main()\r\n        ^^^^^^\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1_1\\local\\judge_1798727736706030700\\tests\\judge.py\", line 9, in main\r\n    verified=gate('--record' in sys.argv,'--stage' in sys.argv)\r\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1_1\\local\\judge_1798727736706030700\\tests\\stage11.py\", line 36, in gate\r\n    checked(i,case,p[i]);ids.add(i)\r\n    ^^^^^^^^^^^^^^^^^^^^\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1_1\\local\\judge_1798727736706030700\\tests\\semantic.py\", line 150, in checked\r\n    old_value(i,t,row['actual'])\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1_1\\local\\judge_1798727736706030700\\tests\\semantic.py\", line 141, in old_value\r\n    need(exact(v,ref),i+' actual differs from prescribed reference')\r\n  File \"ROOT\\JointPower\\step2\\revision_1_1_1\\local\\judge_1798727736706030700\\tests\\evidence.py\", line 10, in need\r\n    if not b:raise ValueError(why)\r\n             ^^^^^^^^^^^^^^^^^^^^^\r\nValueError: R1.03/host.H4.hardware.limit_W.change actual differs from prescribed reference",
+ "interpreter_sha256": "f64fb72931cff67035a1d5f8ae52761c5c37ef8e66624961a4ecd09ca33d8bb3",
+ "launcher_pid": 30520
+}

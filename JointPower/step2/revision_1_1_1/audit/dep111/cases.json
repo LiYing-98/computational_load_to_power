@@ -1,0 +1,3093 @@
+[
+ {
+  "id": "DEP-01/cycle",
+  "expected": "reject cycle",
+  "actual": {
+   "reason": "G cycle at x_p5_weight_bytes_total",
+   "key": "x_p5_weight_bytes_total"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/dep111/live.json.gz#mutations/cycle",
+  "sha256": "5c20dbe53bb1589c576e22096e49e54f55943fe71ebc365382c03273f4d75b87",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-01/broken",
+  "expected": "reject broken",
+  "actual": {
+   "reason": "G broken dependency x_p5_weight_bytes_total <- x_missing",
+   "key": "x_p5_weight_bytes_total"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/dep111/live.json.gz#mutations/broken",
+  "sha256": "5c20dbe53bb1589c576e22096e49e54f55943fe71ebc365382c03273f4d75b87",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-01/ambiguous",
+  "expected": "reject ambiguous",
+  "actual": {
+   "reason": "G ambiguous source x_p5_weight_bytes_total",
+   "key": "x_p5_weight_bytes_total"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/dep111/live.json.gz#mutations/ambiguous",
+  "sha256": "5c20dbe53bb1589c576e22096e49e54f55943fe71ebc365382c03273f4d75b87",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-01/ledger_source",
+  "expected": "reject source",
+  "actual": {
+   "reason": "G source mismatch x_p5_weight_bytes_total",
+   "key": "x_p5_weight_bytes_total"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/dep111/live.json.gz#mutations/ledger_source",
+  "sha256": "5c20dbe53bb1589c576e22096e49e54f55943fe71ebc365382c03273f4d75b87",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-01/false_role",
+  "expected": "reject model_used",
+  "actual": {
+   "injected": "false_role",
+   "target": "x_p5_kv_mean_request_bytes",
+   "reason": "G L4+B5 model_used x_p5_kv_mean_request_bytes"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/kv_projection.json#cases/35/rows/44",
+  "sha256": "a8676581bb770b192337dd88af4dfaa4d6e8e90c8c533497411cf0689919030a",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-01/missing_row",
+  "expected": "reject missing",
+  "actual": {
+   "injected": "missing_row",
+   "target": "x_p5_kv_mean_request_bytes",
+   "reason": "G L4+B5 missing or extra feature"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/kv_projection.json#cases/35/rows/44",
+  "sha256": "a8676581bb770b192337dd88af4dfaa4d6e8e90c8c533497411cf0689919030a",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-01/repeated_row",
+  "expected": "reject duplicate",
+  "actual": {
+   "injected": "repeated_row",
+   "target": "x_p5_kv_mean_request_bytes",
+   "reason": "G L4+B5  duplicate features.x_p5_kv_mean_request_bytes"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/kv_projection.json#cases/35/rows/44",
+  "sha256": "a8676581bb770b192337dd88af4dfaa4d6e8e90c8c533497411cf0689919030a",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-01/formula",
+  "expected": "按实际采用的来源区分七列直接父量，KV 的三个长度统计不得互借",
+  "actual": {
+   "absolute_errors": {
+    "x_p5_prefill_projection_flop_per_request": 0.0,
+    "x_p5_prefill_attention_flop_per_request": 0.0,
+    "x_p5_prefill_mlp_flop_per_request": 0.0,
+    "x_p5_kv_mean_request_bytes": 0.0,
+    "x_p5_kv_p95_request_bytes": 0.0,
+    "x_p5_kv_max_request_bytes": 0.0,
+    "x_p5_decode_one_token_flop_mean_context": 0.0
+   },
+   "kv_bytes": {
+    "x_p5_kv_mean_request_bytes": 43240334.222222224,
+    "x_p5_kv_p95_request_bytes": 83579084.8,
+    "x_p5_kv_max_request_bytes": 534605824.0
+   },
+   "width_addendum": "78d1eacf538b3660df2e6f7758fd998fe2cdf383049f51de545df1dce4ec7b37",
+   "width_prior": "c844d5311cacad8bdd79ed917fd903126a5e312465f8b781842120effedfd0a0"
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/kv_projection.json#cases/35",
+  "sha256": "a8676581bb770b192337dd88af4dfaa4d6e8e90c8c533497411cf0689919030a",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-02/L0+B0",
+  "expected": {
+   "dtype": "bfloat16",
+   "source": "dtype",
+   "bytes": 2,
+   "KV": [],
+   "reused_candidate": false
+  },
+  "actual": {
+   "L": 13,
+   "B": 0,
+   "active": 13,
+   "cards": 4,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [],
+   "source": "dtype",
+   "run_id": "projection-probe-02565648a501401da775f127b25d1f10",
+   "points": 5
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/kv_projection.json#cases/0",
+  "sha256": "a8676581bb770b192337dd88af4dfaa4d6e8e90c8c533497411cf0689919030a",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-02/L0+B1",
+  "expected": {
+   "dtype": "bfloat16",
+   "source": "dtype",
+   "bytes": 2,
+   "KV": [],
+   "reused_candidate": false
+  },
+  "actual": {
+   "L": 13,
+   "B": 0,
+   "active": 13,
+   "cards": 4,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [],
+   "source": "dtype",
+   "run_id": "projection-probe-05fae5113ebb448a850149c1c6c01602",
+   "points": 5
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/kv_projection.json#cases/1",
+  "sha256": "a8676581bb770b192337dd88af4dfaa4d6e8e90c8c533497411cf0689919030a",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-02/L0+B2",
+  "expected": {
+   "dtype": "bfloat16",
+   "source": "dtype",
+   "bytes": 2,
+   "KV": [],
+   "reused_candidate": false
+  },
+  "actual": {
+   "L": 13,
+   "B": 1,
+   "active": 14,
+   "cards": 4,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [],
+   "source": "dtype",
+   "run_id": "projection-probe-2c449fcf6c23404fba51d724c1971b56",
+   "points": 5
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/kv_projection.json#cases/2",
+  "sha256": "a8676581bb770b192337dd88af4dfaa4d6e8e90c8c533497411cf0689919030a",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-02/L0+B3",
+  "expected": {
+   "dtype": "bfloat16",
+   "source": "dtype",
+   "bytes": 2,
+   "KV": [],
+   "reused_candidate": false
+  },
+  "actual": {
+   "L": 13,
+   "B": 7,
+   "active": 15,
+   "cards": 4,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [],
+   "source": "dtype",
+   "run_id": "projection-probe-9ab939689c5c48dd8c50e965747cbc49",
+   "points": 5
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/kv_projection.json#cases/3",
+  "sha256": "a8676581bb770b192337dd88af4dfaa4d6e8e90c8c533497411cf0689919030a",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-02/L0+B4",
+  "expected": {
+   "dtype": "bfloat16",
+   "source": "dtype",
+   "bytes": 2,
+   "KV": [],
+   "reused_candidate": false
+  },
+  "actual": {
+   "L": 13,
+   "B": 26,
+   "active": 26,
+   "cards": 4,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [],
+   "source": "dtype",
+   "run_id": "projection-probe-60e1b6a96977461fa24a39b70e203ba3",
+   "points": 5
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/kv_projection.json#cases/4",
+  "sha256": "a8676581bb770b192337dd88af4dfaa4d6e8e90c8c533497411cf0689919030a",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-02/L0+B5",
+  "expected": {
+   "dtype": "bfloat16",
+   "source": "dtype",
+   "bytes": 2,
+   "KV": [],
+   "reused_candidate": false
+  },
+  "actual": {
+   "L": 13,
+   "B": 56,
+   "active": 56,
+   "cards": 4,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [],
+   "source": "dtype",
+   "run_id": "projection-probe-81596dad217d4f268f84c9fb15a9532d",
+   "points": 5
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/kv_projection.json#cases/5",
+  "sha256": "a8676581bb770b192337dd88af4dfaa4d6e8e90c8c533497411cf0689919030a",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-02/L0A+B0",
+  "expected": {
+   "dtype": "bfloat16",
+   "source": "dtype",
+   "bytes": 2,
+   "KV": [],
+   "reused_candidate": false
+  },
+  "actual": {
+   "L": 16,
+   "B": 0,
+   "active": 16,
+   "cards": 4,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [],
+   "source": "dtype",
+   "run_id": "projection-probe-217b7cf6480d488394c1ac5bff0a6875",
+   "points": 5
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/kv_projection.json#cases/6",
+  "sha256": "a8676581bb770b192337dd88af4dfaa4d6e8e90c8c533497411cf0689919030a",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-02/L0A+B1",
+  "expected": {
+   "dtype": "bfloat16",
+   "source": "dtype",
+   "bytes": 2,
+   "KV": [],
+   "reused_candidate": false
+  },
+  "actual": {
+   "L": 16,
+   "B": 0,
+   "active": 16,
+   "cards": 4,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [],
+   "source": "dtype",
+   "run_id": "projection-probe-3d49e10b62ba4bc1b029656a48718b4e",
+   "points": 5
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/kv_projection.json#cases/7",
+  "sha256": "a8676581bb770b192337dd88af4dfaa4d6e8e90c8c533497411cf0689919030a",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-02/L0A+B2",
+  "expected": {
+   "dtype": "bfloat16",
+   "source": "dtype",
+   "bytes": 2,
+   "KV": [],
+   "reused_candidate": false
+  },
+  "actual": {
+   "L": 16,
+   "B": 1,
+   "active": 17,
+   "cards": 4,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [],
+   "source": "dtype",
+   "run_id": "projection-probe-6403fb887fd14666b4101c242835ab37",
+   "points": 5
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/kv_projection.json#cases/8",
+  "sha256": "a8676581bb770b192337dd88af4dfaa4d6e8e90c8c533497411cf0689919030a",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-02/L0A+B3",
+  "expected": {
+   "dtype": "bfloat16",
+   "source": "dtype",
+   "bytes": 2,
+   "KV": [],
+   "reused_candidate": false
+  },
+  "actual": {
+   "L": 16,
+   "B": 7,
+   "active": 17,
+   "cards": 4,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [],
+   "source": "dtype",
+   "run_id": "projection-probe-3d38567ad98f4caca1f2cb52ca091aca",
+   "points": 5
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/kv_projection.json#cases/9",
+  "sha256": "a8676581bb770b192337dd88af4dfaa4d6e8e90c8c533497411cf0689919030a",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-02/L0A+B4",
+  "expected": {
+   "dtype": "bfloat16",
+   "source": "dtype",
+   "bytes": 2,
+   "KV": [],
+   "reused_candidate": false
+  },
+  "actual": {
+   "L": 16,
+   "B": 26,
+   "active": 26,
+   "cards": 4,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [],
+   "source": "dtype",
+   "run_id": "projection-probe-be2014932fb1440ba9d14aacc6ef0b93",
+   "points": 5
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/kv_projection.json#cases/10",
+  "sha256": "a8676581bb770b192337dd88af4dfaa4d6e8e90c8c533497411cf0689919030a",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-02/L0A+B5",
+  "expected": {
+   "dtype": "bfloat16",
+   "source": "dtype",
+   "bytes": 2,
+   "KV": [],
+   "reused_candidate": false
+  },
+  "actual": {
+   "L": 16,
+   "B": 56,
+   "active": 56,
+   "cards": 4,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [],
+   "source": "dtype",
+   "run_id": "projection-probe-648fca34746b42688c0205b9436d234f",
+   "points": 5
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/kv_projection.json#cases/11",
+  "sha256": "a8676581bb770b192337dd88af4dfaa4d6e8e90c8c533497411cf0689919030a",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-02/L1+B0",
+  "expected": {
+   "dtype": "bfloat16",
+   "source": "dtype",
+   "bytes": 2,
+   "KV": [],
+   "reused_candidate": false
+  },
+  "actual": {
+   "L": 26,
+   "B": 0,
+   "active": 26,
+   "cards": 4,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [],
+   "source": "dtype",
+   "run_id": "projection-probe-aa0c34bcca414efdaf48271309de6b56",
+   "points": 5
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/kv_projection.json#cases/12",
+  "sha256": "a8676581bb770b192337dd88af4dfaa4d6e8e90c8c533497411cf0689919030a",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-02/L1+B1",
+  "expected": {
+   "dtype": "bfloat16",
+   "source": "dtype",
+   "bytes": 2,
+   "KV": [],
+   "reused_candidate": false
+  },
+  "actual": {
+   "L": 26,
+   "B": 0,
+   "active": 26,
+   "cards": 4,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [],
+   "source": "dtype",
+   "run_id": "projection-probe-dad967d070fc4ec5b74be2990b1fdecd",
+   "points": 5
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/kv_projection.json#cases/13",
+  "sha256": "a8676581bb770b192337dd88af4dfaa4d6e8e90c8c533497411cf0689919030a",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-02/L1+B2",
+  "expected": {
+   "dtype": "bfloat16",
+   "source": "dtype",
+   "bytes": 2,
+   "KV": [],
+   "reused_candidate": false
+  },
+  "actual": {
+   "L": 26,
+   "B": 1,
+   "active": 26,
+   "cards": 4,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [],
+   "source": "dtype",
+   "run_id": "projection-probe-abd6a5f9b69a4002876f5e4d4f1992e6",
+   "points": 5
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/kv_projection.json#cases/14",
+  "sha256": "a8676581bb770b192337dd88af4dfaa4d6e8e90c8c533497411cf0689919030a",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-02/L1+B3",
+  "expected": {
+   "dtype": "bfloat16",
+   "source": "dtype",
+   "bytes": 2,
+   "KV": [],
+   "reused_candidate": false
+  },
+  "actual": {
+   "L": 26,
+   "B": 7,
+   "active": 26,
+   "cards": 4,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [],
+   "source": "dtype",
+   "run_id": "projection-probe-6ee8344590144edb95aaa29e8709587a",
+   "points": 5
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/kv_projection.json#cases/15",
+  "sha256": "a8676581bb770b192337dd88af4dfaa4d6e8e90c8c533497411cf0689919030a",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-02/L1+B4",
+  "expected": {
+   "dtype": "bfloat16",
+   "source": "dtype",
+   "bytes": 2,
+   "KV": [],
+   "reused_candidate": false
+  },
+  "actual": {
+   "L": 26,
+   "B": 26,
+   "active": 26,
+   "cards": 4,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [],
+   "source": "dtype",
+   "run_id": "projection-probe-e1a3a999970b4de681c83aef12553911",
+   "points": 5
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/kv_projection.json#cases/16",
+  "sha256": "a8676581bb770b192337dd88af4dfaa4d6e8e90c8c533497411cf0689919030a",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-02/L1+B5",
+  "expected": {
+   "dtype": "bfloat16",
+   "source": "dtype",
+   "bytes": 2,
+   "KV": [],
+   "reused_candidate": false
+  },
+  "actual": {
+   "L": 26,
+   "B": 56,
+   "active": 56,
+   "cards": 4,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [],
+   "source": "dtype",
+   "run_id": "projection-probe-ffcc32e710ca48779f70fb1c53d681fc",
+   "points": 5
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/kv_projection.json#cases/17",
+  "sha256": "a8676581bb770b192337dd88af4dfaa4d6e8e90c8c533497411cf0689919030a",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-02/L2+B0",
+  "expected": {
+   "dtype": "bfloat16",
+   "source": "dtype",
+   "bytes": 2,
+   "KV": [],
+   "reused_candidate": false
+  },
+  "actual": {
+   "L": 45,
+   "B": 0,
+   "active": 45,
+   "cards": 4,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [],
+   "source": "dtype",
+   "run_id": "projection-probe-3106b98e0c5149a1a016cdab998fa585",
+   "points": 5
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/kv_projection.json#cases/18",
+  "sha256": "a8676581bb770b192337dd88af4dfaa4d6e8e90c8c533497411cf0689919030a",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-02/L2+B1",
+  "expected": {
+   "dtype": "bfloat16",
+   "source": "dtype",
+   "bytes": 2,
+   "KV": [],
+   "reused_candidate": false
+  },
+  "actual": {
+   "L": 45,
+   "B": 0,
+   "active": 45,
+   "cards": 4,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [],
+   "source": "dtype",
+   "run_id": "projection-probe-16b8b18fd9514c7c95585f8ab5595ebc",
+   "points": 5
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/kv_projection.json#cases/19",
+  "sha256": "a8676581bb770b192337dd88af4dfaa4d6e8e90c8c533497411cf0689919030a",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-02/L2+B2",
+  "expected": {
+   "dtype": "bfloat16",
+   "source": "dtype",
+   "bytes": 2,
+   "KV": [],
+   "reused_candidate": false
+  },
+  "actual": {
+   "L": 45,
+   "B": 1,
+   "active": 45,
+   "cards": 4,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [],
+   "source": "dtype",
+   "run_id": "projection-probe-394f22087510478a8f4d02547259ec8f",
+   "points": 5
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/kv_projection.json#cases/20",
+  "sha256": "a8676581bb770b192337dd88af4dfaa4d6e8e90c8c533497411cf0689919030a",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-02/L2+B3",
+  "expected": {
+   "dtype": "bfloat16",
+   "source": "dtype",
+   "bytes": 2,
+   "KV": [],
+   "reused_candidate": false
+  },
+  "actual": {
+   "L": 45,
+   "B": 7,
+   "active": 45,
+   "cards": 4,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [],
+   "source": "dtype",
+   "run_id": "projection-probe-3a797c51c6e845d9b8d6db67a4f94e90",
+   "points": 5
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/kv_projection.json#cases/21",
+  "sha256": "a8676581bb770b192337dd88af4dfaa4d6e8e90c8c533497411cf0689919030a",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-02/L2+B4",
+  "expected": {
+   "dtype": "bfloat16",
+   "source": "dtype",
+   "bytes": 2,
+   "KV": [],
+   "reused_candidate": false
+  },
+  "actual": {
+   "L": 45,
+   "B": 26,
+   "active": 45,
+   "cards": 4,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [],
+   "source": "dtype",
+   "run_id": "projection-probe-df7eccfac6c84488b496991e08a56815",
+   "points": 5
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/kv_projection.json#cases/22",
+  "sha256": "a8676581bb770b192337dd88af4dfaa4d6e8e90c8c533497411cf0689919030a",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-02/L2+B5",
+  "expected": {
+   "dtype": "bfloat16",
+   "source": "dtype",
+   "bytes": 2,
+   "KV": [],
+   "reused_candidate": false
+  },
+  "actual": {
+   "L": 45,
+   "B": 56,
+   "active": 56,
+   "cards": 4,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [],
+   "source": "dtype",
+   "run_id": "projection-probe-5817ac8392b54b8cb8ef963ca8e84bb7",
+   "points": 5
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/kv_projection.json#cases/23",
+  "sha256": "a8676581bb770b192337dd88af4dfaa4d6e8e90c8c533497411cf0689919030a",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-02/L3+B0",
+  "expected": {
+   "dtype": "bfloat16",
+   "source": "dtype",
+   "bytes": 2,
+   "KV": [],
+   "reused_candidate": false
+  },
+  "actual": {
+   "L": 56,
+   "B": 0,
+   "active": 56,
+   "cards": 4,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [],
+   "source": "dtype",
+   "run_id": "projection-probe-254ca440e48c4fce8f8bb9819132e9d5",
+   "points": 5
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/kv_projection.json#cases/24",
+  "sha256": "a8676581bb770b192337dd88af4dfaa4d6e8e90c8c533497411cf0689919030a",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-02/L3+B1",
+  "expected": {
+   "dtype": "bfloat16",
+   "source": "dtype",
+   "bytes": 2,
+   "KV": [],
+   "reused_candidate": false
+  },
+  "actual": {
+   "L": 56,
+   "B": 0,
+   "active": 56,
+   "cards": 4,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [],
+   "source": "dtype",
+   "run_id": "projection-probe-afeb3a74adfa4f13a5eb03061d25f0f4",
+   "points": 5
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/kv_projection.json#cases/25",
+  "sha256": "a8676581bb770b192337dd88af4dfaa4d6e8e90c8c533497411cf0689919030a",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-02/L3+B2",
+  "expected": {
+   "dtype": "bfloat16",
+   "source": "dtype",
+   "bytes": 2,
+   "KV": [],
+   "reused_candidate": false
+  },
+  "actual": {
+   "L": 56,
+   "B": 1,
+   "active": 56,
+   "cards": 4,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [],
+   "source": "dtype",
+   "run_id": "projection-probe-a1a1fd6975dc4e85bc5230539e9d9212",
+   "points": 5
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/kv_projection.json#cases/26",
+  "sha256": "a8676581bb770b192337dd88af4dfaa4d6e8e90c8c533497411cf0689919030a",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-02/L3+B3",
+  "expected": {
+   "dtype": "bfloat16",
+   "source": "dtype",
+   "bytes": 2,
+   "KV": [],
+   "reused_candidate": false
+  },
+  "actual": {
+   "L": 56,
+   "B": 7,
+   "active": 56,
+   "cards": 4,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [],
+   "source": "dtype",
+   "run_id": "projection-probe-8b8ee2b7de19435b989aa3ac7d54b4cd",
+   "points": 5
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/kv_projection.json#cases/27",
+  "sha256": "a8676581bb770b192337dd88af4dfaa4d6e8e90c8c533497411cf0689919030a",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-02/L3+B4",
+  "expected": {
+   "dtype": "bfloat16",
+   "source": "dtype",
+   "bytes": 2,
+   "KV": [],
+   "reused_candidate": false
+  },
+  "actual": {
+   "L": 56,
+   "B": 26,
+   "active": 56,
+   "cards": 4,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [],
+   "source": "dtype",
+   "run_id": "projection-probe-2bc5441185204e13b8ed7bbfe0973357",
+   "points": 5
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/kv_projection.json#cases/28",
+  "sha256": "a8676581bb770b192337dd88af4dfaa4d6e8e90c8c533497411cf0689919030a",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-02/L3+B5",
+  "expected": {
+   "dtype": "bfloat16",
+   "source": "dtype",
+   "bytes": 2,
+   "KV": [],
+   "reused_candidate": false
+  },
+  "actual": {
+   "L": 56,
+   "B": 56,
+   "active": 56,
+   "cards": 4,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [],
+   "source": "dtype",
+   "run_id": "projection-probe-a23749afcb964fe19af264b4d15163c0",
+   "points": 5
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/kv_projection.json#cases/29",
+  "sha256": "a8676581bb770b192337dd88af4dfaa4d6e8e90c8c533497411cf0689919030a",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-02/L4+B0",
+  "expected": {
+   "dtype": "bfloat16",
+   "source": "dtype",
+   "bytes": 2,
+   "KV": [
+    "mean",
+    "p95",
+    "max"
+   ],
+   "reused_candidate": false
+  },
+  "actual": {
+   "L": 63,
+   "B": 0,
+   "active": 63,
+   "cards": 4,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [
+    "x_p5_kv_max_request_bytes",
+    "x_p5_kv_mean_request_bytes",
+    "x_p5_kv_p95_request_bytes"
+   ],
+   "source": "dtype",
+   "run_id": "projection-probe-3f8212bda13846049091364c0d752a31",
+   "points": 5
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/kv_projection.json#cases/30",
+  "sha256": "a8676581bb770b192337dd88af4dfaa4d6e8e90c8c533497411cf0689919030a",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-02/L4+B1",
+  "expected": {
+   "dtype": "bfloat16",
+   "source": "dtype",
+   "bytes": 2,
+   "KV": [
+    "mean",
+    "p95",
+    "max"
+   ],
+   "reused_candidate": false
+  },
+  "actual": {
+   "L": 63,
+   "B": 0,
+   "active": 63,
+   "cards": 4,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [
+    "x_p5_kv_max_request_bytes",
+    "x_p5_kv_mean_request_bytes",
+    "x_p5_kv_p95_request_bytes"
+   ],
+   "source": "dtype",
+   "run_id": "projection-probe-00ef8bd28ccd4bdc83c6824e0ff59b32",
+   "points": 5
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/kv_projection.json#cases/31",
+  "sha256": "a8676581bb770b192337dd88af4dfaa4d6e8e90c8c533497411cf0689919030a",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-02/L4+B2",
+  "expected": {
+   "dtype": "bfloat16",
+   "source": "dtype",
+   "bytes": 2,
+   "KV": [
+    "mean",
+    "p95",
+    "max"
+   ],
+   "reused_candidate": false
+  },
+  "actual": {
+   "L": 63,
+   "B": 1,
+   "active": 63,
+   "cards": 4,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [
+    "x_p5_kv_max_request_bytes",
+    "x_p5_kv_mean_request_bytes",
+    "x_p5_kv_p95_request_bytes"
+   ],
+   "source": "dtype",
+   "run_id": "projection-probe-d501bb7218e1475eb9776031ce96d6cf",
+   "points": 5
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/kv_projection.json#cases/32",
+  "sha256": "a8676581bb770b192337dd88af4dfaa4d6e8e90c8c533497411cf0689919030a",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-02/L4+B3",
+  "expected": {
+   "dtype": "bfloat16",
+   "source": "dtype",
+   "bytes": 2,
+   "KV": [
+    "mean",
+    "p95",
+    "max"
+   ],
+   "reused_candidate": false
+  },
+  "actual": {
+   "L": 63,
+   "B": 7,
+   "active": 63,
+   "cards": 4,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [
+    "x_p5_kv_max_request_bytes",
+    "x_p5_kv_mean_request_bytes",
+    "x_p5_kv_p95_request_bytes"
+   ],
+   "source": "dtype",
+   "run_id": "projection-probe-700e1573139c4530b22dc1e7ea1113da",
+   "points": 5
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/kv_projection.json#cases/33",
+  "sha256": "a8676581bb770b192337dd88af4dfaa4d6e8e90c8c533497411cf0689919030a",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-02/L4+B4",
+  "expected": {
+   "dtype": "bfloat16",
+   "source": "dtype",
+   "bytes": 2,
+   "KV": [
+    "mean",
+    "p95",
+    "max"
+   ],
+   "reused_candidate": false
+  },
+  "actual": {
+   "L": 63,
+   "B": 26,
+   "active": 63,
+   "cards": 4,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [
+    "x_p5_kv_max_request_bytes",
+    "x_p5_kv_mean_request_bytes",
+    "x_p5_kv_p95_request_bytes"
+   ],
+   "source": "dtype",
+   "run_id": "projection-probe-79870f23a80642baaff9e4bc53ae0f92",
+   "points": 5
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/kv_projection.json#cases/34",
+  "sha256": "a8676581bb770b192337dd88af4dfaa4d6e8e90c8c533497411cf0689919030a",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-02/L4+B5",
+  "expected": {
+   "dtype": "bfloat16",
+   "source": "dtype",
+   "bytes": 2,
+   "KV": [
+    "mean",
+    "p95",
+    "max"
+   ],
+   "reused_candidate": false
+  },
+  "actual": {
+   "L": 63,
+   "B": 56,
+   "active": 63,
+   "cards": 4,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [
+    "x_p5_kv_max_request_bytes",
+    "x_p5_kv_mean_request_bytes",
+    "x_p5_kv_p95_request_bytes"
+   ],
+   "source": "dtype",
+   "run_id": "projection-probe-25615da50ee6496fb6096b441123d539",
+   "points": 5
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/kv_projection.json#cases/35",
+  "sha256": "a8676581bb770b192337dd88af4dfaa4d6e8e90c8c533497411cf0689919030a",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-03/override",
+  "expected": {
+   "source": "kv-cache-dtype",
+   "kv_bytes": 2,
+   "adopted_kv": 3
+  },
+  "actual": {
+   "L": 63,
+   "B": 56,
+   "active": 63,
+   "cards": 4,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [
+    "x_p5_kv_max_request_bytes",
+    "x_p5_kv_mean_request_bytes",
+    "x_p5_kv_p95_request_bytes"
+   ],
+   "source": "kv-cache-dtype",
+   "max_error": 0.0,
+   "kv_bytes": 2,
+   "provider": "kv-cache-dtype",
+   "ready": true,
+   "blockers": []
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/dep111/live.json.gz#probes/override",
+  "sha256": "5c20dbe53bb1589c576e22096e49e54f55943fe71ebc365382c03273f4d75b87",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-03/auto_fallback",
+  "expected": {
+   "source": "dtype",
+   "kv_bytes": 1,
+   "adopted_kv": 3
+  },
+  "actual": {
+   "L": 63,
+   "B": 56,
+   "active": 63,
+   "cards": 4,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [
+    "x_p5_kv_max_request_bytes",
+    "x_p5_kv_mean_request_bytes",
+    "x_p5_kv_p95_request_bytes"
+   ],
+   "source": "dtype",
+   "max_error": 0.0,
+   "kv_bytes": 1,
+   "provider": "dtype",
+   "ready": true,
+   "blockers": []
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/dep111/live.json.gz#probes/auto_fallback",
+  "sha256": "5c20dbe53bb1589c576e22096e49e54f55943fe71ebc365382c03273f4d75b87",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-03/registered_auto",
+  "expected": {
+   "source": "torch_dtype",
+   "kv_bytes": 2,
+   "adopted_kv": 3
+  },
+  "actual": {
+   "L": 63,
+   "B": 56,
+   "active": 63,
+   "cards": 4,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [
+    "x_p5_kv_max_request_bytes",
+    "x_p5_kv_mean_request_bytes",
+    "x_p5_kv_p95_request_bytes"
+   ],
+   "source": "torch_dtype",
+   "max_error": 0.0,
+   "kv_bytes": 2,
+   "provider": "torch_dtype",
+   "ready": true,
+   "blockers": []
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/dep111/live.json.gz#probes/registered_auto",
+  "sha256": "5c20dbe53bb1589c576e22096e49e54f55943fe71ebc365382c03273f4d75b87",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-03/no_registration",
+  "expected": {
+   "source": "missing_default",
+   "kv_bytes": null,
+   "adopted_kv": 0
+  },
+  "actual": {
+   "L": 0,
+   "B": 0,
+   "active": 0,
+   "cards": 4,
+   "hardware": [],
+   "KV": [],
+   "source": "text_config.torch_dtype",
+   "kv_bytes": null,
+   "provider": "missing_default",
+   "ready": false,
+   "blockers": [
+    "requires_gqa",
+    "requires_supported_mlp",
+    "requires_pure_transformer",
+    "incomplete_physics_inputs"
+   ]
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/dep111/live.json.gz#probes/no_registration",
+  "sha256": "5c20dbe53bb1589c576e22096e49e54f55943fe71ebc365382c03273f4d75b87",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-03/omitted",
+  "expected": {
+   "source": "missing_deployment",
+   "kv_bytes": null,
+   "adopted_kv": 0
+  },
+  "actual": {
+   "L": 0,
+   "B": 0,
+   "active": 0,
+   "cards": 4,
+   "hardware": [],
+   "KV": [],
+   "source": "missing_deployment",
+   "kv_bytes": null,
+   "provider": "missing_deployment",
+   "ready": false,
+   "blockers": [
+    "requires_deployment_dtype"
+   ]
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/dep111/live.json.gz#probes/omitted",
+  "sha256": "5c20dbe53bb1589c576e22096e49e54f55943fe71ebc365382c03273f4d75b87",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-03/static",
+  "expected": {
+   "source": "static_deployment",
+   "kv_bytes": 2,
+   "adopted_kv": 3
+  },
+  "actual": {
+   "L": 63,
+   "B": 56,
+   "active": 63,
+   "cards": 4,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [
+    "x_p5_kv_max_request_bytes",
+    "x_p5_kv_mean_request_bytes",
+    "x_p5_kv_p95_request_bytes"
+   ],
+   "source": "static_deployment",
+   "max_error": 0.0,
+   "kv_bytes": 2,
+   "provider": "static_deployment",
+   "ready": true,
+   "blockers": []
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/dep111/live.json.gz#probes/static",
+  "sha256": "5c20dbe53bb1589c576e22096e49e54f55943fe71ebc365382c03273f4d75b87",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-03/external_equal",
+  "expected": {
+   "source": "dtype",
+   "kv_bytes": 2,
+   "adopted_kv": 0
+  },
+  "actual": {
+   "L": 63,
+   "B": 56,
+   "active": 63,
+   "cards": 4,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [],
+   "source": "dtype",
+   "max_error": 0.0,
+   "external": [
+    "x_p5_kv_max_request_bytes",
+    "x_p5_kv_mean_request_bytes",
+    "x_p5_kv_p95_request_bytes"
+   ],
+   "kv_bytes": 2,
+   "provider": "dtype",
+   "ready": true,
+   "blockers": []
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/dep111/live.json.gz#probes/external_equal",
+  "sha256": "5c20dbe53bb1589c576e22096e49e54f55943fe71ebc365382c03273f4d75b87",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-03/external_missing_dtype",
+  "expected": {
+   "source": "missing_deployment",
+   "kv_bytes": null,
+   "adopted_kv": 0
+  },
+  "actual": {
+   "L": 63,
+   "B": 56,
+   "active": 63,
+   "cards": 4,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [],
+   "source": "missing_deployment",
+   "max_error": 0.0,
+   "external": [
+    "x_p5_kv_max_request_bytes",
+    "x_p5_kv_mean_request_bytes",
+    "x_p5_kv_p95_request_bytes"
+   ],
+   "kv_bytes": null,
+   "provider": "missing_deployment",
+   "ready": true,
+   "blockers": [
+    "requires_deployment_dtype"
+   ]
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/dep111/live.json.gz#probes/external_missing_dtype",
+  "sha256": "5c20dbe53bb1589c576e22096e49e54f55943fe71ebc365382c03273f4d75b87",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-03/external_checked",
+  "expected": {
+   "source": "dtype",
+   "kv_bytes": 2,
+   "adopted_kv": 0
+  },
+  "actual": {
+   "L": 63,
+   "B": 56,
+   "active": 63,
+   "cards": 4,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [],
+   "source": "dtype",
+   "max_error": 0.0,
+   "external": [
+    "x_p5_kv_max_request_bytes",
+    "x_p5_kv_mean_request_bytes",
+    "x_p5_kv_p95_request_bytes"
+   ],
+   "kv_bytes": 2,
+   "provider": "dtype",
+   "ready": true,
+   "blockers": [
+    "requires_model_type",
+    "requires_moe_intermediate_size",
+    "requires_active_expert_count",
+    "requires_shared_absence_basis"
+   ]
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/dep111/live.json.gz#probes/external_checked",
+  "sha256": "5c20dbe53bb1589c576e22096e49e54f55943fe71ebc365382c03273f4d75b87",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-03/external_mean",
+  "expected": {
+   "source": "dtype",
+   "kv_bytes": 2,
+   "adopted_kv": 2
+  },
+  "actual": {
+   "L": 63,
+   "B": 56,
+   "active": 63,
+   "cards": 4,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [
+    "x_p5_kv_max_request_bytes",
+    "x_p5_kv_p95_request_bytes"
+   ],
+   "source": "dtype",
+   "max_error": 0.0,
+   "external": [
+    "x_p5_kv_mean_request_bytes"
+   ],
+   "kv_bytes": 2,
+   "provider": "dtype",
+   "ready": true,
+   "blockers": []
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/dep111/live.json.gz#probes/external_mean",
+  "sha256": "5c20dbe53bb1589c576e22096e49e54f55943fe71ebc365382c03273f4d75b87",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-03/bad_dtype",
+  "expected": "reject unsupported deployment dtype",
+  "actual": {
+   "error": "ValueError",
+   "stage": [
+    "_check_context",
+    "need"
+   ],
+   "message": "profiles.P0010.context.deployment_dtype.dtype='bf61': unsupported deployment dtype. Use a Step8 deployment value (e.g. bfloat16 or fp8), auto for a registered model default, or omit the field."
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/dep111/live.json.gz#probes/bad_dtype",
+  "sha256": "5c20dbe53bb1589c576e22096e49e54f55943fe71ebc365382c03273f4d75b87",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-03/masked_bf61",
+  "expected": "reject unsupported deployment dtype",
+  "actual": {
+   "error": "ValueError",
+   "stage": [
+    "_check_context",
+    "need"
+   ],
+   "message": "profiles.P0010.context.deployment_dtype.dtype='bf61': unsupported deployment dtype. Use a Step8 deployment value (e.g. bfloat16 or fp8), auto for a registered model default, or omit the field."
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/dep111/live.json.gz#probes/masked_bf61",
+  "sha256": "5c20dbe53bb1589c576e22096e49e54f55943fe71ebc365382c03273f4d75b87",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-03/not_str",
+  "expected": "reject unsupported deployment dtype",
+  "actual": {
+   "error": "ValueError",
+   "stage": [
+    "_check_context",
+    "need"
+   ],
+   "message": "profiles.P0010.context.deployment_dtype.dtype=True: unsupported deployment dtype. Use a Step8 deployment value (e.g. bfloat16 or fp8), auto for a registered model default, or omit the field."
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/dep111/live.json.gz#probes/not_str",
+  "sha256": "5c20dbe53bb1589c576e22096e49e54f55943fe71ebc365382c03273f4d75b87",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-03/external_conflict",
+  "expected": "reject conflict",
+  "actual": {
+   "error": "ValueError",
+   "stage": [
+    "adapted",
+    "deployment"
+   ],
+   "message": "profiles.P0010 check features/context for G: conflict x_p5_kv_mean_request_bytes {'original': [{'value': 43240335.222222224, 'source': 'supplied', 'dependencies': [], 'record_key': 'x_p5_kv_mean_request_bytes'}], 'candidate': {'value': 43240334.222222224, 'source': 'Step8.compact_physics', 'dependencies': ['x_model_attention_variant', 'x_model_mlp_structure', 'x_model_num_layers', 'x_model_hidden_size', 'x_model_intermediate_size', 'x_model_head_dim', 'x_model_num_attention_heads', 'x_model_num_key_value_heads', 'x_model_dense_layer_count', 'x_model_moe_layer_count', 'x_workload_benchmark_input_tokens_mean', 'x_workload_benchmark_input_tokens_p95', 'x_workload_benchmark_input_tokens_max', 'x_workload_benchmark_input_tokens_second_moment', 'context.deployment_dtype', 'context.model_type', 'context.moe_intermediate_size', 'context.active_expert_count', 'context.shared_absence_basis'], 'record_key': 'x_p5_kv_mean_request_bytes'}}"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/dep111/live.json.gz#probes/external_conflict",
+  "sha256": "5c20dbe53bb1589c576e22096e49e54f55943fe71ebc365382c03273f4d75b87",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-04/A/compat750/G01",
+  "expected": {
+   "profile": true,
+   "n": 5
+  },
+  "actual": {
+   "L": 56,
+   "B": 7,
+   "active": 56,
+   "cards": 8,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [],
+   "source": "missing_deployment",
+   "server_cards": 8,
+   "instance_count": 1613,
+   "width_source": "business.groups.G01.cards_per_instance",
+   "run_id": "840aa5323d56460bb09537cf8a27f785",
+   "lookup": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "selected_dependencies": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "projection": "ab07bd1e8157d8bea23c565db9cab77d4b099290614bfd7fc5994f5244197e3b",
+   "resolver": "777b9e8d46a28d8c80ef1348ba00d32af05358c431a1238c35161c9ff8b5afed",
+   "ledger": "4452230682779db3bcaf88c3c7d72b0be18e6d335b77cf5082bd3d43cea8fbf9"
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "results/A/compat750/effective.json#rows/37",
+  "sha256": "c9469db1de6c23d13635c3e8661d0a917a4becd66b74fa8795db9e905b23dd17",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-04/A/compat750_resume/G01",
+  "expected": {
+   "profile": true,
+   "n": 5
+  },
+  "actual": {
+   "L": 56,
+   "B": 7,
+   "active": 56,
+   "cards": 8,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [],
+   "source": "missing_deployment",
+   "server_cards": 8,
+   "instance_count": 1613,
+   "width_source": "business.groups.G01.cards_per_instance",
+   "run_id": "d8609e85d20741558d3fca2fcb1feeab",
+   "lookup": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "selected_dependencies": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "projection": "ab07bd1e8157d8bea23c565db9cab77d4b099290614bfd7fc5994f5244197e3b",
+   "resolver": "777b9e8d46a28d8c80ef1348ba00d32af05358c431a1238c35161c9ff8b5afed",
+   "ledger": "4452230682779db3bcaf88c3c7d72b0be18e6d335b77cf5082bd3d43cea8fbf9"
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "results/A/compat750_resume/effective.json#rows/37",
+  "sha256": "313dc7df97384ad6c21eb8f20db67fb60b7edf6b2ee509fbb63156980d23804f",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-04/A/stress_low750/G01",
+  "expected": {
+   "profile": true,
+   "n": 5
+  },
+  "actual": {
+   "L": 56,
+   "B": 7,
+   "active": 56,
+   "cards": 8,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [],
+   "source": "missing_deployment",
+   "server_cards": 8,
+   "instance_count": 1613,
+   "width_source": "business.groups.G01.cards_per_instance",
+   "run_id": "f1cd31f5933b466288629a90ac352fed",
+   "lookup": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "selected_dependencies": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "projection": "ab07bd1e8157d8bea23c565db9cab77d4b099290614bfd7fc5994f5244197e3b",
+   "resolver": "777b9e8d46a28d8c80ef1348ba00d32af05358c431a1238c35161c9ff8b5afed",
+   "ledger": "4452230682779db3bcaf88c3c7d72b0be18e6d335b77cf5082bd3d43cea8fbf9"
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "results/A/stress_low750/effective.json#rows/37",
+  "sha256": "2a83cbe9bd3ab999c65e36cc72c291efc32d75cca4cded3caa02f1a4c8648977",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-04/A/stress_high750/G01",
+  "expected": {
+   "profile": true,
+   "n": 5
+  },
+  "actual": {
+   "L": 56,
+   "B": 7,
+   "active": 56,
+   "cards": 8,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [],
+   "source": "missing_deployment",
+   "server_cards": 8,
+   "instance_count": 1613,
+   "width_source": "business.groups.G01.cards_per_instance",
+   "run_id": "df19c48841b64f8fabc97318fbd7535a",
+   "lookup": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "selected_dependencies": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "projection": "ab07bd1e8157d8bea23c565db9cab77d4b099290614bfd7fc5994f5244197e3b",
+   "resolver": "777b9e8d46a28d8c80ef1348ba00d32af05358c431a1238c35161c9ff8b5afed",
+   "ledger": "4452230682779db3bcaf88c3c7d72b0be18e6d335b77cf5082bd3d43cea8fbf9"
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "results/A/stress_high750/effective.json#rows/37",
+  "sha256": "c7c8983dcebd7feae98c4e6df853d63a7e6c4df208e15165bbbf6de059f62e09",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-04/A/rated/G01",
+  "expected": {
+   "profile": true,
+   "n": 5
+  },
+  "actual": {
+   "L": 56,
+   "B": 7,
+   "active": 56,
+   "cards": 8,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [],
+   "source": "missing_deployment",
+   "server_cards": 8,
+   "instance_count": 1613,
+   "width_source": "business.groups.G01.cards_per_instance",
+   "run_id": "dfd66725a850440cb77e2b31a40e1bd6",
+   "lookup": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "selected_dependencies": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "projection": "a91fbf98ed93939c81f3ae2e16bff289cc0d4e4981ab0f2874ad74dea9ca5933",
+   "resolver": "777b9e8d46a28d8c80ef1348ba00d32af05358c431a1238c35161c9ff8b5afed",
+   "ledger": "4452230682779db3bcaf88c3c7d72b0be18e6d335b77cf5082bd3d43cea8fbf9"
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "results/A/rated/effective.json#rows/37",
+  "sha256": "c0c0a4ccccc04bfbb34638571a49adf459f85c38cd6f32c3ca1313d843256b9a",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-04/A/rated_resume/G01",
+  "expected": {
+   "profile": true,
+   "n": 5
+  },
+  "actual": {
+   "L": 56,
+   "B": 7,
+   "active": 56,
+   "cards": 8,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [],
+   "source": "missing_deployment",
+   "server_cards": 8,
+   "instance_count": 1613,
+   "width_source": "business.groups.G01.cards_per_instance",
+   "run_id": "5fd24c84b1134d1bb7cce083ab7a258d",
+   "lookup": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "selected_dependencies": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "projection": "a91fbf98ed93939c81f3ae2e16bff289cc0d4e4981ab0f2874ad74dea9ca5933",
+   "resolver": "777b9e8d46a28d8c80ef1348ba00d32af05358c431a1238c35161c9ff8b5afed",
+   "ledger": "4452230682779db3bcaf88c3c7d72b0be18e6d335b77cf5082bd3d43cea8fbf9"
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "results/A/rated_resume/effective.json#rows/37",
+  "sha256": "9cd91f36afa7b21ea69132e95feb01d55e77d33d79aff71b1030e7e6559ed1ca",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-04/B/compat750/G01",
+  "expected": {
+   "profile": true,
+   "n": 5
+  },
+  "actual": {
+   "L": 56,
+   "B": 7,
+   "active": 56,
+   "cards": 4,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [],
+   "source": "missing_deployment",
+   "server_cards": 8,
+   "instance_count": 3,
+   "width_source": "business.groups.G01.cards_per_instance",
+   "run_id": "f76b7826b04b4d518d2a35a649d26985",
+   "lookup": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "selected_dependencies": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "projection": "4efacb79e375dbc2be6869aa68c5eb8b06cb97bf8ef5e554e2a6d116ddd42bc7",
+   "resolver": "81c9cf0906482c6038841e968491e3742b2d4683546263dd1b0443272417fbaf",
+   "ledger": "eaa3a590e6cdd858643dc6afbf129dd6d0a443377d4dfb4b67f8f0ee49f7e237"
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "results/B/compat750/effective.json#rows/37",
+  "sha256": "e4fbd10907e0aef154867416ae2d822163468e2d6ac9ee849aab734588d1a9f4",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-04/B/compat750_resume/G01",
+  "expected": {
+   "profile": true,
+   "n": 5
+  },
+  "actual": {
+   "L": 56,
+   "B": 7,
+   "active": 56,
+   "cards": 4,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [],
+   "source": "missing_deployment",
+   "server_cards": 8,
+   "instance_count": 3,
+   "width_source": "business.groups.G01.cards_per_instance",
+   "run_id": "88fabbc7d01d4cb496bc690c9542d1d5",
+   "lookup": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "selected_dependencies": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "projection": "4efacb79e375dbc2be6869aa68c5eb8b06cb97bf8ef5e554e2a6d116ddd42bc7",
+   "resolver": "81c9cf0906482c6038841e968491e3742b2d4683546263dd1b0443272417fbaf",
+   "ledger": "eaa3a590e6cdd858643dc6afbf129dd6d0a443377d4dfb4b67f8f0ee49f7e237"
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "results/B/compat750_resume/effective.json#rows/37",
+  "sha256": "d7fd31b86dc59082a2a92f3557b449ca9a418810cd5c2d5553ed51a8002e3076",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-04/B/stress_low750/G01",
+  "expected": {
+   "profile": true,
+   "n": 5
+  },
+  "actual": {
+   "L": 56,
+   "B": 7,
+   "active": 56,
+   "cards": 4,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [],
+   "source": "missing_deployment",
+   "server_cards": 8,
+   "instance_count": 3,
+   "width_source": "business.groups.G01.cards_per_instance",
+   "run_id": "6d848833677e4a648fb2e4d22701d2c1",
+   "lookup": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "selected_dependencies": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "projection": "4efacb79e375dbc2be6869aa68c5eb8b06cb97bf8ef5e554e2a6d116ddd42bc7",
+   "resolver": "81c9cf0906482c6038841e968491e3742b2d4683546263dd1b0443272417fbaf",
+   "ledger": "eaa3a590e6cdd858643dc6afbf129dd6d0a443377d4dfb4b67f8f0ee49f7e237"
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "results/B/stress_low750/effective.json#rows/37",
+  "sha256": "65995e2f36c21201790786576bbf31fc9d6d79fbe612c3ca4fa43239d4f9906e",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-04/B/stress_high750/G01",
+  "expected": {
+   "profile": true,
+   "n": 5
+  },
+  "actual": {
+   "L": 56,
+   "B": 7,
+   "active": 56,
+   "cards": 4,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [],
+   "source": "missing_deployment",
+   "server_cards": 8,
+   "instance_count": 3,
+   "width_source": "business.groups.G01.cards_per_instance",
+   "run_id": "3cfca187a55a4b429c3dbcdb306431d3",
+   "lookup": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "selected_dependencies": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "projection": "4efacb79e375dbc2be6869aa68c5eb8b06cb97bf8ef5e554e2a6d116ddd42bc7",
+   "resolver": "81c9cf0906482c6038841e968491e3742b2d4683546263dd1b0443272417fbaf",
+   "ledger": "eaa3a590e6cdd858643dc6afbf129dd6d0a443377d4dfb4b67f8f0ee49f7e237"
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "results/B/stress_high750/effective.json#rows/37",
+  "sha256": "513e0f7f50988d243af27444e468cc0f3bff01c35e4103e7512c2a8b4c2485cd",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-04/B/rated/G01",
+  "expected": {
+   "profile": true,
+   "n": 5
+  },
+  "actual": {
+   "L": 56,
+   "B": 7,
+   "active": 56,
+   "cards": 4,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [],
+   "source": "missing_deployment",
+   "server_cards": 8,
+   "instance_count": 3,
+   "width_source": "business.groups.G01.cards_per_instance",
+   "run_id": "f4bda71132234459bb01f8ca14340ffd",
+   "lookup": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "selected_dependencies": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "projection": "c61358c38c734257098c5bf73c9fca19011fe577f700210e15e7359e47791377",
+   "resolver": "81c9cf0906482c6038841e968491e3742b2d4683546263dd1b0443272417fbaf",
+   "ledger": "eaa3a590e6cdd858643dc6afbf129dd6d0a443377d4dfb4b67f8f0ee49f7e237"
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "results/B/rated/effective.json#rows/37",
+  "sha256": "813cb86f1ca6b5a537b79c72e17b7cc9f14ecc9395b4011e605d6413e9f66232",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-04/B/rated_resume/G01",
+  "expected": {
+   "profile": true,
+   "n": 5
+  },
+  "actual": {
+   "L": 56,
+   "B": 7,
+   "active": 56,
+   "cards": 4,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [],
+   "source": "missing_deployment",
+   "server_cards": 8,
+   "instance_count": 3,
+   "width_source": "business.groups.G01.cards_per_instance",
+   "run_id": "eeff7ab2ee714c5b8a21a65f524e050a",
+   "lookup": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "selected_dependencies": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "projection": "c61358c38c734257098c5bf73c9fca19011fe577f700210e15e7359e47791377",
+   "resolver": "81c9cf0906482c6038841e968491e3742b2d4683546263dd1b0443272417fbaf",
+   "ledger": "eaa3a590e6cdd858643dc6afbf129dd6d0a443377d4dfb4b67f8f0ee49f7e237"
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "results/B/rated_resume/effective.json#rows/37",
+  "sha256": "7e77203bad0a6fff8d8b32a1ee6c15fd3b265298685895565d48e4577825c5a3",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-04/C/compat750/Batch",
+  "expected": {
+   "profile": true,
+   "n": 5
+  },
+  "actual": {
+   "L": 26,
+   "B": 7,
+   "active": 26,
+   "cards": 2,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [],
+   "source": "missing_deployment",
+   "server_cards": 4,
+   "instance_count": 2,
+   "width_source": "business.groups.Batch.cards_per_instance",
+   "run_id": "c8b01a37f71947d59ec2810a0f4ce65e",
+   "lookup": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "selected_dependencies": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "projection": "55949062d5b9a49a52287011fb448e1855f0e52bd6aaec434d97380096f34bc6",
+   "resolver": "43573d337b8884cd05199639293906722fb6dce1b80dd78e4869b2bdb47eaee0",
+   "ledger": "b3a8ecc6090a925834102ef45199109053f477bd1d8362fb50bd67b91fc19fc3"
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "results/C/compat750/effective.json#rows/95",
+  "sha256": "00851f2b9852c33a203b5242398460463c0ba94bfddb0ee50c55e0437cdff443",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-04/C/compat750/Live",
+  "expected": {
+   "profile": true,
+   "n": 5
+  },
+  "actual": {
+   "L": 26,
+   "B": 7,
+   "active": 26,
+   "cards": 2,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [],
+   "source": "missing_deployment",
+   "server_cards": 4,
+   "instance_count": 1,
+   "width_source": "business.groups.Live.cards_per_instance",
+   "run_id": "c8b01a37f71947d59ec2810a0f4ce65e",
+   "lookup": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "selected_dependencies": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "projection": "2a85d66f6b532de27925ac442a10b537697c0c3bf0bc3117aaf1a9bb270db0f7",
+   "resolver": "909559e8fd27b690301cf777ef34e5aa4439a4158c426b36d15b94751186f4a3",
+   "ledger": "c6eb457e973139e5fe2567803cf2064bd1f43aad00cb6c6bbff1d548244fc751"
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "results/C/compat750/effective.json#rows/66",
+  "sha256": "00851f2b9852c33a203b5242398460463c0ba94bfddb0ee50c55e0437cdff443",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-04/C/compat750/Mixed",
+  "expected": {
+   "profile": true,
+   "n": 5
+  },
+  "actual": {
+   "L": 26,
+   "B": 7,
+   "active": 26,
+   "cards": 2,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [],
+   "source": "missing_deployment",
+   "server_cards": 4,
+   "instance_count": 1,
+   "width_source": "business.groups.Mixed.cards_per_instance",
+   "run_id": "c8b01a37f71947d59ec2810a0f4ce65e",
+   "lookup": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "selected_dependencies": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "projection": "7953c5b7f7a0c8a4acc77c3759571013fc3da9435ab50598666332e97d66e989",
+   "resolver": "8af82965a227fa65ddbc7f10f6c0793f732c4bf2691f003e8862942bf7e77127",
+   "ledger": "f63d75d428833088c4e3113db5c2e2734b585d9494f4e414adffa8314653e28c"
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "results/C/compat750/effective.json#rows/37",
+  "sha256": "00851f2b9852c33a203b5242398460463c0ba94bfddb0ee50c55e0437cdff443",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-04/C/rated/Batch",
+  "expected": {
+   "profile": true,
+   "n": 5
+  },
+  "actual": {
+   "L": 26,
+   "B": 7,
+   "active": 26,
+   "cards": 2,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [],
+   "source": "missing_deployment",
+   "server_cards": 4,
+   "instance_count": 2,
+   "width_source": "business.groups.Batch.cards_per_instance",
+   "run_id": "b3346ae9405041b694e9adf8b361d6d6",
+   "lookup": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "selected_dependencies": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "projection": "d42707b2e78527d82e300638f9e1fe9103af842bbaf86bb9851aa6f4f45c4fb2",
+   "resolver": "43573d337b8884cd05199639293906722fb6dce1b80dd78e4869b2bdb47eaee0",
+   "ledger": "b3a8ecc6090a925834102ef45199109053f477bd1d8362fb50bd67b91fc19fc3"
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "results/C/rated/effective.json#rows/95",
+  "sha256": "4009050f0e8b80bc1566cf97898befba340cfbd28743981851a6b2fd6fc02fbc",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-04/C/rated/Live",
+  "expected": {
+   "profile": true,
+   "n": 5
+  },
+  "actual": {
+   "L": 26,
+   "B": 7,
+   "active": 26,
+   "cards": 2,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [],
+   "source": "missing_deployment",
+   "server_cards": 4,
+   "instance_count": 1,
+   "width_source": "business.groups.Live.cards_per_instance",
+   "run_id": "b3346ae9405041b694e9adf8b361d6d6",
+   "lookup": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "selected_dependencies": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "projection": "e8225792812ad525f5af08c1db9aef63b9c685c64f16a6c923ef606478cc4495",
+   "resolver": "909559e8fd27b690301cf777ef34e5aa4439a4158c426b36d15b94751186f4a3",
+   "ledger": "c6eb457e973139e5fe2567803cf2064bd1f43aad00cb6c6bbff1d548244fc751"
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "results/C/rated/effective.json#rows/66",
+  "sha256": "4009050f0e8b80bc1566cf97898befba340cfbd28743981851a6b2fd6fc02fbc",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-04/C/rated/Mixed",
+  "expected": {
+   "profile": true,
+   "n": 5
+  },
+  "actual": {
+   "L": 26,
+   "B": 7,
+   "active": 26,
+   "cards": 2,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [],
+   "source": "missing_deployment",
+   "server_cards": 4,
+   "instance_count": 1,
+   "width_source": "business.groups.Mixed.cards_per_instance",
+   "run_id": "b3346ae9405041b694e9adf8b361d6d6",
+   "lookup": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "selected_dependencies": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "projection": "79369c319998544e3e13f77d6ace37a5d706c9280f64b7d5295c59297698c506",
+   "resolver": "8af82965a227fa65ddbc7f10f6c0793f732c4bf2691f003e8862942bf7e77127",
+   "ledger": "f63d75d428833088c4e3113db5c2e2734b585d9494f4e414adffa8314653e28c"
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "results/C/rated/effective.json#rows/37",
+  "sha256": "4009050f0e8b80bc1566cf97898befba340cfbd28743981851a6b2fd6fc02fbc",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-04/D/compat750/Q1",
+  "expected": {
+   "profile": true,
+   "n": 5
+  },
+  "actual": {
+   "L": 26,
+   "B": 7,
+   "active": 26,
+   "cards": 2,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [],
+   "source": "missing_deployment",
+   "server_cards": 4,
+   "instance_count": 6,
+   "width_source": "business.groups.Q1.cards_per_instance",
+   "run_id": "b86f7acdfc664bca8b0a22b2334d9b28",
+   "lookup": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "selected_dependencies": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "projection": "ae46880ab2f977d2155b6e1d2e280487c64af7d797193a2d1c9d37c3d421c990",
+   "resolver": "97c8f8c83292ace209e62316cf7d774eb2d2c75d59522a58edfc1e8df694ec32",
+   "ledger": "4fa581c9c21b7d2e3b4bcbfa3efcfc04eac7354b12c8e2695e7da33e37b459e2"
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "results/D/compat750/effective.json#rows/37",
+  "sha256": "518f50c339aaef56a7b9a193244157ceee130824858728dacffcb4f272af5fde",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-04/D/rated/Q1",
+  "expected": {
+   "profile": true,
+   "n": 5
+  },
+  "actual": {
+   "L": 26,
+   "B": 7,
+   "active": 26,
+   "cards": 2,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [],
+   "source": "missing_deployment",
+   "server_cards": 4,
+   "instance_count": 6,
+   "width_source": "business.groups.Q1.cards_per_instance",
+   "run_id": "70b3fa7a27ee4646b15a7a5be2aeb733",
+   "lookup": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "selected_dependencies": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "projection": "1645d78fcea405596cb6c5f0453f3f3c0be1762e7ebc9a724504dd6ab0cc6ae9",
+   "resolver": "97c8f8c83292ace209e62316cf7d774eb2d2c75d59522a58edfc1e8df694ec32",
+   "ledger": "4fa581c9c21b7d2e3b4bcbfa3efcfc04eac7354b12c8e2695e7da33e37b459e2"
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "results/D/rated/effective.json#rows/37",
+  "sha256": "80650ef4b1739ae2c128f87570d26a04176de9f3380d8c2e61337a7ee53f32da",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-04/lookup_validation",
+  "expected": {
+   "adopted": 0,
+   "candidates": 5
+  },
+  "actual": {
+   "L": 63,
+   "B": 56,
+   "active": 63,
+   "cards": 4,
+   "hardware": [],
+   "KV": [
+    "x_p5_kv_max_request_bytes",
+    "x_p5_kv_mean_request_bytes",
+    "x_p5_kv_p95_request_bytes"
+   ],
+   "source": "dtype",
+   "max_error": 0.0,
+   "checked": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "ready": true
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/dep111/live.json.gz#probes/lookup_validation",
+  "sha256": "5c20dbe53bb1589c576e22096e49e54f55943fe71ebc365382c03273f4d75b87",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-04/lookup_shadow_partial",
+  "expected": {
+   "adopted": 4,
+   "candidates": 5
+  },
+  "actual": {
+   "L": 63,
+   "B": 56,
+   "active": 63,
+   "cards": 4,
+   "hardware": [
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [
+    "x_p5_kv_max_request_bytes",
+    "x_p5_kv_mean_request_bytes",
+    "x_p5_kv_p95_request_bytes"
+   ],
+   "source": "dtype",
+   "max_error": 0.0,
+   "checked": [
+    "x_hardware_hbm_bandwidth_gbps"
+   ],
+   "ready": true
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/dep111/live.json.gz#probes/lookup_shadow_partial",
+  "sha256": "5c20dbe53bb1589c576e22096e49e54f55943fe71ebc365382c03273f4d75b87",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-04/lookup_no_projection",
+  "expected": {
+   "adopted": 0,
+   "candidates": 5
+  },
+  "actual": {
+   "L": 0,
+   "B": 0,
+   "active": 0,
+   "cards": 4,
+   "hardware": [],
+   "KV": [],
+   "source": "missing_deployment",
+   "checked": [],
+   "ready": false
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/dep111/live.json.gz#probes/lookup_no_projection",
+  "sha256": "5c20dbe53bb1589c576e22096e49e54f55943fe71ebc365382c03273f4d75b87",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-04/lookup_conflict",
+  "expected": "reject conflict",
+  "actual": {
+   "error": "ValueError",
+   "stage": [
+    "adapted",
+    "deployment"
+   ],
+   "message": "profiles.P0010 check features/context for G: conflict x_hardware_hbm_bandwidth_gbps {'original': [{'value': 8001.0, 'source': 'supplied', 'dependencies': [], 'record_key': 'x_hardware_hbm_bandwidth_gbps'}], 'candidate': {'value': 8000.0, 'source': 'Step8.reference_profile', 'dependencies': ['x_hardware_gpu_model', 'gpu_profile_id'], 'record_key': 'hbm_bandwidth_gbps'}}"
+  },
+  "passed": true,
+  "negative": true,
+  "evidence": "audit/dep111/live.json.gz#probes/lookup_conflict",
+  "sha256": "5c20dbe53bb1589c576e22096e49e54f55943fe71ebc365382c03273f4d75b87",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-05/14B",
+  "expected": {
+   "original": 70,
+   "params_B": 14,
+   "layers": 40
+  },
+  "actual": {
+   "original": 70.0,
+   "effective": 14.0,
+   "source": "Step8.benchmark_opt_in#Qwen/Qwen3-14B@40c069824f4251a91eefaf281ebe4c544efd3e18/total_params_billions",
+   "profile_sha256": "e73c3664ca09b10a673fef0c22e8a6b456201d49bd4713c9691f775720e8857a",
+   "projection": [
+    "L1",
+    "B3"
+   ],
+   "consumers": [
+    "x_p5_active_param_ratio",
+    "x_p5_weight_bytes_total"
+   ]
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/par/probes.json#cases/PAR-06.pair.14B.model_id",
+  "sha256": "f9baf046cea8245474ac4a183e70a69e191c72fe546ec5824f4f34067a0c1b2c",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-05/8B",
+  "expected": {
+   "original": 70,
+   "params_B": 8,
+   "layers": 36
+  },
+  "actual": {
+   "original": 70.0,
+   "effective": 8.0,
+   "source": "Step8.benchmark_opt_in#Qwen/Qwen3-8B@b968826d9c46dd6066d109eabc6255188de91218/total_params_billions",
+   "profile_sha256": "f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30",
+   "projection": [
+    "L1",
+    "B3"
+   ],
+   "consumers": [
+    "x_p5_active_param_ratio",
+    "x_p5_weight_bytes_total"
+   ]
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/par/probes.json#cases/PAR-06.pair.8B.model_id",
+  "sha256": "f9baf046cea8245474ac4a183e70a69e191c72fe546ec5824f4f34067a0c1b2c",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-05/multi",
+  "expected": "同一档案分组解析，至少两种不同层级，重复使用不串组",
+  "actual": {
+   "Mixed": {
+    "L": 26,
+    "B": 7,
+    "active": 26,
+    "cards": 2,
+    "hardware": [
+     "x_hardware_hbm_bandwidth_gbps",
+     "x_hardware_hbm_capacity_gb",
+     "x_hardware_interconnect_bandwidth_gbps",
+     "x_hardware_precision_matched_peak_compute_tflops",
+     "x_hardware_rated_power_w"
+    ],
+    "KV": [],
+    "source": "missing_deployment"
+   },
+   "Batch": {
+    "L": 16,
+    "B": 26,
+    "active": 26,
+    "cards": 2,
+    "hardware": [
+     "x_hardware_hbm_bandwidth_gbps",
+     "x_hardware_hbm_capacity_gb",
+     "x_hardware_interconnect_bandwidth_gbps",
+     "x_hardware_precision_matched_peak_compute_tflops",
+     "x_hardware_rated_power_w"
+    ],
+    "KV": [],
+    "source": "missing_deployment"
+   },
+   "Live": {
+    "L": 13,
+    "B": 0,
+    "active": 13,
+    "cards": 2,
+    "hardware": [
+     "x_hardware_hbm_bandwidth_gbps",
+     "x_hardware_hbm_capacity_gb",
+     "x_hardware_interconnect_bandwidth_gbps",
+     "x_hardware_precision_matched_peak_compute_tflops",
+     "x_hardware_rated_power_w"
+    ],
+    "KV": [],
+    "source": "missing_deployment"
+   }
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/dep111/live.json.gz#multi",
+  "sha256": "5c20dbe53bb1589c576e22096e49e54f55943fe71ebc365382c03273f4d75b87",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-05/cache",
+  "expected": "冷调用与热调用的投影、消费者及预测一致",
+  "actual": {
+   "L": 63,
+   "B": 56,
+   "active": 63,
+   "cards": 4,
+   "hardware": [
+    "x_hardware_hbm_bandwidth_gbps",
+    "x_hardware_hbm_capacity_gb",
+    "x_hardware_interconnect_bandwidth_gbps",
+    "x_hardware_precision_matched_peak_compute_tflops",
+    "x_hardware_rated_power_w"
+   ],
+   "KV": [
+    "x_p5_kv_max_request_bytes",
+    "x_p5_kv_mean_request_bytes",
+    "x_p5_kv_p95_request_bytes"
+   ],
+   "source": "dtype",
+   "max_error": 0.0,
+   "cache_key": "f9b391b328acfed2994409e83861122730aebb77eea89b69818f2d9072d6f6be",
+   "cold": false,
+   "warm": true
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/dep111/live.json.gz#probes/cache",
+  "sha256": "5c20dbe53bb1589c576e22096e49e54f55943fe71ebc365382c03273f4d75b87",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-05/query",
+  "expected": "正式结果查询前后有效台账未变，绑定查询结果",
+  "actual": {
+   "run": "c8b01a37f71947d59ec2810a0f4ce65e",
+   "sha256": "00851f2b9852c33a203b5242398460463c0ba94bfddb0ee50c55e0437cdff443",
+   "rows": [
+    [
+     "H01",
+     "C1",
+     1
+    ],
+    [
+     "H01",
+     "C2",
+     2
+    ]
+   ]
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/dep111/query.json#query",
+  "sha256": "3709530ce52a9430334c64791100149ead5ab3e8b80fb071e65d78d162d3a6a4",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-05/references",
+  "expected": "原 174 × 4 条引用逐项保留",
+  "actual": {
+   "parameters": 174,
+   "cross_references": 696,
+   "role_totals": {
+    "baseline": 174,
+    "change": 174,
+    "omitted": 174,
+    "invalid": 174
+   }
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "audit/par/references.json#PAR-07.api.cache.baseline",
+  "sha256": "ca21c119a77eb02557deed55dbf8580e38e654bca65c3b2a6c945a28a2e7871e",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-05/A/compat750",
+  "expected": "恢复与连续轨模型使用、输入及来源相同，运行身份独立",
+  "actual": {
+   "continuous": "840aa5323d56460bb09537cf8a27f785",
+   "resumed": "d8609e85d20741558d3fca2fcb1feeab",
+   "identical": {
+    "G01": {
+     "projection": "ab07bd1e8157d8bea23c565db9cab77d4b099290614bfd7fc5994f5244197e3b",
+     "resolver": "777b9e8d46a28d8c80ef1348ba00d32af05358c431a1238c35161c9ff8b5afed",
+     "ledger": "4452230682779db3bcaf88c3c7d72b0be18e6d335b77cf5082bd3d43cea8fbf9"
+    }
+   }
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "results/A/compat750_resume/effective.json#rows",
+  "sha256": "313dc7df97384ad6c21eb8f20db67fb60b7edf6b2ee509fbb63156980d23804f",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-05/A/rated",
+  "expected": "恢复与连续轨模型使用、输入及来源相同，运行身份独立",
+  "actual": {
+   "continuous": "dfd66725a850440cb77e2b31a40e1bd6",
+   "resumed": "5fd24c84b1134d1bb7cce083ab7a258d",
+   "identical": {
+    "G01": {
+     "projection": "a91fbf98ed93939c81f3ae2e16bff289cc0d4e4981ab0f2874ad74dea9ca5933",
+     "resolver": "777b9e8d46a28d8c80ef1348ba00d32af05358c431a1238c35161c9ff8b5afed",
+     "ledger": "4452230682779db3bcaf88c3c7d72b0be18e6d335b77cf5082bd3d43cea8fbf9"
+    }
+   }
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "results/A/rated_resume/effective.json#rows",
+  "sha256": "9cd91f36afa7b21ea69132e95feb01d55e77d33d79aff71b1030e7e6559ed1ca",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-05/B/compat750",
+  "expected": "恢复与连续轨模型使用、输入及来源相同，运行身份独立",
+  "actual": {
+   "continuous": "f76b7826b04b4d518d2a35a649d26985",
+   "resumed": "88fabbc7d01d4cb496bc690c9542d1d5",
+   "identical": {
+    "G01": {
+     "projection": "4efacb79e375dbc2be6869aa68c5eb8b06cb97bf8ef5e554e2a6d116ddd42bc7",
+     "resolver": "81c9cf0906482c6038841e968491e3742b2d4683546263dd1b0443272417fbaf",
+     "ledger": "eaa3a590e6cdd858643dc6afbf129dd6d0a443377d4dfb4b67f8f0ee49f7e237"
+    }
+   }
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "results/B/compat750_resume/effective.json#rows",
+  "sha256": "d7fd31b86dc59082a2a92f3557b449ca9a418810cd5c2d5553ed51a8002e3076",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ },
+ {
+  "id": "DEP-05/B/rated",
+  "expected": "恢复与连续轨模型使用、输入及来源相同，运行身份独立",
+  "actual": {
+   "continuous": "f4bda71132234459bb01f8ca14340ffd",
+   "resumed": "eeff7ab2ee714c5b8a21a65f524e050a",
+   "identical": {
+    "G01": {
+     "projection": "c61358c38c734257098c5bf73c9fca19011fe577f700210e15e7359e47791377",
+     "resolver": "81c9cf0906482c6038841e968491e3742b2d4683546263dd1b0443272417fbaf",
+     "ledger": "eaa3a590e6cdd858643dc6afbf129dd6d0a443377d4dfb4b67f8f0ee49f7e237"
+    }
+   }
+  },
+  "passed": true,
+  "negative": false,
+  "evidence": "results/B/rated_resume/effective.json#rows",
+  "sha256": "7e77203bad0a6fff8d8b32a1ee6c15fd3b265298685895565d48e4577825c5a3",
+  "plan_sha256": "84a6f880f55249e6fc0b8b0e8af3c70b8c4f3b888f58b3b4ff7edf1e116b8c83"
+ }
+]

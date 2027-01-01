@@ -1,0 +1,79 @@
+{
+  "scope": "archived feature replay, no forecasts",
+  "C_profile_rows_reproduced": 87,
+  "tested": 36,
+  "inconsistent": [
+    "L4+B0",
+    "L4+B1",
+    "L4+B2",
+    "L4+B3",
+    "L4+B4",
+    "L4+B5"
+  ],
+  "negative_control": {
+    "pair": "L1+B3",
+    "selected_KV": {},
+    "dtype": {
+      "raw": "bfloat16",
+      "effective": "bfloat16",
+      "status": "used",
+      "model_used": false,
+      "kv_bytes": 2,
+      "kv_source": "dtype",
+      "consumers": [
+        {
+          "name": "catalog.resolve_dtype",
+          "status": "used",
+          "effective": 2,
+          "unit": "B",
+          "source": "dtype"
+        },
+        {
+          "name": "selected L/B via KV features",
+          "status": "not_triggered",
+          "features": []
+        },
+        {
+          "name": "benchmark weight precision",
+          "status": "not_triggered",
+          "source": "x_model_benchmark_weight_precision"
+        }
+      ]
+    }
+  },
+  "example": {
+    "pair": "L4+B5",
+    "selected_KV": {
+      "x_p5_kv_max_request_bytes": 534605824.0,
+      "x_p5_kv_mean_request_bytes": 43240334.222222224,
+      "x_p5_kv_p95_request_bytes": 83579084.8
+    },
+    "dtype": {
+      "raw": "bfloat16",
+      "effective": "bfloat16",
+      "status": "used",
+      "model_used": false,
+      "kv_bytes": 2,
+      "kv_source": "dtype",
+      "consumers": [
+        {
+          "name": "catalog.resolve_dtype",
+          "status": "used",
+          "effective": 2,
+          "unit": "B",
+          "source": "dtype"
+        },
+        {
+          "name": "selected L/B via KV features",
+          "status": "not_triggered",
+          "features": []
+        },
+        {
+          "name": "benchmark weight precision",
+          "status": "not_triggered",
+          "source": "x_model_benchmark_weight_precision"
+        }
+      ]
+    }
+  }
+}
