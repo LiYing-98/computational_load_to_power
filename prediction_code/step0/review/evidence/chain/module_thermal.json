@@ -1,0 +1,63 @@
+{
+ "result": {
+  "test_id": "M_thermal",
+  "module": "制冷恢复",
+  "execution": "live",
+  "input": "新 C 两档 72 h",
+  "expected": "FC 全期及断点前后热态连续",
+  "begin_utc": "2027-01-02T02:18:17.724+00:00",
+  "backend": "JointPower/step2/revision_1_1_1",
+  "command": "python -I -B -X utf8 tools/chain_modules.py --root LAB --chain CHAIN --out OUT --review REVIEW",
+  "wd": "launcher",
+  "interpreter": "Python 3.12.14",
+  "evidence": "evidence/chain/module_thermal.json",
+  "actual": "C 两档各 FC 259200 s。450 s 断点热态与前段末态和后段初态相同。辅助电量 16.272000000000002 kWh",
+  "status": "PASS",
+  "exit_code": 0,
+  "remaining": "仅所列合成输入，未验证现场精度",
+  "end_utc": "2027-01-02T02:18:22.696+00:00"
+ },
+ "details": {
+  "records": {
+   "new_C_compat750": {
+    "run_id": "a12fdc3c2aa64d7189ef3492a187621a",
+    "seal": "b6768dc1ec3da743182134969208063771bd45abd83e90b107097904bb5307a0",
+    "energy_complete": true,
+    "hours": 72,
+    "FC_s": 259200.0,
+    "DX_s": 0.0,
+    "switches": 0,
+    "center_kWh": 1083.3020779734454
+   },
+   "C_rated": {
+    "run_id": "0fd144baf2154a13aa742c62e87da19a",
+    "seal": "bfeb35073e1ff965fc7ac26750b0083f68f3c9c4e1f1bc1b1d0853526fcd3514",
+    "energy_complete": true,
+    "hours": 72,
+    "FC_s": 259200.0,
+    "DX_s": 0.0,
+    "switches": 0,
+    "center_kWh": 1240.0079622807875
+   }
+  },
+  "resumed": {
+   "version": "cooling21/2.1.2",
+   "uid": "10648abf9e4074e8620becc469c21b3b0f5a80b6e674d74e0ac8b2b307849b16",
+   "site_id": "JP2-C_crossday",
+   "start": "2027-01-01T00:07:30+08:00",
+   "T_C": 24.0,
+   "Q_prev_kW": 12.861457920471054,
+   "mode": "FC",
+   "active": true,
+   "started": true,
+   "phase_us": 0,
+   "remaining_kW": 0,
+   "hold": null,
+   "fc_cap_lock": false,
+   "fc_limited": false,
+   "checksum": "c619159545500ae6f4b146e7848388eb4db8e39b67e0cb70409b107245e1d8c4",
+   "_origin": "2027-01-01T00:00:00+08:00"
+  },
+  "auxiliary_kWh": 16.272000000000002
+ }
+}

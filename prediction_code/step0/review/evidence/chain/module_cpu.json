@@ -1,0 +1,47 @@
+{
+ "result": {
+  "test_id": "M_cpu",
+  "module": "CPU 与余项",
+  "execution": "live",
+  "input": "新 C H03 和训练池",
+  "expected": "双实例不重复加 CPU 或余项，训练借用推理余项",
+  "begin_utc": "2027-01-02T02:18:05.124+00:00",
+  "backend": "JointPower/step2/revision_1_1_1",
+  "command": "python -I -B -X utf8 tools/chain_modules.py --root LAB --chain CHAIN --out OUT --review REVIEW",
+  "wd": "launcher",
+  "interpreter": "Python 3.12.14",
+  "evidence": "evidence/chain/module_cpu.json",
+  "actual": "H03 的 Mixed、Live 共用 4 卡，3000+200+150=3350.0 W。训练余项借用 150 W/活动主机，72 h 合计 19.657166666666665 kWh",
+  "status": "PASS",
+  "exit_code": 0,
+  "remaining": "仅所列合成输入，未验证现场精度",
+  "end_utc": "2027-01-02T02:18:05.148+00:00"
+ },
+ "details": {
+  "run_id": "a12fdc3c2aa64d7189ef3492a187621a",
+  "seal": "b6768dc1ec3da743182134969208063771bd45abd83e90b107097904bb5307a0",
+  "energy_complete": true,
+  "hours": 72,
+  "rates": {
+   "idle": 300,
+   "standby": 170,
+   "off": 0,
+   "bare": 60,
+   "inactive": 60,
+   "C_W": 200,
+   "R_W": 150,
+   "Rp_W": 150,
+   "limit_W": 750,
+   "limit_source": "actual_limit",
+   "gpu_tdp_W": 1000,
+   "limit_origin": "explicit"
+  },
+  "difference": "Inference R subtracts C, training uses RAPL_top0+2_proxy. Same target hardware, different workload, fan speed, PSU operating point and proxy boundary, no measured transfer.",
+  "H03_groups": [
+   "Live",
+   "Mixed"
+  ],
+  "H03_W": 3350.0,
+  "training_R_kWh": 19.657166666666665
+ }
+}

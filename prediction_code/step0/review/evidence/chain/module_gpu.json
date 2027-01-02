@@ -1,0 +1,73 @@
+{
+ "result": {
+  "test_id": "M_gpu",
+  "module": "推理",
+  "execution": "live",
+  "input": "新 C 72 h",
+  "expected": "Mixed 比例 0.95，只计一个双卡实例，零执行保留驻留",
+  "begin_utc": "2027-01-02T02:18:04.951+00:00",
+  "backend": "JointPower/step2/revision_1_1_1",
+  "command": "python -I -B -X utf8 tools/chain_modules.py --root LAB --chain CHAIN --out OUT --review REVIEW",
+  "wd": "launcher",
+  "interpreter": "Python 3.12.14",
+  "evidence": "evidence/chain/module_gpu.json",
+  "actual": "Mixed 0.95，双卡单实例 1911.433657498978 → 1980.1667875222438 → 1500.0 W，首小时全站 6 kW。零执行组 Live 仍为 1500.0 W/实例",
+  "status": "PASS",
+  "exit_code": 0,
+  "remaining": "仅所列合成输入，未验证现场精度",
+  "end_utc": "2027-01-02T02:18:05.076+00:00"
+ },
+ "details": {
+  "run_id": "a12fdc3c2aa64d7189ef3492a187621a",
+  "seal": "b6768dc1ec3da743182134969208063771bd45abd83e90b107097904bb5307a0",
+  "energy_complete": true,
+  "hours": 72,
+  "mixed": {
+   "duration_s": "3600",
+   "rho_exec": "0.95",
+   "unit": "fraction",
+   "group": "Mixed",
+   "stratum": "0",
+   "instances": "1",
+   "cards": "2",
+   "L": "L1",
+   "B": "B3",
+   "fit_id": "F_e3c4f0af9e06961f29af2899",
+   "ratio_id": "B3_extra_trees",
+   "ref_W": "1911.433657498978",
+   "model_W": "1980.1667875222438",
+   "k_raw": "1.035958940951788",
+   "k_used": "1.035958940951788",
+   "precap_W": "1980.1667875222438",
+   "used_W": "1500.0",
+   "capped": "2",
+   "endpoint": "False",
+   "sample_meter": "[{\"host_id\":\"H03\",\"slot\":0,\"limit_W\":750,\"limit_source\":\"actual_limit\",\"precap_W\":990.0833937611219,\"used_W\":750,\"capped\":true},{\"host_id\":\"H03\",\"slot\":1,\"limit_W\":750,\"limit_source\":\"actual_limit\",\"precap_W\":990.0833937611219,\"used_W\":750,\"capped\":true}]"
+  },
+  "zero": [
+   {
+    "duration_s": "3600",
+    "rho_exec": "0",
+    "unit": "fraction",
+    "group": "Live",
+    "stratum": "0",
+    "instances": "1",
+    "cards": "2",
+    "L": "L1",
+    "B": "B3",
+    "fit_id": "F_e3c4f0af9e06961f29af2899",
+    "ratio_id": "B3_extra_trees",
+    "ref_W": "1911.433657498978",
+    "model_W": "1653.1563359560357",
+    "k_raw": "0.8648776950590658",
+    "k_used": "0.8648776950590658",
+    "precap_W": "1653.1563359560357",
+    "used_W": "1500.0",
+    "capped": "2",
+    "endpoint": "False",
+    "sample_meter": "[{\"host_id\":\"H03\",\"slot\":2,\"limit_W\":750,\"limit_source\":\"actual_limit\",\"precap_W\":826.5781679780179,\"used_W\":750,\"capped\":true},{\"host_id\":\"H03\",\"slot\":3,\"limit_W\":750,\"limit_source\":\"actual_limit\",\"precap_W\":826.5781679780179,\"used_W\":750,\"capped\":true}]"
+   }
+  ],
+  "checks": 216
+ }
+}

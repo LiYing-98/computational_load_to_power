@@ -1,0 +1,402 @@
+{
+ "result": {
+  "test_id": "M_it",
+  "module": "共享 IT",
+  "execution": "live",
+  "input": "C 首段服务器功率，5 类专业探针",
+  "expected": "核对网络、存储、机架，区分数量未知、单耗未知和零台",
+  "begin_utc": "2027-01-02T02:18:17.021+00:00",
+  "backend": "JointPower/step2/revision_1_1_1",
+  "command": "python -I -B -X utf8 tools/chain_modules.py --root LAB --chain CHAIN --out OUT --review REVIEW",
+  "wd": "launcher",
+  "interpreter": "Python 3.12.14",
+  "evidence": "evidence/chain/module_it.json",
+  "actual": "分项与总量 1.7603300000000002 kW。网络数量或单耗未知时仅保留 0.69660 kW 已知小计，零台则入口可计",
+  "status": "PASS",
+  "exit_code": 0,
+  "remaining": "仅所列合成输入，未验证现场精度",
+  "end_utc": "2027-01-02T02:18:17.717+00:00"
+ },
+ "details": {
+  "probes": {
+   "groups": {
+    "input": {
+     "groups": {
+      "network": [
+       {
+        "id": "JP2-C_crossday-network",
+        "count": 1,
+        "device": "dell_z9864f_atis"
+       }
+      ],
+      "storage": [
+       {
+        "id": "JP2-C_crossday-storage",
+        "count": 1,
+        "device": "ibm_fs5300_12"
+       }
+      ],
+      "rack_it": [
+       {
+        "id": "JP2-C_crossday-rack_it",
+        "count": 1,
+        "device": "aten_kg0016_220"
+       }
+      ]
+     }
+    },
+    "reply": {
+     "network_kW": 1.06373,
+     "storage_kW": 0.662,
+     "rack_it_kW": 0.0346,
+     "known_shared_kW": 1.7603300000000002,
+     "shared_kW": 1.7603300000000002,
+     "it_kW": 13.360559788408622,
+     "shared_kWh": 0.002444902777777778,
+     "it_kWh": 0.01855633303945642,
+     "status": "scenario",
+     "reason": "",
+     "trace": {
+      "method": "groups",
+      "sources": [
+       "network/JP2-C_crossday-network | N1 | dell_z9864f_atis | 1 × (1063.73 + 0) W",
+       "storage/JP2-C_crossday-storage | S1 | ibm_fs5300_12 | 1 × (662.0 + 0) W",
+       "rack_it/JP2-C_crossday-rack_it | R1 | aten_kg0016_220 | 1 × (34.6 + 0) W"
+      ],
+      "items": [
+       {
+        "group": "network",
+        "id": "JP2-C_crossday-network",
+        "count": 1,
+        "device": "dell_z9864f_atis",
+        "unit_W": 1063.73,
+        "extra_optics_W": 0,
+        "kW": 1.06373,
+        "source": "N1",
+        "template": false
+       },
+       {
+        "group": "storage",
+        "id": "JP2-C_crossday-storage",
+        "count": 1,
+        "device": "ibm_fs5300_12",
+        "unit_W": 662.0,
+        "extra_optics_W": 0,
+        "kW": 0.662,
+        "source": "S1",
+        "template": false
+       },
+       {
+        "group": "rack_it",
+        "id": "JP2-C_crossday-rack_it",
+        "count": 1,
+        "device": "aten_kg0016_220",
+        "unit_W": 34.6,
+        "extra_optics_W": 0,
+        "kW": 0.0346,
+        "source": "R1",
+        "template": false
+       }
+      ],
+      "version": "1.0.1"
+     },
+     "formal": false
+    },
+    "center_kW": 15.005264378628858,
+    "center_valid_s": 5.0
+   },
+   "total": {
+    "input": {
+     "total_kW": 1.7603300000000002
+    },
+    "reply": {
+     "network_kW": null,
+     "storage_kW": null,
+     "rack_it_kW": null,
+     "known_shared_kW": 1.7603300000000002,
+     "shared_kW": 1.7603300000000002,
+     "it_kW": 13.360559788408622,
+     "shared_kWh": 0.002444902777777778,
+     "it_kWh": 0.01855633303945642,
+     "status": "scenario",
+     "reason": "",
+     "trace": {
+      "method": "total",
+      "sources": [
+       "用户全部机外合计 1.7603300000000002 kW"
+      ],
+      "items": [],
+      "version": "1.0.1"
+     },
+     "formal": false
+    },
+    "center_kW": 15.005264378628858,
+    "center_valid_s": 5.0
+   },
+   "count_unknown": {
+    "input": {
+     "groups": {
+      "network": [
+       {
+        "id": "JP2-C_crossday-network",
+        "count": null,
+        "device": "dell_z9864f_atis"
+       }
+      ],
+      "storage": [
+       {
+        "id": "JP2-C_crossday-storage",
+        "count": 1,
+        "device": "ibm_fs5300_12"
+       }
+      ],
+      "rack_it": [
+       {
+        "id": "JP2-C_crossday-rack_it",
+        "count": 1,
+        "device": "aten_kg0016_220"
+       }
+      ]
+     }
+    },
+    "reply": {
+     "network_kW": null,
+     "storage_kW": 0.662,
+     "rack_it_kW": 0.0346,
+     "known_shared_kW": 0.6966,
+     "shared_kW": null,
+     "it_kW": null,
+     "shared_kWh": null,
+     "it_kWh": null,
+     "status": "partial",
+     "reason": "JP2-C_crossday-network 缺投运数量",
+     "trace": {
+      "method": "groups",
+      "sources": [
+       "network/JP2-C_crossday-network | N1 | dell_z9864f_atis | None × (1063.73 + 0) W",
+       "storage/JP2-C_crossday-storage | S1 | ibm_fs5300_12 | 1 × (662.0 + 0) W",
+       "rack_it/JP2-C_crossday-rack_it | R1 | aten_kg0016_220 | 1 × (34.6 + 0) W"
+      ],
+      "items": [
+       {
+        "group": "network",
+        "id": "JP2-C_crossday-network",
+        "count": null,
+        "device": "dell_z9864f_atis",
+        "unit_W": 1063.73,
+        "extra_optics_W": 0,
+        "kW": null,
+        "source": "N1",
+        "template": false
+       },
+       {
+        "group": "storage",
+        "id": "JP2-C_crossday-storage",
+        "count": 1,
+        "device": "ibm_fs5300_12",
+        "unit_W": 662.0,
+        "extra_optics_W": 0,
+        "kW": 0.662,
+        "source": "S1",
+        "template": false
+       },
+       {
+        "group": "rack_it",
+        "id": "JP2-C_crossday-rack_it",
+        "count": 1,
+        "device": "aten_kg0016_220",
+        "unit_W": 34.6,
+        "extra_optics_W": 0,
+        "kW": 0.0346,
+        "source": "R1",
+        "template": false
+       }
+      ],
+      "version": "1.0.1"
+     },
+     "formal": false
+    },
+    "center_kW": null,
+    "center_valid_s": 0
+   },
+   "unit_unknown": {
+    "input": {
+     "groups": {
+      "network": [
+       {
+        "id": "JP2-C_crossday-network",
+        "count": 1,
+        "unit_W": null
+       }
+      ],
+      "storage": [
+       {
+        "id": "JP2-C_crossday-storage",
+        "count": 1,
+        "device": "ibm_fs5300_12"
+       }
+      ],
+      "rack_it": [
+       {
+        "id": "JP2-C_crossday-rack_it",
+        "count": 1,
+        "device": "aten_kg0016_220"
+       }
+      ]
+     }
+    },
+    "reply": {
+     "network_kW": null,
+     "storage_kW": 0.662,
+     "rack_it_kW": 0.0346,
+     "known_shared_kW": 0.6966,
+     "shared_kW": null,
+     "it_kW": null,
+     "shared_kWh": null,
+     "it_kWh": null,
+     "status": "partial",
+     "reason": "JP2-C_crossday-network 用户清单 缺单台瓦数",
+     "trace": {
+      "method": "groups",
+      "sources": [
+       "network/JP2-C_crossday-network | 用户清单 | 自填 | 1 × (None + 0) W",
+       "storage/JP2-C_crossday-storage | S1 | ibm_fs5300_12 | 1 × (662.0 + 0) W",
+       "rack_it/JP2-C_crossday-rack_it | R1 | aten_kg0016_220 | 1 × (34.6 + 0) W"
+      ],
+      "items": [
+       {
+        "group": "network",
+        "id": "JP2-C_crossday-network",
+        "count": 1,
+        "device": null,
+        "unit_W": null,
+        "extra_optics_W": 0,
+        "kW": null,
+        "source": "用户清单",
+        "template": false
+       },
+       {
+        "group": "storage",
+        "id": "JP2-C_crossday-storage",
+        "count": 1,
+        "device": "ibm_fs5300_12",
+        "unit_W": 662.0,
+        "extra_optics_W": 0,
+        "kW": 0.662,
+        "source": "S1",
+        "template": false
+       },
+       {
+        "group": "rack_it",
+        "id": "JP2-C_crossday-rack_it",
+        "count": 1,
+        "device": "aten_kg0016_220",
+        "unit_W": 34.6,
+        "extra_optics_W": 0,
+        "kW": 0.0346,
+        "source": "R1",
+        "template": false
+       }
+      ],
+      "version": "1.0.1"
+     },
+     "formal": false
+    },
+    "center_kW": null,
+    "center_valid_s": 0
+   },
+   "count_zero": {
+    "input": {
+     "groups": {
+      "network": [
+       {
+        "id": "JP2-C_crossday-network",
+        "count": 0,
+        "device": "dell_z9864f_atis"
+       }
+      ],
+      "storage": [
+       {
+        "id": "JP2-C_crossday-storage",
+        "count": 1,
+        "device": "ibm_fs5300_12"
+       }
+      ],
+      "rack_it": [
+       {
+        "id": "JP2-C_crossday-rack_it",
+        "count": 1,
+        "device": "aten_kg0016_220"
+       }
+      ]
+     }
+    },
+    "reply": {
+     "network_kW": 0.0,
+     "storage_kW": 0.662,
+     "rack_it_kW": 0.0346,
+     "known_shared_kW": 0.6966,
+     "shared_kW": 0.6966,
+     "it_kW": 12.296829788408623,
+     "shared_kWh": 0.0009675,
+     "it_kWh": 0.017078930261678643,
+     "status": "scenario",
+     "reason": "",
+     "trace": {
+      "method": "groups",
+      "sources": [
+       "network/JP2-C_crossday-network | N1 | dell_z9864f_atis | 0 × (1063.73 + 0) W",
+       "storage/JP2-C_crossday-storage | S1 | ibm_fs5300_12 | 1 × (662.0 + 0) W",
+       "rack_it/JP2-C_crossday-rack_it | R1 | aten_kg0016_220 | 1 × (34.6 + 0) W"
+      ],
+      "items": [
+       {
+        "group": "network",
+        "id": "JP2-C_crossday-network",
+        "count": 0,
+        "device": "dell_z9864f_atis",
+        "unit_W": 1063.73,
+        "extra_optics_W": 0,
+        "kW": 0.0,
+        "source": "N1",
+        "template": false
+       },
+       {
+        "group": "storage",
+        "id": "JP2-C_crossday-storage",
+        "count": 1,
+        "device": "ibm_fs5300_12",
+        "unit_W": 662.0,
+        "extra_optics_W": 0,
+        "kW": 0.662,
+        "source": "S1",
+        "template": false
+       },
+       {
+        "group": "rack_it",
+        "id": "JP2-C_crossday-rack_it",
+        "count": 1,
+        "device": "aten_kg0016_220",
+        "unit_W": 34.6,
+        "extra_optics_W": 0,
+        "kW": 0.0346,
+        "source": "R1",
+        "template": false
+       }
+      ],
+      "version": "1.0.1"
+     },
+     "formal": false
+    },
+    "center_kW": 13.826751914034727,
+    "center_valid_s": 5.0
+   }
+  },
+  "unit_kW": {
+   "network": 1.06373,
+   "storage": 0.662,
+   "rack_it": 0.0346
+  },
+  "catalog": "c668a5dd8d733ce033a344e02d3015319342c409bf69034f0f8f4366a2673db5"
+ }
+}

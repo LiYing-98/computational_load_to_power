@@ -1,0 +1,407 @@
+{
+ "revision": "1.1.1",
+ "decision": "FROZEN_WITHIN_SCOPE",
+ "formal": false,
+ "commit": "3cfa7836b9aa0abe1d70efef6c62b948a369e4b0",
+ "gates": {
+  "planned": 17,
+  "tested": 16,
+  "PASS": 16,
+  "FAIL": 0,
+  "BLOCKED": 1,
+  "NOT_RUN": 0
+ },
+ "gate_results": [
+  {
+   "gate": "G01",
+   "scope": "冻结、归档与业务原件",
+   "type": "archive",
+   "status": "PASS",
+   "finding": "冻结清单 3215，登记依赖 76，业务原件 48，完整离线 49 项",
+   "evidence": "evidence/archive/deps_all.txt"
+  },
+  {
+   "gate": "G02",
+   "scope": "运行环境",
+   "type": "inventory+live",
+   "status": "PASS",
+   "finding": "原环境及独立运行树导入与预测，业务与功率同环境实跑",
+   "evidence": "environment/lab.json"
+  },
+  {
+   "gate": "G03",
+   "scope": "全专业依赖",
+   "type": "inventory",
+   "status": "PASS",
+   "finding": "查 411 参数、97 上游字段及 287 输出定义。无训练迁移标签等差异另报",
+   "evidence": "evidence/chain/fields.json"
+  },
+  {
+   "gate": "G04",
+   "scope": "L/B 工件",
+   "type": "inventory+live",
+   "status": "PASS",
+   "finding": "12/12 件模型，原位匹配、核验加载与调用",
+   "evidence": "models_12.csv"
+  },
+  {
+   "gate": "G05",
+   "scope": "专业矩阵",
+   "type": "live",
+   "status": "PASS",
+   "finding": "36/36 对，180/180 有效，72/72 越界拒绝",
+   "evidence": "model_points.csv"
+  },
+  {
+   "gate": "G06",
+   "scope": "年度入口矩阵",
+   "type": "live",
+   "status": "PASS",
+   "finding": "36/36 对，B 补全特征，每对 1 h",
+   "evidence": "annual_pairs.csv"
+  },
+  {
+   "gate": "G07",
+   "scope": "C 五入口",
+   "type": "live",
+   "status": "PASS",
+   "finding": "交接脚本 live_C 以及 21/21 项五入口、连续对照及跨日等",
+   "evidence": "api_checks.csv"
+  },
+  {
+   "gate": "G08",
+   "scope": "业务再生成",
+   "type": "live",
+   "status": "PASS",
+   "finding": "3/3 组，已有 C、新 C 和新 D",
+   "evidence": "workload.csv"
+  },
+  {
+   "gate": "G09",
+   "scope": "各专业分项",
+   "type": "live",
+   "status": "PASS",
+   "finding": "14/14 项。追溯标记需另审",
+   "evidence": "modules.csv"
+  },
+  {
+   "gate": "G10",
+   "scope": "异常与缺项",
+   "type": "live",
+   "status": "PASS",
+   "finding": "26/26 项独立异常和对照",
+   "evidence": "negatives.csv"
+  },
+  {
+   "gate": "G11",
+   "scope": "计量及全期回归",
+   "type": "live",
+   "status": "PASS",
+   "finding": "实算 16/16，严格 16/16，物理 16/16，历史 16/16",
+   "evidence": "tracks_16.csv"
+  },
+  {
+   "gate": "G12",
+   "scope": "断点一致性",
+   "type": "live",
+   "status": "PASS",
+   "finding": "4/4 对连续与断点恢复",
+   "evidence": "resume_pairs.csv"
+  },
+  {
+   "gate": "G13",
+   "scope": "运行清单",
+   "type": "portable",
+   "status": "PASS",
+   "finding": "可重建候选清单，未证明可删的原件标为待确认",
+   "evidence": "portable/summary.json"
+  },
+  {
+   "gate": "G14",
+   "scope": "项目外运行",
+   "type": "portable",
+   "status": "PASS",
+   "finding": "48/48 组部署对照，进程范围有文件与联网审计",
+   "evidence": "portable/comparison.csv"
+  },
+  {
+   "gate": "G15",
+   "scope": "跨设备与平台",
+   "type": "portable",
+   "status": "BLOCKED",
+   "finding": "同机隔离已实测，未获得获授权第二设备及异系统实测回传",
+   "evidence": "portable/回传表.csv"
+  },
+  {
+   "gate": "G16",
+   "scope": "再分发依据",
+   "type": "inventory",
+   "status": "PASS",
+   "finding": "核查及限制清单。实际再分发许可仍为 BLOCKED",
+   "evidence": "environment/distribution.csv"
+  },
+  {
+   "gate": "G17",
+   "scope": "交付质量",
+   "type": "review",
+   "status": "PASS",
+   "finding": "以经过解压复验的审查 ZIP 为准",
+   "evidence": "evidence/review_validation.json"
+  }
+ ],
+ "counts": {
+  "models": {
+   "planned": 12,
+   "tested": 12,
+   "PASS": 12,
+   "FAIL": 0,
+   "BLOCKED": 0,
+   "NOT_RUN": 0
+  },
+  "valid": {
+   "planned": 180,
+   "tested": 180,
+   "PASS": 180,
+   "FAIL": 0,
+   "BLOCKED": 0,
+   "NOT_RUN": 0
+  },
+  "out_of_range": {
+   "planned": 72,
+   "tested": 72,
+   "PASS": 72,
+   "FAIL": 0,
+   "BLOCKED": 0,
+   "NOT_RUN": 0
+  },
+  "expert_pairs": {
+   "planned": 36,
+   "tested": 36,
+   "PASS": 36,
+   "FAIL": 0,
+   "BLOCKED": 0,
+   "NOT_RUN": 0
+  },
+  "annual_pairs": {
+   "planned": 36,
+   "tested": 36,
+   "PASS": 36,
+   "FAIL": 0,
+   "BLOCKED": 0,
+   "NOT_RUN": 0
+  },
+  "api": {
+   "planned": 21,
+   "tested": 21,
+   "PASS": 21,
+   "FAIL": 0,
+   "BLOCKED": 0,
+   "NOT_RUN": 0
+  },
+  "negative_and_control": {
+   "planned": 26,
+   "tested": 26,
+   "PASS": 26,
+   "FAIL": 0,
+   "BLOCKED": 0,
+   "NOT_RUN": 0
+  },
+  "workload": {
+   "planned": 3,
+   "tested": 3,
+   "PASS": 3,
+   "FAIL": 0,
+   "BLOCKED": 0,
+   "NOT_RUN": 0
+  },
+  "modules": {
+   "planned": 14,
+   "tested": 14,
+   "PASS": 14,
+   "FAIL": 0,
+   "BLOCKED": 0,
+   "NOT_RUN": 0
+  },
+  "resume_pairs": {
+   "planned": 4,
+   "tested": 4,
+   "PASS": 4,
+   "FAIL": 0,
+   "BLOCKED": 0,
+   "NOT_RUN": 0
+  },
+  "portable_comparison": {
+   "planned": 48,
+   "tested": 48,
+   "PASS": 48,
+   "FAIL": 0,
+   "BLOCKED": 0,
+   "NOT_RUN": 0
+  },
+  "portable_pairs": {
+   "planned": 36,
+   "tested": 36,
+   "PASS": 36,
+   "FAIL": 0,
+   "BLOCKED": 0,
+   "NOT_RUN": 0
+  },
+  "tracks_run": {
+   "planned": 16,
+   "tested": 16,
+   "PASS": 16,
+   "FAIL": 0,
+   "BLOCKED": 0,
+   "NOT_RUN": 0
+  },
+  "tracks_identity": {
+   "planned": 16,
+   "tested": 16,
+   "PASS": 16,
+   "FAIL": 0,
+   "BLOCKED": 0,
+   "NOT_RUN": 0
+  },
+  "tracks_seal": {
+   "planned": 16,
+   "tested": 16,
+   "PASS": 16,
+   "FAIL": 0,
+   "BLOCKED": 0,
+   "NOT_RUN": 0
+  },
+  "tracks_strict_bytes": {
+   "planned": 16,
+   "tested": 16,
+   "PASS": 16,
+   "FAIL": 0,
+   "BLOCKED": 0,
+   "NOT_RUN": 0
+  },
+  "tracks_script_strict": {
+   "planned": 16,
+   "tested": 16,
+   "PASS": 16,
+   "FAIL": 0,
+   "BLOCKED": 0,
+   "NOT_RUN": 0
+  },
+  "tracks_physical": {
+   "planned": 16,
+   "tested": 16,
+   "PASS": 16,
+   "FAIL": 0,
+   "BLOCKED": 0,
+   "NOT_RUN": 0
+  },
+  "tracks_history": {
+   "planned": 16,
+   "tested": 16,
+   "PASS": 16,
+   "FAIL": 0,
+   "BLOCKED": 0,
+   "NOT_RUN": 0
+  },
+  "tracks_status": {
+   "planned": 16,
+   "tested": 16,
+   "PASS": 16,
+   "FAIL": 0,
+   "BLOCKED": 0,
+   "NOT_RUN": 0
+  }
+ },
+ "archive_commands": 49,
+ "endpoint_verified": 36,
+ "original_model_matches": 12,
+ "recovered": 0,
+ "handover_live_C": "4da8f0f5078d468c9f3af9fda730509d",
+ "original_protection": "PASS",
+ "full_script": "PASS",
+ "totals": {
+  "events": 777246,
+  "quarters": 422208,
+  "hours": 105552,
+  "processes": 22,
+  "disk_bytes": 637045341
+ },
+ "portable": {
+  "A": {
+   "files": 270,
+   "bytes": 484386110,
+   "unique_content_bytes": 484365164,
+   "observed": 134,
+   "classification": {
+    "待确认": {
+     "n": 136,
+     "bytes": 7730577
+    },
+    "条件必需": {
+     "n": 47,
+     "bytes": 474593950
+    },
+    "运行必需": {
+     "n": 87,
+     "bytes": 2061583
+    }
+   }
+  },
+  "B": {
+   "files": 283,
+   "bytes": 485227121,
+   "unique_content_bytes": 485206175,
+   "observed": 147,
+   "classification": {
+    "待确认": {
+     "n": 136,
+     "bytes": 7730577
+    },
+    "条件必需": {
+     "n": 47,
+     "bytes": 474593950
+    },
+    "运行必需": {
+     "n": 96,
+     "bytes": 2162744
+    },
+    "业务生成输入": {
+     "n": 4,
+     "bytes": 739850
+    }
+   }
+  },
+  "fixture": {
+   "files": 36,
+   "bytes": 118834958,
+   "unique_content_bytes": 118834958,
+   "observed": 36,
+   "classification": {
+    "用户项目输入示例": {
+     "n": 36,
+     "bytes": 118834958
+    }
+   }
+  },
+  "runtime": {
+   "files": 3463,
+   "bytes": 289570672
+  },
+  "trials": 8,
+  "new_runs": 48,
+  "max_abs": 0.0,
+  "strict_six": 48,
+  "other_paths": [],
+  "access_count": 183,
+  "observed_foreign": 0,
+  "python_socket_events": 0,
+  "os_network_isolation": false
+ },
+ "capability": {
+  "local": "PASS",
+  "annual_endpoint": "PASS",
+  "relocated": "PASS",
+  "cross_device": "BLOCKED",
+  "redistribution": "BLOCKED",
+  "stage1": "WAIT_REVIEW"
+ }
+}

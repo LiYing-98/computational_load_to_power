@@ -1,0 +1,51 @@
+{
+ "result": {
+  "test_id": "M_idle",
+  "module": "整机与余卡",
+  "execution": "live",
+  "input": "C72 变体 idle/bare",
+  "expected": "闲置整机计量，bare 按卡计量",
+  "begin_utc": "2027-01-02T02:18:05.341+00:00",
+  "backend": "JointPower/step2/revision_1_1_1",
+  "command": "python -I -B -X utf8 tools/chain_modules.py --root LAB --chain CHAIN --out OUT --review REVIEW",
+  "wd": "launcher",
+  "interpreter": "Python 3.12.14",
+  "evidence": "evidence/chain/module_idle.json",
+  "actual": "H05 整机 idle 300 W，活动主机余 3 卡 bare 合计 0.18 kWh",
+  "status": "PASS",
+  "exit_code": 0,
+  "remaining": "仅所列合成输入，未验证现场精度",
+  "end_utc": "2027-01-02T02:18:12.217+00:00"
+ },
+ "details": {
+  "run_id": "fbd7c1e7bc30463cb63135afd04b53c0",
+  "seal": "383414e7aee6ccb7bb7cfd5725c5cfc7784f29e8a7686a7a4fa3c31cf8e13a66",
+  "energy_complete": true,
+  "hours": 1,
+  "states": {
+   "idle": 300,
+   "standby": 170,
+   "off": 0,
+   "bare": 60,
+   "inactive": 60
+  },
+  "first_power_W": {
+   "H01": 3400.114894204311,
+   "H02": 1330.114894204311,
+   "H03": 3350.0,
+   "H04": 3350.0,
+   "H05": 300
+  },
+  "whole_kWh": 0.3,
+  "bare_kWh": 0.18,
+  "source": "Workload/step2/scratch/phase0_idle_6dc3bad2",
+  "business_version": "wl2_249ec42b973b48e5eed27805",
+  "config": "872b3af6ad52e7a722849495e5fe56e04c9f42ead9fc0d5e5d2be50590256339",
+  "binding": "c00a6a34ae4a9c74af51993f1bf2b623d9338e623cd602999315d3bcae6f0c7e",
+  "changes": {
+   "idle_host_state": "idle",
+   "unused_slot_state": "bare",
+   "test_hours": 72
+  }
+ }
+}

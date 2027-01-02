@@ -1,0 +1,98 @@
+﻿相对业务场景目录,是否必需,列序或JSON说明,字段,类型与单位,含义和约束,canonical,consumer,A,B,C,D,new_C,new_D
+inventory.csv,是,1,host_id,文本,物理主机键，同一场景唯一,upstream.inventory.csv.host_id,Business.__init__ / hosts.bind,PASS,PASS,PASS,PASS,PASS,PASS
+inventory.csv,是,2,pool,枚举,training 或 inference。训练池、推理池分离,upstream.inventory.csv.pool,Business.__init__ / hosts.bind,PASS,PASS,PASS,PASS,PASS,PASS
+inventory.csv,是,3,hardware_id,文本,设备档案键，明确值必须与主机配置相符,upstream.inventory.csv.hardware_id,Business.__init__ / hosts.bind,PASS,PASS,PASS,PASS,PASS,PASS
+inventory.csv,是,4,gpu_model,文本,GPU 型号，明确值须与硬件档案一致,upstream.inventory.csv.gpu_model,Business.__init__ / hosts.bind,PASS,PASS,PASS,PASS,PASS,PASS
+inventory.csv,是,5,cpu_model,文本,CPU 型号，明确值须与硬件档案一致,upstream.inventory.csv.cpu_model,Business.__init__ / hosts.bind,PASS,PASS,PASS,PASS,PASS,PASS
+inventory.csv,是,6,sockets,整数 路/台,原路数至少 1。占位标志为 true 时原件应是 1,upstream.inventory.csv.sockets,Business.__init__ / hosts.bind,PASS,PASS,PASS,PASS,PASS,PASS
+inventory.csv,是,7,cooling,文本,设备散热方式，明确值需与主机档案匹配,upstream.inventory.csv.cooling,Business.__init__ / hosts.bind,PASS,PASS,PASS,PASS,PASS,PASS
+inventory.csv,是,8,power_profile_id,文本,主机功率档案键，清单所有取值的集合与 binding.profiles 一致,upstream.inventory.csv.power_profile_id,Business.__init__ / hosts.bind,PASS,PASS,PASS,PASS,PASS,PASS
+inventory.csv,是,9,installed_gpus,整数 卡/台,1 至 65535，等于主机配置 cards,upstream.inventory.csv.installed_gpus,Business.__init__ / hosts.bind,PASS,PASS,PASS,PASS,PASS,PASS
+business_index.csv,是,1,file,文本,清单相对路径。business_index 仅用文件名，files 使用相对场景根目录的路径,upstream.business_index.csv.file,business.identify / Business.__init__,PASS,PASS,PASS,PASS,PASS,PASS
+business_index.csv,是,2,rows,整数 行,CSV 不含标题行。manifest 记 1,upstream.business_index.csv.rows,business.identify / Business.__init__,PASS,PASS,PASS,PASS,PASS,PASS
+business_index.csv,是,3,bytes,整数 B,原件实际字节数，含 BOM、换行等,upstream.business_index.csv.bytes,business.identify / Business.__init__,PASS,PASS,PASS,PASS,PASS,PASS
+business_index.csv,是,4,sha256,摘要,按原始字节计算 SHA-256,upstream.business_index.csv.sha256,business.identify / Business.__init__,PASS,PASS,PASS,PASS,PASS,PASS
+business_index.csv,是,5,business_version,文本,上游交付业务版本，跨清单与功率配置严格匹配,upstream.business_index.csv.business_version,business.identify / Business.__init__,PASS,PASS,PASS,PASS,PASS,PASS
+files.csv,可选，存在即核验,1,file,文本,清单相对路径。business_index 仅用文件名，files 使用相对场景根目录的路径,upstream.files.csv.file,business.identify / Business.__init__,PASS,PASS,PASS,PASS,PASS,PASS
+files.csv,可选，存在即核验,2,bytes,整数 B,原件实际字节数，含 BOM、换行等,upstream.files.csv.bytes,business.identify / Business.__init__,PASS,PASS,PASS,PASS,PASS,PASS
+files.csv,可选，存在即核验,3,sha256,摘要,按原始字节计算 SHA-256,upstream.files.csv.sha256,business.identify / Business.__init__,PASS,PASS,PASS,PASS,PASS,PASS
+business/hosts.csv,是,1,host_id,文本,物理主机键，同一场景唯一,upstream.hosts.csv.host_id,Business.__init__ / hosts.bind,PASS,PASS,PASS,PASS,PASS,PASS
+business/hosts.csv,是,2,hardware_id,文本,设备档案键，明确值必须与主机配置相符,upstream.hosts.csv.hardware_id,Business.__init__ / hosts.bind,PASS,PASS,PASS,PASS,PASS,PASS
+business/hosts.csv,是,3,gpu_model,文本,GPU 型号，明确值须与硬件档案一致,upstream.hosts.csv.gpu_model,Business.__init__ / hosts.bind,PASS,PASS,PASS,PASS,PASS,PASS
+business/hosts.csv,是,4,installed_gpus,整数 卡/台,1 至 65535，等于主机配置 cards,upstream.hosts.csv.installed_gpus,Business.__init__ / hosts.bind,PASS,PASS,PASS,PASS,PASS,PASS
+business/hosts.csv,是,5,cpu_model,文本,CPU 型号，明确值须与硬件档案一致,upstream.hosts.csv.cpu_model,Business.__init__ / hosts.bind,PASS,PASS,PASS,PASS,PASS,PASS
+business/hosts.csv,是,6,sockets,整数 路/台,原路数至少 1。占位标志为 true 时原件应是 1,upstream.hosts.csv.sockets,Business.__init__ / hosts.bind,PASS,PASS,PASS,PASS,PASS,PASS
+business/hosts.csv,是,7,cooling,文本,设备散热方式，明确值需与主机档案匹配,upstream.hosts.csv.cooling,Business.__init__ / hosts.bind,PASS,PASS,PASS,PASS,PASS,PASS
+business/hosts.csv,是,8,power_profile_id,文本,主机功率档案键，清单所有取值的集合与 binding.profiles 一致,upstream.hosts.csv.power_profile_id,Business.__init__ / hosts.bind,PASS,PASS,PASS,PASS,PASS,PASS
+business/host_states.csv,是,1,host_id,文本,物理主机键，同一场景唯一,upstream.host_states.csv.host_id,Business.build / engine.dispatch,PASS,PASS,PASS,PASS,PASS,PASS
+business/host_states.csv,是,2,start,ISO 整秒,左端包含，+08:00,upstream.host_states.csv.start,Business.build / engine.dispatch,PASS,PASS,PASS,PASS,PASS,PASS
+business/host_states.csv,是,3,end,ISO 整秒,右端不包含，+08:00,upstream.host_states.csv.end,Business.build / engine.dispatch,PASS,PASS,PASS,PASS,PASS,PASS
+business/host_states.csv,是,4,state,枚举,主机取 training、inference、idle、standby 或 off,upstream.host_states.csv.state,Business.build / engine.dispatch,PASS,PASS,PASS,PASS,PASS,PASS
+business/host_states.csv,是,5,source,文本,主机状态依据或来源，非空，不是功率字段,upstream.host_states.csv.source,Business.build / engine.dispatch,PASS,PASS,PASS,PASS,PASS,PASS
+business/training_jobs.csv,是,1,job_id,文本,作业表唯一键，供逐卡关联,upstream.training_jobs.csv.job_id,Business.__init__ / profiles.train_statistics,PASS,PASS,PASS,PASS,PASS,PASS
+business/training_jobs.csv,是,2,template_id,文本,pending_training_<实际总卡数>,upstream.training_jobs.csv.template_id,Business.__init__ / profiles.train_statistics,PASS,PASS,PASS,PASS,PASS,PASS
+business/training_jobs.csv,是,3,template_source,文本,固定为 scenario,upstream.training_jobs.csv.template_source,Business.__init__ / profiles.train_statistics,PASS,PASS,PASS,PASS,PASS,PASS
+business/training_jobs.csv,是,4,submit,ISO 整秒,提交时间不晚于实际开工，+08:00,upstream.training_jobs.csv.submit,Business.__init__ / profiles.train_statistics,PASS,PASS,PASS,PASS,PASS,PASS
+business/training_jobs.csv,是,5,start,ISO 整秒,左端包含，+08:00,upstream.training_jobs.csv.start,Business.__init__ / profiles.train_statistics,PASS,PASS,PASS,PASS,PASS,PASS
+business/training_jobs.csv,是,6,end,ISO 整秒,右端不包含，+08:00,upstream.training_jobs.csv.end,Business.__init__ / profiles.train_statistics,PASS,PASS,PASS,PASS,PASS,PASS
+business/training_jobs.csv,是,7,allocated_gpus,正整数 卡,实际总卡数，须与源布局乘积、实际槽位条数一致,upstream.training_jobs.csv.allocated_gpus,Business.__init__ / profiles.train_statistics,PASS,PASS,PASS,PASS,PASS,PASS
+business/training_jobs.csv,是,8,source_nodes,正整数 台,原始业务布局的节点数，与目标站点的实际占机台数分开,upstream.training_jobs.csv.source_nodes,Business.__init__ / profiles.train_statistics,PASS,PASS,PASS,PASS,PASS,PASS
+business/training_jobs.csv,是,9,source_gpus_per_node,正整数 卡/台,与 source_nodes 的乘积为 allocated_gpus,upstream.training_jobs.csv.source_gpus_per_node,Business.__init__ / profiles.train_statistics,PASS,PASS,PASS,PASS,PASS,PASS
+business/training_jobs.csv,是,10,sampled_duration_s,正整数 s,作业完整 end 减 start，不裁切为报告期内秒数,upstream.training_jobs.csv.sampled_duration_s,Business.__init__ / profiles.train_statistics,PASS,PASS,PASS,PASS,PASS,PASS
+business/training_slots.csv,是,1,job_id,文本,作业表唯一键，供逐卡关联,upstream.training_slots.csv.job_id,Business.build / train.predict,PASS,PASS,PASS,PASS,PASS,PASS
+business/training_slots.csv,是,2,host_id,文本,物理主机键，同一场景唯一,upstream.training_slots.csv.host_id,Business.build / train.predict,PASS,PASS,PASS,PASS,PASS,PASS
+business/training_slots.csv,是,3,slot,非负整数,主机内 0 起索引，小于 installed_gpus,upstream.training_slots.csv.slot,Business.build / train.predict,PASS,PASS,PASS,PASS,PASS,PASS
+business/training_slots.csv,是,4,start,ISO 整秒,左端包含，+08:00。字符串须与对应训练作业原始时刻完全相同,upstream.training_slots.csv.start,Business.build / train.predict,PASS,PASS,PASS,PASS,PASS,PASS
+business/training_slots.csv,是,5,end,ISO 整秒,右端不包含，+08:00。字符串须与对应训练作业原始时刻完全相同,upstream.training_slots.csv.end,Business.build / train.predict,PASS,PASS,PASS,PASS,PASS,PASS
+business/inference_groups.csv,是,1,group_id,文本,推理组键，组表中唯一，其他表按此关联,upstream.inference_groups.csv.group_id,business.validate_groups / profiles.estimate,PASS,PASS,PASS,PASS,PASS,PASS
+business/inference_groups.csv,是,2,deployment_id,文本,同一场景内组间不可重复，与根配置同组同名键一致,upstream.inference_groups.csv.deployment_id,business.validate_groups / profiles.estimate,PASS,PASS,PASS,PASS,PASS,PASS
+business/inference_groups.csv,是,3,service_id,文本,服务标识，与根配置同组同名键一致,upstream.inference_groups.csv.service_id,business.validate_groups / profiles.estimate,PASS,PASS,PASS,PASS,PASS,PASS
+business/inference_groups.csv,是,4,pool_mode,枚举,shared、online_only 或 batch_only,upstream.inference_groups.csv.pool_mode,business.validate_groups / profiles.estimate,PASS,PASS,PASS,PASS,PASS,PASS
+business/inference_groups.csv,是,5,model_path,枚举,仅 artifact，与 binding.groups[] 一致,upstream.inference_groups.csv.model_path,business.validate_groups / profiles.estimate,PASS,PASS,PASS,PASS,PASS,PASS
+business/inference_groups.csv,是,6,ref_id,文本,组内参考标识，与 binding 及根配置对齐,upstream.inference_groups.csv.ref_id,business.validate_groups / profiles.estimate,PASS,PASS,PASS,PASS,PASS,PASS
+business/inference_groups.csv,是,7,features_key,文本,组内特征索引键，与 binding 及根配置对齐,upstream.inference_groups.csv.features_key,business.validate_groups / profiles.estimate,PASS,PASS,PASS,PASS,PASS,PASS
+business/inference_groups.csv,是,8,instances,正整数 个,该组实例数，等于不同实例标识的数量,upstream.inference_groups.csv.instances,business.validate_groups / profiles.estimate,PASS,PASS,PASS,PASS,PASS,PASS
+business/inference_groups.csv,是,9,cards_per_instance,正整数 卡/实例,每个实例的物理槽位数，等于推理档案 cards,upstream.inference_groups.csv.cards_per_instance,business.validate_groups / profiles.estimate,PASS,PASS,PASS,PASS,PASS,PASS
+business/inference_groups.csv,是,10,start,ISO 整秒,左端包含，+08:00,upstream.inference_groups.csv.start,business.validate_groups / profiles.estimate,PASS,PASS,PASS,PASS,PASS,PASS
+business/inference_groups.csv,是,11,end,ISO 整秒,右端不包含，+08:00,upstream.inference_groups.csv.end,business.validate_groups / profiles.estimate,PASS,PASS,PASS,PASS,PASS,PASS
+business/inference_slots.csv,是,1,group_id,文本,推理组键，组表中唯一，其他表按此关联,upstream.inference_slots.csv.group_id,Business.__init__ / profiles.estimate,PASS,PASS,PASS,PASS,PASS,PASS
+business/inference_slots.csv,是,2,instance_id,文本,一项实例归属一组一机，可对应多张不同卡,upstream.inference_slots.csv.instance_id,Business.__init__ / profiles.estimate,PASS,PASS,PASS,PASS,PASS,PASS
+business/inference_slots.csv,是,3,host_id,文本,物理主机键，同一场景唯一,upstream.inference_slots.csv.host_id,Business.__init__ / profiles.estimate,PASS,PASS,PASS,PASS,PASS,PASS
+business/inference_slots.csv,是,4,slot,非负整数,主机内 0 起索引，小于 installed_gpus,upstream.inference_slots.csv.slot,Business.__init__ / profiles.estimate,PASS,PASS,PASS,PASS,PASS,PASS
+business/inference_load.csv,是,1,group_id,文本,推理组键，组表中唯一，其他表按此关联,upstream.inference_load.csv.group_id,schema.ratio / profiles.estimate,PASS,PASS,PASS,PASS,PASS,PASS
+business/inference_load.csv,是,2,start,ISO 整秒,报告期内整点，按组逐时完整覆盖，+08:00,upstream.inference_load.csv.start,schema.ratio / profiles.estimate,PASS,PASS,PASS,PASS,PASS,PASS
+business/inference_load.csv,是,3,duration_s,整数 s,精确文本 3600,upstream.inference_load.csv.duration_s,schema.ratio / profiles.estimate,PASS,PASS,PASS,PASS,PASS,PASS
+business/inference_load.csv,是,4,rho_online_exec,十进制小数,"[0,1] 在线实际执行比例，batch_only 须为零",upstream.inference_load.csv.rho_online_exec,schema.ratio / profiles.estimate,PASS,PASS,PASS,PASS,PASS,PASS
+business/inference_load.csv,是,5,rho_batch_exec,十进制小数,"[0,1] 批量实际执行比例，online_only 须为零",upstream.inference_load.csv.rho_batch_exec,schema.ratio / profiles.estimate,PASS,PASS,PASS,PASS,PASS,PASS
+business/inference_load.csv,是,6,rho_exec,十进制小数,"[0,1] 两类执行比例精确相加，应用于该组的每个实例",upstream.inference_load.csv.rho_exec,schema.ratio / profiles.estimate,PASS,PASS,PASS,PASS,PASS,PASS
+business/card_states.csv,是,1,host_id,文本,物理主机键，同一场景唯一,upstream.card_states.csv.host_id,Business.build / engine.dispatch,PASS,PASS,PASS,PASS,PASS,PASS
+business/card_states.csv,是,2,slot,非负整数,主机内 0 起索引，小于 installed_gpus,upstream.card_states.csv.slot,Business.build / engine.dispatch,PASS,PASS,PASS,PASS,PASS,PASS
+business/card_states.csv,是,3,start,ISO 整秒,左端包含，+08:00,upstream.card_states.csv.start,Business.build / engine.dispatch,PASS,PASS,PASS,PASS,PASS,PASS
+business/card_states.csv,是,4,end,ISO 整秒,右端不包含，+08:00,upstream.card_states.csv.end,Business.build / engine.dispatch,PASS,PASS,PASS,PASS,PASS,PASS
+business/card_states.csv,是,5,state,枚举,活动机余卡的 bare 或 inactive,upstream.card_states.csv.state,Business.build / engine.dispatch,PASS,PASS,PASS,PASS,PASS,PASS
+business/card_states.csv,是,6,power_key,枚举,按状态对应 pending_bare 或 pending_inactive,upstream.card_states.csv.power_key,Business.build / engine.dispatch,PASS,PASS,PASS,PASS,PASS,PASS
+business/manifest.json,是,对象键,scenario_id,字符串,场景 ID,upstream.manifest.json.scenario_id,business.identify / Business.__init__,PASS,PASS,PASS,PASS,PASS,PASS
+business/manifest.json,是,对象键,business_version,字符串,业务版本,upstream.manifest.json.business_version,business.identify / Business.__init__,PASS,PASS,PASS,PASS,PASS,PASS
+business/manifest.json,是,对象键,layout_version,字符串,布局版本,upstream.manifest.json.layout_version,business.identify / Business.__init__,PASS,PASS,PASS,PASS,PASS,PASS
+business/manifest.json,是,对象键,facility_id,字符串,设施 ID，允许上游留待绑定,upstream.manifest.json.facility_id,business.identify / Business.__init__,PASS,PASS,PASS,PASS,PASS,PASS
+business/manifest.json,是,对象键,site_id,字符串,站点 ID，允许上游留待绑定,upstream.manifest.json.site_id,business.identify / Business.__init__,PASS,PASS,PASS,PASS,PASS,PASS
+business/manifest.json,是,对象键,start,字符串,报告开始，整点，含,upstream.manifest.json.start,business.identify / Business.__init__,PASS,PASS,PASS,PASS,PASS,PASS
+business/manifest.json,是,对象键,end,字符串,报告结束，整点，不含,upstream.manifest.json.end,business.identify / Business.__init__,PASS,PASS,PASS,PASS,PASS,PASS
+business/manifest.json,是,对象键,timezone,字符串,固定为 Asia/Shanghai,upstream.manifest.json.timezone,business.identify / Business.__init__,PASS,PASS,PASS,PASS,PASS,PASS
+business/manifest.json,是,对象键,source,字符串,固定为 synthetic,upstream.manifest.json.source,business.identify / Business.__init__,PASS,PASS,PASS,PASS,PASS,PASS
+business/manifest.json,是,对象键,mode,字符串,固定为 planning,upstream.manifest.json.mode,business.identify / Business.__init__,PASS,PASS,PASS,PASS,PASS,PASS
+business/manifest.json,是,对象键,schema_version,字符串,固定为 JP-annual-1.0,upstream.manifest.json.schema_version,business.identify / Business.__init__,PASS,PASS,PASS,PASS,PASS,PASS
+business/manifest.json,是,对象键,policy_version,字符串,固定为 JP-rho-1,upstream.manifest.json.policy_version,business.identify / Business.__init__,PASS,PASS,PASS,PASS,PASS,PASS
+business/manifest.json,是,对象键,window_s,整数 s,固定为 900,upstream.manifest.json.window_s,business.identify / Business.__init__,PASS,PASS,PASS,PASS,PASS,PASS
+business/manifest.json,是,对象键,resolution_note,字符串,固定为 hourly_hold_with_job_events,upstream.manifest.json.resolution_note,business.identify / Business.__init__,PASS,PASS,PASS,PASS,PASS,PASS
+binding.json,是,对象键,business_version,字符串,业务版本,upstream.binding.json.business_version,business.identify / Business.__init__,PASS,PASS,PASS,PASS,PASS,PASS
+binding.json,是,对象键,groups,数组,组列表，逐组关联业务表,array_container,business.identify / Business.__init__,PASS,PASS,PASS,PASS,PASS,PASS
+binding.json,是,数组内对象键,groups[].features_key,字符串,组内特征索引键，与 binding 及根配置对齐,upstream.binding.groups.features_key,business.identify / Business.__init__,PASS,PASS,PASS,PASS,PASS,PASS
+binding.json,是,数组内对象键,groups[].group_id,字符串,推理组键，组表中唯一，其他表按此关联,upstream.binding.groups.group_id,business.identify / Business.__init__,PASS,PASS,PASS,PASS,PASS,PASS
+binding.json,是,数组内对象键,groups[].model_path,字符串,仅 artifact，与 binding.groups[] 一致,upstream.binding.groups.model_path,business.identify / Business.__init__,PASS,PASS,PASS,PASS,PASS,PASS
+binding.json,是,数组内对象键,groups[].ref_id,字符串,组内参考标识，与 binding 及根配置对齐,upstream.binding.groups.ref_id,business.identify / Business.__init__,PASS,PASS,PASS,PASS,PASS,PASS
+binding.json,是,对象键,profiles,数组,主机功率档案键集合，列表不得重复,upstream.binding.json.profiles,business.identify / Business.__init__,PASS,PASS,PASS,PASS,PASS,PASS
+binding.json,是,对象键,sockets_placeholder,布尔,是否用 1 占位，须与硬件配置一致,upstream.binding.json.sockets_placeholder,business.identify / Business.__init__,PASS,PASS,PASS,PASS,PASS,PASS
+binding.json,是,对象键,station,字符串,待绑定站点说明,upstream.binding.json.station,business.identify / Business.__init__,PASS,PASS,PASS,PASS,PASS,PASS
+binding.json,是,对象键,status,字符串,固定为 pending,upstream.binding.json.status,business.identify / Business.__init__,PASS,PASS,PASS,PASS,PASS,PASS
+binding.json,是,对象键,training,字符串,待绑定训练说明,upstream.binding.json.training,business.identify / Business.__init__,PASS,PASS,PASS,PASS,PASS,PASS

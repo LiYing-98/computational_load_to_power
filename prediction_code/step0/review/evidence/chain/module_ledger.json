@@ -1,0 +1,688 @@
+{
+ "result": {
+  "test_id": "M_ledger",
+  "module": "参数溯源",
+  "execution": "live",
+  "input": "新 C effective.json",
+  "expected": "按 run_id、组、路径逐一核验，确认未触发项",
+  "begin_utc": "2027-01-02T02:18:05.080+00:00",
+  "backend": "JointPower/step2/revision_1_1_1",
+  "command": "python -I -B -X utf8 tools/chain_modules.py --root LAB --chain CHAIN --out OUT --review REVIEW",
+  "wd": "launcher",
+  "interpreter": "Python 3.12.14",
+  "evidence": "evidence/chain/module_ledger.json",
+  "actual": "三组各自保留并发 128、每卡推导 64，4096 输出上限在 L1+B3 未触发。CPU 型号用于兼容校验，C_W 和 R_W 进入计量，difference 保留迁移说明",
+  "status": "PASS",
+  "exit_code": 0,
+  "remaining": "仅所列合成输入，未验证现场精度",
+  "end_utc": "2027-01-02T02:18:05.119+00:00"
+ },
+ "details": {
+  "run_id": "a12fdc3c2aa64d7189ef3492a187621a",
+  "seal": "b6768dc1ec3da743182134969208063771bd45abd83e90b107097904bb5307a0",
+  "energy_complete": true,
+  "hours": 72,
+  "rows": [
+   {
+    "path": "profiles.P0399.features.x_deployment_max_num_seqs",
+    "raw": 128,
+    "effective": 128.0,
+    "status": "used",
+    "consumer": "L1 / B3",
+    "reason": "source_projection",
+    "unit": "count",
+    "source": "step8_exp_1_2/01_data/reference_features.parquet#P0399/x_deployment_max_num_seqs",
+    "original": 128,
+    "supplied": true,
+    "override": false,
+    "projection": [
+     "L1",
+     "B3"
+    ],
+    "selected_dependencies": [
+     "x_p5_max_num_seqs_per_gpu"
+    ],
+    "normalized": 128,
+    "derived": false,
+    "dependencies": [],
+    "group": "Mixed",
+    "scope": "1 instances",
+    "version": "e0a8edd7eee4977ec2b0a577f285f60713902825ee0a348afbdc2b6c62d5318a",
+    "evidence": "selection.json.gz#Mixed",
+    "reference_row": "P0399",
+    "reference_sha256": "c58ef613f1a82d33b84511c9be1f5a34e849ba955d5f225f687fd85ac8d89281",
+    "adopted_source": "supplied",
+    "record_key": "x_deployment_max_num_seqs",
+    "checked_by": [],
+    "candidate_count": 1,
+    "selected_parents": [],
+    "original_source": "step8_exp_1_2/01_data/reference_features.parquet#P0399/x_deployment_max_num_seqs",
+    "model_used": true,
+    "validation_dependencies": [],
+    "selected_outputs": {
+     "L1": [
+      "x_deployment_max_num_seqs",
+      "x_p5_max_num_seqs_per_gpu"
+     ],
+     "B3": [
+      "x_deployment_max_num_seqs"
+     ]
+    },
+    "accepted": 128.0,
+    "derived_value": null,
+    "priority": "declared or determined by documented contract",
+    "condition": "source_projection",
+    "adopted": 128.0,
+    "parsed": true,
+    "consumers": [
+     {
+      "name": "L1 / B3",
+      "status": "used",
+      "effective": 128.0
+     }
+    ],
+    "run_id": "a12fdc3c2aa64d7189ef3492a187621a",
+    "start": "2027-01-01T00:00:00+08:00",
+    "end": "2027-01-04T00:00:00+08:00"
+   },
+   {
+    "path": "profiles.P0399.features.x_p5_max_num_seqs_per_gpu",
+    "raw": null,
+    "effective": 64.0,
+    "status": "used",
+    "consumer": "L1",
+    "reason": "derived",
+    "unit": "sequences/GPU",
+    "source": "derived#x_p5_max_num_seqs_per_gpu",
+    "original": 64.0,
+    "supplied": false,
+    "override": false,
+    "projection": [
+     "L1"
+    ],
+    "selected_dependencies": [],
+    "normalized": null,
+    "derived": true,
+    "dependencies": [
+     "x_deployment_max_num_seqs",
+     "x_hardware_num_gpus"
+    ],
+    "group": "Mixed",
+    "scope": "1 instances",
+    "version": "e0a8edd7eee4977ec2b0a577f285f60713902825ee0a348afbdc2b6c62d5318a",
+    "evidence": "selection.json.gz#Mixed",
+    "reference_row": "P0399",
+    "reference_sha256": "c58ef613f1a82d33b84511c9be1f5a34e849ba955d5f225f687fd85ac8d89281",
+    "adopted_source": "derived",
+    "record_key": "x_p5_max_num_seqs_per_gpu",
+    "checked_by": [],
+    "candidate_count": 1,
+    "selected_parents": [
+     "x_deployment_max_num_seqs",
+     "x_hardware_num_gpus"
+    ],
+    "original_source": "step8_exp_1_2/01_data/reference_features.parquet#P0399/x_p5_max_num_seqs_per_gpu",
+    "model_used": true,
+    "validation_dependencies": [],
+    "selected_outputs": {
+     "L1": [
+      "x_p5_max_num_seqs_per_gpu"
+     ],
+     "B3": []
+    },
+    "accepted": 64.0,
+    "derived_value": 64.0,
+    "priority": "declared or determined by documented contract",
+    "condition": "derived",
+    "adopted": 64.0,
+    "parsed": true,
+    "consumers": [
+     {
+      "name": "L1",
+      "status": "used",
+      "effective": 64.0
+     }
+    ],
+    "run_id": "a12fdc3c2aa64d7189ef3492a187621a",
+    "start": "2027-01-01T00:00:00+08:00",
+    "end": "2027-01-04T00:00:00+08:00"
+   },
+   {
+    "path": "profiles.P0399.features.x_workload_max_output_tokens",
+    "raw": 4096,
+    "effective": null,
+    "status": "not_triggered",
+    "consumer": "features.resolve_source",
+    "reason": "source_projection",
+    "unit": "output-token cap/request",
+    "source": "step8_exp_1_2/01_data/reference_features.parquet#P0399/x_workload_max_output_tokens",
+    "original": 4096,
+    "supplied": true,
+    "override": false,
+    "projection": [],
+    "selected_dependencies": [],
+    "normalized": 4096,
+    "derived": false,
+    "dependencies": [],
+    "group": "Mixed",
+    "scope": "1 instances",
+    "version": "e0a8edd7eee4977ec2b0a577f285f60713902825ee0a348afbdc2b6c62d5318a",
+    "evidence": "selection.json.gz#Mixed",
+    "reference_row": "P0399",
+    "reference_sha256": "c58ef613f1a82d33b84511c9be1f5a34e849ba955d5f225f687fd85ac8d89281",
+    "adopted_source": "supplied",
+    "record_key": "x_workload_max_output_tokens",
+    "checked_by": [],
+    "candidate_count": 1,
+    "selected_parents": [],
+    "original_source": "step8_exp_1_2/01_data/reference_features.parquet#P0399/x_workload_max_output_tokens",
+    "model_used": false,
+    "validation_dependencies": [],
+    "selected_outputs": {
+     "L1": [],
+     "B3": []
+    },
+    "accepted": 4096.0,
+    "derived_value": null,
+    "priority": "declared or determined by documented contract",
+    "condition": "source_projection",
+    "adopted": null,
+    "parsed": true,
+    "consumers": [
+     {
+      "name": "features.resolve_source",
+      "status": "not_triggered",
+      "effective": null
+     }
+    ],
+    "run_id": "a12fdc3c2aa64d7189ef3492a187621a",
+    "start": "2027-01-01T00:00:00+08:00",
+    "end": "2027-01-04T00:00:00+08:00"
+   },
+   {
+    "path": "profiles.P0399.features.x_deployment_max_num_seqs",
+    "raw": 128,
+    "effective": 128.0,
+    "status": "used",
+    "consumer": "L1 / B3",
+    "reason": "source_projection",
+    "unit": "count",
+    "source": "step8_exp_1_2/01_data/reference_features.parquet#P0399/x_deployment_max_num_seqs",
+    "original": 128,
+    "supplied": true,
+    "override": false,
+    "projection": [
+     "L1",
+     "B3"
+    ],
+    "selected_dependencies": [
+     "x_p5_max_num_seqs_per_gpu"
+    ],
+    "normalized": 128,
+    "derived": false,
+    "dependencies": [],
+    "group": "Live",
+    "scope": "1 instances",
+    "version": "e68ec56b9e66dcd5c41f61936874d3bb6c32c118114075ea7e0c87860d0c35db",
+    "evidence": "selection.json.gz#Live",
+    "reference_row": "P0399",
+    "reference_sha256": "c58ef613f1a82d33b84511c9be1f5a34e849ba955d5f225f687fd85ac8d89281",
+    "adopted_source": "supplied",
+    "record_key": "x_deployment_max_num_seqs",
+    "checked_by": [],
+    "candidate_count": 1,
+    "selected_parents": [],
+    "original_source": "step8_exp_1_2/01_data/reference_features.parquet#P0399/x_deployment_max_num_seqs",
+    "model_used": true,
+    "validation_dependencies": [],
+    "selected_outputs": {
+     "L1": [
+      "x_deployment_max_num_seqs",
+      "x_p5_max_num_seqs_per_gpu"
+     ],
+     "B3": [
+      "x_deployment_max_num_seqs"
+     ]
+    },
+    "accepted": 128.0,
+    "derived_value": null,
+    "priority": "declared or determined by documented contract",
+    "condition": "source_projection",
+    "adopted": 128.0,
+    "parsed": true,
+    "consumers": [
+     {
+      "name": "L1 / B3",
+      "status": "used",
+      "effective": 128.0
+     }
+    ],
+    "run_id": "a12fdc3c2aa64d7189ef3492a187621a",
+    "start": "2027-01-01T00:00:00+08:00",
+    "end": "2027-01-04T00:00:00+08:00"
+   },
+   {
+    "path": "profiles.P0399.features.x_p5_max_num_seqs_per_gpu",
+    "raw": null,
+    "effective": 64.0,
+    "status": "used",
+    "consumer": "L1",
+    "reason": "derived",
+    "unit": "sequences/GPU",
+    "source": "derived#x_p5_max_num_seqs_per_gpu",
+    "original": 64.0,
+    "supplied": false,
+    "override": false,
+    "projection": [
+     "L1"
+    ],
+    "selected_dependencies": [],
+    "normalized": null,
+    "derived": true,
+    "dependencies": [
+     "x_deployment_max_num_seqs",
+     "x_hardware_num_gpus"
+    ],
+    "group": "Live",
+    "scope": "1 instances",
+    "version": "e68ec56b9e66dcd5c41f61936874d3bb6c32c118114075ea7e0c87860d0c35db",
+    "evidence": "selection.json.gz#Live",
+    "reference_row": "P0399",
+    "reference_sha256": "c58ef613f1a82d33b84511c9be1f5a34e849ba955d5f225f687fd85ac8d89281",
+    "adopted_source": "derived",
+    "record_key": "x_p5_max_num_seqs_per_gpu",
+    "checked_by": [],
+    "candidate_count": 1,
+    "selected_parents": [
+     "x_deployment_max_num_seqs",
+     "x_hardware_num_gpus"
+    ],
+    "original_source": "step8_exp_1_2/01_data/reference_features.parquet#P0399/x_p5_max_num_seqs_per_gpu",
+    "model_used": true,
+    "validation_dependencies": [],
+    "selected_outputs": {
+     "L1": [
+      "x_p5_max_num_seqs_per_gpu"
+     ],
+     "B3": []
+    },
+    "accepted": 64.0,
+    "derived_value": 64.0,
+    "priority": "declared or determined by documented contract",
+    "condition": "derived",
+    "adopted": 64.0,
+    "parsed": true,
+    "consumers": [
+     {
+      "name": "L1",
+      "status": "used",
+      "effective": 64.0
+     }
+    ],
+    "run_id": "a12fdc3c2aa64d7189ef3492a187621a",
+    "start": "2027-01-01T00:00:00+08:00",
+    "end": "2027-01-04T00:00:00+08:00"
+   },
+   {
+    "path": "profiles.P0399.features.x_workload_max_output_tokens",
+    "raw": 4096,
+    "effective": null,
+    "status": "not_triggered",
+    "consumer": "features.resolve_source",
+    "reason": "source_projection",
+    "unit": "output-token cap/request",
+    "source": "step8_exp_1_2/01_data/reference_features.parquet#P0399/x_workload_max_output_tokens",
+    "original": 4096,
+    "supplied": true,
+    "override": false,
+    "projection": [],
+    "selected_dependencies": [],
+    "normalized": 4096,
+    "derived": false,
+    "dependencies": [],
+    "group": "Live",
+    "scope": "1 instances",
+    "version": "e68ec56b9e66dcd5c41f61936874d3bb6c32c118114075ea7e0c87860d0c35db",
+    "evidence": "selection.json.gz#Live",
+    "reference_row": "P0399",
+    "reference_sha256": "c58ef613f1a82d33b84511c9be1f5a34e849ba955d5f225f687fd85ac8d89281",
+    "adopted_source": "supplied",
+    "record_key": "x_workload_max_output_tokens",
+    "checked_by": [],
+    "candidate_count": 1,
+    "selected_parents": [],
+    "original_source": "step8_exp_1_2/01_data/reference_features.parquet#P0399/x_workload_max_output_tokens",
+    "model_used": false,
+    "validation_dependencies": [],
+    "selected_outputs": {
+     "L1": [],
+     "B3": []
+    },
+    "accepted": 4096.0,
+    "derived_value": null,
+    "priority": "declared or determined by documented contract",
+    "condition": "source_projection",
+    "adopted": null,
+    "parsed": true,
+    "consumers": [
+     {
+      "name": "features.resolve_source",
+      "status": "not_triggered",
+      "effective": null
+     }
+    ],
+    "run_id": "a12fdc3c2aa64d7189ef3492a187621a",
+    "start": "2027-01-01T00:00:00+08:00",
+    "end": "2027-01-04T00:00:00+08:00"
+   },
+   {
+    "path": "profiles.P0399.features.x_deployment_max_num_seqs",
+    "raw": 128,
+    "effective": 128.0,
+    "status": "used",
+    "consumer": "L1 / B3",
+    "reason": "source_projection",
+    "unit": "count",
+    "source": "step8_exp_1_2/01_data/reference_features.parquet#P0399/x_deployment_max_num_seqs",
+    "original": 128,
+    "supplied": true,
+    "override": false,
+    "projection": [
+     "L1",
+     "B3"
+    ],
+    "selected_dependencies": [
+     "x_p5_max_num_seqs_per_gpu"
+    ],
+    "normalized": 128,
+    "derived": false,
+    "dependencies": [],
+    "group": "Batch",
+    "scope": "2 instances",
+    "version": "e69cd03a1efbc3c51a573d88f0d22e420a26babad638606f865b7429bd402b28",
+    "evidence": "selection.json.gz#Batch",
+    "reference_row": "P0399",
+    "reference_sha256": "c58ef613f1a82d33b84511c9be1f5a34e849ba955d5f225f687fd85ac8d89281",
+    "adopted_source": "supplied",
+    "record_key": "x_deployment_max_num_seqs",
+    "checked_by": [],
+    "candidate_count": 1,
+    "selected_parents": [],
+    "original_source": "step8_exp_1_2/01_data/reference_features.parquet#P0399/x_deployment_max_num_seqs",
+    "model_used": true,
+    "validation_dependencies": [],
+    "selected_outputs": {
+     "L1": [
+      "x_deployment_max_num_seqs",
+      "x_p5_max_num_seqs_per_gpu"
+     ],
+     "B3": [
+      "x_deployment_max_num_seqs"
+     ]
+    },
+    "accepted": 128.0,
+    "derived_value": null,
+    "priority": "declared or determined by documented contract",
+    "condition": "source_projection",
+    "adopted": 128.0,
+    "parsed": true,
+    "consumers": [
+     {
+      "name": "L1 / B3",
+      "status": "used",
+      "effective": 128.0
+     }
+    ],
+    "run_id": "a12fdc3c2aa64d7189ef3492a187621a",
+    "start": "2027-01-01T00:00:00+08:00",
+    "end": "2027-01-04T00:00:00+08:00"
+   },
+   {
+    "path": "profiles.P0399.features.x_p5_max_num_seqs_per_gpu",
+    "raw": null,
+    "effective": 64.0,
+    "status": "used",
+    "consumer": "L1",
+    "reason": "derived",
+    "unit": "sequences/GPU",
+    "source": "derived#x_p5_max_num_seqs_per_gpu",
+    "original": 64.0,
+    "supplied": false,
+    "override": false,
+    "projection": [
+     "L1"
+    ],
+    "selected_dependencies": [],
+    "normalized": null,
+    "derived": true,
+    "dependencies": [
+     "x_deployment_max_num_seqs",
+     "x_hardware_num_gpus"
+    ],
+    "group": "Batch",
+    "scope": "2 instances",
+    "version": "e69cd03a1efbc3c51a573d88f0d22e420a26babad638606f865b7429bd402b28",
+    "evidence": "selection.json.gz#Batch",
+    "reference_row": "P0399",
+    "reference_sha256": "c58ef613f1a82d33b84511c9be1f5a34e849ba955d5f225f687fd85ac8d89281",
+    "adopted_source": "derived",
+    "record_key": "x_p5_max_num_seqs_per_gpu",
+    "checked_by": [],
+    "candidate_count": 1,
+    "selected_parents": [
+     "x_deployment_max_num_seqs",
+     "x_hardware_num_gpus"
+    ],
+    "original_source": "step8_exp_1_2/01_data/reference_features.parquet#P0399/x_p5_max_num_seqs_per_gpu",
+    "model_used": true,
+    "validation_dependencies": [],
+    "selected_outputs": {
+     "L1": [
+      "x_p5_max_num_seqs_per_gpu"
+     ],
+     "B3": []
+    },
+    "accepted": 64.0,
+    "derived_value": 64.0,
+    "priority": "declared or determined by documented contract",
+    "condition": "derived",
+    "adopted": 64.0,
+    "parsed": true,
+    "consumers": [
+     {
+      "name": "L1",
+      "status": "used",
+      "effective": 64.0
+     }
+    ],
+    "run_id": "a12fdc3c2aa64d7189ef3492a187621a",
+    "start": "2027-01-01T00:00:00+08:00",
+    "end": "2027-01-04T00:00:00+08:00"
+   },
+   {
+    "path": "profiles.P0399.features.x_workload_max_output_tokens",
+    "raw": 4096,
+    "effective": null,
+    "status": "not_triggered",
+    "consumer": "features.resolve_source",
+    "reason": "source_projection",
+    "unit": "output-token cap/request",
+    "source": "step8_exp_1_2/01_data/reference_features.parquet#P0399/x_workload_max_output_tokens",
+    "original": 4096,
+    "supplied": true,
+    "override": false,
+    "projection": [],
+    "selected_dependencies": [],
+    "normalized": 4096,
+    "derived": false,
+    "dependencies": [],
+    "group": "Batch",
+    "scope": "2 instances",
+    "version": "e69cd03a1efbc3c51a573d88f0d22e420a26babad638606f865b7429bd402b28",
+    "evidence": "selection.json.gz#Batch",
+    "reference_row": "P0399",
+    "reference_sha256": "c58ef613f1a82d33b84511c9be1f5a34e849ba955d5f225f687fd85ac8d89281",
+    "adopted_source": "supplied",
+    "record_key": "x_workload_max_output_tokens",
+    "checked_by": [],
+    "candidate_count": 1,
+    "selected_parents": [],
+    "original_source": "step8_exp_1_2/01_data/reference_features.parquet#P0399/x_workload_max_output_tokens",
+    "model_used": false,
+    "validation_dependencies": [],
+    "selected_outputs": {
+     "L1": [],
+     "B3": []
+    },
+    "accepted": 4096.0,
+    "derived_value": null,
+    "priority": "declared or determined by documented contract",
+    "condition": "source_projection",
+    "adopted": null,
+    "parsed": true,
+    "consumers": [
+     {
+      "name": "features.resolve_source",
+      "status": "not_triggered",
+      "effective": null
+     }
+    ],
+    "run_id": "a12fdc3c2aa64d7189ef3492a187621a",
+    "start": "2027-01-01T00:00:00+08:00",
+    "end": "2027-01-04T00:00:00+08:00"
+   },
+   {
+    "path": "hardware.cpu_model",
+    "raw": "EPYC9554",
+    "effective": null,
+    "status": "validated",
+    "consumer": "hosts._validate / hosts.bind / schema.signature",
+    "reason": "identity and compatibility",
+    "unit": "1",
+    "source": "hosts_C.json#cpu_model",
+    "scope": "5 hosts",
+    "version": "JP2-host-1",
+    "original": null,
+    "normalized": "EPYC9554",
+    "accepted": "EPYC9554",
+    "derived_value": null,
+    "priority": "declared or determined by documented contract",
+    "condition": "identity and compatibility",
+    "adopted": null,
+    "parsed": true,
+    "model_used": false,
+    "consumers": [
+     {
+      "name": "hosts._validate / hosts.bind / schema.signature",
+      "status": "validated",
+      "effective": null
+     }
+    ],
+    "evidence": "binding.json",
+    "run_id": "a12fdc3c2aa64d7189ef3492a187621a",
+    "start": "2027-01-01T00:00:00+08:00",
+    "end": "2027-01-04T00:00:00+08:00"
+   },
+   {
+    "path": "hardware.inference.C_W",
+    "raw": 200,
+    "effective": 200,
+    "status": "used",
+    "consumer": "schema.profile / engine.dispatch",
+    "reason": "inference host AC split",
+    "unit": "W",
+    "source": "hosts_C.json#inference.C_W",
+    "scope": "5 hosts",
+    "version": "JP2-host-1",
+    "original": null,
+    "normalized": 200,
+    "accepted": 200,
+    "derived_value": null,
+    "priority": "declared or determined by documented contract",
+    "condition": "inference host AC split",
+    "adopted": 200,
+    "parsed": true,
+    "model_used": false,
+    "consumers": [
+     {
+      "name": "schema.profile / engine.dispatch",
+      "status": "used",
+      "effective": 200
+     }
+    ],
+    "evidence": "binding.json",
+    "run_id": "a12fdc3c2aa64d7189ef3492a187621a",
+    "start": "2027-01-01T00:00:00+08:00",
+    "end": "2027-01-04T00:00:00+08:00"
+   },
+   {
+    "path": "hardware.inference.R_W",
+    "raw": 150,
+    "effective": 150,
+    "status": "used",
+    "consumer": "schema.profile / hosts._donors / engine.dispatch",
+    "reason": "Inference R subtracts C, training uses RAPL_top0+2_proxy. Same target hardware, different workload, fan speed, PSU operating point and proxy boundary, no measured transfer.",
+    "unit": "W",
+    "source": "hosts_C.json#inference.R_W",
+    "scope": "5 hosts",
+    "version": "JP2-host-1",
+    "donor": "JP2-split-C",
+    "borrowed_Rp_W": 150,
+    "boundary": "host_AC_minus_G_C → host_AC_minus_G_Cp",
+    "engineering": true,
+    "original": null,
+    "normalized": 150,
+    "accepted": 150,
+    "derived_value": null,
+    "priority": "declared or determined by documented contract",
+    "condition": "Inference R subtracts C, training uses RAPL_top0+2_proxy. Same target hardware, different workload, fan speed, PSU operating point and proxy boundary, no measured transfer.",
+    "adopted": 150,
+    "parsed": true,
+    "model_used": false,
+    "consumers": [
+     {
+      "name": "schema.profile / hosts._donors / engine.dispatch",
+      "status": "used",
+      "effective": 150
+     }
+    ],
+    "evidence": "binding.json",
+    "run_id": "a12fdc3c2aa64d7189ef3492a187621a",
+    "start": "2027-01-01T00:00:00+08:00",
+    "end": "2027-01-04T00:00:00+08:00"
+   },
+   {
+    "path": "hardware.residual.difference",
+    "raw": "Inference R subtracts C, training uses RAPL_top0+2_proxy. Same target hardware, different workload, fan speed, PSU operating point and proxy boundary, no measured transfer.",
+    "effective": null,
+    "status": "recorded",
+    "consumer": "hosts._validate / schema.profile (donor rationale)",
+    "reason": "mandatory engineering explanation, no wattage or model selection",
+    "unit": "1",
+    "source": "hosts_C.json#residual.difference",
+    "scope": "5 hosts",
+    "version": "JP2-host-1",
+    "original": null,
+    "normalized": "Inference R subtracts C, training uses RAPL_top0+2_proxy. Same target hardware, different workload, fan speed, PSU operating point and proxy boundary, no measured transfer.",
+    "accepted": "Inference R subtracts C, training uses RAPL_top0+2_proxy. Same target hardware, different workload, fan speed, PSU operating point and proxy boundary, no measured transfer.",
+    "derived_value": null,
+    "priority": "declared or determined by documented contract",
+    "condition": "mandatory engineering explanation, no wattage or model selection",
+    "adopted": null,
+    "parsed": true,
+    "model_used": false,
+    "consumers": [
+     {
+      "name": "hosts._validate / schema.profile (donor rationale)",
+      "status": "recorded",
+      "effective": null
+     }
+    ],
+    "evidence": "binding.json",
+    "run_id": "a12fdc3c2aa64d7189ef3492a187621a",
+    "start": "2027-01-01T00:00:00+08:00",
+    "end": "2027-01-04T00:00:00+08:00"
+   }
+  ]
+ }
+}

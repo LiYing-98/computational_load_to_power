@@ -1,0 +1,18 @@
+﻿gate,scope,type,status,finding,evidence
+G01,冻结、归档与业务原件,archive,PASS,冻结清单 3215，登记依赖 76，业务原件 48，完整离线 49 项,evidence/archive/deps_all.txt
+G02,运行环境,inventory+live,PASS,原环境及独立运行树导入与预测，业务与功率同环境实跑,environment/lab.json
+G03,全专业依赖,inventory,PASS,查 411 参数、97 上游字段及 287 输出定义。无训练迁移标签等差异另报,evidence/chain/fields.json
+G04,L/B 工件,inventory+live,PASS,12/12 件模型，原位匹配、核验加载与调用,models_12.csv
+G05,专业矩阵,live,PASS,36/36 对，180/180 有效，72/72 越界拒绝,model_points.csv
+G06,年度入口矩阵,live,PASS,36/36 对，B 补全特征，每对 1 h,annual_pairs.csv
+G07,C 五入口,live,PASS,交接脚本 live_C 以及 21/21 项五入口、连续对照及跨日等,api_checks.csv
+G08,业务再生成,live,PASS,3/3 组，已有 C、新 C 和新 D,workload.csv
+G09,各专业分项,live,PASS,14/14 项。追溯标记需另审,modules.csv
+G10,异常与缺项,live,PASS,26/26 项独立异常和对照,negatives.csv
+G11,计量及全期回归,live,PASS,实算 16/16，严格 16/16，物理 16/16，历史 16/16,tracks_16.csv
+G12,断点一致性,live,PASS,4/4 对连续与断点恢复,resume_pairs.csv
+G13,运行清单,portable,PASS,可重建候选清单，未证明可删的原件标为待确认,portable/summary.json
+G14,项目外运行,portable,PASS,48/48 组部署对照，进程范围有文件与联网审计,portable/comparison.csv
+G15,跨设备与平台,portable,BLOCKED,同机隔离已实测，未获得获授权第二设备及异系统实测回传,portable/回传表.csv
+G16,再分发依据,inventory,PASS,核查及限制清单。实际再分发许可仍为 BLOCKED,environment/distribution.csv
+G17,交付质量,review,PASS,以经过解压复验的审查 ZIP 为准,evidence/review_validation.json

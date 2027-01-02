@@ -1,0 +1,632 @@
+{
+ "receipt": {
+  "test_id": "new_C",
+  "case": "C",
+  "origin": "generated",
+  "execution": "live",
+  "begin_utc": "2027-01-02T02:13:45.411+00:00",
+  "command": "python -I -B -X utf8 tools/chain.py --root ROOT --out OUT --mode all --review REVIEW",
+  "wd": "launcher",
+  "interpreter": "Python 3.12.14",
+  "backend": "JointPower/step2/revision_1_1_1",
+  "status": "PASS",
+  "evidence": "evidence/chain/new_C.json",
+  "generation_cli": "python -B -X utf8 ROOT\\Workload\\step2\\run.py run ROOT\\Workload\\step2\\configs\\C72.json --test-hours 72 --out scratch/phase0_C_3963074c60 --bundle ROOT\\Workload\\step1\\source\\Workload_step1_执行包",
+  "generation_log": "generate_C.log",
+  "config_sha256": "fbdcd9c55671b070607dff0917aa98e76056b6a94add3816bf5de47887fd84d3",
+  "training_seed": 89,
+  "inference_seed": 1217,
+  "source_sha256": {
+   "burst": "0054e23a3f9e51b5f455cb9e2ce7aef8ff4c7d64c8a74e04a076d1957f91894f",
+   "seren": "651d24eda18f8448a0c78c7469e8e99186e6f0c678c68bbd0d088eb74c71a662"
+  },
+  "generation_scope": "short_fixture",
+  "generation_fingerprint": "499059c07199d10e93e49eb660962304d9a21b5be06c57c1c2ef8ff89509fd73",
+  "numpy": "2.3.4",
+  "pandas": "3.0.1",
+  "source": "Workload/step2/scratch/phase0_C_3963074c60",
+  "expected_fingerprint": "8cea053b04ee1cb040fa25da8c5a5c7f0a1b663ae63897d4008668bbb2a0c772",
+  "expected_business_version": "wl2_499059c07199d10e93e49eb6",
+  "matched_files": 12,
+  "files_csv_verified": 42,
+  "hosts": 5,
+  "cards": 20,
+  "host_s": {
+   "training": 471772,
+   "standby": 305828,
+   "inference": 518400
+  },
+  "slots_s": 5184000,
+  "job_count": 3,
+  "active_gpu_s_72": 1310839,
+  "pool_modes": {
+   "Mixed": "shared",
+   "Live": "online_only",
+   "Batch": "batch_only"
+  },
+  "load_rows": 216,
+  "zero_rho_rows": 1,
+  "queued_hours": 59,
+  "batch_backlog_hours": 72,
+  "schedule_hours": 72,
+  "business_status": "PASS",
+  "business_version": "wl2_499059c07199d10e93e49eb6",
+  "fingerprint": "8cea053b04ee1cb040fa25da8c5a5c7f0a1b663ae63897d4008668bbb2a0c772",
+  "exit_code": 0,
+  "run_id": "a12fdc3c2aa64d7189ef3492a187621a",
+  "power_hours": 72,
+  "quarters": 288,
+  "energy_complete": true,
+  "center_kWh": 1083.3020779734454,
+  "expected_kWh": "1083.3020779734454",
+  "pue": 1.1299516648224586,
+  "peak_15m_kW": 16.017445203094454,
+  "output": "new_C_compat750",
+  "end_utc": "2027-01-02T02:13:55.251+00:00"
+ },
+ "api": [
+  {
+   "test_id": "new_C_inspect_inputs",
+   "case": "new_C",
+   "execution": "live",
+   "api": "inspect_inputs",
+   "run_id": "",
+   "status": "PASS",
+   "actual": {
+    "seconds": 259200,
+    "jobs": 3,
+    "fingerprint": "8cea053b04ee1cb040fa25da8c5a5c7f0a1b663ae63897d4008668bbb2a0c772",
+    "cache_hit": false
+   },
+   "expected": {
+    "hours": 72,
+    "jobs": 3,
+    "fingerprint": "8cea053b04ee1cb040fa25da8c5a5c7f0a1b663ae63897d4008668bbb2a0c772"
+   },
+   "error": "",
+   "begin_utc": "2027-01-02T02:13:46.603+00:00",
+   "end_utc": "2027-01-02T02:13:46.680+00:00",
+   "exit_code": 0,
+   "backend": "JointPower/step2/revision_1_1_1",
+   "command": "python -I -B -X utf8 tools/chain.py --root ROOT --out OUT --mode all --review REVIEW",
+   "wd": "launcher",
+   "interpreter": "Python 3.12.14",
+   "source": "Workload/step2/scratch/phase0_C_3963074c60",
+   "output": "",
+   "evidence": "evidence/chain/new_C.json"
+  },
+  {
+   "test_id": "new_C_resolve_bindings",
+   "case": "new_C",
+   "execution": "live",
+   "api": "resolve_bindings",
+   "run_id": "",
+   "status": "PASS",
+   "actual": {
+    "Mixed": [
+     "L1",
+     "B3",
+     {
+      "static_available": true,
+      "weights_ready": true,
+      "execution_ratio_valid": true,
+      "ratio_issues": [],
+      "physical_limits_known": true,
+      "layout": {
+       "physical_layout_valid": true,
+       "allocation_valid": true,
+       "allocation_issues": [],
+       "start": "2027-01-01T00:00:00+08:00",
+       "end": "2027-01-01T00:00:01+08:00",
+       "business_segments": 1,
+       "bidirectional_segments": 1,
+       "binding_conflicts": 0,
+       "unresolved_hosts": [],
+       "scope": "structural + static predictions; site totals require real run",
+       "migration_warnings": []
+      },
+      "allocation_valid": true,
+      "allocation_issues": [],
+      "allocation_omitted_from_static_query": false,
+      "instance_metering_ready": true,
+      "site_inputs_complete": null,
+      "site_assessment": "requires site simulation with thermal state, weather and actions"
+     }
+    ],
+    "Live": [
+     "L1",
+     "B3",
+     {
+      "static_available": true,
+      "weights_ready": true,
+      "execution_ratio_valid": true,
+      "ratio_issues": [],
+      "physical_limits_known": true,
+      "layout": {
+       "physical_layout_valid": true,
+       "allocation_valid": true,
+       "allocation_issues": [],
+       "start": "2027-01-01T00:00:00+08:00",
+       "end": "2027-01-01T00:00:01+08:00",
+       "business_segments": 1,
+       "bidirectional_segments": 1,
+       "binding_conflicts": 0,
+       "unresolved_hosts": [],
+       "scope": "structural + static predictions; site totals require real run",
+       "migration_warnings": []
+      },
+      "allocation_valid": true,
+      "allocation_issues": [],
+      "allocation_omitted_from_static_query": false,
+      "instance_metering_ready": true,
+      "site_inputs_complete": null,
+      "site_assessment": "requires site simulation with thermal state, weather and actions"
+     }
+    ],
+    "Batch": [
+     "L1",
+     "B3",
+     {
+      "static_available": true,
+      "weights_ready": true,
+      "execution_ratio_valid": true,
+      "ratio_issues": [],
+      "physical_limits_known": true,
+      "layout": {
+       "physical_layout_valid": true,
+       "allocation_valid": true,
+       "allocation_issues": [],
+       "start": "2027-01-01T00:00:00+08:00",
+       "end": "2027-01-01T00:00:01+08:00",
+       "business_segments": 1,
+       "bidirectional_segments": 1,
+       "binding_conflicts": 0,
+       "unresolved_hosts": [],
+       "scope": "structural + static predictions; site totals require real run",
+       "migration_warnings": []
+      },
+      "allocation_valid": true,
+      "allocation_issues": [],
+      "allocation_omitted_from_static_query": false,
+      "instance_metering_ready": true,
+      "site_inputs_complete": null,
+      "site_assessment": "requires site simulation with thermal state, weather and actions"
+     }
+    ]
+   },
+   "expected": "L1+B3 metering ready",
+   "error": "",
+   "begin_utc": "2027-01-02T02:13:46.680+00:00",
+   "end_utc": "2027-01-02T02:13:47.053+00:00",
+   "exit_code": 0,
+   "backend": "JointPower/step2/revision_1_1_1",
+   "command": "python -I -B -X utf8 tools/chain.py --root ROOT --out OUT --mode all --review REVIEW",
+   "wd": "launcher",
+   "interpreter": "Python 3.12.14",
+   "source": "Workload/step2/scratch/phase0_C_3963074c60",
+   "output": "",
+   "evidence": "evidence/chain/new_C.json"
+  },
+  {
+   "test_id": "new_C_simulate_annual_compat750",
+   "case": "new_C",
+   "execution": "live",
+   "api": "simulate_annual_compat750",
+   "run_id": "a12fdc3c2aa64d7189ef3492a187621a",
+   "status": "PASS",
+   "actual": {
+    "paused": 450,
+    "checkpoint": "450.json"
+   },
+   "expected": {
+    "paused": 450,
+    "checkpoint": "450.json"
+   },
+   "error": "",
+   "begin_utc": "2027-01-02T02:13:47.053+00:00",
+   "end_utc": "2027-01-02T02:13:48.855+00:00",
+   "exit_code": 0,
+   "backend": "JointPower/step2/revision_1_1_1",
+   "command": "python -I -B -X utf8 tools/chain.py --root ROOT --out OUT --mode all --review REVIEW",
+   "wd": "launcher",
+   "interpreter": "Python 3.12.14",
+   "source": "Workload/step2/scratch/phase0_C_3963074c60",
+   "output": "new_C_compat750",
+   "evidence": "evidence/chain/new_C.json"
+  },
+  {
+   "test_id": "new_C_resume_annual_compat750",
+   "case": "new_C",
+   "execution": "live",
+   "api": "resume_annual_compat750",
+   "run_id": "a12fdc3c2aa64d7189ef3492a187621a",
+   "status": "PASS",
+   "actual": {
+    "center_kWh": 1083.3020779734454,
+    "server_kWh": 831.9716538523767,
+    "shared_kWh": 126.74376000000002,
+    "it_kWh": 958.7154138523766,
+    "cooling_kWh": 56.373398966261476,
+    "aux_kWh": 16.272000000000002,
+    "loss_kWh": 51.94126515480717,
+    "pue": 1.1299516648224586,
+    "mean_kW": 15.04586219407563,
+    "peak_15m_kW": 16.017445203094454,
+    "peak_15m_at": "2027-01-02T15:00:00+08:00",
+    "peak_15m_ties": 4,
+    "load_factor": 0.9393421986652952
+   },
+   "expected": {
+    "center_kWh": "1083.3020779734454",
+    "server_kWh": "831.9716538523767",
+    "shared_kWh": "126.74376000000002",
+    "it_kWh": "958.7154138523766",
+    "cooling_kWh": "56.373398966261476",
+    "aux_kWh": "16.272000000000002",
+    "loss_kWh": "51.94126515480717",
+    "pue": "1.1299516648224586",
+    "mean_kW": "15.04586219407563",
+    "peak_15m_kW": "16.017445203094454",
+    "peak_15m_at": "2027-01-02T15:00:00+08:00",
+    "peak_15m_ties": "4",
+    "load_factor": "0.9393421986652952"
+   },
+   "error": {
+    "center_kWh": 0.0,
+    "server_kWh": 0.0,
+    "shared_kWh": 0.0,
+    "it_kWh": 0.0,
+    "cooling_kWh": 0.0,
+    "aux_kWh": 0.0,
+    "loss_kWh": 0.0,
+    "pue": 0.0,
+    "mean_kW": 0.0,
+    "peak_15m_kW": 0.0,
+    "load_factor": 0.0
+   },
+   "begin_utc": "2027-01-02T02:13:48.855+00:00",
+   "end_utc": "2027-01-02T02:13:53.488+00:00",
+   "exit_code": 0,
+   "backend": "JointPower/step2/revision_1_1_1",
+   "command": "python -I -B -X utf8 tools/chain.py --root ROOT --out OUT --mode all --review REVIEW",
+   "wd": "launcher",
+   "interpreter": "Python 3.12.14",
+   "source": "Workload/step2/scratch/phase0_C_3963074c60",
+   "output": "new_C_compat750",
+   "evidence": "evidence/chain/new_C.json"
+  },
+  {
+   "test_id": "new_C_query_window_compat750",
+   "case": "new_C",
+   "execution": "live",
+   "api": "query_window_compat750",
+   "run_id": "a12fdc3c2aa64d7189ef3492a187621a",
+   "status": "PASS",
+   "actual": 15.005264378628858,
+   "expected": 15.005264378628858,
+   "error": 0.0,
+   "begin_utc": "2027-01-02T02:13:53.488+00:00",
+   "end_utc": "2027-01-02T02:13:54.031+00:00",
+   "exit_code": 0,
+   "backend": "JointPower/step2/revision_1_1_1",
+   "command": "python -I -B -X utf8 tools/chain.py --root ROOT --out OUT --mode all --review REVIEW",
+   "wd": "launcher",
+   "interpreter": "Python 3.12.14",
+   "source": "Workload/step2/scratch/phase0_C_3963074c60",
+   "output": "new_C_compat750",
+   "evidence": "evidence/chain/new_C.json"
+  },
+  {
+   "test_id": "new_C_crossday_3s_H01",
+   "case": "new_C",
+   "execution": "live",
+   "api": "crossday_3s_H01",
+   "run_id": "a12fdc3c2aa64d7189ef3492a187621a",
+   "status": "PASS",
+   "actual": [
+    [
+     "C1",
+     108076,
+     1
+    ],
+    [
+     "C2",
+     0,
+     2
+    ]
+   ],
+   "expected": [
+    [
+     "C1",
+     108076,
+     1
+    ],
+    [
+     "C2",
+     0,
+     2
+    ]
+   ],
+   "error": "",
+   "begin_utc": "2027-01-02T02:13:54.031+00:00",
+   "end_utc": "2027-01-02T02:13:55.251+00:00",
+   "exit_code": 0,
+   "backend": "JointPower/step2/revision_1_1_1",
+   "command": "python -I -B -X utf8 tools/chain.py --root ROOT --out OUT --mode all --review REVIEW",
+   "wd": "launcher",
+   "interpreter": "Python 3.12.14",
+   "source": "Workload/step2/scratch/phase0_C_3963074c60",
+   "output": "new_C_compat750",
+   "evidence": "evidence/chain/new_C.json"
+  }
+ ],
+ "checks": {
+  "business": {
+   "files": {
+    "business/inference_groups.csv": [
+     559,
+     "7e79f7aa6ae02824f97972ac90c57fd162a1eaea4a32e064d617842272a458f6"
+    ],
+    "business/hosts.csv": [
+     428,
+     "129e8522fed55d77e1798ac6826759cc60331e3672f3b57b3deaf9bcdb0203c3"
+    ],
+    "business/inference_slots.csv": [
+     230,
+     "f83f9b5195b1565671cc3da6f23cccfdeb85c6df0c0f8d4157aa18aafdd6c438"
+    ],
+    "business/training_slots.csv": [
+     884,
+     "b6c433ae4c1e2398545aa9c38a5b706ed0dc4061a72ce6c0931ac4190eab7ea5"
+    ],
+    "business/training_jobs.csv": [
+     485,
+     "7e8b5999391699b5f983b126e86b0713bde5d71614f4125851c9ba9c674b557e"
+    ],
+    "business/card_states.csv": [
+     543,
+     "c6adf6088d3c4ecce67ab73a1cde6b5bb38ef587028b0f8dc0ee49ae84e433a1"
+    ],
+    "business/manifest.json": [
+     501,
+     "33a59d17f26c0423d60396273eccbcc9092fc84a71c669a05c2261e44922a08d"
+    ],
+    "binding.json": [
+     850,
+     "7f17afeb45050f18ed3f7caf6e3e4c25f0f27ce5efdb62ce7149be53dc6eab8c"
+    ],
+    "inventory.csv": [
+     484,
+     "0aa26b80ab7e3226191ca47a6d73b8fb69ee483622642832a8316fb264064890"
+    ],
+    "business/inference_load.csv": [
+     16939,
+     "fcb29213b33bce2c89e46c516a95dbd0b3b6a7e0a89e278acd5c5e5afcc9d5d3"
+    ],
+    "business_index.csv": [
+     1101,
+     "32f1a4429a1249a297de3f09cba59a62281a90f245ff0c42db5f4f566fa350e7"
+    ],
+    "business/host_states.csv": [
+     697,
+     "b5a1379abc3092808acb837049c62663b3e16b5ce189f60bcd6d8da3ec9e32f5"
+    ]
+   },
+   "matched_files": 12,
+   "files_csv_verified": 42,
+   "hosts": 5,
+   "cards": 20,
+   "host_s": {
+    "training": 471772,
+    "standby": 305828,
+    "inference": 518400
+   },
+   "slots_s": 5184000,
+   "job_count": 3,
+   "active_gpu_s_72": 1310839,
+   "pool_modes": {
+    "Mixed": "shared",
+    "Live": "online_only",
+    "Batch": "batch_only"
+   },
+   "load_rows": 216,
+   "zero_rho_rows": 1,
+   "queued_hours": 59,
+   "batch_backlog_hours": 72
+  },
+  "new_C_compat750_pointer": {
+   "version": "JP2R-state-4",
+   "run_id": "a12fdc3c2aa64d7189ef3492a187621a",
+   "cursor": 450,
+   "path": "450.json",
+   "sha256": "24113a0aa47f02a0488c1c6a187ea3dfd7a782c11bd11dafbcdf0d5f72cb8967",
+   "base": 0,
+   "parent": null,
+   "part": {
+    "start": "2027-01-01T00:00:00+08:00",
+    "end": "2027-01-01T00:07:30+08:00",
+    "start_s": 0,
+    "end_s": 450,
+    "offset": 0,
+    "bytes": 1248,
+    "sha256": "8a7391edd33af7004af7e7cbba8c44cf3c65698a5764d5eacb00552e06a3db23",
+    "events": 1,
+    "quarters": "450.json.gz",
+    "quarter_sha256": "50c15d921df28492e2d9bf2da5d1cd5c78ee416bdcf478074db63d76d2381cba",
+    "quarter_count": 0
+   },
+   "static_sha": "a3d35bd12cfbe7c6652e923a99611ffb16d94f19ae4861f668e4ea98725e68d1",
+   "checksum": "cfa0ec3be953012a9348eec8dabfc8befa5e83e08ac39a2d32a7529cfc9d488c"
+  },
+  "new_C_compat750": {
+   "summary": {
+    "start": "2027-01-01T00:00:00+08:00",
+    "end": "2027-01-04T00:00:00+08:00",
+    "duration_s": 259200,
+    "active_node_s": 471772,
+    "active_gpu_s": 1310839,
+    "unused_gpu_s": 576249,
+    "inference_gpu_s": 2073600,
+    "whole_gpu_s": 1223312,
+    "train_capped_s": 1310839,
+    "infer_capped_s": 2073600,
+    "standby_s": 305828,
+    "idle_s": 0,
+    "off_s": 0,
+    "center_valid_s": 259200.0,
+    "valid_s": 259200.0,
+    "unmet_s": 0.0,
+    "out_band_s": 0.0,
+    "DX_s": 0.0,
+    "FC_s": 259200.0,
+    "switches": 0,
+    "shortfall_kWh": 0.0,
+    "heat_deficit_kWh": 0.0,
+    "infer_gpu_kWh": 432.0,
+    "train_gpu_kWh": 273.0914583333333,
+    "bare_kWh": 9.60415,
+    "cpu_split_kWh": 61.57700107459893,
+    "residual_split_kWh": 41.25716666666666,
+    "direct_kWh": 0.0,
+    "whole_kWh": 14.441877777777778,
+    "server_kWh": 831.9716538523767,
+    "shared_kWh": 126.74376000000002,
+    "it_kWh": 958.7154138523766,
+    "cooling_kWh": 56.373398966261476,
+    "aux_kWh": 16.272000000000002,
+    "loss_kWh": 51.94126515480717,
+    "center_kWh": 1083.3020779734454,
+    "infer_pre_kWh": 528.012506707521,
+    "train_pre_kWh": 317.73270964849377,
+    "infer_model_kWh": 528.012506707521,
+    "train_cpu_kWh": 32.77700107459893,
+    "train_residual_kWh": 19.657166666666665,
+    "infer_cpu_kWh": 28.800000000000004,
+    "infer_residual_kWh": 21.599999999999998,
+    "server_valid_s": 259200.0,
+    "shared_valid_s": 259200.0,
+    "it_valid_s": 259200.0,
+    "cooling_valid_s": 259200.0,
+    "aux_valid_s": 259200.0,
+    "loss_valid_s": 259200.0,
+    "known_server_kWh": 831.9716538523767,
+    "known_shared_kWh": 126.74376000000002,
+    "known_it_kWh": 958.7154138523766,
+    "known_cooling_kWh": 56.373398966261476,
+    "known_aux_kWh": 16.272000000000002,
+    "known_loss_kWh": 51.94126515480717,
+    "known_center_kWh": 1083.3020779734454,
+    "missing": "",
+    "reason": "",
+    "scenario_id": "C_crossday",
+    "business_version": "wl2_499059c07199d10e93e49eb6",
+    "scope": "planning",
+    "source": "synthetic",
+    "formal": false,
+    "energy_complete": true,
+    "run": "compat750",
+    "quarters": 288,
+    "hours": 72,
+    "mean_kW": 15.04586219407563,
+    "peak_15m_kW": 16.017445203094454,
+    "pue": 1.1299516648224586,
+    "load_factor": 0.9393421986652952,
+    "peak_hour_kW": 16.017445203094454,
+    "peak_15m_at": "2027-01-02T15:00:00+08:00",
+    "peak_15m_ties": 4,
+    "min_15m_kW": 12.969781689809526,
+    "p50_15m_kW": 15.192850311258015,
+    "p95_15m_kW": 16.000891281018898,
+    "p99_15m_kW": 16.017445203094454,
+    "peak_hour_at": "2027-01-02T15:00:00+08:00",
+    "peak_hour_ties": 1,
+    "min_hour_kW": 12.969781689809526,
+    "p50_hour_kW": 15.192850311258015,
+    "p95_hour_kW": 15.990647164087484,
+    "p99_hour_kW": 16.01617561680872,
+    "pue_condition": "complete",
+    "entry_fraction": 1.0,
+    "thermal_complete": true,
+    "cooling_satisfied": true,
+    "within_band": true,
+    "run_id": "a12fdc3c2aa64d7189ef3492a187621a",
+    "stress": null,
+    "limit_origin": "explicit",
+    "limit_W": 750
+   },
+   "expected": {
+    "center_kWh": "1083.3020779734454",
+    "server_kWh": "831.9716538523767",
+    "shared_kWh": "126.74376000000002",
+    "it_kWh": "958.7154138523766",
+    "cooling_kWh": "56.373398966261476",
+    "aux_kWh": "16.272000000000002",
+    "loss_kWh": "51.94126515480717",
+    "pue": "1.1299516648224586",
+    "mean_kW": "15.04586219407563",
+    "peak_15m_kW": "16.017445203094454",
+    "peak_15m_at": "2027-01-02T15:00:00+08:00",
+    "peak_15m_ties": "4",
+    "load_factor": "0.9393421986652952"
+   },
+   "errors": {
+    "center_kWh": 0.0,
+    "server_kWh": 0.0,
+    "shared_kWh": 0.0,
+    "it_kWh": 0.0,
+    "cooling_kWh": 0.0,
+    "aux_kWh": 0.0,
+    "loss_kWh": 0.0,
+    "pue": 0.0,
+    "mean_kW": 0.0,
+    "peak_15m_kW": 0.0,
+    "load_factor": 0.0
+   },
+   "seal": "b6768dc1ec3da743182134969208063771bd45abd83e90b107097904bb5307a0",
+   "seal_verified": 28,
+   "inputs": {
+    "binding": "3fcd5494f80f411498b6eaf042b25a25dbf6ef3d0160b0507799fca4bc936f13",
+    "hardware": "5f920642191b624985309c6f32bdc6a051d50db890af740de99f1e2882d4501a",
+    "site": "bea2e5f5f390fffb86896961b3a72f02d593839c927481b999cc6b6114fb4f73"
+   },
+   "dependencies": "f5e8c66b20b583dc79fc7f3d1e0e951c581de47431c0be7775320bb1cd7f998d",
+   "prediction": "13db7247e75698c6c67ebbf3298644abc117fb046e9e6c446436b93d0ea07586",
+   "groups": {
+    "Mixed": [
+     "L1",
+     "B3",
+     "F_e3c4f0af9e06961f29af2899",
+     "B3_extra_trees"
+    ],
+    "Live": [
+     "L1",
+     "B3",
+     "F_e3c4f0af9e06961f29af2899",
+     "B3_extra_trees"
+    ],
+    "Batch": [
+     "L1",
+     "B3",
+     "F_e3c4f0af9e06961f29af2899",
+     "B3_extra_trees"
+    ]
+   }
+  },
+  "new_C_compat750_cross": {
+   "data": [
+    [
+     "C1",
+     108076,
+     1
+    ],
+    [
+     "C2",
+     0,
+     2
+    ]
+   ],
+   "station_equal": true,
+   "center_3s_kWh": 0.012913700087464916
+  }
+ }
+}

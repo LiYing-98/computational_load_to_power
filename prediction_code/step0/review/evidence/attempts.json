@@ -1,0 +1,101 @@
+[
+ {
+  "local_log": "pilot01.txt",
+  "log_sha256": "f6966edfc2c3e22a915f49d39284cff8878dfa572dacefbb83bee67ee3cc1971",
+  "stage": "C 试跑",
+  "observation": "ModuleNotFoundError: step8.revision",
+  "action": "加入原验证模块，未更改模型或参数",
+  "final_evidence": "api_live.csv",
+  "status": "RESOLVED"
+ },
+ {
+  "local_log": "pilot02.txt",
+  "log_sha256": "ee5a8926db25eceabf9422cd81049f53a2020d20252458f5ce69497427c824a3",
+  "stage": "C 再试",
+  "observation": "450 s 后可恢复，首秒及首小时吻合",
+  "action": "另在正式取证目录重测",
+  "final_evidence": "evidence/chain/live_c.json",
+  "status": "RESOLVED"
+ },
+ {
+  "local_log": "terminal",
+  "log_sha256": "",
+  "stage": "独立运行时首次导入",
+  "observation": "scipy._lib._testutils 未入选",
+  "action": "放回发行包的内部依赖，保留筛选异常",
+  "final_evidence": "environment/runtime.csv",
+  "status": "RESOLVED"
+ },
+ {
+  "local_log": "terminal",
+  "log_sha256": "",
+  "stage": "第二次导入",
+  "observation": "缺少 cloudpickle",
+  "action": "将 cloudpickle 按 RECORD 装配",
+  "final_evidence": "environment/runtime.csv",
+  "status": "RESOLVED"
+ },
+ {
+  "local_log": "terminal",
+  "log_sha256": "",
+  "stage": "组装验证",
+  "observation": "并发建父目录时 resolve 路径检查中止",
+  "action": "改为单写入者，在新目录重新装配",
+  "final_evidence": "portable/evidence/trials.json",
+  "status": "RESOLVED"
+ },
+ {
+  "local_log": "terminal",
+  "log_sha256": "",
+  "stage": "独立试验 s1",
+  "observation": "旧探针用 psutil 路径缺驱动器，系统 DLL 识别不完整，阻断的进程尝试被计入子进程",
+  "action": "改用 Windows 模块 API，区分实际启动和拦截，舍弃该次仪器结论",
+  "final_evidence": "portable/evidence/trials.json",
+  "status": "RESOLVED"
+ },
+ {
+  "local_log": "terminal",
+  "log_sha256": "",
+  "stage": "独立试验 a1",
+  "observation": "审计探针 blocked 列表初始化遗漏",
+  "action": "初始化探针后在新运行中重测",
+  "final_evidence": "portable/evidence/trials.json",
+  "status": "RESOLVED"
+ },
+ {
+  "local_log": "terminal",
+  "log_sha256": "",
+  "stage": "缺件演练 m1",
+  "observation": "首次只得到 binding readiness，未直接记录层级原因",
+  "action": "用只读预检重测 missing2，逐组三份 L1 缺件原因均已取得",
+  "final_evidence": "portable/evidence/L1_omission.json",
+  "status": "RESOLVED"
+ },
+ {
+  "local_log": "terminal",
+  "log_sha256": "",
+  "stage": "反向验证",
+  "observation": "测试副本遗漏 step3 依赖及错误记录截短",
+  "action": "独立副本复核，保留初轮证据和完整错误摘要",
+  "final_evidence": "evidence/matrix/negative_previous.csv",
+  "status": "RESOLVED"
+ },
+ {
+  "local_log": "terminal",
+  "log_sha256": "",
+  "stage": "上游双进程",
+  "observation": "初次比较每轨仅 5/6 文件字节相同，首个差异为 host_W 列，C 分段 290 与 291 不同",
+  "action": "恢复相同输出参数，重新生成业务并复算",
+  "final_evidence": "environment/handoff_two_env.json",
+  "status": "RESOLVED"
+ },
+ {
+  "local_log": "live_c.txt",
+  "log_sha256": "5a215f56ac270c79e91576d718c892586499456a70a28924ff0a95b4c24f422f",
+  "stage": "附加回执校验",
+  "observation": "原脚本已通过，自编读取器误取 450.json 顶层 run_id",
+  "action": "改读 lock.id 并与提交指针和 complete.json 对照，重新核验先前回执后另起目录重跑",
+  "final_evidence": "evidence/chain/live_c.json",
+  "status": "RESOLVED"
+ }
+]

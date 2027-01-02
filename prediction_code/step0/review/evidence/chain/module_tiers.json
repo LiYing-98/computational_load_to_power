@@ -1,0 +1,313 @@
+{
+ "result": {
+  "test_id": "M_tiers",
+  "module": "训练",
+  "execution": "live",
+  "input": "新 C/D 72 h",
+  "expected": "S01 F 与 C0，插值、命中、上下端借档后按实际卡数汇总",
+  "begin_utc": "2027-01-02T02:18:05.151+00:00",
+  "backend": "JointPower/step2/revision_1_1_1",
+  "command": "python -I -B -X utf8 tools/chain_modules.py --root LAB --chain CHAIN --out OUT --review REVIEW",
+  "wd": "launcher",
+  "interpreter": "Python 3.12.14",
+  "evidence": "evidence/chain/module_tiers.json",
+  "actual": "C1/C2 为 5/6 卡插值，C3 为 3 卡借 4 卡档。D 的 64 卡命中，80、128、256 卡借 64 卡档，仍按实际卡数计。训练 B0 为 S01 F 查表，与推理 B0 分开",
+  "status": "PASS",
+  "exit_code": 0,
+  "remaining": "仅所列合成输入，未验证现场精度",
+  "end_utc": "2027-01-02T02:18:05.239+00:00"
+ },
+ "details": {
+  "new_C_compat750": {
+   "run_id": "a12fdc3c2aa64d7189ef3492a187621a",
+   "seal": "b6768dc1ec3da743182134969208063771bd45abd83e90b107097904bb5307a0",
+   "energy_complete": true,
+   "hours": 72,
+   "evidence": {
+    "3": {
+     "job_id": "C3",
+     "template": "B0",
+     "N": 3,
+     "lower_cards": 4,
+     "upper_cards": 4,
+     "lower": {
+      "W": 617.4074109131349,
+      "ref": "S01_B0_4_full",
+      "samples": 5
+     },
+     "upper": {
+      "W": 617.4074109131349,
+      "ref": "S01_B0_4_full",
+      "samples": 5
+     },
+     "method": "below",
+     "weight": 0.0,
+     "card_W": 617.4074109131349,
+     "used_W": 750.0,
+     "precap_W": 882.0105870187641,
+     "job_gpu_W": 2250.0,
+     "cpu_source": {
+      "W": 250.11489420431087,
+      "ref": "candidate.C0.pooled.all",
+      "samples": 46,
+      "SD": 25,
+      "LoRA": 21
+     },
+     "Cp_W": 250.11489420431087,
+     "cpu_domain": "RAPL_top0+2_proxy",
+     "validated_on_target": false,
+     "reply_sha256": "8a7a62fd78567531cc87bb141c10ac01e35fc60445600e680c58a2b031cd5dfd"
+    },
+    "5": {
+     "job_id": "C1",
+     "template": "B0",
+     "N": 5,
+     "lower_cards": 4,
+     "upper_cards": 8,
+     "lower": {
+      "W": 617.4074109131349,
+      "ref": "S01_B0_4_full",
+      "samples": 5
+     },
+     "upper": {
+      "W": 598.4238084899564,
+      "ref": "S01_B0_8_full",
+      "samples": 11
+     },
+     "method": "interpolation",
+     "weight": 0.25,
+     "card_W": 612.6615103073402,
+     "used_W": 750.0,
+     "precap_W": 875.230729010486,
+     "job_gpu_W": 3750.0,
+     "cpu_source": {
+      "W": 250.11489420431087,
+      "ref": "candidate.C0.pooled.all",
+      "samples": 46,
+      "SD": 25,
+      "LoRA": 21
+     },
+     "Cp_W": 250.11489420431087,
+     "cpu_domain": "RAPL_top0+2_proxy",
+     "validated_on_target": false,
+     "reply_sha256": "30905d18f18ac5c209bb9315f5aa08264ccc2caa137e36e67839551d7bdd0fa5"
+    },
+    "6": {
+     "job_id": "C2",
+     "template": "B0",
+     "N": 6,
+     "lower_cards": 4,
+     "upper_cards": 8,
+     "lower": {
+      "W": 617.4074109131349,
+      "ref": "S01_B0_4_full",
+      "samples": 5
+     },
+     "upper": {
+      "W": 598.4238084899564,
+      "ref": "S01_B0_8_full",
+      "samples": 11
+     },
+     "method": "interpolation",
+     "weight": 0.5,
+     "card_W": 607.9156097015457,
+     "used_W": 750.0,
+     "precap_W": 868.4508710022081,
+     "job_gpu_W": 4500.0,
+     "cpu_source": {
+      "W": 250.11489420431087,
+      "ref": "candidate.C0.pooled.all",
+      "samples": 46,
+      "SD": 25,
+      "LoRA": 21
+     },
+     "Cp_W": 250.11489420431087,
+     "cpu_domain": "RAPL_top0+2_proxy",
+     "validated_on_target": false,
+     "reply_sha256": "11d5ca2d3321be6abd69f6ec291246385e9d8f5f02111f6ab0b2a5d3aaee5ec5"
+    }
+   },
+   "jobs": 3
+  },
+  "new_D_compat750": {
+   "run_id": "6bce3591178a4c34a5c0ee3b57c75afe",
+   "seal": "c1219f78f60813f3726a082644921d702c682fa53a2fc73ea7e84530da0679c5",
+   "energy_complete": true,
+   "hours": 72,
+   "evidence": {
+    "48": {
+     "job_id": "T2029-1-0000353",
+     "template": "B0",
+     "N": 48,
+     "lower_cards": 32,
+     "upper_cards": 64,
+     "lower": {
+      "W": 527.3542176556305,
+      "ref": "S01_B0_32_full",
+      "samples": 11
+     },
+     "upper": {
+      "W": 500.49391077735527,
+      "ref": "S01_B0_64_full",
+      "samples": 9
+     },
+     "method": "interpolation",
+     "weight": 0.5,
+     "card_W": 513.9240642164929,
+     "used_W": 734.1772345949898,
+     "precap_W": 734.1772345949898,
+     "job_gpu_W": 35240.50726055951,
+     "cpu_source": {
+      "W": 250.11489420431087,
+      "ref": "candidate.C0.pooled.all",
+      "samples": 46,
+      "SD": 25,
+      "LoRA": 21
+     },
+     "Cp_W": 250.11489420431087,
+     "cpu_domain": "RAPL_top0+2_proxy",
+     "validated_on_target": false,
+     "reply_sha256": "db917d00cf1a6f2ea6d9b30bff5368d2a5eb388eff2ed5acf294c88c76d54423"
+    },
+    "64": {
+     "job_id": "T2029-1-0000244",
+     "template": "B0",
+     "N": 64,
+     "lower_cards": 64,
+     "upper_cards": 64,
+     "lower": {
+      "W": 500.49391077735527,
+      "ref": "S01_B0_64_full",
+      "samples": 9
+     },
+     "upper": {
+      "W": 500.49391077735527,
+      "ref": "S01_B0_64_full",
+      "samples": 9
+     },
+     "method": "exact",
+     "weight": 0.0,
+     "card_W": 500.49391077735527,
+     "used_W": 714.9913011105075,
+     "precap_W": 714.9913011105075,
+     "job_gpu_W": 45759.44327107248,
+     "cpu_source": {
+      "W": 250.11489420431087,
+      "ref": "candidate.C0.pooled.all",
+      "samples": 46,
+      "SD": 25,
+      "LoRA": 21
+     },
+     "Cp_W": 250.11489420431087,
+     "cpu_domain": "RAPL_top0+2_proxy",
+     "validated_on_target": false,
+     "reply_sha256": "4ae212f0243fe9f31ae8ebd7b6a34bb0dac6085e2b068b93ef55bab23124763c"
+    },
+    "80": {
+     "job_id": "T2029-1-0000629",
+     "template": "B0",
+     "N": 80,
+     "lower_cards": 64,
+     "upper_cards": 64,
+     "lower": {
+      "W": 500.49391077735527,
+      "ref": "S01_B0_64_full",
+      "samples": 9
+     },
+     "upper": {
+      "W": 500.49391077735527,
+      "ref": "S01_B0_64_full",
+      "samples": 9
+     },
+     "method": "above",
+     "weight": 0.0,
+     "card_W": 500.49391077735527,
+     "used_W": 714.9913011105075,
+     "precap_W": 714.9913011105075,
+     "job_gpu_W": 57199.304088840596,
+     "cpu_source": {
+      "W": 250.11489420431087,
+      "ref": "candidate.C0.pooled.all",
+      "samples": 46,
+      "SD": 25,
+      "LoRA": 21
+     },
+     "Cp_W": 250.11489420431087,
+     "cpu_domain": "RAPL_top0+2_proxy",
+     "validated_on_target": false,
+     "reply_sha256": "3d07fb14ac96b392db56ed292575d79cd0f8928476e37ce694027b8a8e888d84"
+    },
+    "128": {
+     "job_id": "T2029-1-0000910",
+     "template": "B0",
+     "N": 128,
+     "lower_cards": 64,
+     "upper_cards": 64,
+     "lower": {
+      "W": 500.49391077735527,
+      "ref": "S01_B0_64_full",
+      "samples": 9
+     },
+     "upper": {
+      "W": 500.49391077735527,
+      "ref": "S01_B0_64_full",
+      "samples": 9
+     },
+     "method": "above",
+     "weight": 0.0,
+     "card_W": 500.49391077735527,
+     "used_W": 714.9913011105075,
+     "precap_W": 714.9913011105075,
+     "job_gpu_W": 91518.88654214496,
+     "cpu_source": {
+      "W": 250.11489420431087,
+      "ref": "candidate.C0.pooled.all",
+      "samples": 46,
+      "SD": 25,
+      "LoRA": 21
+     },
+     "Cp_W": 250.11489420431087,
+     "cpu_domain": "RAPL_top0+2_proxy",
+     "validated_on_target": false,
+     "reply_sha256": "3b193c2e25329da91e903ae43339cdcf31f52951c92215be8a8741f821ab2e25"
+    },
+    "256": {
+     "job_id": "T2029-1-0000694",
+     "template": "B0",
+     "N": 256,
+     "lower_cards": 64,
+     "upper_cards": 64,
+     "lower": {
+      "W": 500.49391077735527,
+      "ref": "S01_B0_64_full",
+      "samples": 9
+     },
+     "upper": {
+      "W": 500.49391077735527,
+      "ref": "S01_B0_64_full",
+      "samples": 9
+     },
+     "method": "above",
+     "weight": 0.0,
+     "card_W": 500.49391077735527,
+     "used_W": 714.9913011105075,
+     "precap_W": 714.9913011105075,
+     "job_gpu_W": 183037.77308428992,
+     "cpu_source": {
+      "W": 250.11489420431087,
+      "ref": "candidate.C0.pooled.all",
+      "samples": 46,
+      "SD": 25,
+      "LoRA": 21
+     },
+     "Cp_W": 250.11489420431087,
+     "cpu_domain": "RAPL_top0+2_proxy",
+     "validated_on_target": false,
+     "reply_sha256": "19b645efd1ae8bb5e68e40ea1ab21f6981c5a42bb06013468108dad0967da921"
+    }
+   },
+   "jobs": 8
+  },
+  "max_W_kWh_s_error": 1.1368683772161603e-13
+ }
+}

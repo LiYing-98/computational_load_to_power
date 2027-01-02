@@ -1,0 +1,30 @@
+{
+ "result": {
+  "test_id": "M_standby",
+  "module": "整机与余卡",
+  "execution": "live",
+  "input": "新 C",
+  "expected": "待机整机计量，inactive 按卡计量",
+  "begin_utc": "2027-01-02T02:18:05.277+00:00",
+  "backend": "JointPower/step2/revision_1_1_1",
+  "command": "python -I -B -X utf8 tools/chain_modules.py --root LAB --chain CHAIN --out OUT --review REVIEW",
+  "wd": "launcher",
+  "interpreter": "Python 3.12.14",
+  "evidence": "evidence/chain/module_standby.json",
+  "actual": "待机 305828 台秒，inactive 576249 卡秒计入 bare_kWh 9.60415",
+  "status": "PASS",
+  "exit_code": 0,
+  "remaining": "仅所列合成输入，未验证现场精度",
+  "end_utc": "2027-01-02T02:18:05.338+00:00"
+ },
+ "details": {
+  "run_id": "a12fdc3c2aa64d7189ef3492a187621a",
+  "seal": "b6768dc1ec3da743182134969208063771bd45abd83e90b107097904bb5307a0",
+  "energy_complete": true,
+  "hours": 72,
+  "standby_s": 305828,
+  "inactive_s": 576249,
+  "whole_kWh": 14.441877777777778,
+  "bare_kWh": 9.60415
+ }
+}

@@ -1,0 +1,180 @@
+{
+ "backend": "JointPower/step2/revision_1_1_1",
+ "interpreter": "3.12.14",
+ "execution": "live",
+ "command": "python -I -B -X utf8 tools/chain_tdp.py --root LAB --annual ANNUAL --out OUT --review REVIEW",
+ "identity": "B first hour, L0+B0, explicit limit 750 W, no active training, synthetic target ratings",
+ "expected": "Without training the frozen training transfer must not change energy. Compare physical results independently from usage labels.",
+ "numerical": "PASS",
+ "observation": "4 组实算均无训练作业，训练预测调用为零。逐一改变目标 GPU 或任一 CPU 插槽额定功率，刻钟及事件段摘要不变，额定功率台账仍标注 used 和训练消费者。仅在此情景提示追溯标签与实际暴露的区分。",
+ "records": [
+  {
+   "tag": "base",
+   "start_utc": "2027-01-02T02:25:10.833+00:00",
+   "end_utc": "2027-01-02T02:25:31.422+00:00",
+   "run_id": "25e44c58cf2244dc9676532be5da7d9f",
+   "gpu_tdp_W": 1000,
+   "cpu_tdps_W": [
+    360,
+    360
+   ],
+   "hardware_sha256": "3a84ec28c3c2baee394ef063ee098462185c8cca722920f135273390dfb3b5b1",
+   "seal_sha256": "3e908df97a7ed48f654e0bd3e665d41aadd636c9d5e9658795d067f703db0fae",
+   "effective_sha256": "4b6d2c088436db4570dbea3a1b78a1deabc8295438b65604a2563bca96a02cfe",
+   "table_sha256": "a551629bb822db5599430713b2f1ed10df3f74bba68079b1da9ba7af74a2d9cd",
+   "training_calls": 0,
+   "training_gpu_s": 0,
+   "ledger": {
+    "hardware.gpu_tdp_W": {
+     "status": "used",
+     "consumer": "train.predict / train.transfer",
+     "effective": 1000,
+     "model_used": false
+    },
+    "hardware.cpu_tdps_W.0": {
+     "status": "used",
+     "consumer": "train.predict / train.transfer",
+     "effective": 360,
+     "model_used": false
+    },
+    "hardware.cpu_tdps_W.1": {
+     "status": "used",
+     "consumer": "train.predict / train.transfer",
+     "effective": 360,
+     "model_used": false
+    }
+   },
+   "center_kWh": 94.14345585392051,
+   "pue": 1.2100136697210724,
+   "quarter_sha256": "faa14fc5499d65a320c9ef9b63fbbbea8031b12a1c5013a32bff1a529613224b",
+   "segment_sha256": "cd5f8c143615daa10415bf920c5eeea45cc1acb6d21f3203e15f86346613013c"
+  },
+  {
+   "tag": "gpu",
+   "start_utc": "2027-01-02T02:25:31.422+00:00",
+   "end_utc": "2027-01-02T02:25:36.346+00:00",
+   "run_id": "564e1c362ad0469b80ef16f8d9ad33bd",
+   "gpu_tdp_W": 900,
+   "cpu_tdps_W": [
+    360,
+    360
+   ],
+   "hardware_sha256": "a17eac370858ce5b9c154052cca1195948c03e94efc7619bc0abdd1a084c2fde",
+   "seal_sha256": "7b126aed3a7d0fe4b3215a93c1168311b48a6b6293ccbe322ec2eff9507f6e01",
+   "effective_sha256": "f0f56ddafc9c534b499e7b53579a79ead2ca4b2d68123137e44d80bbb6045b37",
+   "table_sha256": "9c10dfde882b33d26ef79816e0b7b7ba2b89bf8297c50b202f852418ee34c751",
+   "training_calls": 0,
+   "training_gpu_s": 0,
+   "ledger": {
+    "hardware.gpu_tdp_W": {
+     "status": "used",
+     "consumer": "train.predict / train.transfer",
+     "effective": 900,
+     "model_used": false
+    },
+    "hardware.cpu_tdps_W.0": {
+     "status": "used",
+     "consumer": "train.predict / train.transfer",
+     "effective": 360,
+     "model_used": false
+    },
+    "hardware.cpu_tdps_W.1": {
+     "status": "used",
+     "consumer": "train.predict / train.transfer",
+     "effective": 360,
+     "model_used": false
+    }
+   },
+   "center_kWh": 94.14345585392051,
+   "pue": 1.2100136697210724,
+   "quarter_sha256": "faa14fc5499d65a320c9ef9b63fbbbea8031b12a1c5013a32bff1a529613224b",
+   "segment_sha256": "cd5f8c143615daa10415bf920c5eeea45cc1acb6d21f3203e15f86346613013c",
+   "max_abs_summary_error": 0.0
+  },
+  {
+   "tag": "cpu0",
+   "start_utc": "2027-01-02T02:25:36.347+00:00",
+   "end_utc": "2027-01-02T02:25:41.098+00:00",
+   "run_id": "b569c613725d4fde9d4117da550f232a",
+   "gpu_tdp_W": 1000,
+   "cpu_tdps_W": [
+    315,
+    360
+   ],
+   "hardware_sha256": "955600bb500cca2b61b170a093f4f31945a8667f3296a36b3db66ed8e2d6306b",
+   "seal_sha256": "9a69ba65a85e822112b7b770148f8386d0ff0483fa8d571971b1209097b2907f",
+   "effective_sha256": "c7548bc9f3f7935efdb8ca60a25c166a16d59d5ea4bb48bd2185bf759ab394c0",
+   "table_sha256": "f261148b88b17b854dea6f2ddc05ab28a28d2a6afc4844087b49ab2cdf777cdb",
+   "training_calls": 0,
+   "training_gpu_s": 0,
+   "ledger": {
+    "hardware.gpu_tdp_W": {
+     "status": "used",
+     "consumer": "train.predict / train.transfer",
+     "effective": 1000,
+     "model_used": false
+    },
+    "hardware.cpu_tdps_W.0": {
+     "status": "used",
+     "consumer": "train.predict / train.transfer",
+     "effective": 315,
+     "model_used": false
+    },
+    "hardware.cpu_tdps_W.1": {
+     "status": "used",
+     "consumer": "train.predict / train.transfer",
+     "effective": 360,
+     "model_used": false
+    }
+   },
+   "center_kWh": 94.14345585392051,
+   "pue": 1.2100136697210724,
+   "quarter_sha256": "faa14fc5499d65a320c9ef9b63fbbbea8031b12a1c5013a32bff1a529613224b",
+   "segment_sha256": "cd5f8c143615daa10415bf920c5eeea45cc1acb6d21f3203e15f86346613013c",
+   "max_abs_summary_error": 0.0
+  },
+  {
+   "tag": "cpu1",
+   "start_utc": "2027-01-02T02:25:41.100+00:00",
+   "end_utc": "2027-01-02T02:25:45.290+00:00",
+   "run_id": "71fe370ee080473184e474dcf7406296",
+   "gpu_tdp_W": 1000,
+   "cpu_tdps_W": [
+    360,
+    315
+   ],
+   "hardware_sha256": "8488d7e58745f0575b43f281d7699fe5dc0e8e0fc74e98654114fe637b5e087b",
+   "seal_sha256": "431fb01217be8f6c90d669cc53550a82d98eb01fd4cbef2beb1b2c81ad9c037d",
+   "effective_sha256": "588a2525a1637d6ec370b8fa44fc889d05e0129d9d89019fce07fd2b86948192",
+   "table_sha256": "eb66932c2757acd1b7b4970c76136433575d84b56f0538f830f0beb56cfc476d",
+   "training_calls": 0,
+   "training_gpu_s": 0,
+   "ledger": {
+    "hardware.gpu_tdp_W": {
+     "status": "used",
+     "consumer": "train.predict / train.transfer",
+     "effective": 1000,
+     "model_used": false
+    },
+    "hardware.cpu_tdps_W.0": {
+     "status": "used",
+     "consumer": "train.predict / train.transfer",
+     "effective": 360,
+     "model_used": false
+    },
+    "hardware.cpu_tdps_W.1": {
+     "status": "used",
+     "consumer": "train.predict / train.transfer",
+     "effective": 315,
+     "model_used": false
+    }
+   },
+   "center_kWh": 94.14345585392051,
+   "pue": 1.2100136697210724,
+   "quarter_sha256": "faa14fc5499d65a320c9ef9b63fbbbea8031b12a1c5013a32bff1a529613224b",
+   "segment_sha256": "cd5f8c143615daa10415bf920c5eeea45cc1acb6d21f3203e15f86346613013c",
+   "max_abs_summary_error": 0.0
+  }
+ ],
+ "exit_code": 0
+}

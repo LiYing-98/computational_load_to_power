@@ -1,0 +1,188 @@
+{
+ "result": {
+  "test_id": "M_transfer",
+  "module": "训练迁移",
+  "execution": "live",
+  "input": "C 硬件副本，CPU 插槽 280+320 W，5/64/80 卡",
+  "expected": "核对 keep 与 ratio，先超档试验后限功",
+  "begin_utc": "2027-01-02T02:18:05.243+00:00",
+  "backend": "JointPower/step2/revision_1_1_1",
+  "command": "python -I -B -X utf8 tools/chain_modules.py --root LAB --chain CHAIN --out OUT --review REVIEW",
+  "wd": "launcher",
+  "interpreter": "Python 3.12.14",
+  "evidence": "evidence/chain/module_transfer.json",
+  "actual": "12 次专业调用，CPU 插槽总额定功率比 600/720 与 keep 分离。仅 >64 卡施加 0.9/1.1，80 卡 ratio 高试验每卡 786.4904312215583 W 限为 750 W",
+  "status": "PASS",
+  "exit_code": 0,
+  "remaining": "仅所列合成输入，未验证现场精度",
+  "end_utc": "2027-01-02T02:18:05.272+00:00"
+ },
+ "details": {
+  "source_tdp_W": [
+   360,
+   360
+  ],
+  "target_tdp_W": [
+   280,
+   320
+  ],
+  "receipts": [
+   {
+    "policy": "ratio",
+    "n": 5,
+    "stress": "low",
+    "cpu_ratio": 0.8333333333333334,
+    "cpu_W": 208.4290785035924,
+    "card_W": 612.6615103073402,
+    "factor": 1,
+    "pre_W": 875.230729010486,
+    "post_W": 750.0,
+    "limit_W": 750.0,
+    "reply_sha256": "14ca8ecbdb67b7f07157c2878ee9d2141d8610779795137159b550b16b6a3df1"
+   },
+   {
+    "policy": "ratio",
+    "n": 64,
+    "stress": "low",
+    "cpu_ratio": 0.8333333333333334,
+    "cpu_W": 208.4290785035924,
+    "card_W": 500.49391077735527,
+    "factor": 1,
+    "pre_W": 714.9913011105075,
+    "post_W": 714.9913011105075,
+    "limit_W": 750.0,
+    "reply_sha256": "02f828b579d43ed1a6d7864f1781aa8514c1cbe3ff1a5fc8862fc6accdf7a384"
+   },
+   {
+    "policy": "ratio",
+    "n": 80,
+    "stress": "low",
+    "cpu_ratio": 0.8333333333333334,
+    "cpu_W": 208.4290785035924,
+    "card_W": 500.49391077735527,
+    "factor": 0.9,
+    "pre_W": 643.4921709994568,
+    "post_W": 643.4921709994568,
+    "limit_W": 750.0,
+    "reply_sha256": "0e0918f21c9a44bcba1e246c37fea915bd353d9c07832bfbfb7a47098cd459a1"
+   },
+   {
+    "policy": "ratio",
+    "n": 5,
+    "stress": "high",
+    "cpu_ratio": 0.8333333333333334,
+    "cpu_W": 208.4290785035924,
+    "card_W": 612.6615103073402,
+    "factor": 1,
+    "pre_W": 875.230729010486,
+    "post_W": 750.0,
+    "limit_W": 750.0,
+    "reply_sha256": "14ca8ecbdb67b7f07157c2878ee9d2141d8610779795137159b550b16b6a3df1"
+   },
+   {
+    "policy": "ratio",
+    "n": 64,
+    "stress": "high",
+    "cpu_ratio": 0.8333333333333334,
+    "cpu_W": 208.4290785035924,
+    "card_W": 500.49391077735527,
+    "factor": 1,
+    "pre_W": 714.9913011105075,
+    "post_W": 714.9913011105075,
+    "limit_W": 750.0,
+    "reply_sha256": "02f828b579d43ed1a6d7864f1781aa8514c1cbe3ff1a5fc8862fc6accdf7a384"
+   },
+   {
+    "policy": "ratio",
+    "n": 80,
+    "stress": "high",
+    "cpu_ratio": 0.8333333333333334,
+    "cpu_W": 208.4290785035924,
+    "card_W": 500.49391077735527,
+    "factor": 1.1,
+    "pre_W": 786.4904312215583,
+    "post_W": 750.0,
+    "limit_W": 750.0,
+    "reply_sha256": "0e0918f21c9a44bcba1e246c37fea915bd353d9c07832bfbfb7a47098cd459a1"
+   },
+   {
+    "policy": "keep",
+    "n": 5,
+    "stress": "low",
+    "cpu_ratio": 1.0,
+    "cpu_W": 250.11489420431087,
+    "card_W": 612.6615103073402,
+    "factor": 1,
+    "pre_W": 612.6615103073402,
+    "post_W": 612.6615103073402,
+    "limit_W": 750.0,
+    "reply_sha256": "8e9f23dfc81cfa0f6bbddfda199ae98c36811770622cecb79028e39e5c0496ab"
+   },
+   {
+    "policy": "keep",
+    "n": 64,
+    "stress": "low",
+    "cpu_ratio": 1.0,
+    "cpu_W": 250.11489420431087,
+    "card_W": 500.49391077735527,
+    "factor": 1,
+    "pre_W": 500.49391077735527,
+    "post_W": 500.49391077735527,
+    "limit_W": 750.0,
+    "reply_sha256": "8cfb1974f4ac00e7cd115e34da6f3271594dc6b425f23048eacbda47b44b7f9a"
+   },
+   {
+    "policy": "keep",
+    "n": 80,
+    "stress": "low",
+    "cpu_ratio": 1.0,
+    "cpu_W": 250.11489420431087,
+    "card_W": 500.49391077735527,
+    "factor": 0.9,
+    "pre_W": 450.4445196996198,
+    "post_W": 450.4445196996198,
+    "limit_W": 750.0,
+    "reply_sha256": "daba420a0fa88d0f7b20d8683bf43d7f889ca80b606f8bb93df0f2d687dfe69b"
+   },
+   {
+    "policy": "keep",
+    "n": 5,
+    "stress": "high",
+    "cpu_ratio": 1.0,
+    "cpu_W": 250.11489420431087,
+    "card_W": 612.6615103073402,
+    "factor": 1,
+    "pre_W": 612.6615103073402,
+    "post_W": 612.6615103073402,
+    "limit_W": 750.0,
+    "reply_sha256": "8e9f23dfc81cfa0f6bbddfda199ae98c36811770622cecb79028e39e5c0496ab"
+   },
+   {
+    "policy": "keep",
+    "n": 64,
+    "stress": "high",
+    "cpu_ratio": 1.0,
+    "cpu_W": 250.11489420431087,
+    "card_W": 500.49391077735527,
+    "factor": 1,
+    "pre_W": 500.49391077735527,
+    "post_W": 500.49391077735527,
+    "limit_W": 750.0,
+    "reply_sha256": "8cfb1974f4ac00e7cd115e34da6f3271594dc6b425f23048eacbda47b44b7f9a"
+   },
+   {
+    "policy": "keep",
+    "n": 80,
+    "stress": "high",
+    "cpu_ratio": 1.0,
+    "cpu_W": 250.11489420431087,
+    "card_W": 500.49391077735527,
+    "factor": 1.1,
+    "pre_W": 550.5433018550908,
+    "post_W": 550.5433018550908,
+    "limit_W": 750.0,
+    "reply_sha256": "daba420a0fa88d0f7b20d8683bf43d7f889ca80b606f8bb93df0f2d687dfe69b"
+   }
+  ]
+ }
+}

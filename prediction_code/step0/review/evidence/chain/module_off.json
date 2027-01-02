@@ -1,0 +1,51 @@
+{
+ "result": {
+  "test_id": "M_off",
+  "module": "整机与余卡",
+  "execution": "live",
+  "input": "C72 变体 off/bare",
+  "expected": "关机整机零功率，bare 按卡计量",
+  "begin_utc": "2027-01-02T02:18:12.219+00:00",
+  "backend": "JointPower/step2/revision_1_1_1",
+  "command": "python -I -B -X utf8 tools/chain_modules.py --root LAB --chain CHAIN --out OUT --review REVIEW",
+  "wd": "launcher",
+  "interpreter": "Python 3.12.14",
+  "evidence": "evidence/chain/module_off.json",
+  "actual": "H05 整机 off 0 W，活动主机余 3 卡 bare 合计 0.18 kWh",
+  "status": "PASS",
+  "exit_code": 0,
+  "remaining": "仅所列合成输入，未验证现场精度",
+  "end_utc": "2027-01-02T02:18:17.018+00:00"
+ },
+ "details": {
+  "run_id": "b55db77af49f4255838e32f0b65467a8",
+  "seal": "63c5fb0375bc8d35af4a724b58df876bdf1a52879daf533bea6dd50323d7f734",
+  "energy_complete": true,
+  "hours": 1,
+  "states": {
+   "idle": 300,
+   "standby": 170,
+   "off": 0,
+   "bare": 60,
+   "inactive": 60
+  },
+  "first_power_W": {
+   "H01": 3400.114894204311,
+   "H02": 1330.114894204311,
+   "H03": 3350.0,
+   "H04": 3350.0,
+   "H05": 0
+  },
+  "whole_kWh": 0.0,
+  "bare_kWh": 0.18,
+  "source": "Workload/step2/scratch/phase0_off_69021489",
+  "business_version": "wl2_cdd1d2a1618bbfeeeccdac24",
+  "config": "57b2d05c49b4c94559f59ec79d7e560f418e5d26f3bedf111fe507e33d28f66a",
+  "binding": "569615b040b031c63261fff98cd79d6515f50e69f590a1e240a8689ddbf58cea",
+  "changes": {
+   "idle_host_state": "off",
+   "unused_slot_state": "bare",
+   "test_hours": 72
+  }
+ }
+}
